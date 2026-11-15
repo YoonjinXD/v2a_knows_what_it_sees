@@ -1,26 +1,79 @@
-"""Split by video before training; lock the test part away (Sections 8, 10)."""
+"""Train / val / test split by YouTube video, stratified over classes (Sections 8, 10).
+
+A YouTube video can hold several clips, so whole videos are assigned to one split. Within that
+constraint, iterative stratification (Sechidis et al., 2011, adapted to groups) keeps every
+class's share in each split close to the split's fraction, so rare classes still reach the
+test set. The test split is made once, before training, and stays locked until the end.
+"""
+from __future__ import annotations
+
 import random
+from collections import Counter
 
 
-def split_by_video(
-    clip_ids: list[str], video_of: dict[str, str], test_size: int, val_fraction: float, seed: int = 0
+def stratified_group_split(
+    clip_labels: dict[str, set[str]],
+    group_of: dict[str, str],
+    fractions: dict[str, float],
+    seed: int = 0,
 ) -> dict[str, list[str]]:
-    """Assign whole videos to train / val / test so no video appears in two splits."""
-    videos = sorted({video_of[c] for c in clip_ids})
-    random.Random(seed).shuffle(videos)
+    """clip_labels: clip id -> set of class names; group_of: clip id -> group (YouTube id).
 
-    clips_per_video: dict[str, list[str]] = {}
-    for c in clip_ids:
-        clips_per_video.setdefault(video_of[c], []).append(c)
+    Returns split name -> sorted clip ids. Every group lands in exactly one split.
+    """
+    if abs(sum(fractions.values()) - 1.0) > 1e-6:
+        raise ValueError(f"fractions must sum to 1, got {fractions}")
+    rng = random.Random(seed)
+    splits = list(fractions)
 
-    test, rest_videos = [], []
-    for v in videos:
-        if len(test) < test_size:
-            test.extend(clips_per_video[v])
-        else:
-            rest_videos.append(v)
+    groups: dict[str, list[str]] = {}
+    for clip in sorted(clip_labels):
+        groups.setdefault(group_of[clip], []).append(clip)
+    group_counts = {g: Counter(l for c in clips for l in clip_labels[c]) for g, clips in groups.items()}
 
-    n_val = int(len(rest_videos) * val_fraction)
-    val = [c for v in rest_videos[:n_val] for c in clips_per_video[v]]
-    train = [c for v in rest_videos[n_val:] for c in clips_per_video[v]]
-    return {"train": train, "val": val, "test": test}
+    total = Counter()
+    for counts in group_counts.values():
+        total.update(counts)
+    n_clips = len(clip_labels)
+    want_label = {s: {l: fractions[s] * n for l, n in total.items()} for s in splits}
+    want_size = {s: fractions[s] * n_clips for s in splits}
+
+    # Index groups by label so we can pick "groups containing the rarest remaining label".
+    by_label: dict[str, list[str]] = {}
+    for g in sorted(groups):
+        for l in group_counts[g]:
+            by_label.setdefault(l, []).append(g)
+    for gs in by_label.values():
+        rng.shuffle(gs)
+    remaining = Counter(total)
+    assigned: dict[str, str] = {}
+
+    def place(g: str, focus: str) -> None:
+        labels = group_counts[g]
+        # The split that most needs the focus label, then the one most below its target size.
+        best = max(splits, key=lambda s: (want_label[s][focus], want_size[s], rng.random()))
+        assigned[g] = best
+        for l, n in labels.items():
+            want_label[best][l] -= n
+            remaining[l] -= n
+        want_size[best] -= len(groups[g])
+
+    while True:
+        live = [l for l, n in remaining.items() if n > 0]
+        if not live:
+            break
+        rarest = min(live, key=lambda l: (remaining[l], l))
+        for g in by_label[rarest]:
+            if g not in assigned:
+                place(g, rarest)
+
+    for g in sorted(groups):  # groups without labels, if any
+        if g not in assigned:
+            best = max(splits, key=lambda s: (want_size[s], rng.random()))
+            assigned[g] = best
+            want_size[best] -= len(groups[g])
+
+    out: dict[str, list[str]] = {s: [] for s in splits}
+    for g, s in assigned.items():
+        out[s].extend(groups[g])
+    return {s: sorted(clips) for s, clips in out.items()}

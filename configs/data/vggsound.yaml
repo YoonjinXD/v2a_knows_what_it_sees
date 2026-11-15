@@ -1,17 +1,20 @@
-# Data paths and split settings (Sections 3, 5, 8 of docs/project_overview.md)
-root: data
-raw_dir: data/raw                 # VGGSound clips (video + audio), ~10 s each
-vggsounder_labels: data/raw/vggsounder/labels.csv   # audible / visible marks per sound
-class_list: data/raw/vggsound_classes.txt           # the 309 class names
-embedding_dir: data/embeddings    # cached PE-AV outputs
-split_dir: data/splits
+# Data paths and split settings (Sections 3, 5, 8 of docs/project_overview.md).
+# Paths are relative to the repo root (on the cluster the repo lives on /scratch, so data/ does too).
+labels_dir: data/raw/vggsounder/labels           # scripts/download_labels.py (VGGSounder v1.0, pinned)
+labels_csv: vggsounder+background-music.csv # all labeled clips; background_music is a per-clip flag
+classes_csv: classes.csv                    # the 309 class names
+parquet_dir: data/raw/vggsounder/parquet         # cluster/01_download.sh (HF 11hu83/vggsound, pinned)
+clips_dir: data/raw/vggsounder/clips             # <clip id>/video.mp4 + audio.wav (cluster/02_prepare_data.sh)
+samples_dir: data/samples                     # ~30 train clips kept on the laptop
+embedding_dir: data/embeddings                # cached frozen PE-AV outputs
+split_dir: data/splits                        # train.txt / val.txt / test.txt, tracked in git
 
 clip_seconds: 10
-video_fps: 30                     # -> 300 frames
+video_fps: 30                     # notes assume 300 frames; check against results/data/media_*.md
 audio_tokens_per_second: 25       # -> 250 audio rows
 
 split:
-  by: video_id                    # never split one video across train/test
+  group_by: youtube_id            # several clips can share one YouTube video
+  stratify: classes               # iterative stratification over the 309 classes
   seed: 0
-  test_size: 1500                 # Test-A/V
-  val_fraction: 0.05
+  fractions: {train: 0.85, val: 0.05, test: 0.10}   # test ≈ 1,500 clips (Test-A/V)
