@@ -1,0 +1,16 @@
+# v1: train the Audio and Video decoders (A and V columns).
+version: v1
+encoder: pe_av
+embed_dim: 1024
+num_classes: 309
+decoder:
+  layers: 2
+  heads: 8
+  dropout: 0.1
+heads: [audible, visible]
+train:
+  batch_size: 64
+  lr: 1.0e-4
+  weight_decay: 0.01
+  epochs: 20
+  loss: bce

@@ -1,0 +1,30 @@
+[project]
+name = "v2a-offscreen"
+version = "0.1.0"
+description = "Finding and removing off-screen sounds in video, to clean training data for video-to-audio (V2A) models."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+    "torchaudio",
+    "pyyaml",
+    "pandas",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "jupyter"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

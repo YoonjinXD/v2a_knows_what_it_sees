@@ -1,0 +1,17 @@
+# Data paths and split settings (Sections 3, 5, 8 of docs/project_overview.md)
+root: data
+raw_dir: data/raw                 # VGGSound clips (video + audio), ~10 s each
+vggsounder_labels: data/raw/vggsounder/labels.csv   # audible / visible marks per sound
+class_list: data/raw/vggsound_classes.txt           # the 309 class names
+embedding_dir: data/embeddings    # cached PE-AV outputs
+split_dir: data/splits
+
+clip_seconds: 10
+video_fps: 30                     # -> 300 frames
+audio_tokens_per_second: 25       # -> 250 audio rows
+
+split:
+  by: video_id                    # never split one video across train/test
+  seed: 0
+  test_size: 1500                 # Test-A/V
+  val_fraction: 0.05

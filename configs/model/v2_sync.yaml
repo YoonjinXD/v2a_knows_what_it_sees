@@ -1,0 +1,22 @@
+# v2: add the Sync decoder (S column), trained on self-made shifted / swapped examples.
+version: v2
+encoder: pe_av
+embed_dim: 1024
+num_classes: 309
+decoder:
+  layers: 2
+  heads: 8
+  dropout: 0.1
+heads: [audible, visible, sync]
+sync_negatives:
+  shift_seconds: [2.0, 5.0]       # min / max audio offset for "shifted" examples
+  p_matching: 0.5
+  p_shifted: 0.25
+  p_swapped: 0.25
+  continuous_classes: data/raw/continuous_classes.txt  # wind, music...: swap only, never shift
+train:
+  batch_size: 64
+  lr: 1.0e-4
+  weight_decay: 0.01
+  epochs: 20
+  loss: bce

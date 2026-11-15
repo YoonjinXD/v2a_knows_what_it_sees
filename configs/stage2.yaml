@@ -1,0 +1,7 @@
+# Stage 2: removal with existing (frozen) tools. Nothing is trained here.
+stem_separator: bandit          # Bandsplit RNN, dialogue / music / effects [10]
+span_detector: pe_a_frame       # PE-A-Frame [4]
+separator: sam_audio            # SAM Audio [9]
+verifier: [sam_audio_judge, flam]
+output_dir: outputs/stage2
+save_removed_stems: true        # stem bank, used later in the research
