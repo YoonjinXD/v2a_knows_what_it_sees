@@ -2,7 +2,7 @@
 
 DL4M final project: **finding and removing off-screen sounds in video** to give video-to-audio (V2A) models cleaner training data.
 
-In VGGSound, about half of the clips contain a sound whose source is not in the picture. Example: a goat bleats on screen while the person behind the camera laughs. A V2A model trained on such clips learns to "hallucinate" laughter for goat videos. This project builds a tool that flags these off-screen sounds and removes them.
+Many VGGSound clips contain a sound whose source is not in the picture. Example: a goat bleats on screen while the person behind the camera laughs. A V2A model trained on such clips learns to "hallucinate" laughter for goat videos. This project builds a tool that flags these off-screen sounds and removes them. In VGGSounder, **56% of clips** have at least one audible-only label ([results/data/labels_summary.md](results/data/labels_summary.md)).
 
 Full design: [docs/project_overview.md](docs/project_overview.md)
 
@@ -13,11 +13,11 @@ Full design: [docs/project_overview.md](docs/project_overview.md)
 | **Stage 1: Find** | Which sounds in this clip are off-screen? | Yes (main work) |
 | **Stage 2: Remove** | Take that sound out of the audio | No (existing tools) |
 
-**Stage 1.** Frozen PE-AV encoders produce video, audio, fused-AV, and class-name embeddings. Three trained class-query decoders then score every one of the 309 VGGSound classes:
+**Stage 1.** Frozen PE-AV encoders produce video, audio, fused-AV, and class-name embeddings. Trained class-query decoders then score every one of the 309 VGGSound classes:
 
 - **A** (audible): can I hear it? Uses audio only.
 - **V** (visible): can I see its source? Uses video only.
-- **S** (in sync): is the visible thing the one making the sound? Uses fused AV.
+- **S** (in sync): is the visible thing the one making the sound? Uses fused AV. *Added in phase 4.*
 
 Decision rule: a class is **off-screen** if A is high and either V or S is low. Clips with any uncertain class are skipped.
 
@@ -25,25 +25,35 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 
 **Stage 2.** Stem separator, then PE-A-Frame (span), then SAM Audio (separate), then verifier.
 
-## Roadmap
+## Workflow
 
-- [ ] **v0**: zero-shot cosine similarity between PE-AV embeddings and class names (no training)
-- [ ] **v1**: train Audio + Video decoders on VGGSounder A/V labels
-- [ ] **v2**: add Sync decoder trained on self-made shifted / swapped examples
-- [ ] Stage 2 removal pipeline
-- [ ] Evaluation: Test-A/V, Test-Sync (hand-labeled), Test-Mix, Test-Listen
+| Phase | What | Status |
+|---|---|---|
+| 1 | Download VGGSounder labels (v1.0) and media | labels: done · media: [cluster steps 1–2](cluster/README.md) |
+| 2 | Check and verify labels and media. All 15k clips live on the GPU server; ~30 train clips live on the laptop | labels: [done](results/data/labels_summary.md) · splits: [done](results/data/splits_summary.md) · samples: [done](results/data/media_samples.md) · full media check: waiting for cluster step 2 |
+| 3 | **Baseline Stage 1 without sync**: v0 zero-shot, then v1 (A + V decoders) with analysis and training exploration | next |
+| 4 | Add the AV fusion encoder + Sync decoder (v2); measure the gain over the baseline | |
+| 5 | Stage 2: removal with frozen tools, plus Test-Mix and Test-Listen | |
+
+**Where things run.** The laptop handles code, label checks, ~30 sample clips, and analysis of pushed results. The NYU Torch cluster holds all media, embeddings and training. Claude has no server access: you run `cluster/<step>.sh`, push the small summaries in `results/`, and Claude reads them ([cluster/README.md](cluster/README.md)).
+
+## Data in one paragraph
+
+VGGSounder v1.0 has **15,069 labeled clips**, 309 classes, and 37,395 (clip, label) rows. Each label is marked **AV** (21,914), **A**-only (14,236), or **V**-only (1,245), and each clip has background-music, voice-over, and static-image flags. Media (10 s each, 16 kHz mono wav, h264 video at mixed fps and resolution) come from HF `11hu83/vggsound`. The split is **by YouTube video** (565 videos hold more than one clip) and stratified over classes: train 12,798 / val 778 / test 1,493, and all 309 classes appear in test. The test split is locked.
 
 ## Repository layout
 
 ```
+cluster/            NYU Torch scripts (setup, DTN download, Slurm jobs), see cluster/README.md
 configs/            YAML configs (data, model v0/v1/v2, decision thresholds, stage 2)
-data/               raw clips, cached embeddings, splits (not tracked; see data/README.md)
+data/               labels, media, embeddings (git-ignored); splits/ and samples/samples.csv tracked
+results/            small summaries, tracked (label check, splits, media checks, later: metrics)
 annotations/        hand labels (Test-Sync)
 docs/               project overview + figures
 notebooks/          exploration
-scripts/            entry points (splits, embedding extraction, train, stage 2)
+scripts/            entry points, see scripts/README.md
 src/v2a_offscreen/
-  data/             class list, VGGSounder answer key, video-level splits, sync examples
+  data/             VGGSounder answer key, stratified video-level splits, sync examples
   encoders/         frozen PE-AV wrapper
   models/           class-query decoder, Stage 1 model (A / V / S)
   training/         BCE loss, training loop
@@ -51,15 +61,16 @@ src/v2a_offscreen/
   stage2/           removal pipeline (frozen tools)
   eval/             metrics, Test-Mix builder
 tests/              unit tests
-outputs/            checkpoints, predictions, cleaned clips (not tracked)
+outputs/            checkpoints, predictions, cleaned clips (git-ignored)
 ```
 
-## Setup
+## Setup (laptop)
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -e ".[dev]"
-pytest
+uv venv --python 3.12 && uv pip install -e ".[dev]"
+.venv/bin/python scripts/download_labels.py      # labels, pinned + checksummed
+.venv/bin/python scripts/download_samples.py     # ~30 train clips -> data/samples/
+.venv/bin/python -m pytest
 ```
 
 ## Key references
