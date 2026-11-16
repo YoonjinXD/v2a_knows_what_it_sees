@@ -82,8 +82,8 @@ The single original label of each clip (from `hf_metadata.csv`), as VGGSounder m
 | ice cracking | 25 |
 | bathroom ventilation fan running | 27 |
 | cell phone buzzing | 27 |
-| otter growling | 28 |
 | firing muskets | 28 |
 | hedge trimmer running | 28 |
+| otter growling | 28 |
 
 Classes with fewer than 20 clips: 2. Full table: `class_stats.csv`.
