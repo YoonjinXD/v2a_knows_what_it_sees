@@ -1,6 +1,8 @@
-# v0: no training. Compare PE-AV video / audio / text embeddings directly.
+# v0: no training (scripts/run_v0.py). For each class prompt c:
+#   A = sigmoid(audio_emb · text_audio(c) * scale + bias)   PE-AV's audio-text match probability
+#   V = sigmoid(video_emb · text_video(c) * scale + bias)   video-text
+# PE-AV is trained with a sigmoid (SigLIP-style) loss, so these are per-pair probabilities, but class names
+# are not the captions it was trained on: calibration is checked on val, and best-F1 thresholds are tuned there.
 version: v0
-encoder: pe_av
-embed_dim: 1024
-score: cosine            # per-class similarity -> A (audio-text) and V (video-text)
-use_sync: false
+embeddings: data/embeddings/pe-av-large
+templates: ["{}", "the sound of {}", "a video of {}"]   # fixed at extraction time (text.npz); also their mean

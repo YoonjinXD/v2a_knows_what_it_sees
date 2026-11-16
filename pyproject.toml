@@ -12,6 +12,10 @@ dependencies = [
     "tqdm",
     "pyarrow",   # reading the HF parquet shards
     "av",        # PyAV: probing / decoding mp4 and wav
+    "transformers>=5.23,<6",   # PE-AV (PeAudioVideoModel)
+    "timm>=1.0.22,<1.0.31",    # PE vision backbone; 1.0.31 adds a rope buffer that breaks PE-AV loading
+    "scikit-learn",
+    "tensorboard",
 ]
 
 [project.optional-dependencies]
