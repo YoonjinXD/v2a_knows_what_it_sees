@@ -79,3 +79,22 @@ def test_wrapper_matches_model_forward():
     np.testing.assert_allclose(ours_v, torch.sigmoid(ref_v.logits_video_text).numpy(), atol=1e-4)
     # the encoders inside the fusion module are the same (tied) ones the sub-models use
     np.testing.assert_allclose(clips["audio_cls"], ref_a.audio_outputs.pooler_output.numpy(), atol=1e-4)
+
+
+def test_padding_is_masked_out():
+    """A short clip padded inside a batch must encode like the same clip on its own, unpadded."""
+    from v2a_offscreen.encoders.pe_av import PEAV
+
+    enc = PEAV.from_model(_tiny_model(), _Tok())
+    rng = np.random.default_rng(1)
+    wav = torch.from_numpy(rng.standard_normal((2, 48000), dtype=np.float32) * 0.1)
+    frames = torch.from_numpy(rng.integers(0, 255, (2, 6, 64, 64, 3), dtype=np.uint8))
+    # clip 1: only 0.6 s of audio (15 tokens) and 4 frames are real. Padding is zeros right after the boundary
+    # (as in the real pipeline: the conv front-end sees a little past it), then scribbled to prove the mask works.
+    wav[1, 28800:] = 0.0
+    wav[1, 28800 + 9600 :] = 5.0
+    frames[1, 4:] = 255
+    batch = enc.encode_clips(wav, frames, torch.tensor([48000, 28800]), torch.tensor([6, 4]))
+    alone = enc.encode_clips(wav[1:, :28800], frames[1:, :4])
+    for k in ["audio_emb", "video_emb", "av_emb"]:
+        np.testing.assert_allclose(batch[k][1], alone[k][0], atol=2e-4, err_msg=k)

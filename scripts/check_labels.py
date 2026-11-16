@@ -141,7 +141,7 @@ def main() -> None:
         *[
             f"| {r.Index} | {r.clips} | {r.a_only} | {r.v_only} | {r.av} | {r.a_only_share:.0%} |"
             for r in per_class[per_class["clips"] >= 50]
-            .sort_values("a_only_share", ascending=False)
+            .sort_values("a_only_share", ascending=False, kind="stable")
             .head(15)
             .itertuples()
         ],
@@ -150,7 +150,7 @@ def main() -> None:
         "",
         "| Class | Clips |",
         "|---|---|",
-        *[f"| {r.Index} | {r.clips} |" for r in per_class.sort_values("clips").head(10).itertuples()],
+        *[f"| {r.Index} | {r.clips} |" for r in per_class.sort_values("clips", kind="stable").head(10).itertuples()],
         "",
         f"Classes with fewer than 20 clips: {int((per_class['clips'] < 20).sum())}. "
         "Full table: `class_stats.csv`.",

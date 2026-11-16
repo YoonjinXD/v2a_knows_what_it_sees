@@ -13,6 +13,8 @@ data/
   embeddings/     cached frozen PE-AV outputs (phase 3)
 ```
 
+**Excluded clips.** `splits/exclude.csv` lists 174 labeled clips whose media can't support their labels: silent audio, or real video/audio shorter than 8 s. The split files are unchanged and loaders drop these clips ([results/data/exclusions.md](../results/data/exclusions.md)).
+
 **The test split is locked.** It was made once, by YouTube video, before any training (`results/data/splits_summary.md` records its sha256). Do not look at its clips or scores until final evaluation, and do not regenerate the split.
 
 The media come from HF `11hu83/vggsound`, the source the `vggsounder` package uses: 15,446 clips with 10 s h264 video at mixed fps and resolution, plus 16 kHz mono wav. 15,069 of these clips have v1.0 labels; the other 377 are not used.

@@ -168,7 +168,7 @@ def main() -> None:
     )
     t0, n_done, failed = time.time(), 0, []
     for rows, wav, frames, real_samples, real_frames, ok in loader:
-        res = enc.encode_clips(wav, frames)
+        res = enc.encode_clips(wav, frames, real_samples, real_frames)
         rows = rows.numpy()
         for k in POOLED:
             arrays[k][rows] = res[k]

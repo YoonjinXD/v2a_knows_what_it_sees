@@ -78,12 +78,12 @@ The single original label of each clip (from `hf_metadata.csv`), as VGGSounder m
 | zebra braying | 17 |
 | strike lighter | 19 |
 | writing on blackboard with chalk | 24 |
-| eagle screaming | 25 |
 | ice cracking | 25 |
+| eagle screaming | 25 |
 | bathroom ventilation fan running | 27 |
 | cell phone buzzing | 27 |
 | firing muskets | 28 |
-| hedge trimmer running | 28 |
 | otter growling | 28 |
+| hedge trimmer running | 28 |
 
 Classes with fewer than 20 clips: 2. Full table: `class_stats.csv`.
