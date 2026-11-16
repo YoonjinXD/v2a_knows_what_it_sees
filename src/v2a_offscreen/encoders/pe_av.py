@@ -1,29 +1,108 @@
-"""Frozen PE-AV encoders from Meta [4] (Section 4, Step 2).
+"""Frozen PE-AV encoders from Meta [4] (Section 4, Step 2), through HF transformers (>= 5.23).
 
-  video  (300 frames)  -> (300, 1024)
-  audio  (10 s wave)   -> (250, 1024)
-  text   (309 names)   -> (309, 1024), computed once and cached
-  AV fusion            -> (250, 1024)
+One forward pass of the audio-video encoder gives everything Stage 1 needs, per clip:
 
-All weights stay frozen. Run once over the dataset and cache to data/embeddings/
-so training only touches the small decoders.
+    audio_tokens  (250, H)   audio encoder output, 25 per second        -> Audio decoder (A)
+    video_tokens  (300, H)   video encoder output, one per frame at 30 fps -> Video decoder (V)
+    audio_emb     (1024,)    pooled audio, in the audio-text space       -> v0 zero-shot A
+    video_emb     (1024,)    pooled video, in the video-text space       -> v0 zero-shot V
+    av_emb        (1024,)    pooled fused audio-video                    -> analysis (and phase 4)
+    *_cls                    the pooled [CLS] states before the heads
+
+H = 1792 for pe-av-large, 768 for pe-av-small. The text tower (ModernBERT) gives each class prompt a
+[CLS] state and three projections: text_audio (pairs with audio_emb), text_video (pairs with video_emb)
+and text_av (pairs with av_emb). PE-AV is trained with a sigmoid loss, so
+sigmoid(emb · text * scale + bias) is a per-pair match probability; `logit_params()` returns the scales.
+
+The fused AV token sequence is not cached: in phase 4 the frozen fusion module is re-run on cached audio
+and video tokens, because the sync training data shifts and swaps the audio.
 """
+from __future__ import annotations
+
+from contextlib import nullcontext
+
+import numpy as np
 import torch
 
+from v2a_offscreen.data.media import normalize_frames
 
-class PEAVEncoder(torch.nn.Module):
-    def __init__(self, checkpoint: str):
-        super().__init__()
-        raise NotImplementedError("TODO: load PE-AV checkpoint and freeze all parameters")
 
-    @torch.no_grad()
-    def encode_video(self, frames: torch.Tensor) -> torch.Tensor: ...
+class PEAV:
+    def __init__(self, name_or_path: str = "facebook/pe-av-large", device: str | None = None, amp: bool = True):
+        from transformers import AutoTokenizer, PeAudioVideoModel
 
-    @torch.no_grad()
-    def encode_audio(self, waveform: torch.Tensor) -> torch.Tensor: ...
+        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+        self.model = PeAudioVideoModel.from_pretrained(name_or_path).eval().to(self.device)
+        self.model.requires_grad_(False)
+        self.tokenizer = AutoTokenizer.from_pretrained(name_or_path)
+        self.amp = amp and self.device.type == "cuda"
 
-    @torch.no_grad()
-    def encode_text(self, class_names: list[str]) -> torch.Tensor: ...
+    @classmethod
+    def from_model(cls, model, tokenizer, device: str = "cpu") -> PEAV:
+        """Wrap an already-built model (used by the tests with a tiny random model)."""
+        self = cls.__new__(cls)
+        self.device = torch.device(device)
+        self.model = model.eval().to(self.device)
+        self.tokenizer = tokenizer
+        self.amp = False
+        return self
 
-    @torch.no_grad()
-    def fuse(self, video_rows: torch.Tensor, audio_rows: torch.Tensor) -> torch.Tensor: ...
+    def _autocast(self):
+        return torch.autocast("cuda", dtype=torch.bfloat16) if self.amp else nullcontext()
+
+    @torch.inference_mode()
+    def encode_clips(self, wav: torch.Tensor, frames: torch.Tensor) -> dict[str, np.ndarray]:
+        """wav: float (B, samples) at 48 kHz; frames: uint8 (B, T, H, W, 3). Returns float32 numpy arrays."""
+        m = self.model
+        x_audio = wav.to(self.device, torch.float32)[:, None, :]
+        x_video = normalize_frames(frames.to(self.device))
+        with self._autocast():
+            av_out = m.audio_video_encoder(input_values=x_audio, pixel_values_videos=x_video)
+            a, v = av_out.audio_model_output, av_out.video_model_output
+            out = {
+                "audio_tokens": a.last_hidden_state,
+                "video_tokens": v.last_hidden_state,
+                "audio_cls": a.pooler_output,
+                "video_cls": v.pooler_output,
+                "av_cls": av_out.pooler_output,
+                "audio_emb": m.audio_model.audio_head(a.pooler_output),
+                "video_emb": m.video_model.video_head(v.pooler_output),
+                "av_emb": m.audio_video_head(av_out.pooler_output),
+            }
+        return {k: t.float().cpu().numpy() for k, t in out.items()}
+
+    @torch.inference_mode()
+    def encode_text(self, texts: list[str], batch_size: int = 64) -> dict[str, np.ndarray]:
+        m = self.model
+        parts: dict[str, list[np.ndarray]] = {"text_cls": [], "text_audio": [], "text_video": [], "text_av": []}
+        for i in range(0, len(texts), batch_size):
+            tok = self.tokenizer(texts[i : i + batch_size], padding=True, return_tensors="pt").to(self.device)
+            with self._autocast():
+                out = m.text_model(**tok, output_hidden_states=True, return_dict=True)
+                cls = out.hidden_states[-1][:, 0]  # same state the PE heads read
+                batch = {
+                    "text_cls": cls,
+                    "text_audio": m.audio_model.text_audio_head(cls),
+                    "text_video": m.video_model.text_video_head(cls),
+                    "text_av": m.text_audio_video_head(cls),
+                }
+            for k, t in batch.items():
+                parts[k].append(t.float().cpu().numpy())
+        return {k: np.concatenate(v) for k, v in parts.items()}
+
+    def logit_params(self) -> dict[str, float]:
+        m = self.model
+        return {
+            "audio_text_scale": m.audio_model.text_audio_logit_scale.item(),
+            "audio_text_bias": m.audio_model.text_audio_logit_bias.item(),
+            "video_text_scale": m.video_model.text_video_logit_scale.item(),
+            "video_text_bias": m.video_model.text_video_logit_bias.item(),
+            "av_text_scale": m.text_audio_video_logit_scale.item(),
+            "av_text_bias": m.text_audio_video_logit_bias.item(),
+        }
+
+
+def match_probability(emb: np.ndarray, text: np.ndarray, scale: float, bias: float) -> np.ndarray:
+    """(N, D) clip embeddings x (C, D) text embeddings -> (N, C) sigmoid match probabilities."""
+    logits = emb.astype(np.float64) @ text.astype(np.float64).T * scale + bias
+    return 1.0 / (1.0 + np.exp(-logits))

@@ -1,16 +1,25 @@
-# v1: train the Audio and Video decoders (A and V columns).
+# v1 baseline (phase 3): Audio and Video decoders only (A and V columns). No sync until phase 4.
+# Override any key from the command line: python scripts/train.py --name x train.lr=1e-4 model.layers=4
 version: v1
-encoder: pe_av
-embed_dim: 1024
-num_classes: 309
-decoder:
+embeddings: data/embeddings/pe-av-large
+queries: head        # head: text_audio for A and text_video for V; cls: raw text [CLS] for both
+template: mean       # prompt template index into text.npz, or mean
+pool: {audio: 1, video: 1}   # average every k tokens in time (1 = keep 25 Hz audio, 30 fps video)
+
+model:
+  kind: decoder      # decoder (class-query transformer) | linear (mean-pool + linear, a lower bound)
+  d_model: 512
   layers: 2
   heads: 8
   dropout: 0.1
-heads: [audible, visible]
+
 train:
+  epochs: 30
   batch_size: 64
-  lr: 1.0e-4
-  weight_decay: 0.01
-  epochs: 20
-  loss: bce
+  lr: 5.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 1
+  grad_clip: 1.0
+  seed: 0
+
+select_metric: offscreen_ap   # val metric for picking the best epoch

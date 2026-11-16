@@ -31,7 +31,7 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 |---|---|---|
 | 1 | Download VGGSounder labels (v1.0) and media | labels: done · media: [cluster steps 1–2](cluster/README.md) |
 | 2 | Check and verify labels and media. All 15k clips live on the GPU server; ~30 train clips live on the laptop | labels: [done](results/data/labels_summary.md) · splits: [done](results/data/splits_summary.md) · samples: [done](results/data/media_samples.md) · full media check: waiting for cluster step 2 |
-| 3 | **Baseline Stage 1 without sync**: v0 zero-shot, then v1 (A + V decoders) with analysis and training exploration | next |
+| 3 | **Baseline Stage 1 without sync**: v0 zero-shot, then v1 (A + V decoders) with analysis and training exploration | code ready, tested locally with a tiny random PE-AV · waiting for [cluster steps 3–6](cluster/README.md) |
 | 4 | Add the AV fusion encoder + Sync decoder (v2); measure the gain over the baseline | |
 | 5 | Stage 2: removal with frozen tools, plus Test-Mix and Test-Listen | |
 
