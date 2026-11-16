@@ -30,7 +30,7 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 | Phase | What | Status |
 |---|---|---|
 | 1 | Download VGGSounder labels (v1.0) and media | labels: done · media: [cluster steps 1–2](cluster/README.md) |
-| 2 | Check and verify labels and media. All 15k clips live on the GPU server; ~30 train clips live on the laptop | labels: [done](results/data/labels_summary.md) · splits: [done](results/data/splits_summary.md) · samples: [done](results/data/media_samples.md) · full media check: waiting for cluster step 2 |
+| 2 | Check and verify labels and media. All 15k clips live on the GPU server; ~30 train clips live on the laptop | done: [labels](results/data/labels_summary.md) · [splits](results/data/splits_summary.md) · [samples](results/data/media_samples.md) · [all media](results/data/media_all.md) · [exclusions](results/data/exclusions.md) |
 | 3 | **Baseline Stage 1 without sync**: v0 zero-shot, then v1 (A + V decoders) with analysis and training exploration | code ready, tested locally with a tiny random PE-AV · waiting for [cluster steps 3–6](cluster/README.md) |
 | 4 | Add the AV fusion encoder + Sync decoder (v2); measure the gain over the baseline | |
 | 5 | Stage 2: removal with frozen tools, plus Test-Mix and Test-Listen | |
@@ -39,7 +39,7 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 
 ## Data in one paragraph
 
-VGGSounder v1.0 has **15,069 labeled clips**, 309 classes, and 37,395 (clip, label) rows. Each label is marked **AV** (21,914), **A**-only (14,236), or **V**-only (1,245), and each clip has background-music, voice-over, and static-image flags. Media (10 s each, 16 kHz mono wav, h264 video at mixed fps and resolution) come from HF `11hu83/vggsound`. The split is **by YouTube video** (565 videos hold more than one clip) and stratified over classes: train 12,798 / val 778 / test 1,493, and all 309 classes appear in test. The test split is locked.
+VGGSounder v1.0 has **15,069 labeled clips**, 309 classes, and 37,395 (clip, label) rows. Each label is marked **AV** (21,914), **A**-only (14,236), or **V**-only (1,245), and each clip has background-music, voice-over, and static-image flags. Media (10 s each, 16 kHz mono wav, h264 video at mixed fps and resolution) come from HF `11hu83/vggsound`. The split is **by YouTube video** (565 videos hold more than one clip) and stratified over classes: train 12,798 / val 778 / test 1,493, and all 309 classes appear in test. The test split is locked. The server media check ([results/data/media_all.md](results/data/media_all.md)) found 174 labeled clips with silent audio or less than 8 s of media. They are excluded at load time ([results/data/exclusions.md](results/data/exclusions.md)); shorter clips that remain are padded and masked.
 
 ## Repository layout
 

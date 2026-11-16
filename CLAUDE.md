@@ -19,7 +19,7 @@ Current status is in the README's Workflow table. Keep it up to date.
 ## Hard rules
 
 1. **The test split is locked** (`data/splits/test.txt`, sha256 in `results/data/splits_summary.md`). Never regenerate it. Never look at test clips, and never report test scores during development. Model selection uses val only.
-2. **Splits group by YouTube id** (first 11 chars of the clip id), never by clip id.
+2. **Splits group by YouTube id** (first 11 chars of the clip id), never by clip id. 174 labeled clips with unusable media (silent audio, or shorter than 8 s) are listed in `data/splits/exclude.csv` and dropped at load time by `split_ids`. The rule was fixed from the media check alone; never extend it based on model outputs.
 3. **Claude has no server access.** Cluster work is a `cluster/<step>.sh` the user runs, which leaves small summaries in `results/` for the user to push. Big files (media, embeddings, checkpoints, logs) never go into git. See [cluster/README.md](cluster/README.md).
 4. **Large downloads run on the data transfer node** (`dtn.torch.hpc.nyu.edu`), not the login node. Compute jobs go through Slurm and never pass `--partition`.
 5. **Data sources are pinned** (VGGSounder commit, HF revision, sha256 manifests). If one changes, update the pin and the checksum together.

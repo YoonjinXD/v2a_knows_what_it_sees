@@ -38,8 +38,15 @@ class Stage1Model(nn.Module):
         else:
             raise ValueError(f"unknown model kind {kind!r}")
 
-    def forward(self, audio_tokens: torch.Tensor, video_tokens: torch.Tensor) -> dict[str, torch.Tensor]:
+    def forward(
+        self,
+        audio_tokens: torch.Tensor,
+        video_tokens: torch.Tensor,
+        audio_pad: torch.Tensor | None = None,
+        video_pad: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Tokens (B, T, H); *_pad (B, T) True where the clip was padded (short clips)."""
         return {
-            "audible": self.audio_decoder(self.q_audio, audio_tokens),
-            "visible": self.video_decoder(self.q_video, video_tokens),
+            "audible": self.audio_decoder(self.q_audio, audio_tokens, audio_pad),
+            "visible": self.video_decoder(self.q_video, video_tokens, video_pad),
         }

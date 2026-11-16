@@ -51,13 +51,33 @@ class PEAV:
         return torch.autocast("cuda", dtype=torch.bfloat16) if self.amp else nullcontext()
 
     @torch.inference_mode()
-    def encode_clips(self, wav: torch.Tensor, frames: torch.Tensor) -> dict[str, np.ndarray]:
-        """wav: float (B, samples) at 48 kHz; frames: uint8 (B, T, H, W, 3). Returns float32 numpy arrays."""
+    def encode_clips(
+        self,
+        wav: torch.Tensor,
+        frames: torch.Tensor,
+        real_samples: torch.Tensor | None = None,
+        real_frames: torch.Tensor | None = None,
+    ) -> dict[str, np.ndarray]:
+        """wav: float (B, samples) at 48 kHz; frames: uint8 (B, T, H, W, 3). Returns float32 numpy arrays.
+
+        real_samples / real_frames (B,) mark how much of each clip is real; the rest is padding and is masked
+        out of the encoders' attention (outputs at padded positions are meaningless; lengths are stored).
+        """
         m = self.model
         x_audio = wav.to(self.device, torch.float32)[:, None, :]
         x_video = normalize_frames(frames.to(self.device))
+        audio_mask = video_mask = None
+        if real_samples is not None and bool((real_samples < wav.shape[1]).any()):
+            n = real_samples.clamp(min=1920).to(self.device)  # at least one audio token
+            audio_mask = (torch.arange(wav.shape[1], device=self.device)[None] < n[:, None]).long()
+        if real_frames is not None and bool((real_frames < frames.shape[1]).any()):
+            n = real_frames.clamp(min=1).to(self.device)
+            video_mask = (torch.arange(frames.shape[1], device=self.device)[None] < n[:, None]).long()
         with self._autocast():
-            av_out = m.audio_video_encoder(input_values=x_audio, pixel_values_videos=x_video)
+            av_out = m.audio_video_encoder(
+                input_values=x_audio, pixel_values_videos=x_video, padding_mask=audio_mask,
+                padding_mask_videos=video_mask,
+            )
             a, v = av_out.audio_model_output, av_out.video_model_output
             out = {
                 "audio_tokens": a.last_hidden_state,

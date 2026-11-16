@@ -8,6 +8,7 @@ clips_dir: data/raw/vggsounder/clips             # <clip id>/video.mp4 + audio.w
 samples_dir: data/samples                     # ~30 train clips kept on the laptop
 embedding_dir: data/embeddings                # cached frozen PE-AV outputs
 split_dir: data/splits                        # train.txt / val.txt / test.txt, tracked in git
+exclude: data/splits/exclude.csv               # clips dropped for media problems (scripts/make_exclusions.py)
 
 clip_seconds: 10
 video_fps: 30                     # notes assume 300 frames; check against results/data/media_*.md

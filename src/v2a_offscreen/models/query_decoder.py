@@ -41,10 +41,11 @@ class QueryDecoder(nn.Module):
         self.class_bias = nn.Parameter(torch.zeros(num_classes))
         self.scale = 1.0 / math.sqrt(d_model)
 
-    def forward(self, queries: torch.Tensor, memory: torch.Tensor) -> torch.Tensor:
-        """queries: (C, Dq) class prompts; memory: (B, T, Dm) evidence tokens -> logits (B, C)."""
+    def forward(self, queries: torch.Tensor, memory: torch.Tensor, pad: torch.Tensor | None = None) -> torch.Tensor:
+        """queries: (C, Dq) class prompts; memory: (B, T, Dm) evidence tokens; pad: (B, T) True = padding.
+        Returns logits (B, C)."""
         q = self.q_proj(queries).unsqueeze(0).expand(memory.size(0), -1, -1)
-        h = self.decoder(tgt=q, memory=self.m_proj(memory))                  # (B, C, d_model)
+        h = self.decoder(tgt=q, memory=self.m_proj(memory), memory_key_padding_mask=pad)  # (B, C, d_model)
         w = self.class_weight(queries) + self.class_offset                   # (C, d_model)
         return (h * w).sum(-1) * self.scale + self.class_bias
 
@@ -56,5 +57,8 @@ class PooledLinear(nn.Module):
         super().__init__()
         self.net = nn.Sequential(nn.LayerNorm(d_memory), nn.Dropout(dropout), nn.Linear(d_memory, num_classes))
 
-    def forward(self, queries: torch.Tensor, memory: torch.Tensor) -> torch.Tensor:
-        return self.net(memory.mean(dim=1))
+    def forward(self, queries: torch.Tensor, memory: torch.Tensor, pad: torch.Tensor | None = None) -> torch.Tensor:
+        if pad is None:
+            return self.net(memory.mean(dim=1))
+        keep = (~pad).unsqueeze(-1).to(memory.dtype)
+        return self.net((memory * keep).sum(dim=1) / keep.sum(dim=1).clamp(min=1))

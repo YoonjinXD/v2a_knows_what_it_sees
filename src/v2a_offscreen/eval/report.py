@@ -35,7 +35,13 @@ class AnswerKey:
 
 
 def split_ids(cfg: dict, split: str) -> list[str]:
-    return Path(cfg["split_dir"], f"{split}.txt").read_text().split()
+    """Clip ids of a split, minus the clips excluded for media problems (data/splits/exclude.csv)."""
+    ids = Path(cfg["split_dir"], f"{split}.txt").read_text().split()
+    exclude = Path(cfg.get("exclude", ""))
+    if cfg.get("exclude") and exclude.exists():
+        drop = set(pd.read_csv(exclude)["video_id"])
+        ids = [c for c in ids if c not in drop]
+    return ids
 
 
 def per_class_table(classes: list[str], prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray) -> pd.DataFrame:

@@ -40,6 +40,21 @@ def load_tokens(store: EmbeddingStore, clips: list[str], key: str, pool: int, ch
     return torch.from_numpy(out)
 
 
+def load_lengths(store: EmbeddingStore, clips: list[str], pool: dict, t_audio: int, t_video: int):
+    """Real (unpadded) token counts per clip after temporal pooling: two LongTensors (N,)."""
+    lengths = store.get("lengths", clips).astype(np.int64)
+    la = np.clip(np.ceil(lengths[:, 0] / pool["audio"]), 1, t_audio)
+    lv = np.clip(np.ceil(lengths[:, 1] / pool["video"]), 1, t_video)
+    return torch.from_numpy(la.astype(np.int64)), torch.from_numpy(lv.astype(np.int64))
+
+
+def pad_mask(lengths: torch.Tensor, t: int, device) -> torch.Tensor | None:
+    """(B,) real lengths -> (B, t) True where padded, or None when nothing in the batch is padded."""
+    if bool((lengths >= t).all()):
+        return None
+    return torch.arange(t, device=device)[None] >= lengths.to(device)[:, None]
+
+
 def text_queries(store: EmbeddingStore, cfg: dict) -> tuple[torch.Tensor, torch.Tensor]:
     text = store.text()
     pick = (lambda a: a.mean(0)) if cfg["template"] == "mean" else (lambda a: a[int(cfg["template"])])
@@ -53,12 +68,16 @@ def text_queries(store: EmbeddingStore, cfg: dict) -> tuple[torch.Tensor, torch.
 
 
 @torch.no_grad()
-def predict(model, audio, video, device, batch_size=256, amp=False) -> tuple[np.ndarray, np.ndarray]:
+def predict(model, split: dict, device, batch_size=256, amp=False) -> tuple[np.ndarray, np.ndarray]:
     model.eval()
     pa, pv = [], []
+    audio, video = split["audio"], split["video"]
     for i in range(0, len(audio), batch_size):
+        sl = slice(i, i + batch_size)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-            out = model(audio[i : i + batch_size].to(device).float(), video[i : i + batch_size].to(device).float())
+            out = model(audio[sl].to(device).float(), video[sl].to(device).float(),
+                        pad_mask(split["audio_len"][sl], audio.shape[1], device),
+                        pad_mask(split["video_len"][sl], video.shape[1], device))
         pa.append(torch.sigmoid(out["audible"].float()).cpu().numpy())
         pv.append(torch.sigmoid(out["visible"].float()).cpu().numpy())
     return np.concatenate(pa), np.concatenate(pv)
@@ -86,6 +105,8 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             "video": load_tokens(store, clips, "video_tokens", cfg["pool"]["video"]),
             "targets": torch.from_numpy(key.targets(clips)),
         }
+        data[s]["audio_len"], data[s]["video_len"] = load_lengths(
+            store, clips, cfg["pool"], data[s]["audio"].shape[1], data[s]["video"].shape[1])
     val_targets = data["val"]["targets"].numpy()
     val_slices = key.slices(splits["val"])
     log(f"loaded tokens in {time.time() - t_start:.0f}s: audio {tuple(data['train']['audio'].shape)}, "
@@ -133,8 +154,10 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             a = data["train"]["audio"][idx].to(device, non_blocking=True).float()
             v = data["train"]["video"][idx].to(device, non_blocking=True).float()
             y = data["train"]["targets"][idx].to(device)
+            a_pad = pad_mask(data["train"]["audio_len"][idx], a.shape[1], device)
+            v_pad = pad_mask(data["train"]["video_len"][idx], v.shape[1], device)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-                logits = model(a, v)
+                logits = model(a, v, a_pad, v_pad)
             loss = stage1_loss({k: t.float() for k, t in logits.items()},
                                {"audible": y[..., 0], "visible": y[..., 1]})
             opt.zero_grad(set_to_none=True)
@@ -145,7 +168,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             step += 1
             losses.append(loss.item())
 
-        prob_a, prob_v = predict(model, data["val"]["audio"], data["val"]["video"], device, amp=amp)
+        prob_a, prob_v = predict(model, data["val"], device, amp=amp)
         m = stage1_metrics(prob_a, prob_v, val_targets, val_slices)
         m.update(epoch=epoch, train_loss=float(np.mean(losses)), lr=sched.get_last_lr()[0],
                  epoch_seconds=time.time() - t0)
