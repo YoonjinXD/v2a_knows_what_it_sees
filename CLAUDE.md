@@ -40,6 +40,7 @@ Current status is in the README's Workflow table. Keep it up to date.
 
 ## Environment
 
-- Laptop: `.venv/` (uv, Python 3.12), Apple Silicon. Run scripts from the repo root with `.venv/bin/python`.
+- Laptop: `.venv/` (uv, Python 3.12), Apple M4 with 24 GB. Run scripts from the repo root with `.venv/bin/python`. It holds the **val split only** (765 clips in `data/raw/vggsounder/clips/`, from `scripts/download_split.py`; never test) and, once downloaded, `data/models/pe-av-large` (`scripts/download_model.py`).
+- Sanity checks happen **by eye in local notebooks** (`notebooks/`) on random val clips, not in repeated cluster smoke jobs (user preference). PE-AV on the Mac runs in float16 with `vision_chunk=16`.
 - Cluster: NYU Torch, conda env `/scratch/$USER/envs/v2a_offscreen`, repo at `/scratch/$USER/projects/v2a_knows_what_it_sees`. The user's sister project `~/Desktop/nextlat_music` uses the same cluster conventions.
 - Git identity for this repo: `YoonjinXD <45695271+YoonjinXD@users.noreply.github.com>` (repo-local config).

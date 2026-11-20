@@ -7,10 +7,13 @@ data/
   raw/vggsounder/
     labels/       VGGSounder v1.0 labels + HF media index (scripts/download_labels.py)
     parquet/      31 HF shards, 31 GB, cluster only (cluster/01_download.sh)
-    clips/        <clip id>/video.mp4 + audio.wav, cluster only (cluster/02_prepare_data.sh)
+    clips/        <clip id>/video.mp4 + audio.wav: all 15,446 on the cluster (cluster/02_prepare_data.sh);
+                  the val split only on the laptop (scripts/download_split.py --split val, 765 clips, 1.4 GB)
   samples/        ~30 TRAIN clips for the laptop, same layout as clips/ (scripts/download_samples.py)
   splits/         train.txt / val.txt / test.txt, one clip id per line (scripts/make_splits.py), tracked
-  embeddings/     cached frozen PE-AV outputs (phase 3)
+  embeddings/     cached frozen PE-AV outputs (phase 3, cluster; ~2 MB per clip, ~30 GB in all)
+  models/         frozen encoder weights (pe-av-large, 8.9 GB; scripts/download_model.py)
+  cache/          the notebooks' per-clip encodings (laptop)
 ```
 
 **Excluded clips.** `splits/exclude.csv` lists 174 labeled clips whose media can't support their labels: silent audio, or real video/audio shorter than 8 s. The split files are unchanged and loaders drop these clips ([results/data/exclusions.md](../results/data/exclusions.md)).

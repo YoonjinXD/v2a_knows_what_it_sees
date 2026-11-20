@@ -48,7 +48,7 @@ Notes:
 
 Phase 3 notes:
 
-- **4a before 4b.** The smoke job checks the real weights end to end on 160 clips: extraction speed, a zero-shot top-1 sanity check against the PE-AV paper (~47% on VGGSound), and 3 epochs of v1 training. If the top-1 accuracy is far below that, preprocessing is broken; don't launch 4b.
+- **Sanity checks happen on the laptop**, in `notebooks/01_explore_v0.ipynb` on random val clips (the laptop holds the val split). 4a is optional: run it once only if you want the GPU extraction speed before launching 4b. It checks real weights end to end on 160 clips and reports clips/s, v0 top-1 against the PE-AV paper (~47% on VGGSound) and 3 epochs of v1.
 - **4b is resumable.** Each shard records finished clips. If a task times out or is preempted, run the same command again and it continues where it stopped. The check job writes counts, NaN checks and speed to `results/embeddings/pe-av-large.md`.
 - **Step 6** runs only the A + V baseline (no sync) and picks the best epoch on val. The test split is never used. Name each run and pass overrides for exploration, e.g. `model.kind=linear`, `train.lr=1e-4`, `pool.video=6`, `queries=cls`.
 

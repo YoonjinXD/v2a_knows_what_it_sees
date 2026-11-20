@@ -8,6 +8,8 @@ Run from the repo root, with the package installed (`uv pip install -e ".[dev]"`
 | `check_labels.py` | Label checks and statistics → `results/data/labels_summary.md`, `class_stats.csv` | both | done |
 | `make_splits.py` | Train / val / test by YouTube video, stratified over classes → `data/splits/` (run **once**; locked) | laptop | done |
 | `download_samples.py` | ~30 **train** clips → `data/samples/` + `samples.csv` | laptop | done |
+| `download_split.py --split val` | All usable clips of one split (never test) → `data/raw/vggsounder/clips/` | laptop | done (val, 765 clips) |
+| `download_model.py` | PE-AV large weights, pinned and sha256-checked → `data/models/pe-av-large/` (8.9 GB) | laptop | ready |
 | `extract_parquet.py` | HF parquet shards → `data/raw/vggsounder/clips/<clip>/{video.mp4,audio.wav}` | cluster step 2 | ready |
 | `verify_media.py` | Probe clips (length, fps, resolution, sample rate, silence) → `results/data/media_<name>.md` | both | done for samples |
 | `extract_embeddings.py` | Frozen PE-AV over clips → `data/embeddings/<model>/` (audio 250×H, video 300×H tokens + pooled embeddings + class-prompt text embeddings); sharded, resumable | cluster step 4 | ready |

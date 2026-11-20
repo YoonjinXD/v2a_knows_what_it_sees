@@ -98,3 +98,16 @@ def test_padding_is_masked_out():
     alone = enc.encode_clips(wav[1:, :28800], frames[1:, :4])
     for k in ["audio_emb", "video_emb", "av_emb"]:
         np.testing.assert_allclose(batch[k][1], alone[k][0], atol=2e-4, err_msg=k)
+
+
+def test_chunked_vision_matches_unchunked():
+    """Feeding the vision backbone a few frames at a time (for the Mac) must not change any output."""
+    from v2a_offscreen.encoders.pe_av import PEAV
+
+    rng = np.random.default_rng(2)
+    wav = torch.from_numpy(rng.standard_normal((2, 48000), dtype=np.float32) * 0.1)
+    frames = torch.from_numpy(rng.integers(0, 255, (2, 6, 64, 64, 3), dtype=np.uint8))
+    full = PEAV.from_model(_tiny_model(), _Tok()).encode_clips(wav, frames)
+    chunked = PEAV.from_model(_tiny_model(), _Tok(), vision_chunk=4).encode_clips(wav, frames)
+    for k in full:
+        np.testing.assert_allclose(chunked[k], full[k], atol=1e-5, err_msg=k)
