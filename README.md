@@ -35,7 +35,7 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 | 4 | Add the AV fusion encoder + Sync decoder (v2); measure the gain over the baseline | |
 | 5 | Stage 2: removal with frozen tools, plus Test-Mix and Test-Listen | |
 
-**Where things run.** The laptop handles code, label checks, ~30 sample clips, and analysis of pushed results. The GPU cluster holds all media, embeddings and training. Claude has no server access: you run `cluster/<step>.sh`, push the small summaries in `results/`, and Claude reads them ([cluster/README.md](cluster/README.md)).
+**Where things run.** The laptop holds the **val split** (765 clips, 1.4 GB) and the PE-AV weights, and is where results get checked by eye in notebooks ([notebooks/01_explore_v0.ipynb](notebooks/01_explore_v0.ipynb): random val clips → what the encoder sees → zero-shot A/V against the answer key). The GPU cluster holds all 15k clips (31 GB), the cached embeddings (~30 GB) and the training runs. Claude has no server access: you run `cluster/<step>.sh`, push the small summaries in `results/`, and Claude reads them ([cluster/README.md](cluster/README.md)). The test split never leaves the cluster and isn't opened until the final evaluation.
 
 ## Data in one paragraph
 

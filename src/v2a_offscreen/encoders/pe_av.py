@@ -20,32 +20,76 @@ and video tokens, because the sync training data shifts and swaps the audio.
 from __future__ import annotations
 
 from contextlib import nullcontext
+from types import SimpleNamespace
 
 import numpy as np
 import torch
+from torch import nn
 
 from v2a_offscreen.data.media import normalize_frames
 
 
+class _ChunkedVision(nn.Module):
+    """Run the per-frame vision backbone a few frames at a time (same result, far less memory)."""
+
+    def __init__(self, inner: nn.Module, chunk: int):
+        super().__init__()
+        self.inner, self.chunk = inner, chunk
+
+    def forward(self, pixel_values: torch.Tensor, **kwargs):
+        parts = [self.inner(pixel_values[i : i + self.chunk], **kwargs).logits
+                 for i in range(0, len(pixel_values), self.chunk)]
+        return SimpleNamespace(logits=torch.cat(parts))
+
+
+def best_device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
 class PEAV:
-    def __init__(self, name_or_path: str = "facebook/pe-av-large", device: str | None = None, amp: bool = True):
+    """dtype: weight/input precision (float32 on the cluster, with bf16 autocast; float16 is much faster on a Mac).
+    vision_chunk: frames per vision-backbone call (None = all at once; ~16 keeps a Mac out of swap)."""
+
+    def __init__(
+        self,
+        name_or_path: str = "facebook/pe-av-large",
+        device: str | None = None,
+        amp: bool = True,
+        dtype: torch.dtype = torch.float32,
+        vision_chunk: int | None = None,
+    ):
         from transformers import AutoTokenizer, PeAudioVideoModel
 
-        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-        self.model = PeAudioVideoModel.from_pretrained(name_or_path).eval().to(self.device)
+        self.device = torch.device(device) if device else best_device()
+        self.model = PeAudioVideoModel.from_pretrained(name_or_path, dtype=dtype).eval().to(self.device)
         self.model.requires_grad_(False)
         self.tokenizer = AutoTokenizer.from_pretrained(name_or_path)
-        self.amp = amp and self.device.type == "cuda"
+        self.amp = amp and self.device.type == "cuda" and dtype == torch.float32
+        self.dtype = dtype
+        if vision_chunk:
+            self._chunk_vision(vision_chunk)
 
     @classmethod
-    def from_model(cls, model, tokenizer, device: str = "cpu") -> PEAV:
+    def from_model(cls, model, tokenizer, device: str = "cpu", dtype=torch.float32, vision_chunk=None) -> PEAV:
         """Wrap an already-built model (used by the tests with a tiny random model)."""
         self = cls.__new__(cls)
         self.device = torch.device(device)
-        self.model = model.eval().to(self.device)
+        self.model = model.eval().to(self.device, dtype)
         self.tokenizer = tokenizer
         self.amp = False
+        self.dtype = dtype
+        if vision_chunk:
+            self._chunk_vision(vision_chunk)
         return self
+
+    def _chunk_vision(self, chunk: int) -> None:
+        emb = self.model.audio_video_encoder.embedder.video_encoder.embedder
+        if not isinstance(emb.vision_model, _ChunkedVision):
+            emb.vision_model = _ChunkedVision(emb.vision_model, chunk)
 
     def _autocast(self):
         return torch.autocast("cuda", dtype=torch.bfloat16) if self.amp else nullcontext()
@@ -64,8 +108,8 @@ class PEAV:
         out of the encoders' attention (outputs at padded positions are meaningless; lengths are stored).
         """
         m = self.model
-        x_audio = wav.to(self.device, torch.float32)[:, None, :]
-        x_video = normalize_frames(frames.to(self.device))
+        x_audio = wav.to(self.device, self.dtype)[:, None, :]
+        x_video = normalize_frames(frames.to(self.device)).to(self.dtype)
         audio_mask = video_mask = None
         if real_samples is not None and bool((real_samples < wav.shape[1]).any()):
             n = real_samples.clamp(min=1920).to(self.device)  # at least one audio token
