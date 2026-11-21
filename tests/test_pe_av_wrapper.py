@@ -111,3 +111,22 @@ def test_chunked_vision_matches_unchunked():
     chunked = PEAV.from_model(_tiny_model(), _Tok(), vision_chunk=4).encode_clips(wav, frames)
     for k in full:
         np.testing.assert_allclose(chunked[k], full[k], atol=1e-5, err_msg=k)
+
+
+def test_load_config_restores_vision_head_size(tmp_path):
+    """transformers 5.23 rebuilds the nested timm config from config.json with 2 outputs; real PE-AV checkpoints
+    have 1024 (here 32). load_config must restore the real size so the checkpoint loads."""
+    from transformers import PeAudioVideoConfig, PeAudioVideoModel
+
+    from v2a_offscreen.encoders.pe_av import load_config
+
+    model = _tiny_model()
+    assert model.config.audio_video_config.video_config.vision_config.num_labels == 32
+    model.save_pretrained(tmp_path)
+    reloaded = PeAudioVideoConfig.from_pretrained(tmp_path).audio_video_config.video_config.vision_config
+    if reloaded.num_labels != 32:  # the bug is present: plain loading fails
+        with pytest.raises(RuntimeError, match="mismatch"):
+            PeAudioVideoModel.from_pretrained(tmp_path)
+    fixed = PeAudioVideoModel.from_pretrained(tmp_path, config=load_config(str(tmp_path)))
+    head = fixed.video_model.video_encoder.embedder.vision_model.timm_model.head.weight
+    assert head.shape[0] == 32

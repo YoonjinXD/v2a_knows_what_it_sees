@@ -42,6 +42,17 @@ def download(url: str, dest: Path, size: int) -> None:
     os.replace(part, dest)
 
 
+def fast_download(repo: str, rev: str, name: str, out: Path) -> bool:
+    """Use huggingface_hub (parallel xet chunks, resumable) when it is installed; False to fall back."""
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError:
+        return False
+    print(f"  {name}: downloading with huggingface_hub", flush=True)
+    hf_hub_download(repo_id=repo, filename=name, revision=rev, local_dir=out)
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default="pe-av-large", choices=sorted(REVISIONS))
@@ -57,7 +68,10 @@ def main() -> None:
         if dest.exists() and dest.stat().st_size == int(size) and sha256(dest) == expected:
             print(f"ok (cached)  {name}")
             continue
-        download(f"https://huggingface.co/facebook/{args.model}/resolve/{rev}/{name}", dest, int(size))
+        if int(size) > 1e8 and fast_download(f"facebook/{args.model}", rev, name, out):
+            pass  # big file: parallel, resumable Hugging Face client (several times faster than one connection)
+        else:
+            download(f"https://huggingface.co/facebook/{args.model}/resolve/{rev}/{name}", dest, int(size))
         got = sha256(dest)
         if got != expected:
             dest.unlink()

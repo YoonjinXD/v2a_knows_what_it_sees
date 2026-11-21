@@ -34,6 +34,8 @@ Current status is in the README's Workflow table. Keep it up to date.
 ## Encoder facts (PE-AV, phase 3)
 
 - `facebook/pe-av-large` (2.2B, pinned in `cluster/manifests/pe-av-large.txt`) loads through HF transformers ≥ 5.23. **timm must be < 1.0.31**: 1.0.31 added a `rope.bands` buffer that the PE-AV tied-weights regex catches, and loading crashes.
+- **Always load through `PEAV` / `load_config`**, never plain `from_pretrained`. transformers 5.23 rebuilds the nested timm vision config with 2 outputs instead of 1024, so the real checkpoint fails with a size mismatch. `load_config` reads the true head size from the safetensors header. Tiny random test models can hide this bug.
+- fp16 on a Mac matches fp32 with the real weights (cosine ≥ 0.99999 on pooled embeddings, identical rankings).
 - Inputs: 48 kHz mono audio (→ 25 tokens/s, so 250 per 10 s) and 30 fps video squashed to 336×336, normalized with mean 0.5 / std 0.5. `src/v2a_offscreen/data/media.py` matches the HF processor to within one uint8 step.
 - Cached per clip: audio/video encoder tokens (H = 1792), pooled embeddings in the 1024-d text space, and class-prompt text embeddings (`text_audio`, `text_video`, `text_av`). PE-AV uses a sigmoid loss, so `sigmoid(emb·text·scale + bias)` is v0's per-class probability.
 - The decoder readout must be class-specific (`w_k = W q_k + u_k`). A shared linear head can't read class presence from pooled evidence; on synthetic data it stalled at the class-prior solution.

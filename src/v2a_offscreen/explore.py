@@ -132,8 +132,10 @@ def plot_av_scatter(prob_a: np.ndarray, prob_v: np.ndarray, truth: pd.DataFrame,
     top = np.argsort(-prob_a)[:annotate]
     for i in sorted(set(top) | {i for i, c in enumerate(classes) if c in kind}):
         ax.annotate(classes[i], (prob_v[i], prob_a[i]), fontsize=8, xytext=(4, 2), textcoords="offset points")
-    ax.set_xlabel("V: can I see it?  (video-text probability)")
-    ax.set_ylabel("A: can I hear it?  (audio-text probability)")
+    ax.set_xscale("log")  # zero-shot probabilities are tiny (~1e-5 to 1e-2); ranks matter more than values
+    ax.set_yscale("log")
+    ax.set_xlabel("V: can I see it?  (video-text probability, log scale)")
+    ax.set_ylabel("A: can I hear it?  (audio-text probability, log scale)")
     ax.set_title(title)
     ax.legend(loc="best", fontsize=8)
     return fig
