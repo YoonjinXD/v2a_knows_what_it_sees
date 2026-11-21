@@ -50,6 +50,55 @@ def best_device() -> torch.device:
     return torch.device("cpu")
 
 
+VISION_HEAD = "video_model.video_encoder.embedder.vision_model.timm_model.head.weight"
+
+
+def checkpoint_shape(name_or_path: str, key: str) -> list[int] | None:
+    """Shape of one tensor in a safetensors checkpoint, read from the file header only (no weights loaded)."""
+    import json
+    import struct
+    from pathlib import Path
+
+    from transformers.utils import cached_file
+
+    def resolve(fname: str) -> str | None:
+        local = Path(name_or_path) / fname
+        if local.exists():
+            return str(local)
+        try:
+            return cached_file(name_or_path, fname)
+        except OSError:
+            return None
+
+    shard = "model.safetensors"
+    index = resolve("model.safetensors.index.json")
+    if index:
+        shard = json.loads(Path(index).read_text())["weight_map"].get(key, shard)
+    path = resolve(shard)
+    if not path:
+        return None
+    with open(path, "rb") as f:
+        header = json.loads(f.read(struct.unpack("<Q", f.read(8))[0]))
+    return header.get(key, {}).get("shape")
+
+
+def load_config(name_or_path: str):
+    """PeAudioVideoConfig with the vision head size the checkpoint actually has.
+
+    transformers 5.23 rebuilds the nested timm vision config from config.json without its `label_names` /
+    `num_classes`, so the PE-L head comes out with 2 outputs instead of 1024 and the real checkpoint fails to load
+    (size mismatch). Take the size from the checkpoint's own tensor and set it explicitly.
+    """
+    from transformers import PeAudioVideoConfig
+
+    config = PeAudioVideoConfig.from_pretrained(name_or_path)
+    shape = checkpoint_shape(name_or_path, VISION_HEAD)
+    vision = config.audio_video_config.video_config.vision_config
+    if shape and vision.num_labels != shape[0]:
+        vision.num_labels = shape[0]
+    return config
+
+
 class PEAV:
     """dtype: weight/input precision (float32 on the cluster, with bf16 autocast; float16 is much faster on a Mac).
     vision_chunk: frames per vision-backbone call (None = all at once; ~16 keeps a Mac out of swap)."""
@@ -65,7 +114,9 @@ class PEAV:
         from transformers import AutoTokenizer, PeAudioVideoModel
 
         self.device = torch.device(device) if device else best_device()
-        self.model = PeAudioVideoModel.from_pretrained(name_or_path, dtype=dtype).eval().to(self.device)
+        config = load_config(name_or_path)
+        self.model = PeAudioVideoModel.from_pretrained(name_or_path, config=config, dtype=dtype)
+        self.model = self.model.eval().to(self.device)
         self.model.requires_grad_(False)
         self.tokenizer = AutoTokenizer.from_pretrained(name_or_path)
         self.amp = amp and self.device.type == "cuda" and dtype == torch.float32
