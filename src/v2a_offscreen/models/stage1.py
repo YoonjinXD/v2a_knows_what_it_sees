@@ -5,6 +5,8 @@ Class queries are frozen PE-AV text embeddings, stored as buffers so a checkpoin
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import torch
 from torch import nn
 
@@ -50,3 +52,20 @@ class Stage1Model(nn.Module):
             "audible": self.audio_decoder(self.q_audio, audio_tokens, audio_pad),
             "visible": self.video_decoder(self.q_video, video_tokens, video_pad),
         }
+
+
+def load_stage1(path: str | Path, device: str | torch.device = "cpu") -> tuple[Stage1Model, dict]:
+    """Rebuild a Stage1Model from a training checkpoint (outputs/stage1/<name>/best.pt), in eval mode.
+
+    The checkpoint holds the state dict (class queries included, as buffers) and the training config; the token
+    sizes are read from the weights. Returns the model and the checkpoint dict (config, epoch, val metrics)."""
+    ckpt = torch.load(path, map_location=device, weights_only=True)
+    sd, mc = ckpt["model"], ckpt["config"]["model"]
+    first = "m_proj.1.weight" if mc["kind"] == "decoder" else "net.2.weight"
+    model = Stage1Model(
+        sd["q_audio"], sd["q_video"], d_audio=sd[f"audio_decoder.{first}"].shape[1],
+        d_video=sd[f"video_decoder.{first}"].shape[1], kind=mc["kind"], d_model=mc["d_model"],
+        layers=mc["layers"], heads=mc["heads"], dropout=mc["dropout"],
+    )
+    model.load_state_dict(sd)
+    return model.to(device).eval(), ckpt

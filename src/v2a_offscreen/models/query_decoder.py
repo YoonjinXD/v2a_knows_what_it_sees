@@ -46,8 +46,34 @@ class QueryDecoder(nn.Module):
         Returns logits (B, C)."""
         q = self.q_proj(queries).unsqueeze(0).expand(memory.size(0), -1, -1)
         h = self.decoder(tgt=q, memory=self.m_proj(memory), memory_key_padding_mask=pad)  # (B, C, d_model)
+        return self.readout(queries, h)
+
+    def readout(self, queries: torch.Tensor, h: torch.Tensor) -> torch.Tensor:
+        """Class-specific readout: logit_k = <h_k, W q_k + u_k> / sqrt(d) + b_k."""
         w = self.class_weight(queries) + self.class_offset                   # (C, d_model)
         return (h * w).sum(-1) * self.scale + self.class_bias
+
+    @torch.no_grad()
+    def forward_with_attention(self, queries: torch.Tensor, memory: torch.Tensor,
+                               pad: torch.Tensor | None = None) -> tuple[torch.Tensor, list[torch.Tensor]]:
+        """The same logits as forward() in eval mode, plus each layer's cross-attention weights: where each class
+        query looks in the evidence. Returns logits (B, C) and one (B, C, T) tensor per layer (mean over heads).
+
+        nn.TransformerDecoder does not return attention, so the pre-norm layer is written out here with the
+        layer's own modules (tests/test_training.py checks that the logits match forward())."""
+        x = self.q_proj(queries).unsqueeze(0).expand(memory.size(0), -1, -1)
+        mem = self.m_proj(memory)
+        maps = []
+        for layer in self.decoder.layers:
+            y = layer.norm1(x)
+            x = x + layer.dropout1(layer.self_attn(y, y, y, need_weights=False)[0])
+            out, w = layer.multihead_attn(layer.norm2(x), mem, mem, key_padding_mask=pad, need_weights=True,
+                                          average_attn_weights=True)
+            x = x + layer.dropout2(out)
+            y = layer.norm3(x)
+            x = x + layer.dropout3(layer.linear2(layer.dropout(layer.activation(layer.linear1(y)))))
+            maps.append(w)
+        return self.readout(queries, self.decoder.norm(x)), maps
 
 
 class PooledLinear(nn.Module):

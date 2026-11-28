@@ -217,7 +217,13 @@ class PEAV:
         }
 
 
+def match_logits(emb: np.ndarray, text: np.ndarray, scale: float, bias: float) -> np.ndarray:
+    """(N, D) clip embeddings x (C, D) text embeddings -> (N, C) float64 match logits emb·text·scale + bias.
+
+    The embeddings are not L2-normalised (norms ~3-4 for pe-av-large), as in PE-AV's own forward pass."""
+    return emb.astype(np.float64) @ text.astype(np.float64).T * scale + bias
+
+
 def match_probability(emb: np.ndarray, text: np.ndarray, scale: float, bias: float) -> np.ndarray:
     """(N, D) clip embeddings x (C, D) text embeddings -> (N, C) sigmoid match probabilities."""
-    logits = emb.astype(np.float64) @ text.astype(np.float64).T * scale + bias
-    return 1.0 / (1.0 + np.exp(-logits))
+    return 1.0 / (1.0 + np.exp(-match_logits(emb, text, scale, bias)))

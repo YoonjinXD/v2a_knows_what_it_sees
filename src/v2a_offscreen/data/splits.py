@@ -77,3 +77,21 @@ def stratified_group_split(
     for g, s in assigned.items():
         out[s].extend(groups[g])
     return {s: sorted(clips) for s, clips in out.items()}
+
+
+def holdout_split(
+    clip_labels: dict[str, set[str]],
+    fraction: float,
+    seed: int = 0,
+) -> tuple[list[str], list[str]]:
+    """Set aside whole YouTube videos of a split (stratified over classes, like the splits themselves).
+
+    v1 uses it to keep part of train out of training, so that its calibrations are fit on clips the decoders
+    never saw. Returns (kept, held_out), both sorted; fraction 0 holds nothing out."""
+    from v2a_offscreen.data.vggsounder import youtube_id
+
+    if fraction <= 0:
+        return sorted(clip_labels), []
+    group_of = {c: youtube_id(c) for c in clip_labels}
+    parts = stratified_group_split(clip_labels, group_of, {"kept": 1.0 - fraction, "held_out": fraction}, seed=seed)
+    return parts["kept"], parts["held_out"]

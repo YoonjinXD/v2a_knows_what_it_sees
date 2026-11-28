@@ -24,6 +24,11 @@ wandb/
 *.npy
 *.npz
 *.h5
+# ...except the val logits the team notebooks read: v0's (~2 MB, notebook 02) and each v1 run's val logits and
+# per-epoch tracked clips (~2 MB per run, notebook 03)
+!results/stage1/v0_calib/*/val_logits.npz
+!results/stage1/*/calib/val_logits.npz
+!results/stage1/*/tracked.npz
 
 # Keep folder placeholders
 !**/.gitkeep

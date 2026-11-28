@@ -7,10 +7,13 @@ def stage1_loss(
     logits: dict[str, torch.Tensor],
     targets: dict[str, torch.Tensor],
     masks: dict[str, torch.Tensor] | None = None,
-) -> torch.Tensor:
+    return_parts: bool = False,
+):
     """Sum of mean BCE over heads. masks[h] (B, C) selects entries with a known answer
-    (e.g. S is only defined for classes that are audible and visible)."""
-    total = 0.0
+    (e.g. S is only defined for classes that are audible and visible).
+
+    return_parts=True also returns each head's mean BCE (detached floats), for logging."""
+    total, parts = 0.0, {}
     for head, logit in logits.items():
         if head not in targets:
             continue
@@ -21,4 +24,5 @@ def stage1_loss(
         else:
             loss = loss.mean()
         total = total + loss
-    return total
+        parts[head] = float(loss.detach())
+    return (total, parts) if return_parts else total

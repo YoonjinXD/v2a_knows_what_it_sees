@@ -45,7 +45,10 @@ def stage1_metrics(
     prob_v: np.ndarray,
     targets: np.ndarray,
     slices: dict[str, np.ndarray] | None = None,
+    grid_a: np.ndarray | None = None,
+    grid_v: np.ndarray | None = None,
 ) -> dict[str, float]:
+    """grid_a / grid_v: thresholds searched for best_f1 (default 0.05 ... 0.95, which suits probabilities)."""
     a_true, v_true = targets[..., 0] > 0.5, targets[..., 1] > 0.5
     off = a_true & ~v_true
     off_score = prob_a * (1 - prob_v)
@@ -66,7 +69,8 @@ def stage1_metrics(
     for name, mask in (slices or {}).items():
         if mask.any():
             m[f"offscreen_ap[{name}]"] = _ap(off[mask], off_score[mask])
-    m.update({f"best_f1_{k}": v for k, v in best_operating_point(prob_a, prob_v, targets).items()})
+    best = best_operating_point(prob_a, prob_v, targets, grid_a, grid_v)
+    m.update({f"best_f1_{k}": v for k, v in best.items()})
     return m
 
 
@@ -88,16 +92,50 @@ def decision_outcome(prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray
     }
 
 
+def offscreen_sweep(
+    prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray, grid_a: np.ndarray, grid_v: np.ndarray
+) -> dict[str, np.ndarray]:
+    """Off-screen calls for every pair of hard thresholds (no uncertain band), all at once.
+
+    A pair is called off-screen when A >= grid_a[i] and V < grid_v[j], which is what the decision rule does
+    with audible_high = audible_low = grid_a[i] and visible_high = visible_low = grid_v[j]. Returns
+    (len(grid_a), len(grid_v)) arrays: called, tp, precision, recall, f1 (same conventions as decision_outcome).
+    """
+    grid_a, grid_v = np.sort(np.asarray(grid_a, float)), np.sort(np.asarray(grid_v, float))
+    off_true = ((targets[..., 0] > 0.5) & (targets[..., 1] < 0.5)).ravel()
+    # ia = number of A thresholds the pair clears; iv = number of V thresholds at or below its V.
+    ia = np.searchsorted(grid_a, np.ravel(prob_a), side="right")
+    iv = np.searchsorted(grid_v, np.ravel(prob_v), side="right")
+    na, nv = len(grid_a) + 1, len(grid_v) + 1
+    counts = np.bincount(ia * nv + iv, minlength=na * nv).reshape(na, nv)
+    hits = np.bincount(ia * nv + iv, weights=off_true, minlength=na * nv).reshape(na, nv)
+
+    def cum(x: np.ndarray) -> np.ndarray:
+        # pairs with ia >= i + 1 (A >= grid_a[i]) and iv <= j (V < grid_v[j])
+        above = np.cumsum(x[::-1], axis=0)[::-1][1:]
+        return np.cumsum(above, axis=1)[:, :-1]
+
+    called, tp = cum(counts), cum(hits)
+    precision = tp / np.maximum(called, 1)
+    recall = tp / max(int(off_true.sum()), 1)
+    f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
+    return {"grid_a": grid_a, "grid_v": grid_v, "called": called, "tp": tp, "precision": precision,
+            "recall": recall, "f1": f1}
+
+
 def best_operating_point(
-    prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray, grid: np.ndarray | None = None
+    prob_a: np.ndarray,
+    prob_v: np.ndarray,
+    targets: np.ndarray,
+    grid: np.ndarray | None = None,
+    grid_v: np.ndarray | None = None,
 ) -> dict[str, float]:
-    """Best F1 of off-screen calls over hard thresholds (no uncertain band), with the thresholds used."""
+    """Best F1 of off-screen calls over hard thresholds (no uncertain band), with the thresholds used.
+
+    grid: A thresholds (and V thresholds unless grid_v is given). Ties go to the lowest A, then V threshold."""
     grid = np.linspace(0.05, 0.95, 19) if grid is None else grid
-    best = {"f1": -1.0}
-    for a in grid:
-        for v in grid:
-            r = decision_outcome(prob_a, prob_v, targets, Thresholds(a, a, v, v))
-            if r["f1"] > best["f1"]:
-                best = {"f1": r["f1"], "precision": r["precision"], "recall": r["recall"],
-                        "audible_threshold": float(a), "visible_threshold": float(v)}
-    return best
+    s = offscreen_sweep(prob_a, prob_v, targets, grid, grid if grid_v is None else grid_v)
+    i, j = np.unravel_index(int(np.argmax(s["f1"])), s["f1"].shape)
+    return {"f1": float(s["f1"][i, j]), "precision": float(s["precision"][i, j]),
+            "recall": float(s["recall"][i, j]), "audible_threshold": float(s["grid_a"][i]),
+            "visible_threshold": float(s["grid_v"][j])}

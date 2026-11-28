@@ -181,20 +181,43 @@ class ZeroShot:
     TEMPLATES = ["{}", "the sound of {}", "a video of {}"]
 
     def __init__(self, cfg: dict, classes: list[str], model_dir: str | Path, dtype=None, vision_chunk: int = 16,
-                 fps: int = FPS, cache_root: str | Path = "data/cache"):
-        from v2a_offscreen.encoders.pe_av import PEAV, best_device
+                 fps: int = FPS, cache_root: str | Path = "data/cache", lazy: bool = False):
+        """lazy=True loads PE-AV only when a clip (or the class prompts) is not in the cache yet."""
+        from v2a_offscreen.encoders.pe_av import best_device
 
-        device = best_device()
-        if dtype is None:
-            dtype = torch.float16 if device.type == "mps" else torch.float32
-        t0 = time.time()
-        self.enc = PEAV(str(model_dir), device=str(device), dtype=dtype, vision_chunk=vision_chunk)
-        self.load_seconds = time.time() - t0
+        self.device = best_device()
+        self.dtype = dtype or (torch.float16 if self.device.type == "mps" else torch.float32)
+        self.model_dir, self.vision_chunk = Path(model_dir), vision_chunk
+        self._enc, self.load_seconds = None, 0.0
         self.cfg, self.classes, self.fps = cfg, classes, fps
-        self.cache = Path(cache_root) / f"{Path(model_dir).name}_{str(dtype).split('.')[-1]}_{fps}fps"
+        self.cache = Path(cache_root) / f"{self.model_dir.name}_{str(self.dtype).split('.')[-1]}_{fps}fps"
         self.cache.mkdir(parents=True, exist_ok=True)
-        self.params = self.enc.logit_params()
+        if not lazy:
+            _ = self.enc
+        self.params = self._params()
         self.text = self._text()
+
+    @property
+    def enc(self):
+        """The PE-AV wrapper, loaded on first use (~1 min)."""
+        if self._enc is None:
+            from v2a_offscreen.encoders.pe_av import PEAV
+
+            t0 = time.time()
+            self._enc = PEAV(str(self.model_dir), device=str(self.device), dtype=self.dtype,
+                             vision_chunk=self.vision_chunk)
+            self.load_seconds = time.time() - t0
+        return self._enc
+
+    def _params(self) -> dict[str, float]:
+        import json
+
+        path = self.cache / "logit_params.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        params = self.enc.logit_params()
+        path.write_text(json.dumps(params, indent=1))
+        return params
 
     def _text(self) -> dict[str, np.ndarray]:
         path = self.cache / "text.npz"
@@ -229,15 +252,21 @@ class ZeroShot:
         out["seconds"] = np.array(time.time() - t0)
         return out
 
-    def scores(self, enc: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
-        from v2a_offscreen.encoders.pe_av import match_probability
+    def logits(self, enc: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+        """Raw v0 logits z = emb · text · scale + bias for the 309 classes: (z_a, z_v), each (309,)."""
+        from v2a_offscreen.encoders.pe_av import match_logits
 
         p = self.params
-        a = match_probability(enc["audio_emb"][None], self.text["text_audio"], p["audio_text_scale"],
-                              p["audio_text_bias"])[0]
-        v = match_probability(enc["video_emb"][None], self.text["text_video"], p["video_text_scale"],
-                              p["video_text_bias"])[0]
+        a = match_logits(enc["audio_emb"][None], self.text["text_audio"], p["audio_text_scale"],
+                         p["audio_text_bias"])[0]
+        v = match_logits(enc["video_emb"][None], self.text["text_video"], p["video_text_scale"],
+                         p["video_text_bias"])[0]
         return a, v
+
+    def scores(self, enc: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+        """v0 probabilities sigmoid(z): (A, V), each (309,)."""
+        z_a, z_v = self.logits(enc)
+        return 1.0 / (1.0 + np.exp(-z_a)), 1.0 / (1.0 + np.exp(-z_v))
 
     def table(self, prob_a: np.ndarray, prob_v: np.ndarray, truth: pd.DataFrame, top: int = 15) -> pd.DataFrame:
         """Classes ranked by A, with V, the off-screen score A*(1-V), ranks, and the answer key."""
