@@ -43,7 +43,7 @@ TITLES = {
     "per_class": "per-class Platt",
     "clip_norm": "clip z-score + Platt",
 }
-STRENGTHS = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0)  # per_class shrinkage (pseudo-pairs)
+STRENGTHS = (0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0)  # per_class shrinkage (pseudo-pairs)
 RANK_TOP_K = tuple(range(1, 11))  # A: a class is audible if it is in the clip's top k
 RANK_V_CUTOFFS = (1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 75, 100, 150, 200, 250)  # V: visible if rank <= m
 

@@ -861,17 +861,24 @@ def check_all_against_cluster(evs: dict, R: dict) -> None:
             f"{top:.2g}): the code changed since the cluster run, or the results are from another version.")
 
 
-def check_sample_logits(V: ValSet, clip: str, z_a, z_v, tol: float = 0.1) -> None:
-    """This laptop (float16) vs the cluster (float32 + bf16 autocast) on the same clip."""
+def check_sample_logits(V: ValSet, clip: str, z_a, z_v, tol: float = 0.5) -> None:
+    """This laptop (float16) vs the cluster (bf16 autocast) on the same clip.
+
+    On the real val clips the audio logits differ by up to ~0.4 (mean ~0.08, correlation ~0.99) and the video
+    logits by < 0.1: bf16 in the audio encoder. Larger gaps, or a different top class, point at other weights,
+    prompts or preprocessing."""
     got = V.logits_of(clip)
     if got is None:
         _md(f"({clip} is not among the cluster's val clips, so there is nothing to compare with.)")
         return
     da, dv = np.abs(got[0] - z_a).max(), np.abs(got[1] - z_v).max()
-    same = (np.argsort(-got[0])[:10] == np.argsort(-z_a)[:10]).mean()
-    head = f"Same clip on the cluster: max |Δz| = {da:.3f} (A), {dv:.3f} (V); top-10 A classes in the same order: {same:.0%}."
-    if max(da, dv) < tol:
-        _md(f"✓ {head} The small differences come from float16 here vs float32 + bf16 autocast there.")
+    corr = min(np.corrcoef(got[0], z_a)[0, 1], np.corrcoef(got[1], z_v)[0, 1])
+    top1 = got[0].argmax() == z_a.argmax() and got[1].argmax() == z_v.argmax()
+    head = (f"Same clip on the cluster: max |Δz| = {da:.3f} (A), {dv:.3f} (V); correlation of the 309 logits ≥ "
+            f"{corr:.3f}; top class {'the same' if top1 else 'different'} for A and V.")
+    if max(da, dv) < tol and corr > 0.98 and top1:
+        _md(f"✓ {head} Close classes can swap places: float16 here vs bf16 autocast on the cluster (mostly in the "
+            "audio encoder).")
     else:
         _md(f"⚠️ {head} That is more than precision explains: the cluster results may come from other weights, "
             "prompts or preprocessing than this laptop's cache.")
