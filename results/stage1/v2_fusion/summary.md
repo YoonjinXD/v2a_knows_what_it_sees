@@ -1,66 +1,66 @@
 # Stage 1 v2: v2_fusion
 
-Sync decoder (input: `pe_fusion`) on top of the frozen v1 run `v1_base_r2_s1` (its A and V). 10,117 train clips with an AV class give one sync example each per epoch; 10.54M trainable parameters; 8.6 min. Best epoch by val `sync_auc`.
+Sync decoder (input: `pe_fusion`) on top of the frozen v1 run `v1_base_r2_s1` (its A and V). 10,117 train clips with an AV class give one sync example each per epoch; 10.54M trainable parameters; 9.8 min. Best epoch by val `sync_auc`.
 
 ## Did S learn sync? (val sync set, best epoch)
 
 | | matching vs shifted | matching vs swapped | matching vs swapped same video | vs all |
 |---|---|---|---|---|
-| ROC AUC | 0.506 | 0.544 | 0.548 | 0.524 |
+| ROC AUC | 0.502 | 0.540 | 0.544 | 0.520 |
 | pairs | 806 | 682 | 53 | matching: 1072 |
 
-`sync_auc` (the selection metric) = 0.525, the mean of the first two. Swapped examples can be told apart by content alone (another scene); only the shifted and same-video columns show timing. 0.5 = chance.
+`sync_auc` (the selection metric) = 0.521, the mean of the first two. Swapped examples can be told apart by content alone (another scene); only the shifted and same-video columns show timing. 0.5 = chance.
 
 ## Off-screen on VGGSounder val: v2 against its v1 base
 
-| | mAP A | mAP V | mAP off | F1 A | F1 V | F1 off | P off | R off | clip acc off |
-|---|---|---|---|---|---|---|---|---|---|
-| v2_fusion (epoch 13) | 0.614 | 0.655 | 0.407 | 0.597 | 0.565 | 0.411 | 0.454 | 0.375 | 0.404 |
-| v1_base_r2_s1 (v1 base: A and V) | 0.614 | 0.655 | 0.412 | 0.597 | 0.565 | 0.416 | 0.439 | 0.395 | 0.393 |
-| (predict nothing) | 0.008 | 0.005 | 0.005 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.439 |
-
-| | acc A | acc V | acc off | clip acc off |
-|---|---|---|---|---|
-| v2_fusion (epoch 13) | 0.994 | 0.996 | 0.997 | 0.404 |
-| v1_base_r2_s1 (v1 base: A and V) | 0.994 | 0.996 | 0.997 | 0.393 |
-| (predict nothing) | 0.992 | 0.995 | 0.997 | 0.439 |
-
-Off-screen threshold (all classes; best off-screen F1 on val): O = σ(z_A)·(1 − σ(z_V)·σ(z_S)) ≥ 0.696; the v1 base alone, O = σ(z_A)·(1 − σ(z_V)) ≥ 0.617. Tuned on val, so the thresholded numbers are a little optimistic.
-
-Off-screen F1 and clip accuracy by clip slice:
-
-| | F1 off: voice-over | F1 off: background music | F1 off: static image | F1 off: none of these | clip acc: voice-over | clip acc: background music | clip acc: static image | clip acc: none of these |
+| | mAP A | mAP V | mAP off | F1 A | F1 V | F1 off | P off | R off |
 |---|---|---|---|---|---|---|---|---|
-| v2_fusion (epoch 13) | 0.607 | 0.334 | 0.507 | 0.286 | 0.373 | 0.258 | 0.321 | 0.467 |
-| v1_base_r2_s1 (v1 base: A and V) | 0.622 | 0.360 | 0.541 | 0.283 | 0.373 | 0.252 | 0.346 | 0.448 |
-| (predict nothing) | 0.000 | 0.000 | 0.000 | 0.000 | 0.157 | 0.294 | 0.160 | 0.603 |
+| v2_fusion (epoch 13) | 0.614 | 0.655 | 0.407 | 0.597 | 0.565 | 0.411 | 0.454 | 0.375 |
+| v1_base_r2_s1 (v1 base: A and V) | 0.614 | 0.655 | 0.412 | 0.597 | 0.565 | 0.416 | 0.439 | 0.395 |
+| (predict nothing) | 0.008 | 0.005 | 0.005 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+| | acc A | acc V | acc off |
+|---|---|---|---|
+| v2_fusion (epoch 13) | 0.994 | 0.996 | 0.997 |
+| v1_base_r2_s1 (v1 base: A and V) | 0.994 | 0.996 | 0.997 |
+| (predict nothing) | 0.992 | 0.995 | 0.997 |
+
+Off-screen threshold (all classes; best off-screen F1 on val): O = σ(z_A)·(1 − σ(z_V)·σ(z_S)) ≥ 0.694; the v1 base alone, O = σ(z_A)·(1 − σ(z_V)) ≥ 0.617. Tuned on val, so the thresholded numbers are a little optimistic.
+
+Off-screen F1 by clip slice:
+
+| | F1 off: voice-over | F1 off: background music | F1 off: static image | F1 off: none of these |
+|---|---|---|---|---|
+| v2_fusion (epoch 13) | 0.607 | 0.335 | 0.507 | 0.286 |
+| v1_base_r2_s1 (v1 base: A and V) | 0.622 | 0.360 | 0.541 | 0.283 |
+| (predict nothing) | 0.000 | 0.000 | 0.000 | 0.000 |
 
 ## What S changes on real val pairs
 
 - True off-screen pairs that v1's V calls visible (σ(z_V) ≥ 0.5), the case only S can fix: 45; called off-screen by v1 0.000, by v2 0.000.
 - True on-screen (AV) pairs wrongly called off-screen (the cost): v1 0.130, v2 0.146 of 1072.
-- S alone: ROC AUC on-screen vs those off-screen pairs 0.601, vs all off-screen pairs 0.474; mean P(in sync) on-screen 0.558, off-screen 0.561.
+- S alone: ROC AUC on-screen vs those off-screen pairs 0.622, vs all off-screen pairs 0.474; mean P(in sync) on-screen 0.559, off-screen 0.562.
 
 ## Learning curve (epoch 0 = untrained)
 
 | epoch | train loss | val sync loss | AUC shifted | AUC swapped | AUC same video | mAP off | F1 off |
 |---|---|---|---|---|---|---|---|
 | 0 | – | 0.774 | 0.500 | 0.489 | 0.482 | 0.407 | 0.408 |
-| 1 | 0.759 | 0.823 | 0.505 | 0.507 | 0.436 | 0.409 | 0.416 |
-| 2 | 0.741 | 0.703 | 0.494 | 0.521 | 0.471 | 0.401 | 0.406 |
-| 3 | 0.717 | 0.703 | 0.502 | 0.508 | 0.492 | 0.404 | 0.411 |
-| 4 | 0.711 | 0.714 | 0.489 | 0.507 | 0.456 | 0.406 | 0.409 |
-| 5 | 0.706 | 0.719 | 0.512 | 0.516 | 0.398 | 0.410 | 0.412 |
-| 6 | 0.705 | 0.744 | 0.494 | 0.516 | 0.590 | 0.407 | 0.413 |
-| 7 | 0.699 | 0.773 | 0.503 | 0.520 | 0.556 | 0.406 | 0.412 |
-| 8 | 0.696 | 0.709 | 0.503 | 0.517 | 0.416 | 0.405 | 0.411 |
-| 9 | 0.690 | 0.748 | 0.500 | 0.528 | 0.467 | 0.409 | 0.414 |
-| 10 | 0.692 | 0.700 | 0.499 | 0.541 | 0.518 | 0.405 | 0.411 |
-| 11 | 0.691 | 0.695 | 0.498 | 0.531 | 0.495 | 0.407 | 0.412 |
-| 12 | 0.689 | 0.720 | 0.501 | 0.542 | 0.535 | 0.408 | 0.413 |
-| 13 | 0.685 | 0.720 | 0.506 | 0.544 | 0.548 | 0.407 | 0.411 |
-| 14 | 0.687 | 0.720 | 0.502 | 0.545 | 0.585 | 0.407 | 0.410 |
-| 15 | 0.689 | 0.717 | 0.502 | 0.546 | 0.586 | 0.407 | 0.410 |
+| 1 | 0.757 | 0.807 | 0.505 | 0.506 | 0.455 | 0.406 | 0.413 |
+| 2 | 0.743 | 0.697 | 0.494 | 0.519 | 0.475 | 0.399 | 0.405 |
+| 3 | 0.718 | 0.699 | 0.503 | 0.508 | 0.487 | 0.404 | 0.411 |
+| 4 | 0.711 | 0.712 | 0.489 | 0.509 | 0.439 | 0.406 | 0.408 |
+| 5 | 0.706 | 0.722 | 0.512 | 0.516 | 0.393 | 0.409 | 0.413 |
+| 6 | 0.705 | 0.748 | 0.494 | 0.515 | 0.576 | 0.407 | 0.412 |
+| 7 | 0.698 | 0.771 | 0.502 | 0.518 | 0.543 | 0.406 | 0.412 |
+| 8 | 0.696 | 0.708 | 0.503 | 0.518 | 0.407 | 0.404 | 0.411 |
+| 9 | 0.690 | 0.749 | 0.499 | 0.529 | 0.466 | 0.409 | 0.413 |
+| 10 | 0.692 | 0.699 | 0.499 | 0.542 | 0.516 | 0.403 | 0.411 |
+| 11 | 0.691 | 0.696 | 0.497 | 0.529 | 0.489 | 0.404 | 0.412 |
+| 12 | 0.689 | 0.719 | 0.499 | 0.538 | 0.533 | 0.407 | 0.412 |
+| 13 | 0.686 | 0.721 | 0.502 | 0.540 | 0.544 | 0.407 | 0.411 |
+| 14 | 0.687 | 0.721 | 0.499 | 0.542 | 0.585 | 0.407 | 0.410 |
+| 15 | 0.690 | 0.718 | 0.499 | 0.543 | 0.583 | 0.407 | 0.410 |
 
 ## Sync examples
 

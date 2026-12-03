@@ -1,0 +1,77 @@
+{
+ "name": "v2_learned",
+ "version": "v2",
+ "config": {
+  "version": "v2",
+  "embeddings": "data/embeddings/pe-av-large",
+  "model_dir": "data/models/pe-av-large",
+  "base_run": "v1_base_r2_s1",
+  "input": "learned",
+  "template": "mean",
+  "model": {
+   "d_model": 512,
+   "layers": 2,
+   "heads": 8,
+   "dropout": 0.1,
+   "fusion_layers": 2
+  },
+  "sync": {
+   "window_seconds": 6.0,
+   "shift_seconds": [
+    1.0,
+    2.0
+   ],
+   "mix": {
+    "matching": 0.5,
+    "shifted": 0.25,
+    "swapped": 0.25
+   },
+   "same_video_swap": 0.5,
+   "stationary_quantile": 0.8,
+   "val_seed": 0
+  },
+  "train": {
+   "epochs": 15,
+   "batch_size": 64,
+   "lr": 0.0005,
+   "weight_decay": 0.05,
+   "warmup_epochs": 1,
+   "grad_clip": 1.0,
+   "seed": 0
+  },
+  "select_metric": "sync_auc"
+ },
+ "base_run": "v1_base_r2_s1",
+ "trainable_params": 18295605,
+ "clips": {
+  "train": 12656,
+  "val": 765
+ },
+ "examples_per_epoch": 10117,
+ "steps_per_epoch": 159,
+ "val_sync_examples": 1702,
+ "shift_rule": {
+  "stationarity_cut": 0.8622693419456482,
+  "stationary_quantile": 0.8,
+  "train": {
+   "clips_with_av": 10117,
+   "static_image": 1351,
+   "stationary": 2532,
+   "can_shift": 7709,
+   "with_same_video_partner": 622
+  },
+  "val": {
+   "clips_with_av": 617,
+   "static_image": 81,
+   "stationary": 173,
+   "can_shift": 459,
+   "with_same_video_partner": 36
+  }
+ },
+ "best_epoch": 15,
+ "select_metric": "sync_auc",
+ "device": "NVIDIA A100-SXM4-80GB",
+ "minutes_training": 6.02,
+ "minutes_total": 6.09,
+ "git": "df3f850"
+}
