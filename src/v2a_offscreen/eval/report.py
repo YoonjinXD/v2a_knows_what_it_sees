@@ -130,15 +130,14 @@ METRIC_NAMES = {
     "map_a": "mAP A", "map_v": "mAP V", "map_off": "mAP off",
     "acc_a": "acc A", "acc_v": "acc V", "acc_off": "acc off",
     "f1_a": "F1 A", "f1_v": "F1 V", "f1_off": "F1 off", "precision_off": "P off", "recall_off": "R off",
-    "clip_acc_off": "clip acc off", "t_a": "t_A", "t_v": "t_V", "t_o": "t_O",
+    "t_a": "t_A", "t_v": "t_V", "t_o": "t_O",
 }
-MAIN_KEYS = ["map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off", "precision_off", "recall_off", "clip_acc_off"]
-ACC_KEYS = ["acc_a", "acc_v", "acc_off", "clip_acc_off"]
+MAIN_KEYS = ["map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off", "precision_off", "recall_off"]
+ACC_KEYS = ["acc_a", "acc_v", "acc_off"]
 SLICES = {"voice_over": "voice-over", "background_music": "background music", "static_image": "static image",
           "no_flags": "none of these"}
-SLICE_KEYS = [f"f1_off[{k}]" for k in SLICES] + [f"clip_acc_off[{k}]" for k in SLICES]
-SLICE_NAMES = {**{f"f1_off[{k}]": f"F1 off: {v}" for k, v in SLICES.items()},
-               **{f"clip_acc_off[{k}]": f"clip acc: {v}" for k, v in SLICES.items()}}
+SLICE_KEYS = [f"f1_off[{k}]" for k in SLICES]
+SLICE_NAMES = {f"f1_off[{k}]": f"F1 off: {v}" for k, v in SLICES.items()}
 
 
 def v0_sanity(z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey) -> dict[str, float]:
@@ -165,7 +164,7 @@ def write_v0_summary(out_dir: str | Path, m: dict, encoder: str, split: str = "v
         thresholds_line(m) + " Tuned on val, so the thresholded numbers are a little optimistic. v0's raw "
         "probabilities are tiny (bias ≈ −10), so its thresholds (and t_O) sit far below 0.5.",
         "",
-        "Off-screen F1 and clip accuracy by clip slice:",
+        "Off-screen F1 by clip slice:",
         "",
         *metrics_table({"v0 zero-shot": m}, SLICE_KEYS, SLICE_NAMES),
         "",

@@ -81,7 +81,7 @@ def main() -> None:
     for d in runs(args.runs):
         m = rescore(d, key, val_ids)
         print(f"{d.relative_to(ROOT)!s:20s} mAP A {m['map_a']:.3f} V {m['map_v']:.3f} off {m['map_off']:.3f} | "
-              f"F1 off {m['f1_off']:.3f} | clip acc off {m['clip_acc_off']:.3f}")
+              f"F1 off {m['f1_off']:.3f}")
 
     # every run with an eval.json, also those whose val logits are not here to re-score (written by the same code
     # on the cluster)
@@ -110,9 +110,7 @@ def main() -> None:
         "## Accuracy",
         "",
         "Pair accuracy is close to 1 for any model: fewer than 1% of the (clip, class) pairs are positive, so "
-        "calling everything negative (last row) already scores ~0.99. Clip accuracy (all of a clip's off-screen "
-        "calls exactly right) is stricter, but predicting nothing still gets every clip without an off-screen "
-        "sound right. Compare against the last row, not against 0.",
+        "calling everything negative (last row) already scores ~0.99. Compare against the last row, not against 0.",
         "",
         *metrics_table(rows, ACC_KEYS),
         "",

@@ -4,24 +4,24 @@ Train 12,656 / val 765 clips; 21.09M trainable parameters; 5.0 min. Best epoch b
 
 ## Best epoch (val)
 
-| | mAP A | mAP V | mAP off | F1 A | F1 V | F1 off | P off | R off | clip acc off |
-|---|---|---|---|---|---|---|---|---|---|
-| v1_e10_r2 (epoch 6) | 0.597 | 0.668 | 0.392 | 0.603 | 0.593 | 0.415 | 0.423 | 0.408 | 0.376 |
-| v0 zero-shot | 0.539 | 0.592 | 0.290 | 0.362 | 0.415 | 0.121 | 0.098 | 0.159 | 0.111 |
+| | mAP A | mAP V | mAP off | F1 A | F1 V | F1 off | P off | R off |
+|---|---|---|---|---|---|---|---|---|
+| v1_e10_r2 (epoch 6) | 0.597 | 0.668 | 0.392 | 0.603 | 0.593 | 0.415 | 0.423 | 0.408 |
+| v0 zero-shot | 0.539 | 0.592 | 0.290 | 0.362 | 0.415 | 0.121 | 0.098 | 0.159 |
 
-| | acc A | acc V | acc off | clip acc off |
-|---|---|---|---|---|
-| v1_e10_r2 (epoch 6) | 0.994 | 0.996 | 0.996 | 0.376 |
-| v0 zero-shot | 0.991 | 0.994 | 0.993 | 0.111 |
+| | acc A | acc V | acc off |
+|---|---|---|---|
+| v1_e10_r2 (epoch 6) | 0.994 | 0.996 | 0.996 |
+| v0 zero-shot | 0.991 | 0.994 | 0.993 |
 
 Off-screen threshold (all classes; best off-screen F1 on val): O = σ(z_A)·(1−σ(z_V)) ≥ 0.547. Diagnostic head thresholds (best A / V F1): A ≥ -0.58 (p ≥ 0.359), V ≥ -0.59 (p ≥ 0.357). Tuned on val, so the thresholded numbers are a little optimistic.
 
-Off-screen F1 and clip accuracy by clip slice:
+Off-screen F1 by clip slice:
 
-| | F1 off: voice-over | F1 off: background music | F1 off: static image | F1 off: none of these | clip acc: voice-over | clip acc: background music | clip acc: static image | clip acc: none of these |
-|---|---|---|---|---|---|---|---|---|
-| v1_e10_r2 (epoch 6) | 0.610 | 0.370 | 0.520 | 0.296 | 0.327 | 0.258 | 0.333 | 0.432 |
-| v0 zero-shot | 0.064 | 0.136 | 0.303 | 0.102 | 0.098 | 0.178 | 0.185 | 0.090 |
+| | F1 off: voice-over | F1 off: background music | F1 off: static image | F1 off: none of these |
+|---|---|---|---|---|
+| v1_e10_r2 (epoch 6) | 0.610 | 0.370 | 0.520 | 0.296 |
+| v0 zero-shot | 0.064 | 0.136 | 0.303 | 0.102 |
 
 Per class: `per_class.csv`. Every epoch: `metrics.jsonl`. Val logits: `val_logits.npz`. Figures: `notebooks/03_v1_av_decoders.ipynb`.
 

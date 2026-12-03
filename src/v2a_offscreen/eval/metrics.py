@@ -21,10 +21,8 @@ Reported (`stage1_metrics`):
   acc_* / precision_* / recall_* / f1_*
                             over all (clip, class) pairs, for off (O >= t_o) and, as diagnostics, a (z_a >= t_a)
                             and v (z_v >= t_v).
-  clip_acc_off              share of clips whose predicted off-screen classes are exactly the true ones (a
-                            clip with no off-screen sound counts as right if nothing is predicted).
-  f1_off[slice], clip_acc_off[slice]
-                            the same on clip slices (voice-over, background music, static image, none of these).
+  f1_off[slice]             off-screen F1 on clip slices (voice-over, background music, static image, none of
+                            these).
 
 `sync_scores` scores S itself on sync examples (data/sync.py): ROC AUC of matching against each kind of negative.
 """
@@ -127,13 +125,11 @@ def stage1_metrics(
     }
     for h in HEADS:
         m.update({f"{k}_{h}": v for k, v in binary_scores(p[h], y[h]).items()})
-    m["clip_acc_off"] = float((p["off"] == y["off"]).all(1).mean())
     m.update(clips=len(targets), audible_pairs=int(y["a"].sum()), visible_pairs=int(y["v"].sum()),
              offscreen_pairs=int(y["off"].sum()), predicted_offscreen_pairs=int(p["off"].sum()))
     for name, mask in (slices or {}).items():
         if mask.any():
             m[f"f1_off[{name}]"] = binary_scores(p["off"][mask], y["off"][mask])["f1"]
-            m[f"clip_acc_off[{name}]"] = float((p["off"][mask] == y["off"][mask]).all(1).mean())
     return m
 
 

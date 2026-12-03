@@ -102,7 +102,7 @@ def test_v1_learns_planted_signal(tmp_path, monkeypatch):
     # the best epoch's val results: logits, metrics at the two thresholds tuned on val, per-class table
     ev = json.loads((res / "eval.json").read_text())
     assert ev["epoch"] == best["epoch"] and abs(ev["map_off"] - best["map_off"]) < 1e-9
-    assert {"t_a", "t_v", "f1_off", "acc_off", "clip_acc_off"} <= set(ev)
+    assert {"t_a", "t_v", "t_o", "f1_off", "acc_off"} <= set(ev)
     assert len(pd.read_csv(res / "per_class.csv")) == C
     val = np.load(res / "val_logits.npz")
     # the checkpoint rebuilds the model: same val logits as the run itself

@@ -19,7 +19,7 @@ def _logits(t):
 def test_perfect_logits_give_perfect_metrics():
     t = _targets(np.random.default_rng(0))
     m = evaluate(_logits(t[..., 0]), _logits(t[..., 1]), t)
-    for k in ["map_a", "map_v", "map_off", "acc_a", "f1_a", "f1_v", "acc_off", "f1_off", "clip_acc_off"]:
+    for k in ["map_a", "map_v", "map_off", "acc_a", "f1_a", "f1_v", "acc_off", "f1_off"]:
         assert abs(m[k] - 1.0) < 1e-9, (k, m[k])
     assert -3 < m["t_a"] < 3 and -3 < m["t_v"] < 3 and 0 < m["t_o"] < 1
 
@@ -54,7 +54,7 @@ def test_fixed_thresholds_and_slices():
     mask[:50] = True
     z_a, z_v = _logits(t[..., 0]), _logits(t[..., 1])
     m = stage1_metrics(z_a, z_v, t, t_a=0.0, t_v=0.0, t_o=0.5, slices={"voice_over": mask})
-    assert m["f1_off[voice_over]"] == 1.0 and m["clip_acc_off[voice_over]"] == 1.0
+    assert m["f1_off[voice_over]"] == 1.0
     # O never reaches 1: no off-screen calls at all
     m = stage1_metrics(z_a, z_v, t, t_a=0.0, t_v=0.0, t_o=1.0)
     assert m["predicted_offscreen_pairs"] == 0 and m["recall_off"] == 0.0

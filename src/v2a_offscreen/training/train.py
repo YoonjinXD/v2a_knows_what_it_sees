@@ -264,8 +264,8 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             save(out_dir / "best.pt", epoch, m)
         save(out_dir / "last.pt", epoch, m)
         log(f"epoch {epoch:3d} loss {m['train_loss']:.4f} (val {m['val_loss']:.4f}) | val mAP A {m['map_a']:.3f} "
-            f"V {m['map_v']:.3f} off {m['map_off']:.3f} | off-screen F1 {m['f1_off']:.3f}, clip acc "
-            f"{m['clip_acc_off']:.3f}{' *' if improved else ''} [{m['epoch_seconds']:.0f}s]")
+            f"V {m['map_v']:.3f} off {m['map_off']:.3f} | off-screen F1 {m['f1_off']:.3f}"
+            f"{' *' if improved else ''} [{m['epoch_seconds']:.0f}s]")
     if tb:
         tb.close()
     minutes_training = (time.time() - t_start) / 60
@@ -333,7 +333,7 @@ def write_summary(res_dir: Path, run: dict, history: list[dict], ev: dict) -> No
         "",
         thresholds_line(ev) + " Tuned on val, so the thresholded numbers are a little optimistic.",
         "",
-        "Off-screen F1 and clip accuracy by clip slice:",
+        "Off-screen F1 by clip slice:",
         "",
         *metrics_table(rows, SLICE_KEYS, SLICE_NAMES),
         "",

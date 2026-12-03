@@ -134,7 +134,7 @@ All on val during development; test numbers once, at the end.
 | Test | What it shows | Data |
 |---|---|---|
 | **Val sync set** | Did S learn sync at all? ROC AUC of S, matching against each kind of negative, reported separately: shifted (by size), swapped same class, swapped same video | 617 val clips with an AV class, one example of each kind (fixed seed) |
-| **VGGSounder val, v2 against v1** | The usual table (mAP off, F1 off, precision, recall, clip accuracy, slices, predict-nothing row) with O including S | 765 val clips |
+| **VGGSounder val, v2 against v1** | The usual table (mAP off, F1 off, precision, recall, slices, predict-nothing row) with O including S | 765 val clips |
 | **The pairs S is for** | Of the true off-screen pairs with σ(z_V) ≥ 0.5 (39–56), how many v2 now calls off-screen; of the true on-screen pairs, how many S wrongly flips (the cost) | val |
 | **Test-Sync** (Section 8) | Real "seen but not the source" cases, hand-labeled | to build (decide, below) |
 

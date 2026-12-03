@@ -77,8 +77,8 @@ def training_setup(L: dict) -> pd.DataFrame:
         ("schedule", (f"{tc['epochs']} epochs × {r['steps_per_epoch']} steps (batch {tc['batch_size']}); linear warm-up "
                      f"{tc['warmup_epochs']} epoch(s), then cosine decay to 0")),
         ("model selection", f"best val `{r['select_metric']}` → epoch {r['best_epoch']}"),
-        ("threshold", f"off-screen if O = σ(z_A)·(1−σ(z_V)) ≥ {L['val'].t_o:.3g} (all classes, best off-screen F1 "
-                      f"on val); diagnostic A ≥ {L['val'].t_a:.2f}, V ≥ {L['val'].t_v:.2f}"),
+        ("threshold", (f"off-screen if O = σ(z_A)·(1−σ(z_V)) ≥ {L['val'].t_o:.3g} (all classes, best off-screen F1 "
+                       f"on val); diagnostic A ≥ {L['val'].t_a:.2f}, V ≥ {L['val'].t_v:.2f}")),
         ("compute", f"{r['device']}, {r['minutes_training']:.1f} min training, {r['minutes_total']:.1f} min total"),
     ]
     return pd.DataFrame(rows, columns=["", "this run"]).set_index("")
@@ -261,7 +261,6 @@ def plot_learning_curves(L: dict) -> None:
         ax.plot(ep, [m["map_off"] for m in h], "o-", color="#d62728", ms=3.5, label="mAP off-screen (no threshold)")
         ax.plot(ep, [m["f1_off"] for m in h], "o-", color="#9467bd", ms=3.5, label="off-screen F1 (thresholds tuned "
                 "per epoch)")
-        ax.plot(ep, [m["clip_acc_off"] for m in h], "o-", color="0.5", ms=3.5, label="clip accuracy, off-screen")
     else:  # runs from before 2026-12-02 logged the old metrics per epoch
         ax.plot(ep, [m["offscreen_ap"] for m in h], "o-", color="#d62728", ms=3.5,
                 label="off-screen AP over all pairs (old metric)")

@@ -408,7 +408,7 @@ def compare_decisions(versions: dict[str, tuple], truth, classes):
 def metrics_frame(runs: dict[str, dict], keys: list[str] | None = None, names: dict | None = None):
     """One row per run/version, one column per metric (eval/report.py's names); the best value per column bold."""
     keys = keys or ["map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off", "precision_off", "recall_off",
-                    "acc_off", "clip_acc_off"]
+                    "acc_off"]
     names = names or {**METRIC_NAMES, **SLICE_NAMES}
     df = pd.DataFrame({n: {names.get(k, k): m.get(k) for k in keys} for n, m in runs.items()}).T.astype(float)
     return df.style.format("{:.3f}", na_rep="–").highlight_max(axis=0, props="font-weight: bold")
@@ -422,8 +422,7 @@ def predict_nothing(run: Run) -> dict:
     return stage1_metrics(zeros, zeros, run.targets, np.inf, np.inf, np.inf, run.slices)
 
 
-def plot_metric_bars(runs: dict[str, dict], keys=("map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off",
-                                                    "clip_acc_off")) -> None:
+def plot_metric_bars(runs: dict[str, dict], keys=("map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off")) -> None:
     plt = _plt()
     names = list(runs)
     fig, ax = plt.subplots(figsize=(12.5, 3.8))
@@ -436,7 +435,7 @@ def plot_metric_bars(runs: dict[str, dict], keys=("map_a", "map_v", "map_off", "
         for xx, v in zip(x, vals):
             ax.text(xx, v + 0.01, f"{v:.2f}", ha="center", fontsize=7)
     ax.set_xticks(np.arange(len(keys)), [METRIC_NAMES.get(k, k) for k in keys])
-    ax.set(ylim=(0, 1), ylabel="val", title="val metrics (mAP: no threshold; F1 off / clip acc: at t_O; F1 A / V: at t_A / t_V)")
+    ax.set(ylim=(0, 1), ylabel="val", title="val metrics (mAP: no threshold; F1 off: at t_O; F1 A / V: at t_A / t_V)")
     ax.legend(fontsize=8)
     fig.tight_layout()
     plt.show()
@@ -466,10 +465,9 @@ def offscreen_errors(runs: dict[str, Run]) -> pd.DataFrame:
 
 
 def slices_table(runs: dict[str, dict]):
-    """Off-screen F1 and clip accuracy on the clip slices (voice-over and background music are the typical
-    off-screen sounds; static-image clips have little to see)."""
-    keys = [f"f1_off[{k}]" for k in SLICES] + [f"clip_acc_off[{k}]" for k in SLICES]
-    return metrics_frame(runs, keys)
+    """Off-screen F1 on the clip slices (voice-over and background music are the typical off-screen sounds;
+    static-image clips have little to see)."""
+    return metrics_frame(runs, [f"f1_off[{k}]" for k in SLICES])
 
 
 def speech_ranks(runs: dict[str, Run], names: list[str] = SPEECH) -> pd.DataFrame:

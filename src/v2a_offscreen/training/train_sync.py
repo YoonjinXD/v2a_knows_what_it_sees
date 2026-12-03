@@ -51,7 +51,7 @@ from v2a_offscreen.models.sync import build_sync_model
 from v2a_offscreen.training.losses import stage1_loss
 from v2a_offscreen.training.train import _plain, git_commit, load_tokens, pad_mask, pick_device
 
-REAL_KEYS = ["map_off", "f1_off", "precision_off", "recall_off", "clip_acc_off", "t_o"]
+REAL_KEYS = ["map_off", "f1_off", "precision_off", "recall_off", "t_o"]
 SYNC_KINDS = ["shifted", "swapped", "swapped_same_video"]
 
 
@@ -359,7 +359,7 @@ def write_sync_summary(res_dir: Path, run: dict, history: list[dict], ev: dict, 
          f"{ev['t_o']:.3g}; the v1 base alone, O = σ(z_A)·(1 − σ(z_V)) ≥ {ev.get('t_o_v1', float('nan')):.3g}. "
          "Tuned on val, so the thresholded numbers are a little optimistic."),
         "",
-        "Off-screen F1 and clip accuracy by clip slice:",
+        "Off-screen F1 by clip slice:",
         "",
         *metrics_table(rows, SLICE_KEYS, SLICE_NAMES),
         "",
