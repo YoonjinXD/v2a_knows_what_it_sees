@@ -24,11 +24,13 @@ wandb/
 *.npy
 *.npz
 *.h5
-# ...except the val logits the team notebooks read: v0's (~2 MB, notebook 02) and each v1 run's val logits and
-# per-epoch tracked clips (~2 MB per run, notebook 03)
-!results/stage1/v0_calib/*/val_logits.npz
-!results/stage1/*/calib/val_logits.npz
+# ...except the small per-run results the laptop re-scores and the team notebooks read: v0's val logits
+# (results/stage1/v0/<encoder>/, notebook 02), each training run's val logits and per-epoch tracked clips
+# (notebook 03), and each v2 run's val sync set (~2 MB each)
+!results/stage1/v0/*/val_logits.npz
+!results/stage1/*/val_logits.npz
 !results/stage1/*/tracked.npz
+!results/stage1/*/sync_val.npz
 
 # Keep folder placeholders
 !**/.gitkeep
