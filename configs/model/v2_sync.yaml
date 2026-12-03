@@ -1,22 +1,36 @@
-# v2: add the Sync decoder (S column), trained on self-made shifted / swapped examples.
+# v2 (phase 4): the Sync decoder S on top of a frozen v1 run, which keeps A and V. docs/v2_sync_design.md.
+# Override any key from the command line: python scripts/train_sync.py --name x input=learned train.lr=1e-4
 version: v2
-encoder: pe_av
-embed_dim: 1024
-num_classes: 309
-decoder:
+embeddings: data/embeddings/pe-av-large
+model_dir: data/models/pe-av-large   # PE-AV weights: the frozen AV fusion module re-runs on the cached tokens
+base_run: v1_base                    # v1 run whose A and V v2 keeps (results/stage1/<run>/val_logits.npz); switch to
+                                     # the round-3 winner once it is chosen
+input: pe_fusion                     # pe_fusion: PE-AV's frozen fused tokens | learned: the raw audio and video tokens
+                                     # through a small fusion trained here (the control)
+template: mean                       # text_av prompt template index into text.npz, or mean
+
+model:
+  d_model: 512
   layers: 2
   heads: 8
   dropout: 0.1
-heads: [audible, visible, sync]
-sync_negatives:
-  shift_seconds: [2.0, 5.0]       # min / max audio offset for "shifted" examples
-  p_matching: 0.5
-  p_shifted: 0.25
-  p_swapped: 0.25
-  continuous_classes: data/raw/continuous_classes.txt  # wind, music...: swap only, never shift
+  fusion_layers: 2                   # learned input only
+
+sync:                                # data/sync.py
+  window_seconds: 6.0                # every example: 150 audio tokens, 180 video frames
+  shift_seconds: [1.0, 2.0]          # shifted examples move the audio by 1-2 s (0.2 s steps), either way
+  mix: {matching: 0.5, shifted: 0.25, swapped: 0.25}
+  same_video_swap: 0.5               # share of swaps taken from another clip of the same YouTube video, when one exists
+  stationary_quantile: 0.8           # no shifted examples for clips whose audio is more stationary than 80% of train
+  val_seed: 0                        # the fixed val sync set
+
 train:
+  epochs: 15
   batch_size: 64
-  lr: 1.0e-4
-  weight_decay: 0.01
-  epochs: 20
-  loss: bce
+  lr: 5.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 1
+  grad_clip: 1.0
+  seed: 0
+
+select_metric: sync_auc              # val ROC AUC, mean of matching-vs-shifted and matching-vs-swapped

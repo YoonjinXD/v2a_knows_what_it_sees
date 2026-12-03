@@ -11,6 +11,10 @@ t_o is picked on val by best off-screen F1 over every cut point (`tune_threshold
 threshold each, t_a on z_a and t_v on z_v (best A / V F1); they only feed the diagnostic A and V scores and
 split the pairs that are not off-screen into on-screen and absent (inference/decision.py).
 
+v2 (phase 4) adds the sync logit z_s: a sound counts as seen only if it is visible AND in sync, so
+    O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s))
+with the same single threshold. Every function below takes an optional z_s; without it, O is v1's.
+
 Reported (`stage1_metrics`):
   map_a / map_v / map_off   mean over classes of the per-class AP (classes with at least one positive).
                             Needs no threshold. Off-screen score: O (the same score t_o cuts).
@@ -21,6 +25,8 @@ Reported (`stage1_metrics`):
                             clip with no off-screen sound counts as right if nothing is predicted).
   f1_off[slice], clip_acc_off[slice]
                             the same on clip slices (voice-over, background music, static image, none of these).
+
+`sync_scores` scores S itself on sync examples (data/sync.py): ROC AUC of matching against each kind of negative.
 """
 from __future__ import annotations
 
@@ -81,9 +87,11 @@ def binary_scores(pred: np.ndarray, true: np.ndarray) -> dict[str, float]:
             "recall": recall, "f1": 2 * precision * recall / max(precision + recall, 1e-12)}
 
 
-def predictions(z_a: np.ndarray, z_v: np.ndarray, t_a: float, t_v: float, t_o: float) -> dict[str, np.ndarray]:
+def predictions(z_a: np.ndarray, z_v: np.ndarray, t_a: float, t_v: float, t_o: float,
+                z_s: np.ndarray | None = None) -> dict[str, np.ndarray]:
     """0/1 calls per (clip, class): audible (z_a >= t_a), visible (z_v >= t_v) and off-screen (O >= t_o)."""
-    return {"a": np.asarray(z_a) >= t_a, "v": np.asarray(z_v) >= t_v, "off": offscreen_score(z_a, z_v) >= t_o}
+    return {"a": np.asarray(z_a) >= t_a, "v": np.asarray(z_v) >= t_v,
+            "off": offscreen_score(z_a, z_v, z_s) >= t_o}
 
 
 def truths(targets: np.ndarray) -> dict[str, np.ndarray]:
@@ -91,9 +99,11 @@ def truths(targets: np.ndarray) -> dict[str, np.ndarray]:
     return {"a": a, "v": v, "off": a & ~v}
 
 
-def offscreen_score(z_a: np.ndarray, z_v: np.ndarray) -> np.ndarray:
-    """O = P(audible) * P(not visible), the score both mAP off and the off-screen threshold t_o use."""
-    return sigmoid(z_a) * (1 - sigmoid(z_v))
+def offscreen_score(z_a: np.ndarray, z_v: np.ndarray, z_s: np.ndarray | None = None) -> np.ndarray:
+    """O = P(audible) * P(not seen), the score both mAP off and the off-screen threshold t_o use. Seen = visible
+    (v1), or visible and in sync (v2, with z_s)."""
+    seen = sigmoid(z_v) if z_s is None else sigmoid(z_v) * sigmoid(z_s)
+    return sigmoid(z_a) * (1 - seen)
 
 
 def stage1_metrics(
@@ -104,15 +114,16 @@ def stage1_metrics(
     t_v: float,
     t_o: float,
     slices: dict[str, np.ndarray] | None = None,
+    z_s: np.ndarray | None = None,
 ) -> dict[str, float]:
     """Every metric of the module docstring at the given thresholds (t_a, t_v: logits; t_o: on O)."""
     y = truths(targets)
-    p = predictions(z_a, z_v, t_a, t_v, t_o)
+    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s)
     m: dict[str, float] = {
         "t_a": float(t_a), "t_v": float(t_v), "t_o": float(t_o),
         "map_a": float(np.nanmean(per_class_ap(y["a"], z_a))),
         "map_v": float(np.nanmean(per_class_ap(y["v"], z_v))),
-        "map_off": float(np.nanmean(per_class_ap(y["off"], offscreen_score(z_a, z_v)))),
+        "map_off": float(np.nanmean(per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s)))),
     }
     for h in HEADS:
         m.update({f"{k}_{h}": v for k, v in binary_scores(p[h], y[h]).items()})
@@ -132,11 +143,61 @@ def evaluate(
     targets: np.ndarray,
     slices: dict[str, np.ndarray] | None = None,
     thresholds: tuple[float, float, float] | None = None,
+    z_s: np.ndarray | None = None,
 ) -> dict[str, float]:
     """stage1_metrics at `thresholds` (t_a, t_v, t_o), or at the thresholds tuned on these same clips (val) if
     None."""
     if thresholds is None:
         y = truths(targets)
         thresholds = (tune_threshold(z_a, y["a"]), tune_threshold(z_v, y["v"]),
-                      tune_threshold(offscreen_score(z_a, z_v), y["off"]))
-    return stage1_metrics(z_a, z_v, targets, *thresholds, slices=slices)
+                      tune_threshold(offscreen_score(z_a, z_v, z_s), y["off"]))
+    return stage1_metrics(z_a, z_v, targets, *thresholds, slices=slices, z_s=z_s)
+
+
+def _auc(pos: np.ndarray, neg: np.ndarray) -> float:
+    from sklearn.metrics import roc_auc_score
+
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    return float(roc_auc_score(np.r_[np.ones(len(pos)), np.zeros(len(neg))], np.r_[pos, neg]))
+
+
+def sync_scores(z: np.ndarray, kinds: list[str] | np.ndarray, negatives=("shifted", "swapped"),
+                extra=("swapped_same_video",)) -> dict[str, float]:
+    """S on sync examples, one (example, class) pair per entry: logits z and each pair's example kind
+    ("matching" = in sync; everything else is not). ROC AUC of matching against each kind of negative
+    (sync_auc[<kind>]), against all of them (sync_auc_all), and `sync_auc`, the mean over `negatives`: the
+    selection metric, so the easy swapped examples cannot hide a failure on the shifted ones."""
+    z, kinds = np.asarray(z, dtype=np.float64), np.asarray(kinds)
+    pos = z[kinds == "matching"]
+    m = {f"sync_auc[{k}]": _auc(pos, z[kinds == k]) for k in (*negatives, *extra)}
+    m["sync_auc_all"] = _auc(pos, z[kinds != "matching"])
+    m["sync_auc"] = float(np.nanmean([m[f"sync_auc[{k}]"] for k in negatives]))
+    m.update({f"sync_pairs[{k}]": int((kinds == k).sum()) for k in ("matching", *negatives, *extra)})
+    return m
+
+
+def sync_effect(z_a: np.ndarray, z_v: np.ndarray, z_s: np.ndarray, targets: np.ndarray, t_o_v1: float,
+                t_o_v2: float) -> dict[str, float]:
+    """What S changes on real (VGGSounder) pairs, v2 at its threshold against v1 at its own:
+    - hiV off: true off-screen pairs that v1's V calls visible (sigmoid(z_v) >= 0.5), the case only S can fix;
+      the share called off-screen by v1 and by v2.
+    - on: true on-screen (AV) pairs, which S can only hurt; the share wrongly called off-screen by v1 and by v2.
+    - S on its own (no threshold): ROC AUC of S between on-screen pairs and hiV off-screen pairs (and all
+      off-screen pairs), and the mean P(in sync) on each."""
+    y = truths(targets)
+    on, off = y["a"] & y["v"], y["off"]
+    hiv = off & (sigmoid(z_v) >= 0.5)
+    o1 = offscreen_score(z_a, z_v) >= t_o_v1
+    o2 = offscreen_score(z_a, z_v, z_s) >= t_o_v2
+    ps = sigmoid(z_s)
+
+    def share(x, m):
+        return float(x[m].mean()) if m.any() else float("nan")
+
+    return {
+        "hiV_off_pairs": int(hiv.sum()), "hiV_off_called_v1": share(o1, hiv), "hiV_off_called_v2": share(o2, hiv),
+        "on_pairs": int(on.sum()), "on_called_v1": share(o1, on), "on_called_v2": share(o2, on),
+        "s_auc_real[hiV]": _auc(ps[on], ps[hiv]), "s_auc_real[off]": _auc(ps[on], ps[off]),
+        "s_mean[on]": share(ps, on), "s_mean[off]": share(ps, off),
+    }

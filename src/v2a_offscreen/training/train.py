@@ -1,7 +1,7 @@
 """v1 training on cached PE-AV embeddings: only the decoders learn (Section 5).
 
 Train on the train split, pick the best epoch on val, never touch test. Every epoch is scored on val with the
-plain metrics of eval/metrics.py (two global thresholds, one per head, tuned on val). Writes
+plain metrics of eval/metrics.py (one global threshold on the off-screen score O, tuned on val). Writes
   outputs/stage1/<name>/   best.pt, last.pt, config.yaml, tensorboard/                       (git-ignored)
   results/stage1/<name>/   summary.md, run.json, metrics.jsonl (one line per epoch, epoch 0 = untrained),
                            tracked.npz (logits of a few val clips after every epoch), and for the best epoch

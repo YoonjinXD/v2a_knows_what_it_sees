@@ -1,6 +1,6 @@
 """Stage 1 model, baseline version (phase 3): Audio decoder -> A, Video decoder -> V.
 
-The Sync decoder (S, on fused AV tokens) is added in phase 4, after the A + V baseline is analysed.
+The Sync decoder (S, phase 4) is a separate module, models/sync.py: v2 keeps this model frozen and adds S.
 Class queries are frozen PE-AV text embeddings, stored as buffers so a checkpoint is self-contained.
 """
 from __future__ import annotations

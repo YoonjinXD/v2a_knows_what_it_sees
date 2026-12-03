@@ -16,6 +16,7 @@ Run from the repo root, with the package installed (`uv pip install -e ".[dev]"`
 | `check_embeddings.py` | Counts, NaN check, lengths, speed → `results/embeddings/<model>.md` | cluster step 4 | ready |
 | `run_v0.py` | v0 zero-shot: PE-AV's own audio-text / video-text match logits per class, one global threshold on the off-screen score O tuned on val, plain metrics → `results/stage1/v0/<name>/` (incl. val logits for notebook 02) | cluster step 5 | ready |
 | `train.py --name <run> [key=value ...]` | v1: train the A / V class-query decoders (no sync) on train, best epoch by val mAP off → `results/stage1/<run>/` (learning curve, tracked val clips, val logits, metrics; read by notebook 03) | cluster step 6 | ready |
+| `train_sync.py --name <run> [key=value ...] [--check]` | v2: train the Sync decoder on shifted / swapped sync examples, on top of a frozen v1 run's A and V (`base_run`), best epoch by val sync AUC → `results/stage1/<run>/` (sync AUCs, val logits with `z_s`, metrics). `--check` only validates the config and paths | cluster step 7 | ready |
 | `evaluate.py [run ...]` | Re-score runs from their saved val logits (one global threshold on O, plain metrics) and write `results/stage1/summary.md`, one table of every run | laptop | ready |
 | `build_test_mix.py` | Test-Mix clips (on-screen clip + added off-screen sound) | cluster | TODO (phase 5) |
 | `run_stage2.py` | Remove off-screen sounds found by Stage 1 | cluster | TODO (phase 5) |

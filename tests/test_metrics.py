@@ -75,3 +75,29 @@ def test_offscreen_call_is_a_threshold_on_O():
     off = (t[..., 0] > 0.5) & (t[..., 1] < 0.5)
     assert abs(m["t_o"] - tune_threshold(offscreen_score(za, zv), off)) < 1e-12
     assert abs(m["f1_off"] - max(threshold_curve(offscreen_score(za, zv), off)["f1"])) < 1e-9
+
+
+def test_sync_logit_only_matters_where_something_is_seen():
+    from v2a_offscreen.eval.metrics import offscreen_score
+
+    rng = np.random.default_rng(6)
+    z_a, z_v = rng.normal(0, 3, (20, 9)), rng.normal(0, 3, (20, 9))
+    np.testing.assert_allclose(offscreen_score(z_a, z_v, np.full_like(z_a, 50.0)), offscreen_score(z_a, z_v))
+    # S = 0 everywhere: nothing counts as seen, so O is just P(audible)
+    np.testing.assert_allclose(offscreen_score(z_a, z_v, np.full_like(z_a, -50.0)), 1 / (1 + np.exp(-z_a)))
+    t = _targets(np.random.default_rng(7))
+    za, zv = _logits(t[..., 0]), _logits(t[..., 1])
+    assert evaluate(za, zv, t, z_s=np.full(za.shape, 50.0))["f1_off"] == evaluate(za, zv, t)["f1_off"]
+
+
+def test_sync_scores_per_kind():
+    from v2a_offscreen.eval.metrics import sync_scores
+
+    rng = np.random.default_rng(8)
+    kinds = np.array(["matching"] * 200 + ["shifted"] * 100 + ["swapped"] * 100 + ["swapped_same_video"] * 20)
+    z = np.r_[rng.normal(2, 1, 200), rng.normal(-2, 1, 100), rng.normal(2, 1, 100), rng.normal(-9, 1, 20)]
+    m = sync_scores(z, kinds)
+    assert m["sync_auc[shifted]"] > 0.95 and abs(m["sync_auc[swapped]"] - 0.5) < 0.1
+    assert m["sync_auc[swapped_same_video]"] == 1.0
+    assert abs(m["sync_auc"] - (m["sync_auc[shifted]"] + m["sync_auc[swapped]"]) / 2) < 1e-12
+    assert m["sync_pairs[matching]"] == 200

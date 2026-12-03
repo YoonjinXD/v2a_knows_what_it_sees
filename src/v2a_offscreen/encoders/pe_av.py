@@ -14,8 +14,8 @@ H = 1792 for pe-av-large, 768 for pe-av-small. The text tower (ModernBERT) gives
 and text_av (pairs with av_emb). PE-AV is trained with a sigmoid loss, so
 sigmoid(emb · text * scale + bias) is a per-pair match probability; `logit_params()` returns the scales.
 
-The fused AV token sequence is not cached: in phase 4 the frozen fusion module is re-run on cached audio
-and video tokens, because the sync training data shifts and swaps the audio.
+The fused AV token sequence is not cached: in phase 4 the frozen fusion module (`AVFusion`) is re-run on cached
+audio and video tokens, because the sync training data shifts and swaps the audio.
 """
 from __future__ import annotations
 
@@ -215,6 +215,106 @@ class PEAV:
             "av_text_scale": m.text_audio_video_logit_scale.item(),
             "av_text_bias": m.text_audio_video_logit_bias.item(),
         }
+
+
+def align_video_to_audio(
+    video: torch.Tensor,
+    t_audio: int,
+    audio_len: torch.Tensor | None = None,
+    video_len: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Resample video tokens (B, Tv, H) to the audio rate (B, t_audio, H) by nearest neighbour, as PE-AV's fusion
+    embedder does (`PeAudioVideoEncoderEmbedder._align_video_hidden_state`, same branches). With lengths, each
+    clip's real frames are stretched over its real audio tokens and the rest is zero."""
+    if video.shape[1] == t_audio:
+        return video
+    if audio_len is None and video_len is None:
+        return nn.functional.interpolate(video.transpose(1, 2), size=t_audio, mode="nearest").transpose(1, 2)
+    b = video.shape[0]
+    a_len = audio_len if audio_len is not None else torch.full((b,), t_audio, device=video.device)
+    v_len = video_len if video_len is not None else torch.full((b,), video.shape[1], device=video.device)
+    if bool((a_len == video.shape[1]).all()) or bool((v_len == t_audio).all()):
+        return nn.functional.interpolate(video.transpose(1, 2), size=t_audio, mode="nearest").transpose(1, 2)
+    out = video.new_zeros(b, t_audio, video.shape[-1])
+    for i in range(b):
+        la, lv = int(a_len[i]), int(v_len[i])
+        if la > 0 and lv > 0:
+            out[i, :la] = nn.functional.interpolate(video[i, :lv][None].transpose(1, 2), size=la,
+                                                    mode="nearest").transpose(1, 2)[0]
+    return out
+
+
+class AVFusion(nn.Module):
+    """PE-AV's frozen audio-video fusion module, run on cached audio and video tokens (phase 4, Sync decoder).
+
+    It is the part of PeAudioVideoEncoder after the two unimodal encoders: the video tokens are projected and
+    resampled to the audio rate, concatenated with the audio tokens time step by time step, given a CLS token and
+    a ResNet block, and run through the fusion transformer. The unimodal encoders are dropped, so this holds
+    ~0.25B parameters instead of 2.2B. On the real weights it reproduces PE-AV's own fused embedding exactly
+    (docs/v2_sync_design.md, section 2).
+    """
+
+    def __init__(self, model):
+        """model: a PeAudioVideoModel. Only the fusion parts (and the AV head, for checks) are kept."""
+        super().__init__()
+        enc = model.audio_video_encoder
+        e = enc.embedder
+        self.config = enc.config
+        self.video_proj, self.video_norm = e.video_proj, e.video_norm
+        self.concat_modality_proj, self.data_proj = e.concat_modality_proj, e.data_proj
+        self.patch_embedder = enc.patch_embedder
+        self.layers = nn.ModuleList(list(enc.layers[: enc.config.num_hidden_layers]))
+        self.norm, self.output, self.rotary_emb = enc.norm, enc.output, enc.rotary_emb
+        self.av_head = model.audio_video_head
+        self.requires_grad_(False)
+        self.eval()
+
+    @classmethod
+    def from_pretrained(cls, name_or_path: str, dtype: torch.dtype = torch.float32) -> AVFusion:
+        """Load PE-AV on the CPU (through load_config, see above), keep the fusion module, drop the rest."""
+        from transformers import PeAudioVideoModel
+
+        model = PeAudioVideoModel.from_pretrained(name_or_path, config=load_config(name_or_path), dtype=dtype)
+        return cls(model)
+
+    @property
+    def d_model(self) -> int:
+        return self.config.hidden_size
+
+    def train(self, mode: bool = True):  # frozen: always in eval mode (no dropout)
+        return super().train(False)
+
+    @torch.no_grad()
+    def forward(
+        self,
+        audio: torch.Tensor,
+        video: torch.Tensor,
+        audio_len: torch.Tensor | None = None,
+        video_len: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """audio (B, Ta, H) and video (B, Tv, H) encoder tokens, optionally with real lengths (B,) for padded clips.
+        Returns the fused tokens (B, Ta, H), one per audio time step, and the fused CLS state (B, H)."""
+        from transformers.masking_utils import create_bidirectional_mask
+
+        t_audio = audio.shape[1]
+        if audio_len is not None and bool((audio_len >= t_audio).all()) and (
+                video_len is None or bool((video_len >= video.shape[1]).all())):
+            audio_len = video_len = None  # nothing is padded
+        vh = self.video_proj(video.transpose(1, 2)).transpose(1, 2)
+        vh = self.video_norm(align_video_to_audio(vh, t_audio, audio_len, video_len))
+        x = self.data_proj(self.concat_modality_proj(torch.cat([audio, vh], dim=-1)))
+        mask = None
+        if audio_len is not None or video_len is not None:
+            a_len = audio_len if audio_len is not None else torch.full((len(x),), t_audio, device=x.device)
+            mask = (torch.arange(t_audio, device=x.device)[None] < a_len.to(x.device)[:, None]).long()
+        x, attn = self.patch_embedder(x, padding_mask=mask)
+        if attn is not None:
+            attn = create_bidirectional_mask(config=self.config, inputs_embeds=x, attention_mask=attn)
+        pos = self.rotary_emb(x, torch.arange(x.shape[1], device=x.device)[None])
+        for layer in self.layers:
+            x = layer(x, attention_mask=attn, position_embeddings=pos)
+        x = self.output(self.norm(x))
+        return x[:, 1:], x[:, 0]
 
 
 def match_logits(emb: np.ndarray, text: np.ndarray, scale: float, bias: float) -> np.ndarray:

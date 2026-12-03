@@ -130,3 +130,37 @@ def test_load_config_restores_vision_head_size(tmp_path):
     fixed = PeAudioVideoModel.from_pretrained(tmp_path, config=load_config(str(tmp_path)))
     head = fixed.video_model.video_encoder.embedder.vision_model.timm_model.head.weight
     assert head.shape[0] == 32
+
+
+@pytest.mark.parametrize("padded", [False, True])
+def test_fusion_on_cached_tokens_matches_model(padded, tmp_path):
+    """Phase 4 re-runs only the fusion module on cached audio / video tokens; it must give the full model's fused
+    tokens and CLS, also for a padded clip and after loading from disk."""
+    from v2a_offscreen.data.media import normalize_frames
+    from v2a_offscreen.encoders.pe_av import AVFusion
+
+    model = _tiny_model()
+    rng = np.random.default_rng(3)
+    wav = torch.from_numpy(rng.standard_normal((2, 48000), dtype=np.float32) * 0.1)
+    frames = torch.from_numpy(rng.integers(0, 255, (2, 6, 64, 64, 3), dtype=np.uint8))
+    kw, a_len, v_len = {}, None, None
+    if padded:  # clip 1: 0.6 s of audio (15 tokens) and 4 real frames
+        wav[1, 28800:] = 0.0
+        kw = {"padding_mask": (torch.arange(48000)[None] < torch.tensor([48000, 28800])[:, None]).long(),
+              "padding_mask_videos": (torch.arange(6)[None] < torch.tensor([6, 4])[:, None]).long()}
+        a_len, v_len = torch.tensor([25, 15]), torch.tensor([6, 4])
+    with torch.no_grad():
+        ref = model.audio_video_encoder(input_values=wav[:, None, :], pixel_values_videos=normalize_frames(frames), **kw)
+    a, v = ref.audio_model_output.last_hidden_state, ref.video_model_output.last_hidden_state
+    assert a.shape[1] == 25 and v.shape[1] == 6  # video gets resampled to the audio rate inside the fusion
+
+    fusion = AVFusion(model)
+    tok, cls = fusion(a, v, a_len, v_len)
+    np.testing.assert_allclose(cls.numpy(), ref.pooler_output.numpy(), atol=1e-5)
+    np.testing.assert_allclose(tok.numpy(), ref.last_hidden_state.numpy(), atol=1e-5)
+    assert not any(p.requires_grad for p in fusion.parameters())
+
+    model.save_pretrained(tmp_path)
+    tok2, cls2 = AVFusion.from_pretrained(str(tmp_path))(a, v, a_len, v_len)
+    np.testing.assert_allclose(cls2.numpy(), cls.numpy(), atol=1e-5)
+    np.testing.assert_allclose(tok2.numpy(), tok.numpy(), atol=1e-5)

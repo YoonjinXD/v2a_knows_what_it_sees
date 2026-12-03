@@ -1,11 +1,9 @@
 import random
 from collections import Counter
 
-import numpy as np
 import pandas as pd
 
 from v2a_offscreen.data.splits import stratified_group_split
-from v2a_offscreen.data.sync_examples import SHIFTED, make_sync_example
 from v2a_offscreen.data.vggsounder import build_av_targets
 
 
@@ -50,10 +48,3 @@ def test_av_targets_from_modality_codes():
     t = build_av_targets(rows, ["dog barking", "goat bleating", "people laughing", "playing guitar"])
     assert t.tolist() == [[0, 1], [1, 1], [1, 0], [0, 0]]
 
-
-def test_continuous_class_never_shifted():
-    rows = np.random.randn(250, 8).astype(np.float32)
-    rng = random.Random(0)
-    for _ in range(200):
-        _, _, kind = make_sync_example(rows, rows, 25, (2.0, 5.0), (0.5, 0.25, 0.25), True, rng)
-        assert kind != SHIFTED

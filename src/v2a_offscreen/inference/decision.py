@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from v2a_offscreen.eval.metrics import sigmoid
+from v2a_offscreen.eval.metrics import offscreen_score
 
 ON, OFF, ABSENT = "on_screen", "off_screen", "absent"
 ON_CODE, OFF_CODE, ABSENT_CODE = 0, 1, 2
@@ -24,9 +24,8 @@ NAMES = {ON_CODE: ON, OFF_CODE: OFF, ABSENT_CODE: ABSENT}
 
 
 def score(z_a, z_v, z_s=None) -> np.ndarray:
-    """The off-screen score O for logits of the same shape (or scalars)."""
-    seen = sigmoid(z_v) if z_s is None else sigmoid(z_v) * sigmoid(z_s)
-    return sigmoid(z_a) * (1 - seen)
+    """The off-screen score O for logits of the same shape (or scalars): eval/metrics.py's offscreen_score."""
+    return offscreen_score(np.asarray(z_a, dtype=np.float64), np.asarray(z_v, dtype=np.float64), z_s)
 
 
 def decide(z_a, z_v, t_o: float, t_a: float, z_s=None) -> np.ndarray:

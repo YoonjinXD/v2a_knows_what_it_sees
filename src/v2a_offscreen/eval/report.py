@@ -53,10 +53,11 @@ def split_ids(cfg: dict, split: str) -> list[str]:
 
 
 def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, targets: np.ndarray, t_a: float,
-                    t_v: float, t_o: float) -> pd.DataFrame:
-    """Per class on these clips: AP of each head (no threshold) and off-screen F1 at the global threshold t_o."""
+                    t_v: float, t_o: float, z_s: np.ndarray | None = None) -> pd.DataFrame:
+    """Per class on these clips: AP of each head (no threshold) and off-screen F1 at the global threshold t_o
+    (with z_s: v2's off-screen score, which includes S)."""
     y = truths(targets)
-    p = predictions(z_a, z_v, t_a, t_v, t_o)
+    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s)
     tp = (p["off"] & y["off"]).sum(0)
     f1_off = np.where(y["off"].any(0), 2 * tp / np.maximum(p["off"].sum(0) + y["off"].sum(0), 1), np.nan)
     return pd.DataFrame(
@@ -64,7 +65,7 @@ def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, target
             "class": classes,
             "ap_a": per_class_ap(y["a"], z_a),
             "ap_v": per_class_ap(y["v"], z_v),
-            "ap_off": per_class_ap(y["off"], offscreen_score(z_a, z_v)),
+            "ap_off": per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s)),
             "f1_off": f1_off,
             "n_audible": y["a"].sum(0),
             "n_visible": y["v"].sum(0),
@@ -75,28 +76,37 @@ def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, target
 
 
 def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey,
-               extra: dict | None = None) -> dict:
+               extra: dict | None = None, z_s: np.ndarray | None = None) -> dict:
     """Tune the global thresholds (t_o, and t_a / t_v for the diagnostics) on these (val) clips, score them, and write to out_dir:
-        val_logits.npz   clip ids + raw logits z_a, z_v (float32, ~2 MB): the notebooks redo every val figure
-                         from these, so a new plot or metric never needs the cluster
+        val_logits.npz   clip ids + raw logits z_a, z_v (and v2's z_s) (float32, ~2 MB): the notebooks redo every
+                         val figure from these, so a new plot or metric never needs the cluster
         eval.json        thresholds and every metric (eval/metrics.py)
         per_class.csv    per-class AP and off-screen F1
     Returns the metrics."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     targets = key.targets(clips)
-    m = evaluate(z_a, z_v, targets, key.slices(clips))
+    m = evaluate(z_a, z_v, targets, key.slices(clips), z_s=z_s)
     m.update(extra or {})
-    np.savez_compressed(out / "val_logits.npz", clips=np.array(clips), z_a=z_a.astype(np.float32),
-                        z_v=z_v.astype(np.float32))
+    arrays = {"z_a": z_a.astype(np.float32), "z_v": z_v.astype(np.float32)}
+    if z_s is not None:
+        arrays["z_s"] = z_s.astype(np.float32)
+    np.savez_compressed(out / "val_logits.npz", clips=np.array(clips), **arrays)
     (out / "eval.json").write_text(json.dumps(m, indent=1))
-    per_class_table(key.classes, z_a, z_v, targets, m["t_a"], m["t_v"], m["t_o"]).to_csv(out / "per_class.csv", index=False)
+    per_class_table(key.classes, z_a, z_v, targets, m["t_a"], m["t_v"], m["t_o"], z_s).to_csv(
+        out / "per_class.csv", index=False)
     return m
 
 
 def load_logits(path: str | Path) -> tuple[list[str], np.ndarray, np.ndarray]:
     with np.load(path, allow_pickle=False) as f:
         return [str(c) for c in f["clips"]], f["z_a"].astype(np.float64), f["z_v"].astype(np.float64)
+
+
+def load_sync_logits(path: str | Path) -> np.ndarray | None:
+    """v2's z_s from a val_logits.npz, or None for v0 / v1 runs."""
+    with np.load(path, allow_pickle=False) as f:
+        return f["z_s"].astype(np.float64) if "z_s" in f.files else None
 
 
 def metrics_table(rows: dict[str, dict[str, float]], keys: list[str], names: dict[str, str] | None = None

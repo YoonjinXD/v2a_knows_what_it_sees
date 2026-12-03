@@ -3,8 +3,8 @@
     python scripts/evaluate.py                       # every run in results/stage1/ with a val_logits.npz
     python scripts/evaluate.py v1_base v0/pe-av-large
 
-For each run it tunes the two global thresholds on val again and rewrites eval.json, per_class.csv and
-summary.md (eval/metrics.py has the definitions). Then it writes results/stage1/summary.md, one table with every
+For each run it tunes the global thresholds on val again and rewrites eval.json, per_class.csv and summary.md
+(eval/metrics.py has the definitions); for v2 runs also with S (z_s) and the sync AUCs from sync_val.npz. Then it writes results/stage1/summary.md, one table with every
 run. Use it after changing a metric; the training and v0 cluster steps write the same files themselves.
 """
 from __future__ import annotations
@@ -16,12 +16,13 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from v2a_offscreen.eval.metrics import stage1_metrics
+from v2a_offscreen.eval.metrics import evaluate, stage1_metrics, sync_effect, sync_scores
 from v2a_offscreen.eval.report import (
     ACC_KEYS,
     MAIN_KEYS,
     AnswerKey,
     load_logits,
+    load_sync_logits,
     metrics_table,
     split_ids,
     v0_sanity,
@@ -29,6 +30,7 @@ from v2a_offscreen.eval.report import (
     write_v0_summary,
 )
 from v2a_offscreen.training.train import write_summary
+from v2a_offscreen.training.train_sync import predict_nothing, write_sync_summary
 
 ROOT = Path("results/stage1")
 
@@ -43,7 +45,21 @@ def rescore(d: Path, key: AnswerKey, val_ids: set[str]) -> dict:
     clips, z_a, z_v = load_logits(d / "val_logits.npz")
     if set(clips) != val_ids:
         raise SystemExit(f"{d}: its {len(clips)} logits are not the {len(val_ids)} val clips of the current split")
-    if (d / "run.json").exists():  # a v1 training run
+    z_s = load_sync_logits(d / "val_logits.npz")
+    if z_s is not None:  # a v2 run: its own S on top of its base run's A and V
+        run = json.loads((d / "run.json").read_text())
+        history = [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()]
+        targets = key.targets(clips)
+        t_o_v1 = evaluate(z_a, z_v, targets)["t_o"]
+        t_o_v2 = evaluate(z_a, z_v, targets, z_s=z_s)["t_o"]
+        extra = {"epoch": run["best_epoch"], "base_run": run["base_run"], "t_o_v1": t_o_v1,
+                 **sync_effect(z_a, z_v, z_s, targets, t_o_v1, t_o_v2)}
+        sv = np.load(d / "sync_val.npz")
+        mask = sv["mask"]
+        extra.update(sync_scores(sv["z_s"].astype(np.float64)[mask], np.repeat(sv["kinds"], mask.sum(1))))
+        m = write_eval(d, z_a, z_v, clips, key, extra=extra, z_s=z_s)
+        write_sync_summary(d, run, history, m, predict_nothing(targets, key.slices(clips)))
+    elif (d / "run.json").exists():  # a v1 training run
         run = json.loads((d / "run.json").read_text())
         history = [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()]
         m = write_eval(d, z_a, z_v, clips, key, extra={"epoch": run["best_epoch"]})

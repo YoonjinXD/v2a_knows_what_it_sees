@@ -13,22 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from v2a_offscreen.training.config import apply_overrides
 from v2a_offscreen.training.train import train
-
-
-def apply_overrides(cfg: dict, overrides: list[str]) -> dict:
-    for item in overrides:
-        key, _, value = item.partition("=")
-        if not _:
-            raise SystemExit(f"override {item!r} must look like key.sub=value")
-        node = cfg
-        *parents, leaf = key.split(".")
-        for p in parents:
-            node = node.setdefault(p, {})
-        if leaf not in node:
-            raise SystemExit(f"unknown config key {key!r}")
-        node[leaf] = yaml.safe_load(value)
-    return cfg
 
 
 def main() -> None:
