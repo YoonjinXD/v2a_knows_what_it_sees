@@ -1,0 +1,89 @@
+{
+ "name": "v1_base_r2",
+ "version": "v1",
+ "config": {
+  "version": "v1",
+  "embeddings": "data/embeddings/pe-av-large",
+  "queries": "head",
+  "template": "mean",
+  "pool": {
+   "audio": 1,
+   "video": 1
+  },
+  "model": {
+   "kind": "decoder",
+   "d_model": 512,
+   "layers": 2,
+   "heads": 8,
+   "dropout": 0.1
+  },
+  "train": {
+   "epochs": 30,
+   "batch_size": 64,
+   "lr": 0.0005,
+   "weight_decay": 0.05,
+   "warmup_epochs": 1,
+   "grad_clip": 1.0,
+   "seed": 0
+  },
+  "select_metric": "map_off",
+  "track": {
+   "clips": [
+    "oRLzsvwP-0I_000030"
+   ],
+   "extra": 11
+  }
+ },
+ "trainable_params": 21085802,
+ "params_by_module": {
+  "audio_decoder": 10542901,
+  "video_decoder": 10542901
+ },
+ "clips": {
+  "train": 12656,
+  "val": 765
+ },
+ "steps_per_epoch": 198,
+ "best_epoch": 11,
+ "select_metric": "map_off",
+ "device": "NVIDIA L40S",
+ "minutes_training": 12.18,
+ "minutes_total": 12.31,
+ "tracked_clips": [
+  "oRLzsvwP-0I_000030",
+  "a_kgbg3eDAE_000066",
+  "nyVzNA-Xasg_000450",
+  "3aJH8XTyWLA_000024",
+  "IlZZUe9pIcI_000178",
+  "Tc9sb71px5I_000030",
+  "FmekHi2dLdI_000004",
+  "AfyG5j2p39g_000010",
+  "-rTTPoBJNI4_000123",
+  "nrWb1MVZY0g_000153",
+  "18HRNQyo9mg_000025",
+  "fL6pMyvoGVg_000024"
+ ],
+ "git": "e8781a2",
+ "tokens": {
+  "audio": [
+   250,
+   1792
+  ],
+  "video": [
+   300,
+   1792
+  ],
+  "queries": [
+   309,
+   1024
+  ]
+ },
+ "train_eval": {
+  "A": {
+   "bce": 0.0075526567731417785
+  },
+  "V": {
+   "bce": 0.006363951841584639
+  }
+ }
+}
