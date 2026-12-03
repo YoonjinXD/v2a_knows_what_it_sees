@@ -1,36 +1,28 @@
-"""The examples from Section 6 of docs/project_overview.md."""
-from v2a_offscreen.inference.decision import ABSENT, OFF, ON, UNCERTAIN, decide, decide_clip
+"""The decision rule: one threshold on O = σ(z_a)(1 − σ(z_v)); t_a splits the rest into on-screen / absent."""
+import numpy as np
+
+from v2a_offscreen.inference.decision import (
+    ABSENT_CODE,
+    OFF_CODE,
+    ON_CODE,
+    decide,
+    offscreen_classes,
+    score,
+)
 
 
-def test_section6_table():
-    assert decide(0.97, 0.95, 0.92) == ON          # goat bleats in the picture
-    assert decide(0.91, 0.04, 0.03) == OFF         # laughter, nobody in the picture
-    assert decide(0.91, 0.88, 0.10) == OFF         # person visible but not laughing (S catches it)
-    assert decide(0.02, 0.01, 0.01) == ABSENT      # guitar, not in the clip
-    assert decide(0.55, 0.50, 0.45) == UNCERTAIN   # unclear case
+def test_section6_examples():
+    t_o, t_a = 0.5, 0.0                                                   # logits below
+    assert decide(3.5, 3.0, t_o, t_a) == ON_CODE                          # goat bleats in the picture
+    assert decide(2.3, -3.2, t_o, t_a) == OFF_CODE                        # laughter, nobody in the picture
+    assert decide(2.3, 2.0, t_o, t_a, z_s=-2.2) == OFF_CODE              # person visible but not laughing (S)
+    assert decide(2.3, 2.0, t_o, t_a) == ON_CODE                          # ... the same without the sync head
+    assert decide(-4.0, -4.5, t_o, t_a) == ABSENT_CODE                    # guitar, not in the clip
 
 
-def test_v1_without_sync():
-    assert decide(0.91, 0.04, None) == OFF
-    assert decide(0.97, 0.95, None) == ON
-
-
-def test_clip_skipped_when_uncertain():
-    names = ["goat bleating", "people laughing", "unclear"]
-    out = decide_clip([(0.97, 0.95, 0.92), (0.91, 0.04, 0.03), (0.55, 0.50, 0.45)], names)
-    assert out["off_screen"] == ["people laughing"]
-    assert out["skip"] is True
-
-
-def test_vectorized_rule_matches_scalar_rule():
-    import numpy as np
-
-    from v2a_offscreen.inference.decision import ABSENT_CODE, OFF_CODE, ON_CODE, UNCERTAIN_CODE, decide_array
-
-    rng = np.random.default_rng(0)
-    a, v, s = rng.random((3, 500))
-    names = {ON_CODE: ON, OFF_CODE: OFF, ABSENT_CODE: ABSENT, UNCERTAIN_CODE: UNCERTAIN}
-    for sync in (None, s):
-        codes = decide_array(a, v, sync)
-        expected = [decide(a[i], v[i], None if sync is None else sync[i]) for i in range(500)]
-        assert [names[c] for c in codes] == expected
+def test_off_screen_is_O_over_t_o():
+    z_a = np.array([-3.0, 3.0, 3.0, 0.2])
+    z_v = np.array([-3.0, -3.0, 3.0, -3.0])
+    o = score(z_a, z_v)
+    assert list(decide(z_a, z_v, t_o=0.5, t_a=0.0)) == [ABSENT_CODE, OFF_CODE, ON_CODE, OFF_CODE]
+    assert o[3] >= 0.5 and offscreen_classes(z_a, z_v, ["w", "x", "y", "z"], 0.5) == ["x", "z"]

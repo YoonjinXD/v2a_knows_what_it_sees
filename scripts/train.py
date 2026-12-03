@@ -42,8 +42,8 @@ def main() -> None:
     cfg = apply_overrides(yaml.safe_load(Path(args.config).read_text()), args.overrides)
     data_cfg = yaml.safe_load(Path(args.data_config).read_text())
     best = train(cfg, data_cfg, args.name, limit=args.limit, log=lambda s: print(s, flush=True))
-    print(f"best epoch {best['epoch']}: off-screen AP {best['offscreen_ap']:.3f}, "
-          f"mAP A {best['map_a']:.3f}, mAP V {best['map_v']:.3f}")
+    print(f"best epoch {best['epoch']}: mAP A {best['map_a']:.3f}, V {best['map_v']:.3f}, off {best['map_off']:.3f}; "
+          f"off-screen F1 {best['f1_off']:.3f} at t_O {best['t_o']:.3g}")
 
 
 if __name__ == "__main__":

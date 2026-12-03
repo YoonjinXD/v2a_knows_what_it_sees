@@ -1,11 +1,11 @@
 """v1 training on cached PE-AV embeddings: only the decoders learn (Section 5).
 
-Train on the train split (minus a held-out share of its videos, see `calibration.holdout`), pick the best epoch on
-val, never touch test. Writes
+Train on the train split, pick the best epoch on val, never touch test. Every epoch is scored on val with the
+plain metrics of eval/metrics.py (two global thresholds, one per head, tuned on val). Writes
   outputs/stage1/<name>/   best.pt, last.pt, config.yaml, tensorboard/                       (git-ignored)
   results/stage1/<name>/   summary.md, run.json, metrics.jsonl (one line per epoch, epoch 0 = untrained),
-                           per_class.csv, tracked.npz (logits of a few val clips after every epoch),
-                           calib/ (the four calibrations of the best epoch's logits, as for v0)   (small, pushed)
+                           tracked.npz (logits of a few val clips after every epoch), and for the best epoch
+                           val_logits.npz, eval.json, per_class.csv (eval/report.py: write_eval)  (small, pushed)
 notebooks/03_v1_av_decoders.ipynb reads all of it.
 """
 from __future__ import annotations
@@ -20,17 +20,18 @@ import numpy as np
 import torch
 import yaml
 
-from v2a_offscreen import calibration as cb
 from v2a_offscreen.data.embeddings import EmbeddingStore, temporal_pool
-from v2a_offscreen.data.splits import holdout_split
-from v2a_offscreen.eval.metrics import stage1_metrics
+from v2a_offscreen.eval.metrics import bce, evaluate, sigmoid
 from v2a_offscreen.eval.report import (
+    ACC_KEYS,
     MAIN_KEYS,
     SLICE_KEYS,
+    SLICE_NAMES,
     AnswerKey,
     metrics_table,
-    per_class_table,
     split_ids,
+    thresholds_line,
+    write_eval,
 )
 from v2a_offscreen.models.stage1 import Stage1Model
 from v2a_offscreen.training.losses import stage1_loss
@@ -108,7 +109,7 @@ def predict_logits(model, split: dict, device, batch_size=256, amp=False) -> tup
 def predict(model, split: dict, device, batch_size=256, amp=False) -> tuple[np.ndarray, np.ndarray]:
     """Probabilities sigmoid(z) for every clip of a loaded split."""
     z_a, z_v = predict_logits(model, split, device, batch_size, amp)
-    return cb.sigmoid(z_a), cb.sigmoid(z_v)
+    return sigmoid(z_a), sigmoid(z_v)
 
 
 def tracked_clips(key: AnswerKey, val_clips: list[str], wanted: list[str], extra: int, seed: int = 0) -> list[str]:
@@ -142,12 +143,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     splits = {s: [c for c in split_ids(data_cfg, s) if c in store] for s in ("train", "val")}
     if limit:
         splits = {s: c[:limit] for s, c in splits.items()}
-    holdout = float(cfg.get("calibration", {}).get("holdout", 0.0))
-    if holdout > 0:  # whole videos, stratified: the calibrations are fit on clips the decoders never see
-        labels = {c: set(key._by_clip[c]["label"]) for c in splits["train"]}
-        splits["train"], splits["calib"] = holdout_split(labels, holdout, seed=tc["seed"])
-    held = " / calibration hold-out {}".format(len(splits["calib"])) if "calib" in splits else ""
-    log(f"device {device}; train {len(splits['train'])} / val {len(splits['val'])}{held} clips from {cfg['embeddings']}")
+    log(f"device {device}; train {len(splits['train'])} / val {len(splits['val'])} clips from {cfg['embeddings']}")
 
     data = {}
     for s, clips in splits.items():
@@ -203,8 +199,8 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
 
     def evaluate_val(epoch: int) -> tuple[dict, tuple[np.ndarray, np.ndarray]]:
         z_a, z_v = predict_logits(model, data["val"], device, amp=amp)
-        m = stage1_metrics(cb.sigmoid(z_a), cb.sigmoid(z_v), val_targets, val_slices)
-        m.update(epoch=epoch, val_loss_a=cb.bce(z_a, val_targets[..., 0]), val_loss_v=cb.bce(z_v, val_targets[..., 1]))
+        m = evaluate(z_a, z_v, val_targets, val_slices)  # thresholds tuned on val for this epoch
+        m.update(epoch=epoch, val_loss_a=bce(z_a, val_targets[..., 0]), val_loss_v=bce(z_v, val_targets[..., 1]))
         m["val_loss"] = m["val_loss_a"] + m["val_loss_v"]
         tracked["epoch"].append(epoch)
         tracked["z_a"].append(z_a[track_idx])
@@ -268,48 +264,29 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             save(out_dir / "best.pt", epoch, m)
         save(out_dir / "last.pt", epoch, m)
         log(f"epoch {epoch:3d} loss {m['train_loss']:.4f} (val {m['val_loss']:.4f}) | val mAP A {m['map_a']:.3f} "
-            f"V {m['map_v']:.3f} | off-screen AP {m['offscreen_ap']:.3f} (given audible "
-            f"{m['offscreen_ap_given_audible']:.3f}){' *' if improved else ''} [{m['epoch_seconds']:.0f}s]")
+            f"V {m['map_v']:.3f} off {m['map_off']:.3f} | off-screen F1 {m['f1_off']:.3f}, clip acc "
+            f"{m['clip_acc_off']:.3f}{' *' if improved else ''} [{m['epoch_seconds']:.0f}s]")
     if tb:
         tb.close()
     minutes_training = (time.time() - t_start) / 60
 
-    # The best epoch's logits: val, and the clips the calibrations are fit on (held out, or train itself).
+    # The best epoch: its val logits, metrics and per-class table, and how well it fits its own training clips.
     model.load_state_dict(torch.load(out_dir / "best.pt", map_location=device, weights_only=True)["model"])
-    fit_split = "calib" if "calib" in data else "train"
     z_train = predict_logits(model, data["train"], device, amp=amp)
-    z_fit = predict_logits(model, data[fit_split], device, amp=amp) if fit_split != "train" else z_train
-    z_val = predict_logits(model, data["val"], device, amp=amp)
     y_train = data["train"]["targets"].numpy()
-    train_eval = {  # how the best epoch fits the clips it was trained on (vs held-out and val in the notebook)
-        m: {"bce": cb.bce(z, y_train[..., j]), "reliability": cb.reliability(y_train[..., j], cb.sigmoid(z))}
-        for j, (m, z) in enumerate(zip(cb.MODALITIES, z_train))}
-    per_class_table(key.classes, cb.sigmoid(z_val[0]), cb.sigmoid(z_val[1]), val_targets).to_csv(
-        res_dir / "per_class.csv", index=False)
+    train_eval = {m: {"bce": bce(z, y_train[..., j])} for j, (m, z) in enumerate(zip("AV", z_train))}
+    z_val = predict_logits(model, data["val"], device, amp=amp)
+    ev = write_eval(res_dir, *z_val, splits["val"], key, extra={"epoch": best["epoch"]})
     np.savez_compressed(res_dir / "tracked.npz", clips=np.array(track_ids), epochs=np.array(tracked["epoch"]),
                         best_epoch=np.array(best["epoch"]),
                         z_a=np.stack(tracked["z_a"]).astype(np.float16), z_v=np.stack(tracked["z_v"]).astype(np.float16))
-
-    fit_on = (f"{len(splits['calib']):,} held-out train clips ({holdout:.0%} of the train videos, never trained on)"
-              if fit_split == "calib" else f"the {len(splits['train']):,} train clips the decoders were trained on")
-    log(f"calibrations of epoch {best['epoch']}'s logits, fit on {fit_on}")
-    targets_fit = data[fit_split]["targets"].numpy()
-    calib_meta = {
-        "title": f"{cfg['version']} calibration", "encoder": Path(cfg["embeddings"]).name, "run": name,
-        "model": f"{cfg['version']} {mc['kind']} `{name}`, epoch {best['epoch']}", "raw_title": f"{cfg['version']} σ(z)",
-        "logits": f"{cfg['version']} decoder logits (best epoch {best['epoch']} by val `{sel}`)", "fit_on": fit_on,
-        "notebook": "notebooks/03_v1_av_decoders.ipynb", "git": git_commit(),
-    }
-    cb.write_results(res_dir / "calib", {"z": {"A": z_fit[0], "V": z_fit[1]}, "targets": targets_fit},
-                     {"z": {"A": z_val[0], "V": z_val[1]}, "targets": val_targets, "slices": val_slices},
-                     splits["val"], key.classes, calib_meta, log=lambda s: None)
 
     seconds = time.time() - t_start
     run = {
         "name": name, "version": cfg["version"], "config": cfg, "trainable_params": n_params,
         "params_by_module": {n: sum(p.numel() for p in mod.parameters())
                              for n, mod in model.named_children()},
-        "clips": {s: len(c) for s, c in splits.items()}, "calibration_fit_on": fit_split,
+        "clips": {s: len(c) for s, c in splits.items()},
         "steps_per_epoch": steps_per_epoch, "best_epoch": best["epoch"], "select_metric": sel,
         "device": str(device) if device.type != "cuda" else torch.cuda.get_device_name(0),
         "minutes_training": round(minutes_training, 2), "minutes_total": round(seconds / 60, 2),
@@ -319,43 +296,49 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         "train_eval": train_eval,
     }
     (res_dir / "run.json").write_text(json.dumps(_plain(run), indent=1))
-    write_summary(res_dir, name, cfg, best, history, n_params, seconds, run["clips"])
+    write_summary(res_dir, run, history, ev)
     return best
 
 
-def write_summary(res_dir, name, cfg, best, history, n_params, seconds, clips: dict) -> None:
-    rows = {f"{name} (epoch {best['epoch']})": best}
-    v0 = Path("results/stage1/v0") / Path(cfg["embeddings"]).name / "metrics.json"
+def write_summary(res_dir: Path, run: dict, history: list[dict], ev: dict) -> None:
+    """results/stage1/<name>/summary.md from run.json, metrics.jsonl and eval.json (scripts/evaluate.py rewrites it
+    for older runs the same way)."""
+    cfg, name, clips = run["config"], run["name"], run["clips"]
+    rows = {f"{name} (epoch {run['best_epoch']})": ev}
+    v0 = Path("results/stage1/v0") / Path(cfg["embeddings"]).name / "eval.json"
     if v0.exists():
-        v0m = json.loads(v0.read_text())
-        b = max(v0m, key=lambda k: v0m[k]["offscreen_ap"])
-        rows[f"v0 zero-shot ({b})"] = v0m[b]
+        rows["v0 zero-shot"] = json.loads(v0.read_text())
 
     def f4(x):
         return "–" if x is None else f"{x:.4f}"
 
-    curve = ["| epoch | train loss | val loss | mAP A | mAP V | off-screen AP | given audible |",
-             "|---|---|---|---|---|---|---|"]
+    # runs from before 2026-12-02 logged the old metrics per epoch (off-screen AP over all pairs, not mAP off)
+    off_key, off_name = ("map_off", "mAP off") if "map_off" in history[-1] else ("offscreen_ap", "off-screen AP (old)")
+    curve = [f"| epoch | train loss | val loss | mAP A | mAP V | {off_name} |", "|---|---|---|---|---|---|"]
     curve += [f"| {m['epoch']} | {f4(m['train_loss'])} | {f4(m['val_loss'])} | {m['map_a']:.3f} | {m['map_v']:.3f} | "
-              f"{m['offscreen_ap']:.3f} | {m['offscreen_ap_given_audible']:.3f} |" for m in history]
-    held = f" / calibration hold-out {clips['calib']:,}" if "calib" in clips else ""
+              f"{m[off_key]:.3f} |" for m in history]
+    held = (f" ({clips['calib']:,} more train clips were held out for the old calibrations and not trained on)"
+            if "calib" in clips else "")
     lines = [
         f"# Stage 1 {cfg['version']}: {name}",
         "",
-        (f"Train {clips['train']:,} / val {clips['val']:,}{held} clips; {n_params / 1e6:.2f}M trainable parameters; "
-        f"{seconds / 60:.1f} min. Best epoch by val `{cfg['select_metric']}`. Thresholds for best F1 are tuned on "
-        "val, so treat them as optimistic."),
+        (f"Train {clips['train']:,} / val {clips['val']:,} clips{held}; {run['trainable_params'] / 1e6:.2f}M trainable "
+         f"parameters; {run['minutes_total']:.1f} min. Best epoch by val `{run['select_metric']}`."),
         "",
         "## Best epoch (val)",
         "",
         *metrics_table(rows, MAIN_KEYS),
         "",
-        *metrics_table(rows, SLICE_KEYS),
+        *metrics_table(rows, ACC_KEYS),
         "",
-        (f"Best-F1 thresholds: A ≥ {best['best_f1_audible_threshold']:.2f}, V < {best['best_f1_visible_threshold']:.2f}. "
-        "Per-class AP: `per_class.csv`. Every epoch: `metrics.jsonl`. The four calibrations of these logits (rank, "
-        "global Platt, per-class Platt, clip z-score + Platt): [calib/summary.md](calib/summary.md). Figures: "
-        "`notebooks/03_v1_av_decoders.ipynb`."),
+        thresholds_line(ev) + " Tuned on val, so the thresholded numbers are a little optimistic.",
+        "",
+        "Off-screen F1 and clip accuracy by clip slice:",
+        "",
+        *metrics_table(rows, SLICE_KEYS, SLICE_NAMES),
+        "",
+        "Per class: `per_class.csv`. Every epoch: `metrics.jsonl`. Val logits: `val_logits.npz`. Figures: "
+        "`notebooks/03_v1_av_decoders.ipynb`.",
         "",
         "## Learning curve (epoch 0 = untrained)",
         "",

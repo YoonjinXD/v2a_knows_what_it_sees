@@ -2,7 +2,7 @@
 
 Nothing is trained here. The notebook reads what cluster step 6 wrote (results/stage1/<run>/, see
 training/train.py), loads the run's checkpoint (outputs/stage1/<run>/best.pt, copied from the cluster) to run the
-decoders on one clip, and reuses calib_viz for everything v1 shares with v0 (the sample, calibrations, val).
+decoders on one clip, and reuses viz for everything v1 shares with v0 (the sample, thresholds, val metrics).
 """
 from __future__ import annotations
 
@@ -12,10 +12,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from v2a_offscreen import calib_viz as cv
-from v2a_offscreen import calibration as cb
 from v2a_offscreen import explore as ex
-from v2a_offscreen.inference.decision import OFF_CODE
+from v2a_offscreen import viz as cv
 
 HEAD_COLORS = {"A": "#d95f02", "V": "#1b9e77"}
 
@@ -28,16 +26,16 @@ def _plt():
 
 # ------------------------------------------------------------------ the run
 
-def load_run(name: str, results: str | Path = "results/stage1", outputs: str | Path = "outputs/stage1") -> dict:
-    """Everything a v1 training run left: run.json, the learning curve, tracked clips, the calibrations, and the
-    checkpoint path (None if it has not been copied to this machine)."""
+def load_run(name: str, key, results: str | Path = "results/stage1", outputs: str | Path = "outputs/stage1") -> dict:
+    """Everything a v1 training run left: run.json, the learning curve, tracked clips, its val results (viz.Run:
+    logits, thresholds, metrics), and the checkpoint path (None if it has not been copied to this machine)."""
     d = Path(results) / name
     if not (d / "run.json").exists():
         raise FileNotFoundError(f"no v1 run in {d}: run cluster step 6 (bash cluster/06_train.sh {name}), push "
                                 "results/ there and git pull here")
     out = {"dir": d, "name": name, "run": json.loads((d / "run.json").read_text()),
            "history": [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()],
-           "R": cb.load_results(d / "calib"), "tracked": None}
+           "val": cv.Run(d, key, name=name), "tracked": None}
     if (d / "tracked.npz").exists():
         with np.load(d / "tracked.npz", allow_pickle=False) as f:
             out["tracked"] = {k: f[k] for k in f.files}
@@ -50,7 +48,7 @@ def load_run(name: str, results: str | Path = "results/stage1", outputs: str | P
 def run_header(L: dict) -> None:
     r = L["run"]
     c = r["clips"]
-    held = f" · **{c['calib']:,}** train clips held out for the calibrations" if "calib" in c else ""
+    held = f" (another **{c['calib']:,}** were held out for the old calibrations)" if "calib" in c else ""
     ck = (f"checkpoint `{L['checkpoint']}` found" if L["checkpoint"] else
           f"⚠️ no checkpoint at `outputs/stage1/{L['name']}/best.pt`: sections 4a–4b need it (see the top of the notebook)")
     note = f"\n\n> ⚠️ **{r['note']}**" if r.get("note") else ""
@@ -79,7 +77,8 @@ def training_setup(L: dict) -> pd.DataFrame:
         ("schedule", (f"{tc['epochs']} epochs × {r['steps_per_epoch']} steps (batch {tc['batch_size']}); linear warm-up "
                      f"{tc['warmup_epochs']} epoch(s), then cosine decay to 0")),
         ("model selection", f"best val `{r['select_metric']}` → epoch {r['best_epoch']}"),
-        ("calibrations", "fit on " + L["R"]["meta"].get("fit_on", "?")),
+        ("threshold", f"off-screen if O = σ(z_A)·(1−σ(z_V)) ≥ {L['val'].t_o:.3g} (all classes, best off-screen F1 "
+                      f"on val); diagnostic A ≥ {L['val'].t_a:.2f}, V ≥ {L['val'].t_v:.2f}"),
         ("compute", f"{r['device']}, {r['minutes_training']:.1f} min training, {r['minutes_total']:.1f} min total"),
     ]
     return pd.DataFrame(rows, columns=["", "this run"]).set_index("")
@@ -191,7 +190,7 @@ def plot_label_stats(key, clips: list[str], truth: pd.DataFrame, classes: list[s
     t = key.targets(clips)
     codes = cv.answer_key(truth, classes)
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.0), gridspec_kw={"width_ratios": [1, 1.8]})
-    for j, m in enumerate(cb.MODALITIES):
+    for j, m in enumerate("AV"):
         per_clip = t[..., j].sum(1)
         axes[0].hist(per_clip, bins=np.arange(-0.5, per_clip.max() + 1.5), alpha=0.6, color=HEAD_COLORS[m],
                      label=f"{m}: {per_clip.mean():.2f} per clip")
@@ -258,9 +257,14 @@ def plot_learning_curves(L: dict) -> None:
     ax.set(xlabel="epoch", ylabel="val", title="val: how well each head ranks clips per class (mAP)")
     ax.legend()
     ax = axes[1, 1]
-    ax.plot(ep, [m["offscreen_ap"] for m in h], "o-", color="#d62728", ms=3.5, label="off-screen AP (the task)")
-    ax.plot(ep, [m["offscreen_ap_given_audible"] for m in h], "o-", color="#9467bd", ms=3.5,
-            label="off-screen AP | audible (the V head's job)")
+    if "map_off" in h[-1]:
+        ax.plot(ep, [m["map_off"] for m in h], "o-", color="#d62728", ms=3.5, label="mAP off-screen (no threshold)")
+        ax.plot(ep, [m["f1_off"] for m in h], "o-", color="#9467bd", ms=3.5, label="off-screen F1 (thresholds tuned "
+                "per epoch)")
+        ax.plot(ep, [m["clip_acc_off"] for m in h], "o-", color="0.5", ms=3.5, label="clip accuracy, off-screen")
+    else:  # runs from before 2026-12-02 logged the old metrics per epoch
+        ax.plot(ep, [m["offscreen_ap"] for m in h], "o-", color="#d62728", ms=3.5,
+                label="off-screen AP over all pairs (old metric)")
     ax.set(xlabel="epoch", ylabel="val", title="val: off-screen detection")
     ax.legend()
     for ax in axes.flat:
@@ -282,12 +286,9 @@ def plot_tracked(L: dict, clip: str, truth: pd.DataFrame, classes: list[str], to
     k = tr["clips"].index(clip)
     ep = tr["epochs"]
     codes = cv.answer_key(truth, classes)
-    th = cb.calibration_of(L["R"]["raw"]).thresholds
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.6))
-    for ax, m, z_all, cut in [(axes[0], "A", tr["z_a"], th["audible_high"]), (axes[1], "V", tr["z_v"],
-                                                                               th["visible_high"])]:
-        z = z_all[:, k, :].astype(np.float64)
-        p = cb.sigmoid(z)
+    for ax, m, z_all, cut in [(axes[0], "A", tr["z_a"], L["val"].t_a), (axes[1], "V", tr["z_v"], L["val"].t_v)]:
+        p = z_all[:, k, :].astype(np.float64)  # logits
         final = p[list(ep).index(int(tr["best_epoch"]))]
         labeled = np.flatnonzero(codes != "")
         others = [i for i in np.argsort(-final) if codes[i] == ""][:top]
@@ -302,47 +303,15 @@ def plot_tracked(L: dict, clip: str, truth: pd.DataFrame, classes: list[str], to
         ax.fill_between(ep, np.quantile(rest, 0.5, axis=1), np.quantile(rest, 0.99, axis=1), color="0.85",
                         label="all other classes: median … 99th percentile")
         ax.axhline(cut, color="k", lw=0.8, ls="-.")
-        ax.text(ep[0], cut, f" tuned {m} threshold", fontsize=7.5, va="bottom")
+        ax.text(ep[-1], cut, f" t_{m}", fontsize=8, va="center")
         ax.axvline(int(tr["best_epoch"]), color="k", ls="--", lw=0.8)
         shown = p[:, list(labeled) + others]
-        ax.set_yscale("logit")
-        ax.set_ylim(max(1e-5, min(shown.min(), np.quantile(rest, 0.5)) * 0.5),
-                    float(cb.sigmoid(cb.logit(max(shown.max(), cut)) + 1.0)))
-        cv.logit_ticks(ax, "y")
+        ax.set_ylim(min(shown.min(), np.quantile(rest, 0.5)) - 1, max(shown.max(), cut) + 1)
         ax.set_xlim(ep[0] - 0.3, ep[-1] * 1.25 + 1)
-        ax.set(xlabel="epoch (0 = untrained)", ylabel=f"{m} probability (logit scale)",
+        ax.set(xlabel="epoch (0 = untrained)", ylabel=f"{m} logit",
                title=f"{m}: this clip's classes during training")
         cv._place_labels(ax, ends, dx=4.0, width=300.0)
         ax.legend(loc="lower left", fontsize=7.5)
-    fig.tight_layout()
-    plt.show()
-
-
-def plot_fit_gap(L: dict, evs: dict) -> None:
-    """Reliability of v1's own probabilities on the clips it trained on, on held-out train clips, and on val:
-    a BCE-trained model is honest on its training clips and over-confident elsewhere, which is what calibration
-    fitted on held-out clips is for."""
-    plt = _plt()
-    r = L["run"]
-    raw = L["R"]["raw"]
-    fit_name = "held-out train clips" if r["calibration_fit_on"] == "calib" else "train clips (again)"
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6))
-    for ax, m in zip(axes, cb.MODALITIES):
-        series = [(f"train clips it was trained on (BCE {r['train_eval'][m]['bce']:.4f})",
-                   r["train_eval"][m]["reliability"], "0.55", "s"),
-                  (f"{fit_name} (BCE {raw['fit'][m]['loss_raw']:.4f})", raw["fit"][m]["reliability_raw"], "#1f77b4",
-                   "o"),
-                  (f"val (NLL {evs['raw']['metrics'][f'nll_{m.lower()}']:.4f})", evs["raw"]["reliability"][m], "k", "D")]
-        lo = 1.0
-        for label, rel, col, mk in series:
-            mp, rate, cnt = map(np.asarray, (rel["mean_p"], rel["rate"], rel["count"]))
-            ok = (cnt >= 20) & (rate > 0)
-            ax.plot(mp[ok], rate[ok], mk + "-", color=col, ms=4.5, lw=1.2, label=f"{label}, ECE {rel['ece']:.4f}")
-            lo = min(lo, mp[ok].min() if ok.any() else lo)
-        ax.plot([lo, 1], [lo, 1], color="k", lw=0.8, ls="--", label="perfect")
-        ax.set(xscale="log", yscale="log", xlabel=f"v1 {m} probability σ(z) (bin mean)",
-               ylabel="observed rate of true labels", title=f"{m}: are v1's own probabilities honest?")
-        ax.legend(fontsize=7, loc="upper left")
     fig.tight_layout()
     plt.show()
 
@@ -359,7 +328,10 @@ def load_model(L: dict, device: str = "cpu"):
                "cluster's val logits for this clip.")
         return None
     model, ckpt = load_stage1(L["checkpoint"], device)
-    cv._md(f"Loaded `{L['checkpoint']}`: epoch {ckpt['epoch']}, val off-screen AP {ckpt['metrics']['offscreen_ap']:.3f}.")
+    met = ckpt["metrics"]
+    score = (f"val mAP off {met['map_off']:.3f}" if "map_off" in met else
+             f"val off-screen AP {met['offscreen_ap']:.3f} (old metric)")
+    cv._md(f"Loaded `{L['checkpoint']}`: epoch {ckpt['epoch']}, {score}.")
     return model
 
 
@@ -454,121 +426,3 @@ def plot_attention(sample: dict, cfg: dict, clip: str, truth: pd.DataFrame, clas
     axv = heat(3, sample["attn_v"], rows_v, sample["rate_v"], sample["len_v"], "V")
     axv.set_xlabel("seconds")
     plt.show()
-
-
-def compare_versions(R0: dict, z0: tuple, R1: dict, z1: tuple, truth: pd.DataFrame, classes: list[str]):
-    """Decisions on this clip: every rule of v0 and of v1, for the labeled classes and anything called off-screen."""
-    codes = cv.answer_key(truth, classes)
-    dec = {}
-    for tag, R, (za, zv) in (("v0", R0, z0), ("v1", R1, z1)):
-        for m in cv.methods_in(R):
-            dec[cv.label(f"{tag} · ", cv.title(R, m))] = cb.calibration_of(R[m]).decide(za[None], zv[None])[0]
-    called = set()
-    for d in dec.values():
-        called |= set(np.flatnonzero(d == OFF_CODE))
-    rows = list(dict.fromkeys([*np.flatnonzero(codes != ""), *sorted(called, key=lambda i: -z1[0][i])]))
-    df = pd.DataFrame({"class": [classes[i] for i in rows], "answer key": [cv.TRUTH_NAMES[codes[i]] for i in rows]})
-    for name, d in dec.items():
-        df[name] = [cv.DECISIONS[d[i]] for i in rows]
-    return (df.style.hide(axis="index")
-            .apply(lambda col: [f"background-color: {cv.DECISION_COLORS[v]}" for v in col], subset=list(dec)))
-
-
-def calib_params(R: dict) -> pd.DataFrame:
-    """What each calibration fitted on v1's logits."""
-    rows = []
-    for m in cv.methods_in(R):
-        p, t = R[m]["calibration"]["params"], R[m]["calibration"]["thresholds"]
-        if m in ("global", "clip_norm"):
-            x = "ẑ" if m == "clip_norm" else "z"
-            fit = {mod: f"σ({p[mod]['a']:.3f}·{x} {p[mod]['b']:+.3f})" for mod in cb.MODALITIES}
-        elif m == "per_class":
-            fit = {mod: f"λ = {p[mod]['strength']:g}; a_c in [{np.min(p[mod]['a']):.2f}, {np.max(p[mod]['a']):.2f}]"
-                   for mod in cb.MODALITIES}
-        else:
-            fit = {mod: "—" for mod in cb.MODALITIES}
-        rule = (f"top {t['top_k']} in A; off-screen if V rank > {t['v_rank']}" if m == "rank" else
-                f"A ≥ {t['audible_high']:.3g}, V < {t['visible_high']:.3g}")
-        rows.append({"method": cv.title(R, m), "A": fit["A"], "V": fit["V"], "tuned rule (val)": rule})
-    return pd.DataFrame(rows).set_index("method")
-
-
-# ------------------------------------------------------------------ 6. all val clips, v0 vs v1
-
-def versions_metrics(R0: dict | None, R1: dict, evs0: dict | None = None, evs1: dict | None = None):
-    rows = metric_rows_all(R0, R1, evs0, evs1)
-    return cv.style_metrics(rows, highlight=cv.label("v1 · ", cv.title(R1, "raw")))
-
-
-def metric_rows_all(R0, R1, evs0=None, evs1=None) -> dict:
-    rows = {}
-    if R0 is not None:
-        rows.update(cv.metric_rows(R0, evs0, prefix="v0 · "))
-    rows.update(cv.metric_rows(R1, evs1, prefix="v1 · "))
-    return rows
-
-
-def plot_versions_pr(V0, R0, V1, R1) -> None:
-    """Off-screen precision-recall on val: every v1 rule (solid) and v0's best rule (dashed)."""
-    plt = _plt()
-    fig, ax = plt.subplots(figsize=(8, 5.4))
-    cv.plot_offscreen_pr(V1, R1, ax=ax, prefix="v1 · ")
-    if R0 is not None and V0 is not None:
-        best = max(cv.methods_in(R0), key=lambda m: R0[m]["val"]["metrics"]["offscreen_ap"])
-        cv.plot_offscreen_pr(V0, {"meta": R0["meta"], best: R0[best]}, ax=ax, prefix="v0 · ", ls="--")
-    off = ((V1.targets[..., 0] > 0.5) & (V1.targets[..., 1] < 0.5)).mean()
-    ax.axhline(off, color="k", ls=":", lw=0.8)
-    ax.text(0.99, off, f"chance {off:.3f}", ha="right", va="bottom", fontsize=7.5)
-    ax.set(xlabel="recall of off-screen pairs", ylabel="precision", xlim=(0, 1), ylim=(0, 1),
-           title="off-screen pairs on val: v1 (solid) vs v0's best (dashed); ★ = tuned rule")
-    ax.legend(fontsize=7.5)
-    fig.tight_layout()
-    plt.show()
-
-
-def plot_per_class_ap(R0: dict, R1: dict, highlight: list[str], m0: str = "raw", m1: str = "raw") -> pd.DataFrame:
-    """Per-class AP on val, v0 against v1: which classes did training help, which did it not?"""
-    plt = _plt()
-    a = pd.read_csv(Path(R0["dir"]) / "per_class_ap.csv").set_index("class")
-    b = pd.read_csv(Path(R1["dir"]) / "per_class_ap.csv").set_index("class")
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
-    out = {}
-    for ax, mod, col in [(axes[0], "A", "ap_a"), (axes[1], "V", "ap_v")]:
-        x, y = a[f"{col}[{m0}]"], b[f"{col}[{m1}]"]
-        n = b["n_audible" if mod == "A" else "n_visible"]
-        ok = x.notna() & y.notna()
-        ax.scatter(x[ok], y[ok], s=6 + 4 * np.sqrt(n[ok]), c=HEAD_COLORS[mod], alpha=0.45, edgecolor="k", lw=0.3)
-        ax.plot([0, 1], [0, 1], color="k", lw=0.8, ls="--")
-        items = [(x[c], y[c], c[:26], "#d62728") for c in dict.fromkeys(highlight) if c in x.index and ok[c]]
-        for xx, yy, _, _ in items:
-            ax.scatter([xx], [yy], s=60, c="#d62728", edgecolor="k", zorder=3)
-        ax.set(xlim=(0, 1.02), ylim=(0, 1.02), xlabel=f"v0 AP ({cv.title(R0, m0)})", ylabel=f"v1 AP ({cv.title(R1, m1)})",
-               title=f"{mod}: per-class AP on val ({int((y[ok] > x[ok]).sum())} of {int(ok.sum())} classes above the "
-                     "diagonal)")
-        cv._place_labels(ax, items)
-        out[mod] = (y - x)[ok]
-    fig.text(0.5, -0.01, "marker size ~ val clips with the label; above the diagonal = v1 better", ha="center",
-             fontsize=8.5)
-    fig.tight_layout()
-    plt.show()
-    gain = pd.DataFrame({"A gain": out["A"], "V gain": out["V"]})
-    return pd.concat([gain.nlargest(5, "A gain"), gain.nsmallest(5, "A gain")]).round(3)
-
-
-SLICES = {"voice_over": "voice-over", "background_music": "background music", "static_image": "static image",
-          "no_flags": "none of these"}
-
-
-def slices_table(R0: dict | None, R1: dict) -> pd.DataFrame:
-    """Off-screen AP on the clip slices (voice-over and background music are typical off-screen sounds)."""
-    rows = {}
-    for tag, R in (("v0", R0), ("v1", R1)):
-        if R is None:
-            continue
-        for m in cv.methods_in(R):
-            met = R[m]["val"]["metrics"]
-            rows[cv.label(f"{tag} · ", cv.title(R, m))] = {name: met.get(f"offscreen_ap[{k}]")
-                                                          for k, name in SLICES.items()}
-    df = pd.DataFrame(rows).T.astype(float)
-    filled = [c for c in df.columns if df[c].notna().any()]  # a slice with no off-screen pairs has no AP
-    return df.style.format("{:.3f}", na_rep="–").background_gradient(axis=0, cmap="Greens", subset=filled)

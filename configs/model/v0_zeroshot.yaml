@@ -2,7 +2,9 @@
 #   A = sigmoid(audio_emb · text_audio(c) * scale + bias)   PE-AV's audio-text match probability
 #   V = sigmoid(video_emb · text_video(c) * scale + bias)   video-text
 # PE-AV is trained with a sigmoid (SigLIP-style) loss, so these are per-pair probabilities, but class names
-# are not the captions it was trained on: calibration is checked on val, and best-F1 thresholds are tuned there.
+# are not the captions it was trained on: the probabilities are tiny (bias ~ -10). Decisions use one global
+# threshold on O = A·(1−V) (plus diagnostic per-head ones), tuned on val (eval/metrics.py), so the absolute
+# scale does not matter.
 version: v0
 embeddings: data/embeddings/pe-av-large
 templates: ["{}", "the sound of {}", "a video of {}"]   # fixed at extraction time (text.npz); also their mean

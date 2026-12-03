@@ -19,7 +19,7 @@ Full design: [docs/project_overview.md](docs/project_overview.md)
 - **V** (visible): can I see its source? Uses video only.
 - **S** (in sync): is the visible thing the one making the sound? Uses fused AV. *Added in phase 4.*
 
-Decision rule: a class is **off-screen** if A is high and either V or S is low. Clips with any uncertain class are skipped.
+Decision rule: a class is **off-screen** if its off-screen score `O = σ(z_A)·(1−σ(z_V))` (heard and not seen; with S in phase 4, `σ(z_A)·(1−σ(z_V)·σ(z_S))`) clears one threshold `t_O`, the same for all 309 classes, tuned on val by best off-screen F1. Stage 1 is scored with plain metrics: mAP (no threshold), F1 and accuracy at the threshold ([src/v2a_offscreen/eval/metrics.py](src/v2a_offscreen/eval/metrics.py)).
 
 ![Stage 1](docs/figures/stage1_overview.png)
 
@@ -31,11 +31,11 @@ Decision rule: a class is **off-screen** if A is high and either V or S is low. 
 |---|---|---|
 | 1 | Download VGGSounder labels (v1.0) and media | labels: done · media: [cluster steps 1–2](cluster/README.md) |
 | 2 | Check and verify labels and media. All 15k clips live on the GPU server; ~30 train clips live on the laptop | done: [labels](results/data/labels_summary.md) · [splits](results/data/splits_summary.md) · [samples](results/data/media_samples.md) · [all media](results/data/media_all.md) · [exclusions](results/data/exclusions.md) |
-| 3 | **Baseline Stage 1 without sync**: v0 zero-shot (+ four calibrations of its logits), then v1 (A + V decoders) with analysis and training exploration | code ready, tested locally with a tiny random PE-AV · team notebooks ready, one per version: [02](notebooks/02_v0_zero_shot.ipynb) (v0 + its four calibrations), [03](notebooks/03_v1_av_decoders.ipynb) (v1 decoders + the same calibrations) · waiting for [cluster steps 3–6](cluster/README.md) |
+| 3 | **Baseline Stage 1 without sync**: v0 zero-shot, then v1 (A + V decoders) with analysis and training exploration | v0 and 8 v1 runs scored on val, all the same way: [results/stage1/summary.md](results/stage1/summary.md) · team notebooks, one per version: [02](notebooks/02_v0_zero_shot.ipynb) (v0), [03](notebooks/03_v1_av_decoders.ipynb) (v1 vs v0) · evaluation simplified on 2026-12-02 (global thresholds, plain metrics; the calibrations are gone) |
 | 4 | Add the AV fusion encoder + Sync decoder (v2); measure the gain over the baseline | |
 | 5 | Stage 2: removal with frozen tools, plus Test-Mix and Test-Listen | |
 
-**Where things run.** The laptop holds the **val split** (765 clips, 1.4 GB) and the PE-AV weights, and is where results get checked by eye in notebooks ([notebooks/01_explore_v0.ipynb](notebooks/01_explore_v0.ipynb): random val clips → what the encoder sees → zero-shot A/V against the answer key). Notebooks 02 (v0) and 03 (v1) are for the team, one per Stage 1 version: one val clip through the whole pipeline (how the data is represented, how the version is fitted or trained, what it outputs under each of the four calibrations: rank, global Platt, per-class Platt, clip z-score + Platt) and its val results, v1 against v0. They read what cluster steps 5 and 6 wrote and train nothing themselves. The GPU cluster holds all 15k clips (31 GB), the cached embeddings (~30 GB) and the training runs. Claude has no server access: you run `cluster/<step>.sh`, push the small summaries in `results/`, and Claude reads them ([cluster/README.md](cluster/README.md)). The test split never leaves the cluster and isn't opened until the final evaluation.
+**Where things run.** The laptop holds the **val split** (765 clips, 1.4 GB) and the PE-AV weights, and is where results get checked by eye in notebooks ([notebooks/01_explore_v0.ipynb](notebooks/01_explore_v0.ipynb): random val clips → what the encoder sees → zero-shot A/V against the answer key). Notebooks 02 (v0) and 03 (v1) are for the team, one per Stage 1 version: one val clip through the whole pipeline (how the data is represented, how the version is trained, how its threshold is picked, what it decides) and its val results, v1 against v0. They read what cluster steps 5 and 6 wrote and train nothing themselves. The GPU cluster holds all 15k clips (31 GB), the cached embeddings (~30 GB) and the training runs. Claude has no server access: you run `cluster/<step>.sh`, push the small summaries in `results/`, and Claude reads them ([cluster/README.md](cluster/README.md)). The test split never leaves the cluster and isn't opened until the final evaluation.
 
 ## Data in one paragraph
 
@@ -45,7 +45,7 @@ VGGSounder v1.0 has **15,069 labeled clips**, 309 classes, and 37,395 (clip, lab
 
 ```
 cluster/            GPU scripts (setup, DTN download, Slurm jobs), see cluster/README.md
-configs/            YAML configs (data, model v0/v1/v2, decision thresholds, stage 2)
+configs/            YAML configs (data, model v0/v1/v2, stage 2)
 data/               labels, media, embeddings (git-ignored); splits/ and samples/samples.csv tracked
 results/            small summaries, tracked (label check, splits, media checks, later: metrics)
 annotations/        hand labels (Test-Sync)

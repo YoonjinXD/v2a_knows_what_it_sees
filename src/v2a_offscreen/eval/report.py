@@ -1,13 +1,21 @@
-"""Shared helpers for Stage 1 evaluation runs (v0 and v1): answer key, slices, summary tables."""
+"""Shared helpers for Stage 1 evaluation runs (v0 and v1): answer key, slices, the files every run writes, tables."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from v2a_offscreen.data.vggsounder import META_COLUMNS, build_av_targets, load_classes, load_labels
-from v2a_offscreen.eval.metrics import per_class_ap
+from v2a_offscreen.eval.metrics import (
+    evaluate,
+    offscreen_score,
+    per_class_ap,
+    predictions,
+    sigmoid,
+    truths,
+)
 
 
 class AnswerKey:
@@ -44,43 +52,121 @@ def split_ids(cfg: dict, split: str) -> list[str]:
     return ids
 
 
-def per_class_table(classes: list[str], prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray) -> pd.DataFrame:
-    a_true, v_true = targets[..., 0] > 0.5, targets[..., 1] > 0.5
-    off = a_true & ~v_true
-    ap_off = np.full(len(classes), np.nan)
-    for c in range(len(classes)):
-        m = a_true[:, c]
-        if 0 < off[m, c].sum() < m.sum():
-            from sklearn.metrics import average_precision_score
-
-            ap_off[c] = average_precision_score(off[m, c], 1 - prob_v[m, c])
+def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, targets: np.ndarray, t_a: float,
+                    t_v: float, t_o: float) -> pd.DataFrame:
+    """Per class on these clips: AP of each head (no threshold) and off-screen F1 at the global threshold t_o."""
+    y = truths(targets)
+    p = predictions(z_a, z_v, t_a, t_v, t_o)
+    tp = (p["off"] & y["off"]).sum(0)
+    f1_off = np.where(y["off"].any(0), 2 * tp / np.maximum(p["off"].sum(0) + y["off"].sum(0), 1), np.nan)
     return pd.DataFrame(
         {
             "class": classes,
-            "ap_a": per_class_ap(a_true, prob_a),
-            "ap_v": per_class_ap(v_true, prob_v),
-            "offscreen_ap_given_audible": ap_off,
-            "n_audible": a_true.sum(0),
-            "n_visible": v_true.sum(0),
-            "n_offscreen": off.sum(0),
+            "ap_a": per_class_ap(y["a"], z_a),
+            "ap_v": per_class_ap(y["v"], z_v),
+            "ap_off": per_class_ap(y["off"], offscreen_score(z_a, z_v)),
+            "f1_off": f1_off,
+            "n_audible": y["a"].sum(0),
+            "n_visible": y["v"].sum(0),
+            "n_offscreen": y["off"].sum(0),
+            "n_called_offscreen": p["off"].sum(0),
         }
     ).round(4)
 
 
-def metrics_table(rows: dict[str, dict[str, float]], keys: list[str]) -> list[str]:
+def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey,
+               extra: dict | None = None) -> dict:
+    """Tune the global thresholds (t_o, and t_a / t_v for the diagnostics) on these (val) clips, score them, and write to out_dir:
+        val_logits.npz   clip ids + raw logits z_a, z_v (float32, ~2 MB): the notebooks redo every val figure
+                         from these, so a new plot or metric never needs the cluster
+        eval.json        thresholds and every metric (eval/metrics.py)
+        per_class.csv    per-class AP and off-screen F1
+    Returns the metrics."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    targets = key.targets(clips)
+    m = evaluate(z_a, z_v, targets, key.slices(clips))
+    m.update(extra or {})
+    np.savez_compressed(out / "val_logits.npz", clips=np.array(clips), z_a=z_a.astype(np.float32),
+                        z_v=z_v.astype(np.float32))
+    (out / "eval.json").write_text(json.dumps(m, indent=1))
+    per_class_table(key.classes, z_a, z_v, targets, m["t_a"], m["t_v"], m["t_o"]).to_csv(out / "per_class.csv", index=False)
+    return m
+
+
+def load_logits(path: str | Path) -> tuple[list[str], np.ndarray, np.ndarray]:
+    with np.load(path, allow_pickle=False) as f:
+        return [str(c) for c in f["clips"]], f["z_a"].astype(np.float64), f["z_v"].astype(np.float64)
+
+
+def metrics_table(rows: dict[str, dict[str, float]], keys: list[str], names: dict[str, str] | None = None
+                  ) -> list[str]:
     """Markdown table: one row per run/variant, one column per metric key."""
-    lines = ["| | " + " | ".join(keys) + " |", "|---|" + "---|" * len(keys)]
+    names = names or METRIC_NAMES
+    lines = ["| | " + " | ".join(names.get(k, k) for k in keys) + " |", "|---|" + "---|" * len(keys)]
     for name, m in rows.items():
-        cells = [f"{m[k]:.3f}" if isinstance(m.get(k), float) else str(m.get(k, "")) for k in keys]
+        cells = [f"{m[k]:.3f}" if isinstance(m.get(k), float) else str(m.get(k, "–")) for k in keys]
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
     return lines
 
 
-MAIN_KEYS = [
-    "map_a", "map_v", "offscreen_ap", "offscreen_ap_given_audible", "clip_offscreen_ap",
-    "best_f1_f1", "best_f1_precision", "best_f1_recall",
-]
-SLICE_KEYS = [
-    "offscreen_ap[voice_over]", "offscreen_ap[background_music]", "offscreen_ap[static_image]",
-    "offscreen_ap[no_flags]",
-]
+def thresholds_line(m: dict) -> str:
+    return (f"Off-screen threshold (all classes; best off-screen F1 on val): O = σ(z_A)·(1−σ(z_V)) ≥ "
+            f"{m['t_o']:.3g}. Diagnostic head thresholds (best A / V F1): A ≥ {m['t_a']:.2f} (p ≥ "
+            f"{sigmoid(m['t_a']):.3g}), V ≥ {m['t_v']:.2f} (p ≥ {sigmoid(m['t_v']):.3g}).")
+
+
+METRIC_NAMES = {
+    "map_a": "mAP A", "map_v": "mAP V", "map_off": "mAP off",
+    "acc_a": "acc A", "acc_v": "acc V", "acc_off": "acc off",
+    "f1_a": "F1 A", "f1_v": "F1 V", "f1_off": "F1 off", "precision_off": "P off", "recall_off": "R off",
+    "clip_acc_off": "clip acc off", "t_a": "t_A", "t_v": "t_V", "t_o": "t_O",
+}
+MAIN_KEYS = ["map_a", "map_v", "map_off", "f1_a", "f1_v", "f1_off", "precision_off", "recall_off", "clip_acc_off"]
+ACC_KEYS = ["acc_a", "acc_v", "acc_off", "clip_acc_off"]
+SLICES = {"voice_over": "voice-over", "background_music": "background music", "static_image": "static image",
+          "no_flags": "none of these"}
+SLICE_KEYS = [f"f1_off[{k}]" for k in SLICES] + [f"clip_acc_off[{k}]" for k in SLICES]
+SLICE_NAMES = {**{f"f1_off[{k}]": f"F1 off: {v}" for k, v in SLICES.items()},
+               **{f"clip_acc_off[{k}]": f"clip acc: {v}" for k, v in SLICES.items()}}
+
+
+def v0_sanity(z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey) -> dict[str, float]:
+    """Top-1 accuracy on the original single VGGSound label: the PE-AV paper reports ~47% (A→T) and 48% (V→T)."""
+    orig = key.original_label_index(clips)
+    ok = orig >= 0
+    return {"top1_original_label_a": float((z_a.argmax(1)[ok] == orig[ok]).mean()),
+            "top1_original_label_v": float((z_v.argmax(1)[ok] == orig[ok]).mean())}
+
+
+def write_v0_summary(out_dir: str | Path, m: dict, encoder: str, split: str = "val") -> None:
+    lines = [
+        f"# v0 zero-shot: {encoder} on {split} ({m['clips']:,} clips)",
+        "",
+        "No training. A and V are PE-AV's own audio-text and video-text logits for each class prompt (mean of the "
+        "prompt templates, the same queries v1 uses): `z = emb · text · scale + bias`.",
+        "",
+        "## Metrics",
+        "",
+        *metrics_table({"v0 zero-shot": m}, MAIN_KEYS),
+        "",
+        *metrics_table({"v0 zero-shot": m}, ACC_KEYS),
+        "",
+        thresholds_line(m) + " Tuned on val, so the thresholded numbers are a little optimistic. v0's raw "
+        "probabilities are tiny (bias ≈ −10), so its thresholds (and t_O) sit far below 0.5.",
+        "",
+        "Off-screen F1 and clip accuracy by clip slice:",
+        "",
+        *metrics_table({"v0 zero-shot": m}, SLICE_KEYS, SLICE_NAMES),
+        "",
+        "## Sanity check",
+        "",
+        f"Top-1 on the original single VGGSound label: A {m['top1_original_label_a']:.1%}, V "
+        f"{m['top1_original_label_v']:.1%}. The PE-AV paper reports 47.1% (A→T) and 48.0% (V→T) on VGGSound with its "
+        "own prompts; values far below that mean the encoder or preprocessing is broken.",
+        "",
+        f"Pairs: {m['audible_pairs']:,} audible, of which {m['offscreen_pairs']:,} off-screen. Per class: "
+        "`per_class.csv`. Val logits: `val_logits.npz`. Figures: `notebooks/02_v0_zero_shot.ipynb`.",
+        "",
+    ]
+    Path(out_dir, "summary.md").write_text("\n".join(lines))

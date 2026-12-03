@@ -22,14 +22,7 @@ train:
   grad_clip: 1.0
   seed: 0
 
-select_metric: offscreen_ap   # val metric for picking the best epoch
-
-# After training, the best epoch's logits get the same four calibrations as v0 (rank, global Platt, per-class
-# Platt, clip z-score + Platt). Platt fits need clips the decoders were not trained on: a BCE-trained model is
-# already calibrated on its own training clips, so fitting there changes almost nothing.
-calibration:
-  holdout: 0.1       # share of train videos (whole YouTube ids, stratified) held out of training to fit them on
-                     # 0 = train on all of train and fit the calibrations on the training clips themselves
+select_metric: map_off   # val metric for picking the best epoch (off-screen mAP: needs no threshold)
 
 track:               # val clips whose logits are saved after every epoch (notebook 03 plots them)
   clips: [oRLzsvwP-0I_000030]   # the notebooks' default sample

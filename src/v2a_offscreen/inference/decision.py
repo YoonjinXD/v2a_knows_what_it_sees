@@ -1,64 +1,43 @@
-"""Decision rule (Section 6).
+"""Decision rule (Section 6, simplified): one threshold on the off-screen score, the same for every class.
 
-Off-screen if A is high and (V is low or S is low).
-Middle values -> "uncertain"; by default the whole clip is skipped rather than guessed.
+    O = sigmoid(z_a) * (1 - sigmoid(z_v))            (phase 4: (1 - sigmoid(z_v) * sigmoid(z_s)), see below)
+    off-screen  if O >= t_o
+    on-screen   if not off-screen and z_a >= t_a
+    absent      otherwise
+
+t_o is tuned on val by best off-screen F1 (eval/metrics.py: tune_threshold). t_a (best A F1) only splits the
+pairs that are not off-screen into on-screen and absent. Inputs are logits. There is no "uncertain" band: every
+pair gets a call.
+
+With the sync head (phase 4), a sound counts as "seen" only if it is visible AND in sync, so the score becomes
+O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s)), still with one threshold.
 """
-from dataclasses import dataclass
+from __future__ import annotations
 
-ON, OFF, ABSENT, UNCERTAIN = "on_screen", "off_screen", "absent", "uncertain"
+import numpy as np
 
+from v2a_offscreen.eval.metrics import sigmoid
 
-@dataclass
-class Thresholds:
-    audible_high: float = 0.7
-    audible_low: float = 0.3
-    visible_high: float = 0.7
-    visible_low: float = 0.3
-    sync_high: float = 0.7
-    sync_low: float = 0.3
+ON, OFF, ABSENT = "on_screen", "off_screen", "absent"
+ON_CODE, OFF_CODE, ABSENT_CODE = 0, 1, 2
+NAMES = {ON_CODE: ON, OFF_CODE: OFF, ABSENT_CODE: ABSENT}
 
 
-def decide(a: float, v: float, s: float | None, t: Thresholds = Thresholds()) -> str:
-    """Classify one (class, clip) pair. Pass s=None for v1 (no sync head)."""
-    if a < t.audible_low:
-        return ABSENT
-    if a < t.audible_high:
-        return UNCERTAIN
-    if v < t.visible_low or (s is not None and s < t.sync_low):
-        return OFF
-    if v >= t.visible_high and (s is None or s >= t.sync_high):
-        return ON
-    return UNCERTAIN
+def score(z_a, z_v, z_s=None) -> np.ndarray:
+    """The off-screen score O for logits of the same shape (or scalars)."""
+    seen = sigmoid(z_v) if z_s is None else sigmoid(z_v) * sigmoid(z_s)
+    return sigmoid(z_a) * (1 - seen)
 
 
-def decide_clip(
-    probs: list[tuple[float, float, float | None]],
-    class_names: list[str],
-    t: Thresholds = Thresholds(),
-    skip_if_any_uncertain: bool = True,
-) -> dict:
-    """probs: one (A, V, S) per class. Returns {'skip': bool, 'off_screen': [...], 'uncertain': [...]}."""
-    decisions = [decide(a, v, s, t) for a, v, s in probs]
-    off = [n for n, d in zip(class_names, decisions) if d == OFF]
-    unsure = [n for n, d in zip(class_names, decisions) if d == UNCERTAIN]
-    return {"skip": skip_if_any_uncertain and bool(unsure), "off_screen": off, "uncertain": unsure}
-
-
-ON_CODE, OFF_CODE, ABSENT_CODE, UNCERTAIN_CODE = 0, 1, 2, 3
-
-
-def decide_array(a, v, s=None, t: Thresholds = Thresholds()):
-    """Vectorized `decide` over arrays of the same shape. Returns int8 codes (ON/OFF/ABSENT/UNCERTAIN_CODE)."""
-    import numpy as np
-
-    a, v = np.asarray(a), np.asarray(v)
-    codes = np.full(a.shape, UNCERTAIN_CODE, dtype=np.int8)
-    audible = a >= t.audible_high
-    sync_low = np.asarray(s) < t.sync_low if s is not None else np.zeros(a.shape, bool)
-    sync_ok = np.asarray(s) >= t.sync_high if s is not None else np.ones(a.shape, bool)
-    off = audible & ((v < t.visible_low) | sync_low)
-    on = audible & ~off & (v >= t.visible_high) & sync_ok
-    codes[on] = ON_CODE
-    codes[off] = OFF_CODE
-    codes[a < t.audible_low] = ABSENT_CODE
+def decide(z_a, z_v, t_o: float, t_a: float, z_s=None) -> np.ndarray:
+    """Decision codes (ON_CODE / OFF_CODE / ABSENT_CODE) for logit arrays of the same shape (or scalars)."""
+    z_a = np.asarray(z_a, dtype=np.float64)
+    codes = np.where(z_a >= t_a, ON_CODE, ABSENT_CODE).astype(np.int8)
+    codes[score(z_a, z_v, z_s) >= t_o] = OFF_CODE
     return codes
+
+
+def offscreen_classes(z_a, z_v, class_names: list[str], t_o: float) -> list[str]:
+    """The classes one clip's (C,) logits call off-screen."""
+    off = score(z_a, z_v) >= t_o
+    return [n for n, c in zip(class_names, off) if c]

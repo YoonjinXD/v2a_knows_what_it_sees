@@ -14,8 +14,8 @@ Run from the repo root, with the package installed (`uv pip install -e ".[dev]"`
 | `verify_media.py` | Probe clips (length, fps, resolution, sample rate, silence) → `results/data/media_<name>.md` | both | done for samples |
 | `extract_embeddings.py` | Frozen PE-AV over clips → `data/embeddings/<model>/` (audio 250×H, video 300×H tokens + pooled embeddings + class-prompt text embeddings); sharded, resumable | cluster step 4 | ready |
 | `check_embeddings.py` | Counts, NaN check, lengths, speed → `results/embeddings/<model>.md` | cluster step 4 | ready |
-| `run_v0.py` | v0 zero-shot: PE-AV's own audio-text / video-text match probabilities per class → `results/stage1/v0/<name>/` | cluster step 5 | ready |
-| `fit_calibration.py` | v0 calibrations (rank, global Platt, per-class Platt, clip z-score + Platt): fit on train, thresholds tuned on val → `results/stage1/v0_calib/<name>/` (incl. val logits for notebook 02) | cluster step 5 | ready |
-| `train.py --name <run> [key=value ...]` | v1: train the A / V class-query decoders (no sync) on train minus a 10% hold-out, then fit the four calibrations on the hold-out → `results/stage1/<run>/` (learning curve, tracked val clips, `calib/`; read by notebook 03) | cluster step 6 | ready |
+| `run_v0.py` | v0 zero-shot: PE-AV's own audio-text / video-text match logits per class, one global threshold on the off-screen score O tuned on val, plain metrics → `results/stage1/v0/<name>/` (incl. val logits for notebook 02) | cluster step 5 | ready |
+| `train.py --name <run> [key=value ...]` | v1: train the A / V class-query decoders (no sync) on train, best epoch by val mAP off → `results/stage1/<run>/` (learning curve, tracked val clips, val logits, metrics; read by notebook 03) | cluster step 6 | ready |
+| `evaluate.py [run ...]` | Re-score runs from their saved val logits (one global threshold on O, plain metrics) and write `results/stage1/summary.md`, one table of every run | laptop | ready |
 | `build_test_mix.py` | Test-Mix clips (on-screen clip + added off-screen sound) | cluster | TODO (phase 5) |
 | `run_stage2.py` | Remove off-screen sounds found by Stage 1 | cluster | TODO (phase 5) |
