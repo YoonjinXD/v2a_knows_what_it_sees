@@ -13,6 +13,7 @@ and their true lengths are returned so the padding can be masked or reported.
 """
 from __future__ import annotations
 
+from collections.abc import Iterator
 from pathlib import Path
 
 import av
@@ -52,35 +53,42 @@ def load_frames(
 
     Resizing matches the HF PeVideoVideoProcessor: squash to size x size, bilinear with antialiasing.
     """
-    n = int(round(seconds * fps))
-    ticks = np.arange(n) / fps
-    out = np.zeros((n, size, size, 3), dtype=np.uint8)
+    out = np.zeros((round(seconds * fps), size, size, 3), dtype=np.uint8)
+    real = 0
+    previous_index = -1
+    for i, (frame, index, valid) in enumerate(iter_video_frames(path, fps, seconds)):
+        if index != previous_index:
+            rgb = _resize(frame.to_ndarray(format="rgb24"), size)
+            previous_index = index
+        out[i] = rgb
+        if valid:
+            real = i + 1
+    return out, real
+
+
+def iter_video_frames(
+    path: str | Path, fps: int = FPS, seconds: float = SECONDS,
+) -> Iterator[tuple[av.VideoFrame, int, bool]]:
+    """Yield the decoded frame, its index, and validity for each regular time-grid position."""
+    ticks = np.arange(round(seconds * fps)) / fps
     filled = 0
     last = None
     with av.open(str(path)) as c:
         duration = float(c.duration / av.time_base) if c.duration else seconds
         stream = c.streams.video[0]
         stream.thread_type = "AUTO"
-        for frame in c.decode(video=0):
+        for index, frame in enumerate(c.decode(video=0)):
             t = frame.time if frame.time is not None else filled / fps
-            # Fill every tick that this frame covers (ticks before the next frame's time are written later).
-            while filled < n and ticks[filled] < t - 1e-6:
-                if last is None:  # ticks before the first frame: use the first frame
-                    last = _resize(frame.to_ndarray(format="rgb24"), size)
-                out[filled] = last
+            covered = last if last is not None else (frame, index)
+            while filled < len(ticks) and ticks[filled] < t - 1e-6:
+                yield (*covered, True)
                 filled += 1
-            if filled >= n:
-                break
-            last = _resize(frame.to_ndarray(format="rgb24"), size)
-    real = filled
-    if last is not None:
-        # The last decoded frame covers the remaining ticks up to the clip end.
-        while filled < n:
-            out[filled] = last
-            if ticks[filled] < duration:
-                real = filled + 1
-            filled += 1
-    return out, real
+            if filled >= len(ticks):
+                return
+            last = (frame, index)
+        if last is not None:
+            for tick in ticks[filled:]:
+                yield (*last, bool(tick < duration))
 
 
 def _resize(rgb: np.ndarray, size: int) -> np.ndarray:
