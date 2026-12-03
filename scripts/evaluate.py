@@ -83,11 +83,9 @@ def main() -> None:
         print(f"{d.relative_to(ROOT)!s:20s} mAP A {m['map_a']:.3f} V {m['map_v']:.3f} off {m['map_off']:.3f} | "
               f"F1 off {m['f1_off']:.3f} | clip acc off {m['clip_acc_off']:.3f}")
 
-    rows = {}
-    for d in runs([]):
-        if (d / "eval.json").exists():
-            m = json.loads((d / "eval.json").read_text())
-            rows[str(d.relative_to(ROOT))] = m
+    # every run with an eval.json, also those whose val logits are not here to re-score (written by the same code
+    # on the cluster)
+    rows = {str(p.parent.relative_to(ROOT)): json.loads(p.read_text()) for p in sorted(ROOT.glob("**/eval.json"))}
     # reference: a "model" that calls nothing audible, visible or off-screen (constant logits, infinite thresholds)
     val = sorted(val_ids)
     t = key.targets(val)
