@@ -1,0 +1,108 @@
+{
+ "name": "v1_r5_off_mixup_s1",
+ "version": "v1",
+ "config": {
+  "version": "v1",
+  "embeddings": "data/embeddings/pe-av-large",
+  "queries": "head",
+  "template": "mean",
+  "pool": {
+   "audio": 1,
+   "video": 1
+  },
+  "model": {
+   "kind": "decoder",
+   "d_model": 512,
+   "layers": 2,
+   "heads": 8,
+   "dropout": 0.1
+  },
+  "train": {
+   "epochs": 30,
+   "batch_size": 64,
+   "lr": 0.0005,
+   "weight_decay": 0.05,
+   "warmup_epochs": 1,
+   "grad_clip": 1.0,
+   "seed": 1
+  },
+  "audio_extra": null,
+  "ast_embeddings": "data/embeddings/ast-audioset",
+  "offscreen_head": true,
+  "loss": {
+   "kind": "bce",
+   "gamma_pos": 0.0,
+   "gamma_neg": 4.0,
+   "clip": 0.05
+  },
+  "augment": {
+   "time_mask": 0,
+   "max_mask_frac": 0.1,
+   "token_drop": 0.0,
+   "mixup": 0.4
+  },
+  "select_metric": "map_off",
+  "track": {
+   "clips": [
+    "oRLzsvwP-0I_000030"
+   ],
+   "extra": 11
+  }
+ },
+ "trainable_params": 32551327,
+ "params_by_module": {
+  "audio_decoder": 10542901,
+  "video_decoder": 10542901,
+  "offscreen_decoder": 11465525
+ },
+ "clips": {
+  "train": 12656,
+  "val": 765
+ },
+ "steps_per_epoch": 198,
+ "best_epoch": 11,
+ "select_metric": "map_off",
+ "device": "NVIDIA A100-SXM4-80GB",
+ "minutes_training": 14.25,
+ "minutes_total": 14.43,
+ "tracked_clips": [
+  "oRLzsvwP-0I_000030",
+  "rOMU791E9zg_000230",
+  "Tc9sb71px5I_000030",
+  "8vohm5gaLs8_000049",
+  "Qsk2a2khvVA_000230",
+  "nrfhuA6L3E4_000094",
+  "v8E9cP0aWTs_000050",
+  "DcbzE8AnLcE_000030",
+  "IqnDeca2-Zw_000030",
+  "vb1SalyslCs_000050",
+  "jxC-0T5lXw4_000250",
+  "0mkj5A9qg9A_000086"
+ ],
+ "git": "c4ecc5d",
+ "tokens": {
+  "audio": [
+   250,
+   1792
+  ],
+  "video": [
+   300,
+   1792
+  ],
+  "queries": [
+   309,
+   1024
+  ]
+ },
+ "train_eval": {
+  "A": {
+   "bce": 0.009599437625709412
+  },
+  "V": {
+   "bce": 0.006839483950476463
+  },
+  "off": {
+   "bce": 0.0058081571336074484
+  }
+ }
+}
