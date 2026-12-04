@@ -181,16 +181,20 @@ class ZeroShot:
     TEMPLATES = ["{}", "the sound of {}", "a video of {}"]
 
     def __init__(self, cfg: dict, classes: list[str], model_dir: str | Path, dtype=None, vision_chunk: int = 16,
-                 fps: int = FPS, cache_root: str | Path = "data/cache", lazy: bool = False):
-        """lazy=True loads PE-AV only when a clip (or the class prompts) is not in the cache yet."""
+                 fps: int = FPS, cache_root: str | Path = "data/cache", lazy: bool = False, amp: bool = False):
+        """lazy=True loads PE-AV only when a clip (or the class prompts) is not in the cache yet.
+        amp=True: float32 weights with bf16 autocast, exactly like the cluster's extraction (use it when the tokens
+        feed a trained decoder; float16 alone shifts its logits). Slower and ~9 GB of weights."""
         from v2a_offscreen.encoders.pe_av import best_device
 
         self.device = best_device()
-        self.dtype = dtype or (torch.float16 if self.device.type == "mps" else torch.float32)
+        self.amp = amp
+        self.dtype = torch.float32 if amp else dtype or (torch.float16 if self.device.type == "mps" else torch.float32)
         self.model_dir, self.vision_chunk = Path(model_dir), vision_chunk
         self._enc, self.load_seconds = None, 0.0
         self.cfg, self.classes, self.fps = cfg, classes, fps
-        self.cache = Path(cache_root) / f"{self.model_dir.name}_{str(self.dtype).split('.')[-1]}_{fps}fps"
+        precision = "bf16amp" if amp else str(self.dtype).split(".")[-1]
+        self.cache = Path(cache_root) / f"{self.model_dir.name}_{precision}_{fps}fps"
         self.cache.mkdir(parents=True, exist_ok=True)
         if not lazy:
             _ = self.enc
@@ -205,7 +209,7 @@ class ZeroShot:
 
             t0 = time.time()
             self._enc = PEAV(str(self.model_dir), device=str(self.device), dtype=self.dtype,
-                             vision_chunk=self.vision_chunk)
+                             vision_chunk=self.vision_chunk, amp=self.amp)
             self.load_seconds = time.time() - t0
         return self._enc
 
@@ -232,15 +236,20 @@ class ZeroShot:
 
     def encode(self, clip: str) -> dict[str, np.ndarray]:
         """Encoder outputs for one clip (cached). Adds 'seconds' (0 when cached), 'real_frames', 'real_samples'."""
-        path = self.cache / f"{clip}.npz"
+        d = clip_dir(self.cfg, clip)
+        return self.encode_files(clip, d / "video.mp4", d / "audio.wav")
+
+    def encode_files(self, name: str, video: str | Path, audio: str | Path | None = None) -> dict[str, np.ndarray]:
+        """encode() for any video file (its first 10 s), cached under `name`. Audio: the video's own audio track
+        unless a separate file is given."""
+        path = self.cache / f"{name}.npz"
         if path.exists():
             with np.load(path) as f:
                 out = {k: f[k] for k in f.files}
             out["seconds"] = np.array(0.0)
             return out
-        d = clip_dir(self.cfg, clip)
-        wav, real_samples = load_audio(d / "audio.wav")
-        frames, real_frames = load_frames(d / "video.mp4", fps=self.fps)
+        wav, real_samples = load_audio(audio or video)
+        frames, real_frames = load_frames(video, fps=self.fps)
         t0 = time.time()
         res = self.enc.encode_clips(torch.from_numpy(wav)[None], torch.from_numpy(frames)[None],
                                     torch.tensor([real_samples]), torch.tensor([real_frames]))

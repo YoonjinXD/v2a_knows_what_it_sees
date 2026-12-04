@@ -101,6 +101,9 @@ def load_config(name_or_path: str):
 
 class PEAV:
     """dtype: weight/input precision (float32 on the cluster, with bf16 autocast; float16 is much faster on a Mac).
+    amp: bf16 autocast when dtype is float32, on CUDA (the cluster's extraction) or MPS. The decoders were trained on
+    those bf16 tokens, and plain float16 / float32 audio tokens move their logits by ~0.35 (median), so use it on
+    the Mac too when the tokens feed a trained decoder.
     vision_chunk: frames per vision-backbone call (None = all at once; ~16 keeps a Mac out of swap)."""
 
     def __init__(
@@ -119,7 +122,7 @@ class PEAV:
         self.model = self.model.eval().to(self.device)
         self.model.requires_grad_(False)
         self.tokenizer = AutoTokenizer.from_pretrained(name_or_path)
-        self.amp = amp and self.device.type == "cuda" and dtype == torch.float32
+        self.amp = amp and self.device.type in ("cuda", "mps") and dtype == torch.float32
         self.dtype = dtype
         if vision_chunk:
             self._chunk_vision(vision_chunk)
@@ -143,7 +146,7 @@ class PEAV:
             emb.vision_model = _ChunkedVision(emb.vision_model, chunk)
 
     def _autocast(self):
-        return torch.autocast("cuda", dtype=torch.bfloat16) if self.amp else nullcontext()
+        return torch.autocast(self.device.type, dtype=torch.bfloat16) if self.amp else nullcontext()
 
     @torch.inference_mode()
     def encode_clips(
