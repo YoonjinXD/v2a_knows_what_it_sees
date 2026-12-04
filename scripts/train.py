@@ -3,6 +3,7 @@
     python scripts/train.py --name v1_base
     python scripts/train.py --name v1_lr1e-4 train.lr=1e-4 model.layers=4      # dotted overrides
     python scripts/train.py --name v1_linear model.kind=linear
+    python scripts/train.py --name v1_r4_ast audio_extra=ast --check          # only check config, inputs and name
 
 See src/v2a_offscreen/training/train.py for what is written where.
 """
@@ -14,7 +15,7 @@ from pathlib import Path
 import yaml
 
 from v2a_offscreen.training.config import apply_overrides
-from v2a_offscreen.training.train import train
+from v2a_offscreen.training.train import check_config, train
 
 
 def main() -> None:
@@ -23,9 +24,18 @@ def main() -> None:
     parser.add_argument("--data_config", default="configs/data/vggsound.yaml")
     parser.add_argument("--name", required=True)
     parser.add_argument("--limit", type=int, default=0, help="only the first N clips per split (smoke test)")
+    parser.add_argument("--check", action="store_true", help="check the config and its inputs, then stop")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args()
     cfg = apply_overrides(yaml.safe_load(Path(args.config).read_text()), args.overrides)
+    problems = check_config(cfg)
+    if Path("results/stage1", args.name).exists():
+        problems.append(f"results/stage1/{args.name} exists; pick another name")
+    if problems:
+        raise SystemExit("cannot train:\n  " + "\n  ".join(problems))
+    if args.check:
+        print(f"ok: {args.name}")
+        return
     data_cfg = yaml.safe_load(Path(args.data_config).read_text())
     best = train(cfg, data_cfg, args.name, limit=args.limit, log=lambda s: print(s, flush=True))
     print(f"best epoch {best['epoch']}: mAP A {best['map_a']:.3f}, V {best['map_v']:.3f}, off {best['map_off']:.3f}; "

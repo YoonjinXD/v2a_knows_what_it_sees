@@ -1,4 +1,6 @@
-"""Cached PE-AV outputs, written by scripts/extract_embeddings.py and read by v0 / training.
+"""Cached frozen-encoder outputs, read by v0 / training. PE-AV's are written by scripts/extract_embeddings.py;
+the second audio encoder's (AST, round 4) by scripts/extract_ast.py in the same shard layout, with its own arrays
+(ast_tokens, ast_logits, lengths) and no text.npz.
 
 Layout (one directory per encoder, e.g. data/embeddings/pe-av-large/):
 
@@ -36,7 +38,9 @@ class EmbeddingStore:
         for si, shard in enumerate(shards):
             ids = (shard / "ids.txt").read_text().split()
             done = np.load(shard / "done.npy")
-            arrays = {k: np.load(shard / f"{k}.npy", mmap_mode="r") for k in [*TOKENS, *POOLED, "lengths"]}
+            # every array the shard holds (PE-AV: TOKENS, POOLED, lengths; AST: ast_tokens, ast_logits, lengths)
+            arrays = {p.name[: -len(".npy")]: np.load(p, mmap_mode="r") for p in sorted(shard.glob("*.npy"))
+                      if not p.name.startswith("done")}
             self._arrays.append(arrays)
             for row, (clip, ok) in enumerate(zip(ids, done)):
                 if ok:

@@ -15,6 +15,11 @@ v2 (phase 4) adds the sync logit z_s: a sound counts as seen only if it is visib
     O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s))
 with the same single threshold. Every function below takes an optional z_s; without it, O is v1's.
 
+A v1 run with the learned off-screen head (round 4, models/stage1.py) scores off-screen directly:
+    O = sigmoid(z_off)
+Every function below also takes an optional z_off; with it, O comes from the head and z_a / z_v only feed the
+A and V diagnostics.
+
 Reported (`stage1_metrics`):
   map_a / map_v / map_off   mean over classes of the per-class AP (classes with at least one positive).
                             Needs no threshold. Off-screen score: O (the same score t_o cuts).
@@ -86,10 +91,10 @@ def binary_scores(pred: np.ndarray, true: np.ndarray) -> dict[str, float]:
 
 
 def predictions(z_a: np.ndarray, z_v: np.ndarray, t_a: float, t_v: float, t_o: float,
-                z_s: np.ndarray | None = None) -> dict[str, np.ndarray]:
+                z_s: np.ndarray | None = None, z_off: np.ndarray | None = None) -> dict[str, np.ndarray]:
     """0/1 calls per (clip, class): audible (z_a >= t_a), visible (z_v >= t_v) and off-screen (O >= t_o)."""
     return {"a": np.asarray(z_a) >= t_a, "v": np.asarray(z_v) >= t_v,
-            "off": offscreen_score(z_a, z_v, z_s) >= t_o}
+            "off": offscreen_score(z_a, z_v, z_s, z_off) >= t_o}
 
 
 def truths(targets: np.ndarray) -> dict[str, np.ndarray]:
@@ -97,9 +102,12 @@ def truths(targets: np.ndarray) -> dict[str, np.ndarray]:
     return {"a": a, "v": v, "off": a & ~v}
 
 
-def offscreen_score(z_a: np.ndarray, z_v: np.ndarray, z_s: np.ndarray | None = None) -> np.ndarray:
+def offscreen_score(z_a: np.ndarray, z_v: np.ndarray, z_s: np.ndarray | None = None,
+                    z_off: np.ndarray | None = None) -> np.ndarray:
     """O = P(audible) * P(not seen), the score both mAP off and the off-screen threshold t_o use. Seen = visible
-    (v1), or visible and in sync (v2, with z_s)."""
+    (v1), or visible and in sync (v2, with z_s). With the learned off-screen head's logit z_off: O = sigmoid(z_off)."""
+    if z_off is not None:
+        return sigmoid(z_off)
     seen = sigmoid(z_v) if z_s is None else sigmoid(z_v) * sigmoid(z_s)
     return sigmoid(z_a) * (1 - seen)
 
@@ -113,15 +121,16 @@ def stage1_metrics(
     t_o: float,
     slices: dict[str, np.ndarray] | None = None,
     z_s: np.ndarray | None = None,
+    z_off: np.ndarray | None = None,
 ) -> dict[str, float]:
     """Every metric of the module docstring at the given thresholds (t_a, t_v: logits; t_o: on O)."""
     y = truths(targets)
-    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s)
+    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s, z_off)
     m: dict[str, float] = {
         "t_a": float(t_a), "t_v": float(t_v), "t_o": float(t_o),
         "map_a": float(np.nanmean(per_class_ap(y["a"], z_a))),
         "map_v": float(np.nanmean(per_class_ap(y["v"], z_v))),
-        "map_off": float(np.nanmean(per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s)))),
+        "map_off": float(np.nanmean(per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s, z_off)))),
     }
     for h in HEADS:
         m.update({f"{k}_{h}": v for k, v in binary_scores(p[h], y[h]).items()})
@@ -140,14 +149,15 @@ def evaluate(
     slices: dict[str, np.ndarray] | None = None,
     thresholds: tuple[float, float, float] | None = None,
     z_s: np.ndarray | None = None,
+    z_off: np.ndarray | None = None,
 ) -> dict[str, float]:
     """stage1_metrics at `thresholds` (t_a, t_v, t_o), or at the thresholds tuned on these same clips (val) if
     None."""
     if thresholds is None:
         y = truths(targets)
         thresholds = (tune_threshold(z_a, y["a"]), tune_threshold(z_v, y["v"]),
-                      tune_threshold(offscreen_score(z_a, z_v, z_s), y["off"]))
-    return stage1_metrics(z_a, z_v, targets, *thresholds, slices=slices, z_s=z_s)
+                      tune_threshold(offscreen_score(z_a, z_v, z_s, z_off), y["off"]))
+    return stage1_metrics(z_a, z_v, targets, *thresholds, slices=slices, z_s=z_s, z_off=z_off)
 
 
 def _auc(pos: np.ndarray, neg: np.ndarray) -> float:

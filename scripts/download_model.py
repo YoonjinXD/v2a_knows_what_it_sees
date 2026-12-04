@@ -1,7 +1,8 @@
-"""Download the frozen encoder to data/models/<model>/, pinned and sha256-checked (laptop version of
+"""Download a frozen encoder to data/models/<model>/, pinned and checksummed (laptop version of
 cluster/03_download_model.sh; standard library only).
 
-    python scripts/download_model.py                  # facebook/pe-av-large, 8.9 GB
+    python scripts/download_model.py                        # facebook/pe-av-large, 8.9 GB
+    python scripts/download_model.py --model ast-audioset   # MIT/ast-finetuned-audioset-10-10-0.4593, 346 MB
 
 Resumable: complete files that match their checksum are skipped; partial files continue where they stopped.
 """
@@ -13,11 +14,19 @@ import os
 import urllib.request
 from pathlib import Path
 
-REVISIONS = {"pe-av-large": "0d24878d4107d64bef49e53602fc34ce6f94f6d8"}
+MODELS = {  # name -> (Hugging Face repo, pinned revision)
+    "pe-av-large": ("facebook/pe-av-large", "0d24878d4107d64bef49e53602fc34ce6f94f6d8"),
+    "ast-audioset": ("MIT/ast-finetuned-audioset-10-10-0.4593", "f826b80d28226b62986cc218e5cec390b1096902"),
+}
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
+def checksum(path: Path, expected: str) -> str:
+    """The file's hash in the manifest's kind: sha256 (64 hex), or the git blob sha1 that Hugging Face lists for
+    small files kept outside LFS (40 hex)."""
+    if len(expected) == 40:
+        h = hashlib.sha1(b"blob %d\0" % path.stat().st_size)
+    else:
+        h = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 22), b""):
             h.update(chunk)
@@ -55,29 +64,29 @@ def fast_download(repo: str, rev: str, name: str, out: Path) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--model", default="pe-av-large", choices=sorted(REVISIONS))
+    parser.add_argument("--model", default="pe-av-large", choices=sorted(MODELS))
     parser.add_argument("--out", default=None, help="default: data/models/<model>")
     args = parser.parse_args()
-    rev = REVISIONS[args.model]
+    repo, rev = MODELS[args.model]
     out = Path(args.out or f"data/models/{args.model}")
     out.mkdir(parents=True, exist_ok=True)
     manifest = Path("cluster/manifests") / f"{args.model}.txt"
     for line in manifest.read_text().splitlines():
         expected, name, size = line.split()
         dest = out / name
-        if dest.exists() and dest.stat().st_size == int(size) and sha256(dest) == expected:
+        if dest.exists() and dest.stat().st_size == int(size) and checksum(dest, expected) == expected:
             print(f"ok (cached)  {name}")
             continue
-        if int(size) > 1e8 and fast_download(f"facebook/{args.model}", rev, name, out):
+        if int(size) > 1e8 and fast_download(repo, rev, name, out):
             pass  # big file: parallel, resumable Hugging Face client (several times faster than one connection)
         else:
-            download(f"https://huggingface.co/facebook/{args.model}/resolve/{rev}/{name}", dest, int(size))
-        got = sha256(dest)
+            download(f"https://huggingface.co/{repo}/resolve/{rev}/{name}", dest, int(size))
+        got = checksum(dest, expected)
         if got != expected:
             dest.unlink()
             raise SystemExit(f"checksum mismatch for {name}: expected {expected}, got {got}; run again")
         print(f"ok           {name}")
-    print(f"facebook/{args.model} at {rev} in {out}")
+    print(f"{repo} at {rev} in {out}")
 
 
 if __name__ == "__main__":

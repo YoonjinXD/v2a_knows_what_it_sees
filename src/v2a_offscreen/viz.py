@@ -14,7 +14,13 @@ import pandas as pd
 
 from v2a_offscreen import explore as ex
 from v2a_offscreen.eval.metrics import evaluate, offscreen_score, sigmoid, threshold_curve, truths
-from v2a_offscreen.eval.report import METRIC_NAMES, SLICE_NAMES, SLICES, load_logits
+from v2a_offscreen.eval.report import (
+    METRIC_NAMES,
+    SLICE_NAMES,
+    SLICES,
+    load_logits,
+    load_off_logits,
+)
 from v2a_offscreen.inference.decision import ABSENT_CODE, OFF_CODE, ON_CODE, decide
 
 TRUTH_COLORS = {"A": "#d62728", "AV": "#2ca02c", "V": "#1f77b4"}
@@ -216,13 +222,19 @@ class Run:
                                     "results/ there and git pull here")
         self.name = name or self.dir.name
         self.clips, self.z_a, self.z_v = load_logits(self.dir / "val_logits.npz")
+        self.z_off = load_off_logits(self.dir / "val_logits.npz")  # round-4 runs with the learned off-screen head
         self.targets, self.slices, self.classes = key.targets(self.clips), key.slices(self.clips), key.classes
-        self.metrics = evaluate(self.z_a, self.z_v, self.targets, self.slices)
+        self.metrics = evaluate(self.z_a, self.z_v, self.targets, self.slices, z_off=self.z_off)
         self.t_a, self.t_v, self.t_o = self.metrics["t_a"], self.metrics["t_v"], self.metrics["t_o"]
         self.thr = {"t_a": self.t_a, "t_v": self.t_v, "t_o": self.t_o}  # what decision_table & co. take
         saved = self.dir / "eval.json"
         self.saved = json.loads(saved.read_text()) if saved.exists() else {}
         self.per_class = pd.read_csv(self.dir / "per_class.csv").set_index("class")
+
+    @property
+    def o(self) -> np.ndarray:
+        """The off-screen score this run's t_O cuts: σ(z_A)·(1−σ(z_V)), or σ(z_off) with the learned head."""
+        return offscreen_score(self.z_a, self.z_v, z_off=self.z_off)
 
     def logits_of(self, clip: str) -> tuple[np.ndarray, np.ndarray] | None:
         if clip not in self.clips:
@@ -232,7 +244,8 @@ class Run:
 
     def header(self) -> None:
         m = self.metrics
-        _md(f"**{self.name}** · `{self.dir}` · {m['clips']:,} val clips · off-screen if **O = σ(z_A)·(1−σ(z_V)) ≥ "
+        score = "σ(z_A)·(1−σ(z_V))" if self.z_off is None else "σ(z_off)"
+        _md(f"**{self.name}** · `{self.dir}` · {m['clips']:,} val clips · off-screen if **O = {score} ≥ "
             f"{self.t_o:.3g}** (one threshold for all classes, tuned on val) · diagnostic head thresholds: A ≥ "
             f"{self.t_a:.2f} (p ≥ {sigmoid(self.t_a):.3g}), V ≥ {self.t_v:.2f} (p ≥ {sigmoid(self.t_v):.3g})")
 
@@ -280,8 +293,9 @@ def plot_threshold_search(run: Run) -> None:
     right: precision / recall / F1 of `score >= t` for every possible t. Each picked t has the best F1."""
     plt = _plt()
     y = truths(run.targets)
-    o = offscreen_score(run.z_a, run.z_v)
-    rows = [("off-screen", "off", o, run.t_o, y["off"], True, "the off-screen score O = σ(z_A)·(1−σ(z_V))",
+    o = run.o
+    rows = [("off-screen", "off", o, run.t_o, y["off"], True, "the off-screen score O = σ(z_A)·(1−σ(z_V))"
+             if run.z_off is None else "the off-screen score O = σ(z_off) (learned head)",
              "off-screen if O ≥ t: THE decision"),
             ("A", "A", run.z_a, run.t_a, y["a"], False, "the A logit", "audible if z ≥ t: diagnostic"),
             ("V", "V", run.z_v, run.t_v, y["v"], False, "the V logit", "visible if z ≥ t: diagnostic")]
@@ -450,7 +464,7 @@ def offscreen_errors(runs: dict[str, Run]) -> pd.DataFrame:
     for n, r in runs.items():
         y = truths(r.targets)
         a = r.z_a >= r.t_a
-        called = offscreen_score(r.z_a, r.z_v) >= r.t_o
+        called = r.o >= r.t_o
         rows[n] = {
             "true off-screen pairs": int(y["off"].sum()),
             "called off-screen": int(called.sum()),

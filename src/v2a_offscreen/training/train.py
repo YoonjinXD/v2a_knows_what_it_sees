@@ -7,6 +7,12 @@ plain metrics of eval/metrics.py (one global threshold on the off-screen score O
                            tracked.npz (logits of a few val clips after every epoch), and for the best epoch
                            val_logits.npz, eval.json, per_class.csv (eval/report.py: write_eval)  (small, pushed)
 notebooks/03_v1_av_decoders.ipynb reads all of it.
+
+Round-4 options (configs/model/v1_av.yaml; all off by default, so older configs train exactly as before):
+  audio_extra: ast       A also reads the AST tokens of scripts/extract_ast.py (cluster step 8), from ast_embeddings
+  offscreen_head: true   a third decoder learns a correction to the product rule, O = σ(z_off) (models/stage1.py)
+  loss.kind: asl         asymmetric loss for the rare positives instead of BCE (training/losses.py)
+  augment.*              token masking and mixup on the training batches (training/augment.py)
 """
 from __future__ import annotations
 
@@ -34,9 +40,36 @@ from v2a_offscreen.eval.report import (
     write_eval,
 )
 from v2a_offscreen.models.stage1 import Stage1Model
-from v2a_offscreen.training.losses import stage1_loss
+from v2a_offscreen.training.augment import AUGMENT_KEYS, augment_batch
+from v2a_offscreen.training.losses import LOSS_KINDS, stage1_loss
 
 DEFAULT_TRACK = ["oRLzsvwP-0I_000030"]  # the notebooks' default val clip (wildfire + narrator)
+AUDIO_EXTRA = {"ast": "ast_tokens"}       # second audio encoder -> its token array in the store
+
+
+def options(cfg: dict) -> dict:
+    """The round-4 options with their defaults (configs written before round 4 have none of them)."""
+    return {"audio_extra": cfg.get("audio_extra"), "offscreen_head": bool(cfg.get("offscreen_head", False)),
+            "loss": cfg.get("loss") or {"kind": "bce"}, "augment": cfg.get("augment") or {}}
+
+
+def check_config(cfg: dict) -> list[str]:
+    """Problems that would stop a v1 run, found before it is queued (scripts/train.py --check)."""
+    o, problems = options(cfg), []
+    if not Path(cfg["embeddings"], "meta.yaml").exists():
+        problems.append(f"no PE-AV embeddings at {cfg['embeddings']} (cluster step 4)")
+    if o["audio_extra"] is not None:
+        if o["audio_extra"] not in AUDIO_EXTRA:
+            problems.append(f"audio_extra must be null or one of {sorted(AUDIO_EXTRA)}, not {o['audio_extra']!r}")
+        elif not Path(cfg.get("ast_embeddings", ""), "meta.yaml").exists():
+            problems.append(f"no AST embeddings at {cfg.get('ast_embeddings')} (cluster step 8)")
+    if (o["audio_extra"] or o["offscreen_head"]) and cfg["model"]["kind"] != "decoder":
+        problems.append("audio_extra and offscreen_head need model.kind: decoder")
+    if o["loss"].get("kind", "bce") not in LOSS_KINDS:
+        problems.append(f"loss.kind must be one of {LOSS_KINDS}")
+    if set(o["augment"]) - set(AUGMENT_KEYS):
+        problems.append(f"unknown augment keys {sorted(set(o['augment']) - set(AUGMENT_KEYS))}")
+    return problems
 
 
 def pick_device() -> torch.device:
@@ -70,6 +103,13 @@ def load_lengths(store: EmbeddingStore, clips: list[str], pool: dict, t_audio: i
     return token_lengths(store.get("lengths", clips), pool, t_audio, t_video)
 
 
+def load_extra(store: EmbeddingStore, clips: list[str], key: str) -> tuple[torch.Tensor, torch.Tensor]:
+    """A second audio encoder's tokens (N, T, H) float16 and real token counts (N,) (its lengths array, (N, 1))."""
+    tokens = load_tokens(store, clips, key, 1)
+    lengths = np.asarray(store.get("lengths", clips), dtype=np.int64).reshape(len(clips), -1)[:, 0]
+    return tokens, torch.from_numpy(np.clip(lengths, 1, tokens.shape[1]))
+
+
 def pad_mask(lengths: torch.Tensor, t: int, device) -> torch.Tensor | None:
     """(B,) real lengths -> (B, t) True where padded, or None when nothing in the batch is padded."""
     if bool((lengths >= t).all()):
@@ -89,27 +129,40 @@ def text_queries(store: EmbeddingStore, cfg: dict) -> tuple[torch.Tensor, torch.
     return torch.from_numpy(np.ascontiguousarray(qa)), torch.from_numpy(np.ascontiguousarray(qv))
 
 
+def model_inputs(split: dict, idx, device) -> dict:
+    """The model's keyword inputs for some clips of a loaded split: tokens and padding masks (and the second audio
+    encoder's, when the split has them)."""
+    a = split["audio"][idx].to(device, non_blocking=True).float()
+    v = split["video"][idx].to(device, non_blocking=True).float()
+    kw = {"audio_tokens": a, "video_tokens": v, "audio_pad": pad_mask(split["audio_len"][idx], a.shape[1], device),
+          "video_pad": pad_mask(split["video_len"][idx], v.shape[1], device)}
+    if "extra" in split:
+        x = split["extra"][idx].to(device, non_blocking=True).float()
+        kw.update(extra_tokens=x, extra_pad=pad_mask(split["extra_len"][idx], x.shape[1], device))
+    return kw
+
+
+HEAD_KEYS = {"audible": "a", "visible": "v", "offscreen": "off"}
+
+
 @torch.no_grad()
-def predict_logits(model, split: dict, device, batch_size=256, amp=False) -> tuple[np.ndarray, np.ndarray]:
-    """Raw logits (z_a, z_v), each (N, C) float32, for every clip of a loaded split."""
+def predict_logits(model, split: dict, device, batch_size=256, amp=False) -> dict[str, np.ndarray]:
+    """Raw logits for every clip of a loaded split, each (N, C) float32: "a" and "v", and "off" when the model has
+    the learned off-screen head."""
     model.eval()
-    za, zv = [], []
-    audio, video = split["audio"], split["video"]
-    for i in range(0, len(audio), batch_size):
-        sl = slice(i, i + batch_size)
+    out: dict[str, list] = {}
+    for i in range(0, len(split["audio"]), batch_size):
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-            out = model(audio[sl].to(device).float(), video[sl].to(device).float(),
-                        pad_mask(split["audio_len"][sl], audio.shape[1], device),
-                        pad_mask(split["video_len"][sl], video.shape[1], device))
-        za.append(out["audible"].float().cpu().numpy())
-        zv.append(out["visible"].float().cpu().numpy())
-    return np.concatenate(za), np.concatenate(zv)
+            logits = model(**model_inputs(split, slice(i, i + batch_size), device))
+        for head, z in logits.items():
+            out.setdefault(HEAD_KEYS[head], []).append(z.float().cpu().numpy())
+    return {k: np.concatenate(v) for k, v in out.items()}
 
 
 def predict(model, split: dict, device, batch_size=256, amp=False) -> tuple[np.ndarray, np.ndarray]:
-    """Probabilities sigmoid(z) for every clip of a loaded split."""
-    z_a, z_v = predict_logits(model, split, device, batch_size, amp)
-    return sigmoid(z_a), sigmoid(z_v)
+    """Probabilities sigmoid(z) of A and V for every clip of a loaded split."""
+    z = predict_logits(model, split, device, batch_size, amp)
+    return sigmoid(z["a"]), sigmoid(z["v"])
 
 
 def tracked_clips(key: AnswerKey, val_clips: list[str], wanted: list[str], extra: int, seed: int = 0) -> list[str]:
@@ -138,9 +191,16 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     device = pick_device()
     amp = device.type == "cuda"
 
+    opt_cfg = options(cfg)
     store = EmbeddingStore(cfg["embeddings"])
+    extra_store = EmbeddingStore(cfg["ast_embeddings"]) if opt_cfg["audio_extra"] else None
     key = AnswerKey(data_cfg)
-    splits = {s: [c for c in split_ids(data_cfg, s) if c in store] for s in ("train", "val")}
+    splits = {s: [c for c in split_ids(data_cfg, s) if c in store and (extra_store is None or c in extra_store)]
+              for s in ("train", "val")}
+    if extra_store is not None:
+        missing = {s: sum(c in store and c not in extra_store for c in split_ids(data_cfg, s)) for s in splits}
+        if any(missing.values()):
+            log(f"WARNING: clips without {opt_cfg['audio_extra']} tokens are left out: {missing}")
     if limit:
         splits = {s: c[:limit] for s, c in splits.items()}
     log(f"device {device}; train {len(splits['train'])} / val {len(splits['val'])} clips from {cfg['embeddings']}")
@@ -154,19 +214,26 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         }
         data[s]["audio_len"], data[s]["video_len"] = load_lengths(
             store, clips, cfg["pool"], data[s]["audio"].shape[1], data[s]["video"].shape[1])
+        if extra_store is not None:
+            data[s]["extra"], data[s]["extra_len"] = load_extra(extra_store, clips, AUDIO_EXTRA[opt_cfg["audio_extra"]])
     val_targets = data["val"]["targets"].numpy()
     val_slices = key.slices(splits["val"])
     log(f"loaded tokens in {time.time() - t_start:.0f}s: audio {tuple(data['train']['audio'].shape)}, "
-        f"video {tuple(data['train']['video'].shape)}")
+        f"video {tuple(data['train']['video'].shape)}"
+        + (f", {opt_cfg['audio_extra']} {tuple(data['train']['extra'].shape)}" if extra_store is not None else ""))
 
     qa, qv = text_queries(store, cfg)
     mc = cfg["model"]
     model = Stage1Model(
         qa, qv, d_audio=data["train"]["audio"].shape[-1], d_video=data["train"]["video"].shape[-1],
         kind=mc["kind"], d_model=mc["d_model"], layers=mc["layers"], heads=mc["heads"], dropout=mc["dropout"],
+        d_audio_extra=data["train"]["extra"].shape[-1] if extra_store is not None else None,
+        offscreen_head=opt_cfg["offscreen_head"],
     ).to(device)
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    log(f"model: {mc['kind']}, {n_params / 1e6:.2f}M trainable parameters")
+    log(f"model: {mc['kind']}, {n_params / 1e6:.2f}M trainable parameters"
+        + (", learned off-screen head" if opt_cfg["offscreen_head"] else "")
+        + f"; loss {opt_cfg['loss'].get('kind', 'bce')}; augment {opt_cfg['augment'] or 'none'}")
 
     opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], weight_decay=tc["weight_decay"])
     n_train = len(splits["train"])
@@ -195,22 +262,27 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     track_ids = tracked_clips(key, splits["val"], track.get("clips", DEFAULT_TRACK), int(track.get("extra", 0)),
                               seed=tc["seed"])
     track_idx = [splits["val"].index(c) for c in track_ids]
-    tracked = {"epoch": [], "z_a": [], "z_v": []}
+    tracked = {"epoch": [], "z_a": [], "z_v": [], "z_off": []}
+    val_off = val_targets[..., 0] * (1 - val_targets[..., 1])
 
-    def evaluate_val(epoch: int) -> tuple[dict, tuple[np.ndarray, np.ndarray]]:
-        z_a, z_v = predict_logits(model, data["val"], device, amp=amp)
-        m = evaluate(z_a, z_v, val_targets, val_slices)  # thresholds tuned on val for this epoch
-        m.update(epoch=epoch, val_loss_a=bce(z_a, val_targets[..., 0]), val_loss_v=bce(z_v, val_targets[..., 1]))
+    def evaluate_val(epoch: int) -> dict:
+        z = predict_logits(model, data["val"], device, amp=amp)
+        m = evaluate(z["a"], z["v"], val_targets, val_slices, z_off=z.get("off"))  # thresholds tuned on val
+        m.update(epoch=epoch, val_loss_a=bce(z["a"], val_targets[..., 0]), val_loss_v=bce(z["v"], val_targets[..., 1]))
         m["val_loss"] = m["val_loss_a"] + m["val_loss_v"]
+        if "off" in z:  # val BCE (whatever the training loss), so runs stay comparable
+            m["val_loss_off"] = bce(z["off"], val_off)
+            m["val_loss"] += m["val_loss_off"]
         tracked["epoch"].append(epoch)
-        tracked["z_a"].append(z_a[track_idx])
-        tracked["z_v"].append(z_v[track_idx])
-        return m, (z_a, z_v)
+        for k in ("a", "v", "off"):
+            if k in z:
+                tracked[f"z_{k}"].append(z[k][track_idx])
+        return m
 
     def save(path: Path, epoch: int, m: dict) -> None:
         torch.save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "metrics": _plain(m)}, path)
 
-    m0, _ = evaluate_val(0)  # the untrained decoders: where the curves start
+    m0 = evaluate_val(0)  # the untrained decoders: where the curves start
     m0.update(train_loss=None, train_loss_a=None, train_loss_v=None, lr=0.0, epoch_seconds=0.0, steps=[], losses=[])
     history, best = [m0], None
     with open(res_dir / "metrics.jsonl", "w") as f:
@@ -220,17 +292,18 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     step = 0
     for epoch in range(1, tc["epochs"] + 1):
         model.train()
-        t0, losses, parts, curve, window = time.time(), [], {"audible": [], "visible": []}, [], []
+        t0, losses, parts, curve, window = time.time(), [], {}, [], []
         for idx in torch.randperm(n_train, generator=gen).split(tc["batch_size"]):
-            a = data["train"]["audio"][idx].to(device, non_blocking=True).float()
-            v = data["train"]["video"][idx].to(device, non_blocking=True).float()
-            y = data["train"]["targets"][idx].to(device)
-            a_pad = pad_mask(data["train"]["audio_len"][idx], a.shape[1], device)
-            v_pad = pad_mask(data["train"]["video_len"][idx], v.shape[1], device)
+            kw = model_inputs(data["train"], idx, device)
+            y = data["train"]["targets"][idx].to(device).float()
+            targets = {"audible": y[..., 0], "visible": y[..., 1]}
+            if opt_cfg["offscreen_head"]:
+                targets["offscreen"] = y[..., 0] * (1 - y[..., 1])
+            kw, targets = augment_batch(kw, targets, opt_cfg["augment"])
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-                logits = model(a, v, a_pad, v_pad)
-            loss, head = stage1_loss({k: t.float() for k, t in logits.items()},
-                                     {"audible": y[..., 0], "visible": y[..., 1]}, return_parts=True)
+                logits = model(**kw)
+            loss, head = stage1_loss({k: t.float() for k, t in logits.items()}, targets, return_parts=True,
+                                     cfg=opt_cfg["loss"])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), tc["grad_clip"])
@@ -240,17 +313,19 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             losses.append(loss.item())
             window.append(loss.item())
             for k, v_ in head.items():
-                parts[k].append(v_)
+                parts.setdefault(k, []).append(v_)
             if len(window) == log_every:
                 curve.append((step, float(np.mean(window))))
                 window = []
         if window:
             curve.append((step, float(np.mean(window))))
 
-        m, _ = evaluate_val(epoch)
+        m = evaluate_val(epoch)
         m.update(train_loss=float(np.mean(losses)), train_loss_a=float(np.mean(parts["audible"])),
                  train_loss_v=float(np.mean(parts["visible"])), lr=sched.get_last_lr()[0],
                  epoch_seconds=time.time() - t0, steps=[s for s, _ in curve], losses=[x for _, x in curve])
+        if "offscreen" in parts:
+            m["train_loss_off"] = float(np.mean(parts["offscreen"]))
         history.append(m)
         with open(res_dir / "metrics.jsonl", "a") as f:
             f.write(json.dumps(_plain(m)) + "\n")
@@ -274,12 +349,15 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     model.load_state_dict(torch.load(out_dir / "best.pt", map_location=device, weights_only=True)["model"])
     z_train = predict_logits(model, data["train"], device, amp=amp)
     y_train = data["train"]["targets"].numpy()
-    train_eval = {m: {"bce": bce(z, y_train[..., j])} for j, (m, z) in enumerate(zip("AV", z_train))}
+    train_eval = {"A": {"bce": bce(z_train["a"], y_train[..., 0])}, "V": {"bce": bce(z_train["v"], y_train[..., 1])}}
+    if "off" in z_train:
+        train_eval["off"] = {"bce": bce(z_train["off"], y_train[..., 0] * (1 - y_train[..., 1]))}
     z_val = predict_logits(model, data["val"], device, amp=amp)
-    ev = write_eval(res_dir, *z_val, splits["val"], key, extra={"epoch": best["epoch"]})
+    ev = write_eval(res_dir, z_val["a"], z_val["v"], splits["val"], key, extra={"epoch": best["epoch"]},
+                    z_off=z_val.get("off"))
     np.savez_compressed(res_dir / "tracked.npz", clips=np.array(track_ids), epochs=np.array(tracked["epoch"]),
                         best_epoch=np.array(best["epoch"]),
-                        z_a=np.stack(tracked["z_a"]).astype(np.float16), z_v=np.stack(tracked["z_v"]).astype(np.float16))
+                        **{k: np.stack(v).astype(np.float16) for k, v in tracked.items() if k != "epoch" and v})
 
     seconds = time.time() - t_start
     run = {
@@ -292,7 +370,8 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         "minutes_training": round(minutes_training, 2), "minutes_total": round(seconds / 60, 2),
         "tracked_clips": track_ids, "git": git_commit(),
         "tokens": {"audio": list(data["train"]["audio"].shape[1:]), "video": list(data["train"]["video"].shape[1:]),
-                   "queries": list(qa.shape)},
+                   "queries": list(qa.shape),
+                   **({"extra": list(data["train"]["extra"].shape[1:])} if extra_store is not None else {})},
         "train_eval": train_eval,
     }
     (res_dir / "run.json").write_text(json.dumps(_plain(run), indent=1))

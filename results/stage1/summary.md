@@ -1,6 +1,6 @@
 # Stage 1 runs on val
 
-Every run with saved val logits, scored the same way (`scripts/evaluate.py`, definitions in `src/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all 309 classes, tuned on val for best off-screen F1. F1 A / V use their own diagnostic thresholds t_A, t_V (best A / V F1). mAP needs no threshold. The last row is a reference that predicts nothing (its mAP is the share of positives, i.e. chance).
+Every run with saved val logits, scored the same way (`scripts/evaluate.py`, definitions in `src/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all 309 classes, tuned on val for best off-screen F1 (runs with the learned off-screen head, round 4: O = σ(z_off)). F1 A / V use their own diagnostic thresholds t_A, t_V (best A / V F1). mAP needs no threshold. The last row is a reference that predicts nothing (its mAP is the share of positives, i.e. chance).
 
 ## Ranking (no threshold)
 
@@ -19,6 +19,8 @@ Every run with saved val logits, scored the same way (`scripts/evaluate.py`, def
 | v1_reg | 0.605 | 0.664 | 0.375 |
 | v1_seed1 | 0.594 | 0.667 | 0.378 |
 | v1_small | 0.529 | 0.636 | 0.355 |
+| v2_fusion | 0.614 | 0.655 | 0.407 |
+| v2_learned | 0.614 | 0.655 | 0.408 |
 | (predict nothing) | 0.008 | 0.005 | 0.005 |
 
 ## At the tuned thresholds
@@ -38,6 +40,8 @@ Every run with saved val logits, scored the same way (`scripts/evaluate.py`, def
 | v1_reg | 0.595 | 0.579 | 0.424 | 0.444 | 0.406 | 0.573 | -0.669 | -0.973 |
 | v1_seed1 | 0.585 | 0.570 | 0.432 | 0.530 | 0.365 | 0.722 | -0.656 | -1.147 |
 | v1_small | 0.562 | 0.550 | 0.414 | 0.440 | 0.390 | 0.473 | -0.626 | -0.944 |
+| v2_fusion | 0.597 | 0.565 | 0.411 | 0.454 | 0.375 | 0.694 | -0.452 | -0.758 |
+| v2_learned | 0.597 | 0.565 | 0.410 | 0.414 | 0.406 | 0.633 | -0.452 | -0.758 |
 | (predict nothing) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | inf | inf | inf |
 
 ## Accuracy
@@ -59,4 +63,6 @@ Pair accuracy is close to 1 for any model: fewer than 1% of the (clip, class) pa
 | v1_reg | 0.994 | 0.996 | 0.997 |
 | v1_seed1 | 0.994 | 0.996 | 0.997 |
 | v1_small | 0.994 | 0.995 | 0.997 |
+| v2_fusion | 0.994 | 0.996 | 0.997 |
+| v2_learned | 0.994 | 0.996 | 0.996 |
 | (predict nothing) | 0.992 | 0.995 | 0.997 |

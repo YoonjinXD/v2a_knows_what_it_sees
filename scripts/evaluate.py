@@ -4,8 +4,8 @@
     python scripts/evaluate.py v1_base v0/pe-av-large
 
 For each run it tunes the global thresholds on val again and rewrites eval.json, per_class.csv and summary.md
-(eval/metrics.py has the definitions); for v2 runs also with S (z_s) and the sync AUCs from sync_val.npz. Then it writes results/stage1/summary.md, one table with every
-run. Use it after changing a metric; the training and v0 cluster steps write the same files themselves.
+(eval/metrics.py has the definitions); for v2 runs also with S (z_s) and the sync AUCs from sync_val.npz, for v1 runs
+with the learned off-screen head with its z_off. Then it writes results/stage1/summary.md, one table with every run. Use it after changing a metric; the training and v0 cluster steps write the same files themselves.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ from v2a_offscreen.eval.report import (
     MAIN_KEYS,
     AnswerKey,
     load_logits,
+    load_off_logits,
     load_sync_logits,
     metrics_table,
     split_ids,
@@ -62,7 +63,8 @@ def rescore(d: Path, key: AnswerKey, val_ids: set[str]) -> dict:
     elif (d / "run.json").exists():  # a v1 training run
         run = json.loads((d / "run.json").read_text())
         history = [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()]
-        m = write_eval(d, z_a, z_v, clips, key, extra={"epoch": run["best_epoch"]})
+        m = write_eval(d, z_a, z_v, clips, key, extra={"epoch": run["best_epoch"]},
+                       z_off=load_off_logits(d / "val_logits.npz"))
         write_summary(d, run, history, m)
     else:  # v0
         m = write_eval(d, z_a, z_v, clips, key, extra={"template": "mean", **v0_sanity(z_a, z_v, clips, key)})
@@ -95,7 +97,8 @@ def main() -> None:
         "",
         "Every run with saved val logits, scored the same way (`scripts/evaluate.py`, definitions in "
         "`src/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all "
-        "309 classes, tuned on val for best off-screen F1. F1 A / V use their own diagnostic thresholds t_A, t_V "
+        "309 classes, tuned on val for best off-screen F1 (runs with the learned off-screen head, round 4: "
+        "O = σ(z_off)). F1 A / V use their own diagnostic thresholds t_A, t_V "
         "(best A / V F1). mAP needs no threshold. The last row is a "
         "reference that predicts nothing (its mAP is the share of positives, i.e. chance).",
         "",

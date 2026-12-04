@@ -10,7 +10,8 @@ pairs that are not off-screen into on-screen and absent. Inputs are logits. Ther
 pair gets a call.
 
 With the sync head (phase 4), a sound counts as "seen" only if it is visible AND in sync, so the score becomes
-O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s)), still with one threshold.
+O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s)), still with one threshold. A v1 run with the learned
+off-screen head (round 4) uses O = sigmoid(z_off) instead.
 """
 from __future__ import annotations
 
@@ -23,20 +24,20 @@ ON_CODE, OFF_CODE, ABSENT_CODE = 0, 1, 2
 NAMES = {ON_CODE: ON, OFF_CODE: OFF, ABSENT_CODE: ABSENT}
 
 
-def score(z_a, z_v, z_s=None) -> np.ndarray:
+def score(z_a, z_v, z_s=None, z_off=None) -> np.ndarray:
     """The off-screen score O for logits of the same shape (or scalars): eval/metrics.py's offscreen_score."""
-    return offscreen_score(np.asarray(z_a, dtype=np.float64), np.asarray(z_v, dtype=np.float64), z_s)
+    return offscreen_score(np.asarray(z_a, dtype=np.float64), np.asarray(z_v, dtype=np.float64), z_s, z_off)
 
 
-def decide(z_a, z_v, t_o: float, t_a: float, z_s=None) -> np.ndarray:
+def decide(z_a, z_v, t_o: float, t_a: float, z_s=None, z_off=None) -> np.ndarray:
     """Decision codes (ON_CODE / OFF_CODE / ABSENT_CODE) for logit arrays of the same shape (or scalars)."""
     z_a = np.asarray(z_a, dtype=np.float64)
     codes = np.where(z_a >= t_a, ON_CODE, ABSENT_CODE).astype(np.int8)
-    codes[score(z_a, z_v, z_s) >= t_o] = OFF_CODE
+    codes[np.asarray(score(z_a, z_v, z_s, z_off) >= t_o)] = OFF_CODE
     return codes
 
 
-def offscreen_classes(z_a, z_v, class_names: list[str], t_o: float) -> list[str]:
+def offscreen_classes(z_a, z_v, class_names: list[str], t_o: float, z_off=None) -> list[str]:
     """The classes one clip's (C,) logits call off-screen."""
-    off = score(z_a, z_v) >= t_o
+    off = score(z_a, z_v, z_off=z_off) >= t_o
     return [n for n, c in zip(class_names, off) if c]

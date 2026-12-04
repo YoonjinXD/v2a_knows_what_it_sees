@@ -53,11 +53,12 @@ def split_ids(cfg: dict, split: str) -> list[str]:
 
 
 def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, targets: np.ndarray, t_a: float,
-                    t_v: float, t_o: float, z_s: np.ndarray | None = None) -> pd.DataFrame:
+                    t_v: float, t_o: float, z_s: np.ndarray | None = None,
+                    z_off: np.ndarray | None = None) -> pd.DataFrame:
     """Per class on these clips: AP of each head (no threshold) and off-screen F1 at the global threshold t_o
-    (with z_s: v2's off-screen score, which includes S)."""
+    (with z_s: v2's off-screen score, which includes S; with z_off: the learned off-screen head's)."""
     y = truths(targets)
-    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s)
+    p = predictions(z_a, z_v, t_a, t_v, t_o, z_s, z_off)
     tp = (p["off"] & y["off"]).sum(0)
     f1_off = np.where(y["off"].any(0), 2 * tp / np.maximum(p["off"].sum(0) + y["off"].sum(0), 1), np.nan)
     return pd.DataFrame(
@@ -65,7 +66,7 @@ def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, target
             "class": classes,
             "ap_a": per_class_ap(y["a"], z_a),
             "ap_v": per_class_ap(y["v"], z_v),
-            "ap_off": per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s)),
+            "ap_off": per_class_ap(y["off"], offscreen_score(z_a, z_v, z_s, z_off)),
             "f1_off": f1_off,
             "n_audible": y["a"].sum(0),
             "n_visible": y["v"].sum(0),
@@ -76,24 +77,32 @@ def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, target
 
 
 def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey,
-               extra: dict | None = None, z_s: np.ndarray | None = None) -> dict:
+               extra: dict | None = None, z_s: np.ndarray | None = None, z_off: np.ndarray | None = None) -> dict:
     """Tune the global thresholds (t_o, and t_a / t_v for the diagnostics) on these (val) clips, score them, and write to out_dir:
-        val_logits.npz   clip ids + raw logits z_a, z_v (and v2's z_s) (float32, ~2 MB): the notebooks redo every
-                         val figure from these, so a new plot or metric never needs the cluster
+        val_logits.npz   clip ids + raw logits z_a, z_v (and v2's z_s, or the off-screen head's z_off) (float32,
+                         ~2 MB): the notebooks redo every val figure from these, so a new plot or metric never needs
+                         the cluster
         eval.json        thresholds and every metric (eval/metrics.py)
         per_class.csv    per-class AP and off-screen F1
-    Returns the metrics."""
+    With z_off, O comes from the head (offscreen: "head"), and map_off_product / f1_off_product say what the product
+    rule σ(z_A)(1 − σ(z_V)) gets from the same run's A and V. Returns the metrics."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     targets = key.targets(clips)
-    m = evaluate(z_a, z_v, targets, key.slices(clips), z_s=z_s)
+    m = evaluate(z_a, z_v, targets, key.slices(clips), z_s=z_s, z_off=z_off)
+    if z_off is not None:
+        product = evaluate(z_a, z_v, targets)
+        m.update(offscreen="head", map_off_product=product["map_off"], f1_off_product=product["f1_off"],
+                 t_o_product=product["t_o"])
     m.update(extra or {})
     arrays = {"z_a": z_a.astype(np.float32), "z_v": z_v.astype(np.float32)}
     if z_s is not None:
         arrays["z_s"] = z_s.astype(np.float32)
+    if z_off is not None:
+        arrays["z_off"] = z_off.astype(np.float32)
     np.savez_compressed(out / "val_logits.npz", clips=np.array(clips), **arrays)
     (out / "eval.json").write_text(json.dumps(m, indent=1))
-    per_class_table(key.classes, z_a, z_v, targets, m["t_a"], m["t_v"], m["t_o"], z_s).to_csv(
+    per_class_table(key.classes, z_a, z_v, targets, m["t_a"], m["t_v"], m["t_o"], z_s, z_off).to_csv(
         out / "per_class.csv", index=False)
     return m
 
@@ -105,8 +114,17 @@ def load_logits(path: str | Path) -> tuple[list[str], np.ndarray, np.ndarray]:
 
 def load_sync_logits(path: str | Path) -> np.ndarray | None:
     """v2's z_s from a val_logits.npz, or None for v0 / v1 runs."""
+    return _optional_logits(path, "z_s")
+
+
+def load_off_logits(path: str | Path) -> np.ndarray | None:
+    """The learned off-screen head's z_off from a val_logits.npz, or None for runs without the head."""
+    return _optional_logits(path, "z_off")
+
+
+def _optional_logits(path: str | Path, name: str) -> np.ndarray | None:
     with np.load(path, allow_pickle=False) as f:
-        return f["z_s"].astype(np.float64) if "z_s" in f.files else None
+        return f[name].astype(np.float64) if name in f.files else None
 
 
 def metrics_table(rows: dict[str, dict[str, float]], keys: list[str], names: dict[str, str] | None = None
@@ -121,9 +139,14 @@ def metrics_table(rows: dict[str, dict[str, float]], keys: list[str], names: dic
 
 
 def thresholds_line(m: dict) -> str:
-    return (f"Off-screen threshold (all classes; best off-screen F1 on val): O = σ(z_A)·(1−σ(z_V)) ≥ "
+    score = "σ(z_off) (the learned off-screen head)" if m.get("offscreen") == "head" else "σ(z_A)·(1−σ(z_V))"
+    line = (f"Off-screen threshold (all classes; best off-screen F1 on val): O = {score} ≥ "
             f"{m['t_o']:.3g}. Diagnostic head thresholds (best A / V F1): A ≥ {m['t_a']:.2f} (p ≥ "
             f"{sigmoid(m['t_a']):.3g}), V ≥ {m['t_v']:.2f} (p ≥ {sigmoid(m['t_v']):.3g}).")
+    if "map_off_product" in m:
+        line += (f" The product rule σ(z_A)·(1−σ(z_V)) on this run's own A and V would get mAP off "
+                 f"{m['map_off_product']:.3f}, F1 off {m['f1_off_product']:.3f}.")
+    return line
 
 
 METRIC_NAMES = {
