@@ -25,7 +25,7 @@ POOLED = ["audio_emb", "video_emb", "av_emb", "audio_cls", "video_cls", "av_cls"
 
 
 class EmbeddingStore:
-    def __init__(self, root: str | Path):
+    def __init__(self, root: str | Path, *, tokens_only: bool = False):
         self.root = Path(root)
         shards = sorted(p for p in self.root.glob("shard_*") if (p / "ids.txt").exists())
         if not shards:
@@ -33,13 +33,18 @@ class EmbeddingStore:
         self.meta = yaml.safe_load((self.root / "meta.yaml").read_text())
         self._arrays: list[dict[str, np.ndarray]] = []
         self._loc: dict[str, tuple[int, int]] = {}
+        keys = [*TOKENS, "lengths"] if tokens_only else [*TOKENS, *POOLED, "lengths"]
         for si, shard in enumerate(shards):
             ids = (shard / "ids.txt").read_text().split()
             done = np.load(shard / "done.npy")
-            arrays = {k: np.load(shard / f"{k}.npy", mmap_mode="r") for k in [*TOKENS, *POOLED, "lengths"]}
+            arrays = {k: np.load(shard / f"{k}.npy", mmap_mode="r") for k in keys}
+            if done.shape != (len(ids),) or any(len(array) != len(ids) for array in arrays.values()):
+                raise ValueError(f"cache row counts do not match ids.txt in {shard}")
             self._arrays.append(arrays)
             for row, (clip, ok) in enumerate(zip(ids, done)):
                 if ok:
+                    if clip in self._loc:
+                        raise ValueError(f"duplicate completed clip {clip} in {shard}")
                     self._loc[clip] = (si, row)
 
     def __contains__(self, clip: str) -> bool:
@@ -56,8 +61,8 @@ class EmbeddingStore:
         """Stack one array for the given clips (in order)."""
         return np.stack([self._arrays[s][key][r] for s, r in (self._loc[c] for c in clips)])
 
-    def text(self) -> dict[str, np.ndarray]:
-        with np.load(self.root / "text.npz", allow_pickle=False) as f:
+    def text(self, path: str | Path | None = None) -> dict[str, np.ndarray]:
+        with np.load(self.root / "text.npz" if path is None else path, allow_pickle=False) as f:
             return {k: f[k] for k in f.files}
 
 

@@ -1,4 +1,4 @@
-"""v1 training on cached PE-AV embeddings: only the decoders learn (Section 5).
+"""v1 training on cached audio and video tokens: only the decoders learn (Section 5).
 
 Train on the train split (minus a held-out share of its videos, see `calibration.holdout`), pick the best epoch on
 val, never touch test. Writes
@@ -76,8 +76,10 @@ def pad_mask(lengths: torch.Tensor, t: int, device) -> torch.Tensor | None:
     return torch.arange(t, device=device)[None] >= lengths.to(device)[:, None]
 
 
-def text_queries(store: EmbeddingStore, cfg: dict) -> tuple[torch.Tensor, torch.Tensor]:
-    text = store.text()
+def text_queries(store: EmbeddingStore, cfg: dict, classes: list[str]) -> tuple[torch.Tensor, torch.Tensor]:
+    text = store.text(cfg.get("text_queries_file"))
+    if text["classes"].tolist() != classes:
+        raise ValueError("The text query class order does not match the VGGSounder labels.")
     pick = (lambda a: a.mean(0)) if cfg["template"] == "mean" else (lambda a: a[int(cfg["template"])])
     if cfg["queries"] == "head":
         qa, qv = pick(text["text_audio"]), pick(text["text_video"])
@@ -129,25 +131,36 @@ def git_commit() -> str:
         return "?"
 
 
-def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> dict:
+def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print, *, run_dir: Path | None = None) -> dict:
     t_start = time.time()
     tc = cfg["train"]
     torch.manual_seed(tc["seed"])
     np.random.seed(tc["seed"])
     device = pick_device()
-    amp = device.type == "cuda"
+    amp = device.type == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
+    eval_batch_size = tc.get("eval_batch_size", 256)
 
-    store = EmbeddingStore(cfg["embeddings"])
+    store = EmbeddingStore(cfg["embeddings"], tokens_only=True)
     key = AnswerKey(data_cfg)
-    splits = {s: [c for c in split_ids(data_cfg, s) if c in store] for s in ("train", "val")}
+    expected = {s: split_ids(data_cfg, s) for s in ("train", "val")}
+    splits = {s: [c for c in clips if c in store] for s, clips in expected.items()}
+    if cfg.get("require_complete_cache", False):
+        missing = {s: len(expected[s]) - len(splits[s]) for s in expected}
+        if any(missing.values()):
+            raise ValueError(f"The embedding cache is incomplete. Missing clips by split: {missing}.")
     if limit:
         splits = {s: c[:limit] for s, c in splits.items()}
-    holdout = float(cfg.get("calibration", {}).get("holdout", 0.0))
+    if not all(splits.values()):
+        raise ValueError("The embedding cache must contain clips from both train and val.")
+    calib_cfg = cfg.get("calibration", {})
+    calibrate = calib_cfg.get("enabled", True)
+    holdout = float(calib_cfg.get("holdout", 0.0)) if calibrate else 0.0
     if holdout > 0:  # whole videos, stratified: the calibrations are fit on clips the decoders never see
         labels = {c: set(key._by_clip[c]["label"]) for c in splits["train"]}
         splits["train"], splits["calib"] = holdout_split(labels, holdout, seed=tc["seed"])
     held = " / calibration hold-out {}".format(len(splits["calib"])) if "calib" in splits else ""
-    log(f"device {device}; train {len(splits['train'])} / val {len(splits['val'])}{held} clips from {cfg['embeddings']}")
+    log(f"device {device}; {'BF16 autocast' if amp else 'FP32'}; "
+        f"train {len(splits['train'])} / val {len(splits['val'])}{held} clips from {cfg['embeddings']}")
 
     data = {}
     for s, clips in splits.items():
@@ -163,8 +176,12 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     log(f"loaded tokens in {time.time() - t_start:.0f}s: audio {tuple(data['train']['audio'].shape)}, "
         f"video {tuple(data['train']['video'].shape)}")
 
-    qa, qv = text_queries(store, cfg)
     mc = cfg["model"]
+    if mc["kind"] == "linear":
+        # PooledLinear uses only the class count. Keep the Stage 1 checkpoint buffer layout.
+        qa = qv = torch.empty((len(key.classes), 0))
+    else:
+        qa, qv = text_queries(store, cfg, key.classes)
     model = Stage1Model(
         qa, qv, d_audio=data["train"]["audio"].shape[-1], d_video=data["train"]["video"].shape[-1],
         kind=mc["kind"], d_model=mc["d_model"], layers=mc["layers"], heads=mc["heads"], dropout=mc["dropout"],
@@ -184,7 +201,10 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         return 0.5 * (1 + math.cos(math.pi * (step - warmup) / max(total - warmup, 1)))
 
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)
-    out_dir, res_dir = Path("outputs/stage1") / name, Path("results/stage1") / name
+    if run_dir is None:
+        out_dir, res_dir = Path("outputs/stage1") / name, Path("results/stage1") / name
+    else:
+        out_dir, res_dir = run_dir / "checkpoints", run_dir / "metrics"
     out_dir.mkdir(parents=True, exist_ok=True)
     res_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
@@ -202,7 +222,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     tracked = {"epoch": [], "z_a": [], "z_v": []}
 
     def evaluate_val(epoch: int) -> tuple[dict, tuple[np.ndarray, np.ndarray]]:
-        z_a, z_v = predict_logits(model, data["val"], device, amp=amp)
+        z_a, z_v = predict_logits(model, data["val"], device, batch_size=eval_batch_size, amp=amp)
         m = stage1_metrics(cb.sigmoid(z_a), cb.sigmoid(z_v), val_targets, val_slices)
         m.update(epoch=epoch, val_loss_a=cb.bce(z_a, val_targets[..., 0]), val_loss_v=cb.bce(z_v, val_targets[..., 1]))
         m["val_loss"] = m["val_loss_a"] + m["val_loss_v"]
@@ -212,7 +232,9 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         return m, (z_a, z_v)
 
     def save(path: Path, epoch: int, m: dict) -> None:
-        torch.save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "metrics": _plain(m)}, path)
+        temporary = path.with_suffix(".pt.tmp")
+        torch.save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "metrics": _plain(m)}, temporary)
+        temporary.replace(path)
 
     m0, _ = evaluate_val(0)  # the untrained decoders: where the curves start
     m0.update(train_loss=None, train_loss_a=None, train_loss_v=None, lr=0.0, epoch_seconds=0.0, steps=[], losses=[])
@@ -276,10 +298,9 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
 
     # The best epoch's logits: val, and the clips the calibrations are fit on (held out, or train itself).
     model.load_state_dict(torch.load(out_dir / "best.pt", map_location=device, weights_only=True)["model"])
-    fit_split = "calib" if "calib" in data else "train"
-    z_train = predict_logits(model, data["train"], device, amp=amp)
-    z_fit = predict_logits(model, data[fit_split], device, amp=amp) if fit_split != "train" else z_train
-    z_val = predict_logits(model, data["val"], device, amp=amp)
+    fit_split = ("calib" if "calib" in data else "train") if calibrate else None
+    z_train = predict_logits(model, data["train"], device, batch_size=eval_batch_size, amp=amp)
+    z_val = predict_logits(model, data["val"], device, batch_size=eval_batch_size, amp=amp)
     y_train = data["train"]["targets"].numpy()
     train_eval = {  # how the best epoch fits the clips it was trained on (vs held-out and val in the notebook)
         m: {"bce": cb.bce(z, y_train[..., j]), "reliability": cb.reliability(y_train[..., j], cb.sigmoid(z))}
@@ -290,19 +311,23 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
                         best_epoch=np.array(best["epoch"]),
                         z_a=np.stack(tracked["z_a"]).astype(np.float16), z_v=np.stack(tracked["z_v"]).astype(np.float16))
 
-    fit_on = (f"{len(splits['calib']):,} held-out train clips ({holdout:.0%} of the train videos, never trained on)"
-              if fit_split == "calib" else f"the {len(splits['train']):,} train clips the decoders were trained on")
-    log(f"calibrations of epoch {best['epoch']}'s logits, fit on {fit_on}")
-    targets_fit = data[fit_split]["targets"].numpy()
-    calib_meta = {
-        "title": f"{cfg['version']} calibration", "encoder": Path(cfg["embeddings"]).name, "run": name,
-        "model": f"{cfg['version']} {mc['kind']} `{name}`, epoch {best['epoch']}", "raw_title": f"{cfg['version']} σ(z)",
-        "logits": f"{cfg['version']} decoder logits (best epoch {best['epoch']} by val `{sel}`)", "fit_on": fit_on,
-        "notebook": "notebooks/03_v1_av_decoders.ipynb", "git": git_commit(),
-    }
-    cb.write_results(res_dir / "calib", {"z": {"A": z_fit[0], "V": z_fit[1]}, "targets": targets_fit},
-                     {"z": {"A": z_val[0], "V": z_val[1]}, "targets": val_targets, "slices": val_slices},
-                     splits["val"], key.classes, calib_meta, log=lambda s: None)
+    if fit_split is not None:
+        z_fit = (predict_logits(model, data[fit_split], device, batch_size=eval_batch_size, amp=amp)
+                 if fit_split == "calib" else z_train)
+        fit_on = (f"{len(splits['calib']):,} held-out train clips ({holdout:.0%} of the train videos, never trained on)"
+                  if fit_split == "calib" else f"the {len(splits['train']):,} train clips the decoders were trained on")
+        log(f"calibrations of epoch {best['epoch']}'s logits, fit on {fit_on}")
+        targets_fit = data[fit_split]["targets"].numpy()
+        calib_meta = {
+            "title": f"{cfg['version']} calibration", "encoder": Path(cfg["embeddings"]).name, "run": name,
+            "model": f"{cfg['version']} {mc['kind']} `{name}`, epoch {best['epoch']}", "raw_title": f"{cfg['version']} σ(z)",
+            "logits": f"{cfg['version']} decoder logits (best epoch {best['epoch']} by val `{sel}`)", "fit_on": fit_on,
+            "notebook": "notebooks/03_v1_av_decoders.ipynb", "git": git_commit(),
+        }
+        cb.write_results(res_dir / "calib", {"z": {"A": z_fit[0], "V": z_fit[1]}, "targets": targets_fit},
+                         {"z": {"A": z_val[0], "V": z_val[1]}, "targets": val_targets, "slices": val_slices},
+                         splits["val"], key.classes, calib_meta, log=lambda s: None,
+                         strengths=tuple(calib_cfg.get("strengths", cb.STRENGTHS)))
 
     seconds = time.time() - t_start
     run = {
@@ -312,6 +337,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         "clips": {s: len(c) for s, c in splits.items()}, "calibration_fit_on": fit_split,
         "steps_per_epoch": steps_per_epoch, "best_epoch": best["epoch"], "select_metric": sel,
         "device": str(device) if device.type != "cuda" else torch.cuda.get_device_name(0),
+        "autocast_dtype": "bfloat16" if amp else None,
         "minutes_training": round(minutes_training, 2), "minutes_total": round(seconds / 60, 2),
         "tracked_clips": track_ids, "git": git_commit(),
         "tokens": {"audio": list(data["train"]["audio"].shape[1:]), "video": list(data["train"]["video"].shape[1:]),

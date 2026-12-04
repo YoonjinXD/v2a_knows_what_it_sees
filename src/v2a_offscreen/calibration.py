@@ -391,13 +391,14 @@ def evaluate(cal: Calibration, z_a: np.ndarray, z_v: np.ndarray, targets: np.nda
     return out
 
 
-def fit_and_evaluate(method: str, train: dict, val: dict, log=print) -> dict:
+def fit_and_evaluate(method: str, train: dict, val: dict, log=print, *,
+                     strengths: tuple[float, ...] = STRENGTHS) -> dict:
     """train / val: {"z": {"A": (N, C), "V": (N, C)}, "targets": (N, C, 2)}, val may also hold "slices".
 
     Fit on train, tune on val, evaluate on val. Returns the JSON-ready record written per method."""
     y_tr = {"A": train["targets"][..., 0], "V": train["targets"][..., 1]}
     y_va = {"A": val["targets"][..., 0], "V": val["targets"][..., 1]}
-    cal, diag = fit(method, train["z"], y_tr, val["z"], y_va, log=log)
+    cal, diag = fit(method, train["z"], y_tr, val["z"], y_va, strengths=strengths, log=log)
     sweep = tune_thresholds(cal, val["z"]["A"], val["z"]["V"], val["targets"])
     ev = evaluate(cal, val["z"]["A"], val["z"]["V"], val["targets"], val.get("slices"))
     sweep = {k: sweep[k] for k in ("grid_a", "grid_v", "f1", "precision", "recall", "called")}
@@ -412,7 +413,7 @@ SUMMARY_KEYS = ["map_a", "map_v", "lrap_a", "lrap_v", "offscreen_ap", "offscreen
 
 
 def write_results(out: str | Path, train: dict, val: dict, val_clips: list[str], classes: list[str], meta: dict,
-                  log=print) -> str:
+                  log=print, *, strengths: tuple[float, ...] = STRENGTHS) -> str:
     """Fit, tune and evaluate every method; write the files the notebooks read (see scripts/fit_calibration.py).
 
     train / val as in fit_and_evaluate. meta: anything to record (encoder, prompts, commit...); these keys also
@@ -430,7 +431,7 @@ def write_results(out: str | Path, train: dict, val: dict, val_clips: list[str],
                         z_a=np.asarray(val["z"]["A"], np.float32), z_v=np.asarray(val["z"]["V"], np.float32))
     records = {}
     for method in (REFERENCE, *METHODS):
-        rec = fit_and_evaluate(method, train, val, log=log)
+        rec = fit_and_evaluate(method, train, val, log=log, strengths=strengths)
         if method == REFERENCE and meta.get("raw_title"):
             rec["title"] = meta["raw_title"]  # e.g. "v1 σ(z)": the uncalibrated output of whatever made the logits
         records[method] = rec

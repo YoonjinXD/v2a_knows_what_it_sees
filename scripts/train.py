@@ -36,12 +36,14 @@ def main() -> None:
     parser.add_argument("--config", default="configs/model/v1_av.yaml")
     parser.add_argument("--data_config", default="configs/data/vggsound.yaml")
     parser.add_argument("--name", required=True)
+    parser.add_argument("--run-dir", type=Path, help="Write checkpoints and metrics under this directory")
     parser.add_argument("--limit", type=int, default=0, help="only the first N clips per split (smoke test)")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args()
     cfg = apply_overrides(yaml.safe_load(Path(args.config).read_text()), args.overrides)
     data_cfg = yaml.safe_load(Path(args.data_config).read_text())
-    best = train(cfg, data_cfg, args.name, limit=args.limit, log=lambda s: print(s, flush=True))
+    best = train(cfg, data_cfg, args.name, limit=args.limit, log=lambda s: print(s, flush=True),
+                 run_dir=args.run_dir)
     print(f"best epoch {best['epoch']}: off-screen AP {best['offscreen_ap']:.3f}, "
           f"mAP A {best['map_a']:.3f}, mAP V {best['map_v']:.3f}")
 
