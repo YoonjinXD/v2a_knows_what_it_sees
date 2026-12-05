@@ -164,3 +164,23 @@ def test_fusion_on_cached_tokens_matches_model(padded, tmp_path):
     tok2, cls2 = AVFusion.from_pretrained(str(tmp_path))(a, v, a_len, v_len)
     np.testing.assert_allclose(cls2.numpy(), cls.numpy(), atol=1e-5)
     np.testing.assert_allclose(tok2.numpy(), tok.numpy(), atol=1e-5)
+
+
+def test_masked_groupnorm_float16_has_no_nan():
+    """A padded clip in float16 (the Mac) made all-NaN video tokens: the masked GroupNorm summed ~500k values in
+    fp16. After fp32_masked_groupnorm it must match float32."""
+    from transformers.models.pe_video.modeling_pe_video import PeVideoMaskedGroupNorm
+
+    from v2a_offscreen.encoders.pe_av import fp32_masked_groupnorm
+
+    torch.manual_seed(0)
+    norm32 = PeVideoMaskedGroupNorm(num_groups=1, num_channels=1792)
+    norm16 = PeVideoMaskedGroupNorm(num_groups=1, num_channels=1792).half()
+    norm16.load_state_dict(norm32.state_dict())
+    x = torch.randn(1, 1792, 300) + 3.0
+    mask = (torch.arange(300) < 285).long()[None, None].expand(1, 1792, 300)   # 285 real frames of 300
+    assert torch.isnan(norm16(x.half(), padding_mask=mask)).any()              # the bug, unpatched
+    assert fp32_masked_groupnorm(torch.nn.Sequential(norm16)) == 1
+    out = norm16(x.half(), padding_mask=mask)
+    assert out.dtype == torch.float16 and not torch.isnan(out).any()
+    torch.testing.assert_close(out.float(), norm32(x, padding_mask=mask), atol=1e-2, rtol=1e-2)

@@ -42,6 +42,29 @@ class _ChunkedVision(nn.Module):
         return SimpleNamespace(logits=torch.cat(parts))
 
 
+def fp32_masked_groupnorm(model: nn.Module) -> int:
+    """Make PE-AV's masked GroupNorms compute in float32. Returns how many were patched.
+
+    With a padding mask (a clip shorter than 10 s), transformers swaps nn.GroupNorm for its own *MaskedGroupNorm,
+    which takes torch.masked.mean / var over a whole (hidden x time) group: ~500k values summed in the input
+    dtype. In float16 that sum passes 65,504 and the outputs become NaN (e.g. val clip T7aPB5yvDs0_000013, 285 real
+    frames: all video tokens NaN on the Mac). The unmasked nn.GroupNorm accumulates in float32 and is fine.
+    """
+    n = 0
+    for m in model.modules():
+        if type(m).__name__.endswith("MaskedGroupNorm") and not getattr(m, "_fp32_patched", False):
+            orig = m.forward
+
+            def forward(x, padding_mask=None, _orig=orig):
+                if padding_mask is None or x.dtype == torch.float32:
+                    return _orig(x, padding_mask=padding_mask)
+                return _orig(x.float(), padding_mask=padding_mask).to(x.dtype)
+
+            m.forward, m._fp32_patched = forward, True
+            n += 1
+    return n
+
+
 def best_device() -> torch.device:
     if torch.cuda.is_available():
         return torch.device("cuda")
@@ -121,6 +144,7 @@ class PEAV:
         self.model = PeAudioVideoModel.from_pretrained(name_or_path, config=config, dtype=dtype)
         self.model = self.model.eval().to(self.device)
         self.model.requires_grad_(False)
+        fp32_masked_groupnorm(self.model)
         self.tokenizer = AutoTokenizer.from_pretrained(name_or_path)
         self.amp = amp and self.device.type in ("cuda", "mps") and dtype == torch.float32
         self.dtype = dtype
@@ -133,6 +157,7 @@ class PEAV:
         self = cls.__new__(cls)
         self.device = torch.device(device)
         self.model = model.eval().to(self.device, dtype)
+        fp32_masked_groupnorm(self.model)
         self.tokenizer = tokenizer
         self.amp = False
         self.dtype = dtype
@@ -269,6 +294,7 @@ class AVFusion(nn.Module):
         self.layers = nn.ModuleList(list(enc.layers[: enc.config.num_hidden_layers]))
         self.norm, self.output, self.rotary_emb = enc.norm, enc.output, enc.rotary_emb
         self.av_head = model.audio_video_head
+        fp32_masked_groupnorm(self)
         self.requires_grad_(False)
         self.eval()
 
