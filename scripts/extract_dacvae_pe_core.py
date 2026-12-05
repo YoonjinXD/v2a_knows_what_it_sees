@@ -252,7 +252,8 @@ def main():
     parser.add_argument("--clips-dir", type=Path, help="Reuse existing clip media when available")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reuse-audio-from", type=Path, help="Encode only video for completed shards in this cache")
-    parser.add_argument("--split", choices=("train", "val", "train-val"), default="train-val")
+    parser.add_argument("--reference-cache", type=Path, help="Reuse the encoder revisions and settings of this cache")
+    parser.add_argument("--split", choices=("train", "val", "test", "train-val"), default="train-val")
     parser.add_argument("--frames", type=positive, default=8)
     parser.add_argument("--match-pe-av-fps", action="store_true", help="Sample on the baseline's 30 fps timestamp grid")
     parser.add_argument("--frame-batch-size", type=positive, default=8)
@@ -290,6 +291,15 @@ def main():
     }
     saved_meta = yaml.safe_load(meta_path.read_text()) if meta_path.exists() else None
     revisions = None
+    reference = None
+    if args.reference_cache is not None:
+        reference_path = args.reference_cache / "meta.yaml"
+        reference = yaml.safe_load(reference_path.read_text())
+        check_meta(reference_path, reference, {k: settings[k] for k in ("format", "dataset_revision", "clip_seconds", "dtype")})
+        check_meta(reference_path, reference["video"], {
+            "frames": args.frames, "sampling": PE_AV_SAMPLING if args.match_pe_av_fps else UNIFORM_SAMPLING,
+        })
+        revisions = {modality: reference[modality]["revision"] for modality in ("audio", "video")}
     if saved_meta is not None:
         check_meta(meta_path, saved_meta, settings)
         check_meta(
@@ -297,6 +307,8 @@ def main():
             {"frames": args.frames, "sampling": PE_AV_SAMPLING if args.match_pe_av_fps else UNIFORM_SAMPLING},
         )
         revisions = {modality: saved_meta[modality]["revision"] for modality in ("audio", "video")}
+        if reference is not None:
+            check_meta(meta_path, saved_meta, {modality: reference[modality] for modality in ("audio", "video")})
 
     cached_audio = None
     if args.reuse_audio_from is not None:
@@ -350,6 +362,8 @@ def main():
     enc = Encoders(device, seconds, args.frames, args.frame_batch_size, revisions, cached_audio, args.match_pe_av_fps)
     print(f"Models ready in {time.perf_counter() - model_started:.1f} s.", flush=True)
     meta = {**settings, **enc.meta}
+    if reference is not None:
+        check_meta(meta_path, meta, {modality: reference[modality] for modality in ("audio", "video")})
     if saved_meta is None:
         record_meta(meta_path, meta)
     else:

@@ -25,14 +25,18 @@ class Stage1Model(nn.Module):
         layers: int = 2,
         heads: int = 8,
         dropout: float = 0.1,
+        *,
+        audio_temporal_conv: bool = False,
     ):
         super().__init__()
+        if audio_temporal_conv and kind != "decoder":
+            raise ValueError("audio_temporal_conv requires model.kind=decoder")
         self.register_buffer("q_audio", text_audio.float())
         self.register_buffer("q_video", text_video.float())
         num_classes, d_text = text_audio.shape
         if kind == "decoder":
             kw = dict(num_classes=num_classes, d_model=d_model, layers=layers, heads=heads, dropout=dropout)
-            self.audio_decoder = QueryDecoder(d_text, d_audio, **kw)  # A: can I hear X?  (audio only)
+            self.audio_decoder = QueryDecoder(d_text, d_audio, temporal_conv=audio_temporal_conv, **kw)
             self.video_decoder = QueryDecoder(d_text, d_video, **kw)  # V: can I see X?   (video only)
         elif kind == "linear":
             self.audio_decoder = PooledLinear(d_audio, num_classes, dropout)
@@ -66,6 +70,7 @@ def load_stage1(path: str | Path, device: str | torch.device = "cpu") -> tuple[S
         sd["q_audio"], sd["q_video"], d_audio=sd[f"audio_decoder.{first}"].shape[1],
         d_video=sd[f"video_decoder.{first}"].shape[1], kind=mc["kind"], d_model=mc["d_model"],
         layers=mc["layers"], heads=mc["heads"], dropout=mc["dropout"],
+        audio_temporal_conv=mc.get("audio_temporal_conv", False),
     )
     model.load_state_dict(sd)
     return model.to(device).eval(), ckpt

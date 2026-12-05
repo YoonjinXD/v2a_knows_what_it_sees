@@ -146,8 +146,9 @@ def param_table(L: dict) -> pd.DataFrame:
     nq, dq = r["tokens"]["queries"]
     model = Stage1Model(torch.zeros(nq, dq), torch.zeros(nq, dq), r["tokens"]["audio"][1], r["tokens"]["video"][1],
                         kind=mc["kind"], d_model=mc["d_model"], layers=mc["layers"], heads=mc["heads"],
-                        dropout=mc["dropout"])
+                        dropout=mc["dropout"], audio_temporal_conv=mc.get("audio_temporal_conv", False))
     what = {"q_proj": "class query → d_model", "m_proj": "token → d_model",
+            "temporal_conv": "residual audio convolution over three time steps",
             "decoder": "decoder layers (self-attention, cross-attention, feed-forward)",
             "class_weight": "readout W (from the class prompt)", "class_offset": "readout u_k (per class)",
             "class_bias": "readout b_k (per class)", "net": "LayerNorm + linear over mean-pooled tokens"}

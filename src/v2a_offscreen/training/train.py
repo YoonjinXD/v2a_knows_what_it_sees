@@ -185,6 +185,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print, *, ru
     model = Stage1Model(
         qa, qv, d_audio=data["train"]["audio"].shape[-1], d_video=data["train"]["video"].shape[-1],
         kind=mc["kind"], d_model=mc["d_model"], layers=mc["layers"], heads=mc["heads"], dropout=mc["dropout"],
+        audio_temporal_conv=mc.get("audio_temporal_conv", False),
     ).to(device)
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     log(f"model: {mc['kind']}, {n_params / 1e6:.2f}M trainable parameters")

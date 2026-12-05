@@ -16,7 +16,7 @@ Reported:
 from __future__ import annotations
 
 import numpy as np
-from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
 
 from v2a_offscreen.inference.decision import ABSENT_CODE, OFF_CODE, ON_CODE, UNCERTAIN_CODE, Thresholds, decide_array
 
@@ -38,6 +38,46 @@ def _ap(y: np.ndarray, s: np.ndarray) -> float:
 def _auc(y: np.ndarray, s: np.ndarray) -> float:
     y, s = y.ravel(), s.ravel()
     return float(roc_auc_score(y, s)) if 0 < y.sum() < len(y) else float("nan")
+
+
+def offscreen_targets(targets: np.ndarray) -> np.ndarray:
+    audible, visible = np.moveaxis(targets.astype(bool), -1, 0)
+    return audible & ~visible
+
+
+def validation_threshold(scores: np.ndarray, targets: np.ndarray) -> float:
+    truth = offscreen_targets(targets).ravel()
+    if not truth.any() or truth.all():
+        raise ValueError("Threshold selection requires both positive and negative validation pairs.")
+    precision, recall, thresholds = precision_recall_curve(truth, scores.ravel())
+    f1 = 2 * precision[:-1] * recall[:-1] / np.maximum(precision[:-1] + recall[:-1], 1e-12)
+    return float(thresholds[np.flatnonzero(f1 == f1.max())[-1]])
+
+
+def summarize_offscreen(
+    p_a: np.ndarray,
+    p_v: np.ndarray,
+    targets: np.ndarray,
+    threshold: float,
+    *,
+    score: np.ndarray | None = None,
+) -> dict:
+    score = p_a * (1 - p_v) if score is None else score
+    truth = offscreen_targets(targets)
+    predicted = score >= threshold
+    tp = int((predicted & truth).sum())
+    positives, calls = int(truth.sum()), int(predicted.sum())
+    return {
+        "clips": len(targets),
+        "offscreen_pairs": positives,
+        "map_a": float(np.nanmean(per_class_ap(targets[..., 0], p_a))),
+        "map_v": float(np.nanmean(per_class_ap(targets[..., 1], p_v))),
+        "offscreen_ap": float(average_precision_score(truth.ravel(), score.ravel())),
+        "map_off": float(np.nanmean(per_class_ap(truth, score))),
+        "precision_off": tp / max(calls, 1),
+        "recall_off": tp / max(positives, 1),
+        "f1_off": 2 * tp / max(calls + positives, 1),
+    }
 
 
 def stage1_metrics(

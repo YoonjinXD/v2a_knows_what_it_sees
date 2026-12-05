@@ -8,6 +8,7 @@ pool: {audio: 1, video: 1}   # average every k tokens in time (1 = keep 25 Hz au
 
 model:
   kind: decoder      # decoder (class-query transformer) | linear (mean-pool + linear, a lower bound)
+  audio_temporal_conv: false  # optional three-step convolution in the audio QueryDecoder
   d_model: 512
   layers: 2
   heads: 8

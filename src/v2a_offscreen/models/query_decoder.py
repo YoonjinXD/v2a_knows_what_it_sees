@@ -27,6 +27,8 @@ class QueryDecoder(nn.Module):
         layers: int = 2,
         heads: int = 8,
         dropout: float = 0.1,
+        *,
+        temporal_conv: bool = False,
     ):
         super().__init__()
         self.q_proj = nn.Sequential(nn.LayerNorm(d_query), nn.Linear(d_query, d_model))
@@ -40,12 +42,25 @@ class QueryDecoder(nn.Module):
         self.class_offset = nn.Parameter(torch.zeros(num_classes, d_model))
         self.class_bias = nn.Parameter(torch.zeros(num_classes))
         self.scale = 1.0 / math.sqrt(d_model)
+        self.temporal_conv = None
+        if temporal_conv:
+            # Start with the baseline output and preserve its initialization RNG.
+            with torch.random.fork_rng(devices=[]):
+                self.temporal_conv = nn.Conv1d(d_model, d_model, 3, padding=1, groups=d_model, bias=False)
+            nn.init.zeros_(self.temporal_conv.weight)
+
+    def project_memory(self, memory: torch.Tensor, pad: torch.Tensor | None) -> torch.Tensor:
+        projected = self.m_proj(memory)
+        if self.temporal_conv is None:
+            return projected
+        conv_input = projected if pad is None else projected.masked_fill(pad.unsqueeze(-1), 0)
+        return projected + self.temporal_conv(conv_input.transpose(1, 2)).transpose(1, 2)
 
     def forward(self, queries: torch.Tensor, memory: torch.Tensor, pad: torch.Tensor | None = None) -> torch.Tensor:
         """queries: (C, Dq) class prompts; memory: (B, T, Dm) evidence tokens; pad: (B, T) True = padding.
         Returns logits (B, C)."""
         q = self.q_proj(queries).unsqueeze(0).expand(memory.size(0), -1, -1)
-        h = self.decoder(tgt=q, memory=self.m_proj(memory), memory_key_padding_mask=pad)  # (B, C, d_model)
+        h = self.decoder(tgt=q, memory=self.project_memory(memory, pad), memory_key_padding_mask=pad)
         return self.readout(queries, h)
 
     def readout(self, queries: torch.Tensor, h: torch.Tensor) -> torch.Tensor:
@@ -62,7 +77,7 @@ class QueryDecoder(nn.Module):
         nn.TransformerDecoder does not return attention, so the pre-norm layer is written out here with the
         layer's own modules (tests/test_training.py checks that the logits match forward())."""
         x = self.q_proj(queries).unsqueeze(0).expand(memory.size(0), -1, -1)
-        mem = self.m_proj(memory)
+        mem = self.project_memory(memory, pad)
         maps = []
         for layer in self.decoder.layers:
             y = layer.norm1(x)

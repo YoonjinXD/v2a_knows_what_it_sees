@@ -44,6 +44,21 @@ def split_ids(cfg: dict, split: str) -> list[str]:
     return ids
 
 
+def load_validation_logits(metrics_dir: Path, data_cfg: dict, classes: list[str]) -> tuple[list[str], np.ndarray, np.ndarray]:
+    """Read a completed run's logits in its saved order and verify the label and clip alignment."""
+    if classes != pd.read_csv(metrics_dir / "per_class.csv")["class"].tolist():
+        raise ValueError("The run's class order does not match the answer key.")
+    with np.load(metrics_dir / "calib/val_logits.npz", allow_pickle=False) as saved:
+        clips = saved["clips"].astype(str).tolist()
+        z_a, z_v = saved["z_a"], saved["z_v"]
+    expected_shape = (len(clips), len(classes))
+    if sorted(clips) != sorted(split_ids(data_cfg, "val")) or z_a.shape != expected_shape or z_v.shape != expected_shape:
+        raise ValueError("The run must contain logits for the full pinned validation split.")
+    if not (np.isfinite(z_a).all() and np.isfinite(z_v).all()):
+        raise ValueError("Validation logits contain non-finite values.")
+    return clips, z_a, z_v
+
+
 def per_class_table(classes: list[str], prob_a: np.ndarray, prob_v: np.ndarray, targets: np.ndarray) -> pd.DataFrame:
     a_true, v_true = targets[..., 0] > 0.5, targets[..., 1] > 0.5
     off = a_true & ~v_true
