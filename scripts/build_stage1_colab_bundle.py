@@ -45,6 +45,10 @@ def main() -> None:
                     b'    cfg["training_precision"] = "bf16-autocast" if amp else "fp32"\n'
                     b'    log(f"Training precision: {cfg[\'training_precision\']}")\n',
                 )
+                loop = b'    for epoch in range(1, tc["epochs"] + 1):\n'
+                if source.count(loop) != 1:
+                    raise ValueError("Could not locate the pinned trainer's epoch loop.")
+                source = source.replace(loop, b'    for epoch in range(1, tc.get("max_epochs", tc["epochs"]) + 1):\n')
             archive.writestr(f"team_r5/{path}", source)
         archive.writestr("team_r5/run.json", git("show", f"{TEAM_REPORT_COMMIT}:{TEAM_RUN}"))
     with ZipFile(temporary) as archive:

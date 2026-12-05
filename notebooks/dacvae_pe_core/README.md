@@ -45,8 +45,10 @@ Each learned scorer is compared with the product rule using its own run's A/V pr
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 04 · Residual MLP | 384 | Product rule | 0.1560 | 0.1105 | 0.3003 | 0.2280 | 0.2592 | 0.2254 |
 | 04 · Residual MLP | 384 | Learned score | 0.1763 | 0.2619 | 0.3008 | 0.1995 | 0.2399 | 0.1430 |
-| 05 · Third QueryDecoder | 765 | Product rule | — | 0.0818 | — | — | 0.2087 | 0.2617 |
-| 05 · Third QueryDecoder | 765 | Learned score | — | 0.2393 | — | — | 0.2706 | 0.1743 |
+| 05 · Third QueryDecoder with Mixup | 765 | Product rule | — | 0.0818 | — | — | 0.2087 | 0.2617 |
+| 05 · Third QueryDecoder with Mixup | 765 | Learned score | — | 0.2393 | — | — | 0.2706 | 0.1743 |
+| 05 · Third QueryDecoder without augmentation | 765 | Product rule | — | 0.0885 | — | — | 0.1979 | 0.2251 |
+| 05 · Third QueryDecoder without augmentation | 765 | Learned score | — | 0.2187 | — | — | 0.2746 | 0.2576 |
 
 Notebook 04 fits the MLP on 381 validation clips and compares both score rules on the other 384 clips from disjoint YouTube videos. The MLP improves pooled and macro AP. Precision stays near 0.30, while lower recall reduces F1. [Notebook 04](04_fit_offscreen_mlp_colab.ipynb)
 
@@ -77,6 +79,8 @@ GPU runs are saved under `MyDrive/v2a_decoder_runs/`. Each run stores `requested
 
 Notebook 05 uses the pinned `v1_r5_off_mixup` team trainer with the DAC-VAE and eight-frame PE-Core cache. It uses the team's training split, BCE, Mixup (`alpha=0.4`), and validation macro off-screen AP for checkpoint selection. Its validation comparison reads `metrics/eval.json` and compares the learned head and the product rule on the same checkpoint. The trainer saves the three validation logit arrays in `metrics/val_logits.npz`. [Team run configuration](https://github.com/YoonjinXD/v2a_knows_what_it_sees/blob/f51844b/results/stage1/v1_r5_off_mixup/run.json)
 
+To compare against a run without augmentation, set `USE_MIXUP = False` in notebook 05. This keeps the three heads, split, seed, optimization settings, and checkpoint selection metric fixed. `MAX_EPOCHS = 10` stops after ten epochs while retaining the 30-epoch learning-rate schedule. The existing Mixup run selected epoch 6, within that window. The run folder includes `off-no-aug`. Evaluate that run on test and enter its folder name under **Compare Mixup with no augmentation** to read both reports side by side.
+
 ## Residual MLP experiment
 
 The shared `2 → 16 → 1` MLP reads the saved A/V logits for each clip–class pair and adds a correction in logit space to `p_A × (1 - p_V)`. It can train on CPU using the original QueryDecoder run's validation logits. The encoders, A/V decoder weights, and A/V outputs are frozen. The evaluator splits validation by YouTube video, fits the MLP on one half, and compares both score rules and picks their thresholds on the other half.
@@ -89,20 +93,36 @@ The command saves `metrics/offscreen_mlp/head.pt` and `metrics/offscreen_mlp/val
 
 ## Final held-out test evaluation
 
-The last cells of [notebook 04](04_fit_offscreen_mlp_colab.ipynb) and [notebook 05](05_train_team_query_decoder_colab.ipynb) run test inference from existing checkpoints. Upload the updated Colab ZIP, run **Prepare the runtime**, and run the last cell with the saved `TEST_RUN_NAME`. Both read `MyDrive/v2a_embeddings/dacvae-pe-core-8frames-test` and apply their saved validation thresholds. Notebook 04 saves `metrics/test_eval_mlp.json`, and notebook 05 saves `metrics/test_eval_query.json`. Each report also includes the corresponding product-rule baseline on the same test clips.
+The test sections in notebooks 03–05 run inference from saved checkpoints on the same 1,474 eligible clips in `MyDrive/v2a_embeddings/dacvae-pe-core-8frames-test`, using thresholds selected on validation. Notebook 03 saves each original baseline's `metrics/test_eval.json`, notebook 04 saves `metrics/test_eval_mlp.json`, and notebook 05 saves `metrics/test_eval_query.json`. The learned-score reports also include their corresponding product-rule baseline.
 
-Both runs evaluated the same 1,474 eligible test clips. Each product-rule row uses the A/V predictions from the checkpoint in that experiment. All AP, precision, recall and F1 values below are for off-screen detection.
+### Original A/V baselines
+
+Each model uses the product rule and a threshold selected on the full validation split. Pooled AP, macro AP, precision, recall, and F1 refer to off-screen detection.
+
+| Model | Checkpoint epoch | mAP A | mAP V | Pooled AP | Macro AP | Precision | Recall | F1 | Validation threshold |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original QueryDecoder | 4 | 0.1249 | 0.6001 | 0.1538 | 0.0574 | 0.2251 | 0.2090 | 0.2167 | 0.2045 |
+| Mean-pooled Linear | 30 | 0.0401 | 0.6297 | 0.0706 | 0.0230 | 0.1365 | 0.1748 | 0.1533 | 0.1662 |
+| Audio Conv QueryDecoder | 4 | 0.1284 | 0.5981 | 0.1450 | 0.0695 | 0.2376 | 0.1634 | 0.1937 | 0.2732 |
+
+The original QueryDecoder leads on pooled off-screen AP and F1. Audio convolution has the highest macro off-screen AP of these three baselines, with higher precision and lower recall than the original QueryDecoder. The linear model has the highest visible mAP. [Notebook 03](03_train_dacvae_pe_core_colab.ipynb)
+
+### Learned off-screen scores
+
+Each product-rule row uses the A/V predictions from that experiment's checkpoint. The MLP experiment uses thresholds selected on its 384 comparison validation clips, so its product-rule F1 differs from the original QueryDecoder row above. All metrics in this table are for off-screen detection.
 
 | Experiment | Checkpoint epoch | Score | Pooled AP | Macro AP | Precision | Recall | F1 | Validation threshold |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 04 · Residual MLP | 4 | Product rule | 0.1538 | 0.0574 | 0.2513 | 0.1949 | 0.2195 | 0.2254 |
 | 04 · Residual MLP | 4 | Learned score | 0.1705 | 0.1419 | 0.2586 | 0.1715 | 0.2062 | 0.1430 |
-| 05 · Third QueryDecoder | 6 | Product rule | 0.1423 | 0.0743 | 0.2313 | 0.1782 | 0.2013 | 0.2617 |
-| 05 · Third QueryDecoder | 6 | Learned score | 0.2056 | 0.1636 | 0.2741 | 0.2666 | 0.2703 | 0.1743 |
+| 05 · Third QueryDecoder with Mixup | 6 | Product rule | 0.1423 | 0.0743 | 0.2313 | 0.1782 | 0.2013 | 0.2617 |
+| 05 · Third QueryDecoder with Mixup | 6 | Learned score | 0.2056 | 0.1636 | 0.2741 | 0.2666 | 0.2703 | 0.1743 |
+| 05 · Third QueryDecoder without augmentation | 5 | Product rule | 0.1528 | 0.0791 | 0.1766 | 0.2351 | 0.2017 | 0.2251 |
+| 05 · Third QueryDecoder without augmentation | 5 | Learned score | 0.2153 | 0.1820 | 0.3037 | 0.2492 | 0.2737 | 0.2576 |
 
-The residual MLP improves both AP measures over its product rule. At its validation threshold, recall drops by 2.34 percentage points and F1 drops by 1.33 points. The third QueryDecoder improves both AP measures, precision, and recall over its product rule. Its F1 rises by 6.90 points and is the highest of the four test rows. These are comparisons of the trained systems. The A/V checkpoints and the use of Mixup differ between the experiments. [Notebook 04](04_fit_offscreen_mlp_colab.ipynb) · [Notebook 05](05_train_team_query_decoder_colab.ipynb)
+The residual MLP improves both AP measures over its product rule. At its validation threshold, recall drops by 2.34 percentage points and F1 drops by 1.33 points. The third QueryDecoder with Mixup improves both AP measures, precision, and recall over its product rule. Its F1 rises by 6.90 points to 0.2703. The A/V checkpoints and the use of Mixup differ between the two experiments. [Notebook 04](04_fit_offscreen_mlp_colab.ipynb) · [Notebook 05](05_train_team_query_decoder_colab.ipynb)
 
-The earlier standalone evaluation of the original QueryDecoder at epoch 4 used threshold `0.2045`, selected on the full validation split. It reached mAP A `0.1249`, mAP V `0.6001`, pooled off-screen AP `0.1538`, and off-screen F1 `0.2167`. The MLP experiment's product rule uses threshold `0.2254`, selected on its 384 comparison clips.
+In the single-seed Mixup comparison, the no-augmentation run selected epoch 5 and the Mixup run selected epoch 6. Mixup led on validation macro AP (0.2393 versus 0.2187). On test, the no-augmentation head reached higher macro AP (0.1820 versus 0.1636) and precision (0.3037 versus 0.2741), with lower recall (0.2492 versus 0.2666). Test F1 differed by 0.0034 in favor of the no-augmentation run. [Notebook 05](05_train_team_query_decoder_colab.ipynb)
 
 To reproduce the standalone evaluation from the repository root on the cluster, select the checkpoint on validation before running the following commands. The extraction environment needs the same DAC-VAE and PE-Core dependencies used in notebook 02.
 

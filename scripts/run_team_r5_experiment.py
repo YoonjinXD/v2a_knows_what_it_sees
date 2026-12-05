@@ -20,6 +20,8 @@ from v2a_offscreen.eval.report import split_ids
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", default="smoke", choices=("smoke", "full"))
+    parser.add_argument("--no-augmentation", action="store_true", help="Train without token augmentation")
+    parser.add_argument("--max-epochs", type=int, help="Stop earlier while keeping the original learning-rate schedule")
     parser.add_argument("--team-source", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--stage-root", type=Path)
@@ -32,6 +34,8 @@ def main() -> None:
     if reference["name"] != "v1_r5_off_mixup":
         raise ValueError("Expected the pinned team recipe v1_r5_off_mixup.")
     cfg = reference["config"]
+    if args.no_augmentation:
+        cfg["augment"] = {}
     data_cfg = yaml.safe_load((team / "configs/data/vggsound.yaml").read_text())
     for key in ("split_dir", "exclude"):
         data_cfg[key] = str(team / data_cfg[key])
@@ -46,6 +50,12 @@ def main() -> None:
     limit = 64 if args.mode == "smoke" else 0
     if limit:
         cfg["train"].update(epochs=1, warmup_epochs=0)
+    elif args.max_epochs is not None:
+        scheduled_epochs = cfg["train"]["epochs"]
+        if not 1 <= args.max_epochs <= scheduled_epochs:
+            parser.error(f"--max-epochs must be between 1 and {scheduled_epochs}.")
+        cfg["train"]["max_epochs"] = args.max_epochs
+        print(f"Stopping after {args.max_epochs} of {scheduled_epochs} scheduled epochs.", flush=True)
     cache = prepare_cache(args.cache, data_cfg, limit, args.stage_root).resolve()
     store = EmbeddingStore(cache, tokens_only=True)
     for split in ("train", "val"):
