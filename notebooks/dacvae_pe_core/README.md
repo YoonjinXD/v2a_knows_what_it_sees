@@ -42,7 +42,7 @@ The audio convolution run finished with lower off-screen AP than the original Qu
 Each learned scorer is compared with the product rule using its own run's A/V predictions. Each score uses a global threshold selected by F1 on the reported validation clips.
 
 | Experiment | Validation clips | Score | Pooled off-screen AP | Macro off-screen AP | Precision | Recall | F1 | Threshold |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 04 · Residual MLP | 384 | Product rule | 0.1560 | 0.1105 | 0.3003 | 0.2280 | 0.2592 | 0.2254 |
 | 04 · Residual MLP | 384 | Learned score | 0.1763 | 0.2619 | 0.3008 | 0.1995 | 0.2399 | 0.1430 |
 | 05 · Third QueryDecoder with Mixup | 765 | Product rule | — | 0.0818 | — | — | 0.2087 | 0.2617 |
@@ -112,7 +112,7 @@ The original QueryDecoder leads on pooled off-screen AP and F1. Audio convolutio
 Each product-rule row uses the A/V predictions from that experiment's checkpoint. The MLP experiment uses thresholds selected on its 384 comparison validation clips, so its product-rule F1 differs from the original QueryDecoder row above. All metrics in this table are for off-screen detection.
 
 | Experiment | Checkpoint epoch | Score | Pooled AP | Macro AP | Precision | Recall | F1 | Validation threshold |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 04 · Residual MLP | 4 | Product rule | 0.1538 | 0.0574 | 0.2513 | 0.1949 | 0.2195 | 0.2254 |
 | 04 · Residual MLP | 4 | Learned score | 0.1705 | 0.1419 | 0.2586 | 0.1715 | 0.2062 | 0.1430 |
 | 05 · Third QueryDecoder with Mixup | 6 | Product rule | 0.1423 | 0.0743 | 0.2313 | 0.1782 | 0.2013 | 0.2617 |
