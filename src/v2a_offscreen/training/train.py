@@ -13,6 +13,11 @@ Round-4 options (configs/model/v1_av.yaml; all off by default, so older configs 
   offscreen_head: true   a third decoder learns a correction to the product rule, O = σ(z_off) (models/stage1.py)
   loss.kind: asl         asymmetric loss for the rare positives instead of BCE (training/losses.py)
   augment.*              token masking and mixup on the training batches (training/augment.py)
+
+Cross-fitting for v3 (crossfit.folds = 4, crossfit.index = i; off by default): train on 3 of 4 train folds (whole
+YouTube videos per fold, data/splits.py: crossfit_folds) and, at the end, answer the held-out fold with the best
+epoch: outputs/stage1/<name>/heldout_logits.npz (clip ids + z_a, z_v, z_off, float32). v3 trains on these answers
+(training/answers.py, docs/v3_design.md); run.json's heldout_eval has their BCE next to train_eval's.
 """
 from __future__ import annotations
 
@@ -27,6 +32,7 @@ import torch
 import yaml
 
 from v2a_offscreen.data.embeddings import EmbeddingStore, temporal_pool
+from v2a_offscreen.data.splits import crossfit_folds
 from v2a_offscreen.eval.metrics import bce, evaluate, sigmoid
 from v2a_offscreen.eval.report import (
     ACC_KEYS,
@@ -50,7 +56,8 @@ AUDIO_EXTRA = {"ast": "ast_tokens"}       # second audio encoder -> its token ar
 def options(cfg: dict) -> dict:
     """The round-4 options with their defaults (configs written before round 4 have none of them)."""
     return {"audio_extra": cfg.get("audio_extra"), "offscreen_head": bool(cfg.get("offscreen_head", False)),
-            "loss": cfg.get("loss") or {"kind": "bce"}, "augment": cfg.get("augment") or {}}
+            "loss": cfg.get("loss") or {"kind": "bce"}, "augment": cfg.get("augment") or {},
+            "crossfit": {"folds": 0, "index": 0, "seed": 0, **(cfg.get("crossfit") or {})}}
 
 
 def check_config(cfg: dict) -> list[str]:
@@ -69,6 +76,9 @@ def check_config(cfg: dict) -> list[str]:
         problems.append(f"loss.kind must be one of {LOSS_KINDS}")
     if set(o["augment"]) - set(AUGMENT_KEYS):
         problems.append(f"unknown augment keys {sorted(set(o['augment']) - set(AUGMENT_KEYS))}")
+    folds, index = o["crossfit"]["folds"], o["crossfit"]["index"]
+    if folds and not (isinstance(folds, int) and folds >= 2 and isinstance(index, int) and 0 <= index < folds):
+        problems.append(f"crossfit needs folds >= 2 and 0 <= index < folds (or folds: 0), got {o['crossfit']}")
     return problems
 
 
@@ -203,6 +213,12 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
             log(f"WARNING: clips without {opt_cfg['audio_extra']} tokens are left out: {missing}")
     if limit:
         splits = {s: c[:limit] for s, c in splits.items()}
+    cf = opt_cfg["crossfit"]
+    if cf["folds"]:  # v3 inputs: train on all folds but one, answer that one at the end
+        fold_of = crossfit_folds({c: set(key._by_clip[c]["label"]) for c in splits["train"]}, cf["folds"], cf["seed"])
+        splits["heldout"] = [c for c in splits["train"] if fold_of[c] == cf["index"]]
+        splits["train"] = [c for c in splits["train"] if fold_of[c] != cf["index"]]
+        log(f"cross-fit: fold {cf['index']} of {cf['folds']} held out ({len(splits['heldout'])} train clips)")
     log(f"device {device}; train {len(splits['train'])} / val {len(splits['val'])} clips from {cfg['embeddings']}")
 
     data = {}
@@ -352,6 +368,16 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
     train_eval = {"A": {"bce": bce(z_train["a"], y_train[..., 0])}, "V": {"bce": bce(z_train["v"], y_train[..., 1])}}
     if "off" in z_train:
         train_eval["off"] = {"bce": bce(z_train["off"], y_train[..., 0] * (1 - y_train[..., 1]))}
+    heldout_eval = None
+    if "heldout" in data:  # cross-fit: answer the fold this run never trained on (v3's training inputs)
+        z_held = predict_logits(model, data["heldout"], device, amp=amp)
+        y_held = data["heldout"]["targets"].numpy()
+        heldout_eval = {"A": {"bce": bce(z_held["a"], y_held[..., 0])}, "V": {"bce": bce(z_held["v"], y_held[..., 1])}}
+        if "off" in z_held:
+            heldout_eval["off"] = {"bce": bce(z_held["off"], y_held[..., 0] * (1 - y_held[..., 1]))}
+        np.savez_compressed(out_dir / "heldout_logits.npz", clips=np.array(splits["heldout"]),
+                            **{f"z_{k}": z.astype(np.float32) for k, z in z_held.items()})
+        log(f"held-out fold answered: {len(splits['heldout'])} clips -> {out_dir / 'heldout_logits.npz'}")
     z_val = predict_logits(model, data["val"], device, amp=amp)
     ev = write_eval(res_dir, z_val["a"], z_val["v"], splits["val"], key, extra={"epoch": best["epoch"]},
                     z_off=z_val.get("off"))
@@ -374,6 +400,8 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
                    **({"extra": list(data["train"]["extra"].shape[1:])} if extra_store is not None else {})},
         "train_eval": train_eval,
     }
+    if heldout_eval is not None:
+        run.update(crossfit=cf, heldout_eval=heldout_eval)
     (res_dir / "run.json").write_text(json.dumps(_plain(run), indent=1))
     write_summary(res_dir, run, history, ev)
     return best
@@ -397,7 +425,9 @@ def write_summary(res_dir: Path, run: dict, history: list[dict], ev: dict) -> No
     curve += [f"| {m['epoch']} | {f4(m['train_loss'])} | {f4(m['val_loss'])} | {m['map_a']:.3f} | {m['map_v']:.3f} | "
               f"{m[off_key]:.3f} |" for m in history]
     held = (f" ({clips['calib']:,} more train clips were held out for the old calibrations and not trained on)"
-            if "calib" in clips else "")
+            if "calib" in clips else
+            f" (cross-fit for v3: {clips['heldout']:,} more train clips, fold {cfg['crossfit']['index']} of "
+            f"{cfg['crossfit']['folds']}, were held out and answered at the end)" if "heldout" in clips else "")
     lines = [
         f"# Stage 1 {cfg['version']}: {name}",
         "",

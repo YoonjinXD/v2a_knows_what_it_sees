@@ -60,11 +60,11 @@ def rescore(d: Path, key: AnswerKey, val_ids: set[str]) -> dict:
         extra.update(sync_scores(sv["z_s"].astype(np.float64)[mask], np.repeat(sv["kinds"], mask.sum(1))))
         m = write_eval(d, z_a, z_v, clips, key, extra=extra, z_s=z_s)
         write_sync_summary(d, run, history, m, predict_nothing(targets, key.slices(clips)))
-    elif (d / "run.json").exists():  # a v1 training run
+    elif (d / "run.json").exists():  # a v1 training run, or v3 (same files; its z_a, z_v are the answers it read)
         run = json.loads((d / "run.json").read_text())
         history = [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()]
-        m = write_eval(d, z_a, z_v, clips, key, extra={"epoch": run["best_epoch"]},
-                       z_off=load_off_logits(d / "val_logits.npz"))
+        extra = {"epoch": run["best_epoch"], **({"answers": run["answers"]} if "answers" in run else {})}
+        m = write_eval(d, z_a, z_v, clips, key, extra=extra, z_off=load_off_logits(d / "val_logits.npz"))
         write_summary(d, run, history, m)
     else:  # v0
         m = write_eval(d, z_a, z_v, clips, key, extra={"template": "mean", **v0_sanity(z_a, z_v, clips, key)})

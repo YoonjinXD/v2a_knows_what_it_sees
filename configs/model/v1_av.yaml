@@ -38,6 +38,11 @@ augment:             # training batches only (src/v2a_offscreen/training/augment
   token_drop: 0.0    # share of tokens hidden at random
   mixup: 0.0         # Beta(a, a) mixing of half the batch with other clips, tokens and targets (0 = off)
 
+crossfit:            # v3 inputs (docs/v3_design.md, cluster step 9); folds 0 = off: train on all of train
+  folds: 0           # 4: split train into 4 folds by YouTube video, train on 3 ...
+  index: 0           # ... leaving this one out, and answer it at the end (outputs/stage1/<name>/heldout_logits.npz)
+  seed: 0            # the fold assignment; keep it the same for the runs of one cross-fit
+
 select_metric: map_off   # val metric for picking the best epoch (off-screen mAP: needs no threshold)
 
 track:               # val clips whose logits are saved after every epoch (notebook 03 plots them)

@@ -98,7 +98,14 @@ class QueryDecoder(nn.Module):
         nn.TransformerDecoder does not return attention, so the pre-norm layer is written out here with the
         layer's own modules (tests/test_training.py checks that the logits match forward())."""
         mem, mask = self.memory(memory, pad)
-        x = self.q_proj(queries).unsqueeze(0).expand(mem.size(0), -1, -1)
+        h, maps = self.layers_with_attention(self.q_proj(queries).unsqueeze(0).expand(mem.size(0), -1, -1), mem, mask)
+        return self.readout(queries, h), maps
+
+    @torch.no_grad()
+    def layers_with_attention(self, x: torch.Tensor, mem: torch.Tensor,
+                              mask: torch.Tensor | None = None) -> tuple[torch.Tensor, list[torch.Tensor]]:
+        """The decoder layers on projected queries x (B, C, d_model) and projected evidence mem (B, T, d_model), in
+        eval mode, returning the final (normed) slots and each layer's cross-attention (B, C, T), mean over heads."""
         maps = []
         for layer in self.decoder.layers:
             y = layer.norm1(x)
@@ -109,7 +116,7 @@ class QueryDecoder(nn.Module):
             y = layer.norm3(x)
             x = x + layer.dropout3(layer.linear2(layer.dropout(layer.activation(layer.linear1(y)))))
             maps.append(w)
-        return self.readout(queries, self.decoder.norm(x)), maps
+        return self.decoder.norm(x), maps
 
 
 class PooledLinear(nn.Module):

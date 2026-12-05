@@ -77,3 +77,16 @@ def stratified_group_split(
     for g, s in assigned.items():
         out[s].extend(groups[g])
     return {s: sorted(clips) for s, clips in out.items()}
+
+
+def crossfit_folds(clip_labels: dict[str, set[str]], k: int, seed: int = 0) -> dict[str, int]:
+    """k folds of about equal size for cross-fitting (v3, docs/v3_design.md): a v1 run trains on k − 1 folds and
+    answers the one it never saw. As in the main split, whole YouTube videos (the first 11 characters of a clip id)
+    stay in one fold and classes are spread evenly. Deterministic for the same clips and seed, so the k runs agree.
+    Returns clip id -> fold index (0 .. k − 1)."""
+    if k < 2:
+        raise ValueError(f"cross-fitting needs at least 2 folds, got {k}")
+    names = [f"fold{i}" for i in range(k)]
+    parts = stratified_group_split(clip_labels, {c: c[:11] for c in clip_labels}, {n: 1.0 / k for n in names},
+                                   seed=seed)
+    return {c: i for i, n in enumerate(names) for c in parts[n]}
