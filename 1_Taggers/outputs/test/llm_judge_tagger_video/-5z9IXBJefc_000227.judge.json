@@ -1,0 +1,82 @@
+{
+ "clip_id": "-5z9IXBJefc_000227",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-5z9IXBJefc_000227.events.json",
+  "video": "-5z9IXBJefc_000227.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Musical instrument",
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people playing drums and a tambourine indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Drum and Percussion are tagged across the whole clip, and the video shows two people playing drums and a tambourine. The wood block events are weak, but they fit the same visible percussion."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drums being played, which could be the musical source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at moderate confidence (0.6) by both taggers across the clip. The visible drumming may be its source, but no separate music source is shown, so the evidence is unclear."
+  },
+  {
+   "name": "tubular bells",
+   "audioset_labels": [
+    "Tubular bells"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tubular bells",
+   "reason": "A brief 0.6-second event with low confidence (0.29). PANNs gives it 0.0, so only BEATs hears it, and no bells are visible."
+  }
+ ],
+ "notes": "The drumming is visible and dominates the clip. The Music tag is the main ambiguity; it is kept rather than removed because the drumming may produce it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2332,
+  "output_tokens": 1086
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hcYHWundogJetmRW"
+}

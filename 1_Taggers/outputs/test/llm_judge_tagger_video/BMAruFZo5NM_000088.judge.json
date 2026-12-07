@@ -1,0 +1,63 @@
+{
+ "clip_id": "BMAruFZo5NM_000088",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BMAruFZo5NM_000088.events.json",
+  "video": "BMAruFZo5NM_000088.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Swing music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum being played (visible drum; no other instrument or performer shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at moderate confidence (0.59, both taggers agree). A drum is visible and could be the source, but the melodic content has no clear visible source. Swing music is a weak, single-model-leaning hierarchy duplicate and is merged here."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet and brass instrument are the same sound, tagged at 4.45-7.35 s with moderate confidence (0.38), but PANNs is weak (0.18) and no trumpet or brass instrument is visible, only a drum. Evidence conflicts, so it is not removed."
+  }
+ ],
+ "notes": "Only one visible instrument (drum) is described, and the 50 people shown are not speaking or singing. The music bed may come from the drum or from off-screen sources, so it is left undecided. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2142,
+  "output_tokens": 1082
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2M6LVX3eDmfRmVh"
+}

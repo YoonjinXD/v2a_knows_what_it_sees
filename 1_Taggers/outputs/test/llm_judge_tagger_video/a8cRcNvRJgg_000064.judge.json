@@ -1,0 +1,131 @@
+{
+ "clip_id": "a8cRcNvRJgg_000064",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a8cRcNvRJgg_000064.events.json",
+  "video": "a8cRcNvRJgg_000064.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at moderate confidence (0.47, both taggers at 0.4 and 0.54), but no musical instrument or performer is visible; the video shows three people eating and talking, and the overlay suggests editing, so the music is most likely an added score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.9
+    },
+    {
+     "start": 4.65,
+     "end": 5.05
+    },
+    {
+     "start": 8.9,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The three speech events are brief and low-confidence (0.26 to 0.28 mean), with PANNs near zero (0.01 to 0.03) and only BEATs responding, so the audio evidence is too weak to confirm speech even though people are speaking on screen."
+  },
+  {
+   "name": "chopping food",
+   "audioset_labels": [
+    "Chopping (food)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.75,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chopping food",
+   "reason": "One brief event at 0.26 confidence, heard only by BEATs (0.51) with PANNs at 0.0; no chopping is visible, and the single-model weak detection is not reliable."
+  },
+  {
+   "name": "rubbing sound",
+   "audioset_labels": [
+    "Rub",
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.35
+    },
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "The overlapping Rub and Filing (rasp) events at 2.9 to 3.35 s, plus a short Rub at 5.65 to 5.85 s, are low-confidence (0.29 to 0.31) and heard only by BEATs (PANNs at 0.0), so they are too weak to trust."
+  },
+  {
+   "name": "cutlery and dishes clatter",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "Both labels are low-confidence (0.20 and 0.24), and BEATs scores them only 0.13 to 0.17, so the evidence is inconsistent; the video shows eating from a bowl but no clearly visible cutlery or dishes being struck."
+  }
+ ],
+ "notes": "The clip has a likely edited overlay. The only moderately confident event is the music at 0.0 to 1.3 s, and it is removed because no instrument or performer is visible. Most other events are brief and weak, with PANNs near zero, so they are kept as false detections rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2523,
+  "output_tokens": 2087
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ignCKQ1bpWdoLVRM"
+}

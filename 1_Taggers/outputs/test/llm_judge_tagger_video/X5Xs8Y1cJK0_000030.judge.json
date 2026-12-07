@@ -1,0 +1,52 @@
+{
+ "clip_id": "X5Xs8Y1cJK0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X5Xs8Y1cJK0_000030.events.json",
+  "video": "X5Xs8Y1cJK0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 0.95,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "motorcycle idling, shown in close-up exhaust and wheel",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Vehicle and Motorcycle tags overlap and are merged into one sound. The video shows a motorcycle idling, which matches the engine hum. The tagger confidences are low (0.13 to 0.22), so the detection is weak, but the visible source supports keeping it, and it is not removed."
+  }
+ ],
+ "notes": "Five tagger events collapse to one motorcycle engine sound. All confidences are low, but the visible idling motorcycle makes an on-screen verdict consistent. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2216,
+  "output_tokens": 762
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9nWZBdodQWHoSeW"
+}

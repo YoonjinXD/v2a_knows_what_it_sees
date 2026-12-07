@@ -1,0 +1,105 @@
+{
+ "clip_id": "1I5QQBbZP8g_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1I5QQBbZP8g_000150.events.json",
+  "video": "1I5QQBbZP8g_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a crowd of about 15 people clapping and waving red hats near a bus and tent",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd",
+   "reason": "Crowd is the dominant event over the whole clip (confidence 0.45, both taggers moderate), and the video shows a visible crowd in view producing cheers and applause."
+  },
+  {
+   "name": "shouting (battle cry)",
+   "audioset_labels": [
+    "Battle cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "possibly the crowd in view, though no individual is seen shouting",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "battle cry",
+   "reason": "Two moderate-confidence events (0.29 and 0.39) fit a vocal crowd, but the tagger label is a specific vocalisation and no one is visibly shouting, so the source is not clear."
+  },
+  {
+   "name": "cheering",
+   "audioset_labels": [
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "possibly the crowd in view",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cheering",
+   "reason": "Both events are brief and weak (confidence 0.09 and 0.15), with both taggers scoring low, so the sound is not reliably present."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One 0.3-second event with low confidence (0.24), where PANNs scores it at only 0.12, and the video shows no one speaking on screen."
+  }
+ ],
+ "notes": "Crowd is clearly visible and kept. The battle cry events are the only ambiguous sound and are left in as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2264,
+  "output_tokens": 1489
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h6nDgqD7FHBFpxSX"
+}

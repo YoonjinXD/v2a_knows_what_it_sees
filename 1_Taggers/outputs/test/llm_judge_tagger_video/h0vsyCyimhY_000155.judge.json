@@ -1,0 +1,53 @@
+{
+ "clip_id": "h0vsyCyimhY_000155",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h0vsyCyimhY_000155.events.json",
+  "video": "h0vsyCyimhY_000155.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching (eating chips)",
+   "audioset_labels": [
+    "Biting",
+    "Crushing",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person eating chips at the table",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching chips",
+   "reason": "All three tagger events are brief and very low confidence (0.07 to 0.11 mean), and 'Crushing' is heard only by PANNs (BEATs 0.01), so the audio evidence is too weak to confirm the sound. A person eating chips is visible, which makes the sound plausible, but it is not off-screen and is not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The only visible sound source is a person eating chips, so any real eating sound would be on-screen. Nothing is removed because the detections are too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2084,
+  "output_tokens": 1076
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKD4LtLeRsFgiCe4"
+}

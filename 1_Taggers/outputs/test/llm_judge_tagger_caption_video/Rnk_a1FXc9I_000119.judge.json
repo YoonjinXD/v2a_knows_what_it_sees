@@ -1,0 +1,91 @@
+{
+ "clip_id": "Rnk_a1FXc9I_000119",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Rnk_a1FXc9I_000119.events.json",
+  "video": "Rnk_a1FXc9I_000119.video_tags.json",
+  "caption": "Rnk_a1FXc9I_000119.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "duck quacking",
+   "audioset_labels": [
+    "Animal",
+    "Duck",
+    "Quack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Animal, Duck and Quack events from both taggers, but all at very low confidence (0.08 to 0.09), and the caption names a duck. The only visible animals are king penguins, which the video lists as possibly quacking, so the source is unclear."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events at 3.85-7.35 s (conf 0.38) and 8.65-9.6 s (conf 0.23) are heard, but the caption says there is no speech and no people are on screen. The Hubbub event is very weak and is merged here. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "goose honking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "Only the caption mentions a goose honking, with no audio event to give timing. No geese are visible, but the sound may not be present at all, so it is not removed."
+  },
+  {
+   "name": "bird flying by",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird flying",
+   "reason": "Only the caption mentions a bird flying by, with no audio event for timing. No flying bird is visible, and the sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Taggers give only weak events, and the caption and video disagree with the speech events. Nothing is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2668,
+  "output_tokens": 1931
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxqLQH5zSuqg1k2cY"
+}

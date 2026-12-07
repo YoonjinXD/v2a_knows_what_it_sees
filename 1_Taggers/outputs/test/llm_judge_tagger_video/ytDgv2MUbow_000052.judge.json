@@ -1,0 +1,75 @@
+{
+ "clip_id": "ytDgv2MUbow_000052",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ytDgv2MUbow_000052.events.json",
+  "video": "ytDgv2MUbow_000052.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "clarinets being played by a group of musicians, with sheet music stands and microphones in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip with a moderate mean confidence of 0.63, and the video shows a live musical group playing clarinets, so the music has a visible source."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "Cello",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin and cello labels are weak, with confidences of 0.09 to 0.28 and inconsistent across the two taggers. The only visible instrument is a clarinet, so these string detections are likely spurious and are not removed."
+  }
+ ],
+ "notes": "The violin and string events may be a weak misclassification of the clarinet or the broader orchestral texture. They are kept as false_detection rather than removed, since no off-screen source is evident.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2829,
+  "output_tokens": 1239
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwdt9SAXZWtrK2BU"
+}

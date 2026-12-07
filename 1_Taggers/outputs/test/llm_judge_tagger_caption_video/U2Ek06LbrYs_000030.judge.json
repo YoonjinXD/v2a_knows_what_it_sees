@@ -1,0 +1,116 @@
+{
+ "clip_id": "U2Ek06LbrYs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U2Ek06LbrYs_000030.events.json",
+  "video": "U2Ek06LbrYs_000030.video_tags.json",
+  "caption": "U2Ek06LbrYs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip (conf 0.64, both taggers agree) and the caption describes a woman speaking, but the video shows no people (count 0, none speaking) and only a cat is visible, so the speech source is not on screen."
+  },
+  {
+   "name": "background music with female vocals",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.85
+    },
+    {
+     "start": 1.2,
+     "end": 8.75
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music events are merged across three spans; the caption identifies a pop song with a vocalist and band described as background score, and no instrument or performer is visible in the video. The very short 0.15-0.85 event has weak PANNs support but BEATs and the caption back it."
+  },
+  {
+   "name": "crow cawing",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crow cawing",
+   "reason": "Caw and Crow events at 5.75-7.1 s are strong in both taggers (conf about 0.66) and the caption mentions a crow cawing, but the only visible animal is a cat, so the crow is not shown. The overlapping generic Animal event is merged here as a hierarchy duplicate."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Only the caption mentions a duck quacking, with no matching audio event and no timing, so it may not be present; it is not removed."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no matching audio event and no timing, and no dog is visible; it is too thin to decide and is not removed."
+  }
+ ],
+ "notes": "The video shows only a black and white cat playing in grass, with an edited date overlay. The cat's possible sounds (purring, meowing) are not detected in the audio. The taggers and caption agree on speech, music, and a crow call, none of which has a visible source.",
+ "remove": [
+  "woman speaking",
+  "background music",
+  "crow cawing"
+ ],
+ "usage": {
+  "input_tokens": 2750,
+  "output_tokens": 1971
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx3hzjFtSAAchp7ur"
+}

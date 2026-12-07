@@ -1,0 +1,75 @@
+{
+ "clip_id": "LWKaNv6asYM_000264",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LWKaNv6asYM_000264.events.json",
+  "video": "LWKaNv6asYM_000264.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.65
+    },
+    {
+     "start": 5.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events with moderate confidence (0.54-0.61) and both taggers agreeing. The only visible person is working on a smartphone silently, with no one speaking on screen, and the video has an edited overlay, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.2
+    },
+    {
+     "start": 4.35,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events with low confidence (0.27-0.30). PANNs scores are very weak (0.14 and 0.03) and only BEATs hears the short 4.35-4.55 s event, so the evidence is too inconsistent to trust. No instrument is visible."
+  }
+ ],
+ "notes": "The two Speech events separated by a gap are treated as one speech sound across the clip. The Music events are weak and inconsistent, so they are not removed. The speech is judged off-screen because no one on screen speaks and the video has overlays.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2192,
+  "output_tokens": 952
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1Km3G4ddCzzbPn2"
+}

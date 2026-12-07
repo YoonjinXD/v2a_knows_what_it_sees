@@ -1,0 +1,94 @@
+{
+ "clip_id": "D2IvCQMkGWk_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D2IvCQMkGWk_000055.events.json",
+  "video": "D2IvCQMkGWk_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tractor engine",
+   "audioset_labels": [
+    "Engine",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Engine knocking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "orange tractor being driven down the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tractor engine",
+   "reason": "The video shows a tractor driving for the whole clip, and the engine-related tags from both taggers overlap that period. The engine is the visible source, so it stays."
+  },
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "orange tractor driving down the street, with parked cars in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The broad Vehicle tag covers the whole clip at low confidence (0.38), and a visible tractor is driving. The weak Car (0.10) and Truck (0.08) tags are likely the same vehicle sound, so the group is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 3.5
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events are tagged by both models at moderate confidence (0.28 to 0.45), but the video reports no one speaking on screen. The only person visible is the tractor driver, so the voice likely comes from outside the frame."
+  }
+ ],
+ "notes": "The tractor engine and vehicle sounds are visible, so they are kept. The speech tags are the only off-screen candidate. The Truck and Car tags are weak and were merged into the vehicle group rather than judged separately.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1611
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTN8Pz1mKTvPeGHq"
+}

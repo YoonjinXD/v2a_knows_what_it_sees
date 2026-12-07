@@ -1,0 +1,148 @@
+{
+ "clip_id": "rTyQuGidCBU_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rTyQuGidCBU_000040.events.json",
+  "video": "rTyQuGidCBU_000040.video_tags.json",
+  "caption": "rTyQuGidCBU_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train / rail transport",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Clickety-clack",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "train",
+   "reason": "Train and rail tags recur in both segments at moderate confidence (about 0.37 to 0.47) from both taggers. The caption does not mention a train, and the video shows only an aircraft carrier, ocean and sky, with no train or rail visible, so the source is off screen."
+  },
+  {
+   "name": "aircraft engine / helicopter",
+   "audioset_labels": [
+    "Aircraft",
+    "Helicopter",
+    "Vehicle",
+    "Fixed-wing aircraft, airplane",
+    "Propeller, airscrew"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "The caption reports a helicopter and then a fixed-wing aircraft, and the taggers show aircraft at 5.1 to 7.05 s at low to moderate confidence (about 0.18 to 0.34). The video shows an airplane only at 0 to 2 s, flying away, so the timing conflicts and the source at 5 to 7 s cannot be confirmed on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at 0.3 s with confidence 0.32. PANNs gives only 0.03 while BEATs gives 0.61, so the taggers disagree. The caption reports no speech and no one is shown speaking."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "A single brief event at confidence 0.06, with BEATs at 0.01. The caption does not mention rain, so the evidence is too weak."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event at confidence 0.08, with BEATs at 0.05. The caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "subway / underground train",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "A weak event at confidence 0.08, with BEATs at only 0.02, heard by one tagger only. The caption does not mention it and it is probably part of the train sound."
+  }
+ ],
+ "notes": "The video shows an aircraft carrier on the ocean with an airplane flying away at 0 to 2 s. The caption's account of a helicopter and a vehicle does not clearly match the tagger timings. The train sound is the strongest off-screen candidate. The aircraft sound is left uncertain because the timing conflicts.",
+ "remove": [
+  "train"
+ ],
+ "usage": {
+  "input_tokens": 3517,
+  "output_tokens": 2463
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzcFJEziwCheneJJq"
+}

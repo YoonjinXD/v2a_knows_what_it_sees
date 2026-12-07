@@ -1,0 +1,97 @@
+{
+ "clip_id": "s4BRktytaS4_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "s4BRktytaS4_000018.events.json",
+  "video": "s4BRktytaS4_000018.video_tags.json",
+  "caption": "s4BRktytaS4_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Moderate-confidence speech from both taggers (0.51 PANNs, 0.59 BEATs) at 4.8-7.4s, and the caption describes a man speaking. The video shows no one speaking on screen (speaking_on_screen false) and the clip has an edited overlay, so the speech is likely commentary or narration from off-screen."
+  },
+  {
+   "name": "brief weak speech blips",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.6
+    },
+    {
+     "start": 8.7,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two short Speech events with low confidence (0.28 and 0.27). PANNs gives them almost no score (0.01 each) and only BEATs hears them, so they are probably not real speech."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single Animal event at very low confidence (0.15; PANNs 0.17, BEATs 0.13). The caption and video show no animal, so this is most likely a misdetection of the ball impact."
+  },
+  {
+   "name": "tennis ball and racket impacts",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tennis ball being hit by rackets on a tennis court",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tennis ball hit",
+   "reason": "The caption describes ball bouncing and racket hits, and the video shows a tennis match with the ball being hit. No matching audio event exists, and the caption gives no timing, so the sound is uncertain and is not removed."
+  }
+ ],
+ "notes": "Speech is the main sound: one moderate-confidence event heard by both taggers, with no visible speaker. Weak, single-tagger events were marked as false detections. The caption-only ball impacts have no timing and are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2569,
+  "output_tokens": 1644
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2V7Fqy5HirST1zJe"
+}

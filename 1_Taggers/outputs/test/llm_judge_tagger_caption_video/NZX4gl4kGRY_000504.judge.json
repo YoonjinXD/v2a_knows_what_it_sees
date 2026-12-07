@@ -1,0 +1,61 @@
+{
+ "clip_id": "NZX4gl4kGRY_000504",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NZX4gl4kGRY_000504.events.json",
+  "video": "NZX4gl4kGRY_000504.video_tags.json",
+  "caption": "NZX4gl4kGRY_000504.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music (piano)",
+   "audioset_labels": [
+    "Music",
+    "Piano",
+    "Electric piano",
+    "Keyboard (musical)",
+    "New-age music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "piano music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.69), and the caption describes a gentle piano melody with music present. The video is a static image of a living room with no instrument or performer visible, so the music is not produced on screen."
+  },
+  {
+   "name": "car engine, horn and passing car",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine, a car horn and a car passing by, but no audio tagger reports these sounds and they have no timing. The video shows no vehicle or street, so the evidence is too thin to decide and the sound is not removed."
+  }
+ ],
+ "notes": "The piano and keyboard tagger events are low-confidence (about 0.1 to 0.2) and overlap heavily with the Music event, so they are merged into one music sound. Speech is absent per the caption. The video has an edited overlay and is a static image, which supports treating the music as added in editing.",
+ "remove": [
+  "piano music"
+ ],
+ "usage": {
+  "input_tokens": 2916,
+  "output_tokens": 848
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyMqEVpBZRWSpuRDp"
+}

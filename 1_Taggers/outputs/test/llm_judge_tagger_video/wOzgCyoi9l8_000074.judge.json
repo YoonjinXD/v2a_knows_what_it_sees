@@ -1,0 +1,81 @@
+{
+ "clip_id": "wOzgCyoi9l8_000074",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wOzgCyoi9l8_000074.events.json",
+  "video": "wOzgCyoi9l8_000074.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A weak bird detection (confidence 0.18; PANNs 0.16, BEATs 0.21) with no bird visible. The only visible animal is a gibbon, so the sound could be off-screen, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "bird or owl call",
+   "audioset_labels": [
+    "Bird",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Overlapping Bird (confidence 0.10) and Owl (confidence 0.12) events are very low and inconsistent between the two taggers, with no bird or owl visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "gibbon perched on a branch, possibly vocalizing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal and pet labels are weak (confidence 0.15 and 0.10). A gibbon is visible and could be the source, but the tagger output does not settle whether it is making the sound."
+  }
+ ],
+ "notes": "All tagger confidences are low (0.10 to 0.21). Nothing is removed because the only candidate sounds are either too weak to trust or may come from the visible gibbon.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2206,
+  "output_tokens": 1418
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3ZXfo2FPzkKRNc5"
+}

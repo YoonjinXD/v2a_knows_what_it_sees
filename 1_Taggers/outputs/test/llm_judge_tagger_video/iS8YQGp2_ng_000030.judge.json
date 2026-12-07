@@ -1,0 +1,72 @@
+{
+ "clip_id": "iS8YQGp2_ng_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iS8YQGp2_ng_000030.events.json",
+  "video": "iS8YQGp2_ng_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music runs the full clip at moderate confidence (0.58; PANNs 0.62, BEATs 0.54). No instrument or musician is visible, only a man in a kitchen with a chopping tool, and the video has an edited overlay, so the music is most likely added in editing."
+  },
+  {
+   "name": "hip hop music / rapping",
+   "audioset_labels": [
+    "Hip hop music",
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hip hop music",
+   "reason": "These events are brief and very weak (confidence about 0.08 to 0.12, with both taggers scoring low). They overlap the stronger Music event and are likely a sub-label of it rather than a separate sound, so they are not reliable enough to act on."
+  }
+ ],
+ "notes": "The chopping sound from the Slap Chop is visible on screen but has no tagger event, so it is not listed. The man speaking on screen also has no matching tagger event, so no speech sound is listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2390,
+  "output_tokens": 1056
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4KubU5f6nSHUJvP"
+}

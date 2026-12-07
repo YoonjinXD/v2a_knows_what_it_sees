@@ -1,0 +1,88 @@
+{
+ "clip_id": "EiOtCVfF83c_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EiOtCVfF83c_000001.events.json",
+  "video": "EiOtCVfF83c_000001.video_tags.json",
+  "caption": "EiOtCVfF83c_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft or helicopter engine",
+   "audioset_labels": [
+    "Helicopter",
+    "Aircraft"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "BEATs hears helicopter and aircraft at about 0.6 confidence in two brief spans, but PANNs scores them near zero, and the caption mentions an aircraft engine at the start. Nothing on screen is an aircraft, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers hear a vehicle across the whole clip (PANNs 0.25, BEATs 0.34) and the caption describes a vehicle sound. The video shows only a person using a blowtorch, with no vehicle in view."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both labels are a single brief event at 0.07 confidence, with BEATs scoring zero, and the caption does not mention waves or surf. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The video shows a person using a blowtorch in a dark environment. Flame hiss or burning sounds are plausible but have no audio event or caption support, so they are not listed. The caption reports no speech or music.",
+ "remove": [
+  "vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2614,
+  "output_tokens": 1395
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHPpCxL1Q7J3gCLf"
+}

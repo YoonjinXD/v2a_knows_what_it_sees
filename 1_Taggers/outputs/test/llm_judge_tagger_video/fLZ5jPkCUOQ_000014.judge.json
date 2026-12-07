@@ -1,0 +1,97 @@
+{
+ "clip_id": "fLZ5jPkCUOQ_000014",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fLZ5jPkCUOQ_000014.events.json",
+  "video": "fLZ5jPkCUOQ_000014.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "gibbon vocalization",
+   "audioset_labels": [
+    "Owl",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.4,
+     "end": 2.8
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 8.4,
+     "end": 8.6
+    },
+    {
+     "start": 9.2,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "white gibbon perched on a tree branch, shown making vocalizations",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "gibbon call",
+   "reason": "The video shows a gibbon making vocalizations throughout the clip, and the animal-type tagger events (mainly BEATs, with PANNs near zero) fall in the same window. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Confidence is 0.07, with PANNs at 0.14 and BEATs at 0.0. No people are on screen, so the detection is too weak to believe."
+  },
+  {
+   "name": "theremin",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "One brief event with confidence 0.36, heard only by BEATs (0.71) while PANNs scores it at 0.01. No instrument is visible, and the event overlaps the gibbon calls, so it is likely a misclassified animal call."
+  }
+ ],
+ "notes": "The animal-type events are likely the gibbon's calls, which the video shows vocalizing. They are merged into one on-screen sound. Laughter and theremin are weak single-tagger detections with no visible source and are marked false_detection, which does not remove them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2388,
+  "output_tokens": 1915
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikzcA99QbikfpFH2"
+}

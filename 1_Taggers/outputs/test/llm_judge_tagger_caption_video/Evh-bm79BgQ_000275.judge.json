@@ -1,0 +1,114 @@
+{
+ "clip_id": "Evh-bm79BgQ_000275",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Evh-bm79BgQ_000275.events.json",
+  "video": "Evh-bm79BgQ_000275.video_tags.json",
+  "caption": "Evh-bm79BgQ_000275.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two children eating noodles from bowls with chopsticks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing and crunching",
+   "reason": "Chewing, biting and crunch are detected by both taggers over 2.7-8.65 s, and the caption describes chewing and biting. The video shows two children eating noodles, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 1.15
+    },
+    {
+     "start": 4.1,
+     "end": 5.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Three brief Speech events are heard only by BEATs (PANNs 0.0, confidence about 0.28). The caption reports no speech, and the video shows no one speaking."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and Dog events have low confidence (0.07-0.17), with BEATs scoring about 0.05 on the main event. The caption does not mention a dog and no dog is visible."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Inside, small room is a weak, low-confidence tagger label (0.15) and is not a distinct sound source. The caption does not mention it."
+  }
+ ],
+ "notes": "The eating sounds are well established and on screen. The speech and dog-like events are weak, single-model detections that the caption does not support, so they are marked false_detection and kept. No music or voice-over was reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3137,
+  "output_tokens": 1497
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVoG6N5QbWtLKzHV"
+}

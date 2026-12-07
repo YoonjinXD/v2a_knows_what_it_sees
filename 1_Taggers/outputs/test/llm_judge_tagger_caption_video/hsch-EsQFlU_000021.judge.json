@@ -1,0 +1,49 @@
+{
+ "clip_id": "hsch-EsQFlU_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hsch-EsQFlU_000021.events.json",
+  "video": "hsch-EsQFlU_000021.video_tags.json",
+  "caption": "hsch-EsQFlU_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird screech",
+   "audioset_labels": [
+    "Animal",
+    "Crow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "eagle displayed in the static image",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird screeching",
+   "reason": "The caption describes two bird screeches, and the taggers agree weakly (Animal 0.19 and 0.23, Crow 0.08 within the second Animal span). The only depicted animal is an eagle, so the screech plausibly comes from a visible source, although the tagger confidences are low."
+  }
+ ],
+ "notes": "Static image with an eagle and a text overlay. All tagger confidences are low, so the Crow event (0.08, brief) is treated as part of the same bird sound rather than a separate sound. No speech or music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2408,
+  "output_tokens": 1045
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyy3rZX1MnedoVVSs"
+}

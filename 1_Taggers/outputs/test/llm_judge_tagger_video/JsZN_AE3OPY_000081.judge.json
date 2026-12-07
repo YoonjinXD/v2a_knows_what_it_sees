@@ -1,0 +1,97 @@
+{
+ "clip_id": "JsZN_AE3OPY_000081",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JsZN_AE3OPY_000081.events.json",
+  "video": "JsZN_AE3OPY_000081.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "five people seated in a room playing instruments, violin visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip with moderate confidence from both taggers (0.61 mean). The video shows people playing instruments, including a violin, so the music has a visible source."
+  },
+  {
+   "name": "singing or choir",
+   "audioset_labels": [
+    "Choir",
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "The singing and choir events are short and low-confidence (0.08 to 0.16), with BEATs scores of 0.05 to 0.09. The video reports no singing on screen and shows only instrumentalists, so the audio evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "violin being played by a person in the room",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "A violin is visible and the instrument-related events fall where a violin could sound, but the tagger confidences are low (0.11 to 0.22) and the events are brief. The evidence conflicts with the continuous music tag, so the call is uncertain and the sound is kept."
+  }
+ ],
+ "notes": "Only the whole-clip music event is confidently detected. The singing events are weak and unsupported by the video, and the violin and instrument events are plausibly on-screen but weakly detected. Nothing is removed, since no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2449,
+  "output_tokens": 1532
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpQtutixrDy5ut6r"
+}

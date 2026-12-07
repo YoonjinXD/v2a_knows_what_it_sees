@@ -1,0 +1,86 @@
+{
+ "clip_id": "Ri47GANmuQ4_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ri47GANmuQ4_000016.events.json",
+  "video": "Ri47GANmuQ4_000016.video_tags.json",
+  "caption": "Ri47GANmuQ4_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization (goat bleating or bird/elephant call)",
+   "audioset_labels": [
+    "Animal",
+    "Caw"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal and Caw events are weak (confidence 0.14 to 0.30), and Caw is heard mainly by BEATs (PANNs 0.01). The caption describes a goat bleating, which is not visible, while the video shows only an elephant in a river, whose trumpeting is only a possible sound. The evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event is weak (confidence 0.21) and the caption's free description mentions a man speaking, but its yes/no speech answer is no. No people are on screen, so a speaker would be off-screen if the speech is real, but the evidence conflicts."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "greenery along the riverbank, possibly moving in the wind",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind and Wind noise events are weak (confidence 0.15 to 0.19). The caption says wind blows at the start of the clip, while the taggers place it at 3.5 to 5.1 s. Wind could be ambient for the visible riverside greenery, but the evidence is thin and the timing conflicts."
+  }
+ ],
+ "notes": "Taggers give low confidences overall. The caption's speech yes/no answer conflicts with its own description. Nothing is removed because no sound is confidently off-screen. The visible elephant is a possible source of the animal calls, but the tagger evidence is too weak to confirm it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2656,
+  "output_tokens": 2449
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDdKiAZGsSmTr1Xi"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "IBYer_XIT9Q_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IBYer_XIT9Q_000030.events.json",
+  "video": "IBYer_XIT9Q_000030.video_tags.json",
+  "caption": "IBYer_XIT9Q_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.53 and 0.49 confidence, both taggers agree) span the clip and the caption confirms a man speaking. The video reports no one speaking on screen, and the only visible person is manipulating car seat components, so the speech is off-screen."
+  },
+  {
+   "name": "car engine / vehicle",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The tagger events are weak (confidence 0.07 to 0.2, BEATs near zero), but the caption describes a car engine starting and driving away. The video shows only a car interior close-up, so the source conflicts with the evidence and the sound is kept."
+  },
+  {
+   "name": "door opening",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Only the caption mentions a door opening, with no matching audio event and no timing, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "The video shows a person manipulating car seat components with possible clicking or rustling sounds, but no such sounds appear in the audio events or caption, so they are not listed. The speech is judged off-screen because the person does not speak on screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2778,
+  "output_tokens": 1433
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxS2BXFRZ8GRLoXPZ"
+}

@@ -1,0 +1,90 @@
+{
+ "clip_id": "mXYRrNAJnlA_000254",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mXYRrNAJnlA_000254.events.json",
+  "video": "mXYRrNAJnlA_000254.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person eating noodles with chopsticks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing and biting events overlap the clip's start and match the visible person eating noodles; the model confidences are low to moderate but consistent with the visible action."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Room-acoustic label with very low confidence (about 0.12) from both taggers and no clear sound source; too weak to trust."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief animal labels with low confidence (0.06 to 0.15), and the BEATS scores are very weak; no animal is visible in the frames."
+  }
+ ],
+ "notes": "The only visible source is a person eating, so the eating sounds are kept. The animal and room labels are weak, inconsistent detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2388,
+  "output_tokens": 949
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hjUoajnkL2r7w4Bh"
+}

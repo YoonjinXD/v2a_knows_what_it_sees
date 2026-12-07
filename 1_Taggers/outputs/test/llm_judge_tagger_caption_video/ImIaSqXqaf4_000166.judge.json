@@ -1,0 +1,77 @@
+{
+ "clip_id": "ImIaSqXqaf4_000166",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ImIaSqXqaf4_000166.events.json",
+  "video": "ImIaSqXqaf4_000166.video_tags.json",
+  "caption": "ImIaSqXqaf4_000166.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in three segments with fairly high confidence from both taggers (0.63 to 0.72), and the caption reports a man speaking with no voice-over. The video shows one person working on an engine who is not speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "car engine idling",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Engine knocking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "car engine being worked on by a gloved person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The engine and idling events run across the clip, with weak to moderate confidence (Vehicle 0.41 is the strongest), and the caption describes an idling then medium engine. The video shows a car engine being worked on, so the source is visible. The brief engine knocking event (4.15-4.5 s, conf 0.12) is merged here as a weak duplicate."
+  }
+ ],
+ "notes": "Clicking and squeaking were suggested by the video model's possible sounds but have no audio events or caption support, so they are not listed. The engine events are individually weak (confidences mostly 0.1 to 0.3), but the caption and visible engine work agree, so they are judged on-screen and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3207,
+  "output_tokens": 1511
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BxC2QLaPZYnxpY"
+}

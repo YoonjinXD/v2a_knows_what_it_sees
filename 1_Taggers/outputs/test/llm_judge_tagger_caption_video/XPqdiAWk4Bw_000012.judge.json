@@ -1,0 +1,85 @@
+{
+ "clip_id": "XPqdiAWk4Bw_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XPqdiAWk4Bw_000012.events.json",
+  "video": "XPqdiAWk4Bw_000012.video_tags.json",
+  "caption": "XPqdiAWk4Bw_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "foghorn or ship horn",
+   "audioset_labels": [
+    "Foghorn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "foghorn",
+   "reason": "The Foghorn event at 6.15-6.4s is heard only by BEATs (0.58; PANNs 0.01), so it is brief and weak, but the caption also reports a foghorn and a ship's horn. A cruise ship is visible, yet no horn sound is confirmed, so the evidence conflicts."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "All four Vehicle events have low mean confidence (0.10-0.36), and three of the four are weak in both taggers. The caption does not mention a vehicle, so the evidence is too thin to believe."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption reports wind blowing at the start and end, but no audio event supports it and it has no timing. The video is a static image of a ship and coastline, so the source is unclear."
+  }
+ ],
+ "notes": "The clip is a static image of an anchored cruise ship. Tagger confidences are low across the board, and the caption is the main support for the foghorn and wind. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2645,
+  "output_tokens": 1615
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxi9T8DmRJtqWNJDA"
+}

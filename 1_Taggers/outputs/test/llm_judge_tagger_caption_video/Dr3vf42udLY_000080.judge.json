@@ -1,0 +1,103 @@
+{
+ "clip_id": "Dr3vf42udLY_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Dr3vf42udLY_000080.events.json",
+  "video": "Dr3vf42udLY_000080.video_tags.json",
+  "caption": "Dr3vf42udLY_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 6.55,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two short Music events (BEATs-led, weak PANNs) are supported by the caption, which reports instrumental background score with bass and drums. No instrument or performer is visible, and the video is a static image with an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "truck engine and vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "red water tank truck driving past a house",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Vehicle events over 0.65-5.75 s and 7.35-9.3 s are supported by the caption's truck engine revving and by a visible water tank truck. The Car and Truck events are weak but fall within the same vehicle sound. The video's static-image flag conflicts with the truck driving past, which lowers confidence, but the source is depicted, so it is not removed."
+  },
+  {
+   "name": "air brake",
+   "audioset_labels": [
+    "Air brake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "air brake",
+   "reason": "The caption mentions an air brake and a truck is visible, which fits. However, the tagger split is extreme (BEATs 0.66, PANNs 0.02), so the audio evidence conflicts. Not removed."
+  },
+  {
+   "name": "brief tone / sound effect",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sound effect",
+   "reason": "The caption mentions a brief opening tone and a closing sound effect, but no audio event supports them and they have no timing. They may be the 0.0-0.85 s event or may not be present, so they are not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, which makes the added music and sound effects likely off-screen. The static flag conflicts with the truck driving past. Only the background music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2758,
+  "output_tokens": 1974
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfTuDjZJn5ZWZsD8"
+}

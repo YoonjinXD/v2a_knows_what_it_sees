@@ -1,0 +1,48 @@
+{
+ "clip_id": "BHf4pvm-gGM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BHf4pvm-gGM_000030.events.json",
+  "video": "BHf4pvm-gGM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "string instrument music",
+   "audioset_labels": [
+    "Music",
+    "Bowed string instrument",
+    "Violin, fiddle",
+    "Cello",
+    "Musical instrument",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing violin (0-5s) and man playing cello (5-10s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin and cello music",
+   "reason": "Violin and cello are visible and played on screen throughout the clip, matching the bowed-string events. The taggers agree on the sound across the full duration, though the cello-specific events are weaker, so the source is clearly on screen and nothing should be removed."
+  }
+ ],
+ "notes": "The overlapping hierarchy labels (Music, Musical instrument, Bowed string instrument, Violin, Cello, String section) were merged into one sound. The visible violin and cello explain the audio, so no off-screen sound was identified. The low-confidence String section event adds no separate sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 572
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1he2Q717gyHz751Qr"
+}

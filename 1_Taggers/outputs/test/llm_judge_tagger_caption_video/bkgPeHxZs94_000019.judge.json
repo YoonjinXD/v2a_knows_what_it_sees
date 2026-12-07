@@ -1,0 +1,81 @@
+{
+ "clip_id": "bkgPeHxZs94_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkgPeHxZs94_000019.events.json",
+  "video": "bkgPeHxZs94_000019.video_tags.json",
+  "caption": "bkgPeHxZs94_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar playing",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing acoustic guitar while seated",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Taggers hear guitar strumming in two segments, and the caption describes a guitar being strummed. The video shows a person playing an acoustic guitar, so the source is visible."
+  },
+  {
+   "name": "music (guitar piece)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing acoustic guitar while seated",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "The Music tagger covers the whole clip at 0.65 confidence, and the caption reports music with guitar as the main instrument and no background score. The guitar being played on screen is the likely source."
+  },
+  {
+   "name": "clock ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "Only the caption mentions a clock ticking at the start and end, with no tagger event for it. No clock is visible in the video, so the sound cannot be confirmed or placed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, but the guitar playing is depicted, so the guitar and music are on-screen. The clock ticking is caption-only with no timing and is kept as uncertain. No speech is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3034,
+  "output_tokens": 1561
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvLvZSm3KyjytTZ4"
+}

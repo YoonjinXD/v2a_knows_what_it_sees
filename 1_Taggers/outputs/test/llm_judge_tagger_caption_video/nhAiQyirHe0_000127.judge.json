@@ -1,0 +1,68 @@
+{
+ "clip_id": "nhAiQyirHe0_000127",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nhAiQyirHe0_000127.events.json",
+  "video": "nhAiQyirHe0_000127.video_tags.json",
+  "caption": "nhAiQyirHe0_000127.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a black bird perched on thin tree branches",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three bird-related tagger labels cover the full clip at moderate confidence (about 0.5), and the caption describes bird chirping. The video shows a black bird on branches, which is a plausible visible source, so the sound is kept."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Only the caption mentions duck quacking, with no matching audio event and no duck visible in the frame. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "goose honking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "Only the caption mentions goose honking, with no audio event and no goose visible in the static image. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Static image of a bird. The tagger events are merged into one bird-call sound. The duck and goose sounds come only from the caption and are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMNKsA2H5Xp9WRtw"
+}

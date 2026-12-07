@@ -1,0 +1,64 @@
+{
+ "clip_id": "-wwPo59cjuo_000334",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-wwPo59cjuo_000334.events.json",
+  "video": "-wwPo59cjuo_000334.video_tags.json",
+  "caption": "-wwPo59cjuo_000334.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chewing sound",
+   "reason": "The caption describes chewing and a loud crunch, and the taggers agree on the 4.5-9.6 s window, but all confidences are low (0.18-0.27). The video shows a person talking at a microphone with no visible eating, so the source is unclear."
+  },
+  {
+   "name": "brief crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunch sound",
+   "reason": "A 0.2 s event with panns_conf 0.0 and only BEATs support (0.53), and the caption does not mention it, so it is too weak to trust."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, and the video shows a person speaking, so no voice-over is assumed. The chewing sound is the only substantive candidate; the visible person does not appear to be eating, but the evidence is too thin to remove it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2534,
+  "output_tokens": 1121
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxdBipFHnmTbpvYTA"
+}

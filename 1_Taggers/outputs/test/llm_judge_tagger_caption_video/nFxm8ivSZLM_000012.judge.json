@@ -1,0 +1,93 @@
+{
+ "clip_id": "nFxm8ivSZLM_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nFxm8ivSZLM_000012.events.json",
+  "video": "nFxm8ivSZLM_000012.video_tags.json",
+  "caption": "nFxm8ivSZLM_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.75
+    },
+    {
+     "start": 5.35,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The caption reports a person talking, but the only person on screen is standing and not speaking, and the caption says there is no voice-over. The taggers are weak on the first event (PANNs 0.03) and moderate on the second (confidence 0.47), so the source conflicts and is unclear."
+  },
+  {
+   "name": "vehicle horn honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Vehicle",
+    "Car",
+    "Toot",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "white van approaching on the road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption describes car horn honking, and the taggers agree on a vehicle horn at moderate confidence (0.28 for the horn, 0.38 for vehicle). A white van is visible approaching on the road, so the horn plausibly comes from a shown vehicle."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "white van approaching on the road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle sounds are tagged at low-to-moderate confidence (0.26 and 0.17) in two spans, and the caption does not mention them. The visible white van approaching is a plausible source, so the sound is kept."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. A bicycle bell or footsteps are possible visible sources but have no audio events or caption support, so they are not listed. The speech verdict is uncertain because the caption reports talking while the visible person is not speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2980,
+  "output_tokens": 1993
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcYZtyUCp6j5k8T"
+}

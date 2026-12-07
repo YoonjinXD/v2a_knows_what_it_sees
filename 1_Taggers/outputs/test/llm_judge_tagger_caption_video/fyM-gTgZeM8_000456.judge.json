@@ -1,0 +1,126 @@
+{
+ "clip_id": "fyM-gTgZeM8_000456",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fyM-gTgZeM8_000456.events.json",
+  "video": "fyM-gTgZeM8_000456.video_tags.json",
+  "caption": "fyM-gTgZeM8_000456.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 4.8,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man in suit standing and gesturing, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.59 and 0.55 confidence, both taggers) match the caption's man speaking and the video showing a man speaking on screen."
+  },
+  {
+   "name": "drip or plop sound effect",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water drip",
+   "reason": "Plop (0.36 confidence, both taggers moderate) fits the caption's drip sound effect, but no water source is visible and the Drip tagger is very weak (0.07), so the evidence conflicts."
+  },
+  {
+   "name": "background piano and string music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music events are heard by both taggers (BEATs 0.56 and 0.35), and the caption describes a piano and string ballad that is not background score; no instrument or performer is visible, only the standing man, so the music is off-screen."
+  },
+  {
+   "name": "throbbing",
+   "audioset_labels": [
+    "Throbbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throbbing sound",
+   "reason": "Only BEATs hears this brief event (0.52) while PANNs scores it at 0.04, and the caption does not mention it."
+  },
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heartbeat",
+   "reason": "A very brief, low-confidence event (0.13) with weak agreement between taggers and no caption support."
+  }
+ ],
+ "notes": "Drip tagger event (0.07) was treated as too weak to keep as a separate sound and was folded into the drip/plop judgement. Music is removed because no instrument is visible, but the tagger confidence is only moderate, so the removal rests on the caption's piano and string description.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2814,
+  "output_tokens": 1929
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz12cHGQ2nPeoKriY"
+}

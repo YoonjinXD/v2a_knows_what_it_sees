@@ -1,0 +1,108 @@
+{
+ "clip_id": "8Hihg-qGns0_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8Hihg-qGns0_000007.events.json",
+  "video": "8Hihg-qGns0_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bird in a cage with flapping wings",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird events recur across the clip, with the strongest at 9.3-10.02 s (confidence 0.38, beats 0.60). A bird is visible in the cage, so the vocalizations have a plausible on-screen source."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and crow labels are weak (confidence about 0.13-0.15) and overlap the visible bird's time. No crow is shown, so the source is unclear and the sound is left in place."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event (0.3 s) with confidence 0.17, heard weakly by PANNs (0.10) and more strongly by BEATs (0.24). No people are on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event (0.35 s) with confidence 0.17, weak in PANNs (0.10). It is not supported by any other event and no animal other than the caged bird is visible."
+  }
+ ],
+ "notes": "The clip is mostly a bird in a cage, with weak and inconsistent tagger evidence for the other sounds. Nothing is removed, since no sound is clearly off-screen. The video has an edited overlay, but it does not affect the audio judgments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2495,
+  "output_tokens": 2113
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gdG2GEpgu2PBJejY"
+}

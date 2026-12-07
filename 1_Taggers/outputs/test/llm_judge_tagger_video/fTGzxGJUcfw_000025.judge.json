@@ -1,0 +1,43 @@
+{
+ "clip_id": "fTGzxGJUcfw_000025",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fTGzxGJUcfw_000025.events.json",
+  "video": "fTGzxGJUcfw_000025.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "outside rural or natural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 3.5-4.15 s with very low confidence (0.08; PANNs 0.11, BEATs 0.05). It is a scene-type label rather than a discrete sound, and the video shows a chipmunk on a rock in a forest with no clear ambient sound source, so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Only one tagger event was returned, with very low confidence. The video shows a chipmunk, which could plausibly make chirping, but the tagger did not report any chirp-like sound. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1954,
+  "output_tokens": 388
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLhDxfW157WpBwax"
+}

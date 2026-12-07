@@ -1,0 +1,103 @@
+{
+ "clip_id": "48zE-hRAYEA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "48zE-hRAYEA_000030.events.json",
+  "video": "48zE-hRAYEA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.0-2.6 s and 2.9-10.01 s) with moderate confidence (about 0.55) from both taggers. The video reports 3 people on screen, none speaking or singing, and no visible source for voice, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "artillery fire",
+   "audioset_labels": [
+    "Artillery fire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "artillery fire",
+   "reason": "A single brief event (0.2 s) with confidence 0.28, heard only by BEATs (PANNs gave 0.0). The machine gun on screen could explain gunfire, but the audio evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Low-confidence event (0.12) with weak agreement from both taggers (0.16 and 0.07). No vehicle is described on screen, and the evidence is too thin to believe the sound."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Brief event (0.65 s) with very low confidence (0.08) and weak scores from both taggers (0.11 and 0.05). No explosion is visible or described, so the detection is not credible."
+  }
+ ],
+ "notes": "Speech events were merged into one sound. The three weak non-speech events are single-tagger or very low-confidence detections, so they are marked false_detection and kept. Speech is removed because the people on screen are not speaking and the video shows no other visible speaker.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2206,
+  "output_tokens": 1299
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpR71QQJ8FYiAVqp"
+}

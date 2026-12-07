@@ -1,0 +1,88 @@
+{
+ "clip_id": "2Oe5kao1ycY_000310",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Oe5kao1ycY_000310.events.json",
+  "video": "2Oe5kao1ycY_000310.video_tags.json",
+  "caption": "2Oe5kao1ycY_000310.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Subway, metro, underground",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train moving past a station platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Taggers hear train or rail sounds across the whole clip (Train conf 0.48, Railroad car 0.43), and the caption describes a subway train moving. The video shows a train moving past the platform for the whole clip, so the source is visible."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train moving on tracks past the platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "The caption explicitly mentions wheel squealing, and the tagger event is from 3.2s to the end at confidence 0.15. The moving train on screen could produce this sound, though the tagger confidence is low."
+  },
+  {
+   "name": "clickety-clack wheel rhythm",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.8
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train wheels on tracks",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train wheels clicking on rails",
+   "reason": "Two brief events with low confidence (0.11 each) and weak support from both taggers, not mentioned in the caption. Too weak to trust, and the train on screen would explain it anyway."
+  }
+ ],
+ "notes": "No speech or music reported by the caption or taggers, so no voice-over or background score to remove. The train sound is consistent with the visible train, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2790,
+  "output_tokens": 655
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxor3obHqtyncJB1K"
+}

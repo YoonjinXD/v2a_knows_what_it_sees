@@ -1,0 +1,84 @@
+{
+ "clip_id": "BN4k3mnJteo_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BN4k3mnJteo_000000.events.json",
+  "video": "BN4k3mnJteo_000000.video_tags.json",
+  "caption": "BN4k3mnJteo_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music event (confidence 0.62, both taggers) spans most of the clip and the caption confirms a folk instrumental. The video is a static album cover with no visible instrument or performer, so the music is added in editing and off-screen."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Two brief flute events with low confidence (0.22 and 0.2), each weakly heard by both taggers. The caption mentions a flute only as part of the music, and no flute is visible, so these are too weak to trust."
+  },
+  {
+   "name": "jingle bell and tambourine percussion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jingle bell",
+   "reason": "Caption describes a tick, jingle bell and tambourine/shaker, but no audio events support them and no percussion is visible. Timing is unknown, so it is kept."
+  }
+ ],
+ "notes": "Video is a static album cover with edited overlay and no visible sound sources, so the main music is judged off-screen. The caption's percussion and mechanism sounds lack audio event support and are left uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2485,
+  "output_tokens": 566
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1DTcdxQ3VkjXJSvY"
+}

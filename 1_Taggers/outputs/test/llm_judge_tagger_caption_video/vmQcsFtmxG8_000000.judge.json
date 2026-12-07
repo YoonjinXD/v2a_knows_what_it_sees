@@ -1,0 +1,131 @@
+{
+ "clip_id": "vmQcsFtmxG8_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vmQcsFtmxG8_000000.events.json",
+  "video": "vmQcsFtmxG8_000000.video_tags.json",
+  "caption": "vmQcsFtmxG8_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 8.5
+    },
+    {
+     "start": 8.95,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "woman and baby seated indoors; people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is supported by the taggers (moderate confidence on the main span) and the caption reports a woman speaking then a child speaking, while the video shows two people with speaking on screen. The speech source is visible, so it is kept."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "woman seated indoors, likely the laughing speaker",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes a woman laughing at the end, but the tagger confidence is low (0.15). A visible adult is present, so the laughter is not removed."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "The caption mentions a hiccup but no tagger event supports it, and it has no timing, so it is kept as uncertain."
+  },
+  {
+   "name": "baby sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "baby seated with woman, looking around",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "The caption mentions a child speaking and the video shows a baby, but there is no separate audio event for the child beyond the speech span, so this is too thin to decide."
+  },
+  {
+   "name": "gear and mechanism clicks",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Pulleys"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Three overlapping labels cover one brief 0.25 s event, heard only by BEATs (PANNs scores 0.0). The caption does not mention machinery and the scene is an indoor room, so this is likely a false detection."
+  },
+  {
+   "name": "small room reverb",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Very low confidence (0.12) and not supported by the caption, so it is treated as a false detection. It describes the acoustic environment rather than a source."
+  }
+ ],
+ "notes": "Off-screen removal was not triggered: the speech and laughter have visible speakers and the remaining events are weak or uncertain. No music or voice-over is reported by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2726,
+  "output_tokens": 1024
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzN78SiUQBVVQaTSe"
+}

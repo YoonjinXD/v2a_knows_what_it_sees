@@ -1,0 +1,75 @@
+{
+ "clip_id": "8M1EEe-K24M_000063",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8M1EEe-K24M_000063.events.json",
+  "video": "8M1EEe-K24M_000063.video_tags.json",
+  "caption": "8M1EEe-K24M_000063.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The tagger hears speech from 0.5s to 10.0s (confidence 0.66), and the caption confirms speech with no voice-over flag. The video is a static game character-selection screen with no people or visible sound sources, so the speakers are not shown."
+  },
+  {
+   "name": "wail or moan",
+   "audioset_labels": [
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wail moan",
+   "reason": "A brief event from 6.7s to 8.3s with very low confidence (0.10; PANNs 0.15, BEATs 0.04) and no caption support, so it is too weak to believe it is there."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes a woman laughing at the start, but no audio event supports it and it has no timing. Nobody is visible on screen to produce it."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay of a game selection screen and no visible people. The speech is likely off-screen, but the tagger timing is broad, so the speech span is only approximate.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2385,
+  "output_tokens": 1008
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRasfMnMwkVPJN8Q"
+}

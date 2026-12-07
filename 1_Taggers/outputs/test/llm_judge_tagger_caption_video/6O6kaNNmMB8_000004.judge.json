@@ -1,0 +1,65 @@
+{
+ "clip_id": "6O6kaNNmMB8_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6O6kaNNmMB8_000004.events.json",
+  "video": "6O6kaNNmMB8_000004.video_tags.json",
+  "caption": "6O6kaNNmMB8_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at moderate confidence by both taggers (0.54) and the caption confirms speech without voice-over. No person is on screen, and the video shows only a parked car, so the speaker's source is not visible."
+  },
+  {
+   "name": "door closing or slam",
+   "audioset_labels": [
+    "Door",
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "white Honda car door, shown open in the frame",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door closing",
+   "reason": "Door and Slam events are brief and very weak (confidence 0.08 to 0.10), but the caption describes door closing and a car door opening and closing, and a car door is visible. The evidence conflicts, so the sound is left undecided and kept."
+  }
+ ],
+ "notes": "The car engine idling mentioned only in the video's possible sounds has no audio event or caption support, so it is not listed. The video is a static image with overlays, which does not change the verdicts.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2469,
+  "output_tokens": 1150
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxv3T8He98wdJAa7F"
+}

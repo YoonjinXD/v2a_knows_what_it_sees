@@ -1,0 +1,94 @@
+{
+ "clip_id": "4TgXgwVndiw_000160",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4TgXgwVndiw_000160.events.json",
+  "video": "4TgXgwVndiw_000160.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech is detected across the whole clip with solid agreement from both taggers (0.61 and 0.62). A child is visible, but the video reports no one speaking on screen, so the voice could be off-screen or from the visible child."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 6.15
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in three spans, with BEATs scoring it strongly (0.53 to 0.68), though PANNs is weak (0.01 to 0.31). No instrument or performer is visible, and the video has an edited overlay, which suggests added music."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Both events are low confidence (0.14) and weak in each tagger (PANNs 0.18 to 0.19, BEATs 0.09 to 0.10), so the evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "Child speech events were merged into the speech sound as hierarchy duplicates. The sliding sound and crying or laughing in the video description have no matching audio events, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2385,
+  "output_tokens": 1434
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hjUhiKq1HQ9UvZ3Q"
+}

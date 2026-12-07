@@ -1,0 +1,63 @@
+{
+ "clip_id": "ZBRItmcal3w_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZBRItmcal3w_000000.events.json",
+  "video": "ZBRItmcal3w_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or animal vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three overlapping low-confidence events (Bird 0.28, Animal 0.14, Domestic animals 0.20) with weak agreement between taggers. No animal is visible; the scene shows only a woman and a child indoors."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman and child seated indoors; people marked as speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected with moderate confidence (0.59) by both taggers, and the description says people are speaking on screen. However, the visible talking is only noted for 0-5 s, not 8.3-10 s, and the video has an edited overlay that could mean narration."
+  }
+ ],
+ "notes": "Speech is left uncertain rather than on_screen because the visible speaking window does not match the speech span and the overlay may indicate voice-over. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2121,
+  "output_tokens": 1308
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iqTQpz6FaXggDib5"
+}

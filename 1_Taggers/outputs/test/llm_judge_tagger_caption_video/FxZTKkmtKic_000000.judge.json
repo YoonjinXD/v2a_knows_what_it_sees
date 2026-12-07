@@ -1,0 +1,152 @@
+{
+ "clip_id": "FxZTKkmtKic_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FxZTKkmtKic_000000.events.json",
+  "video": "FxZTKkmtKic_000000.video_tags.json",
+  "caption": "FxZTKkmtKic_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.3
+    },
+    {
+     "start": 2.9,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "people in the living room speaking on screen (7 people, speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in two segments (beats 0.66 and 0.67), the caption confirms speech and reports no voice-over, and the video shows several people talking."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Chuckle, chortle",
+    "Laughter",
+    "Snicker"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "people in the group laughing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Chuckle, laughter and snicker events overlap in the 3.2-7.05 s range with low but consistent confidence, the caption describes a woman and then a man laughing, and the people shown are interacting in view."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music (conf 0.24) and Musical instrument (conf 0.09) are brief and weak, the caption reports no music, and no instrument is visible."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "A single brief event with conf 0.13, heard by PANNs (0.24) but nearly absent in BEATs (0.02), and not mentioned by the caption."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.04
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Conf 0.10 with BEATs at 0.0, a weak single-model detection that the caption does not mention."
+  },
+  {
+   "name": "cap gun or slap",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "slap",
+   "reason": "Cap gun is heard by BEATs only (0.6, PANNs 0.0), while the caption describes a slap at the end, so the short event may be a slap, which has no visible source, or a false detection."
+  },
+  {
+   "name": "fart",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "The caption describes a loud fart at the start, but no audio event supports it and it has no timing, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "Speech and laughter are visible from the people on screen and are kept. The weak music, hiccup and finger-snap events are judged false detections. The caption's fart and the tagger's cap gun near the end are left uncertain because the evidence conflicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2925,
+  "output_tokens": 2427
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcSxRwEkbTYqg8y"
+}

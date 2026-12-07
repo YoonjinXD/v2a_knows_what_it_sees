@@ -1,0 +1,63 @@
+{
+ "clip_id": "hDDBWwEJX60_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hDDBWwEJX60_000000.events.json",
+  "video": "hDDBWwEJX60_000000.video_tags.json",
+  "caption": "hDDBWwEJX60_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "eating sounds (biting, chewing, crunching)",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.8
+    },
+    {
+     "start": 7.9,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "eating crunch",
+   "reason": "Taggers hear chewing, biting and crunch at 4.5-8.35s, though at low to moderate confidence (0.11-0.31 mean, with beats_conf up to 0.57). The caption describes biting and chewing. The video is a static image of a hand holding an apple, with no visible sound source and no biting or chewing shown, so the source is not depicted."
+  },
+  {
+   "name": "impact or tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a loud generic impact and a high-pitched tick at the start, but no tagger event supports either. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The eating sounds are one merged cluster (4.5-8.35s) from both taggers, with the caption confirming biting and chewing. Nothing on screen produces them in this static image, so they are off-screen. No speech or music is reported by the caption or the taggers.",
+ "remove": [
+  "eating crunch"
+ ],
+ "usage": {
+  "input_tokens": 2715,
+  "output_tokens": 1402
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeDxFt3a4anZvufU"
+}

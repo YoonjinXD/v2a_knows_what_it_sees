@@ -1,0 +1,75 @@
+{
+ "clip_id": "WeSU14QQw0U_000132",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WeSU14QQw0U_000132.events.json",
+  "video": "WeSU14QQw0U_000132.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "birds flying in the forest canopy, which could plausibly chirp",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Four short Animal events are all very weak (confidence 0.09 to 0.13 with both taggers low), so the sound may not be really present. Birds are visible and could explain it, but the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 3.85 to 5.1 s with moderate confidence (0.5) from both taggers, but the video shows no people (count 0, no one speaking on screen). The voice is therefore narration or off-screen speech."
+  }
+ ],
+ "notes": "The forest scene shows only birds. The Animal events are weak and merged into one uncertain sound. The speech event is the only confident detection and has no visible speaker.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2173,
+  "output_tokens": 1121
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFz2Lpa9zchVaQdh"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "4dVhbo5rq7w_000212",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4dVhbo5rq7w_000212.events.json",
+  "video": "4dVhbo5rq7w_000212.video_tags.json",
+  "caption": "4dVhbo5rq7w_000212.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit and percussion music",
+   "audioset_labels": [
+    "Drum",
+    "Music",
+    "Musical instrument",
+    "Percussion",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Snare drum",
+    "Rimshot",
+    "Wood block"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person sitting and playing a drum",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Tagger events for drums and percussion span the whole clip, with Music at 0.57 confidence. The caption describes instrumental drumming with wooden percussion and reports no background score, and the video shows a person playing a drum, so the sound has a visible source."
+  },
+  {
+   "name": "loud bang at clip start",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption mentions a loud bang at the start, but no tagger event supports it and it has no timing, so it is left in place."
+  }
+ ],
+ "notes": "The many short drum-related tagger events are low-confidence individually but are consistent with one another and with the visible drummer, so they are merged into one on-screen sound. No speech or voice-over is reported, and the music is not a background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3322,
+  "output_tokens": 1003
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxRHQoXcxe6amhLTS"
+}

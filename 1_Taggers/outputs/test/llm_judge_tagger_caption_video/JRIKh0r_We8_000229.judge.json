@@ -1,0 +1,76 @@
+{
+ "clip_id": "JRIKh0r_We8_000229",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JRIKh0r_We8_000229.events.json",
+  "video": "JRIKh0r_We8_000229.video_tags.json",
+  "caption": "JRIKh0r_We8_000229.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drums / percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Drum, Percussion and Wood block tagger events cover the whole clip, and the caption describes a percussion instrument being played. The video shows a man playing conga drums, so the source is visible. The two low-confidence Musical instrument events are treated as duplicates of this sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing conga drums (bass line not visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "latin percussion music",
+   "reason": "Music is tagged at 0.58 across the clip, and the caption reports music without a background score. The visible conga player may be the source, but the caption also mentions a bass line, and no bass player is visible, so the source is not fully settled."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption mentions a loud bang at the start, but no audio event supports it, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "Speech is absent and no voice-over is reported, so no speech sound is listed. The caption's bass line is treated as part of the music description rather than a separate sound event, since no bass event was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 1411
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYDtF1odV8BS3YMh"
+}

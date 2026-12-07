@@ -1,0 +1,46 @@
+{
+ "clip_id": "LfbGHMumxIQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LfbGHMumxIQ_000030.events.json",
+  "video": "LfbGHMumxIQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Drum and bass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.57, both taggers agree), but no musical instrument is visible and no one is singing or speaking on screen, so the music is likely added in editing. The brief 'Drum and bass' event (confidence 0.06, weak in both taggers) is treated as a hierarchy duplicate of the music rather than a separate sound."
+  }
+ ],
+ "notes": "The video shows a basketball game, and the possible basketball sounds (thunk, swish) were not detected by either tagger, so they are not listed. The only off-screen sound is the music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2014,
+  "output_tokens": 560
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htuSo2fYrLpsEcC5"
+}

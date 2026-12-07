@@ -1,0 +1,84 @@
+{
+ "clip_id": "NJWBq2eQzg0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NJWBq2eQzg0_000030.events.json",
+  "video": "NJWBq2eQzg0_000030.video_tags.json",
+  "caption": "NJWBq2eQzg0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two seated people talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers across the whole clip (mean conf 0.61) and the caption describes a man and then a woman speaking. The video shows two people talking on screen, and the caption reports no voice-over."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "A brief 0.3 s event at low confidence (0.21, panns 0.10, beats 0.31) with no support from the caption."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "The caption mentions a duck quacking, but no audio event supports it and it has no timing. No duck is visible in the video description."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption mentions a man and woman laughing, but no audio event supports it and it has no timing. The seated people on screen could plausibly be the source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The speech event is well established by both taggers and the caption. The video has edited overlays, but the speakers are visible, so this does not change the speech verdict. The duck and laughter are caption-only and are kept but never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2416,
+  "output_tokens": 1098
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8usffaRWF1Wz7b3"
+}

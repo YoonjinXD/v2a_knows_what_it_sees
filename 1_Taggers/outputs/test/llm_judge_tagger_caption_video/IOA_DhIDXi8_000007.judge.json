@@ -1,0 +1,114 @@
+{
+ "clip_id": "IOA_DhIDXi8_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IOA_DhIDXi8_000007.events.json",
+  "video": "IOA_DhIDXi8_000007.video_tags.json",
+  "caption": "IOA_DhIDXi8_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by the PANNs and BEATs taggers (confidence 0.41) and the caption describes a man speaking at the start. No people are on screen; the video shows only two lions, grass and trees, so the speaker's source is not visible."
+  },
+  {
+   "name": "lion roaring",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roaring cats (lions, tigers)",
+    "Roar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two lions mating in grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roaring",
+   "reason": "Animal and roaring-cat events cover 4.5 to 10.02 s with moderate confidence (about 0.35 to 0.38), and the caption describes a roar. Two lions are visible, and the video lists roaring as a possible sound of the lions, so the source is on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions bird chirping at the start and end, but no audio event supports it and it has no timing. No birds are described in the video, so it is left in place."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event from 2.55 to 4.15 s with low confidence (0.22) from both taggers. The caption does not mention a vehicle and no vehicle is visible, so the detection is too weak to believe."
+  },
+  {
+   "name": "brief animal sound at start",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A short event from 0.65 to 2.25 s with very low confidence (0.12) from both taggers, not mentioned in the caption, and the only visible animals are lions that are not shown making this sound. The detection is too weak to act on."
+  }
+ ],
+ "notes": "The lion roar is on-screen and the early speech is likely off-screen, since no people are visible. Weak events are not removed. The caption's bird chirping has no audio event and is uncertain, so it is not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2879,
+  "output_tokens": 1780
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxsZeg8CNeQjN9NWe"
+}

@@ -1,0 +1,99 @@
+{
+ "clip_id": "aqhhfkXKJ1o_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aqhhfkXKJ1o_000010.events.json",
+  "video": "aqhhfkXKJ1o_000010.video_tags.json",
+  "caption": "aqhhfkXKJ1o_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music (solo guitar, blues instrumental)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing an orange electric guitar on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "Music tagged across the whole clip at 0.69 confidence by both taggers, and the caption describes a solo guitar piece; a guitarist is visibly playing an instrument, so the music has a visible source."
+  },
+  {
+   "name": "guitar playing (strumming and plucking)",
+   "audioset_labels": [
+    "Guitar",
+    "Acoustic guitar",
+    "Plucked string instrument",
+    "Strum",
+    "Zither"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person strumming and playing the electric guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Guitar-family labels are present across the clip at moderate confidence (about 0.2 to 0.4) and the caption describes a guitar melody; the video shows a person playing a guitar. Individual Zither and Strum events are short and weak, but they belong to the same guitar sound."
+  },
+  {
+   "name": "drum beat",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum beat",
+   "reason": "The caption mentions a drum beat, but no audio event supports it and no drums are visible; it has no timing and is never removed."
+  },
+  {
+   "name": "bass line",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bass guitar",
+   "reason": "The caption mentions a bass line, but no audio event supports it and no bass instrument is visible; it is never removed."
+  }
+ ],
+ "notes": "Guitar sounds are visible on screen, so no removals. The caption's drum and bass mentions are unsupported by the taggers and are kept as uncertain. Short Zither and Strum events are merged into the guitar sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3000,
+  "output_tokens": 765
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxraMuFsdS56RRZby"
+}

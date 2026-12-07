@@ -1,0 +1,67 @@
+{
+ "clip_id": "LSdLFRi_h-g_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LSdLFRi_h-g_000090.events.json",
+  "video": "LSdLFRi_h-g_000090.video_tags.json",
+  "caption": "LSdLFRi_h-g_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man standing in jungle, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Tagger Speech events at 0-5.1s and 8.95-10.01s at about 0.45-0.5 confidence are supported by the caption describing a man and a woman speaking, and the video shows one man who is speaking on screen. The caption's woman speaking is not visible, but the speech sound as a whole has a visible source, so it is kept."
+  },
+  {
+   "name": "ocean waves / waterfall",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "waterfall sound",
+   "reason": "Ocean and Waves events at 6.4-7.7s have very low confidence (0.11) and only weak scores from each tagger. The caption mentions a waterfall at the start, which does not match the tagger timing, so the event is too weak to trust."
+  }
+ ],
+ "notes": "The caption's woman speaking has no matching audio event and no visible woman, so it is not listed separately; it falls within the speech sound. The jungle setting is shown, but no water source is visible in the description.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2535,
+  "output_tokens": 501
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxcC9R6XXZhgnG3dZ"
+}

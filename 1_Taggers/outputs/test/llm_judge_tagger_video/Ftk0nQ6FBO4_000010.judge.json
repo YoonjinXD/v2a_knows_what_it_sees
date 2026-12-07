@@ -1,0 +1,126 @@
+{
+ "clip_id": "Ftk0nQ6FBO4_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ftk0nQ6FBO4_000010.events.json",
+  "video": "Ftk0nQ6FBO4_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken or rooster vocalizations",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Cluck",
+    "Fowl",
+    "Bird",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.65
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "chickens fighting on the dirt ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken crowing",
+   "reason": "Multiple taggers agree on rooster and fowl sounds in two bursts, and the video shows two chickens fighting on the ground, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.56), but the video reports no one speaking on screen; the two men are fighting chickens and no visible mouth or speaker matches the voice."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event with conflicting strength (BEATs 0.50, PANNs 0.23) and no musical instrument or performer visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A very brief event at confidence 0.10 that both taggers score weakly, so it is likely not really present."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A 0.2-second event heard only by BEATs (PANNs 0.0), so it is too weak to believe it is there."
+  }
+ ],
+ "notes": "The chicken sounds are on screen and kept. The speech is the main removal candidate because no one is shown speaking. The music is left as uncertain because PANNs and BEATs disagree and no instrument is visible.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3058,
+  "output_tokens": 1723
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAkJgHqnDd3BjRTE"
+}

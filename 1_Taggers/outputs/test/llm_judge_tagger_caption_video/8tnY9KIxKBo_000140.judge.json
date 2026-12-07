@@ -1,0 +1,88 @@
+{
+ "clip_id": "8tnY9KIxKBo_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8tnY9KIxKBo_000140.events.json",
+  "video": "8tnY9KIxKBo_000140.video_tags.json",
+  "caption": "8tnY9KIxKBo_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument music (trombone/trumpet)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Trombone",
+    "Trumpet",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a trombone being played on stage by a musician",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trombone playing",
+   "reason": "Brass and music tags span the whole clip and the caption describes a live jazz performance with a trombone solo; the video shows a musician playing a trombone on stage, so the source is visible."
+  },
+  {
+   "name": "jazz rhythm section (bass, cymbals, piano)",
+   "audioset_labels": [
+    "Jazz"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bass and cymbals",
+   "reason": "The caption describes a bass line, cymbals and piano, but only weak Jazz tags (0.17 and 0.19 confidence) support it and no bass, piano or drums are shown; the evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "background music / rhythm section",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 8.65
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Generic Musical instrument tags are low confidence (0.23 and 0.2) and largely overlap with the trombone event already attributed to a visible source."
+  }
+ ],
+ "notes": "The clip is a live performance with a visible trombone and microphones. Only the trombone is confirmed on screen. The rhythm-section sounds described by the caption are weakly supported and left unremoved. No speech is reported and no voice-over or score is indicated.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2875,
+  "output_tokens": 655
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzw61XwAmxdBDmvcv"
+}

@@ -1,0 +1,132 @@
+{
+ "clip_id": "At3hmrH23NI_000400",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "At3hmrH23NI_000400.events.json",
+  "video": "At3hmrH23NI_000400.video_tags.json",
+  "caption": "At3hmrH23NI_000400.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (adult woman talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 3.2
+    },
+    {
+     "start": 4.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on screen (video reports 3 people, speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two tagger events of Speech are strong (confidence 0.54 and 0.56, BEATs 0.65 and 0.73). The caption reports a woman talking, the video reports people speaking on screen, and there is no voice-over."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Crying, sobbing",
+    "Baby cry, infant cry"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Baby cry events are moderately confident (0.30 and 0.33) and the caption reports a baby crying. The video shows two children but no visible infant, so the source is unclear."
+  },
+  {
+   "name": "laughter and giggling",
+   "audioset_labels": [
+    "Belly laugh",
+    "Giggle",
+    "Laughter",
+    "Baby laughter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "two children playing indoors (possibly)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "Several overlapping laughter events are all weak (confidence 0.06 to 0.14, BEATs often below 0.1). The caption mentions a woman laughing and the video shows playing children, so the evidence is too thin to decide."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two children visible indoors",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Child speech at 8.0 to 10.01 s has low confidence (0.18), and the other brief child speech event is weaker still. Children are visible, but the tagger evidence is thin."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Inside, small room has very low confidence (0.12 and 0.10) and is heard by both taggers only weakly. It is not a distinct sound source and is not removed."
+  }
+ ],
+ "notes": "The caption's woman-talking and laughing claims match the speech and laughter events. The baby crying is the main ambiguity, since the visible children could be the source or an off-screen infant. Nothing is marked for removal because no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3235,
+  "output_tokens": 1878
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyzHqgoWfRzgovgUF"
+}

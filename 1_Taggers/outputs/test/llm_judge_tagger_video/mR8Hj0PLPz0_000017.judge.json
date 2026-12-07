@@ -1,0 +1,71 @@
+{
+ "clip_id": "mR8Hj0PLPz0_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mR8Hj0PLPz0_000017.events.json",
+  "video": "mR8Hj0PLPz0_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle sound",
+   "reason": "The Vehicle label spans the whole clip with moderate confidence (0.38; PANNs 0.52, BEATs 0.24), but no vehicle is visible: the scene shows a fire extinguisher, fire and snow. The evidence conflicts, so it is left uncertain and not removed."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Engine",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Engine, Car and Truck events are brief and each has very low confidence (about 0.07 to 0.09), with both taggers weak. No vehicle is visible, so these short weak detections are most likely false detections and are not removed."
+  }
+ ],
+ "notes": "The clip shows a fire extinguisher spraying and a fire in snow, with no people or instruments. The hiss and crackling implied by the video have no tagger events, so they are not listed. The only broad sound is the Vehicle label, which is uncertain, and the engine/car/truck detections are weak and likely false.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2423,
+  "output_tokens": 1177
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hR8fYtNG8DUpp5pq"
+}

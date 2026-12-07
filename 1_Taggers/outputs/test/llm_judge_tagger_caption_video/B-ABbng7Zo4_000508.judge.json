@@ -1,0 +1,94 @@
+{
+ "clip_id": "B-ABbng7Zo4_000508",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B-ABbng7Zo4_000508.events.json",
+  "video": "B-ABbng7Zo4_000508.video_tags.json",
+  "caption": "B-ABbng7Zo4_000508.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "three barn swallows in their nest, chirping and moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events from both taggers, though weak (about 0.14), match the caption's bird chirping and the video showing swallows chirping in the nest. The Animal and Domestic animals labels are hierarchy duplicates of the same sound."
+  },
+  {
+   "name": "motor vehicle on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a motor vehicle on the road, but no audio event supports it and the video shows only a nest, so it has no timing and may not be present."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions a car horn honking, but no audio event supports it and nothing on screen suggests a vehicle, so it is too thin to decide."
+  },
+  {
+   "name": "mouse squeak",
+   "audioset_labels": [
+    "Mouse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mouse squeak",
+   "reason": "A single 0.16-second event at the clip's end, heard only by BEATs (0.62) while PANNs gives 0.02, and the caption and video show no mouse. The evidence is too inconsistent to believe."
+  }
+ ],
+ "notes": "The video has an edited overlay, but there is no speech or music in the caption, and no speech or music audio events. The only well-supported sound is the on-screen bird chirping. Caption-only vehicle and horn sounds are kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2730,
+  "output_tokens": 1298
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2SsUVNtvWLAgcd9q"
+}

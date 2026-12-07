@@ -1,0 +1,91 @@
+{
+ "clip_id": "NGvamh45l6k_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NGvamh45l6k_000022.events.json",
+  "video": "NGvamh45l6k_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Both taggers weakly and repeatedly hear bird-like sounds (confidences about 0.1 to 0.24), but no birds are visible; only four baby otters are shown. Evidence is too thin to call it off-screen, so it is kept."
+  },
+  {
+   "name": "cricket or insect sounds",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "One brief event at 5.1-5.75 s with low confidence (0.12 to 0.15) and no insects visible on a sandy scene with otters; the evidence is too weak to believe."
+  },
+  {
+   "name": "mouse squeak",
+   "audioset_labels": [
+    "Mouse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "A very brief event with the lowest confidence (0.08) and weak scores from both taggers, with no mice in view."
+  }
+ ],
+ "notes": "All audio events are low confidence (at most 0.24), so the audio is probably mostly noise or faint ambient sound. Nothing is removed. The only visible sound sources are otters, which could make cooing or mewing, but no such sound was detected. Animal events were merged into the bird group because they overlap it in time.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2694,
+  "output_tokens": 1658
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8GTBiDCWahCXufY"
+}

@@ -1,0 +1,74 @@
+{
+ "clip_id": "D30UC-C-lIs_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D30UC-C-lIs_000029.events.json",
+  "video": "D30UC-C-lIs_000029.video_tags.json",
+  "caption": "D30UC-C-lIs_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption describes an engine running followed by a vehicle sound, and PANNs gives Vehicle 0.36 over the clip. The video shows only a small flame in a dark room with no vehicle, so the source is not depicted. The Car and revving events are weak (confidence 0.06 to 0.1) but fall within the same engine sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 7.45,
+     "end": 7.65
+    },
+    {
+     "start": 7.8,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three brief Music events are heard only by BEATs (about 0.54 to 0.62), with PANNs near zero and confidences of 0.27 to 0.31. The caption reports no music, so the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The flame's possible crackling is a visual inference only and is not in the audio events or caption, so it is not listed. The vehicle sound has no visible source and is removed as off-screen, though its tagger confidence is modest.",
+ "remove": [
+  "vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2628,
+  "output_tokens": 1486
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzx5gvoTy32yshHDV"
+}

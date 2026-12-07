@@ -1,0 +1,87 @@
+{
+ "clip_id": "g1DRqWpcyrk_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g1DRqWpcyrk_000079.events.json",
+  "video": "g1DRqWpcyrk_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "mechanical ratchet clicking",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.65
+    },
+    {
+     "start": 6.1,
+     "end": 6.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "Repeated gear and ratchet events are heard from 0 to 5.65 s and again at 6.1 to 6.3 s, with BEATs confidence around 0.6 to 0.8 but PANNs near zero. No ratchet or gear is visible, only boiling jars on a stove, so the sound may be a misread of bubbling. Because the evidence conflicts, it is kept rather than removed."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event with confidence 0.05, PANNs 0.1 and BEATs 0.01, so the audio evidence is too weak. No typewriter is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 6.1 to 10.0 s with confidence 0.52 (PANNs 0.45, BEATs 0.58). The video shows no people (count 0, no speaking on screen), so this is narration or voice-over with no visible speaker."
+  }
+ ],
+ "notes": "The boiling water is visible but has no matching tagger event, so it is not listed. The clicking group is the only ambiguous case; it is kept because removing a real on-screen sound is worse than leaving an off-screen one.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3019,
+  "output_tokens": 1426
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJiNSR5zUw47msVR"
+}

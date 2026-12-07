@@ -1,0 +1,83 @@
+{
+ "clip_id": "L-P2xqZMI8E_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L-P2xqZMI8E_000050.events.json",
+  "video": "L-P2xqZMI8E_000050.video_tags.json",
+  "caption": "L-P2xqZMI8E_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motor or engine sound (boat or vehicle)",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motor engine",
+   "reason": "All four tagger events are low confidence (0.08 to 0.10), with BEATS scores near zero, so the taggers barely support them. The caption mentions a motor running, but nothing visible is a vehicle or boat; the scene is an aquarium with fish."
+  },
+  {
+   "name": "water trickling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water flowing in aquarium",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water trickling",
+   "reason": "Only the caption reports water trickling, with no audio event to give timing. Water is visible in the tank, but the caption's sound may not be present."
+  },
+  {
+   "name": "plastic object being moved",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plastic object movement",
+   "reason": "Only the caption describes a plastic object being moved, with no tagger event and no matching visible object. It may not be present."
+  },
+  {
+   "name": "plastic object being crumpled",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plastic crumpling",
+   "reason": "Only the caption describes a plastic object being crumpled, with no tagger event and no visible source. It may not be present."
+  }
+ ],
+ "notes": "The tagger events are all weak (confidence 0.08 to 0.10, BEATS near zero), so the vehicle and boat cluster is treated as a false detection. The caption-only sounds have no timing and are never removed. No speech or music is reported, and the video shows no people or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2577,
+  "output_tokens": 1399
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxmNRjtXtquhtRoVr"
+}

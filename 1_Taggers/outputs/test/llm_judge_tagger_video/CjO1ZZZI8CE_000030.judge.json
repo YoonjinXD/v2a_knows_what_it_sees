@@ -1,0 +1,112 @@
+{
+ "clip_id": "CjO1ZZZI8CE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CjO1ZZZI8CE_000030.events.json",
+  "video": "CjO1ZZZI8CE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "six people on stage holding microphones, with speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech over most of the clip (confidence 0.55 and 0.53), and the video shows several people speaking on stage. The female-speech event sits inside the main speech span and is merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.85,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard at moderate confidence in two spans (0.31 and 0.49, both taggers agreeing on the longer one), but no musical instrument or music performer is visible. The only visible sources are microphones held by speakers, so the music is likely added in editing or comes from off screen."
+  },
+  {
+   "name": "brief music blips",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.05
+    },
+    {
+     "start": 9.6,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two very short music events are inconsistent between taggers: PANNs scores them at 0.02 and 0.05 while BEATs scores them at 0.53 and 0.6. Their evidence is too weak to trust."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "One brief singing event at confidence 0.1, and the video reports no singing on screen. The speech in this span is already covered by the speech sound, so this is most likely a misclassification."
+  }
+ ],
+ "notes": "Speech is the dominant on-screen sound. The main music span is the only off-screen candidate. Removal is limited to that span, since the brief music events and the singing event are too weak to act on.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2361,
+  "output_tokens": 1493
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDEL3gUyJvJ8K62r"
+}

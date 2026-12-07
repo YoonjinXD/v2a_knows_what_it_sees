@@ -1,0 +1,65 @@
+{
+ "clip_id": "_eLVrgvrVBQ_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_eLVrgvrVBQ_000020.events.json",
+  "video": "_eLVrgvrVBQ_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vacuum cleaner suction",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.35
+    },
+    {
+     "start": 9.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "yellow vacuum cleaner moving its hose on a wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "Both taggers hear a vacuum cleaner across the clip, and the vacuum cleaner is visibly operating in frame, so the source is on screen. The second short event is merged with the first as the same sound."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at 8.95-9.6 s with very low confidence (0.12) and weak scores from both taggers, and no vehicle is visible. The detection is too weak to believe."
+  }
+ ],
+ "notes": "The vacuum cleaner is the only plausible real sound and its source is visible. The brief low-confidence vehicle event is treated as a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2114,
+  "output_tokens": 754
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSQ14iyD5FLEHXmL"
+}

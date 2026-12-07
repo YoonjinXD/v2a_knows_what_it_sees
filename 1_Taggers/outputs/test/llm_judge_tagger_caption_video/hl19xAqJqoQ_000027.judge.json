@@ -1,0 +1,113 @@
+{
+ "clip_id": "hl19xAqJqoQ_000027",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hl19xAqJqoQ_000027.events.json",
+  "video": "hl19xAqJqoQ_000027.video_tags.json",
+  "caption": "hl19xAqJqoQ_000027.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "outdoor open water and sky with wind moving through the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is heard across the whole clip at moderate confidence from both taggers, and the caption also describes wind. The shown outdoor sailing scene is consistent with it as ambient sound of the environment."
+  },
+  {
+   "name": "sailboat and boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "a sailboat gliding across choppy water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A sailboat is clearly visible, and the boat and sailboat taggers agree, though at low confidence (0.12 to 0.19). The caption does not mention a boat, so the boat sound is judged from the tagger scores and the visible source."
+  },
+  {
+   "name": "waves, ocean surf",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "choppy water surface with waves",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf events overlap around 6.7 to 8.65 s at low confidence (about 0.14). The video shows choppy water that could produce waves, so the source is visible."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 8.3,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "none; no road vehicle is shown, only a sailboat on water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Four brief vehicle events are heard at very low confidence (0.12 to 0.17), and the caption describes a vehicle passing on a road. No road vehicle is visible, so the evidence conflicts and the sound is not removed."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The caption's vehicle and road description is not supported by the visible scene, and the vehicle events are weak, so they are left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3004,
+  "output_tokens": 1808
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux18133zZ6rsrVvScb"
+}

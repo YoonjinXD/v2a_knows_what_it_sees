@@ -1,0 +1,83 @@
+{
+ "clip_id": "5-FHy1Q61n8_000081",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5-FHy1Q61n8_000081.events.json",
+  "video": "5-FHy1Q61n8_000081.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Bark",
+    "Howl",
+    "Yip",
+    "Whimper (dog)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "The Dog and Domestic animals events span the whole clip with moderate confidence (0.5 and 0.45), supported by both taggers. The video shows people walking through a forest and no dog or other animal, so the source is not on screen. The individual bark, yip and howl events are weak (about 0.1) but agree with the Dog event."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 5.9,
+     "end": 6.2
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The video shows no one speaking or singing, so any real speech would be off-screen. The speech events are low-confidence (0.16 to 0.34) and inconsistent between taggers, for example 0.03 from PANNs against 0.55 from BEATs at 5.9-6.2s, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Footsteps and rustling leaves are plausible from the walking people in the video but have no matching audio events, so they are not listed. The dog sound is the only clearly tagged event, and it is removed as off-screen.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 3176,
+  "output_tokens": 1711
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmh37WFtPxBhq7d2"
+}

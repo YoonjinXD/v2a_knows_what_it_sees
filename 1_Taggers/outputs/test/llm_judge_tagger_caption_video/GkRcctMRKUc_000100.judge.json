@@ -1,0 +1,117 @@
+{
+ "clip_id": "GkRcctMRKUc_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GkRcctMRKUc_000100.events.json",
+  "video": "GkRcctMRKUc_000100.video_tags.json",
+  "caption": "GkRcctMRKUc_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music over 0-9.1s (confidence 0.74) and the caption confirms instrumental latin fusion with male vocals. No instrument or singer is visible, the person is only handling a metallic object, and the video has edited overlays, so the music is added in editing."
+  },
+  {
+   "name": "maraca shaking",
+   "audioset_labels": [
+    "Maraca",
+    "Rattle (instrument)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 1.6
+    },
+    {
+     "start": 2.35,
+     "end": 2.65
+    },
+    {
+     "start": 2.85,
+     "end": 3.15
+    },
+    {
+     "start": 4.3,
+     "end": 5.3
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca shaking",
+   "reason": "Several short maraca events at about 0.3 confidence, with weak PANNs scores (0.04-0.2) but moderate BEATs scores (0.48-0.65). The caption does not mention it, and no maraca is visible; the only candidate is a handled metallic object, so the evidence is too thin to decide."
+  },
+  {
+   "name": "musical instrument blip",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "One brief event at 0.09 confidence with low scores from both taggers, and the caption does not mention an instrument."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief speech event at 0.23 confidence, with PANNs at 0.11. The caption answers no to speech and no speaker is on screen."
+  }
+ ],
+ "notes": "The caption's male vocal rapping and singing are treated as part of the background music, since no singer is visible. Overlays are present and the person is not shown making music, which supports off-screen music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2904,
+  "output_tokens": 2065
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7EZhoBZunuqo4Jv"
+}

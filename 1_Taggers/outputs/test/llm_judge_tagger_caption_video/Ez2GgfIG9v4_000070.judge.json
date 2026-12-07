@@ -1,0 +1,62 @@
+{
+ "clip_id": "Ez2GgfIG9v4_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ez2GgfIG9v4_000070.events.json",
+  "video": "Ez2GgfIG9v4_000070.video_tags.json",
+  "caption": "Ez2GgfIG9v4_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "snowmobile being ridden through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "The Vehicle tagger event (confidence 0.3, both models agree at low-moderate levels) is supported by the caption's description of a vehicle accelerating and passing, and the video shows a snowmobile moving through the scene."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music event has very low confidence (0.19; PANNs 0.12, BEATs 0.26) and the caption answers no to music and describes only vehicle sounds, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "Only two tagger events, both low confidence. The caption reports no speech or music, and the video shows no speaker or musical instrument. The vehicle sound is kept as on-screen and the brief music detection is treated as false.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2424,
+  "output_tokens": 783
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2wPSyxhdoYNnqoAz"
+}

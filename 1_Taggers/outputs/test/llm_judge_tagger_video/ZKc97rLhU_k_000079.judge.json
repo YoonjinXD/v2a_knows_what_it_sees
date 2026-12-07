@@ -1,0 +1,68 @@
+{
+ "clip_id": "ZKc97rLhU_k_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZKc97rLhU_k_000079.events.json",
+  "video": "ZKc97rLhU_k_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in two spans by both taggers, but the video is a static aerial image of a roller coaster park with no visible instrument, performer, or sound source. It is most likely added in editing."
+  },
+  {
+   "name": "speech or voice-over",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the full clip at moderate confidence from both taggers, but no people are visible and none are speaking on screen. The video has text overlays, so this is likely narration or voice-over."
+  }
+ ],
+ "notes": "Both tagged sounds are moderate-confidence and heard by both taggers, so neither is treated as a false detection. The static image with no visible sound sources supports off-screen verdicts for both.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 635
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iztGjQ3PeEbdkBUa"
+}

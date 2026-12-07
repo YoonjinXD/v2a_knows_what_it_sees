@@ -1,0 +1,87 @@
+{
+ "clip_id": "ZHeCQUEStf8_000219",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZHeCQUEStf8_000219.events.json",
+  "video": "ZHeCQUEStf8_000219.video_tags.json",
+  "caption": "ZHeCQUEStf8_000219.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "small bird interacting with a human hand against autumn foliage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three overlapping bird labels from both taggers, though weak (confidence 0.18 to 0.24), and the audio caption describes repeated bird chirps. The video shows a bird that is moving, so the source is visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "the only visible animal is the bird, which may be the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "The taggers report two animal events, the later one at confidence 0.33 with both models agreeing. The caption does not mention them, and the visible bird could be the source, so the evidence is inconclusive and the sound is kept."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "A single tagger event lasting about 2 seconds at low confidence (0.2; PANNs 0.24, BEATs 0.16). The caption does not mention it and no visible source is clear, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption's speech and music answers are both negative, so no voice-over or background score is listed. The caption is repetitive and only describes bird chirps, which match the tagger bird events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3417,
+  "output_tokens": 1635
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAA5PEP6vWw8Eaic"
+}

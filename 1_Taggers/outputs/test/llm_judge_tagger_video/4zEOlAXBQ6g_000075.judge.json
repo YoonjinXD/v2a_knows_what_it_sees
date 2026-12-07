@@ -1,0 +1,131 @@
+{
+ "clip_id": "4zEOlAXBQ6g_000075",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4zEOlAXBQ6g_000075.events.json",
+  "video": "4zEOlAXBQ6g_000075.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech across the whole clip at moderate confidence (0.63), but the only person on screen is bowling and is not speaking, so the voice is off-screen narration or voice-over."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.7
+    },
+    {
+     "start": 4.1,
+     "end": 5.45
+    },
+    {
+     "start": 7.3,
+     "end": 7.7
+    },
+    {
+     "start": 8.25,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The 4.1-5.45s event is consistent across both taggers (about 0.5), but PANNs scores the other events near zero and BEATs scores them 0.48-0.63, so the evidence conflicts. No instrument or performer is visible, so if real it would be off-screen music."
+  },
+  {
+   "name": "artillery fire, explosion, gunshot",
+   "audioset_labels": [
+    "Artillery fire",
+    "Explosion",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Three overlapping labels all have very low confidence (0.07-0.11) and are weak in both taggers. The bowling scene has no gun or explosion, so this is most likely a false detection, possibly of pins crashing."
+  },
+  {
+   "name": "outside urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A brief event with confidence 0.1 and weak agreement between taggers (0.12 and 0.08). The indoor bowling alley shows no outdoor urban scene."
+  },
+  {
+   "name": "crowd hubbub",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "A very brief event with confidence 0.06 that both taggers hear only weakly (0.11 and 0.02), so it is too weak to believe."
+  }
+ ],
+ "notes": "The bowling ball rolling and pins crashing are plausible on-screen sources but no tagger detected them. The speech verdict rests on the video showing no one speaking. Music is kept uncertain because the taggers disagree and it is not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2526,
+  "output_tokens": 2021
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h91qBsN2URscUq2G"
+}

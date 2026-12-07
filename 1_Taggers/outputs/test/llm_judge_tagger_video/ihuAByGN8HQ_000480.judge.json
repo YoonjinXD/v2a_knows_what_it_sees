@@ -1,0 +1,74 @@
+{
+ "clip_id": "ihuAByGN8HQ_000480",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ihuAByGN8HQ_000480.events.json",
+  "video": "ihuAByGN8HQ_000480.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Psychedelic rock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the full clip at confidence 0.59 by both taggers. The video is a static image of toys with no instrument or performer visible, so the music has no on-screen source. The psychedelic rock label is a weak genre child of the same music and is merged here."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Cymbal",
+    "Percussion",
+    "Rimshot",
+    "Hi-hat",
+    "Drum roll",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-related labels appear from 8.0 to 10.01 s at confidences of about 0.12 to 0.45, with drum kit and drum at the top. No drum kit or instrument is visible in the static toy image, so the drums are not shown. They may be part of the background music, but they are removed with it."
+  }
+ ],
+ "notes": "Static image with an edited overlay and no visible sound sources or people. The music and drum sounds are judged off-screen, and the psychedelic rock label is merged into the music because it is the same sound at very low confidence.",
+ "remove": [
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 2621,
+  "output_tokens": 1122
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHieb4bsZH16a2j1"
+}

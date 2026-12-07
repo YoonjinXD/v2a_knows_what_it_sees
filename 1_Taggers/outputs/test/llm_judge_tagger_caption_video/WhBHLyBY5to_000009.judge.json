@@ -1,0 +1,109 @@
+{
+ "clip_id": "WhBHLyBY5to_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WhBHLyBY5to_000009.events.json",
+  "video": "WhBHLyBY5to_000009.video_tags.json",
+  "caption": "WhBHLyBY5to_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar or horn blast",
+   "audioset_labels": [
+    "Shofar",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "man on stage playing a large wooden instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horn blast",
+   "reason": "Both taggers hear a horn-type sound over 1.9-5.1 s, and the caption describes a loud horn honking. A large wooden instrument is visible in the performer's hands, so the source is plausibly on screen. Tagger confidences are modest, so the match is not certain."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.2
+    },
+    {
+     "start": 2.5,
+     "end": 2.75
+    },
+    {
+     "start": 5.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man singing on stage with a microphone; wooden instrument visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Three Music events are merged, with moderate confidence (0.48 and 0.43) and BEATs favouring them. The caption answers no to music, and the video shows a singer on stage, so the music could be on screen or added in editing. The 2.5-2.75 s event is heard by BEATs only."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with good confidence (0.64) by both taggers, and the caption confirms a man speaking in a foreign language. The caption rules out voice-over, but the video reports no speaking on screen, only singing, so the source cannot be confirmed."
+  },
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both labels are very weak (0.11 and 0.06), with the Car event heard only by PANNs at 0.1 and the Vehicle event only weakly by each tagger. The caption does not mention any vehicle, so the detection is unreliable."
+  }
+ ],
+ "notes": "The caption says there is no music, but taggers and the video (singer with microphone) suggest music. The speech may be sung or the performer's speech, so nothing is removed. The edited overlay flag is noted but does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2833,
+  "output_tokens": 1999
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGrNaUpWKEQktVsf"
+}

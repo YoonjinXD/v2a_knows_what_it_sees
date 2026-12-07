@@ -1,0 +1,82 @@
+{
+ "clip_id": "7S_0fblbIOs_000047",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7S_0fblbIOs_000047.events.json",
+  "video": "7S_0fblbIOs_000047.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "band music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Music of Latin America",
+    "Rock and roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "banjo, guitar, mandolin and washboard being played by a band on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "band music",
+   "reason": "Music is detected across the whole clip with strong agreement from both taggers (confidence 0.76). The video shows a band playing banjo, guitar, mandolin and washboard on stage, so the music has visible sources. The shorter genre and instrument labels overlap with this same music."
+  },
+  {
+   "name": "steelpan",
+   "audioset_labels": [
+    "Steelpan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steelpan",
+   "reason": "A brief event at low confidence (0.15) with weak agreement between the taggers (PANNs 0.24, BEATs 0.07). No steelpan is visible, and the band's instruments do not include one."
+  },
+  {
+   "name": "drum",
+   "audioset_labels": [
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "A very brief event at confidence 0.06 that both taggers hear only weakly. No drum kit is visible."
+  }
+ ],
+ "notes": "The clip is a live band performance with music throughout, and the visible instruments support the music. The weak, brief events are treated as false detections and are not removed. The Musical instrument events are merged into the band music because they overlap with it and the visible instruments explain them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2547,
+  "output_tokens": 1024
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggjCYPtS8Rkc9k7Z"
+}

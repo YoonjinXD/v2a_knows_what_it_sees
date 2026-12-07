@@ -1,0 +1,129 @@
+{
+ "clip_id": "yRBKGI1DjXc_000411",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yRBKGI1DjXc_000411.events.json",
+  "video": "yRBKGI1DjXc_000411.video_tags.json",
+  "caption": "yRBKGI1DjXc_000411.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers hear wind across most of the clip at low confidence (0.08 to 0.12), and the caption names wind as the first sound. The video is a dark, empty static image with no visible outdoor scene or source, so the wind is not shown."
+  },
+  {
+   "name": "boat / sailboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.5,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat and sailboat events have low confidence (0.06 to 0.14), with weak BEATs scores (0.00 to 0.04). The caption does not mention boats, and nothing visible supports them."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief vehicle events have low confidence (0.07 to 0.09) and BEATs scores of 0.04 to 0.05. The caption does not mention vehicles and the scene is empty."
+  },
+  {
+   "name": "ocean",
+   "audioset_labels": [
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "One brief event at 8.0 to 8.3 s with confidence 0.06 and BEATs at 0.01. Too weak to believe, and the caption does not mention it."
+  },
+  {
+   "name": "horse hooves (walking and trotting)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "The caption describes a horse walking and then trotting, but no audio event supports it and it has no timing. The video shows no horse, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "All tagger confidences are low (max 0.14), and the caption mentions only wind and horse sounds. The video is a static, dark, empty image with an overlay, so no sound source is visible. Wind is removed as off-screen; boat, vehicle and ocean are treated as false detections; the caption-only horse sound is kept as uncertain.",
+ "remove": [
+  "wind noise"
+ ],
+ "usage": {
+  "input_tokens": 3067,
+  "output_tokens": 2373
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzFAa91vSRvkrFsFu"
+}

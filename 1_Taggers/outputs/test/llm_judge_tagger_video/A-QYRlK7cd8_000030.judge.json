@@ -1,0 +1,65 @@
+{
+ "clip_id": "A-QYRlK7cd8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A-QYRlK7cd8_000030.events.json",
+  "video": "A-QYRlK7cd8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "two humpback whales swimming underwater",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Both whale events have very low confidence (0.13 and 0.07) and BEATs scores 0.0 on both, so only PANNs weakly hears them. The whales are visible, so even a real call would be on-screen, and the detection is too weak to trust."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "A single brief event at 0.07 confidence, with PANNs 0.11 and BEATs 0.03, is too weak to believe. No splashing is clearly tied to a visible source beyond the swimming whales."
+  }
+ ],
+ "notes": "All audio events are low-confidence and brief. Neither sound is removed. The whales are visible, so any real whale sound would be on-screen anyway. The video is flagged as a static image, which does not change the outcome here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2071,
+  "output_tokens": 905
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjWrjNfdxV1FrrV"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "2dBVv-HHhCc_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2dBVv-HHhCc_000004.events.json",
+  "video": "2dBVv-HHhCc_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip with moderate confidence (0.66, both taggers agree). The video reports that no one on screen is speaking or singing, and the five people shown are watching and walking, so the voice has no visible source."
+  },
+  {
+   "name": "tractor engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.9,
+     "end": 4.9
+    },
+    {
+     "start": 5.35,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "blue tractor spraying water on a dusty road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tractor engine",
+   "reason": "Three short vehicle events are merged into one sound. A blue tractor is visible and spraying throughout the clip, so a vehicle sound has a visible source. PANNs confidence is low, but the visible tractor makes the sound plausible and it is not removed."
+  },
+  {
+   "name": "crowd babble",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd babble",
+   "reason": "Two events with low confidence (0.13 and 0.15) that both taggers only weakly support. The evidence is too thin to believe the sound is there, so it is kept."
+  }
+ ],
+ "notes": "The water spray visible on screen is not among the audio events, so it is not listed. Speech is judged off-screen because no one on screen is speaking, and removal depends on that judgement.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2285,
+  "output_tokens": 1253
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gt8aZS98ie2fVCYN"
+}

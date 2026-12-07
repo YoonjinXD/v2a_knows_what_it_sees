@@ -1,0 +1,117 @@
+{
+ "clip_id": "K3CenN7d30Y_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K3CenN7d30Y_000030.events.json",
+  "video": "K3CenN7d30Y_000030.video_tags.json",
+  "caption": "K3CenN7d30Y_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "rooster walking and standing in the grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Crowing and rooster labels are strong in both taggers (about 0.5 to 0.7) over 0-2.5 s and 3.2-7 s, the caption describes a rooster crowing, and the rooster is visible throughout the clip."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird labels are weak (about 0.1 to 0.2) and only the 7.7-9.6 s events are supported by a second bird label and the caption's chirping mention. No bird is visible, but the rooster could account for the sound."
+  },
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.0,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The caption's free description mentions a woman speaking, but its speech yes/no answer is no. The Speech events are short and inconsistent: PANNs is weak (0.13 and 0.04) while BEATs is moderate (0.47 and 0.52). No people are on screen."
+  },
+  {
+   "name": "tapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "Only the caption mentions a tap, with no matching audio event and no timing. The video shows no tapping source, so it is too thin to decide."
+  }
+ ],
+ "notes": "The rooster is the clear on-screen sound. The bird and speech events are low-confidence or inconsistent, so they are kept as uncertain rather than removed. Caption-only tapping has no timing and is never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3598,
+  "output_tokens": 2170
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaCzuHQZgL2mN6SD"
+}

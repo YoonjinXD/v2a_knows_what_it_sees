@@ -1,0 +1,95 @@
+{
+ "clip_id": "tBUVgCiHFds_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tBUVgCiHFds_000009.events.json",
+  "video": "tBUVgCiHFds_000009.video_tags.json",
+  "caption": "tBUVgCiHFds_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "vacuum cleaner nozzle cleaning the floor and baseboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The caption describes a vacuum cleaner at the start, and the video shows a vacuum cleaner in use. The Vehicle tags are weak (confidence 0.09-0.12), but the visible source explains the sound, so it is kept."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the caption mentions a door opening and closing, with no matching audio event and no door visible in the frames. It has no timing, so it is kept."
+  },
+  {
+   "name": "tools clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "One brief event (0.2 s) with confidence 0.28, where BEATs scores 0.54 but PANNs scores 0.01. The taggers disagree and the caption does not mention it."
+  },
+  {
+   "name": "blender",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "A brief event with confidence 0.08, where PANNs scores 0.13 and BEATs scores 0.02. The caption and video do not support it."
+  }
+ ],
+ "notes": "The vacuum cleaner is visible and its Vehicle tags are merged into it. Nothing is removed. The video has an edited overlay, but it does not change the audio judgments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2567,
+  "output_tokens": 1680
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzNMUWCtUxg595Kng"
+}

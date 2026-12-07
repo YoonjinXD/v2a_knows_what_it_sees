@@ -1,0 +1,74 @@
+{
+ "clip_id": "Cd4YOq17N6w_000062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cd4YOq17N6w_000062.events.json",
+  "video": "Cd4YOq17N6w_000062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing / bird calls",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Fowl",
+    "Bird",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 3.05
+    },
+    {
+     "start": 3.7,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Several bird-related labels overlap from 3.7 to 5.1 s, with BEATs fairly confident (0.64) but PANNs weak (0.18). No chicken, rooster or bird is visible; the only visible source is a ferret being petted, so the sound is probably off-screen but the evidence conflicts."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle, car and boat labels are low-confidence (0.06 to 0.24) and split across two separate windows, with each tagger weak or inconsistent. No vehicle or boat is visible in a close-up of a ferret on grass."
+  }
+ ],
+ "notes": "The clip shows a ferret being petted on grass, with no visible sound source matching the tagged events. Only the rooster cluster is strong enough to consider as a real off-screen sound, and even that is uncertain because PANNs barely detects it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2453,
+  "output_tokens": 1189
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwtEh7F6Ub5B3a6E"
+}

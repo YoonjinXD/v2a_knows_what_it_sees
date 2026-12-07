@@ -1,0 +1,70 @@
+{
+ "clip_id": "8KM-pZ3pz6I_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8KM-pZ3pz6I_000003.events.json",
+  "video": "8KM-pZ3pz6I_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chalk scratching",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "hand writing with chalk on the chalkboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chalk scratching",
+   "reason": "Filing and Rub events cover the writing action, and the video shows a hand writing on a chalkboard, so the scraping sound has a visible source. Confidence is low, but the two taggers agree on the timing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 3.95
+    },
+    {
+     "start": 9.2,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events have very low confidence (0.26 and 0.27) and are heard only by BEATs (PANNs scores near 0). No one is speaking on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The chalk scratching is on screen and kept. The speech detections are weak, single-tagger events and are marked false_detection rather than removed. The video has edited overlays, but no overlay-related sound is tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2248,
+  "output_tokens": 745
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVqoBfP6NXaSyJcu"
+}

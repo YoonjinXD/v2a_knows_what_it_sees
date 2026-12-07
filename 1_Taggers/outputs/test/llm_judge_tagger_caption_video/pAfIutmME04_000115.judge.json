@@ -1,0 +1,110 @@
+{
+ "clip_id": "pAfIutmME04_000115",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pAfIutmME04_000115.events.json",
+  "video": "pAfIutmME04_000115.video_tags.json",
+  "caption": "pAfIutmME04_000115.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Taggers hear music at 0.0-1.45 s (confidence 0.62, both models agree) and the caption says the audio starts with music, but its yes/no music answer is negative. No instrument or musician is visible, so the music is likely added in editing."
+  },
+  {
+   "name": "speech (man and woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0.65-3.2 s and 7.35-9.6 s (confidence 0.34 and 0.28, BEATs stronger), and the caption describes a man and then a woman speaking. The video shows no one speaking on screen, so the voices are off-screen narration."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "audience clapping and cheering in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and crowd events appear at 0.95-2.55 s and 7.35-9.6 s with low to moderate confidence, the caption describes a crowd cheering, and the video shows an audience clapping and cheering."
+  },
+  {
+   "name": "whoop",
+   "audioset_labels": [
+    "Whoop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whoop",
+   "reason": "A single brief event at 0.65-0.95 s with confidence 0.08, and BEATs gives it only 0.05. The caption does not mention it, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The caption's yes/no answer that there is no music conflicts with its own description of music at the start and with the music tagger. The music is kept as off_screen because no instrument or performer is visible, but this is the least certain removal. Speech is judged off_screen because no one is speaking on screen, though its tagger confidence is moderate.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2777,
+  "output_tokens": 1931
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzLsUjxP8MiNoWXgX"
+}

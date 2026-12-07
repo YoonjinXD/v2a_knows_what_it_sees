@@ -1,0 +1,110 @@
+{
+ "clip_id": "wZHWIq1ycCQ_000069",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wZHWIq1ycCQ_000069.events.json",
+  "video": "wZHWIq1ycCQ_000069.video_tags.json",
+  "caption": "wZHWIq1ycCQ_000069.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (funky instrumental with beatbox)",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers at 0-2.1s (conf 0.55) and the caption confirms music, not a background score. The caption names bass, guitar and beatbox, but only a flute is visible, so the source is unclear and it is kept."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "person playing flute (visible at 0-1s)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Brief 0.3s flute event with conf 0.27, heard only by BEATS (PANNs 0.0), and the caption does not mention flute. A flute is visible, but the audio evidence is too weak to confirm it."
+  },
+  {
+   "name": "scratching (DJ-style)",
+   "audioset_labels": [
+    "Scratching (performance technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scratching",
+   "reason": "Low-confidence event (conf 0.13, PANNs 0.21, BEATs 0.05) not mentioned by the caption, and no DJ or turntable is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief 0.3s speech event with conf 0.23 (PANNs 0.12, BEATs 0.34). The caption reports no speech and nobody is speaking on screen."
+  },
+  {
+   "name": "whoosh/swoosh/swish sound effects",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh sound effect",
+   "reason": "Only the caption describes whoosh, swoosh and swish sounds, with no matching audio event and no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The flute is visible, but the music's described bass and guitar are not. The video has edited overlays, so some sounds may be added in editing. Nothing is marked for removal because the evidence is either weak or conflicting.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2676,
+  "output_tokens": 1983
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1JR3RFPg7jTSuFZz"
+}

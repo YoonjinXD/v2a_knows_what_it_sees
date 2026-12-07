@@ -1,0 +1,46 @@
+{
+ "clip_id": "EkNx30baO0I_000111",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EkNx30baO0I_000111.events.json",
+  "video": "EkNx30baO0I_000111.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "A broad 'Speech' event covers the whole clip (confidence 0.62, both taggers agree), and the brief male-speech events fall inside it. The only person on screen is a man playing pool who is not speaking, so the voice has no visible source and is likely narration or off-screen speech."
+  }
+ ],
+ "notes": "The two short 'Male speech, man speaking' events are low-confidence (0.07 and 0.09) and were merged into the main speech sound rather than kept as separate detections. The pool-shot sounds the video describes (cue ball, balls rolling) were not reported by the audio taggers, so they are not listed.",
+ "remove": [
+  "speech voice"
+ ],
+ "usage": {
+  "input_tokens": 2098,
+  "output_tokens": 593
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyLw1DVr8sJxkvPp"
+}

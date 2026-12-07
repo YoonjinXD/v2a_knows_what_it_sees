@@ -1,0 +1,43 @@
+{
+ "clip_id": "R_yxyBvaauw_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "R_yxyBvaauw_000040.events.json",
+  "video": "R_yxyBvaauw_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird sound",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A single brief event of 0.17 s with confidence 0.31, where PANNs scores it at only 0.05 and BEATs at 0.57, so the taggers disagree and the evidence is too weak to believe. No birds are visible; the sky is the only subject, so even if real it would be off-screen."
+  }
+ ],
+ "notes": "Only one audio event was returned. It is too weak and inconsistent to count as a real sound, so it is marked false_detection and kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1943,
+  "output_tokens": 408
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTe5NXhtrU4vKeKL"
+}

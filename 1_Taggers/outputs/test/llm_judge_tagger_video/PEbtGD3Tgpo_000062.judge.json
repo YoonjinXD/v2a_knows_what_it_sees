@@ -1,0 +1,100 @@
+{
+ "clip_id": "PEbtGD3Tgpo_000062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEbtGD3Tgpo_000062.events.json",
+  "video": "PEbtGD3Tgpo_000062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0.0-3.2s with moderate confidence (0.6) from both taggers, but the video is a static image of a phone audio-editing app with no people, speakers, or speaking persons on screen, so the voice has no visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A sustained Music event covers 1.65-10.01s at confidence 0.6, heard by both taggers. No instrument or performer is visible, only a phone screen with an audio editing interface, so the music is most likely added in editing."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2s Music event at 0.15-0.35s is heard only by BEATs (0.53) with PANNs at 0.0, so it is too weak and inconsistent to believe."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A 1.25s Musical instrument event has very low confidence (0.17; PANNs 0.14, BEATs 0.19) and no instrument is visible on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Static image with an edited overlay and no visible people or instruments. Speech and the sustained music are removed as off-screen. The two weak events are kept as false detections, not removed.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2092,
+  "output_tokens": 1311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghyJr5nnJkNNBhdj"
+}

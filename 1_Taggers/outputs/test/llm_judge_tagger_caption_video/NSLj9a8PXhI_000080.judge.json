@@ -1,0 +1,130 @@
+{
+ "clip_id": "NSLj9a8PXhI_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NSLj9a8PXhI_000080.events.json",
+  "video": "NSLj9a8PXhI_000080.video_tags.json",
+  "caption": "NSLj9a8PXhI_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "donkeys standing in a barn, which could make grunts or snorts but are not shown vocalising",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal and dog events are weak (confidence 0.08 to 0.15) and the caption names pig oinking, not donkeys or dogs. The visible donkeys could be the source, but the identity and presence of the sound are unclear, so it is left in place."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events conflict: the 0.0-0.65 s event is heard only by BEATs, and the 5.75-8.0 s event is moderate in both models. The caption answers no to speech, and no people are visible, so the evidence is inconsistent."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2 s event heard only by BEATs (0.66 vs PANNs 0.01). The caption reports no music, so the detection is too weak to trust."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "A brief 0.3 s event heard only by BEATs (0.68 vs PANNs 0.01). The caption does not mention it, so it is too weak to believe."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption says the audio starts with a baby crying, but no audio event supports it and it has no timing. No baby is visible, so it is left in place."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption mentions a man laughing, but no audio event or timing supports it, and no people are visible. It is left in place."
+  }
+ ],
+ "notes": "No sounds are removed. The video shows only donkeys in a barn, and no people are visible. The caption's pig and baby sounds do not match the visible animals, so several sounds stay uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2797,
+  "output_tokens": 2665
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxidptqpy853CWgm7"
+}

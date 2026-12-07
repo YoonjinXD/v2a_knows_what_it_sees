@@ -1,0 +1,47 @@
+{
+ "clip_id": "KqSAGwa49MM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KqSAGwa49MM_000030.events.json",
+  "video": "KqSAGwa49MM_000030.video_tags.json",
+  "caption": "KqSAGwa49MM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "harpsichord music",
+   "audioset_labels": [
+    "Harpsichord",
+    "Music",
+    "Keyboard (musical)",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "elderly man playing the harpsichord",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harpsichord",
+   "reason": "Harpsichord (0.68) and Music (0.58) cover the whole clip, and the keyboard and instrument events are the same sound split across shorter spans. The caption reports a harpsichord and keyboard playing with no background score, and the video shows a harpsichord being played by a seated man, so the source is visible."
+  }
+ ],
+ "notes": "The short low-confidence Musical instrument events (1.9-5.75 s and 7.05-7.35 s) were merged into the harpsichord sound rather than kept as separate detections. No speech is reported. The candle's flickering flame is visible but no matching sound was detected, so it was not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2753,
+  "output_tokens": 785
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAecDQfDSHKkCUP9"
+}

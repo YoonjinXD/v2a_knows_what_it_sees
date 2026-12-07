@@ -1,0 +1,142 @@
+{
+ "clip_id": "5YuUjP3HODY_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5YuUjP3HODY_000110.events.json",
+  "video": "5YuUjP3HODY_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.05
+    },
+    {
+     "start": 6.1,
+     "end": 8.1
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person talking at the drive-thru kiosk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows a person talking at the drive-thru (speaking_on_screen true), and the speech events are strong in both taggers at 0-2.05s and 6.1-8.1s. The later 8.95-10.01s event is weaker in PANNs, but the speech is still attributed to the visible person."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn",
+    "Toot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 7.35,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Horn labels appear in two bursts, with BEATs moderately confident on the air horn, but the taggers conflict (PANNs weak) and no horn being sounded is visible. The car interior suggests a vehicle is nearby, but the source is not confirmed, so the sound is kept."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 6.85
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "car interior (possibly a car engine, not clearly shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle labels have low to moderate confidence (0.17-0.34) and the taggers only partly agree. The car interior is visible, but no engine or driving activity is confirmed, so the sound is not removed."
+  },
+  {
+   "name": "vehicle blip",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A 0.2-second event heard only by BEATs (PANNs 0.0, BEATs 0.54) is too brief and inconsistent to trust."
+  },
+  {
+   "name": "ambient urban noise",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "The urban-environment label is very weak (confidence 0.09-0.14) in all its events, and it is not consistently supported by both taggers."
+  }
+ ],
+ "notes": "Horn and vehicle sounds are low-confidence and only partly agreed by the two taggers, so they are marked uncertain or false_detection and not removed. Speech is the only clearly supported sound, and it is on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2906,
+  "output_tokens": 2557
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gquRMZ7GBuWexHij"
+}

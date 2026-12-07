@@ -1,0 +1,99 @@
+{
+ "clip_id": "kmV2hj-I7Xo_000097",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kmV2hj-I7Xo_000097.events.json",
+  "video": "kmV2hj-I7Xo_000097.video_tags.json",
+  "caption": "kmV2hj-I7Xo_000097.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "violin playing",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "young woman playing violin in front of an audience",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin playing",
+   "reason": "Violin is clearly visible and played on screen; the violin/bowed string events are strong (0.57 and 0.39 confidence) and the caption describes violin playing. The caption says music is present but not a background score, so the music is the performance itself."
+  },
+  {
+   "name": "cello",
+   "audioset_labels": [
+    "Cello"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cello playing",
+   "reason": "Cello tagger confidence is low (0.21) and the caption mentions a cello, but no cello is visible; the sound may be the violin mislabeled, so the evidence conflicts."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano playing",
+   "reason": "Only the caption mentions piano; no audio event supports it and no piano is visible, so it may not be present and is not removed."
+  },
+  {
+   "name": "string section",
+   "audioset_labels": [
+    "String section",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "string orchestra",
+   "reason": "Two brief events (1.9-2.55 s) with very low confidence (0.08 and 0.10) from the taggers, with no caption support, make this too weak to believe."
+  }
+ ],
+ "notes": "Clip is a violin performance with visible violinist; no speech or voice-over, and the music is not a background score. Video has an edited overlay but no evident off-screen source. Cello and piano are only weakly or solely reported, so they are left unremoved.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2877,
+  "output_tokens": 1591
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzih2RmjViRDmvVJo"
+}

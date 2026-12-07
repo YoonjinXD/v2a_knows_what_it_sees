@@ -1,0 +1,64 @@
+{
+ "clip_id": "q1gQRZ3Hi1I_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q1gQRZ3Hi1I_000030.events.json",
+  "video": "q1gQRZ3Hi1I_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "black Audi S6 driving down a suburban street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle agree over 0.65-7.7s, and the video shows an Audi S6 driving for the whole clip. The race car and revving labels are brief and low-confidence but fall inside the same span and fit the visible car, so they are merged into this sound."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "A very brief 0.2s event heard only by BEATs (0.54) while PANNs gives 0.01. The clip shows a street with no storm, so this is likely a false detection and is not removed."
+  }
+ ],
+ "notes": "Engine sound is the only substantial audio event; its tagger confidences are low (about 0.26-0.29), but both taggers agree and the visible car matches it. The video has edited overlays, but no added off-screen sounds are indicated.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2286,
+  "output_tokens": 859
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTrpten5RD3n7pVx"
+}

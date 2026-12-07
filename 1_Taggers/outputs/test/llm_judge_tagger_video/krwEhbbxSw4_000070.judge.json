@@ -1,0 +1,125 @@
+{
+ "clip_id": "krwEhbbxSw4_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "krwEhbbxSw4_000070.events.json",
+  "video": "krwEhbbxSw4_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "water at the cargo ship's dock, described as flowing gently and lapping against the ship and dock",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water waves",
+   "reason": "Both taggers hear a continuous ocean/surf sound over the whole clip, though weakly (confidence 0.14-0.15). The video shows water at the port, so the source is depicted and the sound is not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two short wind events with very low confidence (0.07-0.12) and weak scores from both taggers. The evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.1
+    },
+    {
+     "start": 6.85,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "BEATs scores rain strongly (0.62-0.65) but PANNs scores it near zero (0.01), so the taggers disagree. The events are brief and the video shows no rain."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event with low confidence (0.17), and PANNs scores it only 0.13. No vehicle is visible in the still image of the port."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Only BEATs hears it (0.58 against PANNs 0.03), and the event is brief at the end of the clip. No train is depicted, so the detection is inconsistent and is not removed."
+  }
+ ],
+ "notes": "The video is a static image of a cargo ship at a port. Only the ocean/water sound has a visible source. Every other event is weak, brief, or heard by only one tagger, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2580,
+  "output_tokens": 1685
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3om4ScKK1MvA4FV"
+}

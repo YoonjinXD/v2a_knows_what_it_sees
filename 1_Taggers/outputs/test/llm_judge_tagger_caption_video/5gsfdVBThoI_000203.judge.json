@@ -1,0 +1,129 @@
+{
+ "clip_id": "5gsfdVBThoI_000203",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5gsfdVBThoI_000203.events.json",
+  "video": "5gsfdVBThoI_000203.video_tags.json",
+  "caption": "5gsfdVBThoI_000203.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Bass drum",
+    "Snare drum",
+    "Drum roll",
+    "Rimshot",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drummer's foot pressing the bass drum pedal; drum being hit by a drumstick",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Strong drum tagger events in two regions, and the caption describes sharp impacts. The video shows a drummer's foot on the bass drum pedal and a drum being struck, so the source is visible."
+  },
+  {
+   "name": "instrumental music (bass guitar groove)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Taggers hear music at about 0.5 confidence and the caption reports instrumental music, but it says it is not a background score. The caption names a bass guitar, which is not visible, while only drums are shown, so the source is unclear."
+  },
+  {
+   "name": "brief music at clip start",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2 s event with confidence 0.28 where PANNs scores it at 0.02 and only BEATs hears it weakly. The caption does not mention it."
+  },
+  {
+   "name": "cymbal",
+   "audioset_labels": [
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Two cymbal events with very low confidence (0.07 and 0.12). The caption does not mention cymbals and no cymbal is visible."
+  },
+  {
+   "name": "low rumble and dull thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low thud",
+   "reason": "The caption describes a low rumble and a dull thud with no matching audio event and no timing. These may be the drum hits, so the sound is left undecided."
+  }
+ ],
+ "notes": "Drum hits are visible and on-screen. The music is the main ambiguity: the caption's bass guitar is not shown and the video has edited overlays, so it is left uncertain and not removed. No speech is reported, so no voice-over is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 4194,
+  "output_tokens": 2348
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5wU87kxhHqdnpy8"
+}

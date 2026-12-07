@@ -1,0 +1,86 @@
+{
+ "clip_id": "1garMoYilAY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1garMoYilAY_000030.events.json",
+  "video": "1garMoYilAY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip with high confidence from both taggers (0.74 mean), while the video reports no one speaking or singing on screen and only a baseball player throwing a ball. The speech is therefore likely narration or off-screen people. The short babble events fall inside the same speech span and are merged into it."
+  },
+  {
+   "name": "outside urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Weak scene label with low confidence (0.14) from both taggers, so it is too thin to believe it is present."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "footsteps running",
+   "reason": "Two brief events at about 0.12 confidence, each weak in both taggers. The video shows a player throwing a ball, not running, so the evidence is too weak to keep."
+  }
+ ],
+ "notes": "Speech is the only sound with strong tagger support. It is removed as off-screen because the video shows no speaking person. If the clip actually contains an on-screen speaker that the description missed, this verdict would be wrong. The baseball thunk or whoosh is not detected by the taggers, so no entry is made for it.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2275,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h24wgvZyZbD3EzcU"
+}

@@ -1,0 +1,110 @@
+{
+ "clip_id": "3gCD4JFbxuo_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3gCD4JFbxuo_000090.events.json",
+  "video": "3gCD4JFbxuo_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 7.3
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in a high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter-type events are heard in the first half of the clip and the only visible sound source is a baby in a high chair. The description says the baby is crying, a minor conflict, but the baby is on screen and is the plausible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 4.1
+    },
+    {
+     "start": 6.65,
+     "end": 7.05
+    },
+    {
+     "start": 7.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.15,
+     "end": 8.6
+    },
+    {
+     "start": 8.95,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs hears speech moderately in the 2.2-4.1 s span, but PANNs scores are very low in most spans and nobody on screen is speaking. The clip has an edited overlay, so a voice-over is possible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "One brief event at confidence 0.10, with both taggers weak, which is too weak to believe."
+  }
+ ],
+ "notes": "Laughter events were merged across both taggers' hierarchy labels. Speech is kept as uncertain rather than removed because of conflicting tagger scores and a possible overlay voice-over. Belly laugh and giggle events were folded into the laughter sound as hierarchy duplicates or weak labels.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3006,
+  "output_tokens": 1580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVbNxgb6NXnRcJpk"
+}

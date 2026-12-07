@@ -1,0 +1,63 @@
+{
+ "clip_id": "6xlV_D4yJDc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6xlV_D4yJDc_000030.events.json",
+  "video": "6xlV_D4yJDc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech spans the whole clip at moderate confidence (0.62, both taggers agree). The video reports 13 people in a crowd reacting to smoke but says none are speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Chuckle, chortle",
+    "Snicker",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "people in the crowd reacting to the smoke, possibly laughing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Overlapping laughter-type events are weak (confidence 0.10 to 0.17) but both taggers hear them. A visible crowd reacting to the smoke could plausibly be laughing, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech and laughter are not removed because neither can be confirmed off-screen. The speech verdict depends on whether the crowd is talking, which the video description does not settle.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2210,
+  "output_tokens": 1185
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnBn65eQULBr2Si4"
+}

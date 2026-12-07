@@ -1,0 +1,79 @@
+{
+ "clip_id": "bPTk9xTSWr4_000325",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bPTk9xTSWr4_000325.events.json",
+  "video": "bPTk9xTSWr4_000325.video_tags.json",
+  "caption": "bPTk9xTSWr4_000325.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "people talking",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble",
+    "Chatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "seven soccer players on the field, none seen speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people talking",
+   "reason": "Speech is detected by both taggers over the full clip (PANNs 0.59, BEATs 0.71), and the caption confirms a group talking. The hubbub and chatter events are overlapping duplicates, merged here. The video shows players but none speaking on screen, so the source is ambiguous and the sound is kept."
+  },
+  {
+   "name": "laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes people laughing, but no tagger event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "man shouting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man shouting",
+   "reason": "Only the caption mentions a man shouting, with no audio event or timing. No shouting man is visible in the video description, but the evidence is too thin to decide."
+  },
+  {
+   "name": "basketball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "soccer ball being kicked and passed (the video shows soccer, not basketball)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Only the caption names a basketball bouncing, with no audio event. The video shows a soccer ball, so the caption may be wrong, and the sound is not removed."
+  }
+ ],
+ "notes": "The caption-only sounds (laughing, shouting, basketball bouncing) have no timing and are never removed. Speech is kept as uncertain because the taggers and caption agree but no visible speaker is shown. The soccer ball's thud or bounce is a possible visible source for the ball-bouncing sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2497,
+  "output_tokens": 1762
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxkNUnwC8A7Xw1ugE"
+}

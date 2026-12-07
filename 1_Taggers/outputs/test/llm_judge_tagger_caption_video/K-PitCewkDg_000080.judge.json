@@ -1,0 +1,110 @@
+{
+ "clip_id": "K-PitCewkDg_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K-PitCewkDg_000080.events.json",
+  "video": "K-PitCewkDg_000080.video_tags.json",
+  "caption": "K-PitCewkDg_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cheetah lying on the ground while a person pets it",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Repeated purr events (Purr confidence up to 0.47, with BEATs strongest on several) match the caption's opening purring. The video shows a cheetah being petted, which is a visible source for purring, so it is on screen and not removed."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "A single speech event (confidence 0.31) is supported by the caption's woman speaking. However, the caption's yes/no speech answer is false and the only person on screen is petting the cheetah without speaking, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no audio event and no visible bird. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two brief Dog events with very low confidence (0.08 and 0.18) and weak scores from one tagger each. No dog is visible and the caption does not mention one."
+  }
+ ],
+ "notes": "The petting sounds mentioned in the video description have no matching audio event, so they are not listed separately. The caption's yes/no speech answer conflicts with its free description of a woman speaking, which is why the speech is marked uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3315,
+  "output_tokens": 1913
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxEsG9fFEC82cMyJU"
+}

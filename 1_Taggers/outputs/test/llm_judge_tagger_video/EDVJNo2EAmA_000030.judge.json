@@ -1,0 +1,63 @@
+{
+ "clip_id": "EDVJNo2EAmA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EDVJNo2EAmA_000030.events.json",
+  "video": "EDVJNo2EAmA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the full clip by both taggers (confidence 0.64). The video is a static image showing four people posing with no instrument or performer visible, so the music is not produced by anything on screen and is likely added in editing."
+  },
+  {
+   "name": "punk rock music",
+   "audioset_labels": [
+    "Punk rock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "punk rock music",
+   "reason": "A brief 0.35 s event with very low confidence (0.06; PANNs 0.11, BEATs 0.02). It is a genre label inside the music event and is too weak to believe on its own."
+  }
+ ],
+ "notes": "The Punk rock label is a hierarchy child of the Music event, but it is kept as a separate low-confidence detection because its score is very weak. The clip is a static image with an edited overlay, which supports treating the music as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2012,
+  "output_tokens": 784
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gt8rjmCyRk1qFL3E"
+}

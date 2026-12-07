@@ -1,0 +1,44 @@
+{
+ "clip_id": "UFcUTwPlFAU_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UFcUTwPlFAU_000019.events.json",
+  "video": "UFcUTwPlFAU_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.99
+    }
+   ],
+   "visible_source": "baby being held and comforted on screen, visibly crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers flag crying over the whole clip (hierarchy duplicates, merged), and the video shows a baby visibly crying in the arms of a person. The tagger confidence is modest (0.38), but the visual evidence supports the sound, so it stays."
+  }
+ ],
+ "notes": "Two overlapping tagger events for the same crying sound were merged. Confidence is moderate, but the on-screen source is clear, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2007,
+  "output_tokens": 378
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDWAoFT5TSmpWXdo"
+}

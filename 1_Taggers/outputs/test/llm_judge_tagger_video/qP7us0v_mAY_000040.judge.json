@@ -1,0 +1,119 @@
+{
+ "clip_id": "qP7us0v_mAY_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qP7us0v_mAY_000040.events.json",
+  "video": "qP7us0v_mAY_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.0
+    },
+    {
+     "start": 4.95,
+     "end": 5.2
+    },
+    {
+     "start": 5.45,
+     "end": 6.05
+    },
+    {
+     "start": 7.4,
+     "end": 7.65
+    },
+    {
+     "start": 7.8,
+     "end": 8.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "BEATs hears speech in five short events (conf about 0.26 to 0.37), but PANNs scores are near zero, so the evidence conflicts. The soldier is not speaking on screen, and the edited overlay could mean a voice-over, so it is left uncertain and not removed."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.6
+    },
+    {
+     "start": 5.1,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "soldier running through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "Both taggers hear running (BEATs 0.61 and 0.41), and the soldier is visibly running through the forest for the whole clip."
+  },
+  {
+   "name": "horse hooves",
+   "audioset_labels": [
+    "Clip-clop",
+    "Horse",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Clip-clop, Horse and Animal all have confidence about 0.1 with weak scores from both taggers, and no horse is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "animal call",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal call",
+   "reason": "A single brief Animal event with confidence 0.13, weakly scored by both taggers, and no animal is visible in the forest."
+  }
+ ],
+ "notes": "Speech is the main ambiguity: BEATs hears it repeatedly while PANNs barely does, and the edited overlay leaves voice-over possible. Nothing is marked for removal. The Outside, rural or natural event (2.55-2.9, conf 0.07) was not listed separately and is treated as part of the weak background.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 2154
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1govGxwFikMjkhPX4"
+}

@@ -1,0 +1,71 @@
+{
+ "clip_id": "38F6eeIR-s0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "38F6eeIR-s0_000030.events.json",
+  "video": "38F6eeIR-s0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with moderate confidence (about 0.5) from both taggers, but the video reports zero people on screen and no one speaking, and the visible source is a forklift. The voice is therefore narration or an off-screen speaker."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events with low confidence (0.23 and 0.28), with PANNs scores of only 0.14 and 0.15. The evidence is too weak and inconsistent to confirm that music is present, and no instrument is visible."
+  }
+ ],
+ "notes": "The forklift's beeping and engine noise are listed as possible sounds but have no tagger events, so they are not included. The speech verdict rests on the empty people field and the absence of any visible speaker.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2140,
+  "output_tokens": 717
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkEHkshUfb8SzESY"
+}

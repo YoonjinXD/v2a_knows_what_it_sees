@@ -1,0 +1,61 @@
+{
+ "clip_id": "J3_suqJKrug_000058",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J3_suqJKrug_000058.events.json",
+  "video": "J3_suqJKrug_000058.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft noise",
+   "audioset_labels": [
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "A brief 0.4 s event with confidence 0.29, where PANNs scores it at 0.01 and only BEATs (0.57) hears it. Nothing aircraft-like is visible, and the blender is the only visible source."
+  },
+  {
+   "name": "roar",
+   "audioset_labels": [
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "roar",
+   "reason": "A very brief 0.2 s event heard only by BEATs (0.64) while PANNs scores it 0.0. The audio evidence is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The video shows a blender with mixing action in 0-2 s, which would plausibly produce whirring. The blender sound was not detected by either tagger, so it is not listed. Both tagged events are weak single-model detections and are judged false_detection, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2004,
+  "output_tokens": 563
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmh2QDi73FyK5mvJ"
+}

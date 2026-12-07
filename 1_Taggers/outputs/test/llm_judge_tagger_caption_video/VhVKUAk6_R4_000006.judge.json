@@ -1,0 +1,67 @@
+{
+ "clip_id": "VhVKUAk6_R4_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VhVKUAk6_R4_000006.events.json",
+  "video": "VhVKUAk6_R4_000006.video_tags.json",
+  "caption": "VhVKUAk6_R4_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sheep/goat bleating",
+   "audioset_labels": [
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Animal",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two lambs standing behind a green fence",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Repeated bleat events in three bursts are heard by both taggers at low-moderate confidence (about 0.3-0.4), and the caption describes goat bleating. Two lambs are visible on screen, so the source is shown and the sound is kept."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions a bird chirping, with no matching audio event and no timing. No bird is visible, but the sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The taggers' bleat events all overlap and are merged into one sound. Confidences are low, but both taggers agree across all three bursts, so they are not treated as false detections. The caption's bird chirp has no tagger support and is left uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3158,
+  "output_tokens": 862
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxzWNVQ2LE4pXeELJ"
+}

@@ -1,0 +1,97 @@
+{
+ "clip_id": "C7v-N6WYvA4_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C7v-N6WYvA4_000140.events.json",
+  "video": "C7v-N6WYvA4_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "mallet percussion (marimba/glockenspiel)",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "marimba xylophone",
+   "reason": "Mallet-percussion tones run through the whole clip with moderate confidence (0.45-0.49, BEATs about 0.6). No instrument or performer is visible; the video shows a hand holding a watch and red object over a foggy landscape, so the melodic sound is most likely added music."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in two stretches at low confidence (0.23-0.27), but no instrument or performer is on screen and the scene is a silent landscape, so it is best read as an editing score."
+  },
+  {
+   "name": "chime / wind chime",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    },
+    {
+     "start": 1.3,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chime",
+   "reason": "Chime and wind-chime events are brief and weak (confidence 0.19-0.30, with PANNs at 0.11-0.23), and they overlap the percussion, so they are probably part of the same mallet sound or false detections."
+  }
+ ],
+ "notes": "The percussion and music sounds are both judged off-screen because no instrument or performer is visible and the video shows no sound source for them. The video description also lists possible fog or rustling sounds, but the taggers do not report them, so they are not listed.",
+ "remove": [
+  "marimba xylophone",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2522,
+  "output_tokens": 1578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8GSaBvVwpv7oSB8"
+}

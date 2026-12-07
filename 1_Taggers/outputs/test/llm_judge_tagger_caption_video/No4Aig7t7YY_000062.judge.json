@@ -1,0 +1,75 @@
+{
+ "clip_id": "No4Aig7t7YY_000062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "No4Aig7t7YY_000062.events.json",
+  "video": "No4Aig7t7YY_000062.video_tags.json",
+  "caption": "No4Aig7t7YY_000062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers hear repeated bird calls across several segments and the caption describes birds chirping, though the taggers' confidences are low (about 0.11 to 0.22). The video shows only a tree against the sky with no birds or other animals visible, so the sound source is not on screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind throughout the clip, and the weak Environmental noise events cover the same period, but the confidences are low (about 0.11 to 0.16). The tree with branches and leaves could be the visible source of wind, which makes the verdict ambiguous."
+  }
+ ],
+ "notes": "The Outside, rural or natural events are short, low-confidence duplicates of the bird and wind sounds and were merged into them. Speech and music are absent from both the taggers and the caption, so no entries were added for them.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 3282,
+  "output_tokens": 1674
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy9ggYbCd8KhVjdv9"
+}

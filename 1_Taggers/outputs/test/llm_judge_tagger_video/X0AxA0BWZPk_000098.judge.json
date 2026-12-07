@@ -1,0 +1,105 @@
+{
+ "clip_id": "X0AxA0BWZPk_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X0AxA0BWZPk_000098.events.json",
+  "video": "X0AxA0BWZPk_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing, biting and crunching",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.1,
+     "end": 2.35
+    },
+    {
+     "start": 3.35,
+     "end": 3.6
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "eating crunch",
+   "reason": "The clip is a static logo image with light effects and no person or food on screen. Biting, chewing and crunch events recur across the clip and both taggers hear them at moderate confidence, so the sound is likely present but its source is not depicted."
+  },
+  {
+   "name": "dog barking or animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only PANNs hears these events weakly (confidence 0.06 to 0.17), while BEATs gives near-zero scores. No animal is visible on the static image."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.11 with weak scores from both taggers and no supporting visual evidence."
+  }
+ ],
+ "notes": "The video is a static ASMR logo image with no visible sound sources. Eating sounds are the most consistent events, but their confidences are low, so the off-screen verdict rests on the absence of any depicted source.",
+ "remove": [
+  "eating crunch"
+ ],
+ "usage": {
+  "input_tokens": 2791,
+  "output_tokens": 1578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ii2Awr58rjLpYHyo"
+}

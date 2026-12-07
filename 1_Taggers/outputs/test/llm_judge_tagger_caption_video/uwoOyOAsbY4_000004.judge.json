@@ -1,0 +1,62 @@
+{
+ "clip_id": "uwoOyOAsbY4_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uwoOyOAsbY4_000004.events.json",
+  "video": "uwoOyOAsbY4_000004.video_tags.json",
+  "caption": "uwoOyOAsbY4_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "Brief event at 0.0-0.65 s with very low confidence (0.13; PANNs 0.11, BEATs 0.15). The caption mentions a chirp, but the tagger evidence is too weak to believe it is really there."
+  },
+  {
+   "name": "sine tone",
+   "audioset_labels": [
+    "Sine wave"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "tuning fork being held in the hand, which can ring with a sine-like tone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sine tone",
+   "reason": "Sine wave is reported over most of the clip by the taggers (confidence 0.21) and mentioned in the caption. A tuning fork is held on screen and could produce this tone, so the source is plausibly visible."
+  }
+ ],
+ "notes": "The video has edited overlays, so some sounds may be added in editing, but no off-screen sound is clearly supported. Nothing is removed. The sine tone confidence is low, so its verdict rests on the visible tuning fork.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2422,
+  "output_tokens": 843
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzfy2bdBvn7Rhbrz8"
+}

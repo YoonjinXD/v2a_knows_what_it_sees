@@ -1,0 +1,62 @@
+{
+ "clip_id": "OPXoyT08GvQ_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OPXoyT08GvQ_000017.events.json",
+  "video": "OPXoyT08GvQ_000017.video_tags.json",
+  "caption": "OPXoyT08GvQ_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people in pink shirts on screen, with the video reporting people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip by both taggers (confidence 0.58, BEATs 0.71) and the caption reports a woman speaking. The video shows people who are speaking on screen, so the source is visible."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The tagger event is brief and weak (confidence 0.11, PANNs 0.13, BEATs 0.10). The caption describes child crying twice at times that do not match this single event, and the video shows no child. The evidence conflicts, so it is kept."
+  }
+ ],
+ "notes": "The video has edited overlays, but these do not affect the sound decisions. Only the speech is well supported; the infant cry is weak and its timing conflicts with the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2419,
+  "output_tokens": 912
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwyEtjmBbWkzho2ke"
+}

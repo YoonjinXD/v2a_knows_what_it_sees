@@ -1,0 +1,46 @@
+{
+ "clip_id": "3sQrJVyxju0_000065",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sQrJVyxju0_000065.events.json",
+  "video": "3sQrJVyxju0_000065.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "mandolin and plucked string instrument music",
+   "audioset_labels": [
+    "Mandolin",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a man and a woman playing guitars, and a mandolin, in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "mandolin and guitar playing",
+   "reason": "Mandolin, Music and plucked string labels cover the whole clip with strong BEATs scores (0.84 to 0.86 for Mandolin and Music). The video shows a mandolin and acoustic guitars being played, so the source is visible and should be kept."
+  }
+ ],
+ "notes": "The four tagger labels describe one instrument sound and were merged. The tagger reports singing on screen, but no singing or voice event was detected, so no vocal sound is listed. Panns confidence for the plucked string events is low, but they only add timing detail to the merged instrument sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2280,
+  "output_tokens": 594
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i26XLrj9mAf12zms"
+}

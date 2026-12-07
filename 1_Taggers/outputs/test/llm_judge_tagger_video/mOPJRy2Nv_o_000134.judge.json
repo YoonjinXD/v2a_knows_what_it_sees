@@ -1,0 +1,81 @@
+{
+ "clip_id": "mOPJRy2Nv_o_000134",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mOPJRy2Nv_o_000134.events.json",
+  "video": "mOPJRy2Nv_o_000134.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine / machinery",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "yellow excavator operating on the construction site",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "excavator engine",
+   "reason": "Vehicle is detected across the whole clip at moderate confidence (0.4), and a yellow excavator is visibly operating. The Truck and Car events are weak (about 0.1 to 0.13) but fall under the same vehicle/machine sound, so they are merged here."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech at 0.65 to 2.9 s (confidence 0.42). Five workers are visible, but the video reports that no one is speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "reversing beeps",
+   "audioset_labels": [
+    "Reversing beeps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "reversing beeps",
+   "reason": "A single brief event at 0.06 confidence, with PANNs at 0.11 and BEATs at 0.01, is too weak to believe it is present."
+  }
+ ],
+ "notes": "The vehicle sound is the excavator's engine, which is on screen. Speech is kept as uncertain rather than removed, since the workers are visible and removing real on-screen speech is the costlier error.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2438,
+  "output_tokens": 1419
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJBuFoJ1hj3NC3Nb"
+}

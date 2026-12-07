@@ -1,0 +1,132 @@
+{
+ "clip_id": "00QQLLcny14_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "00QQLLcny14_000083.events.json",
+  "video": "00QQLLcny14_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "electric razor being used to shave a person's head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "The video shows a person shaving another person's head with an electric razor, and both taggers hear a shaver-like sound across the clip (confidence about 0.5 to 0.6)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 5.7,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "two people on screen, with speaking on screen reported by the video description",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video description reports two people with one speaking on screen, and both taggers detect speech over the same intervals (confidence 0.61 to 0.67)."
+  },
+  {
+   "name": "mains hum",
+   "audioset_labels": [
+    "Mains hum",
+    "Hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.0
+    },
+    {
+     "start": 2.85,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mains hum",
+   "reason": "Brief low-confidence events at about 0.3 s each, detected only by BEATs with PANNs at 0.0, so the evidence is too weak to trust."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "A single brief event with confidence 0.08, and both taggers score it weakly, so it is likely a false detection."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.8
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bathroom tiles and mirror visible, which fit an enclosed room",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Both events have very low confidence (about 0.17), so the room-acoustics label is too weak to act on, though the bathroom setting would be consistent with it."
+  }
+ ],
+ "notes": "The shaver and speech are clearly on screen and are kept. The mains hum, toothbrush and room-ambience events are weak, low-confidence detections and are not removed. No sound was judged off-screen, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2580,
+  "output_tokens": 1303
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggjEXXtabiHW2TNE"
+}

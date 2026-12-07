@@ -1,0 +1,85 @@
+{
+ "clip_id": "-Am9MfJ6Z2o_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-Am9MfJ6Z2o_000060.events.json",
+  "video": "-Am9MfJ6Z2o_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "people gathered around a table, seven people, with speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "The Speech event covers the whole clip with confidence 0.62 from both taggers, and the video reports people speaking on screen. The child and female speech events are hierarchy duplicates or weak overlapping events within this span."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Two brief events with low confidence (0.12 and 0.09) and weak scores from both taggers. No children are described as visible, so the evidence is too thin to trust."
+  },
+  {
+   "name": "dishes clattering",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clattering",
+   "reason": "One brief event at confidence 0.08, with PANNs at 0.11 and BEATs at 0.06. Plates are visible, but the audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a group meal with visible speakers and an edited Japanese text overlay. No sound is clearly off-screen. Only the speech is a strong detection, and it is on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2349,
+  "output_tokens": 1280
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnvvt3JmQdbGn35f"
+}

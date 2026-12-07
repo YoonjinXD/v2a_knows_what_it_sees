@@ -1,0 +1,78 @@
+{
+ "clip_id": "rI4Y9pGtO9I_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rI4Y9pGtO9I_000018.events.json",
+  "video": "rI4Y9pGtO9I_000018.video_tags.json",
+  "caption": "rI4Y9pGtO9I_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman whispering and speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a person speaking in the studio, holding a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The taggers agree on speech from 2.15 to 10.0 s, with the strongest confidence in the Speech event (0.5), and the caption describes a woman whispering and speaking. The video shows two people in a studio, one holding a microphone, and the speech is consistent with the visible speakers."
+  },
+  {
+   "name": "brief faint speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 0.65,
+     "end": 0.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two short Speech events with low confidence (0.28 and 0.27) and very low PANNs scores (0.05 and 0.02) are not supported by the caption, which does not mention speech at the start beyond the whispering. These are too weak to be believed."
+  },
+  {
+   "name": "thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud",
+   "reason": "The caption mentions a thud between the whispering and the speaking, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The speech from 2.15 to 10.0 s is well established and on screen. Brief early speech events are likely false detections. The caption's thud has no tagger support and is left uncertain. No off-screen sounds were found, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2659,
+  "output_tokens": 1232
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz3m8jncRY6gTh7wX"
+}

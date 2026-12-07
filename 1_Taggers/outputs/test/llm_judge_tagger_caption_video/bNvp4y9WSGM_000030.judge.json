@@ -1,0 +1,86 @@
+{
+ "clip_id": "bNvp4y9WSGM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bNvp4y9WSGM_000030.events.json",
+  "video": "bNvp4y9WSGM_000030.video_tags.json",
+  "caption": "bNvp4y9WSGM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violinist performing live on stage in front of an audience",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin music",
+   "reason": "The Music tagger fires across the whole clip at 0.71 confidence, and the caption confirms instrumental music that is not background score. The video shows a violinist performing live, so the music has a visible source."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "violin being played by the violinist on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Three overlapping tagger events (Violin, fiddle at 0.28 and two Musical instrument events at about 0.22) are weak individually but consistent in both taggers. The caption describes a violin melody and the video shows a violin, so the sound is on screen."
+  },
+  {
+   "name": "electric guitar",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Only the caption mentions a guitar playing chords, with no audio event and no visible guitar in the video. Its presence and timing are unconfirmed, so it is left in place."
+  },
+  {
+   "name": "drum set",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum set",
+   "reason": "Only the caption mentions a drum set playing a beat, with no audio event and no visible drums in the video. Its presence and timing are unconfirmed, so it is left in place."
+  }
+ ],
+ "notes": "The video shows an audience clapping and cheering, but no audio event or caption reports crowd sound, so no audience sound is listed. Speech is absent per the caption and no speaking or singing is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2615,
+  "output_tokens": 1404
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKpnLbZznVsomRUj"
+}

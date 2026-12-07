@@ -1,0 +1,101 @@
+{
+ "clip_id": "9ge5GwYO-pU_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ge5GwYO-pU_000016.events.json",
+  "video": "9ge5GwYO-pU_000016.video_tags.json",
+  "caption": "9ge5GwYO-pU_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger fires across the whole clip (0.68 mean, both models agree) and the caption confirms music with no speech. No instrument or performer is visible; the person is only jumping rope and the video has an edited overlay, so the music is most likely added in editing."
+  },
+  {
+   "name": "rope tapping",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 7.35
+    },
+    {
+     "start": 7.55,
+     "end": 9.1
+    },
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "person jumping rope on a wooden floor, feet and rope striking the ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "Three short Tap events are heard, mostly by BEATs (PANNs near zero), and the caption also mentions a tap sound. The visible jump-rope action on a wooden floor plausibly produces these taps, so the source is on screen."
+  },
+  {
+   "name": "flamenco",
+   "audioset_labels": [
+    "Flamenco"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flamenco",
+   "reason": "A single 0.2-second event at low confidence (0.27), heard only by BEATs (0.54) with PANNs at 0.0. The caption does not mention flamenco as a separate sound, so the detection is too weak to trust."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Only the caption mentions a choir singing, with no matching audio event and no timing. The video shows no singers or instruments, so the claim cannot be confirmed and is not removed."
+  }
+ ],
+ "notes": "The caption's music description (electronic beats with flamenco guitar) is not visible in the frames, which show only a person jumping rope with an edited overlay and countdown timer. The caption-only choir claim is left as uncertain because no tagger supports it.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2641,
+  "output_tokens": 1750
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzwqQ8w3VVTrw8s5U"
+}

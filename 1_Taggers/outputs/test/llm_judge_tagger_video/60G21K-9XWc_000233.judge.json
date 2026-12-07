@@ -1,0 +1,81 @@
+{
+ "clip_id": "60G21K-9XWc_000233",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "60G21K-9XWc_000233.events.json",
+  "video": "60G21K-9XWc_000233.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans 0.0-5.75s with moderate confidence (0.44; BEATs 0.58, PANNs 0.3). The video reports no one speaking or singing on screen, and the scene is a street with cars and no visible speaker, so the voice is likely narration or off-screen dialogue."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief vehicle event at 0.95-1.6s has very low confidence (0.09; PANNs 0.13, BEATs 0.06) and is heard weakly by both taggers. Cars are visible, but the audio evidence is too thin to confirm the sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A 0.4s music event at 2.9-3.3s has inconsistent taggers (BEATs 0.47, PANNs 0.10) and confidence 0.29. No musical instrument or performer is visible, but the event is too brief and weak to trust."
+  }
+ ],
+ "notes": "The clip appears to be a video-game style scene with edited overlays. Only the speech event has enough evidence to act on, and it is removed as off-screen narration or dialogue. The vehicle and music events are weak and are kept, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2074,
+  "output_tokens": 1044
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gx71SjZfcuNyVJs3"
+}

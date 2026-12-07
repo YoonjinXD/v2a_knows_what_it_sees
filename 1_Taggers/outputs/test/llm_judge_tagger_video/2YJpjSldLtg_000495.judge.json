@@ -1,0 +1,142 @@
+{
+ "clip_id": "2YJpjSldLtg_000495",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2YJpjSldLtg_000495.events.json",
+  "video": "2YJpjSldLtg_000495.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged over 0-4.8 s at 0.59 confidence and again at 6.05-7.35 s, but the only visible source is a snowmobile and no instrument or performer is shown. The video has an edited overlay, which suggests added score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0.95-2.9 s, 6.4-7.05 s and 8.3-10.01 s, with the strongest event at 0.40 confidence (PANNs 0.43). The description says the single person is not speaking on screen, so this is likely narration or voice-over."
+  },
+  {
+   "name": "snowmobile engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "green snowmobile moving across snowy terrain",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "Vehicle and car labels appear across the clip at up to 0.29 confidence, and a snowmobile is visibly moving through the scene, which matches the engine roar in the description. The 0.95-1.6 s event is weak but is kept as on-screen rather than removed."
+  },
+  {
+   "name": "singing or yelling",
+   "audioset_labels": [
+    "Singing",
+    "Yell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing is 0.10 and Yell is 0.07 confidence, and BEATs scores Singing at 0.01 and Yell at 0.01. Only the PANNs tagger hears them weakly, and nobody is singing on screen."
+  },
+  {
+   "name": "large room reverb",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "large room reverb",
+   "reason": "A single brief event at 0.05 confidence, with BEATs at 0.01, is too weak to trust. The scene is an outdoor snowy landscape, so an indoor hall label is inconsistent."
+  }
+ ],
+ "notes": "The clip is a snowmobile ride with edited overlays. Music and speech are likely added in editing and are removed. The snowmobile engine is visible and kept. Weak singing and room events are marked as false detections and not removed.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2755,
+  "output_tokens": 2073
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkhTBTxJnJRSPBjE"
+}

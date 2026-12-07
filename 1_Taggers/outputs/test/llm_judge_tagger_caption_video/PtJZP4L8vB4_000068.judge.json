@@ -1,0 +1,80 @@
+{
+ "clip_id": "PtJZP4L8vB4_000068",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PtJZP4L8vB4_000068.events.json",
+  "video": "PtJZP4L8vB4_000068.video_tags.json",
+  "caption": "PtJZP4L8vB4_000068.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bell ringing",
+   "audioset_labels": [
+    "Bicycle bell",
+    "Bell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bell ringing",
+   "reason": "Bicycle bell (conf 0.3, both taggers) and a weak Bell event overlap in time and are merged into one sound. The caption describes a bell ringing, but the video shows only a digital clock interface and a circuit board, with no bicycle or bell in view. The clip is a static image, so a sound whose source is not depicted is off-screen."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "Only the caption mentions a ticking sound, with no audio event and no timing, so it may not be present. It is not removed."
+  },
+  {
+   "name": "brief tone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electronic tone",
+   "reason": "Only the caption mentions a brief tone, with no audio event and no timing, so it may not be present. It is not removed."
+  },
+  {
+   "name": "sound effect",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sound effect",
+   "reason": "Only the caption mentions a generic sound effect, with no audio event and no timing, so it is too vague to judge. It is not removed."
+  }
+ ],
+ "notes": "The video has edited overlays and is a static image. No speech or music is reported by the caption or the taggers. The bell is the only sound with tagger support, and its confidence is moderate-low. The caption-only sounds are listed as uncertain and are never removed.",
+ "remove": [
+  "bell ringing"
+ ],
+ "usage": {
+  "input_tokens": 2372,
+  "output_tokens": 1392
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxt4WTiTUUUq3FeMi"
+}

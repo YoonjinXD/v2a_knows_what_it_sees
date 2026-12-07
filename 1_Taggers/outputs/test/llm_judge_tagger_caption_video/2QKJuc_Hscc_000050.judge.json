@@ -1,0 +1,126 @@
+{
+ "clip_id": "2QKJuc_Hscc_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2QKJuc_Hscc_000050.events.json",
+  "video": "2QKJuc_Hscc_000050.video_tags.json",
+  "caption": "2QKJuc_Hscc_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and growling",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Growling",
+    "Bark"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small black dog standing on the bed",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog, Animal and Growling events at 8.3-10.01s (Dog conf about 0.49, both taggers) are confirmed by the caption's dog growling and barking, and a dog is visible on screen."
+  },
+  {
+   "name": "snoring or animal vocalization (low confidence)",
+   "audioset_labels": [
+    "Snoring",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Snoring, Animal and Domestic animals events are all weak (confidence 0.10-0.15) and the caption does not mention snoring; the dog is only visible, not clearly making these sounds."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [
+    "Zipper (clothing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Brief event at 6.45-6.85s heard only by BEATs (0.68) with PANNs at 0.01, and the caption does not mention it."
+  },
+  {
+   "name": "human speech (brief)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.65,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human speech",
+   "reason": "Only BEATs hears Speech (0.6, PANNs 0.02); the caption's yes/no answer says no speech but its description mentions a human voice, and no people are on screen."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Only the caption mentions a motor vehicle at the start of the clip; no audio event supports it and no vehicle is visible, so it is not removed."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "Only the caption mentions mechanisms with no matching audio event and no visible machine; it has no timing and is not removed."
+  }
+ ],
+ "notes": "The video is a static image of a dog, so the clear dog barking is on screen. Most other tagger events are weak or single-model detections. Caption-only sounds have no timing and are never removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2930,
+  "output_tokens": 1932
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwtXxj2yJf6D5t2Vo"
+}

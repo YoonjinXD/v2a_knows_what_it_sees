@@ -1,0 +1,49 @@
+{
+ "clip_id": "q221aOp6MDo_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q221aOp6MDo_000022.events.json",
+  "video": "q221aOp6MDo_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "VTech phone on the desk, which could produce a ringing sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Two ringing bursts are tagged by both models, but all confidences are low (0.21 to 0.30), and the static image shows a phone that could ring without confirming that it does. Because the evidence is thin and the source is plausibly visible, it is left in place."
+  }
+ ],
+ "notes": "Six tagger events merged into one telephone-ringing sound across two bursts. The static image has no sound sources or people, so the decision rests on the visible phone and the weak tagger scores.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2218,
+  "output_tokens": 742
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrvam568c6LZKGog"
+}

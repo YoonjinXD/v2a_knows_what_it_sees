@@ -1,0 +1,68 @@
+{
+ "clip_id": "Zjld_hYWTJ8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Zjld_hYWTJ8_000030.events.json",
+  "video": "Zjld_hYWTJ8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "group vocal singing (a cappella/choir)",
+   "audioset_labels": [
+    "A capella",
+    "Choir",
+    "Singing",
+    "Vocal music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of people standing together, one holding a microphone; no clear singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "group singing",
+   "reason": "The vocal cluster spans the whole clip, and the video shows a group that could be singing, but singing_on_screen is false and the people are only described as standing and one speaking, so the evidence conflicts."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music moderately (0.66 and 0.54) but PANNs is weak (0.13 and 0.15), and no instrument is visible, so it may be the vocal group rather than added music."
+  }
+ ],
+ "notes": "The vocal and music events may overlap with the same a cappella performance. No instruments are visible, and the microphone may be a source of speech, which the taggers do not report separately. Nothing is removed because the evidence is ambiguous.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2362,
+  "output_tokens": 1084
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGyL2sYXsVrgFQPt"
+}

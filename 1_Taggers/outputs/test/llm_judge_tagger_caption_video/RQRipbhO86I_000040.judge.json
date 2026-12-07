@@ -1,0 +1,66 @@
+{
+ "clip_id": "RQRipbhO86I_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RQRipbhO86I_000040.events.json",
+  "video": "RQRipbhO86I_000040.video_tags.json",
+  "caption": "RQRipbhO86I_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "people talking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "group of people in view on the field, but the video model reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people talking",
+   "reason": "Speech is strongly detected (confidence 0.61, BEATs 0.73, PANNs 0.48) and the caption reports people talking and a child speaking. A group is visible, which could be the source, but the video model says nobody is speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "ball bouncing",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.15,
+     "end": 6.45
+    },
+    {
+     "start": 7.7,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "volleyball players on the field who could be handling a ball; a bouncing ball is listed as a possible sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Two brief events (confidence about 0.3) are heard by BEATs (0.58, 0.53) but barely by PANNs (0.05, 0.08). The caption also mentions a basketball bouncing, but the scene is volleyball, so the label is inconsistent and the evidence is thin."
+  }
+ ],
+ "notes": "The caption's child speaking is folded into the speech sound above, since the tagger's speech span covers the whole clip. No music is reported by either source, so no music sound is listed. Nothing is removed because the only candidates are on-screen-possible or uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2494,
+  "output_tokens": 1333
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5SaKwrLbNiDSq86"
+}

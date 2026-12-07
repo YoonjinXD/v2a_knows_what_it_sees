@@ -1,0 +1,82 @@
+{
+ "clip_id": "ij85kbIJzBE_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ij85kbIJzBE_000120.events.json",
+  "video": "ij85kbIJzBE_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip, but the video shows only a virtual bowling game with no instrument or performer visible, so the music is likely an added score. Tagger confidence is moderate (0.48, BEATs 0.68, PANNs 0.29)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports zero people and no one speaking on screen, so the speech is likely narration or voice-over. Tagger confidence is moderate (0.49)."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "A single brief event with very low confidence (0.09; PANNs 0.14, BEATs 0.05) and no visible crowd, so it is too weak to believe."
+  }
+ ],
+ "notes": "Music and speech are removed as off-screen; the video has an edited overlay and no visible people or instruments. The crowd event is weak and kept as a false detection.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2080,
+  "output_tokens": 909
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iimUyhZ8qHzYrmcN"
+}

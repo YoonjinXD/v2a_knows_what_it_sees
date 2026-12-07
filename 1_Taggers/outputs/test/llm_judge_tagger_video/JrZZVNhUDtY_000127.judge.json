@@ -1,0 +1,67 @@
+{
+ "clip_id": "JrZZVNhUDtY_000127",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JrZZVNhUDtY_000127.events.json",
+  "video": "JrZZVNhUDtY_000127.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snowmobile engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "snowmobile moving downhill through the snowy forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "Vehicle and car events with revving labels cover the clip, and the only visible vehicle is the snowmobile, which matches the engine sound. Tagger confidences are low (mostly 0.1 to 0.3), but the source is visible, so the sound is kept."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "A single brief event at confidence 0.09, with both taggers weak (0.11 and 0.07). No boat is visible, and the snowmobile scene does not support it."
+  }
+ ],
+ "notes": "Most events are low-confidence (mostly 0.1 to 0.3) and overlap heavily, so they were merged into one engine sound. The snowmobile is the only visible source. No people speak on screen and no music or narration was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2402,
+  "output_tokens": 970
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkCbTioT8W26CM38"
+}

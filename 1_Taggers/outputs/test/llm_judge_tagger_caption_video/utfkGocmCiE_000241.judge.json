@@ -1,0 +1,93 @@
+{
+ "clip_id": "utfkGocmCiE_000241",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "utfkGocmCiE_000241.events.json",
+  "video": "utfkGocmCiE_000241.video_tags.json",
+  "caption": "utfkGocmCiE_000241.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "music",
+   "reason": "Music is heard across the whole clip, and the caption describes a pop rock band with electric guitar, keyboard, bass and drums. The video shows an audience and a stage with microphones but no visible instrument and no performer singing or playing, so the music's source is not on screen. Edited overlays are flagged, so the music may be added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event at 0.21 confidence, weak for both PANNs (0.10) and BEATs (0.32). The caption reports no speech and no voice-over, and no one is speaking on screen."
+  },
+  {
+   "name": "singing voice",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "The caption describes a man singing followed by a woman singing, which supports the tagger's Singing event at 6.1-7.35s. The tagger confidence is low (0.18), and the video reports no one singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "crowd cheering and applause",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "audience clapping and cheering",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption mentions the sound of a crowd at the start, and the video shows an audience clapping and cheering. No audio event supports it and there is no timing, so it is kept as uncertain."
+  }
+ ],
+ "notes": "The clip is a theatre or talent-show performance. The music is the main sound and has no visible source, while the audience sounds are visible. The speech event is a false detection. Singing is ambiguous because the caption supports it but the tagger confidence is low.",
+ "remove": [
+  "music"
+ ],
+ "usage": {
+  "input_tokens": 2539,
+  "output_tokens": 1986
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzBSgQBTWGLST2szB"
+}

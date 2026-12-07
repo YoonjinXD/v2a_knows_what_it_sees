@@ -1,0 +1,119 @@
+{
+ "clip_id": "kyWb3ON16R0_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kyWb3ON16R0_000000.events.json",
+  "video": "kyWb3ON16R0_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "thunder and rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Rain, Thunder and Thunderstorm are heard together over 0-2.25s, but confidences are low (0.34-0.43). The frames show a burning house, forest and smoke, with no storm or rain source visible, so the evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "raindrops on surface",
+   "audioset_labels": [
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain on surface",
+   "reason": "Both labels are very weak (confidence 0.14 and 0.09) and overlap the thunder/rain cluster, so they are likely not a real separate sound."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers agree on a long, steady Vehicle event (confidence about 0.24), but the low confidence is thin and no vehicle is shown in the description (fire, house, forest, smoke). Not removed."
+  },
+  {
+   "name": "train or subway",
+   "audioset_labels": [
+    "Train",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A very brief event (about 0.65s) with very low confidence (0.09 and 0.06) and no train or subway visible."
+  },
+  {
+   "name": "high frequency engine hum",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "engine",
+   "reason": "A single weak event (confidence 0.13) that does not match anything visible; it is likely a false detection."
+  }
+ ],
+ "notes": "Most detections are weak (confidence below 0.45). The only visible sound source is fire, which the taggers did not report. Nothing was marked for removal because the off-screen candidates (thunder and rain, vehicle) rest on thin evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2454,
+  "output_tokens": 2219
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkE5BX2HoT86RY4j"
+}

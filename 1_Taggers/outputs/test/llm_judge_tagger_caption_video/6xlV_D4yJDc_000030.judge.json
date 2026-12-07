@@ -1,0 +1,64 @@
+{
+ "clip_id": "6xlV_D4yJDc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6xlV_D4yJDc_000030.events.json",
+  "video": "6xlV_D4yJDc_000030.video_tags.json",
+  "caption": "6xlV_D4yJDc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people speaking",
+   "reason": "Speech is strongly tagged (0.62) and the caption reports a woman, a man and a child speaking, so it is real. The video shows about 13 people but reports none speaking on screen, so the source cannot be confirmed as visible or off-screen."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Chuckle, chortle",
+    "Snicker",
+    "Laughter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "group of people reacting to the smoke near the pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The tagger laughter events are weak (confidences 0.10 to 0.17) but overlap in time and the caption also describes a group of people laughing. A visible crowd is reacting to the smoke, so a visible source is plausible."
+  }
+ ],
+ "notes": "The speech is the main ambiguity: it is clearly present, but the video model reports no one speaking on screen, so it is left as uncertain and not removed. The laughter tags are low confidence but consistent with the caption and the visible group.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 1114
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwysqjQNFC7pc2o4Qh"
+}

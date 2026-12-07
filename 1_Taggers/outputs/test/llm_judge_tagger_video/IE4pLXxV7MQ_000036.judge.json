@@ -1,0 +1,122 @@
+{
+ "clip_id": "IE4pLXxV7MQ_000036",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IE4pLXxV7MQ_000036.events.json",
+  "video": "IE4pLXxV7MQ_000036.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "cow standing in the frame",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "A brief 0.3 s event heard only by BEATS (0.55-0.57) with PANNs at 0.0, so the evidence is too weak to confirm. A cow is visible, so the sound would be on-screen if real, but it is not removed either way."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "start": 7.35,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at the end (7.35-10.02 s, confidence 0.47, both taggers) and weakly at the start. The video shows no people speaking or singing, only a cow, stone walls and grass, so the voice is narration or off-screen."
+  },
+  {
+   "name": "wild animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "cow only (no big cat visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Low-confidence roar and wild-animal labels (0.12-0.32) conflict with the visible cow, which cannot make a lion-like roar. The evidence is too thin to decide, so the sound is kept."
+  },
+  {
+   "name": "dog howl and bark",
+   "audioset_labels": [
+    "Dog",
+    "Howl",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Whimper (dog)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.45,
+     "end": 5.75
+    },
+    {
+     "start": 6.35,
+     "end": 6.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog howling",
+   "reason": "Dog-related labels at 3.45-5.75 s (PANNs 0.4 for Dog) and a brief dog event at 6.35-6.55 s. No dog is visible; the only animal on screen is a cow, so the dog sound is off-screen."
+  }
+ ],
+ "notes": "The cow is the only visible sound source and it is silent in the tags, apart from one weak moo. Speech and dog sounds have no visible source and are removed. The wild-animal roar is kept as uncertain because its labels conflict with the cow on screen.",
+ "remove": [
+  "man speaking",
+  "dog howling"
+ ],
+ "usage": {
+  "input_tokens": 3176,
+  "output_tokens": 2168
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmh44GzUkEjrCNzZ"
+}

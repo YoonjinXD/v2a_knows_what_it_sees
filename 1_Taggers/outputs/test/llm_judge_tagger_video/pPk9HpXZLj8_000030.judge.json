@@ -1,0 +1,70 @@
+{
+ "clip_id": "pPk9HpXZLj8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pPk9HpXZLj8_000030.events.json",
+  "video": "pPk9HpXZLj8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "The noise covers the whole clip and PANNs scores it moderately (0.26) but BEATs only weakly (0.07), so the evidence conflicts. The static image shows sound-wave patterns, which could be read as its source, so it is not clearly off-screen."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 4.8,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Brief ocean and surf events have very low confidence (0.05 to 0.08) and BEATs scores them 0.0 throughout, so only PANNs weakly hears them. No water or beach is visible; the frames show only a static sound-wave graphic with a text overlay."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay and no visible sound source. The ocean and surf events are weak and inconsistent, so they are treated as false detections. Nothing is removed because the only candidate for removal is not clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2278,
+  "output_tokens": 1071
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzpzSCryh29PRBDi"
+}

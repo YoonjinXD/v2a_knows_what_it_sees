@@ -1,0 +1,121 @@
+{
+ "clip_id": "Idf-WCbVe_U_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Idf-WCbVe_U_000011.events.json",
+  "video": "Idf-WCbVe_U_000011.video_tags.json",
+  "caption": "Idf-WCbVe_U_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people speaking on screen (4 people, video reports people speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly tagged (0.67 and 0.70 confidence) and the caption reports a man then a woman speaking. The caption says it is not a voice-over, and the video shows people speaking on screen. The narration and male-speech events in 7.7-8.95s are overlapping duplicates with weaker confidence, so they are merged here."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0.56 confidence (BEATs 0.77, PANNs 0.35) and the caption describes instrumental keyboard, bass and acoustic guitar, though it says not a background score. No musical instrument or performer playing is visible; the video only shows a stage setup and people interacting, so the music has no visible source."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "audience visible in frame",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption says a crowd cheers at the end, but there is no audio event for it and no timing. An audience is visible, so the source may be on screen, and it is kept because the evidence is thin."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "Both events have very low confidence (0.10, with BEATs at 0.06 and 0.04). The caption does not mention it and no basketball is visible, so the detection is not believed."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "One brief event at 0.09 confidence, with PANNs at 0.14 and BEATs at 0.03. The caption does not mention it and it overlaps the weak basketball-bounce event, so it is too weak to believe."
+  }
+ ],
+ "notes": "The clip is a festive stage scene with an NBC logo overlay. Speech is clearly on screen. The music is the only sound removed, because no instrument or performer is visible; this is the most judgement-dependent call, given the stage setup. The crowd sound comes from the caption alone and has no timing, so it is never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2861,
+  "output_tokens": 2466
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxq61sdwPAVaJr6Rh"
+}

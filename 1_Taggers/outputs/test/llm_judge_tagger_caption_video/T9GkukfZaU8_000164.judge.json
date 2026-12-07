@@ -1,0 +1,81 @@
+{
+ "clip_id": "T9GkukfZaU8_000164",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T9GkukfZaU8_000164.events.json",
+  "video": "T9GkukfZaU8_000164.video_tags.json",
+  "caption": "T9GkukfZaU8_000164.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Eruption",
+    "Explosion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "explosion",
+   "reason": "Eruption and Explosion events overlap at 0.3-1.3 s and are weak (confidence 0.13-0.18), but the caption describes a loud explosion at the start. The video shows a character on a snowy cliff with game HUD overlays and no explosion source, so the sound is judged off-screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two Vehicle events are detected (confidence 0.14-0.18, PANNs stronger than BEATs), and the caption describes a vehicle driving away at the end. No vehicle is visible in the video description, so the sound is judged off-screen."
+  },
+  {
+   "name": "gunshots",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The caption mentions rapid gunshots, but no audio event supports them and they have no timing. They may not be present, so they are kept."
+  }
+ ],
+ "notes": "Water flowing is visible on screen, but no audio event or caption supports water sound, so it is not listed. The clip has edited game overlays (map, health bar, ammo count), which suggests a video game capture. Audio event confidences are all low, so the verdicts rest mainly on caption agreement.",
+ "remove": [
+  "explosion",
+  "vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2625,
+  "output_tokens": 1923
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgevCYmFaKYhw4Gj"
+}

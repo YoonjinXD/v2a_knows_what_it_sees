@@ -1,0 +1,108 @@
+{
+ "clip_id": "fn41SZiLTUQ_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fn41SZiLTUQ_000083.events.json",
+  "video": "fn41SZiLTUQ_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "Three Speech events at moderate confidence (about 0.43 to 0.46) agreed by both taggers. The video shows only a close-up of an engine with no people, so the speech is narration or voice-over, not a visible source."
+  },
+  {
+   "name": "engine or vehicle mechanical sound",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "car engine with mechanical components",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Power windows events overlap at 7.35 to 8.0 s, but both are weak (confidence 0.14 to 0.18). A car engine is visible, so the source could be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event at very low confidence (0.12), with both taggers weak, and no animal is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event at confidence 0.09, with BEATs scoring 0.01, so the audio evidence is too weak to believe. No instrument or performer is visible."
+  }
+ ],
+ "notes": "The speech is the only confident sound and is removed as off-screen because no person is visible. The engine is visible, but the low-confidence vehicle and power-window events are left uncertain and not removed.",
+ "remove": [
+  "speech voice"
+ ],
+ "usage": {
+  "input_tokens": 2307,
+  "output_tokens": 1427
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPiDacByQymdXK6"
+}

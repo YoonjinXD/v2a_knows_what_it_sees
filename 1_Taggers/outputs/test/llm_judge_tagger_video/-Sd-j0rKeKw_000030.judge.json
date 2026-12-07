@@ -1,0 +1,74 @@
+{
+ "clip_id": "-Sd-j0rKeKw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-Sd-j0rKeKw_000030.events.json",
+  "video": "-Sd-j0rKeKw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.8
+    },
+    {
+     "start": 7.65,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech over most of the clip (BEATs 0.78 and 0.73 on the two events), but the only visible person is crying and not speaking on screen. The tagger may be confusing crying or sniffling with speech, so the evidence conflicts and the sound is left in."
+  },
+  {
+   "name": "crying, whimpering",
+   "audioset_labels": [
+    "Whimper",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 3.15
+    },
+    {
+     "start": 3.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "person crying inside the car",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crying",
+   "reason": "The video shows a person sitting in a car and crying throughout the clip, which matches the whimper and wail events. The individual tagger scores are low, but the visible source supports the sound."
+  }
+ ],
+ "notes": "Speech is the main ambiguity: strong tagger scores but no speaking person on screen. It is kept as uncertain rather than removed. The whimper events are weak but consistent with the visible crying.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2239,
+  "output_tokens": 1380
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hz7bRnhqowSXZaJe"
+}

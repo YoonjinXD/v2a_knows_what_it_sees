@@ -1,0 +1,43 @@
+{
+ "clip_id": "T5OiGQOZWic_000284",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T5OiGQOZWic_000284.events.json",
+  "video": "T5OiGQOZWic_000284.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clip-clop",
+   "audioset_labels": [
+    "Clip-clop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clip-clop sound",
+   "reason": "A single brief event at 8.65-9.6 s with very low confidence (0.07 mean, BEATs 0.01), so the audio evidence is too weak to believe the sound is there. No horses or hooved animals are visible; the video shows men dancing on a stage."
+  }
+ ],
+ "notes": "Only one tagger event in the clip. It is weak and inconsistent between the two taggers, so it is marked false_detection and not removed. The video's background music is not tagged, so no music sound is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1970,
+  "output_tokens": 393
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iC1ipDPsLBXFj41m"
+}

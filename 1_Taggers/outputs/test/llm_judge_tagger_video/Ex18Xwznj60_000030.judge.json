@@ -1,0 +1,133 @@
+{
+ "clip_id": "Ex18Xwznj60_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ex18Xwznj60_000030.events.json",
+  "video": "Ex18Xwznj60_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "band music",
+   "audioset_labels": [
+    "Music",
+    "Rock music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    },
+    {
+     "start": 1.85,
+     "end": 2.35
+    },
+    {
+     "start": 2.6,
+     "end": 2.8
+    },
+    {
+     "start": 8.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "guitarist playing guitar, bassist playing bass, drummer playing drums, visible on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "band music",
+   "reason": "Music is heard across the whole clip (confidence 0.83, BEATs 0.91), and the video shows a band with guitar, bass and drums being played, so the source is visible. Rock music events are hierarchy duplicates of this sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Shout"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 6.7
+    },
+    {
+     "start": 2.55,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "singer performing on stage (video reports singing on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing and Shout events are individually weak (confidence 0.12 to 0.23), but the video reports a singer on screen and no speaking, so the vocal source is visible. Shout overlaps the singing span and is treated as the same vocal sound."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum kit",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.25,
+     "end": 8.75
+    },
+    {
+     "start": 8.35,
+     "end": 8.7
+    },
+    {
+     "start": 8.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "drummer playing a visible drum kit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum events overlap in a short window around 8.3 to 8.7 s (confidence about 0.3, BEATs 0.57 to 0.60), and a drummer is visibly playing drums. The source is on screen."
+  },
+  {
+   "name": "room reverb",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A single brief event at confidence 0.09, with both taggers weak (PANNs 0.11, BEATs 0.06). The audio evidence is too thin to believe it."
+  }
+ ],
+ "notes": "Rock music, Shout and the drum-related labels were merged into the sounds above as hierarchy duplicates or overlapping events. Nothing is off-screen, since every sound with a plausible source is visible in the video.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2724,
+  "output_tokens": 1583
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hY5YMuG76wCdKCxC"
+}

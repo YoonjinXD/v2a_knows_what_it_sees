@@ -1,0 +1,99 @@
+{
+ "clip_id": "JV_iMt0idTU_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JV_iMt0idTU_000019.events.json",
+  "video": "JV_iMt0idTU_000019.video_tags.json",
+  "caption": "JV_iMt0idTU_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard by both taggers at moderate confidence (0.47 and 0.38), but the caption answers no to speech and the video shows no one speaking on screen (only two people walking and standing, far in the background). The conflicting evidence means it cannot be decided, so it is kept."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "One brief event of 0.3 s at confidence 0.13, with both taggers equally weak. The caption's growling is not explicitly an animal call, so the detection is too thin to believe."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Two brief events at very low confidence (0.07 and 0.06), with the taggers disagreeing (PANNs 0.13 and 0.10, BEATs 0.01 and 0.03). The caption does not mention any noise, so these are likely false detections."
+  },
+  {
+   "name": "growling and screeching sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "growling sound",
+   "reason": "The caption describes repeated low growling and high-pitched screeching throughout the clip, but no audio event matches it with timing, and the only animal-related tagger event is very weak. The sound may not be there, so it is never removed."
+  }
+ ],
+ "notes": "The video shows an elk herd, a road, parked vehicles and two people walking and standing, but no speaking, singing, or clearly audible source. The only plausible visible sounds are the elk and vehicles, and neither is strongly supported by the audio. The speech detection conflicts with the caption and video, so it is left as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2725,
+  "output_tokens": 1611
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLKdeoghCBPt2Ttz"
+}

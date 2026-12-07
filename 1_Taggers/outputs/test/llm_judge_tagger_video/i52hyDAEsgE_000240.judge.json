@@ -1,0 +1,102 @@
+{
+ "clip_id": "i52hyDAEsgE_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "i52hyDAEsgE_000240.events.json",
+  "video": "i52hyDAEsgE_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.0-3.2 s with moderate confidence (0.59; PANNs 0.72, BEATs 0.45), but the video shows no people and no one speaking on screen, only a lawn mower, so the voice is off-screen narration."
+  },
+  {
+   "name": "lawn mower engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "red and black lawn mower with engine running",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lawn mower engine",
+   "reason": "A lawn mower engine is shown running for the whole clip, matching the Vehicle event (0.95-9.3 s, confidence 0.35) and the high-frequency engine event (7.35-10.01 s), so the engine sound has a visible source."
+  },
+  {
+   "name": "truck",
+   "audioset_labels": [
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "A single brief event at 1.9-4.15 s with very low confidence (0.09; PANNs 0.13, BEATs 0.04) and no truck is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Railroad car, train wagon",
+    "Train",
+    "Rail transport"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train-related labels appear at 5.1-6.1 s with very low confidence (0.06-0.07) from both taggers and no train is visible, so the detection is too weak and inconsistent to believe."
+  }
+ ],
+ "notes": "The clip is a close-up of a running lawn mower. The only confident sound is speech with no visible speaker, which is removed as off-screen. The engine sound is kept as on-screen. Weak truck and train detections are marked false_detection and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2328,
+  "output_tokens": 1569
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijzzZKicYbNkijJh"
+}

@@ -1,0 +1,128 @@
+{
+ "clip_id": "Tr9Xd0qwVrU_000320",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Tr9Xd0qwVrU_000320.events.json",
+  "video": "Tr9Xd0qwVrU_000320.video_tags.json",
+  "caption": "Tr9Xd0qwVrU_000320.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is heard across the whole clip with moderate confidence from both taggers, and the caption describes live traditional music, not a score. Performers are on stage, but no instrument is visible and the video reports no singing on screen, so the source cannot be confirmed."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performers on stage, with a man speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers detect speech at the start and end, and the caption reports a man speaking, not a voice-over. The video shows people on stage with speaking on screen."
+  },
+  {
+   "name": "group singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "group singing",
+   "reason": "The caption describes a large group singing, but both singing tagger events are very weak (confidence 0.14 and 0.07). The video reports no singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "hand percussion (tambourine)",
+   "audioset_labels": [
+    "Tambourine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.6
+    },
+    {
+     "start": 6.4,
+     "end": 7.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "The caption reports hand-played percussion, which supports the tagger events, but the PANNs confidence is near zero and no instrument is visible in the video. The evidence is too thin to decide."
+  },
+  {
+   "name": "marimba",
+   "audioset_labels": [
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.15,
+     "end": 5.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "marimba",
+   "reason": "Only BEATs detects this event (PANNs confidence 0.01). The caption says there are no melodic instruments, and no instrument is visible."
+  }
+ ],
+ "notes": "The clip is a live traditional performance on stage. Speech is the clearest on-screen sound. Music, singing and percussion are ambiguous because the taggers and caption conflict with the video, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2934,
+  "output_tokens": 2207
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9uTboh2EVeW23dg"
+}

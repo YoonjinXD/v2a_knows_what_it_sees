@@ -1,0 +1,103 @@
+{
+ "clip_id": "nNI2yUaXclM_000074",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nNI2yUaXclM_000074.events.json",
+  "video": "nNI2yUaXclM_000074.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a bird struggling in the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Bird calls are heard in two clusters, and the video shows a bird in the water that could produce them. Tagger confidence is low (0.12 to 0.24), but the visible source supports keeping them."
+  },
+  {
+   "name": "owl hoot",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A brief event at 0.1 confidence from both taggers, with no owl visible and no supporting evidence in the scene."
+  },
+  {
+   "name": "squawk",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squawk",
+   "reason": "A very brief event that PANNs scores at 0.01 but BEATs scores at 0.54, so the taggers disagree and the sound is not reliably present."
+  },
+  {
+   "name": "sonar ping",
+   "audioset_labels": [
+    "Sonar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sonar ping",
+   "reason": "Low-confidence event (0.06) with BEATs at 0.01, and nothing on screen suggests a sonar sound."
+  }
+ ],
+ "notes": "The bird calls are the only well-supported sound, and they are on screen. The remaining events are weak, inconsistent detections. No sounds are marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2388,
+  "output_tokens": 1344
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFxVfb4tV8MWAgKd"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "AlZUmhHgF8g_000008",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlZUmhHgF8g_000008.events.json",
+  "video": "AlZUmhHgF8g_000008.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.55 PANNs, 0.60 BEATs), but the video shows no people (count 0, no one speaking on screen) and the clip has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "bird or animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "bird flying overhead, possibly chirping",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three overlapping labels all have very low confidence (0.11 to 0.14) and are weak in both taggers, so the sound is not reliably present. A bird is visible flying overhead, which would make it on-screen if the sound were real."
+  }
+ ],
+ "notes": "The speech event is the only confident sound and is judged off-screen because no speaker is visible. The animal and bird labels are merged into one weak detection and kept (not removed) because the evidence is too thin.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2149,
+  "output_tokens": 893
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1guNdzBajxdnbTKF3"
+}

@@ -1,0 +1,101 @@
+{
+ "clip_id": "AIuayXjDos8_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AIuayXjDos8_000130.events.json",
+  "video": "AIuayXjDos8_000130.video_tags.json",
+  "caption": "AIuayXjDos8_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ukulele strumming",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Ukulele"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.8
+    }
+   ],
+   "visible_source": "ukulele being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ukulele strumming",
+   "reason": "Four overlapping instrument labels cover 0-0.8s, though each is weak (0.21-0.27). The video shows a person playing a ukulele throughout, so the source is visible; the caption does not mention it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tag is moderate (0.56; PANNs 0.41, BEATs 0.71), but the caption answers no to music. A visible ukulele could be the source, but there is no evidence of added background score, so the verdict is uncertain."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the clip (0.58) and the caption confirms speech with no voice-over. The video shows one person who is speaking on screen."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single weak tag (0.10; PANNs 0.12, BEATs 0.09) for a brief span, with no support from the caption or video."
+  }
+ ],
+ "notes": "Speech is on screen and the ukulele is visible. The only candidate for removal is the music, which is left uncertain because the caption denies music and the taggers conflict on it. Video overlays are present but do not change the audio judgements.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2716,
+  "output_tokens": 1652
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzoA13hQWrsMTKrqj"
+}

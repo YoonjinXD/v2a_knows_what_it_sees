@@ -1,0 +1,109 @@
+{
+ "clip_id": "2M9isBM1ChU_000108",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2M9isBM1ChU_000108.events.json",
+  "video": "2M9isBM1ChU_000108.video_tags.json",
+  "caption": "2M9isBM1ChU_000108.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "woman blowing her nose into a tissue",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "Both taggers hear a sneeze (confidence 0.45), and the caption describes a sneeze at the start. The video shows the woman sneezing or blowing her nose into a tissue, so the source is visible."
+  },
+  {
+   "name": "nose rub or tissue contact",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing",
+   "reason": "A brief 0.2 s event with PANNs confidence 0.0 and BEATs 0.63. The caption does not mention it, so the evidence is too weak to believe."
+  },
+  {
+   "name": "tools",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clanking",
+   "reason": "Overall confidence 0.07 with PANNs 0.11 and BEATs 0.03. The caption does not mention it, and no tool is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.35,
+     "end": 6.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers report speech (confidence 0.59), but the caption answers that there is no speech and the video shows no one speaking on screen. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "sniffing and breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woman breathing and sniffing near the tissue, which is possible but not confirmed by the video",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "The caption describes breaths, gasps and sniffs, but no audio event supports them and they have no timing. The video only suggests possible sniffing, so the sound is not removed."
+  }
+ ],
+ "notes": "The Inside, small room label (0.15 confidence, 5.45-6.7 s) describes room acoustics rather than a separate sound, so it was not listed. The video shows the woman's action in the 0-2 s window, while the sneeze tagger event is at 2.9-3.85 s; the sneeze is still judged on screen because the woman is the only visible sound source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2705,
+  "output_tokens": 1884
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeRamv3YwNcHjqva"
+}

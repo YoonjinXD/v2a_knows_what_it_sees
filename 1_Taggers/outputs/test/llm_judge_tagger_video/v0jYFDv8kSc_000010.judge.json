@@ -1,0 +1,89 @@
+{
+ "clip_id": "v0jYFDv8kSc_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "v0jYFDv8kSc_000010.events.json",
+  "video": "v0jYFDv8kSc_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence from both taggers (0.61 PANNs, 0.47 BEATs). No musical instrument or performer is visible, and the video has an edited overlay, so the music is most likely a score added in editing."
+  },
+  {
+   "name": "skateboard sound",
+   "audioset_labels": [
+    "Skateboard"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "skateboard",
+   "reason": "Three brief events with very low confidence (0.06 to 0.11). BEATs scores are near zero (0.00 to 0.01), and no skateboard is visible; the only visible source is a person on a treadmill."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 1.3 s speech event with low-to-moderate confidence (0.22; PANNs 0.13, BEATs 0.31). No one is shown speaking, which suggests narration, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only the music is a confident detection, and it is likely added score. The skateboard events are weak and inconsistent between taggers. The speech event is kept as uncertain and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2210,
+  "output_tokens": 1182
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwsvMzERagxwwWay"
+}

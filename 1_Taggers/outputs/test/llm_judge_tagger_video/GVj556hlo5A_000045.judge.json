@@ -1,0 +1,105 @@
+{
+ "clip_id": "GVj556hlo5A_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GVj556hlo5A_000045.events.json",
+  "video": "GVj556hlo5A_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "orchestra members playing violin, cello and viola on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestral music",
+   "reason": "Music is tagged across the whole clip with moderate confidence (0.6), and the video shows a classical orchestra performing with visible string instruments, so the music has a visible source."
+  },
+  {
+   "name": "violin and bowed strings",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument",
+    "Bowed string instrument",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 4.8
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violinist and string players in the orchestra",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin and bowed string labels from both taggers overlap in time and the video shows violin, cello and viola being played by the orchestra."
+  },
+  {
+   "name": "singing or yodeling",
+   "audioset_labels": [
+    "Singing",
+    "Yodeling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Yodeling is strong for BEATs (0.48) but weak for PANNs (0.09), and singing is low confidence (0.13); the video reports no one singing or speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "folk music",
+   "audioset_labels": [
+    "Folk music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "folk music",
+   "reason": "A brief event of about 0.65 seconds with very low confidence (0.1) and weak agreement between the two taggers is too thin to believe."
+  }
+ ],
+ "notes": "The clip is an orchestra performing with an edited overlay. Musical sounds are on screen. The vocal event is conflicting and was left as uncertain, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2596,
+  "output_tokens": 1564
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htQYbsLEggAxEfB2"
+}

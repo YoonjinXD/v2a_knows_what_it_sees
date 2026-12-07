@@ -1,0 +1,133 @@
+{
+ "clip_id": "9NqbHNzuV64_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9NqbHNzuV64_000090.events.json",
+  "video": "9NqbHNzuV64_000090.video_tags.json",
+  "caption": "9NqbHNzuV64_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roaring and growling",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 3.95
+    },
+    {
+     "start": 4.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "Two lions mating in the savanna",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roar",
+   "reason": "Repeated roaring events from several taggers (confidence about 0.3 to 0.47) match the caption's wild animal roaring, and the video shows two lions that the scene description says could roar or growl."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at confidence 0.27 that only BEATs hears (0.51 against PANNs 0.04), and the caption does not mention vehicles."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.4,
+     "end": 5.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A short event where PANNs gives 0.01 and BEATs 0.54, and the caption reports no speech, so the evidence is inconsistent."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Domestic animals, pets",
+    "Growling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Low-confidence events (0.10 to 0.14) that are weak in one or both taggers, and no dog is visible; the growling is more plausibly the lions."
+  },
+  {
+   "name": "frog croaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "The caption mentions a frog croak, but no audio event supports it and no frog is visible, so it may not be there."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions bird chirping, but no audio event supports it and no bird is shown, so it may not be there."
+  }
+ ],
+ "notes": "The clip's main sound is lion roaring, which is on screen. The other tagger events are weak, and the caption's frog and bird sounds have no audio timing, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3353,
+  "output_tokens": 1723
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGMg59ZSNFWHPnnz"
+}

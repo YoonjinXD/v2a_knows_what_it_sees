@@ -1,0 +1,61 @@
+{
+ "clip_id": "Ez2GgfIG9v4_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ez2GgfIG9v4_000070.events.json",
+  "video": "Ez2GgfIG9v4_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snowmobile engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "snowmobile moving through the snowy forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "A snowmobile is visible and moving for the whole clip, so a vehicle sound is expected. Both taggers hear the event, but only weakly (confidence 0.3), so the evidence is thin."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The event is brief and weak (confidence 0.19; PANNs 0.12, BEATs 0.26), and no instrument or performer is visible, so it is probably not real. If it were real, it would be off-screen music."
+  }
+ ],
+ "notes": "The vehicle event matches the visible snowmobile, and the music event is too weak to trust. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2013,
+  "output_tokens": 944
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfQaG75cPxDbDg2"
+}

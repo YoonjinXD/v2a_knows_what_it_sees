@@ -1,0 +1,55 @@
+{
+ "clip_id": "fHCVGpMGkrA_000097",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fHCVGpMGkrA_000097.events.json",
+  "video": "fHCVGpMGkrA_000097.video_tags.json",
+  "caption": "fHCVGpMGkrA_000097.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Purr",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 8.05
+    },
+    {
+     "start": 8.9,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "cat being petted by a person in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "The taggers report purring and cat labels, though with low confidence and PANNs near zero on the later events. The caption describes a cat purring, and the video shows a cat being petted, so the source is visible."
+  }
+ ],
+ "notes": "Tagger confidences are low (0.26-0.32) and PANNs scores are near zero for the 7.7s and later events, but BEATs is consistently moderate and the caption and video both support a purring cat. Overlapping events were merged into one sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2734,
+  "output_tokens": 645
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzpPuMyfu7sCa4wdf"
+}

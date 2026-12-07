@@ -1,0 +1,93 @@
+{
+ "clip_id": "60G21K-9XWc_000233",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "60G21K-9XWc_000233.events.json",
+  "video": "60G21K-9XWc_000233.video_tags.json",
+  "caption": "60G21K-9XWc_000233.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking over radio",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger finds speech from 0.0 to 5.75 s (confidence 0.44, both models above 0.3), and the caption says a man speaks over a radio with no voice-over. The video reports no one speaking on screen, and the edited overlay suggests the speech is added in editing, so the source is off-screen."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 0.95 to 1.6 s with very low confidence (0.09; PANNs 0.13, BEATs 0.06). The caption does not mention vehicle sound, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief 0.4 s event at 2.9 to 3.3 s with confidence 0.29, where PANNs gives only 0.1 and BEATs 0.47. The caption reports no music, so the detection is inconsistent and weak."
+  },
+  {
+   "name": "machine gun firing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "gun being fired by a character on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The caption describes machine gun fire and the video shows a gun firing, but no audio event supports it and it has no timing. Caption-only sounds are kept as uncertain and not removed."
+  }
+ ],
+ "notes": "Only one speech event is well supported. The gunfire is caption-only, so it has no timing and is not removed. The overlay and the radio-like speech suggest the audio was edited in.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2473,
+  "output_tokens": 1549
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxpqe4EuFFXibz4MD"
+}

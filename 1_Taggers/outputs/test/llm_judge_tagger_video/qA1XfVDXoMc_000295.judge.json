@@ -1,0 +1,67 @@
+{
+ "clip_id": "qA1XfVDXoMc_000295",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qA1XfVDXoMc_000295.events.json",
+  "video": "qA1XfVDXoMc_000295.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in glasses and a red shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both PANNs and BEATs agree on speech at moderate confidence (0.58), and the video shows one person speaking on screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Engine",
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Three overlapping labels all have very low confidence (0.07 to 0.08), BEATs scores Motorcycle at 0.0 and Engine at 0.04, and no vehicle is visible, so the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The speech events are consistent with the on-screen speaker. The brief vehicle-like events at 5.45-6.7 s are weak and inconsistent across taggers. The video reports an edited overlay, which does not change these verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2179,
+  "output_tokens": 865
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnBSvzwGUKKwtu4J"
+}

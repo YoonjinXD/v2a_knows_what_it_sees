@@ -1,0 +1,65 @@
+{
+ "clip_id": "1HswRpBt6mI_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1HswRpBt6mI_000083.events.json",
+  "video": "1HswRpBt6mI_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Wedding music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drum being played by a musician in a band practice hall; other instruments implied by the scene but not identified",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is heard across the whole clip with high confidence (0.7, both taggers agree), and a drum is visibly being played. However, only one instrument is identified, the video has an edited overlay, and the 'Wedding music' label is weak (0.08) and is merged here as a hierarchy duplicate, so the source cannot be fully confirmed."
+  },
+  {
+   "name": "singing or choir",
+   "audioset_labels": [
+    "Singing",
+    "Choir",
+    "Christian music",
+    "Gospel music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voices",
+   "reason": "Singing-related labels appear for about 3 seconds at low confidence (0.12 to 0.25), with Singing scored similarly by both taggers (about 0.22). The video shows no singer or speaker on screen and only instrumentalists, so the sound may be off-screen vocals, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Music and the singing-related labels are merged into two sounds. Wedding music is merged into music as a hierarchy duplicate. Nothing is removed because the on-screen status of both sounds is unclear.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2248,
+  "output_tokens": 1372
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPQ57PTKJSof3BBA"
+}

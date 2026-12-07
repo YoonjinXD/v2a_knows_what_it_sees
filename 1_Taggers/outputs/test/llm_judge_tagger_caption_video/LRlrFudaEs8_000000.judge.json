@@ -1,0 +1,140 @@
+{
+ "clip_id": "LRlrFudaEs8_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LRlrFudaEs8_000000.events.json",
+  "video": "LRlrFudaEs8_000000.video_tags.json",
+  "caption": "LRlrFudaEs8_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 2.3,
+     "end": 2.85
+    },
+    {
+     "start": 4.1,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "swarm of bees flying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Several tagger events for buzzing insects overlap the caption's buzzing sound, and the video shows a bee swarm flying, so the source is visible."
+  },
+  {
+   "name": "frog",
+   "audioset_labels": [
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.7,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "A single brief event with very low PANNs confidence (0.03) and no mention in the caption or video."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.2,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and the speech tagger agrees, but no person is on screen and the video shows only bees on a dark background."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "A very brief event heard only by BEATs (PANNs 0.0) and not mentioned by the caption."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The tagger and the caption's description report music at the end, but the caption's yes/no answer says no music and PANNs confidence is low (0.11); no instrument is visible, so the evidence conflicts."
+  },
+  {
+   "name": "horse sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Only the caption mentions a horse at the start, with no audio event and no horse visible in the video, so it may not be present."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay showing a bee swarm. The caption's yes/no answer on music conflicts with its own description, so the music is left uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3021,
+  "output_tokens": 1882
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxbCXStHhZh3u7ewB"
+}

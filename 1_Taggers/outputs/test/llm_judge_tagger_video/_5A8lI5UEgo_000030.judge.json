@@ -1,0 +1,68 @@
+{
+ "clip_id": "_5A8lI5UEgo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_5A8lI5UEgo_000030.events.json",
+  "video": "_5A8lI5UEgo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "singing bowl",
+   "audioset_labels": [
+    "Singing bowl",
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "a person playing a large white bowl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "The singing bowl tag (4.15-5.45 s) is weak at 0.2 confidence, but the video shows a person playing a large white bowl for the whole clip, so a visible source fits. The overlapping chirp tone is treated as part of the same sound."
+  },
+  {
+   "name": "sustained high-pitched tones",
+   "audioset_labels": [
+    "Tuning fork",
+    "Sine wave",
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "high-pitched tone",
+   "reason": "Tuning fork, sine wave and chirp tone events all have low confidence (0.13-0.25), are inconsistent across labels, and only one tagger weakly supports the 6.1-9.3 s tone, so the audio evidence is too weak to believe. Nothing on screen plays a tuning fork or sine tone, so the sound is not removed."
+  }
+ ],
+ "notes": "Only the bowl is visibly played. The tonal events are weak, overlapping, and hard to separate, so they are kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2292,
+  "output_tokens": 1416
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWs3Ntgue8r8Y3fG"
+}

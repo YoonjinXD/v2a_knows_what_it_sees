@@ -1,0 +1,78 @@
+{
+ "clip_id": "ZZk09BLi2mU_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZZk09BLi2mU_000020.events.json",
+  "video": "ZZk09BLi2mU_000020.video_tags.json",
+  "caption": "ZZk09BLi2mU_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sitar music",
+   "audioset_labels": [
+    "Music",
+    "Sitar",
+    "Carnatic music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "sitar music",
+   "reason": "Music is heard across the whole clip (Music 0.67 confidence, Sitar 0.46, both taggers agree), and the caption confirms music with no background-score flag. The video is a static image of a figure on a lotus flower with no instrument or performer visible, so the music is off-screen."
+  },
+  {
+   "name": "brief classical music",
+   "audioset_labels": [
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "A single 0.35-second event at 0.06 confidence, with BEATs at 0.01, is too weak and inconsistent to trust. It overlaps the sitar music and is not mentioned by the caption."
+  },
+  {
+   "name": "male singing and human voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "The caption describes a male singing and a human voice, but the taggers report no speech or vocal event and the caption's speech answer is false. There is no timing, so the sound is not removed."
+  }
+ ],
+ "notes": "The clip is a static image with no visible sound source, so the sitar music is judged off-screen. The caption's singing description is unconfirmed by the taggers and is left uncertain.",
+ "remove": [
+  "sitar music"
+ ],
+ "usage": {
+  "input_tokens": 2642,
+  "output_tokens": 1363
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxspFG3dvwMYkVQXS"
+}

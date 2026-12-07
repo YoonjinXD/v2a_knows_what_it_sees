@@ -1,0 +1,105 @@
+{
+ "clip_id": "2mw1UMcc_Ys_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2mw1UMcc_Ys_000030.events.json",
+  "video": "2mw1UMcc_Ys_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip (Speech conf 0.64, both taggers agree), but the video reports no one speaking on screen; the woman and baby are shown without speech, so the voice is off-screen."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "baby sitting on the floor, moving arms and head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "A baby is visible and the video lists babbling among its possible sounds. The first event is heard only by BEATs (PANNs 0.0) and the second is weak (conf 0.25), so the detection is modest but its source is on screen."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Both laughter labels have confidence 0.07 and are weak in both taggers, so the evidence is too thin to believe laughter is present."
+  },
+  {
+   "name": "small room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "This is an acoustic-environment label with low confidence (0.19) over a brief window. It describes room acoustics rather than a distinct sound source, so it is not treated as a separate sound."
+  }
+ ],
+ "notes": "Female speech (0.65-0.95, conf 0.10) was merged into the speech sound. The speech verdict rests on the video reporting no on-screen speaker; if the woman is in fact speaking off-camera, the removal is correct, but a visible speaker would change the verdict.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2345,
+  "output_tokens": 1475
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hNecVtnga4Qu13sb"
+}

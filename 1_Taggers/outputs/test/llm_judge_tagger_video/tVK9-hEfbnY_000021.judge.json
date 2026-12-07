@@ -1,0 +1,76 @@
+{
+ "clip_id": "tVK9-hEfbnY_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tVK9-hEfbnY_000021.events.json",
+  "video": "tVK9-hEfbnY_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Chicken, rooster",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "small animals (possibly chinchillas) moving and interacting inside a clear plastic enclosure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal vocalizations",
+   "reason": "The video shows small animals in the enclosure that could produce the chirping or scratching the taggers weakly hear. The detections are low confidence and the cat and rooster labels are not visibly supported, but the animal sources are on screen, so nothing is removed."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A single low-confidence event (0.11) heard by PANNs only (0.20 vs BEATs 0.02), with no dog visible in the frames, so the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "All tagger confidences are low (at most 0.31). The scene shows only chinchillas in an enclosure, with no people, instruments or overlays. The cat label conflicts across taggers (PANNs 0.30, BEATs 0.04) and was merged into the animal group rather than judged separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1161
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hy7vfHCR5guiWoyM"
+}

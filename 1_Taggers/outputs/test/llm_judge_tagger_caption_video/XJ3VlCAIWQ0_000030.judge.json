@@ -1,0 +1,76 @@
+{
+ "clip_id": "XJ3VlCAIWQ0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XJ3VlCAIWQ0_000030.events.json",
+  "video": "XJ3VlCAIWQ0_000030.video_tags.json",
+  "caption": "XJ3VlCAIWQ0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (electronic, techno)",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.62), and the caption confirms an instrumental techno piece. No instrument or performer is visible, and the video has edited overlays, so the music is most likely added in editing. The weak 'Music for children' event (0.13) is a hierarchy child of the same sound and is merged here."
+  },
+  {
+   "name": "boing sound effect",
+   "audioset_labels": [
+    "Boing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boing sound effect",
+   "reason": "A brief event (0.35 s) with low confidence (0.18; PANNs 0.10, BEATs 0.26). The caption does not describe a sound at this time. Its sound effects are at the start and end of the clip, not mid-clip."
+  },
+  {
+   "name": "sound effect at clip start and end",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sound effect",
+   "reason": "The caption says the clip starts and ends with sound effects, but no tagger event supports them and they have no timing. The caption may be wrong, so this is left uncertain and not removed."
+  }
+ ],
+ "notes": "Speech is not reported by the caption or the taggers, so the on-screen speaking characters are not treated as a sound source. The music is removed as off-screen because no instrument is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1476
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAQX2AqjCwtwsyKF"
+}

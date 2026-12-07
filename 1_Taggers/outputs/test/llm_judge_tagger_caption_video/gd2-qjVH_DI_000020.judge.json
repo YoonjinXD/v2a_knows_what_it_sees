@@ -1,0 +1,173 @@
+{
+ "clip_id": "gd2-qjVH_DI_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gd2-qjVH_DI_000020.events.json",
+  "video": "gd2-qjVH_DI_000020.video_tags.json",
+  "caption": "gd2-qjVH_DI_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "snare drum (the only visible instrument, and it does not match the cowbell and wood block the caption describes)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip by both taggers (conf 0.52) and the caption confirms music that is not a background score. A snare drum is visible, but the cowbell and wood block named in the caption are not, so the source is unclear."
+  },
+  {
+   "name": "percussion",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "snare drum (possibly)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "The caption describes a percussion instrument being played, but the tagger confidence is low (0.24) and the percussion type is not clearly visible."
+  },
+  {
+   "name": "snare drum",
+   "audioset_labels": [
+    "Drum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "snare drum played by person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snare drum",
+   "reason": "The caption describes a drum being played and the video shows a snare drum with a person behind it. Both taggers hear it, though the confidence is low (0.14)."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 2.9
+    },
+    {
+     "start": 3.1,
+     "end": 3.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cowbell",
+   "reason": "The caption describes a cowbell at the start and BEATs hears it strongly (0.67, 0.64), but no cowbell is visible; PANNs barely detects it, which adds some uncertainty."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "Only the caption mentions a wood block being struck, with no audio event and no visible wood block, so it may not be present and is not removed."
+  },
+  {
+   "name": "maraca",
+   "audioset_labels": [
+    "Maraca",
+    "Rattle (instrument)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maraca",
+   "reason": "Brief, very low-confidence events (0.06 to 0.07) that the two taggers disagree on, with no caption or visual support."
+  },
+  {
+   "name": "generic musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Generic hierarchy label with very low confidence (about 0.12 to 0.13) that duplicates the music and drum detections without adding a distinct sound."
+  }
+ ],
+ "notes": "The video shows a person clapping, but no clap event appears in the audio taggers or the caption, so no clap sound is listed. The snare drum is the only visible instrument, so the cowbell and wood block cannot be confirmed on screen.",
+ "remove": [
+  "cowbell"
+ ],
+ "usage": {
+  "input_tokens": 3063,
+  "output_tokens": 3135
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzubneZ2kko4Gk2bd"
+}

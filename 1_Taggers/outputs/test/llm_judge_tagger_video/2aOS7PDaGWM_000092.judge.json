@@ -1,0 +1,75 @@
+{
+ "clip_id": "2aOS7PDaGWM_000092",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2aOS7PDaGWM_000092.events.json",
+  "video": "2aOS7PDaGWM_000092.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The 4.5-10.01 s speech is detected by both taggers (conf 0.63), and the only visible person is playing pool without speaking on screen, so the voice has no visible source. The earlier speech events are weaker but fall in the same sound, so they are grouped with it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 7.4
+    },
+    {
+     "start": 9.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both music events are short, and PANNs scores them very low (0.04 and 0.15) while BEATs scores them about 0.6, so the taggers disagree. No musical instrument or performer is visible, so the evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "Speech is the main sound and is judged off-screen because the only person on screen is playing pool and not speaking. The brief speech events at 0-2.9 s were merged into the same speech sound. The music events are weak and inconsistent between taggers, so they are flagged as a likely false detection and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2205,
+  "output_tokens": 1119
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnBPiCdgrK3hoy97"
+}

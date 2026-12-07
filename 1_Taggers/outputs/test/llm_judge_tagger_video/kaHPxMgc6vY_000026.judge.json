@@ -1,0 +1,63 @@
+{
+ "clip_id": "kaHPxMgc6vY_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kaHPxMgc6vY_000026.events.json",
+  "video": "kaHPxMgc6vY_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Emergency vehicle",
+    "Police car (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "Police vehicles stopped at a traffic light, which the video description says could produce sirens.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren-type labels cover the whole clip, but tagger confidence is low (0.19-0.29) and PANNs scores on the police-siren sub-events are very weak (0.06-0.12). A visible police vehicle could be the source, but the audio evidence is too thin to confirm it, so the sound is left in place."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "A single whole-clip car alarm label at low confidence (0.28; PANNs 0.32, BEATs 0.24) with no alarm-like activity visible. It may be a mis-tag of the siren, so it is kept as uncertain."
+  }
+ ],
+ "notes": "Siren-type labels overlap heavily and are merged into one sound. Overall tagger confidence is low, and the police vehicles on screen are a plausible source, so nothing is removed. The clip has edited overlays, which is noted but does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2353,
+  "output_tokens": 1027
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkhLPEMPxTEciSBF"
+}

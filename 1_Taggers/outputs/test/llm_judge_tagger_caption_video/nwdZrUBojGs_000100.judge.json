@@ -1,0 +1,107 @@
+{
+ "clip_id": "nwdZrUBojGs_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nwdZrUBojGs_000100.events.json",
+  "video": "nwdZrUBojGs_000100.video_tags.json",
+  "caption": "nwdZrUBojGs_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip, and the caption describes a classical piano and string piece used as a background score. The only visible instrument is a guitar, which is not shown playing, so the music is added in editing."
+  },
+  {
+   "name": "mallet percussion (glockenspiel or xylophone)",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "xylophone",
+   "reason": "A brief event of about 0.6 s with low confidence (0.24 to 0.32), weak in PANNs (0.11 to 0.15) and only moderate in BEATs. No mallet instrument is visible and the caption does not mention it."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard from 4.15 to 8.4 s (confidence 0.54) and the caption reports a woman speaking. The video reports that no one is speaking on screen, so the speaker is not visible. The caption's voice_over flag is false, so this is not a labelled narration, but the speaker is still off-screen."
+  },
+  {
+   "name": "bell",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell",
+   "reason": "The caption mentions a bell at the start, but no tagger event supports it. It may be the brief mallet event at 3.5 s, so it is kept as uncertain with no timing."
+  },
+  {
+   "name": "camera click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption mentions a camera clicking, but no audio event or visible camera supports it, so it is kept as uncertain with no timing."
+  }
+ ],
+ "notes": "The guitar is visible but the music is classical piano and strings, so it is not attributed to the guitar. The speech is judged off-screen because no on-screen speaker is reported, although the caption's voice-over flag is false.",
+ "remove": [
+  "background music",
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2660,
+  "output_tokens": 2159
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzypJcSHncEWgzWbR"
+}

@@ -1,0 +1,54 @@
+{
+ "clip_id": "7AhpZQt1Ml0_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7AhpZQt1Ml0_000120.events.json",
+  "video": "7AhpZQt1Ml0_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Bark",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip",
+    "Bow-wow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 3.85
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "white dog standing behind a wooden gate, sniffing and looking around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A dog is clearly visible for the whole clip and the video notes possible barking. The Animal and Dog events are moderately confident from both taggers over two stretches, and the weaker Bark, Yip and Whimper events fall within those same stretches, so they are merged into one dog vocalization sound."
+  }
+ ],
+ "notes": "Only one distinct sound. The dog is on screen, so the vocalization is kept. The weak sub-events (Bark, Yip, Whimper, Bow-wow) are treated as parts of the same dog sound rather than separate detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2913,
+  "output_tokens": 617
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htetQnSNECxPUjiM"
+}

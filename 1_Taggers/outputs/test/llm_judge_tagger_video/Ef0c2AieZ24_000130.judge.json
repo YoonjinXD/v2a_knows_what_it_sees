@@ -1,0 +1,105 @@
+{
+ "clip_id": "Ef0c2AieZ24_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ef0c2AieZ24_000130.events.json",
+  "video": "Ef0c2AieZ24_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard in two spans (confidence 0.53, both taggers agree), but the video reports no people on screen and no one speaking, so the voice is narration or voice-over."
+  },
+  {
+   "name": "explosion or gunshot",
+   "audioset_labels": [
+    "Artillery fire",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Weak, brief event with confidence 0.12 and BEATs scores of 0.02 and 0.07, so the audio evidence is too thin to believe it is there."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "fireworks exploding in the night sky",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fireworks explosion",
+   "reason": "Fireworks are clearly visible, which would make the sound on-screen, but the tagger confidence is low (0.12 to 0.18), so the audio itself is uncertain."
+  },
+  {
+   "name": "frog",
+   "audioset_labels": [
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "A 0.2-second event heard only by BEATs (0.59) with PANNs at 0.0, so it is too brief and inconsistent to trust."
+  }
+ ],
+ "notes": "The speech is the only sound with solid tagger agreement, and no visible speaker supports it, so it is the one removal candidate. The other events are weak and mostly unsupported by both taggers. Nothing is removed beyond the speech.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2314,
+  "output_tokens": 1457
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9GJeST1XjQ3RbZ7"
+}

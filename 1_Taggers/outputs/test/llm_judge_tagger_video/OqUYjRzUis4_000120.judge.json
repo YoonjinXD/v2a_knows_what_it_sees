@@ -1,0 +1,122 @@
+{
+ "clip_id": "OqUYjRzUis4_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OqUYjRzUis4_000120.events.json",
+  "video": "OqUYjRzUis4_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam",
+    "Hiss"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "black steam locomotive (Texas State Railroad) in frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "Steam and hiss are heard in several spans, with moderate confidence (0.14-0.36), and a steam locomotive is clearly visible, so the source is plausibly on screen. The steam venting itself is not described, so this is not fully certain."
+  },
+  {
+   "name": "train whistle",
+   "audioset_labels": [
+    "Steam whistle",
+    "Train whistle",
+    "Train horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "steam locomotive",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "Steam whistle is detected at 0.45 confidence by both taggers from 2.9-4.5s, with a weaker train whistle and horn repeat near 8.65-9.6s. A visible locomotive can produce this sound."
+  },
+  {
+   "name": "train rumble",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.8
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "black steam locomotive and tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "Train and rail-transport labels are detected at low to moderate confidence (0.07-0.19) across the clip, and a locomotive on tracks is visible. The source is shown, though the taggers are weak."
+  },
+  {
+   "name": "jet aircraft noise",
+   "audioset_labels": [
+    "Jet engine",
+    "Vehicle",
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jet engine",
+   "reason": "These events are brief and very low confidence (0.06-0.10), with weak beats_conf (0.01-0.05). No aircraft is visible, and the detection is inconsistent with the scene."
+  }
+ ],
+ "notes": "Footsteps from the walking man are visible but do not appear in the audio events, so they are not listed. Steam and train sounds are all kept because the locomotive is on screen. The only removable candidate is none; the aircraft detection is discarded as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3458,
+  "output_tokens": 2014
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDjE3cr7K9NVnV3E"
+}

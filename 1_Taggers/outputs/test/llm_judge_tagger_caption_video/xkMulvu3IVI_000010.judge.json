@@ -1,0 +1,86 @@
+{
+ "clip_id": "xkMulvu3IVI_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xkMulvu3IVI_000010.events.json",
+  "video": "xkMulvu3IVI_000010.video_tags.json",
+  "caption": "xkMulvu3IVI_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "A child is visible in the room, but the video model reports no one speaking on screen, and the caption's woman speaker is not shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.49 and 0.53) and the caption confirms a child then a woman speaking. A visible child could be the speaker, but the video model says no one speaks on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "hiss or steam",
+   "audioset_labels": [
+    "Hiss",
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "Two weak, overlapping events (Hiss 0.14, Steam 0.09) with low confidence from both taggers, and the caption and video do not mention any hiss or steam source."
+  },
+  {
+   "name": "impact bang",
+   "audioset_labels": [
+    "Clapping",
+    "Slap, smack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "A child throwing darts at a dartboard, which could produce a dart impact sound, but the impact itself is not confirmed on screen.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact bang",
+   "reason": "The caption describes a loud bang near the end and the taggers hear a brief impact at 9.3 to 10.02 s, but both tagger confidences are low (about 0.11 to 0.12). The possible dart-hitting-board source is visible, so the sound is left in place."
+  }
+ ],
+ "notes": "Speech is the main sound. The clip has a visible child and a dartboard, but no speaker is confirmed on screen and the woman mentioned in the caption is never shown. Neither the hiss nor the bang is confidently detected, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2647,
+  "output_tokens": 1661
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzxaef47mfi9z93SA"
+}

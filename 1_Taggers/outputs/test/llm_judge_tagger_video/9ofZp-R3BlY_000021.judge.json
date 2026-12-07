@@ -1,0 +1,61 @@
+{
+ "clip_id": "9ofZp-R3BlY_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ofZp-R3BlY_000021.events.json",
+  "video": "9ofZp-R3BlY_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wild animal sound",
+   "audioset_labels": [
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.0,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief 0.3 s event with confidence 0.27, heard only by BEATs (0.55) while PANNs scored 0.0. No animals are visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "car tire rolling over balls (tire is visible, but the vehicle sound itself is not established)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Low confidence of 0.12, with PANNs at 0.18 and BEATs at 0.05, so both taggers weakly or barely hear it. The visible car tire could explain a rolling sound, but the audio evidence is too weak to confirm the sound is there."
+  }
+ ],
+ "notes": "Both tagger events are weak, low-confidence and inconsistent across models, so neither is kept as a real sound to remove. Nothing is removed. The visible car tire rolling over balls is a plausible on-screen source for any real sound, which argues against removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2016,
+  "output_tokens": 724
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrvbPNV3tC7gWudv"
+}

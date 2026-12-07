@@ -1,0 +1,89 @@
+{
+ "clip_id": "qPsoKSYzuyo_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qPsoKSYzuyo_000010.events.json",
+  "video": "qPsoKSYzuyo_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "water stream",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "water flowing on the blue water slide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water stream",
+   "reason": "The Stream label spans most of the clip and the video shows water flowing down the slide. Tagger confidence is low (0.27), but the visible source matches the sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event (5.7-8.65 s, confidence 0.4, both taggers above 0.25) is heard, but the only person on screen is sliding and is not speaking. The voice source is not visible."
+  },
+  {
+   "name": "splash, splatter",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water splashing from the person sliding down the water slide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Three Splash events are merged into one sound. Confidences are low (0.18-0.32), but the video shows splashing water as a visible source, so the sound is kept."
+  }
+ ],
+ "notes": "The Stream and Splash events are both water sounds, but they are kept as separate sounds because one is continuous flow and the other is brief splashing. Most tagger confidences are low, so the on-screen water verdicts rest mainly on the video description.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2191,
+  "output_tokens": 1239
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hYpGCsntp3PGoxr8"
+}

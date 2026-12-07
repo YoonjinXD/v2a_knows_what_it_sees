@@ -1,0 +1,46 @@
+{
+ "clip_id": "gPw-sP3px30_000002",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gPw-sP3px30_000002.events.json",
+  "video": "gPw-sP3px30_000002.video_tags.json",
+  "caption": "gPw-sP3px30_000002.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bell ringing",
+   "audioset_labels": [
+    "Bell",
+    "Change ringing (campanology)",
+    "Church bell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bells being pulled by a rope inside a bell tower",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Several overlapping bell and church bell events from both taggers, with the strongest support from the beats model on the whole-clip change ringing event (0.46 confidence, 0.77 BEATs). The caption describes bell ringing and the video shows people pulling bell ropes, so the source is visible."
+  }
+ ],
+ "notes": "Individual bell events were merged into one sound; the whole-clip change ringing event spans the clip. The caption reports no speech or music, and neither the taggers nor the caption support any other sound. Tagger confidences are low individually, but the caption and video agree.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2713,
+  "output_tokens": 723
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzsNc7tnWk9suakuE"
+}

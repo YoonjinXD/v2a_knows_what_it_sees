@@ -1,0 +1,141 @@
+{
+ "clip_id": "v-_LhiWK2j8_000336",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "v-_LhiWK2j8_000336.events.json",
+  "video": "v-_LhiWK2j8_000336.video_tags.json",
+  "caption": "v-_LhiWK2j8_000336.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both labels have low confidence (0.12-0.13) and BEATs scores only 0.04, and the caption describes wind rather than waves. No water is visible in the snowy scene."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "tank",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption mentions a vehicle sound at the start, BEATs is confident (0.61), and a tank is visible in the frames."
+  },
+  {
+   "name": "helicopter or aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Helicopter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "helicopter",
+   "reason": "Only BEATs hears these events (0.57-0.63) while PANNs scores them 0.0-0.02, and the caption does not mention aircraft. No aircraft is visible, so the evidence is conflicting."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.15,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single 0.2-second event heard only by BEATs (0.59) with PANNs at 0.0. The caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "fireworks or firecracker bangs",
+   "audioset_labels": [
+    "Fireworks",
+    "Firecracker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "explosion in frames 0-2 s only",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Moderate confidence (0.21-0.3) from both taggers at 8-9 s, and the caption's generic impact sounds loosely match. The visible explosion is at 0-2 s, so the timing does not match the video."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption mentions wind, with no matching audio event and no timing. It may not be present."
+  },
+  {
+   "name": "brief tone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tone",
+   "reason": "Only the caption mentions a brief tone, with no matching audio event and no timing. It may not be present."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, and no people are on screen. The visible explosion at 0-2 s has no matching strong audio event, which may be why the tagger labels it as ocean or vehicle sound. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2808,
+  "output_tokens": 2414
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzurKjV7ZNfJRPQ5Z"
+}

@@ -1,0 +1,87 @@
+{
+ "clip_id": "2Oe5kao1ycY_000310",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Oe5kao1ycY_000310.events.json",
+  "video": "2Oe5kao1ycY_000310.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rolling",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a train moving past a station platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "The video shows a train moving through the whole clip, and the taggers agree on rail and train sounds across the full duration (mean confidence about 0.42 to 0.48 for the main labels)."
+  },
+  {
+   "name": "wheel squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train wheels on a moving train",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "A moving train is visible, so wheel squeal from its wheels is plausible; confidence is low (0.15), but the source is on screen and it is not removed anyway."
+  },
+  {
+   "name": "clickety-clack",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.8
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train wheels over rail joints",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clickety-clack",
+   "reason": "Two brief events with very low confidence (0.11) and weak scores from both taggers, so the audio evidence is too thin to confirm them."
+  }
+ ],
+ "notes": "The train sounds are on screen, so nothing is removed. Rail transport, Railroad car, Train, Vehicle and Subway were merged into one train sound. The clickety-clack events are weak and left unremoved as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2394,
+  "output_tokens": 1020
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCV9BR5zYUyy4jWC"
+}

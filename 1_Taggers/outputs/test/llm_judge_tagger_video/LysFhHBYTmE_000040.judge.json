@@ -1,0 +1,61 @@
+{
+ "clip_id": "LysFhHBYTmE_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LysFhHBYTmE_000040.events.json",
+  "video": "LysFhHBYTmE_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "woman sitting on a bed, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard for 5.6 s at confidence 0.61, with both taggers agreeing (PANNs 0.48, BEATs 0.74). The VLM reports one person speaking on screen. The overlay flag leaves some doubt about voice-over, but the on-screen speaker supports on_screen."
+  },
+  {
+   "name": "drawer opening sound",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.45
+    }
+   ],
+   "visible_source": "drawer being opened, shown when the camera pans to the drawer of clothes",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drawer opening sound",
+   "reason": "A brief event at 5.9-6.45 s with confidence 0.32. BEATs hears it strongly (0.6) but PANNs barely does (0.04). A drawer is visible, but the VLM places the drawer action at the start of the clip, not at this time, so the evidence conflicts."
+  }
+ ],
+ "notes": "The 'Inside, small room' event (0.95-2.25 s, confidence 0.13 from both taggers) is a weak environmental label that does not match any other event. It is dropped as a false detection and not listed in sounds. The speech verdict is on_screen, but the overlay flag means it could be narration; a human check of the speech source would be useful.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2076,
+  "output_tokens": 1037
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hLRGMuzvWgxKusdE"
+}

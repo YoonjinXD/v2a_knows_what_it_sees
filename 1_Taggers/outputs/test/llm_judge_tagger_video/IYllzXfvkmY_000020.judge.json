@@ -1,0 +1,100 @@
+{
+ "clip_id": "IYllzXfvkmY_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IYllzXfvkmY_000020.events.json",
+  "video": "IYllzXfvkmY_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cough and throat clearing",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.3
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "woman seated indoors, visible on screen; the video describes her breathing heavily but not coughing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A visible person could make these vocal sounds, but all cough and throat-clearing events are low-confidence (about 0.15 to 0.28) and the video describes only heavy breathing, so the evidence conflicts and is thin."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Three brief events with low confidence (about 0.15 to 0.3), and PANNs scores only 0.10 to 0.18 on most of them, so the audio evidence is weak and inconsistent; nothing on screen shows burping."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.25,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.35-second event heard only by BEATs (0.57), with PANNs at 0.00; the woman is not speaking on screen, so this is most likely a false detection."
+  }
+ ],
+ "notes": "All audio events are low-confidence. The only visible sound source is a woman who is breathing heavily, which the taggers did not report. None of the sounds are removed, since the evidence is too weak to call any of them off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2640,
+  "output_tokens": 1476
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3JxgqHLbPBde6KM"
+}

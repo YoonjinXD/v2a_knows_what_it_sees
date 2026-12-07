@@ -1,0 +1,105 @@
+{
+ "clip_id": "4AWUlyZP_CM_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4AWUlyZP_CM_000090.events.json",
+  "video": "4AWUlyZP_CM_000090.video_tags.json",
+  "caption": "4AWUlyZP_CM_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 5.45
+    },
+    {
+     "start": 6.9,
+     "end": 7.3
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Baby laughter is reported by both taggers (confidences about 0.3 to 0.5 for the main events) and the caption says a baby laughs. The only visible sound source is the baby, so the laughter is on-screen. The belly laugh and giggle events are weak and overlap these laughter spans, so they are merged here."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 4.35
+    },
+    {
+     "start": 5.2,
+     "end": 5.55
+    },
+    {
+     "start": 7.15,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption describes a man speaking, and the Speech events are reported mainly by BEATs (0.52 to 0.6), with PANNs weak. The video shows only a baby who is not speaking and no adult man, and the caption says this is not a voice-over, so the speech is off-screen."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A single brief event at confidence 0.12, with both taggers weak, and the caption does not mention a room, so it is too weak to believe."
+  }
+ ],
+ "notes": "The baby is visible and laughter is the most likely source of the vocal sounds. The speech is the only candidate for removal and rests on caption support plus a visible scene with no speaking adult. The taggers are generally weak across the clip, so the speech verdict is the least certain judgment.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3142,
+  "output_tokens": 1663
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKpyEhvYJ8yWD6Lc"
+}

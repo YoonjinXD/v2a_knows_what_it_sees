@@ -1,0 +1,76 @@
+{
+ "clip_id": "GdNA7R-lpdE_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GdNA7R-lpdE_000055.events.json",
+  "video": "GdNA7R-lpdE_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Taggers report barking in four bursts with moderate confidence (about 0.4 to 0.6). The only visible animal is a fennec fox, a canid that could vocalize, but no dog is shown and the fox is not described as barking, so the source cannot be confirmed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "A single speech event from 5.05 to 7.4 s (confidence 0.59, BEATs 0.71, PANNs 0.47). The video reports no people on screen and no speaking, so the voice is narration or off-screen speech."
+  }
+ ],
+ "notes": "Dog barking events are merged into one sound across the duplicate Animal, Dog, Bark, Bow-wow and Canidae labels. The visible fennec fox is the only candidate source, and no dog is shown. Whisker and sniffing sounds were not tagged, so they are not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3346,
+  "output_tokens": 1248
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gv84wivSFQ3DzjAx"
+}

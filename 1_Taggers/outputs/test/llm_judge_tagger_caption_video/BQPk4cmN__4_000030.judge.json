@@ -1,0 +1,92 @@
+{
+ "clip_id": "BQPk4cmN__4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BQPk4cmN__4_000030.events.json",
+  "video": "BQPk4cmN__4_000030.video_tags.json",
+  "caption": "BQPk4cmN__4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and howling",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Whimper (dog)",
+    "Howl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 5.15
+    },
+    {
+     "start": 5.45,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "small dog inside a metal cage, moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Strong tagger agreement on dog and domestic animal labels (confidence about 0.42 to 0.52) in two bouts, and the caption describes barking and howling. A small dog is visible in the cage, so the source is on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Single brief event with low confidence (0.34), weakly heard by PANNs (0.19). The caption reports no speech and no people are visible."
+  },
+  {
+   "name": "shofar",
+   "audioset_labels": [
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shofar horn",
+   "reason": "Very brief event heard only by BEATs (0.68) with PANNs at 0.0. The caption does not mention it and no instrument is visible, so it is likely a misdetection."
+  }
+ ],
+ "notes": "The dog sounds are the main content and are on screen in the cage. Speech and shofar are brief, weak, single-tagger events judged as false detections. No speech or music was reported by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3496,
+  "output_tokens": 621
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZ28dCSRBi8uLWeM"
+}

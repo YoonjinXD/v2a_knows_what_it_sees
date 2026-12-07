@@ -1,0 +1,87 @@
+{
+ "clip_id": "ddeSMfFLYTI_000420",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ddeSMfFLYTI_000420.events.json",
+  "video": "ddeSMfFLYTI_000420.video_tags.json",
+  "caption": "ddeSMfFLYTI_000420.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Telephone bell ringing",
+    "Ringtone",
+    "Telephone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "Gigaset phone shown in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Telephone bell ringing is heard in both tagger outputs with moderate confidence in two clusters, and the caption describes a phone ringing. A Gigaset phone is visible, so it is plausibly the source, though the frame is a static menu image and no sound source is listed."
+  },
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [
+    "Bicycle bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 6.15,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle bell",
+   "reason": "BEATs hears a bicycle bell at 0.79 on the first event, but PANNs scores it 0.0, and the second brief event is weak. No bicycle is visible and the caption does not mention it, so the evidence conflicts."
+  },
+  {
+   "name": "electronic beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electronic beeps",
+   "reason": "The caption describes a series of electronic beeps at the end, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Static image with an edited overlay. Ringing sounds are merged across overlapping ringtone, telephone and telephone-bell events. Speech and music are absent from both the taggers and the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2996,
+  "output_tokens": 1972
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzp9TZY6SKVgGHbPd"
+}

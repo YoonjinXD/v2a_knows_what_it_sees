@@ -1,0 +1,129 @@
+{
+ "clip_id": "JaTfqRN3IrM_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JaTfqRN3IrM_000020.events.json",
+  "video": "JaTfqRN3IrM_000020.video_tags.json",
+  "caption": "JaTfqRN3IrM_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "thunder and thunderstorm",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 7.7
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Both taggers give low confidence (0.08-0.19), BEATs scores are near zero (0.01-0.04), and the caption does not mention thunder. The video shows a clear blue sky, so there is no visible storm to support it."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.25,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Rain and its surface variants are weak (confidence 0.06-0.19) and BEATs scores are at most 0.04. The caption does not mention rain, and the video shows a calm, clear scene."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "A single brief 0.25 s event heard only by BEATs (0.56-0.57) while PANNs scores it 0.0. The caption and video show no animals."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "ship (possible source, engine not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption reports a motorboat sound at the start, but no audio event supports it and it has no timing. A ship is visible, so the source may be on screen."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water flowing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption mentions water splashing, but no audio event supports it and it has no timing. Water is visible, so the source is plausible but unconfirmed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind blowing, but no audio event supports it and it has no timing. The video does not clearly show a wind source."
+  }
+ ],
+ "notes": "The caption reports no speech and no music, so no voice-over or background score is added. The tagged thunder, rain and moo events are weak and inconsistent between taggers, so they are treated as false detections. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3189,
+  "output_tokens": 2608
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCPVDQQh712PDTQ5"
+}

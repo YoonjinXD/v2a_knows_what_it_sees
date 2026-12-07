@@ -1,0 +1,46 @@
+{
+ "clip_id": "aHx50zHbHbE_000013",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aHx50zHbHbE_000013.events.json",
+  "video": "aHx50zHbHbE_000013.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a young woman playing a violin on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin, fiddle is detected across the whole clip with high PANNs confidence (0.93), and the video shows a woman playing a violin for the full duration. The brief 'Bowed string instrument' event at 0-0.3s is a hierarchy duplicate with low confidence and is merged here."
+  }
+ ],
+ "notes": "Single merged sound. The violin is visible and played throughout, so nothing is removed. The Music and Musical instrument labels are hierarchy parents of the violin sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2143,
+  "output_tokens": 293
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iufuB7GauK6xuYzb"
+}

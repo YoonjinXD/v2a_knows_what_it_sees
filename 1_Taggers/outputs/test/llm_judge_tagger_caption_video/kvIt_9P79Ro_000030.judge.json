@@ -1,0 +1,79 @@
+{
+ "clip_id": "kvIt_9P79Ro_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kvIt_9P79Ro_000030.events.json",
+  "video": "kvIt_9P79Ro_000030.video_tags.json",
+  "caption": "kvIt_9P79Ro_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (rock song with guitar and drums)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The tagger hears Music across the whole clip (confidence 0.54, PANNs 0.67, BEATs 0.40), and the caption confirms a rock song with guitar and drums that is not a background score. The video shows a pig farm with no people, no visible instruments, and no musical source, so the music is off-screen."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Two brief Singing events have very low confidence (0.07 and 0.11), and both taggers weakly agree. The caption mentions a woman singing, but the video has no people on screen, so the evidence is too thin to establish the sound."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption says the clip starts with a dog barking, but no audio event supports it and no timing is given. The video shows pigs and no dog, so the sound cannot be confirmed or placed."
+  }
+ ],
+ "notes": "The video lists possible pig sounds (grunting, snoring), but neither the audio events nor the caption report them, so they are not listed as sounds. The music is the only well-supported sound, and it is off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2494,
+  "output_tokens": 1323
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux19jkdYTywicmSrMy"
+}

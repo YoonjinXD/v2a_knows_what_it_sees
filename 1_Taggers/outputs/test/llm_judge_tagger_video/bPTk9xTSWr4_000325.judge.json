@@ -1,0 +1,45 @@
+{
+ "clip_id": "bPTk9xTSWr4_000325",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bPTk9xTSWr4_000325.events.json",
+  "video": "bPTk9xTSWr4_000325.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble",
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.65, both taggers agree), with the hubbub and chatter events being overlapping duplicates. The video shows seven soccer players but reports no one speaking on screen, and nothing shown explains the speech, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "Only one distinct sound survives merging: the Hubbub and Chatter events are hierarchy duplicates of Speech. The weak Hubbub and Chatter taggings are not separate detections, and the ball sounds the video suggests (thud, bounce) have no matching tagger events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2097,
+  "output_tokens": 923
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfN3Vvzx9RWkB8w"
+}

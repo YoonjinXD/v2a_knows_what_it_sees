@@ -1,0 +1,100 @@
+{
+ "clip_id": "eOwKvuuMl74_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOwKvuuMl74_000070.events.json",
+  "video": "eOwKvuuMl74_000070.video_tags.json",
+  "caption": "eOwKvuuMl74_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "large crowd of people waving flags and raising hands",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Taggers give low confidence (about 0.15 to 0.18) for crowd and cheering, but the caption describes a loud chaotic crowd and the video shows about 500 people in view, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0.38 and 0.31 (BEATs 0.54 and 0.44, PANNs only about 0.2), but the caption answers no speech and no person is seen speaking, so the evidence conflicts and the sound may be crowd murmur."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "One brief event at confidence 0.10, weak in both taggers (PANNs 0.12, BEATs 0.08), and not mentioned by the caption."
+  },
+  {
+   "name": "screams, impacts, tick and squeal (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption describes a scream, sharp impacts, a tick and a squeal, but no audio event supports them and they have no timing, so they may not be present and are not removed."
+  }
+ ],
+ "notes": "The crowd is clearly visible and the caption supports it. Speech is the main conflict: the taggers hear it but the caption denies it, so it is left unremoved.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2857,
+  "output_tokens": 1606
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYH7xLoSdebDyHnw"
+}

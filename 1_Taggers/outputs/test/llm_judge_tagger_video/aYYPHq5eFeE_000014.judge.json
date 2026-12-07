@@ -1,0 +1,108 @@
+{
+ "clip_id": "aYYPHq5eFeE_000014",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aYYPHq5eFeE_000014.events.json",
+  "video": "aYYPHq5eFeE_000014.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chanting or humming voice",
+   "audioset_labels": [
+    "Mantra",
+    "Chant",
+    "Humming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chanting voice",
+   "reason": "Three overlapping vocal labels all have low confidence (0.14 to 0.21), and the woman is not speaking or singing on screen, so the vocal sound is too weak to trust."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music at 0.31 confidence is heard while no instrument or performer is visible; the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "dog barking or howling",
+   "audioset_labels": [
+    "Animal",
+    "Howl",
+    "Dog",
+    "Canidae, dogs, wolves",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog howling",
+   "reason": "Dog and howl labels are heard over 6.6 to 8.3 s, with moderate confidence in the later part where both taggers agree, but no dog or other animal is shown; only a woman adjusting glasses is visible."
+  },
+  {
+   "name": "siren or vehicle",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "All three labels have very low confidence (0.09 to 0.11), and the beats tagger scores them especially low, so the siren is not reliably present."
+  }
+ ],
+ "notes": "The video shows a woman adjusting her glasses indoors, with no speech, instruments or animals visible, and it has an edited overlay, which suggests added audio. The only sound with moderate, two-model agreement is the dog group, which is judged off-screen. The music is also judged off-screen. The chant and siren detections are weak and are kept rather than removed.",
+ "remove": [
+  "background music",
+  "dog howling"
+ ],
+ "usage": {
+  "input_tokens": 2748,
+  "output_tokens": 1588
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ie3ogtSfDNCXL4k2"
+}

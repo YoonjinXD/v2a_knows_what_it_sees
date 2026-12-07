@@ -1,0 +1,54 @@
+{
+ "clip_id": "rmI5PeG9tSY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rmI5PeG9tSY_000030.events.json",
+  "video": "rmI5PeG9tSY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (orchestral strings)",
+   "audioset_labels": [
+    "Music",
+    "Bowed string instrument",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Cello",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected in two segments (Music conf 0.53 and 0.59, with string-instrument labels in both). No musical instrument or performer is visible; the video is a static image of a beach wedding setup with an edited overlay, so the score is most likely added in editing."
+  }
+ ],
+ "notes": "Violin, cello and bowed-string labels are hierarchy duplicates of the same music and were merged into one sound. The weak cello and string-section events were folded in rather than treated separately. No speech or other sounds are detected. The ocean waves are visible but no wave sound is tagged, so nothing is listed for them.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2585,
+  "output_tokens": 690
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2bXzH4m9HrCWXd7"
+}

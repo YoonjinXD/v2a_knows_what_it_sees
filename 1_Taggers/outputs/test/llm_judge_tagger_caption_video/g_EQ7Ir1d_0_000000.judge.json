@@ -1,0 +1,116 @@
+{
+ "clip_id": "g_EQ7Ir1d_0_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g_EQ7Ir1d_0_000000.events.json",
+  "video": "g_EQ7Ir1d_0_000000.video_tags.json",
+  "caption": "g_EQ7Ir1d_0_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping (first call)",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "bird perched on a pine tree",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The only tagger event is a brief Owl label at 0.15-0.4 s, heard by BEATs (0.69) but not PANNs (0.0). The caption describes a bird chirping at the start, and the video shows a perched bird during 0-1 s, so the call is attributed to the visible bird."
+  },
+  {
+   "name": "animal vocalization (mid-clip cluster)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Three overlapping labels with low confidence (0.10-0.23 per model) and no matching caption or visible animal; the labels are mutually inconsistent, so the detection is too weak to trust."
+  },
+  {
+   "name": "animal vocalization (late clip)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Low-confidence animal events (0.09-0.17) at 7.05-8.0 s and 9.3-10.0 s; the caption describes a bird chirping again, but the video shows the bird only in 0-1 s, so its source at these times is unclear."
+  },
+  {
+   "name": "creaking door",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "creaking door",
+   "reason": "The caption describes a creaking door between the two bird calls, but no audio event supports it and no door is visible, so it has no timing and cannot be confirmed."
+  },
+  {
+   "name": "speech (brief)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech at 0.65-1.9 s has very low confidence (0.19, PANNs 0.16, BEATs 0.21), and the caption reports no speech, so the detection is likely spurious."
+  }
+ ],
+ "notes": "The clip is a nature scene with a visible bird. Nothing is removed: the only confidently attributed sound is on screen, and the other detections are either weak false detections or uncertain. The owl tag most likely reflects the visible bird's call.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2790,
+  "output_tokens": 2651
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWJ5119YtpEgZUdv"
+}

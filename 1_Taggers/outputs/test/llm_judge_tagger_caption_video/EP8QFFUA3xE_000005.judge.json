@@ -1,0 +1,80 @@
+{
+ "clip_id": "EP8QFFUA3xE_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EP8QFFUA3xE_000005.events.json",
+  "video": "EP8QFFUA3xE_000005.video_tags.json",
+  "caption": "EP8QFFUA3xE_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 6.1
+    },
+    {
+     "start": 7.45,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "rain and fog on the car windshield",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rain falling",
+   "reason": "Taggers agree on rain at 2.25-6.1 s and 7.45-8.35 s (Rain and Rain on surface, with PANNs and BEATs both at moderate confidence in the first span). The caption describes rain on a hard surface, and the video shows rain on a windshield, so the source is visible."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunderstorm",
+    "Thunder"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunderstorm and Thunder are both weak (confidence about 0.1, each tagger below 0.15) and the caption does not mention thunder. The sound is probably not there, and it overlaps the rain event."
+  },
+  {
+   "name": "passing car and car door",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car passing",
+   "reason": "The caption describes a car passing and a car door opening and closing, but no tagger event supports either, and no vehicle or person is visible in the frames, only a fogged windshield. There is no timing, so it is not removed."
+  }
+ ],
+ "notes": "The rain events at 0.5-0.8 s (PANNs 0.01, BEATs 0.55) and 9.4-9.65 s (PANNs 0.05, BEATs 0.66) are inconsistent between taggers and were left out of the rain spans. No speech or music is reported by the caption or the taggers. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2874,
+  "output_tokens": 1358
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwymtJoGmiND4vgVT8"
+}

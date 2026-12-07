@@ -1,0 +1,82 @@
+{
+ "clip_id": "R97UPoZ9V08_000263",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "R97UPoZ9V08_000263.events.json",
+  "video": "R97UPoZ9V08_000263.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "classical guitar being played by a woman on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "Music is detected across the whole clip with good confidence from both taggers (0.69 overall, 0.58 PANNs, 0.81 BEATs). The video shows a woman playing a classical guitar, so the music has a visible source."
+  },
+  {
+   "name": "shaker and percussion",
+   "audioset_labels": [
+    "Maraca",
+    "Rattle (instrument)",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maraca shaker",
+   "reason": "These labels are weak (confidences 0.07 to 0.29), split across overlapping short events, and disagree between the two taggers. No maraca, rattle or marimba is visible, so the evidence is too thin to believe these sounds are present."
+  },
+  {
+   "name": "harp",
+   "audioset_labels": [
+    "Harp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "A single brief event (0.3 s) heard only by BEATs (0.55) and not by PANNs (0.01). No harp is visible, so it is likely a false detection."
+  }
+ ],
+ "notes": "The percussion-type labels are low-confidence and inconsistent, so they are treated as false detections. The main music is matched to the visible classical guitar, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2529,
+  "output_tokens": 1168
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ib5TzvjjkqY3t2L4"
+}

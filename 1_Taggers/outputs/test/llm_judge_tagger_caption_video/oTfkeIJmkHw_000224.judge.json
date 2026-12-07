@@ -1,0 +1,48 @@
+{
+ "clip_id": "oTfkeIJmkHw_000224",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oTfkeIJmkHw_000224.events.json",
+  "video": "oTfkeIJmkHw_000224.video_tags.json",
+  "caption": "oTfkeIJmkHw_000224.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "engine hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine hum",
+   "reason": "The caption describes a low, steady engine hum at the start, but no audio event supports it and no engine or vehicle is visible in the forest scene, so it cannot be judged and is kept."
+  },
+  {
+   "name": "ticks and impacts",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking impact",
+   "reason": "The caption describes sharp ticks and impacts throughout the clip, but no audio event supports them and no visible source produces them, so they are too thin to decide and are kept."
+  }
+ ],
+ "notes": "The audio taggers returned no events, so the only evidence is the caption's free description of an engine hum and impact sounds. The video shows only a dense forest with no visible sound sources or people. Caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2273,
+  "output_tokens": 666
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzNrH8d7Ak2JMsbye"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "H88-QfYsn2s_000496",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H88-QfYsn2s_000496.events.json",
+  "video": "H88-QfYsn2s_000496.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stream/water flowing",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "water in the pool, flowing and splashing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water stream",
+   "reason": "Two weak Stream events (confidence 0.15 each, both taggers low) fit the visible water, but the evidence is thin, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "boat/water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "One brief event with confidence 0.06, heard only weakly by PANNs (0.10) and barely by BEATs (0.01); no boat is visible in a pool scene."
+  }
+ ],
+ "notes": "Only weak tagger outputs; nothing is removed. The stream events are merged into one sound. The pool water is visible, but the evidence is too low to mark it on_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2075,
+  "output_tokens": 847
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4aYDaJb9FonZ4zh"
+}

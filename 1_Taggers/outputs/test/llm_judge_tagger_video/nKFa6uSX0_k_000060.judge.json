@@ -1,0 +1,63 @@
+{
+ "clip_id": "nKFa6uSX0_k_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nKFa6uSX0_k_000060.events.json",
+  "video": "nKFa6uSX0_k_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip with agreement from both taggers (PANNs 0.72, BEATs 0.58). The video reports three people in the store but none speaking or singing on screen, and the only visible source is a monkey, so the voices come from unseen people or narration."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "A single brief event at 1.9-2.9 s with very low confidence (0.14), weak in PANNs (0.23) and barely present in BEATs (0.04). No children are visible and the evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The monkey's possible chimpanzee vocalizations are not in the audio taggers' output, so no sound is listed for them. The speech verdict is off_screen because the video reports no on-screen speaking, though three people are visible in the store, so it is a moderately confident call.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2027,
+  "output_tokens": 888
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJS7aaCEAZrJ24HZ"
+}

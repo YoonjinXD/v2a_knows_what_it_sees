@@ -1,0 +1,123 @@
+{
+ "clip_id": "MWE5Rjht178_000156",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MWE5Rjht178_000156.events.json",
+  "video": "MWE5Rjht178_000156.video_tags.json",
+  "caption": "MWE5Rjht178_000156.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "start": 2.9,
+     "end": 7.45
+    },
+    {
+     "start": 7.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is reported by both taggers (confidence 0.39 to 0.54 across three events) and the caption says a woman speaks with no voice-over. The video shows only hands at a desk and reports no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "scissors cutting paper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "scissors and plastic sheet on the desk, being manipulated by hands",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "The caption mentions scissors cutting paper, and scissors are visible, but no tagger event supports the sound, so it has no timing and is left in place."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event with confidence 0.08, heard only weakly by PANNs (0.15) and not at all by BEATs (0.0), and the caption does not mention it."
+  },
+  {
+   "name": "shuffling cards",
+   "audioset_labels": [
+    "Shuffling cards"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shuffling cards",
+   "reason": "A brief event with confidence 0.1 (PANNs 0.15, BEATs 0.05) that the caption does not mention and that nothing on screen suggests."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events with low confidence (0.13 and 0.11) that are not mentioned by the caption and are weakly supported by the taggers."
+  }
+ ],
+ "notes": "Speech is the only well-established sound and is judged off-screen because the visible person is not speaking. Scissors are caption-only and kept as uncertain. The remaining tagger events are weak and are marked as false detections.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2731,
+  "output_tokens": 1679
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxu4F2KSXF1NVcwkK"
+}

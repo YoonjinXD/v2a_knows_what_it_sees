@@ -1,0 +1,45 @@
+{
+ "clip_id": "RB3Lv2xNMY4_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RB3Lv2xNMY4_000000.events.json",
+  "video": "RB3Lv2xNMY4_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the full clip (panns 0.54, beats 0.59), but the only person on screen is a golfer who is not speaking, and no other speaker is visible. The voice is therefore off-screen, such as narration or a voice-over."
+  }
+ ],
+ "notes": "The golf club clack is a visible sound source in the video but is not among the tagger events, so it is not listed. The speech event is consistent across both taggers, so it is not treated as a false detection.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1969,
+  "output_tokens": 436
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipichA9VYLKxzPF9"
+}

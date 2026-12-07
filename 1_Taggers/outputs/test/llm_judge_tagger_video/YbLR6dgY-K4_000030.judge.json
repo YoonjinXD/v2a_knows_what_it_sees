@@ -1,0 +1,49 @@
+{
+ "clip_id": "YbLR6dgY-K4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YbLR6dgY-K4_000030.events.json",
+  "video": "YbLR6dgY-K4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "banjo playing",
+   "audioset_labels": [
+    "Banjo",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Guitar",
+    "Bluegrass",
+    "Country"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "man playing banjo in a chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo",
+   "reason": "The Banjo, Music and Musical instrument tags span the whole clip, and the video shows a man playing a banjo throughout. The Guitar, Bluegrass and Country tags are weaker genre or misidentification labels for the same playing and do not indicate a separate source."
+  }
+ ],
+ "notes": "Merged all overlapping instrument and genre tags into one banjo sound. The Guitar tag is low-confidence and likely a misidentification of the banjo. The Country and Bluegrass tags are low-confidence genre labels, not separate sounds. No speech or other sources are visible or tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2400,
+  "output_tokens": 867
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipiJhGWw5feNwnXR"
+}

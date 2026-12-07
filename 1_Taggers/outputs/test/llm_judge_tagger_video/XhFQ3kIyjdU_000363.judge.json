@@ -1,0 +1,67 @@
+{
+ "clip_id": "XhFQ3kIyjdU_000363",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XhFQ3kIyjdU_000363.events.json",
+  "video": "XhFQ3kIyjdU_000363.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching of chips",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person eating chips at the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "eating crunch",
+   "reason": "Biting, chewing and crunch events line up with the visible person eating chips; confidences are low but the taggers agree and the source is shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.2,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event at 0.26 confidence where PANNs scores it 0.01 and only BEATs hears it (0.51), so the audio evidence is inconsistent; the person may be speaking on screen, but this detection is not reliable."
+  }
+ ],
+ "notes": "The chewing and crunch events were merged into one sound with two spans. The brief speech event is treated as a false detection and is not removed. No off-screen sounds were found.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2307,
+  "output_tokens": 814
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGUbzGNYxVHddaBr"
+}

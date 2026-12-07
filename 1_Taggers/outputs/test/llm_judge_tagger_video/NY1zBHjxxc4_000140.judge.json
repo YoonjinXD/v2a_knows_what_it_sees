@@ -1,0 +1,116 @@
+{
+ "clip_id": "NY1zBHjxxc4_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NY1zBHjxxc4_000140.events.json",
+  "video": "NY1zBHjxxc4_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at 0.0-0.95 s with low confidence (0.14) from both taggers, and no instrument or music source is visible."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Environmental noise",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "The bird and environment labels are all weak (confidence 0.07-0.15) and overlap each other, and no birds are visible in the barren landscape."
+  },
+  {
+   "name": "animal bleating",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals",
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Cattle, bovinae",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 7.05
+    },
+    {
+     "start": 7.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "two animals walking across the landscape",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal bleating",
+   "reason": "Two animals are visible, so the sound may be theirs, but the species is unclear. Sheep (0.44) and bleat (0.29) fit, while cattle and moo (PANNs 0.02) conflict, and the description does not name the species."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.85
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 9.3-10.01 s with moderate confidence from both taggers, but the video shows no people and no one speaking, so the source is off-screen."
+  }
+ ],
+ "notes": "The clip shows two animals walking on a barren landscape with no people or instruments. The strongest detections are the animal bleating, which is uncertain due to conflicting species labels, and the speech, which is off-screen. The music and bird detections are weak and treated as false detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2949,
+  "output_tokens": 2296
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXpwhchLsPaAWvFu"
+}

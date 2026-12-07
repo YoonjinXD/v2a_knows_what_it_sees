@@ -1,0 +1,95 @@
+{
+ "clip_id": "bGiOkcjz3oA_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bGiOkcjz3oA_000012.events.json",
+  "video": "bGiOkcjz3oA_000012.video_tags.json",
+  "caption": "bGiOkcjz3oA_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "The Animal event is weak but consistent across both taggers (about 0.2). The caption describes a dog barking, while the video shows only a falcon, so the source conflicts and cannot be resolved."
+  },
+  {
+   "name": "rowboat or canoe",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "A very brief event with confidence 0.05, heard weakly by PANNs (0.1) and not at all by BEATs (0.0). The caption does not mention a boat."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Only the caption mentions wind, with no audio event and no timing. The outdoor natural setting could make wind plausible, but it may not be present."
+  },
+  {
+   "name": "bicycle or tricycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only the caption mentions a bicycle or tricycle, with no audio event and no visible bicycle in the video description."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Only the caption mentions a bell, with no audio event and no visible bell in the video description."
+  }
+ ],
+ "notes": "Taggers agree on little: both events are low-confidence, and the caption names sounds the taggers did not detect. Nothing is removed because no sound is confidently off-screen. The falcon is visible but its hooting or squawking is not supported by the audio events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2447,
+  "output_tokens": 1357
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCPZk7kSFaG1k2Nq"
+}

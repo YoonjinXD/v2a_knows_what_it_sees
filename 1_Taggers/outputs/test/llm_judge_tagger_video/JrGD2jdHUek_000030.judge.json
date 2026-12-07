@@ -1,0 +1,104 @@
+{
+ "clip_id": "JrGD2jdHUek_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JrGD2jdHUek_000030.events.json",
+  "video": "JrGD2jdHUek_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "French horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in a suit playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass and trumpet tags recur across the whole clip with moderate to good confidence from both taggers, and a man playing trumpet is visible throughout. The French horn tags overlap the same brass sound and are merged into it."
+  },
+  {
+   "name": "music (piano and trumpet performance)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing piano at a grand piano, man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano and trumpet music",
+   "reason": "The Music tag spans the full clip, and both a piano and a trumpet are being played on screen, so the music has visible performers. No piano event was tagged, so the piano contribution is inferred from the video only."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "A single brief event with low confidence (0.13), weak in both PANNs (0.14) and BEATs (0.11), and no flute is visible."
+  },
+  {
+   "name": "trombone",
+   "audioset_labels": [
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "Low-confidence trombone events (0.22 and 0.20) with weak PANNs scores, and no trombone is visible. The brass sound is already explained by the visible trumpet."
+  }
+ ],
+ "notes": "Brass hierarchy duplicates were merged into one trumpet sound. The Music event was kept as a separate on-screen sound because both the trumpet and piano are visible performers. The generic Musical instrument events were folded into the music entry. No piano-specific audio event was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2871,
+  "output_tokens": 1654
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hdHBRugkDNgWedGd"
+}

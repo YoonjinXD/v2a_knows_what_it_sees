@@ -1,0 +1,37 @@
+{
+ "clip_id": "NIRIm_X74e8_000101",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NIRIm_X74e8_000101.events.json",
+  "video": "NIRIm_X74e8_000101.video_tags.json",
+  "caption": "NIRIm_X74e8_000101.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sharp impact sounds (golf club striking ball)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "golf club hitting a golf ball",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "golf club impact",
+   "reason": "The taggers returned no audio events, so there is no timing or confidence. The caption describes sharp impact sounds, and the video shows a golf club hitting a ball in the first 0-2 seconds. Without audio-event support the sound cannot be confirmed, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "No tagger events were returned. The only audio evidence is the caption's description of sharp and dull impact sounds, which plausibly match the visible golf strike. No speech or music is reported by either the caption or the video.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 636
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hci9bh1c85X22Q"
+}

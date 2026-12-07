@@ -1,0 +1,82 @@
+{
+ "clip_id": "-t-htrAtNvM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-t-htrAtNvM_000030.events.json",
+  "video": "-t-htrAtNvM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "truck engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "parked truck on the snowy street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "A truck is visible and stationary on the street, which fits an idling engine. The Vehicle event spans the whole clip, and the two short Truck events fall inside it with low confidence, so they are merged into this sound."
+  },
+  {
+   "name": "reversing beeps",
+   "audioset_labels": [
+    "Reversing beeps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "reversing beeps",
+   "reason": "BEATs hears it strongly (0.75) but PANNs barely does (0.03), so the taggers conflict. The truck is shown stationary, not reversing, so the source is unclear. It is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 5.1-8.3 s (confidence 0.59). The video reports one person, a worker, and states they are not speaking on screen, so the voice has no visible source and is likely narration or off-screen speech."
+  }
+ ],
+ "notes": "The Vehicle event covers the whole clip and the truck is visible, so the engine sound is kept. The reversing-beep detection is contested between the two taggers and is left unremoved. Speech is the only sound removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2218,
+  "output_tokens": 1130
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1guNjF6fqX9dqZGXZ"
+}

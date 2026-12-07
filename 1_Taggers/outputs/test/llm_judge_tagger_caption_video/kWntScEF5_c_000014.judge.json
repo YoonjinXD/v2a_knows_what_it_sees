@@ -1,0 +1,77 @@
+{
+ "clip_id": "kWntScEF5_c_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kWntScEF5_c_000014.events.json",
+  "video": "kWntScEF5_c_000014.video_tags.json",
+  "caption": "kWntScEF5_c_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Single low-confidence event (confidence 0.1; PANNs 0.2, BEATs 0.01) that is weak in both taggers and not mentioned by the caption, and no snapping source is visible."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "man moving in the backyard",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption mentions footsteps at the start, but no tagger event supports it and it has no timing. A man is visible in the backyard, so the source may be on screen."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption mentions a motor vehicle on the road and a later vehicle, but no audio event or visible vehicle supports it, so it may not be present."
+  },
+  {
+   "name": "hammering or chopping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "man chopping wood with an axe",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "The caption describes a hammer sound with no tagger event. The video shows a man chopping wood, which may be the same sound described differently, so the verdict stays uncertain."
+  }
+ ],
+ "notes": "Only one weak tagger event exists (finger snapping, low confidence in both models), so it is a false detection. The caption describes sounds with no audio events; these are listed as uncertain and never removed. Nothing is removed in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2378,
+  "output_tokens": 1216
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYGo6yxa6y6Q2ZV5"
+}

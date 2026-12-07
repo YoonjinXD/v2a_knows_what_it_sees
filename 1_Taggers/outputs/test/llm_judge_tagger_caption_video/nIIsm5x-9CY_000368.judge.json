@@ -1,0 +1,48 @@
+{
+ "clip_id": "nIIsm5x-9CY_000368",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nIIsm5x-9CY_000368.events.json",
+  "video": "nIIsm5x-9CY_000368.video_tags.json",
+  "caption": "nIIsm5x-9CY_000368.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chopping with knife",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "person cutting wood with a knife on a rock outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "knife cutting wood",
+   "reason": "Two Chop events, both weak (mean confidence 0.11-0.12), are merged into one sound. The caption independently describes a knife cutting through a hard object, and the video shows a person cutting wood with a knife, so the source is visible and the sound is kept."
+  }
+ ],
+ "notes": "Caption speech and music fields are both negative, so no speech or music sounds are listed. The video has an edited overlay, but it does not change the verdict for the chopping sound. The tagger confidences are low, but the caption and video agree, so the sound is not treated as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2438,
+  "output_tokens": 628
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvMBgbcwUcoMWvbH"
+}

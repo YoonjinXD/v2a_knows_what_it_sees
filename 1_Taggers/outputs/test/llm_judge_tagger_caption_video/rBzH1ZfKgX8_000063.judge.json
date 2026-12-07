@@ -1,0 +1,132 @@
+{
+ "clip_id": "rBzH1ZfKgX8_000063",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rBzH1ZfKgX8_000063.events.json",
+  "video": "rBzH1ZfKgX8_000063.video_tags.json",
+  "caption": "rBzH1ZfKgX8_000063.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train passing",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.4,
+     "end": 2.15
+    },
+    {
+     "start": 2.9,
+     "end": 3.15
+    },
+    {
+     "start": 3.4,
+     "end": 4.85
+    },
+    {
+     "start": 8.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "Union Pacific train moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "Several repeated train and railcar events are heard across the clip, and the video shows a train moving on tracks for the whole clip. Tagger confidences are low (about 0.3) but consistent across events."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "train wheels on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "A brief squeal overlaps the train events at 8.2-8.6 s, and a train is visible on the tracks. The tagger confidence is moderate (0.34)."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only one weak event (confidence 0.11, PANNs 0.15, BEATs 0.08) is heard, and the caption reports no music."
+  },
+  {
+   "name": "jet engine",
+   "audioset_labels": [
+    "Jet engine",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jet engine",
+   "reason": "Weak events (jet engine 0.15, vehicle 0.23, with PANNs near zero) fall just after the train event, and the caption mentions an aircraft engine. No aircraft is visible, but the sound could be the train's tail."
+  },
+  {
+   "name": "vehicle or aircraft",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "Vehicle (0.11) and aircraft (0.07) events are very weak, with PANNs near 0.1 and BEATs at 0.04 to 0.11. Neither is visible on screen."
+  }
+ ],
+ "notes": "The clip shows a moving train, so train sounds are on-screen. The caption's aircraft and vehicle mentions are not supported by visible sources or strong audio evidence, so nothing is removed. No speech or music is reported by the caption, and no voice-over is present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3312,
+  "output_tokens": 2397
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXXnQXDUoZUHcBNh"
+}

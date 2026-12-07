@@ -1,0 +1,68 @@
+{
+ "clip_id": "61AnSRve74M_000270",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "61AnSRve74M_000270.events.json",
+  "video": "61AnSRve74M_000270.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.65
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip, with a weak musical instrument tag at 0.95-2.9s that is folded into it. The video shows a street with pedestrians and cars, and no musical instrument or performer is visible, so the music is likely added in editing or comes from an unseen source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.55,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief speech event at 9.55-9.95s is heard only by BEATs (0.62) while PANNs scores it at 0.04, so the evidence is inconsistent. Pedestrians are visible, but the detection is too weak to trust."
+  }
+ ],
+ "notes": "The short music event at 9.85-10.01s is merged into the main music sound. The musical instrument tag is weak and consistent with the music. Pedestrians may be talking on screen, but the speech tag is too inconsistent to count as a real sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2191,
+  "output_tokens": 1009
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hW6UR2j7K8aGn6Mv"
+}

@@ -1,0 +1,76 @@
+{
+ "clip_id": "-OJzsMV1G1A_000061",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-OJzsMV1G1A_000061.events.json",
+  "video": "-OJzsMV1G1A_000061.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "chainsaw being used to cut wood in a snowy yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Chainsaw event spans the whole clip with 0.51 confidence and the video shows a person cutting wood with a chainsaw."
+  },
+  {
+   "name": "tools and wood-cutting sounds",
+   "audioset_labels": [
+    "Tools",
+    "Wood",
+    "Sawing",
+    "Power tool"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "chainsaw cutting wood, the same source as the chainsaw sound",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "These are brief, low-confidence events (0.08 to 0.24, mostly one model) that duplicate the chainsaw sound; they add no independent evidence of a separate sound."
+  }
+ ],
+ "notes": "The only strong sound is the chainsaw, which is visibly the source. Secondary tool and wood labels overlap with it and are treated as weak duplicates, not separate off-screen sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2387,
+  "output_tokens": 478
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hQPdmjASQohXRtmZ"
+}

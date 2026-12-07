@@ -1,0 +1,103 @@
+{
+ "clip_id": "ztfegVzqeCI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ztfegVzqeCI_000030.events.json",
+  "video": "ztfegVzqeCI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.05
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performer on stage with electronic music equipment and a visible MOOG pedal",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip with moderate confidence (0.52 and 0.61). A performer and a MOOG pedal are visible, but the frames do not show clearly that the visible gear is producing this music, so the source is not confirmed."
+  },
+  {
+   "name": "scratching",
+   "audioset_labels": [
+    "Scratching (performance technique)",
+    "Scratch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scratching",
+   "reason": "Two brief, low-confidence events (0.22 and 0.14) overlap the music span and are weakly supported by both taggers. No turntable or scratching action is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "singing person on screen",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event with low confidence (0.18, panns 0.13) that may be part of the singing. The evidence is too weak to confirm it."
+  },
+  {
+   "name": "theremin",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "Only BEATs detects this short event (beats 0.64, panns 0.0), so the taggers are inconsistent. No theremin is visible."
+  }
+ ],
+ "notes": "The clip shows a single singer with electronic music equipment. Music is kept as uncertain rather than removed because the link between the visible gear and the audio is not established. Brief, weak events are marked as false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2340,
+  "output_tokens": 1452
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpumTpFfqBrZ7piw"
+}

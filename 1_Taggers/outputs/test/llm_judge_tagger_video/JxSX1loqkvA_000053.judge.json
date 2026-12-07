@@ -1,0 +1,119 @@
+{
+ "clip_id": "JxSX1loqkvA_000053",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JxSX1loqkvA_000053.events.json",
+  "video": "JxSX1loqkvA_000053.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse clip-clop / hoofbeats",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Both taggers score this weakly (confidence 0.11 to 0.18, BEATs 0.07 to 0.08 on the horse and clip-clop labels). No horse is visible; the on-screen animals are dogs and cats, so the evidence is too thin to trust."
+  },
+  {
+   "name": "dog barking / animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "dogs playing and moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dogs are visible playing for the whole clip, matching the animal and pet labels from 6.1 to 8.95 s. Tagger confidence is low, especially from BEATs, but the visible source supports the sound and it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "BEATs scores speech strongly (0.41) while PANNs scores it weakly (0.11). The video reports no speaking person on screen and the clip has edited overlays, so it could be voice-over, but the evidence conflicts."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single 0.35 s event at confidence 0.08, with BEATs at 0.04. It is too brief and weak to believe, and no source is seen at that time."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "A very brief event at confidence 0.06, with BEATs at 0.01. Only one tagger weakly hears it, so it is likely a false detection."
+  }
+ ],
+ "notes": "All tagger confidences are low. Dog sounds are kept as on_screen because dogs are visible. The speech verdict is left uncertain because the taggers disagree and the video shows no speaker. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2454,
+  "output_tokens": 1953
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gvN4ER9Yofq63QZx"
+}

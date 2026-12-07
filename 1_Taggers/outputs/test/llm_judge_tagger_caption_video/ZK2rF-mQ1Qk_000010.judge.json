@@ -1,0 +1,122 @@
+{
+ "clip_id": "ZK2rF-mQ1Qk_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZK2rF-mQ1Qk_000010.events.json",
+  "video": "ZK2rF-mQ1Qk_000010.video_tags.json",
+  "caption": "ZK2rF-mQ1Qk_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip from both taggers (0.61 and 0.71) and the caption confirms instrumental music, but the video shows no instrument or performer, only two slot machines, so the source is not on screen."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Tapping (guitar technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "The guitar and instrument events are all low confidence (about 0.12 to 0.33) and split across several segments, and the caption describes a keyboard rather than a guitar; no instrument is visible, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "ice cream truck jingle",
+   "audioset_labels": [
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "A single brief event heard only by BEATs (0.72), with PANNs at 0.01, and the caption and video do not mention anything like it."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption says the audio starts with a bell ringing, but no audio event supports it and it has no timing; the slot machines' chimes may be the source."
+  },
+  {
+   "name": "door opening",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Only the caption mentions a door opening, with no audio event or timing, and no door is visible in the video."
+  },
+  {
+   "name": "door closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "Only the caption mentions a door closing, with no audio event or timing, and no door is visible in the video."
+  }
+ ],
+ "notes": "The caption describes a bell and door sounds that no tagger detected, and its music description (keyboard) conflicts with the guitar tags. Speech is absent in both the caption and the audio events. The music is judged off-screen because no instrument or performer is shown.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3092,
+  "output_tokens": 2292
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8U6QRMLysTQvJi3"
+}

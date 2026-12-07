@@ -1,0 +1,96 @@
+{
+ "clip_id": "JxSX1loqkvA_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JxSX1loqkvA_000083.events.json",
+  "video": "JxSX1loqkvA_000083.video_tags.json",
+  "caption": "JxSX1loqkvA_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "two dogs wrestling on dry grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers weakly hear an Animal event at 2.25-3.2 s (confidence 0.15), and the caption describes a dog barking. The video shows two dogs wrestling for the whole clip, so a visible source plausibly makes the sound, and it is kept."
+  },
+  {
+   "name": "explosion or eruption",
+   "audioset_labels": [
+    "Eruption",
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Eruption (confidence 0.08, BEATs 0.0) and Explosion (confidence 0.06) are the same hierarchy-related sound, heard only weakly by PANNs. The caption does not mention it and nothing on screen suggests a blast, so the detection is too weak to trust."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption says wind blows at the start, but no audio event supports it and it has no timing. Its presence is unconfirmed, so it is not removed."
+  },
+  {
+   "name": "person breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "The caption mentions breathing, but no audio event supports it and no person is on screen. The sound is unconfirmed and has no timing, so it is not removed."
+  },
+  {
+   "name": "car passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car passing",
+   "reason": "The caption mentions a passing car, but no audio event supports it and no vehicle is visible. The sound is unconfirmed and has no timing, so it is not removed."
+  }
+ ],
+ "notes": "The video has an edited overlay, but that does not change the sound judgments. No speech or music is reported by the taggers or the caption. Only the dog barking is a supported sound, and it has a visible source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2480,
+  "output_tokens": 1610
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWywTj1t375Na6dF"
+}

@@ -1,0 +1,83 @@
+{
+ "clip_id": "ZBRItmcal3w_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZBRItmcal3w_000000.events.json",
+  "video": "ZBRItmcal3w_000000.video_tags.json",
+  "caption": "ZBRItmcal3w_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird singing",
+   "reason": "Bird tagger (conf 0.28, both models agree moderately) and caption ('a bird singing' at the start) support it, but the indoor scene shows only a woman and a child and no bird."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two short, low-confidence events (0.14 and 0.20) that overlap the bird event and are not mentioned by the caption; too weak to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman speaking on screen (child making hand gestures, possibly talking)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech tagger (conf 0.59) and caption agree on speech with no voice-over, and two people are on screen and one is speaking. The caption's 'man speaking' has no visible man, so the speaker identity conflicts with the frames."
+  }
+ ],
+ "notes": "Video has an edited overlay, which may matter for interpreting the audio. The caption's speaker sequence (woman, then man) does not match the two visible people, so the speech verdict is left uncertain and not removed.",
+ "remove": [
+  "bird singing"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1362
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCPVyiP3dGLniPp5"
+}

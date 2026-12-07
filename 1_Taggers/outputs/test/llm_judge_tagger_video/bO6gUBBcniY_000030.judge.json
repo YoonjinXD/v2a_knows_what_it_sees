@@ -1,0 +1,65 @@
+{
+ "clip_id": "bO6gUBBcniY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bO6gUBBcniY_000030.events.json",
+  "video": "bO6gUBBcniY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (narration or voice-over)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across 0.0-8.3 s by both taggers (Speech conf 0.71). The video reports no one speaking or singing on screen, and the only visible sources are the bagpipe players, who are not speaking. The video also has an edited overlay, which suggests a voice-over. The two low-confidence narration events fall within this span and are merged into it."
+  },
+  {
+   "name": "applause",
+   "audioset_labels": [
+    "Applause"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "applause",
+   "reason": "Applause is heard from 7.7 s to the end, with moderate confidence from both taggers (0.53). The stage performers could be the source, but no audience is described in view, so the source is unclear. Because the evidence is mixed, it is not removed."
+  }
+ ],
+ "notes": "Bagpipes are visible and playing, but no bagpipe or instrument event appears in the audio tagger output, so no bagpipe sound is listed. The description also lists 'melodic tones' as a possible sound, which is not backed by the taggers.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2219,
+  "output_tokens": 1028
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1j2NJwQimnLX6toeB"
+}

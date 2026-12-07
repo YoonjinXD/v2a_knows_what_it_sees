@@ -1,0 +1,140 @@
+{
+ "clip_id": "aPGfndmW1zM_000263",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aPGfndmW1zM_000263.events.json",
+  "video": "aPGfndmW1zM_000263.video_tags.json",
+  "caption": "aPGfndmW1zM_000263.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.75,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 4.1
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers across four spans and the caption confirms a man speaking with no voice-over flag. The video reports no one speaking or singing on screen, so the speaker is not visible."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and dog labels are low confidence (0.09 to 0.21), with weak support from one tagger, and the caption does not mention any animal sound. No dog is visible in the scene."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Clapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "A single brief event with very low confidence (0.06) and almost no beats_conf support. The caption does not mention clapping."
+  },
+  {
+   "name": "ball bouncing",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "ping pong ball being hit back and forth on the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "The tagger's basketball bounce event is weak (0.13) but the caption describes a bouncing ball, and a ball is visibly being hit in the table tennis match. The label is wrong for a ping pong ball, but the source is on screen."
+  },
+  {
+   "name": "motor vehicle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle",
+   "reason": "The caption mentions a motor vehicle on the road at the start, but no audio event supports it and no timing is given. The scene is an indoor table tennis court with no vehicle visible."
+  },
+  {
+   "name": "squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeal",
+   "reason": "The caption mentions a squeal, but no audio event supports it and it has no timing. A player's shoe squeak on the court is a possible on-screen source, but this is unconfirmed."
+  }
+ ],
+ "notes": "Speech is the only sound with solid support, and it is judged off-screen because no speaker is visible, so it is removed. Tagger events for dog and clapping are weak and treated as false detections. The caption-only motor vehicle and squeal are uncertain and never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2933,
+  "output_tokens": 2260
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxR2qQtFBK856nRha"
+}

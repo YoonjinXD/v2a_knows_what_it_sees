@@ -1,0 +1,47 @@
+{
+ "clip_id": "3sQrJVyxju0_000065",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sQrJVyxju0_000065.events.json",
+  "video": "3sQrJVyxju0_000065.video_tags.json",
+  "caption": "3sQrJVyxju0_000065.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "mandolin music",
+   "audioset_labels": [
+    "Mandolin",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a man and a woman playing guitars, with a mandolin visible in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "Mandolin (conf 0.63) and Music (conf 0.62) are heard across the whole clip, with plucked-string events in the same span, and the caption describes a mandolin melody and solo. The video shows a mandolin and guitars being played on screen, so the source is visible and the sound is kept."
+  }
+ ],
+ "notes": "The caption's music answer is not a background score, and there is no speech or voice-over. The tagged plucked-string events are the same performance as the mandolin, so they are merged into one sound. The video reports singing on screen, but no speech or singing is heard in the audio, so no separate vocal sound is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2733,
+  "output_tokens": 941
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwvGgQQamZu5v7Sr2"
+}

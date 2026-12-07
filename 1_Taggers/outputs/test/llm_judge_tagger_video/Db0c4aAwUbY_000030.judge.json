@@ -1,0 +1,46 @@
+{
+ "clip_id": "Db0c4aAwUbY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Db0c4aAwUbY_000030.events.json",
+  "video": "Db0c4aAwUbY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "steel drum music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Steelpan",
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steel drums being played by a group of people in blue shirts",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steel drum music",
+   "reason": "Steelpan (0.74) and Music (0.77) are heard across the whole clip, and the video shows people playing steel drums with drumsticks. The Musical instrument and Drum labels are weaker hierarchy or percussion duplicates of the same sound, so they are merged here."
+  }
+ ],
+ "notes": "Tagger labels overlap heavily in the AudioSet hierarchy. The only lower-confidence event is Drum (0.21, starting at 0.3 s), which is folded into the steel drum percussion rather than kept as a separate sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2147,
+  "output_tokens": 702
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h2KHrXVdujfKHE8A"
+}

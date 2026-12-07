@@ -1,0 +1,101 @@
+{
+ "clip_id": "7ix-byDY_3A_000061",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7ix-byDY_3A_000061.events.json",
+  "video": "7ix-byDY_3A_000061.video_tags.json",
+  "caption": "7ix-byDY_3A_000061.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rattling percussion",
+   "audioset_labels": [
+    "Maraca",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca rattling",
+   "reason": "The caption describes rattling sounds at the start, which fits the Maraca tag (0.32), but the Music tag (0.65) and the caption's no-music answer conflict. No instrument or maraca is visible, and the only visible sound source is the seated man, so the source cannot be settled."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man sitting in the room, visibly talking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.45 and 0.56) are supported by the caption's speech answer and the video showing a talking man. The caption reports no voice-over."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "The caption mentions ticking sounds near the end, but no tagger event supports them and they have no timing, so they may not be present."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events at confidence 0.08 to 0.10, with weak PANNs and BEATs scores, are too weak to trust and are not mentioned in the caption."
+  }
+ ],
+ "notes": "The clip has one clearly visible sound source, a man talking, whose speech is kept. The percussion-like rattling and the music tag conflict with the caption and with the lack of any visible instrument, so they are left uncertain rather than removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2719,
+  "output_tokens": 1721
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzLcxoRuMFYmAfngh"
+}

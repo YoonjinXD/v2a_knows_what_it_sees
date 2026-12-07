@@ -1,0 +1,57 @@
+{
+ "clip_id": "x2ztI3YNu9o_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "x2ztI3YNu9o_000030.events.json",
+  "video": "x2ztI3YNu9o_000030.video_tags.json",
+  "caption": "x2ztI3YNu9o_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "accordion music",
+   "audioset_labels": [
+    "Accordion",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing accordion in a snowy forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Accordion (0-10.01s, conf 0.78) and Music (conf 0.61) are the same performed sound, and the two low-confidence Musical instrument events overlap it, so they are merged. The caption describes instrumental accordion music that is not a background score, and the video shows a man playing an accordion."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption mentions a sudden loud bang, but no audio event supports it and it has no timing, so it is kept as uncertain and not removed."
+  }
+ ],
+ "notes": "No speech or voice-over is reported, and the music is the on-screen accordion rather than an added score. The bang is caption-only and has no timing, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2643,
+  "output_tokens": 849
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9QgraL3H7m8pjfj"
+}

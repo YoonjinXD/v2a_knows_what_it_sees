@@ -1,0 +1,102 @@
+{
+ "clip_id": "cN5WLE0XTsE_000185",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cN5WLE0XTsE_000185.events.json",
+  "video": "cN5WLE0XTsE_000185.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in three spans with low confidence (0.26 to 0.31), and the only instrument visible is a resting drum set, so it is unclear whether a visible source produces it or it is music added in editing."
+  },
+  {
+   "name": "drum kit sounds",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Musical instrument",
+    "Drum kit",
+    "Snare drum",
+    "Bass drum",
+    "Rimshot",
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "drum set (resting, not shown being played)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "A drum set is visible, but the vision model describes it as resting and the clip is a static image with no player, while the drum taggers are weak (confidence 0.11 to 0.32) and conflict on the exact events."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Cowbell is tagged at low confidence (0.15 and 0.10), with weak scores from both models, and no cowbell is visible in the frames."
+  }
+ ],
+ "notes": "Static image of a resting drum set in a cluttered room with no people. Audio confidences are all low, so the verdicts lean toward uncertain and nothing is marked for removal. The 0.95 to 1.6 s percussion event is weak in both models and could be a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 2162
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQRBzDUA3jzipwbs"
+}

@@ -1,0 +1,74 @@
+{
+ "clip_id": "l_LlE4MnLCU_000058",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l_LlE4MnLCU_000058.events.json",
+  "video": "l_LlE4MnLCU_000058.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "poultry or bird vocalization",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Bird",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Low-confidence events (mostly 0.08 to 0.33) that the two taggers disagree on, and the frames show only a ferret and a hand in a metal basket, so no bird or livestock is visible. The evidence is too weak to confirm the sound is present, so it is not removed."
+  },
+  {
+   "name": "rodent squeak",
+   "audioset_labels": [
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 2.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rodent squeaking",
+   "reason": "One brief event at 2.4-2.7s heard only by BEATs (0.59), with PANNs at 0.0. The visible ferret could plausibly make such a sound, so the source is not settled."
+  }
+ ],
+ "notes": "The clip shows a ferret being petted with only soft petting noise expected. The bird and livestock tags are weak, scattered, and unsupported by any visible source, so they are treated as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3272,
+  "output_tokens": 1620
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKBcwTFui9jZVTiz"
+}

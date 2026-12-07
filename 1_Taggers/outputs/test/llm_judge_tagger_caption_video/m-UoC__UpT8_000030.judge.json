@@ -1,0 +1,124 @@
+{
+ "clip_id": "m-UoC__UpT8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m-UoC__UpT8_000030.events.json",
+  "video": "m-UoC__UpT8_000030.video_tags.json",
+  "caption": "m-UoC__UpT8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip (confidence 0.39, both taggers) and the caption reports a man speaking with no voice-over flag. The video is a static image of a car back seat with no people visible, so the speaker is off-screen."
+  },
+  {
+   "name": "insect and cricket chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "Insect and Cricket events recur in three segments with mean confidences of about 0.12 to 0.35, and the two taggers disagree on several of them. The caption does not mention insects, and no insects or outdoor setting are visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events with confidences of 0.07 and 0.10, and BEATs scores of 0.03, are too weak to believe. The caption does not mention them."
+  },
+  {
+   "name": "squeal",
+   "audioset_labels": [
+    "Squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeal",
+   "reason": "One brief event at 0.65 seconds with confidence 0.07 and BEATs at 0.01. It is not supported by the caption or the video."
+  },
+  {
+   "name": "car door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "car interior is visible, but no door is shown moving",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door",
+   "reason": "The caption describes a car door opening and then closing, but no audio event supports this and it has no timing. A car interior is visible, but the door action is not shown, so it may not be there."
+  }
+ ],
+ "notes": "The speech is the only sound with strong multi-model support, and it is off-screen because the video is a static image with no people. The insect sounds are the main ambiguity and are kept as uncertain rather than removed. Nothing on screen produces the sounds, so the speech is the only removal candidate.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2931,
+  "output_tokens": 1759
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux263WPkJEL3qAG1dJ"
+}

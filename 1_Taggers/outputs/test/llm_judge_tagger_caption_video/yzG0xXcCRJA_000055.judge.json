@@ -1,0 +1,130 @@
+{
+ "clip_id": "yzG0xXcCRJA_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yzG0xXcCRJA_000055.events.json",
+  "video": "yzG0xXcCRJA_000055.video_tags.json",
+  "caption": "yzG0xXcCRJA_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "cows grazing and moving in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Strong tagger agreement over 8.0-10.02 s (conf about 0.55) with a weaker earlier event at 6.4-7.35 s; the caption reports a cow mooing and the video shows cows in view."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two moderate taggers' speech events (conf 0.25 and 0.28, mostly from BEATs), but the caption's yes/no answer says no speech while its free description says a man speaks; the only person on screen is a child who is not speaking."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief, low-confidence event (conf 0.15) that both taggers weakly rate, with no matching caption mention of animal sounds at that time."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low confidence (0.08) and short, with one tagger only weakly supporting it; the caption describes wind, which is a separate sound."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Only the caption describes wind blowing throughout the clip, with no matching audio event; the outdoor setting could show it, but the evidence is too thin to decide."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions birds chirping, with no audio event and no birds described in the video."
+  }
+ ],
+ "notes": "Cattle mooing is well supported and visible. The caption's speech answer conflicts with its own description of a man speaking, and the taggers' speech events are moderate, so it is left uncertain and not removed. Wind and birds are caption-only and have no timing, so they are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2967,
+  "output_tokens": 2142
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQLy497mvc6vnLV8"
+}

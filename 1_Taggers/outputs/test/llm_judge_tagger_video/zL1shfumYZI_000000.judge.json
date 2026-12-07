@@ -1,0 +1,43 @@
+{
+ "clip_id": "zL1shfumYZI_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zL1shfumYZI_000000.events.json",
+  "video": "zL1shfumYZI_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snake hiss",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "a snake coiled around a rock in a terrarium",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hiss",
+   "reason": "A single brief event (0.65 s) with low confidence (0.23 mean; PANNs 0.11, BEATs 0.36), so the audio evidence is too weak to confirm. A snake is visible, so if the sound were real it would be on screen, and it is not removed in any case."
+  }
+ ],
+ "notes": "Only one audio event was detected. The static image shows a snake, which is a plausible source, but the tagger evidence is too weak to act on. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1909,
+  "output_tokens": 593
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1heXCVzSfWVEGgKkG"
+}

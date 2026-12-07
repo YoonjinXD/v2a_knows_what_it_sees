@@ -1,0 +1,47 @@
+{
+ "clip_id": "nIIsm5x-9CY_000368",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nIIsm5x-9CY_000368.events.json",
+  "video": "nIIsm5x-9CY_000368.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chopping",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "person cutting wood with a knife on a rock outdoors",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chopping",
+   "reason": "Two brief Chop events with low confidence (0.12 and 0.11) and very weak BEATs scores (0.05 and 0.02), so the taggers agree poorly. Even if the sound is real, a person cutting wood is visible, so it would be on-screen and not removed."
+  }
+ ],
+ "notes": "Both tagger events are weak and only partly supported by PANNs, so the chopping sound is treated as a likely false detection. Nothing is removed. The video shows a knife cutting wood, which would match the sound if it is present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2020,
+  "output_tokens": 518
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1guNoB8VNkRiQxyBc"
+}

@@ -1,0 +1,80 @@
+{
+ "clip_id": "T7SR0jZj4zA_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T7SR0jZj4zA_000000.events.json",
+  "video": "T7SR0jZj4zA_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Ambient music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip with moderate confidence from both taggers (0.39 overall, BEATs 0.52). The video shows aerial city views with no visible instrument or performer, and it has an edited overlay, so the score was likely added in editing."
+  },
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.85
+    },
+    {
+     "start": 3.6,
+     "end": 4.05
+    },
+    {
+     "start": 6.7,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gong",
+   "reason": "Gong labels have low confidence (0.25 to 0.32). PANNs scores are very weak (0.02 to 0.17) while BEATs is moderate, so the taggers disagree. No gong or percussion is visible, so the sound is probably a weak or spurious detection."
+  }
+ ],
+ "notes": "The Music and Ambient music events are hierarchy duplicates and were merged. Gong events were kept separate because they do not overlap the music spans consistently, but the evidence is weak. Nothing on screen produces sound: the video is aerial city footage with no people or instruments.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2250,
+  "output_tokens": 1112
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQuodYPJDDVQmaeJ"
+}

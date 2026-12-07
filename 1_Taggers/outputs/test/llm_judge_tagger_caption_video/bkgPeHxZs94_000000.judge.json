@@ -1,0 +1,84 @@
+{
+ "clip_id": "bkgPeHxZs94_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkgPeHxZs94_000000.events.json",
+  "video": "bkgPeHxZs94_000000.video_tags.json",
+  "caption": "bkgPeHxZs94_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "beep",
+   "audioset_labels": [
+    "Beep, bleep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "Brief 0.3 s event with very low confidence (0.08; PANNs 0.11, BEATs 0.04) and the caption does not mention a beep at this point, so it is too weak to believe."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Tagger Music at 0.56 and the caption reports an instrumental background score, which suggests off-screen music added in editing. However, the video shows a guitar being played, and the caption also mentions a keyboard that is not visible. The static image with an overlay makes the source unclear, so it is left uncertain and not removed."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "person playing guitar (whole clip, per the video description)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Several guitar-related tagger events at about 0.2 to 0.34 confidence overlap at 7.05 to 9.8 s, and the caption describes a guitar playing. A guitar is visible, but the video is a static image with an overlay, so it cannot confirm that the person is the source of the sound."
+  }
+ ],
+ "notes": "Guitar and music may both be present. The clip is a static image with an edited overlay, so the visible-source evidence for the guitar is unreliable. Everything uncertain is kept, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2817,
+  "output_tokens": 1416
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9ADz6QvBoCbrBfZ"
+}

@@ -1,0 +1,99 @@
+{
+ "clip_id": "Db8Frl5inQM_001062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Db8Frl5inQM_001062.events.json",
+  "video": "Db8Frl5inQM_001062.video_tags.json",
+  "caption": "Db8Frl5inQM_001062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat-like thumping",
+   "audioset_labels": [
+    "Heart sounds, heartbeat",
+    "Throbbing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat sound",
+   "reason": "Heartbeat tagger event (confidence 0.71, both taggers) covers the clip, with throbbing events on the same rhythm and the caption describing rhythmic thumping like a heartbeat. The video shows a person in a purple sweatshirt holding a black cable, with no visible source for it, so it is an added sound effect."
+  },
+  {
+   "name": "heart murmur",
+   "audioset_labels": [
+    "Heart murmur"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heart murmur",
+   "reason": "Three brief events with very low confidence (0.13 to 0.17) and weak PANNs scores (about 0.11 to 0.15); the caption does not mention a murmur."
+  },
+  {
+   "name": "hum or low background rumble",
+   "audioset_labels": [
+    "Hum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "low rumbling hum",
+   "reason": "Three short hum events with low confidence (0.21 to 0.23) and weak PANNs scores (about 0.11); the caption's constant low rumble is not clearly supported by these events, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The video has no visible sound source for the heartbeat. The throbbing events were merged into the heartbeat sound because the caption describes the same rhythmic thumping.",
+ "remove": [
+  "heartbeat sound"
+ ],
+ "usage": {
+  "input_tokens": 2893,
+  "output_tokens": 1721
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux123qNEDPCDSuErWf"
+}

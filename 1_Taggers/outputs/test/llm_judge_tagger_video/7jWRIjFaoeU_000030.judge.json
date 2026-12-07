@@ -1,0 +1,66 @@
+{
+ "clip_id": "7jWRIjFaoeU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7jWRIjFaoeU_000030.events.json",
+  "video": "7jWRIjFaoeU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Punk rock",
+    "Rock and roll",
+    "Grunge"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music runs through the whole clip at 0.58 confidence, backed by both taggers. The video is a static image of a dense forest with no instruments or performers visible, so the music is a score added in editing. The genre labels (punk rock, rock and roll, grunge) are low-confidence hierarchy relatives of the same music."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event at 0.07 confidence, with both taggers weak (0.11 and 0.04). No singer is on screen, and the evidence is too thin to trust."
+  }
+ ],
+ "notes": "The clip is a static forest image with a text overlay and no visible sound sources. The only substantial sound is the continuous music, which is off-screen. The brief singing detection is likely spurious.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2133,
+  "output_tokens": 939
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsunrSZ2km3RUKqg"
+}

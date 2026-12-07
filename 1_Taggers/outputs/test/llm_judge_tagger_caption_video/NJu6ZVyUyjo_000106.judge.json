@@ -1,0 +1,137 @@
+{
+ "clip_id": "NJu6ZVyUyjo_000106",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NJu6ZVyUyjo_000106.events.json",
+  "video": "NJu6ZVyUyjo_000106.video_tags.json",
+  "caption": "NJu6ZVyUyjo_000106.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "start": 0.6,
+     "end": 0.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Two brief Rain events at 0.26-0.27 confidence are heard only by BEATs (0.52-0.54); PANNs scores 0.01. The caption does not mention rain. Hail is visible, but the audio evidence is too weak to confirm a sound."
+  },
+  {
+   "name": "ocean waves / waterfall",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and Waves, surf events are merged across three spans, but confidences are very low (0.06-0.08, PANNs about 0.1, BEATs near 0). The caption describes a waterfall and stream, which supports a water sound, but the taggers do not confirm it strongly. Nothing visible produces water sound (hailstones on a street)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are at 0.32-0.42 confidence; the 5.75-7.05 and 8.65-10.01 spans have moderate support from both taggers, while 3.9-4.15 is BEATs only. The caption answers that there is no speech, and no person is visible, so the evidence conflicts."
+  },
+  {
+   "name": "wind noise (microphone)",
+   "audioset_labels": [
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "A single brief event at 0.06 confidence (PANNs 0.1, BEATs 0.02) is too weak to believe, and the caption does not mention wind."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single brief event at 0.07 confidence with near-zero BEATs support (0.04) is too weak, and nothing in the caption or video suggests it."
+  }
+ ],
+ "notes": "The video shows hailstones on a street with no visible people or instruments, and it has an edited overlay. No sound is confidently detected, so nothing is removed. The speech cluster is the main open question: if it is real, it would be off-screen, but the caption says there is no speech, so it is left as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3182,
+  "output_tokens": 2495
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9ujNXKnWPy7Juke"
+}

@@ -1,0 +1,86 @@
+{
+ "clip_id": "9QzTS3fW9Fc_000088",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9QzTS3fW9Fc_000088.events.json",
+  "video": "9QzTS3fW9Fc_000088.video_tags.json",
+  "caption": "9QzTS3fW9Fc_000088.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music over the whole clip (confidence 0.51, BEATs 0.66, PANNs 0.36), and the caption describes a guitar folk melody. No musical instrument or performer is visible, so the music is off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person standing in front of garage speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the clip by both taggers (confidence 0.52, BEATs 0.73) and the caption confirms speech with no voice-over. The video shows a person who speaks on screen."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "Only the caption mentions laughter at the start, and no tagger event supports it. Timing and presence are unconfirmed, so it is kept."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption describes a crowd cheering and talking, with no tagger event and no visible crowd in the video description. Presence is unconfirmed, so it is kept."
+  }
+ ],
+ "notes": "The caption's crowd and laughter descriptions have no tagger support and are not removed. The music has no visible source, but its tagger confidence is moderate, so it is removed as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2438,
+  "output_tokens": 1387
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCvzB9BNGAjmGpRr"
+}

@@ -1,0 +1,106 @@
+{
+ "clip_id": "wOzgCyoi9l8_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wOzgCyoi9l8_000006.events.json",
+  "video": "wOzgCyoi9l8_000006.video_tags.json",
+  "caption": "wOzgCyoi9l8_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "primate or canine vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Taggers hear dog or howl at 0.0-0.95 s with low-moderate confidence (0.2-0.39). The caption describes a monkey scream at the start and the video shows a gibbon, which is visible, but the taggers label it as canine. The source is ambiguous, so it is not removed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird is heard by both taggers at 5.75-6.7 s (PANNs 0.15, BEATs 0.30). No bird is visible, only a gibbon in a tree, and the caption's 'other animals in the background' supports an unseen source."
+  },
+  {
+   "name": "bird or owl call",
+   "audioset_labels": [
+    "Bird",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird and Owl at 4.15-5.1 s have very low confidence (0.10) and only weak scores from each tagger. The caption does not mention them."
+  },
+  {
+   "name": "animal sound at end",
+   "audioset_labels": [
+    "Animal",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief 0.3 s event at 8.65-8.95 s with low confidence (Animal 0.16, Owl 0.07). The Owl label is weak in both taggers and the caption does not mention it."
+  }
+ ],
+ "notes": "The caption's monkey description conflicts with the tagger's dog/howl labels, and the video shows a gibbon, so the first sound is left uncertain. Speech and music are absent from the caption and taggers. The only off-screen removal is the bird call at 5.75-6.7 s.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 2954,
+  "output_tokens": 2012
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzr8ctamYJxwvPJ9Y"
+}

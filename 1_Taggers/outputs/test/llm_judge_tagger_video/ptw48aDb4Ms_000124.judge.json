@@ -1,0 +1,63 @@
+{
+ "clip_id": "ptw48aDb4Ms_000124",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ptw48aDb4Ms_000124.events.json",
+  "video": "ptw48aDb4Ms_000124.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the full clip (confidence 0.68, both taggers agree), but no instrument or performer is visible, the video has an edited overlay, and nobody is speaking or singing on screen, so it is likely a score added in editing."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "A brief 0.6-second event with low confidence (0.13) that both taggers weakly report, and no piano or keyboard is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The Piano event may be a sub-label of the Music event, but it is kept separate because it is too weak to trust on its own. Cat sounds (mewing, purring) were suggested by the video description but were not detected by the taggers, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2060,
+  "output_tokens": 649
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gy6KUi7qDPvRXMhh"
+}

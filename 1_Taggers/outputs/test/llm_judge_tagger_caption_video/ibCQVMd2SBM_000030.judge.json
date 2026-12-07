@@ -1,0 +1,58 @@
+{
+ "clip_id": "ibCQVMd2SBM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ibCQVMd2SBM_000030.events.json",
+  "video": "ibCQVMd2SBM_000030.video_tags.json",
+  "caption": "ibCQVMd2SBM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (heavy metal track)",
+   "audioset_labels": [
+    "Music",
+    "Heavy metal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (mean confidence 0.62); the heavy metal label is a weak sub-genre duplicate (0.07) merged into it. The caption confirms a heavy metal track with male vocals and no speech, but the video shows only a person playing a rhythm game on a laptop, with no instrument or singer visible, so the music is added in editing."
+  },
+  {
+   "name": "gunshot",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Only the caption mentions a gunshot after the music, with no matching audio event and no timing. It may not be present, so it is left in place."
+  }
+ ],
+ "notes": "The audio taggers hear only continuous music; the caption's sung vocals are folded into the music entry. The laptop's possible beeps and clicks have no audio events, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2492,
+  "output_tokens": 1200
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzFugZgAiJzfTxeHp"
+}

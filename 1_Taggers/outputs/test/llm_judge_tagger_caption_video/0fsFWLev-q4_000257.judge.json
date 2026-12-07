@@ -1,0 +1,75 @@
+{
+ "clip_id": "0fsFWLev-q4_000257",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0fsFWLev-q4_000257.events.json",
+  "video": "0fsFWLev-q4_000257.video_tags.json",
+  "caption": "0fsFWLev-q4_000257.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at moderate confidence (0.57) and the caption describes instrumental keyboard and bass. No instrument or performer is visible, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged in a brief 1.4 s window (confidence 0.61). The caption's free description mentions a man speaking, but its yes/no speech answer is negative. The video shows no one speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "camera clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera clicking",
+   "reason": "Only the caption mentions camera clicking at the start and again later, with no matching audio event, so it has no timing and may not be present. The hand manipulating components could produce clicking, but this is not confirmed."
+  }
+ ],
+ "notes": "Music is the main off-screen candidate. The speech evidence conflicts between the caption's free text and its yes/no answer, so it is kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2452,
+  "output_tokens": 1230
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXjQMMNwdcxZbctv"
+}

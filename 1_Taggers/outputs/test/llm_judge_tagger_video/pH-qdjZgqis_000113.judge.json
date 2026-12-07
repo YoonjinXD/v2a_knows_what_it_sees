@@ -1,0 +1,62 @@
+{
+ "clip_id": "pH-qdjZgqis_000113",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pH-qdjZgqis_000113.events.json",
+  "video": "pH-qdjZgqis_000113.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "white vehicle parked nearby",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both labels are low-confidence (0.15 and 0.06), and PANNs and BEATs disagree on Vehicle (0.24 vs 0.05). A white vehicle is visible, so a real vehicle sound would be on-screen, but the audio evidence is too thin to confirm it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 6.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event where PANNs scores it at 0.02 and BEATs at 0.51, so the taggers are inconsistent. No person is visible or speaking in the video."
+  }
+ ],
+ "notes": "Only three tagger events, all brief and weak; the vehicle is the only plausible sound source and is visible. Nothing is marked for removal because the evidence is too weak to justify removing any sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2083,
+  "output_tokens": 963
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8mF1XEUGPGz7xU6"
+}

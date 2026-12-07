@@ -1,0 +1,163 @@
+{
+ "clip_id": "AI7xMI4BJ8s_000143",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AI7xMI4BJ8s_000143.events.json",
+  "video": "AI7xMI4BJ8s_000143.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers at 0.62 confidence, but the video shows no people (count 0, nobody speaking) and only a lawn sprinkler, so the voice has no visible source."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single weak event at 0.18 confidence (0.15 and 0.2), with no vehicle in the scene, is too thin to believe."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.6
+    },
+    {
+     "start": 3.7,
+     "end": 5.75
+    },
+    {
+     "start": 9.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "No instrument or performer is visible, which points to off-screen music, but PANNs scores 0.0 on two of the three events and only the 3.7-5.75 s event is moderately supported by both taggers, so the evidence conflicts."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "One brief event at 0.07 confidence, heard weakly by both taggers, with no matching visible source."
+  },
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Low-confidence event at 0.09 with weak scores from both taggers; the lawn could plausibly produce it but the audio evidence is too weak."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is a plausible outdoor ambient sound for a lawn, but it is weakly tagged (0.18 and 0.15) and wind is not visibly shown, so it is undecided."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very weak events at about 0.08 to 0.09 confidence, and no ocean or water body is visible in the scene."
+  }
+ ],
+ "notes": "The clip is a close-up of a lawn sprinkler with no people. Most tagged sounds are weak, and the only fairly confident sound is speech, which has no visible source and is removed. The sprinkler's water sounds are not tagged.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2575,
+  "output_tokens": 2042
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfKyhcz8qx7TzX5"
+}

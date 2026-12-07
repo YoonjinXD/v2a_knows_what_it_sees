@@ -1,0 +1,126 @@
+{
+ "clip_id": "8a0Ctyt3Fpo_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8a0Ctyt3Fpo_000270.events.json",
+  "video": "8a0Ctyt3Fpo_000270.video_tags.json",
+  "caption": "8a0Ctyt3Fpo_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 4.45
+    },
+    {
+     "start": 5.1,
+     "end": 6.15
+    },
+    {
+     "start": 6.4,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "freight train moving through a rural area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Taggers detect train and railcar sounds at moderate confidence (about 0.48 to 0.53), the caption describes a train moving, and the video shows a freight train travelling through the scene."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "freight train wheels on the tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "A brief squeal is tagged at low confidence (0.15), and the caption explicitly mentions wheel squealing; the visible train is a plausible source."
+  },
+  {
+   "name": "clickety-clack",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "freight train wheels and railcars",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clickety-clack train wheels on tracks",
+   "reason": "Both taggers agree at low confidence (0.24), and the caption does not mention it, but the visible freight train is a plausible source of rail clatter."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "freight train",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A generic vehicle tag at low confidence (0.25) covers the clip, and the only vehicle on screen is the freight train."
+  },
+  {
+   "name": "subway, metro, underground",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "Only a very low-confidence event (0.09) with one model scoring it at 0.05, and the caption and video do not support a subway."
+  }
+ ],
+ "notes": "The clip is a freight train passing through a rural scene with no speech or music. All train-related sounds are on screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3129,
+  "output_tokens": 1736
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzptZTpWoXBdhGDmx"
+}

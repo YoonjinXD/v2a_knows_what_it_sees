@@ -1,0 +1,68 @@
+{
+ "clip_id": "OjnIP1C1hMQ_000125",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OjnIP1C1hMQ_000125.events.json",
+  "video": "OjnIP1C1hMQ_000125.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.75,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard for most of the clip (confidence 0.49 and 0.61, both taggers agree on the second event). No musical instrument or performer is visible, and the only visible sources are a swaying cactus and game HUD elements, so the score is likely added in editing or in the game audio."
+  },
+  {
+   "name": "gunfire",
+   "audioset_labels": [
+    "Fusillade",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gunfire",
+   "reason": "Both gunfire labels are weak (confidence 0.27 and 0.13) and brief, with the gunshot label at 0.12 from PANNs and 0.14 from BEATs. A game gun is visible but not firing on screen, so the evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "Two distinct sounds after merging hierarchy duplicates. Music is judged off-screen because no instrument or performer is visible in a game environment with edited overlays. The gunfire detection is weak and brief, so it is marked as a false detection and kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2156,
+  "output_tokens": 922
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkSmUgRQrt3jJAeU"
+}

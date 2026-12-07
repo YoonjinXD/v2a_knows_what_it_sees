@@ -1,0 +1,77 @@
+{
+ "clip_id": "tAefxi1qmhU_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tAefxi1qmhU_000005.events.json",
+  "video": "tAefxi1qmhU_000005.video_tags.json",
+  "caption": "tAefxi1qmhU_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gasp",
+   "audioset_labels": [
+    "Gasp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gasp",
+   "reason": "A single brief event at 6.4-6.7 s with confidence 0.05 (PANNs 0.1, BEATs 0.0), so neither tagger reliably hears it, and the caption does not mention a gasp."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption describes dog barking, with no tagger event and no timing. The video shows a small animal that may be a fox, not a dog, so the source is unclear."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Only the caption mentions a cat meowing, with no tagger event and no timing. No cat is visible, and the animal on screen may be a fox, so the evidence is too thin to decide."
+  },
+  {
+   "name": "faint rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling",
+   "reason": "Only the caption mentions a faint rustling sound, with no tagger event and no timing. The visible animal could produce such sounds, but this is not confirmed."
+  }
+ ],
+ "notes": "Taggers detect almost nothing: the only event is a very weak gasp. The caption's animal sounds have no audio events and are never removed. The on-screen animal, possibly a fox, does not clearly match the described dog or cat sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2352,
+  "output_tokens": 1057
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZGYpqYtm7dppEiq"
+}

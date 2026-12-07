@@ -1,0 +1,78 @@
+{
+ "clip_id": "a23vS080B2E_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a23vS080B2E_000100.events.json",
+  "video": "a23vS080B2E_000100.video_tags.json",
+  "caption": "a23vS080B2E_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "waterfall and stream water flow",
+   "audioset_labels": [
+    "Waterfall",
+    "Stream"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "water flowing over rocks from a small waterfall in the aquarium scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "The taggers' water events are weak (confidence 0.05 to 0.09), but the caption describes hissing and running water and the video shows a waterfall with water flowing over rocks, so the water sound has a visible source. The Stream event falls inside the Waterfall span and is merged with it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers give only 0.18 confidence for one brief event, and the caption reports no speech. No people are visible and no one is speaking on screen, so the detection is most likely spurious."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "The caption mentions a brief thump but no audio event supports it, and it has no timing, so it may not be present. It is not removed."
+  }
+ ],
+ "notes": "The clip is an aquarium with a waterfall, so the water is the main visible sound. The caption's hissing and shower descriptions are treated as the same water sound. The only off-screen candidate would be the speech, but the taggers' evidence is too weak and the caption denies speech, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2540,
+  "output_tokens": 1280
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxR2vN3MNfW1JjcCZ"
+}

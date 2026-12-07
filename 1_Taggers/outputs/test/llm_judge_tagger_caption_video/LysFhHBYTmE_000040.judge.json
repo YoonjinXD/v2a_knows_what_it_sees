@@ -1,0 +1,91 @@
+{
+ "clip_id": "LysFhHBYTmE_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LysFhHBYTmE_000040.events.json",
+  "video": "LysFhHBYTmE_000040.video_tags.json",
+  "caption": "LysFhHBYTmE_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "woman on screen speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.61) over 0-5.6 s, the caption reports a woman speaking, and the video shows a woman on the bed who is speaking on screen."
+  },
+  {
+   "name": "drawer opening and closing",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.45
+    }
+   ],
+   "visible_source": "drawer being opened in the bedroom",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drawer opening and closing",
+   "reason": "The tagger event at 5.9-6.45 s (confidence 0.32, BEATs 0.6 but PANNs 0.04) is supported by the caption describing a drawer opening and closing, and the video shows a drawer being opened."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "The caption describes a zipper being pulled up and down, but no audio event supports it and no zipper is visible in the video, so it has no timing and cannot be confirmed."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A brief event at 0.95-2.25 s with confidence 0.13 from both taggers is too weak to believe, and the caption does not mention it."
+  }
+ ],
+ "notes": "The clip has an edited overlay, but no overlay-based sound was identified. The zipper sound is caption-only and has no timing, so it is kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2487,
+  "output_tokens": 1163
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ6G5UQU5X52cofm"
+}

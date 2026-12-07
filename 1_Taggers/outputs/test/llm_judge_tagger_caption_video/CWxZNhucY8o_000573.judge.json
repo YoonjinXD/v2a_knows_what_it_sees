@@ -1,0 +1,78 @@
+{
+ "clip_id": "CWxZNhucY8o_000573",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CWxZNhucY8o_000573.events.json",
+  "video": "CWxZNhucY8o_000573.video_tags.json",
+  "caption": "CWxZNhucY8o_000573.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating food in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Both tagger labels fall in the same time ranges, though with low confidence, and the caption describes chewing. The video shows a person eating, so the source is visible."
+  },
+  {
+   "name": "crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "A single brief event at 0.12 confidence, weakly scored by both taggers and not mentioned by the caption."
+  },
+  {
+   "name": "mechanical sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions mechanism sounds alternating with chewing, but no audio event supports them and they have no timing, so they cannot be confirmed or removed."
+  }
+ ],
+ "notes": "The clip is a close-up of a person eating, and the audio is chewing-like sounds with no speech or music. The taggers are weak overall, but the visible eating source supports the chewing sound, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2608,
+  "output_tokens": 1036
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzy56ZeJEESasb1xC"
+}

@@ -1,0 +1,67 @@
+{
+ "clip_id": "gbX-3uq95X0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gbX-3uq95X0_000030.events.json",
+  "video": "gbX-3uq95X0_000030.video_tags.json",
+  "caption": "gbX-3uq95X0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "A stationary red Chevrolet TrailBlazer is shown on a plain background, but no engine or motion is visible.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle tagger is moderate (0.39) across the whole clip, and the Car events are weak (0.09 to 0.11). The caption describes a passing vehicle and a motorboat, which are not shown, while the parked car on screen is a possible source. The static image and the conflict between sources leave this undecided."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Only the caption mentions an idling motorboat engine, with no matching audio event and no timing. No boat is visible, so it may not be present."
+  },
+  {
+   "name": "boat moving through water",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing from boat",
+   "reason": "Only the caption mentions boat movement through water, with no audio event support and no timing. No boat or water is visible in the static image."
+  }
+ ],
+ "notes": "The video is a static image of a parked car with no visible sound sources and no people. Caption-only sounds have no timing and are never removed. The Car events are weak and were merged into the Vehicle sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2428,
+  "output_tokens": 1468
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztcLi2hr4vDR4Ea7"
+}

@@ -1,0 +1,107 @@
+{
+ "clip_id": "pFE9Y4ox72s_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pFE9Y4ox72s_000060.events.json",
+  "video": "pFE9Y4ox72s_000060.video_tags.json",
+  "caption": "pFE9Y4ox72s_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger Music is strong (0.62, both models agree) and the caption reports jazz instrumental music. No musical instrument or performer is visible; the scene is an animated game with overlays, so the music is added in editing."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "piano",
+   "reason": "Three overlapping piano-family tags are weak to moderate (0.24 to 0.35) and the caption describes piano playing at the start. No piano or keyboard is visible, and the video lists no musical instruments."
+  },
+  {
+   "name": "saxophone",
+   "audioset_labels": [
+    "Saxophone",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "saxophone",
+   "reason": "Saxophone (0.37, both models) and woodwind tags agree on 8.65-10.01s, and the caption describes a saxophone melody. No wind instrument or performer is visible on screen."
+  },
+  {
+   "name": "brass instrument (trumpet)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Clarinet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass (0.17) and clarinet (0.16) tags are weak, short, and each heard by a single weak score. The caption's trumpet solo is not confirmed by the taggers, so the sound is too thin to believe."
+  }
+ ],
+ "notes": "The video shows an animated game with no visible instruments, so all music is off-screen. Footsteps and character interactions were suggested by the video model but produced no audio events, so they were not listed. Piano and saxophone may be parts of the same music bed; they are kept separate because the taggers report them distinctly.",
+ "remove": [
+  "background music",
+  "piano",
+  "saxophone"
+ ],
+ "usage": {
+  "input_tokens": 2919,
+  "output_tokens": 1985
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSpnyAm4VLr7DhBn"
+}

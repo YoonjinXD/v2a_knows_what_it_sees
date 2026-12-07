@@ -1,0 +1,108 @@
+{
+ "clip_id": "LTJ7hbP8y8g_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LTJ7hbP8y8g_000021.events.json",
+  "video": "LTJ7hbP8y8g_000021.video_tags.json",
+  "caption": "LTJ7hbP8y8g_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Only a brief, low-confidence event (0.27, PANNs 0.16, BEATs 0.39), and the caption does not mention chewing."
+  },
+  {
+   "name": "male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "male speech",
+   "reason": "Both the tagger (0.43) and the caption ('male speech') report speech, but the video shows no one speaking; the only visible person is chopping wood and is not speaking."
+  },
+  {
+   "name": "wood chopping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person chopping wood with an axe",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "The caption describes impact and chopping sounds with no matching tagger event; the visible chopping makes it plausibly on-screen, but there is no timing, so it is left uncertain."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "snowy forest, trees",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind noise with no audio event; a snowy outdoor forest is visible, but there is no timing to confirm it."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing with no audio event; the single visible person is chopping, so the source is unclear."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "The caption mentions a sharp tick sound twice with no audio event and no visible source."
+  }
+ ],
+ "notes": "Speech is the only sound removed. The caption-only sounds have no timing and are never removed, per the rules. The video has edited overlays, which does not change the verdicts.",
+ "remove": [
+  "male speech"
+ ],
+ "usage": {
+  "input_tokens": 2501,
+  "output_tokens": 2149
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8Aj8e16kG6Pk8h9"
+}

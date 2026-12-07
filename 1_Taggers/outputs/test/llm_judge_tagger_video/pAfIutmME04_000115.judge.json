@@ -1,0 +1,106 @@
+{
+ "clip_id": "pAfIutmME04_000115",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pAfIutmME04_000115.events.json",
+  "video": "pAfIutmME04_000115.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is heard in both taggers at 0.62 confidence, but no instrument or musician is visible. A dancing performer is on screen, so the source could be a live or playback performance, and the edited overlay leaves it unclear."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech has low confidence (0.34 and 0.28) and no one is shown speaking. It overlaps with cheering, so it may be crowd murmur rather than off-screen speech."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "audience clapping and cheering",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The audience is visibly clapping and cheering throughout the clip, and the cheering and crowd labels match this source in both taggers."
+  },
+  {
+   "name": "whoop",
+   "audioset_labels": [
+    "Whoop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whoop",
+   "reason": "A single brief event at 0.08 confidence, heard weakly by both taggers, is too thin to believe. It also overlaps the cheering that is on screen."
+  }
+ ],
+ "notes": "The clip has an audience cheering on screen. The music and speech are the uncertain cases: no instrument or speaker is visible, but a performer is dancing and the speech confidence is low. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2377,
+  "output_tokens": 1857
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCyuo9yjgETzLapr"
+}

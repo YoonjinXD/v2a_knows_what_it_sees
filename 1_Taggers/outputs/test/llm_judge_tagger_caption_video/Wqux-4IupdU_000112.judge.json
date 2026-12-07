@@ -1,0 +1,73 @@
+{
+ "clip_id": "Wqux-4IupdU_000112",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Wqux-4IupdU_000112.events.json",
+  "video": "Wqux-4IupdU_000112.video_tags.json",
+  "caption": "Wqux-4IupdU_000112.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drums / percussion",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "The video shows a man playing conga drums, and the caption describes drum and percussion sounds at the start and end. The percussion and drum taggers agree, though the wood block and short instrument events are weak."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tagger is fairly confident and the caption reports percussion music with background_score true, which suggests editing-added music. The visible conga player could instead be the source, and the video has an edited overlay, so the evidence conflicts."
+  }
+ ],
+ "notes": "Drum and percussion events were merged into one on-screen sound because a conga player is visible. The music is kept as uncertain, not removed, because it may be the live drumming or an added score. The brief low-confidence instrument event at 9.3-10.02 s was folded into the drum sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2931,
+  "output_tokens": 1208
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5CQcRUqXLWmQ6CK"
+}

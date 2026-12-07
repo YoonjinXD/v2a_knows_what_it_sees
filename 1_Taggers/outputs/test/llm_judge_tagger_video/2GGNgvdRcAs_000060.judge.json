@@ -1,0 +1,117 @@
+{
+ "clip_id": "2GGNgvdRcAs_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2GGNgvdRcAs_000060.events.json",
+  "video": "2GGNgvdRcAs_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car or vehicle sounds",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Overlapping car, vehicle and power-window tags have very low confidence (0.1 mean) with weak scores from both taggers (PANNs about 0.2, BEATs about 0.01), and no car is shown; the evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "door sound",
+   "audioset_labels": [
+    "Door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "A single brief event with low confidence (0.07) and weak PANNs score (0.12) and near-zero BEATs score; no door is visible."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jingling",
+   "reason": "Low-confidence event (0.1) with weak PANNs (0.16) and BEATs (0.03) scores; the hand in the video is handling a device, not keys, so the detection is unreliable."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.2,
+     "end": 5.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event where the taggers disagree (PANNs 0.0, BEATs 0.5) and the person on screen is not speaking, so the detection is inconsistent."
+  },
+  {
+   "name": "tick",
+   "audioset_labels": [
+    "Tick"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "Brief, low-confidence event (0.06) heard weakly by PANNs (0.11) and barely by BEATs (0.02), so it is likely a false detection."
+  }
+ ],
+ "notes": "All detections are low-confidence and weakly supported by one or both taggers; none is strong enough to remove. The on-screen person handles a device and may make clicking or whirring sounds, but no such sound was tagged. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 1391
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h257jYZE1ftVC9Yn"
+}

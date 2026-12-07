@@ -1,0 +1,117 @@
+{
+ "clip_id": "lBkMCUiitNU_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lBkMCUiitNU_000030.events.json",
+  "video": "lBkMCUiitNU_000030.video_tags.json",
+  "caption": "lBkMCUiitNU_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.1
+    },
+    {
+     "start": 5.2,
+     "end": 5.55
+    },
+    {
+     "start": 7.35,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "men on screen holding microphones, with people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Taggers detect speech at three moments, with beats_conf up to 0.67 at 7.35-8.6s. The caption's yes/no speech answer is negative, but its narrative mentions a child and a man speaking, and the video shows speaking people holding microphones. The 5.2-5.55s event is weak (panns 0.03) and does not change the verdict."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing",
+    "Female singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "The caption mentions a woman singing at the start, but all singing and child/female singing tagger events are weak (confidence 0.09-0.22, panns mostly below 0.2). The video reports no one singing on screen, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events are moderate-to-weak (confidence 0.21-0.26, panns 0.13-0.15, beats up to 0.38). The caption says no music, and no instrument is visible, so if it is real it would be off-screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "horse walking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse walking",
+   "reason": "Only the caption mentions a horse walking at the start. There is no audio event and no visible horse, so it has no timing and may not be present; it is never removed."
+  }
+ ],
+ "notes": "Speech conflicts between the caption's yes/no answer and its narrative and the video. Singing and music are weak across both taggers. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3009,
+  "output_tokens": 2285
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYmb5m88BYsH6h7z"
+}

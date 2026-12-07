@@ -1,0 +1,77 @@
+{
+ "clip_id": "d2g3eW0EoNM_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d2g3eW0EoNM_000001.events.json",
+  "video": "d2g3eW0EoNM_000001.video_tags.json",
+  "caption": "d2g3eW0EoNM_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 4.1
+    },
+    {
+     "start": 7.5,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Two Speech events are heard, but PANNs scores them near zero (0.01) while BEATs gives 0.6, and the caption's free description says a woman speaks while its yes/no speech answer is no. No person is visible or speaking on screen, so the evidence conflicts and the sound is left undecided."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event at 4.4-5.05 s with PANNs confidence 0.0 and BEATs 0.56, and the caption reports no music. Only one tagger hears it, so it is likely spurious."
+  },
+  {
+   "name": "impact sounds and thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the cats moving around on the floor",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud impact",
+   "reason": "The caption describes generic impact sounds and a final thud, but no audio event supports them and they have no timing, so they may not be present. Never removed."
+  }
+ ],
+ "notes": "Cat sounds (purring, meowing, scratching) appear only as possible sounds in the video description, with no audio event or caption support, so they are not listed as sounds. The speech and impact findings are the main uncertainties; no sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2482,
+  "output_tokens": 1596
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzNrKjLB9F6ajjPZb"
+}

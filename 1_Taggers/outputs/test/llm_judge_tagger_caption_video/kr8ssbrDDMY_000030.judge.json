@@ -1,0 +1,100 @@
+{
+ "clip_id": "kr8ssbrDDMY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kr8ssbrDDMY_000030.events.json",
+  "video": "kr8ssbrDDMY_000030.video_tags.json",
+  "caption": "kr8ssbrDDMY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Fire engine, fire truck (siren)",
+    "Emergency vehicle",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 5.2,
+     "end": 5.65
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "emergency vehicles (fire trucks and ambulances) driving down a road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "The caption describes fire truck and police car sirens sounding through the clip, and the video shows emergency vehicles driving. Some tagger events are brief or weak in one model (e.g. 3.85-4.15 and 5.2-5.65 have panns near 0), but the visible source supports the sirens."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "fire trucks and ambulances driving on the road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is tagged at 0.26 confidence over the same spans as the siren, and the video shows emergency vehicles driving; the caption does not mention a separate engine sound. Truck is weak (0.15) but is consistent with the visible trucks."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd (0.16, beats 0.10) and Cheering (0.19, beats 0.16) are both weak, and the caption does not mention a crowd. No people are visible on screen, so the evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "Sirens and vehicle sounds are visibly sourced by the emergency vehicles, so nothing is removed. The crowd/cheering detection is weak and unsupported by the caption or video, so it is marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3103,
+  "output_tokens": 1870
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux12YmtVmLH2DoEw33"
+}

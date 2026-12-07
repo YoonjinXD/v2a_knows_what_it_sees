@@ -1,0 +1,60 @@
+{
+ "clip_id": "X70cKD1jwgI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X70cKD1jwgI_000030.events.json",
+  "video": "X70cKD1jwgI_000030.video_tags.json",
+  "caption": "X70cKD1jwgI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (violin/classical)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip (Music conf 0.66, both taggers) and the caption describes a violin solo with piano and strings. No instrument or performer is visible; the video shows a wedding dress, roses, shoes and bridesmaids, with an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "dog barking and whining",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption mentions a dog barking and then whining, but no audio event supports it and it has no timing. No dog is visible, so it may not be present; it is kept because it is uncertain."
+  }
+ ],
+ "notes": "The tagger music events are hierarchy duplicates and were merged into one sound. The caption's background_score answer is false, but the music is not tied to any visible source, so it is judged off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 868
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ63o4BqFcmnphna"
+}

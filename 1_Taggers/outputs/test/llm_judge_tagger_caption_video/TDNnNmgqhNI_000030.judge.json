@@ -1,0 +1,102 @@
+{
+ "clip_id": "TDNnNmgqhNI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TDNnNmgqhNI_000030.events.json",
+  "video": "TDNnNmgqhNI_000030.video_tags.json",
+  "caption": "TDNnNmgqhNI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.45) and the caption reports a woman speaking. The video shows two people herding turkeys with no one speaking on screen, but the frames may miss a speaker and the caption says there is no voice-over, so the evidence conflicts."
+  },
+  {
+   "name": "laughter from crowd",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd laughing",
+   "reason": "Only the caption mentions a crowd laughing, with no matching audio event and no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "woman screaming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman screaming",
+   "reason": "Only the caption mentions a woman screaming, with no matching audio event and no timing. It is too thin to judge, so it is kept."
+  },
+  {
+   "name": "snicker",
+   "audioset_labels": [
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snicker",
+   "reason": "A brief event at confidence 0.06, with PANNs at 0.11 and BEATs at 0.01. The caption does not mention it, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "slosh",
+   "audioset_labels": [
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid sloshing",
+   "reason": "A brief event at confidence 0.06, with PANNs at 0.11 and BEATs at 0.01. The caption does not mention it, so the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The video shows turkeys that may crow and rustle feathers, but no audio event or caption mention supports those sounds, so they are not listed. The video has an edited overlay, which could mean added audio, but no music is reported. Nothing is removed because the speech source is ambiguous and the other sounds are either uncertain or false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2482,
+  "output_tokens": 1749
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxwHWwGWvNQLjm717"
+}

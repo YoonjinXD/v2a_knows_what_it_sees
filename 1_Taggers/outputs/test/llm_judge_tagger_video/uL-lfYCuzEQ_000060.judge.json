@@ -1,0 +1,86 @@
+{
+ "clip_id": "uL-lfYCuzEQ_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uL-lfYCuzEQ_000060.events.json",
+  "video": "uL-lfYCuzEQ_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "turkey gobble / fowl calls",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "turkey gobble",
+   "reason": "Fowl, Gobble and Turkey labels fire over 0-1.6s at about 0.35 confidence with both taggers agreeing, but no bird is visible (the man is eating by a fence). The 1.9-3.5s repeat is very weak, with BEATs scores of 0.02-0.04, so the evidence conflicts and is too thin to call it off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.05,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "man squatting on grass, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected over 3.05-9.98s with confidence 0.55 from both taggers, and the video reports a single person speaking on screen."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single 0.3s event at 0.07 confidence, with BEATs at 0.02, is too weak and brief to believe it is present."
+  }
+ ],
+ "notes": "Speech is the main sound and is confirmed on screen. The fowl/turkey events are low-confidence and not visibly sourced, so they are left unremoved as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 1459
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghikKodj26s5qw1w"
+}

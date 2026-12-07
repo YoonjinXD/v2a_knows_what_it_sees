@@ -1,0 +1,106 @@
+{
+ "clip_id": "C7dk8-aCdUw_000214",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C7dk8-aCdUw_000214.events.json",
+  "video": "C7dk8-aCdUw_000214.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.8
+    },
+    {
+     "start": 5.15,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music strongly (0.74 on the first event), but no instrument or performer is visible; the only visible source is a woman jumping rope, so the music is likely added in editing. PANNs scores are weak (0.08 and 0.0), so this is not fully certain."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.45,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 3.45 to 9.1 s (mean confidence 0.47), but the one visible person is not speaking or singing and the video has an edited overlay, so the voice is likely narration or voice-over. The speaker's gender is not evidenced, so the prompt is generic."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A brief event at 6.4 to 7.05 s has very low confidence (0.08 to 0.09), with BEATs scoring 0.03 to 0.06 on the dog label, and no animal is visible. The evidence is too weak to believe a dog is present."
+  },
+  {
+   "name": "gasp",
+   "audioset_labels": [
+    "Gasp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gasp",
+   "reason": "A brief event at 8.95 to 9.6 s has low confidence (0.17), with PANNs at 0.14 and BEATs at 0.2, and it overlaps the speech span. The evidence is too weak to keep as a separate sound."
+  }
+ ],
+ "notes": "The woman jumping rope is visible, but the video shows no rope sounds in the tagger output. The music and speech are likely added in editing, since the video has an overlay and no visible instrument or speaker. The speech is the most reliable detection and the music is less certain because PANNs scores are weak.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2385,
+  "output_tokens": 1527
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghiYiQRTq4LCrGhR"
+}

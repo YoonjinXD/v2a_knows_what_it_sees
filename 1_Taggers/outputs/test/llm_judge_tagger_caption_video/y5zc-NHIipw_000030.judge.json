@@ -1,0 +1,80 @@
+{
+ "clip_id": "y5zc-NHIipw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y5zc-NHIipw_000030.events.json",
+  "video": "y5zc-NHIipw_000030.video_tags.json",
+  "caption": "y5zc-NHIipw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "owl hooting",
+   "reason": "Both taggers (Hoot and Owl, mean confidence about 0.5 to 0.6) and the caption describe hooting across the clip. The video is a completely black static image with no visible sources, so the owl is not shown and the sound is off-screen."
+  },
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gargling",
+   "reason": "A single 0.2-second event with confidence 0.35. PANNs scores it 0.0 and only BEATs hears it (0.7), and the caption does not mention it, so the detection is too weak to trust."
+  },
+  {
+   "name": "tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a tick after the hoots, but no tagger reports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The video is a completely black static image with no visible objects, so no sound can be confirmed as on-screen. The owl hooting is well established by both taggers and the caption, and it is removed as off-screen. The gargling event is a weak single-tagger detection and is kept as a false detection.",
+ "remove": [
+  "owl hooting"
+ ],
+ "usage": {
+  "input_tokens": 2523,
+  "output_tokens": 898
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwwt3FKFX7vkNXZXTS"
+}

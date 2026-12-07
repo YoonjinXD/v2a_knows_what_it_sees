@@ -1,0 +1,102 @@
+{
+ "clip_id": "33JKpT0qUcE_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "33JKpT0qUcE_000000.events.json",
+  "video": "33JKpT0qUcE_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat eating sounds",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "white cat eating from a bowl on a kitchen counter",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat eating",
+   "reason": "Both taggers weakly detect an animal/pet sound at 4.15-5.1 s, and the video shows a cat eating, which plausibly produces it. Confidence is low, so this is kept rather than removed."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The Dog label at 6.45-7.05 s has panns_conf 0.0 and only BEATs scores it (0.59-0.66), with no dog visible. The evidence is too inconsistent to trust, so it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.6,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 7.6-9.6 s with confidence 0.56, but the video shows no people and no one speaking on screen, so the voice is off-screen narration or similar."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "This is a room-acoustics label with confidence 0.12, heard weakly by both taggers. It describes the space rather than a distinct sound source, so it is treated as a false detection."
+  }
+ ],
+ "notes": "The cat is visible eating, which supports the animal sound at 4.15-5.1 s. The dog-like event is one tagger only and is treated as a false detection. The speech at 7.6-9.6 s has no visible speaker and is removed as off-screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2315,
+  "output_tokens": 1279
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpusap4GdjxjUqki"
+}

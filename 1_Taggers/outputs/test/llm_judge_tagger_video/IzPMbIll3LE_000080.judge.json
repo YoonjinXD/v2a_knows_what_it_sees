@@ -1,0 +1,86 @@
+{
+ "clip_id": "IzPMbIll3LE_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IzPMbIll3LE_000080.events.json",
+  "video": "IzPMbIll3LE_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.3
+    },
+    {
+     "start": 8.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events (0.35 s and 0.25 s) at confidence 0.26 and 0.27, with PANNs scoring about 0 on both and only BEATs hearing them. The video is a static chest X-ray image with no people shown."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief 0.3 s music event at confidence 0.3, with PANNs at 0 and only BEATs detecting it. No instrument or performer is visible."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cough",
+   "reason": "Overlapping cough and throat-clearing events over about 5 s (PANNs 0.45 for cough, BEATs 0.26 and 0.29), a moderate but sustained detection. The video is a static X-ray image with no person visible, so the source is not depicted."
+  }
+ ],
+ "notes": "The clip is a static chest X-ray image with no people or instruments visible. Speech and music are single weak detections heard by only one tagger, so they are marked false_detection. The cough/throat-clearing sound is the only sustained event, and its source is not shown, so it is removed. Its tagger support is moderate, so it is the least certain removal.",
+ "remove": [
+  "cough"
+ ],
+ "usage": {
+  "input_tokens": 2121,
+  "output_tokens": 1201
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDEMFsuKabeCsmZW"
+}

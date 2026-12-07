@@ -1,0 +1,131 @@
+{
+ "clip_id": "SJ9TY-iqD9Q_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SJ9TY-iqD9Q_000010.events.json",
+  "video": "SJ9TY-iqD9Q_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 6.1
+    },
+    {
+     "start": 6.35,
+     "end": 6.65
+    },
+    {
+     "start": 6.95,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "television playing in view, which could be the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music with moderate confidence (0.44-0.54) across most of the clip. The only visible sound source is a television, which may carry the music, but no instrument or performer is shown, so the source cannot be confirmed."
+  },
+  {
+   "name": "speech or dialogue",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.6
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "television (animated letters, no one speaking on screen)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two speech events at 1.3-2.6 s and 4.5-7.35 s are heard by both taggers at moderate confidence (0.35-0.38). No person is speaking on screen, so the dialogue may come from the visible television or from off-screen narration."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Child singing",
+    "Female singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    },
+    {
+     "start": 8.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    },
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "television (no one singing on screen)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Singing events have low confidence (0.15-0.34) with weak PANNs scores, while BEATs scores are moderate. No one is singing on screen, so it may be a children's show song on the television or a false detection."
+  },
+  {
+   "name": "brief speech blips",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.35
+    },
+    {
+     "start": 3.85,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two very short events (0.2-0.25 s) with PANNs scores of 0.04-0.05 and confidence 0.28. Only one tagger hears them weakly, so they are likely false detections."
+  }
+ ],
+ "notes": "Music and speech are plausibly carried by the visible television, and the singing is weakly detected, so all main sounds are left as uncertain and nothing is removed. The video has edited overlays and no person is on screen speaking or singing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2669,
+  "output_tokens": 2330
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKxDf63JC7Gyu73d"
+}

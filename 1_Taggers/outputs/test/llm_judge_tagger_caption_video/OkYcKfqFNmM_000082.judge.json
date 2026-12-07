@@ -1,0 +1,80 @@
+{
+ "clip_id": "OkYcKfqFNmM_000082",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OkYcKfqFNmM_000082.events.json",
+  "video": "OkYcKfqFNmM_000082.video_tags.json",
+  "caption": "OkYcKfqFNmM_000082.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass music (trumpets, trombone)",
+   "audioset_labels": [
+    "Music",
+    "Brass instrument",
+    "Trumpet",
+    "Trombone",
+    "French horn",
+    "Musical instrument",
+    "Classical music",
+    "Orchestra"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "musicians in uniform playing trumpets",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instruments",
+   "reason": "Music is reported by both taggers across the clip (Music conf 0.54, brass events at 0-1.3 s and 2.9-9.8 s), and the caption describes a loud brass section that is not a background score. The video shows six musicians playing trumpets, so the source is visible. Trombone and French horn labels are weaker but overlap the same brass sound."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "A single 0.2 s event with panns_conf 0.0 and beats_conf 0.6; only one tagger hears it, and the caption and video show no accordion."
+  },
+  {
+   "name": "door slam, car engine, tire squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "The caption describes a door slam, car engine rumble and tire squeal, but no audio event supports them and the video shows no door or car. They have no timing, so they are kept."
+  }
+ ],
+ "notes": "The brass music is well established and on screen. The caption's vehicle sounds lack tagger support and are not removed. The video has edited overlays, but the musical source is still visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3449,
+  "output_tokens": 1331
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxsZxRJkYCjitsbAW"
+}

@@ -1,0 +1,100 @@
+{
+ "clip_id": "28Ih0rDx-Y4_000310",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "28Ih0rDx-Y4_000310.events.json",
+  "video": "28Ih0rDx-Y4_000310.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rumble and rail movement",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a train moving along snowy tracks through a mountainous area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A train is visible moving along the tracks in the video, and the rail and train tags are consistent with it. Confidences are low (about 0.25-0.31), but the source is on screen, so the sound is kept."
+  },
+  {
+   "name": "train whistle and horn",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle",
+    "Steam whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a moving train, which is the visible source of the whistle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "Whistle and horn tags overlap in time with the visible train passing through the scene, and the video lists whistle as a possible train sound. Confidences are low, but the visible source supports the sound."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "The steam events are brief and very low confidence (0.06-0.13), with BEATs scores as low as 0.01 and 0.07. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The clip is a snowy train scene with no people, no instruments and no overlays. The train sounds are supported by the visible train, so none are removed. The low tagger confidences across all events make the whole set weakly supported, but the only removal candidates are off-screen sounds, and none are present here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3201,
+  "output_tokens": 1355
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hSs88hs4ne4VW7ff"
+}

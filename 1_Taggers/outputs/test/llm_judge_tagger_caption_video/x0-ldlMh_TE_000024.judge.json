@@ -1,0 +1,63 @@
+{
+ "clip_id": "x0-ldlMh_TE_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "x0-ldlMh_TE_000024.events.json",
+  "video": "x0-ldlMh_TE_000024.video_tags.json",
+  "caption": "x0-ldlMh_TE_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "man in blue shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech tagged over 0-9.05s with moderate confidence (0.61), caption describes a man speaking throughout, and video shows one man who speaks on screen; no voice-over indicated."
+  },
+  {
+   "name": "tambourine jingles",
+   "audioset_labels": [
+    "Music",
+    "Tambourine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man holding and rotating a tambourine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tambourine jingling",
+   "reason": "Tambourine tagged at 8.6-10.02s and Music at 8.45-10.02s, both low confidence (0.37 and 0.39); caption describes a rattle sound and a tambourine is visible and being rotated. The Music tag is a hierarchy-level overlap with the tambourine rather than a separate background score, and the caption reports no music."
+  }
+ ],
+ "notes": "The Music event is merged with the tambourine as the same sound since the caption reports no music and no background score. The caption's repeated speech description is treated as the single speech event. Edited overlay is flagged but does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2476,
+  "output_tokens": 485
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5zNgGUnq86WXR4j"
+}

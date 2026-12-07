@@ -1,0 +1,63 @@
+{
+ "clip_id": "cIGTj5lSvQs_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cIGTj5lSvQs_000024.events.json",
+  "video": "cIGTj5lSvQs_000024.video_tags.json",
+  "caption": "cIGTj5lSvQs_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "small bird bathing in a puddle",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Animal and Bird events have very low confidence (0.11 to 0.15) and both taggers score them weakly, and the caption does not describe any bird or animal sound. A bird is visible, but the audio evidence is too thin to confirm the sound is there."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "outdoor setting with leaves and green plants",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Only one brief event with confidence 0.09, where BEATs scores it at 0.05, and the caption does not mention ambient outdoor sound. The evidence is too weak to believe it is present."
+  }
+ ],
+ "notes": "The caption describes a low hum and high and low pitched tones, but no tagger event matches these, so they are not listed as separate sounds. No speech or music is reported by the caption or the video, and no sound is judged off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2497,
+  "output_tokens": 1034
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgxTm1TobZxqK8Jw"
+}

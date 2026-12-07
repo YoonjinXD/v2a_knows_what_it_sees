@@ -1,0 +1,139 @@
+{
+ "clip_id": "2FrXzcm4YMc_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2FrXzcm4YMc_000070.events.json",
+  "video": "2FrXzcm4YMc_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 3.6,
+     "end": 3.9
+    },
+    {
+     "start": 4.3,
+     "end": 7.7
+    },
+    {
+     "start": 8.7,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip (beats_conf about 0.6-0.73), but the video is a static image of a geometric pattern with no instrument or performer visible, so the music is added audio with no on-screen source."
+  },
+  {
+   "name": "chanting",
+   "audioset_labels": [
+    "Mantra",
+    "Chant"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "start": 2.4,
+     "end": 3.1
+    },
+    {
+     "start": 4.95,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "chanting voice",
+   "reason": "Mantra and Chant labels recur in the same mid-clip stretches (PANNs 0.28 on the longest span), indicating a vocal chant, but no person is visible or singing on the static image, so the voice is off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief 0.2 s event heard only by BEATs (0.57) with PANNs at 0.01; too weak and inconsistent to trust."
+  },
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gong",
+   "reason": "Low-confidence event (0.31) where PANNs gives 0.07 and only BEATs is fairly confident; the evidence is inconsistent between taggers."
+  },
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.75,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "A brief 0.3 s event with PANNs at 0.0 and only BEATs responding; no instrument is visible, and the evidence is too thin to believe it."
+  }
+ ],
+ "notes": "Static image with no visible sound sources or people, so any real sounds here are off-screen. Music and chanting are consistent across both taggers and are removed. Brief single-tagger events are marked as false detections and kept.",
+ "remove": [
+  "background music",
+  "chanting voice"
+ ],
+ "usage": {
+  "input_tokens": 2492,
+  "output_tokens": 1660
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goBMGdoPUX6r2fgg"
+}

@@ -1,0 +1,74 @@
+{
+ "clip_id": "0g_-KI5NZ-E_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0g_-KI5NZ-E_000030.events.json",
+  "video": "0g_-KI5NZ-E_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "keyboard visible and a man singing on screen, but no clear playing of the keyboard is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence (0.47; PANNs 0.33, BEATs 0.6). A keyboard and a singer are visible, which could be the source, but the video does not confirm the keyboard is played, so the source is unclear."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistle",
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistling events are brief and low-to-moderate confidence (0.26-0.34), with PANNs weaker than BEATs on most events; the Whistle event at 1.9-2.55 s scores only 0.09. No whistling source is visible, and the evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "Whistle and Whistling were merged as one sound. Music is kept because removing on-screen sound is worse than leaving off-screen sound. The video overlay flag is set, but it does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2195,
+  "output_tokens": 1377
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKRnnBPMD5pKSsGg"
+}

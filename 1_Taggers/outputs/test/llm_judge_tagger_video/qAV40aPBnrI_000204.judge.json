@@ -1,0 +1,67 @@
+{
+ "clip_id": "qAV40aPBnrI_000204",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAV40aPBnrI_000204.events.json",
+  "video": "qAV40aPBnrI_000204.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip (confidence 0.42 and 0.54, both taggers agree on the later span), but no instrument or performer is visible. The video is a snowy video game with edited overlays, so the music is likely a game or editing soundtrack rather than a visible source."
+  },
+  {
+   "name": "jingle",
+   "audioset_labels": [
+    "Jingle, tinkle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jingle tinkle",
+   "reason": "One brief event at 8.0-8.95 s with confidence 0.1, and both PANNs and BEATs score it at 0.1, so the evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The two Music events are separated by a gap (4.15-4.5 s) and do not overlap, so they are kept as separate spans of one sound. The vehicle collision in the video could suggest crash or explosion sounds, but no such audio events were tagged, so none are listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2095,
+  "output_tokens": 728
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBFCHPcPFbDMqAKS"
+}

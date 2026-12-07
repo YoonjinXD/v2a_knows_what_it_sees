@@ -1,0 +1,74 @@
+{
+ "clip_id": "ZZk09BLi2mU_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZZk09BLi2mU_000020.events.json",
+  "video": "ZZk09BLi2mU_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sitar and Indian classical music",
+   "audioset_labels": [
+    "Music",
+    "Sitar",
+    "Carnatic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "sitar music",
+   "reason": "Music is heard across the clip (Music conf 0.67, Sitar conf 0.46 from both taggers), but the video is a static image of a figure on a lotus with no instrument or performer visible. The source is off-screen."
+  },
+  {
+   "name": "weak musical instrument and classical music hits",
+   "audioset_labels": [
+    "Musical instrument",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "These events have low confidence (0.06 to 0.19) and are only weakly supported by each tagger. They overlap the main music sound and add no independent evidence, so they are not treated as a separate sound."
+  }
+ ],
+ "notes": "Static image with no visible instruments or people. The main music is judged off-screen and removed. The weak instrument and classical labels are kept as false detections and not removed.",
+ "remove": [
+  "sitar music"
+ ],
+ "usage": {
+  "input_tokens": 2209,
+  "output_tokens": 1332
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBX1mu1oMLCow2hR"
+}

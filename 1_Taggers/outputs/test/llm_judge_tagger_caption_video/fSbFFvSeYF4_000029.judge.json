@@ -1,0 +1,68 @@
+{
+ "clip_id": "fSbFFvSeYF4_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fSbFFvSeYF4_000029.events.json",
+  "video": "fSbFFvSeYF4_000029.video_tags.json",
+  "caption": "fSbFFvSeYF4_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or poultry vocalization (later event)",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Several overlapping tagger labels reach 0.38 confidence for rooster (PANNs 0.57, BEATs 0.18), but BEATs is weak and disagrees. The caption describes rodents and mechanisms, not birds, and the video shows only a close-up of fabric with no animal, so the evidence conflicts."
+  },
+  {
+   "name": "bird or rooster vocalization (early brief event)",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Short, low-confidence tagger events (0.08 to 0.15) that the caption does not mention and that no visible source supports. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The poultry-like labels cluster near 2.9-8.0 s and are not supported by the caption, which describes rodents, mechanisms and a tick instead. The video shows only fabric being handled. Nothing is removed because the evidence is weak and conflicting.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2801,
+  "output_tokens": 1339
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzNrZ9WEstE7C6UkL"
+}

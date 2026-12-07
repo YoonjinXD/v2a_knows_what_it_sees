@@ -1,0 +1,81 @@
+{
+ "clip_id": "9TzyRdTYDvo_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9TzyRdTYDvo_000024.events.json",
+  "video": "9TzyRdTYDvo_000024.video_tags.json",
+  "caption": "9TzyRdTYDvo_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and growling",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Growling",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "large brown dog being petted by a person in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption describes a dog barking then growling, and the tagger hears animal and dog events at 2.25-3.2 s and 4.15-6.1 s. A dog is visible in the room, so the source is on screen; the growling event is weak but fits the same dog."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at 0.2 s with confidence 0.27, where PANNs scores it 0.03 and BEATs 0.52. The caption reports no speech and the video shows no one speaking, so the detection is inconsistent."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "The caption mentions a duck quacking but no tagger event supports it and it has no timing. No duck is visible in the video, so it cannot be judged and is not removed."
+  }
+ ],
+ "notes": "Dog vocalizations are on screen, so nothing is removed. The speech event is treated as a false detection, and the duck is kept as uncertain because it has no audio timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2893,
+  "output_tokens": 1225
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz3Wi9MTpm8a6y3vM"
+}

@@ -1,0 +1,118 @@
+{
+ "clip_id": "Vo7TOX5_EPQ_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Vo7TOX5_EPQ_000001.events.json",
+  "video": "Vo7TOX5_EPQ_000001.video_tags.json",
+  "caption": "Vo7TOX5_EPQ_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.39 and 0.44) and the caption confirms speech, but the video shows no people (count 0) and nothing on screen produces the voice, so the source is off-screen."
+  },
+  {
+   "name": "vehicle and car sounds",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events from both taggers (low to moderate confidence, 0.18 to 0.29) and the caption's motor vehicle on the road agree, but the video shows only a riverbank with a dog and a monitor lizard, with no vehicle in view."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Toot"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The Toot event is very weak (confidence 0.09, only 0.6 s), but the caption describes a car horn honking in the same period, so the evidence is too thin to decide."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person whistling",
+   "reason": "The Whistling event is brief and weak (confidence 0.10, beats 0.07), though the caption mentions a person whistling; no person is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions dog barking and no audio event supports it; a dog is visible on the riverbank but its barking is not confirmed, so it is never removed."
+  }
+ ],
+ "notes": "Rushing water is visible in the video but no audio tagger or caption reports water sound, so it is not listed. No background music or voice-over was reported. The speech and vehicle verdicts rely on the video showing no speaker or vehicle.",
+ "remove": [
+  "man speaking",
+  "car engine"
+ ],
+ "usage": {
+  "input_tokens": 2797,
+  "output_tokens": 2217
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyG8VUfzd3MQ72c9s"
+}

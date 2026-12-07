@@ -1,0 +1,89 @@
+{
+ "clip_id": "9ge5GwYO-pU_000016",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ge5GwYO-pU_000016.events.json",
+  "video": "9ge5GwYO-pU_000016.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence (0.68; PANNs 0.51, BEATs 0.84), but the video shows only a person jumping rope in a room, with no musical instrument or performer visible and an edited overlay present, so the music is most likely added in editing."
+  },
+  {
+   "name": "rope tapping",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 7.35
+    },
+    {
+     "start": 7.55,
+     "end": 9.1
+    },
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "Three brief Tap events have low confidence (0.3), with PANNs nearly silent (0.01 to 0.02) and only BEATs hearing them weakly (about 0.56 to 0.59), so the evidence is too thin to trust. The jumping rope action could explain taps, but this is not needed to decide."
+  },
+  {
+   "name": "flamenco-like sound",
+   "audioset_labels": [
+    "Flamenco"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flamenco guitar",
+   "reason": "A single 0.2-second Flamenco event with confidence 0.27, PANNs at 0.0 and BEATs at 0.54, is brief and heard by only one tagger, and no instrument is visible, so it is likely spurious."
+  }
+ ],
+ "notes": "The music is the only sound with substantial evidence and is removed as off-screen. The taps and the flamenco label are weak, single-model detections and are kept as false_detection, not removed. The Tap events could be the jump rope on the floor, which would be on-screen, but the evidence is too weak to act on.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2195,
+  "output_tokens": 1190
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hv9T1ogGP1fZobEe"
+}

@@ -1,0 +1,120 @@
+{
+ "clip_id": "8QiTQN5reqs_000218",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8QiTQN5reqs_000218.events.json",
+  "video": "8QiTQN5reqs_000218.video_tags.json",
+  "caption": "8QiTQN5reqs_000218.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby laughter",
+   "reason": "Very low confidence (0.07; PANNs 0.12, BEATs 0.03) and no baby or laughter in the caption or video."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "green parrot perched on a hand, which could be mimicking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Moderate tagger confidence (0.31) and the caption says a person whistles, but no person is visible whistling. The caption also says a bird mimics the whistle, and a parrot is on screen."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "green parrot perched on a person's hand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes bird chirping and a parrot is visible, though the tagger confidence is low (0.3; PANNs 0.06, BEATs 0.54) and the event is brief."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers report speech at moderate confidence, but the caption reports no speech and no one is shown speaking. The sound may be parrot mimicry or a missed voice."
+  },
+  {
+   "name": "electric shaver",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "Brief event, and PANNs gives almost no support (0.01) while BEATs gives 0.54. Nothing in the caption or video suggests a shaver; the visible fan is a more plausible source of the noise."
+  }
+ ],
+ "notes": "The fan is visible from 5-10 s and may account for a steady whirring that the taggers did not report, so it is not listed. No sound is removed because nothing is clearly off-screen. The caption adds no sound that lacks an audio event.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2699,
+  "output_tokens": 1913
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaFtDjKVFWeS4BoT"
+}

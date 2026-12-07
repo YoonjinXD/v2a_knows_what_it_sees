@@ -1,0 +1,118 @@
+{
+ "clip_id": "jpGLGUsbHPU_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jpGLGUsbHPU_000170.events.json",
+  "video": "jpGLGUsbHPU_000170.video_tags.json",
+  "caption": "jpGLGUsbHPU_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0-0.65s (conf 0.35, both taggers) and more weakly at 7.15-7.45s (BEATs only). The caption's yes/no answer says no speech, but its description mentions a man speaking. No people are visible on screen, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 9.2,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events with low confidence (0.23 and 0.28), each heard by only one tagger at a time. The caption reports no music and no instrument is visible, so the evidence is too weak to believe."
+  },
+  {
+   "name": "train / subway rumble",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train wheels squealing",
+    "Subway, metro, underground"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.01
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The caption describes a subway train at the start, but the taggers place train sounds at 5.75-10.01s, and only at low confidence (0.11 or less, BEATs near 0). No train or rail vehicle is visible; the scene is a platform puzzle game, so the evidence conflicts."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Only the caption mentions a bell ringing, with no audio event and no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping",
+   "reason": "Only the caption mentions a series of beeps, with no audio event and no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The feathers falling in the video may produce rustling, but no audio event or caption mentions it, so it is not listed as a sound. The video is an edited game capture with text overlays, so the non-visible sounds may come from editing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2842,
+  "output_tokens": 2169
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVoAuBtuCqZk3pg3"
+}

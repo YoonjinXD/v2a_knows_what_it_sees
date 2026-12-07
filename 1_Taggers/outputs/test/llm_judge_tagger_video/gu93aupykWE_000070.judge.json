@@ -1,0 +1,81 @@
+{
+ "clip_id": "gu93aupykWE_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gu93aupykWE_000070.events.json",
+  "video": "gu93aupykWE_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip at confidence 0.53 by both taggers, but no musical instrument is visible and no one is singing on screen. The three people on stage are clapping and talking, so the music has no visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "a microphone held by one of the individuals (possible but not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in the first 2.55 s at low confidence (0.30, both taggers weak). The video reports no one speaking on screen, but a microphone is held, so the source is ambiguous and the sound is kept."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "A single brief event of 0.35 s at confidence 0.06, with BEATs at 0.0. No accordion is visible, and the detection is too weak to believe."
+  }
+ ],
+ "notes": "Music is the only sound likely to be removed. Speech is left as uncertain because the people on stage are not speaking on screen but a microphone is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2067,
+  "output_tokens": 868
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGjGE2i8cZUrLyGw"
+}

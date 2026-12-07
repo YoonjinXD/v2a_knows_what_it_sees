@@ -1,0 +1,86 @@
+{
+ "clip_id": "0-jDld11jhw_000093",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-jDld11jhw_000093.events.json",
+  "video": "0-jDld11jhw_000093.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man in a suit playing a trumpet on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet playing",
+   "reason": "Both taggers hear brass music across the whole clip (Brass instrument conf 0.62, Trumpet 0.51), and the video shows a man playing a trumpet throughout. Trombone and the generic Music label are weaker but consistent with the same brass performance, so they are merged here."
+  },
+  {
+   "name": "brief French horn or instrument blips",
+   "audioset_labels": [
+    "French horn",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    },
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "These short, low-confidence events (panns_conf mostly 0.04 to 0.15) are heard weakly and inconsistently, and no French horn is visible. They look like spillover from the trumpet performance rather than separate sounds."
+  }
+ ],
+ "notes": "The main brass sound is a trumpet visible on screen, so nothing is removed. The French horn and generic instrument events are weak and should not be treated as separate sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2571,
+  "output_tokens": 1043
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gaXSnu5skQ27zKGh"
+}

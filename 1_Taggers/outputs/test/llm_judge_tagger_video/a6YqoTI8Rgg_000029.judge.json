@@ -1,0 +1,97 @@
+{
+ "clip_id": "a6YqoTI8Rgg_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a6YqoTI8Rgg_000029.events.json",
+  "video": "a6YqoTI8Rgg_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech or narration",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip at moderate confidence (0.5), but the video shows no people, no one speaking on screen, and only a killer whale in water. It has an edited overlay, which suggests added voice-over or narration."
+  },
+  {
+   "name": "boat or vehicle noise",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.75
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat and vehicle labels are brief and very weak (confidence 0.12 to 0.15, with only one or two models hearing them). No boat or vehicle is visible, so the evidence is too thin to trust."
+  },
+  {
+   "name": "water or ocean sounds",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf",
+    "Slosh",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Water-related labels are short, very low confidence (0.06 to 0.13), and often heard by only one tagger. The whale is in water, so a water sound is plausible, but the audio evidence is too weak to confirm it."
+  }
+ ],
+ "notes": "Speech is the only strong event and is removed as off-screen since no speaker is visible and the edited overlay suggests narration. The other sounds are weak and are kept as false detections, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2502,
+  "output_tokens": 1339
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijWYiVBc5hmD8bJT"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "NTyKi3QGd4k_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NTyKi3QGd4k_000090.events.json",
+  "video": "NTyKi3QGd4k_000090.video_tags.json",
+  "caption": "NTyKi3QGd4k_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard and organ music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Keyboard (musical)",
+    "Organ",
+    "Piano",
+    "Electric piano",
+    "Electronic organ",
+    "Hammond organ",
+    "Synthesizer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a man playing a keyboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "keyboard organ music",
+   "reason": "Multiple overlapping tagger events for keyboard, organ and piano across the clip are supported by the caption (digital organ and piano), and the video shows a man playing a keyboard, so the source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger (confidence 0.47) and caption both report a man speaking around 7-8.65 s, but the video model finds no one speaking on screen, although the only person visible is the keyboard player, so the source is ambiguous."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A very brief event at 6.7-7.05 s with low confidence (0.07 and 0.06) and almost no BEATs support; the caption does not mention guitar and no guitar is visible."
+  }
+ ],
+ "notes": "Keyboard music is the dominant sound and is visibly produced by the keyboard player. The speech is ambiguous because the only person on screen is not judged to be speaking, so it is left uncertain and not removed. No caption-only sounds were found: the caption's speech and music claims are already covered by tagger events, and no voice-over or background score is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3512,
+  "output_tokens": 1386
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxTGWqQpNayd33b3m"
+}

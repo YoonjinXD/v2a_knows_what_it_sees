@@ -1,0 +1,111 @@
+{
+ "clip_id": "3-QgZPCM4nk_000160",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3-QgZPCM4nk_000160.events.json",
+  "video": "3-QgZPCM4nk_000160.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train or rail vehicle sound",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground",
+    "Clickety-clack",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train noise",
+   "reason": "Taggers disagree: PANNs gives moderate scores (about 0.23 to 0.38) but BEATs gives very low scores (about 0.01 to 0.07). No train or rail vehicle is visible; the scene is a cruise ship deck, so the sound may be off-screen, but the evidence is too conflicting to remove it."
+  },
+  {
+   "name": "vehicle (brief early event)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "One brief event at confidence 0.23, with a weak PANNs score of 0.11, and no vehicle is visible on the cruise deck."
+  },
+  {
+   "name": "speech or crowd chatter",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.75
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "about 15 people relaxing on the deck, not speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers give moderate scores (about 0.25 to 0.31) for speech, but the video reports no one speaking on screen. The sound could be ambient crowd chatter from the visible people or off-screen speech, so the verdict is uncertain."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "open sky and open deck outdoors",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "A brief event at low confidence (about 0.16 to 0.17) with weak PANNs scores (about 0.10 to 0.11). Wind would fit the outdoor deck, but the evidence is too thin to believe it is there."
+  }
+ ],
+ "notes": "Clip is a cruise ship deck with no visible train, vehicle or speaker. Train-like and speech sounds have moderate but conflicting tagger support, so they are left unremoved as uncertain. Brief low-confidence events are marked false_detection. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2912,
+  "output_tokens": 2210
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hjyf59Lc27R9v9em"
+}

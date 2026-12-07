@@ -1,0 +1,69 @@
+{
+ "clip_id": "wRnBUv5KA94_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wRnBUv5KA94_000024.events.json",
+  "video": "wRnBUv5KA94_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train passing",
+   "audioset_labels": [
+    "Vehicle",
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 5.15,
+     "end": 5.5
+    }
+   ],
+   "visible_source": "train cars moving through the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The video shows a train passing by, and the train tags (Train, Rail transport, Railroad car) overlap the 0-3.35 s span. Confidence is low and the 5.15-5.5 s event is short, but the visible source supports the sound, so it is kept."
+  },
+  {
+   "name": "aircraft or vehicle noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "A brief 0.3 s event at 9.6-9.9 s is heard only by BEATs (0.61 and 0.56) while PANNs scores it near zero (0.02 and 0.00). No aircraft or vehicle is visible, so the detection is weak and inconsistent."
+  }
+ ],
+ "notes": "The train is clearly visible and the main train tags are consistent with it. The late aircraft/vehicle detection is a single-model event with no visible source and is marked false_detection rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2385,
+  "output_tokens": 1020
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h446bntoLLtkT6im"
+}

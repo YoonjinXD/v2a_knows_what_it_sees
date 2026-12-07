@@ -1,0 +1,120 @@
+{
+ "clip_id": "Dv7T_V-7ERg_000038",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Dv7T_V-7ERg_000038.events.json",
+  "video": "Dv7T_V-7ERg_000038.video_tags.json",
+  "caption": "Dv7T_V-7ERg_000038.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech from children",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people speaking",
+   "reason": "Both taggers give moderate confidence (0.41 overall, 0.31 PANNs, 0.51 BEATs) for speech over 3.2-5.45s, but the caption reports no speech and the video shows children playing badminton without anyone speaking on screen. The conflict leaves it uncertain, so it is kept."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Overlaps the speech event with weak confidence (0.28; BEATs only 0.18), and no basketball is visible. A shuttlecock or other bouncing object in the gym could produce it, but the caption does not mention it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "ping",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ping sound",
+   "reason": "A brief event at 0.06 confidence, with both taggers scoring it very low (PANNs 0.10, BEATs 0.02). The caption does not mention it."
+  },
+  {
+   "name": "brief speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "people speaking",
+   "reason": "A 0.5s event where the taggers disagree strongly (PANNs 0.04, BEATs 0.55). The caption reports no speech, so the evidence is inconsistent and too weak to believe."
+  },
+  {
+   "name": "horse trotting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Only the caption mentions horse trotting, with no audio event and no timing. No horse is shown in the gymnasium video, so it may not be present and is not removed."
+  },
+  {
+   "name": "door opening, closing and slamming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Only the caption describes door sounds, with no audio event and no timing. No door is mentioned in the video description, so the sound is unconfirmed and is not removed."
+  }
+ ],
+ "notes": "The tagged sounds are weak and mostly unsupported by the caption, which describes horse, door and no speech. The video shows a badminton game with no visible horse or door. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2563,
+  "output_tokens": 2121
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWJ5KTGGn3PD9vsR"
+}

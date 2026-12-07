@@ -1,0 +1,84 @@
+{
+ "clip_id": "YFY4CjiJ6hE_000554",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YFY4CjiJ6hE_000554.events.json",
+  "video": "YFY4CjiJ6hE_000554.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged from 0.0 to 5.8 s by both taggers at moderate confidence (0.57), but the video reports a single person trimming grass who is not speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Outside, urban or manmade",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two weak, brief events (2.25 to 3.5 s) with very low confidence (0.07 and 0.12) and weak agreement between the taggers; a car is visible in the scene but the evidence for this sound is too thin to believe."
+  },
+  {
+   "name": "power tool (weed trimmer)",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "weed trimmer trimming grass along the sidewalk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "weed trimmer motor",
+   "reason": "A gas-powered tool sound is tagged from 6.4 to 10.01 s, and the video shows a person using a weed trimmer for the whole clip, which matches the sound."
+  }
+ ],
+ "notes": "The chainsaw, power tool and tools tags are hierarchy duplicates of one engine sound, merged into one on-screen sound. The speech is the only sound with no visible source and is removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2399,
+  "output_tokens": 1135
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLSqxu1fxGdqTMS9"
+}

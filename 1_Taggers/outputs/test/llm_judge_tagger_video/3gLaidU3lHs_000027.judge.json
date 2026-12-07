@@ -1,0 +1,112 @@
+{
+ "clip_id": "3gLaidU3lHs_000027",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3gLaidU3lHs_000027.events.json",
+  "video": "3gLaidU3lHs_000027.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "synthesizer music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a Roland Juno-G synthesizer",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "synthesizer music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.64), and the video shows a person playing a synthesizer, so the music has a visible source."
+  },
+  {
+   "name": "keyboard or piano playing",
+   "audioset_labels": [
+    "Keyboard (musical)",
+    "Piano",
+    "Electric piano",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.4
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 9.35,
+     "end": 9.65
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a Roland Juno-G synthesizer keyboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "keyboard playing",
+   "reason": "Keyboard and piano labels recur in the same early span and the video shows a person playing a keyboard synthesizer. The panns_conf is near zero for most of these events, but the BEATs scores and the visible instrument support the sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event at confidence 0.05 that only BEATs (0.01) and PANNs (0.10) weakly hear. The video shows no singer."
+  },
+  {
+   "name": "Bollywood music",
+   "audioset_labels": [
+    "Music of Bollywood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bollywood music",
+   "reason": "Low-confidence genre label (0.10) with conflicting taggers (PANNs 0.16, BEATs 0.04) over a short span, and the broader Music event already covers this region with a visible synthesizer source."
+  }
+ ],
+ "notes": "Only one visible source (the synthesizer) exists, so the audio is on-screen. The weak Singing and Bollywood labels are treated as false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2532,
+  "output_tokens": 1585
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVbY5Mna2L2Z1Ba4"
+}

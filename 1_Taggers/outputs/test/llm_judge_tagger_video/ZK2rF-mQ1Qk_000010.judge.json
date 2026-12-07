@@ -1,0 +1,67 @@
+{
+ "clip_id": "ZK2rF-mQ1Qk_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZK2rF-mQ1Qk_000010.events.json",
+  "video": "ZK2rF-mQ1Qk_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music with guitar",
+   "audioset_labels": [
+    "Music",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Tapping (guitar technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "guitar music",
+   "reason": "Music is tagged across the whole clip with moderate confidence (0.66), and the guitar-related labels are consistently present but weak. No instrument or performer is visible; the video shows only two slot machines in a casino-like setting."
+  },
+  {
+   "name": "ice cream truck jingle",
+   "audioset_labels": [
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ice cream truck",
+   "reason": "A brief 0.65-second event where the two taggers strongly disagree (PANNs 0.01, BEATs 0.72). Nothing on screen suggests a vehicle, so the detection is weak and inconsistent."
+  }
+ ],
+ "notes": "The slot machine's possible beeps, clicks and chimes have no matching tagger events, so none are listed. The guitar-related labels were merged into one music sound because they overlap in the hierarchy and are all low-confidence.",
+ "remove": [
+  "guitar music"
+ ],
+ "usage": {
+  "input_tokens": 2609,
+  "output_tokens": 992
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iU8bRoGJHpkbf1Wj"
+}

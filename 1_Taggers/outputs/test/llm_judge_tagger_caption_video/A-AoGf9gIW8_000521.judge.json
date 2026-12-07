@@ -1,0 +1,158 @@
+{
+ "clip_id": "A-AoGf9gIW8_000521",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A-AoGf9gIW8_000521.events.json",
+  "video": "A-AoGf9gIW8_000521.video_tags.json",
+  "caption": "A-AoGf9gIW8_000521.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two people seated at a restaurant table, one talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers over the whole clip (0.63 confidence), the caption confirms speech with no voice-over, and the video shows people talking on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.65
+    },
+    {
+     "start": 2.4,
+     "end": 3.4
+    },
+    {
+     "start": 3.95,
+     "end": 4.35
+    },
+    {
+     "start": 9.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events are weak (0.26 to 0.34 confidence), PANNs gives almost none (0.00 to 0.06), and the caption reports no music, with no instrument visible."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background chatter",
+   "reason": "Chatter events have very low confidence (0.09 to 0.10) and the caption does not mention crowd chatter; it is likely part of the speech."
+  },
+  {
+   "name": "chuckle, chortle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "One brief event at 0.06 confidence, heard weakly by both taggers and not mentioned in the caption."
+  },
+  {
+   "name": "inside, public space",
+   "audioset_labels": [
+    "Inside, public space"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "restaurant ambience",
+   "reason": "This is a scene-type label at 0.08 confidence, with weak evidence from both taggers; it is not a distinct sound event."
+  },
+  {
+   "name": "gunshot",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The caption describes a loud gunshot at the start, but no audio event supports it and the video shows a restaurant with no gun, so the evidence is thin."
+  },
+  {
+   "name": "machine gun fire",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "machine gun fire",
+   "reason": "The caption mentions machine gun fire in the background, but no audio event supports it and nothing on screen shows a weapon, so it cannot be confirmed."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound and its source is visible. The music and chatter detections are weak, conflicting with the caption, or both, and are kept rather than removed. The caption's gunshot and machine gun claims have no audio events and no visual support, so they are marked uncertain and never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2928,
+  "output_tokens": 2222
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUK3zgWDPg5rz5TA"
+}

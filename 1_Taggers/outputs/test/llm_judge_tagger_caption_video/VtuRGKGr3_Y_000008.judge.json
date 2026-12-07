@@ -1,0 +1,89 @@
+{
+ "clip_id": "VtuRGKGr3_Y_000008",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VtuRGKGr3_Y_000008.events.json",
+  "video": "VtuRGKGr3_Y_000008.video_tags.json",
+  "caption": "VtuRGKGr3_Y_000008.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine and road traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "moving vehicles on a nighttime street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle tagger (conf 0.21, both models agree) covers the whole clip, with a weaker Car event at 0.95-2.55 s merged in. The caption describes a motor vehicle on the road, and the video shows vehicles moving on a visible street."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Ambulance (siren)",
+    "Police car (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "police cars and emergency vehicles with flashing blue lights",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Several siren-type labels overlap across both taggers (Emergency vehicle conf 0.34 and 0.25, Siren 0.29 and 0.21), and the caption names an ambulance siren. The video shows police cars with flashing lights, so a visible emergency vehicle plausibly produces the siren."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.95,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event (0.25 s) heard only by BEATs (0.54), with PANNs at 0.01. The caption reports no music and the video shows no musical instrument, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The caption reports no speech and no music. The video has an edited overlay, but no off-screen sound was found: the siren and vehicle sounds both have visible sources. Siren and vehicle sounds are supported by both taggers and the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3142,
+  "output_tokens": 1471
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxM4dWd3W9nRVfT1H"
+}

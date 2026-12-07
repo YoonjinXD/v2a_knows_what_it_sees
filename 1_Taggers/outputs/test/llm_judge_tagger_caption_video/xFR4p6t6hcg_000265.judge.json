@@ -1,0 +1,64 @@
+{
+ "clip_id": "xFR4p6t6hcg_000265",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xFR4p6t6hcg_000265.events.json",
+  "video": "xFR4p6t6hcg_000265.video_tags.json",
+  "caption": "xFR4p6t6hcg_000265.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization (breathing, snorting, chewing)",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "black cow sniffing and nuzzling a person in a field",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal breathing and snorting",
+   "reason": "Taggers hear animal sounds at low confidence (0.15 to 0.21). The caption describes horse sounds, the taggers suggest dog, and the video shows a cow, so the source and identity conflict. Not removed."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event at 8.0 to 8.95 s with very low confidence (0.14), weak in both PANNs (0.11) and BEATs (0.17). The caption does not mention it."
+  }
+ ],
+ "notes": "No speech or music reported by the taggers or the caption. The caption's horse description does not match the visible cow, which lowers trust in the caption's animal identification. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2589,
+  "output_tokens": 993
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEBGDbN5N4HHHwF1"
+}

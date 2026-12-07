@@ -1,0 +1,68 @@
+{
+ "clip_id": "navn7jCBp_o_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "navn7jCBp_o_000120.events.json",
+  "video": "navn7jCBp_o_000120.video_tags.json",
+  "caption": "navn7jCBp_o_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A strong Music event covers the whole clip (confidence 0.59, both taggers agree), and the caption confirms instrumental pop music. No instrument or performer is visible, and the people in view are walking, not playing music, so the music is added without an on-screen source."
+  },
+  {
+   "name": "flute or chime instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Two weak Musical instrument events (confidence 0.13 and 0.09, low from both taggers) are only partly consistent with the caption's flute-then-bell-then-chime description. No instrument is visible, so the evidence is too thin to decide, and the sound is kept."
+  }
+ ],
+ "notes": "Footsteps and conversations suggested by the video description are not detected by the taggers, so they are not listed. The caption's bell and chime sounds are not corroborated by any tagger event beyond the weak instrument detections, so they are not listed separately. No speech is reported by the caption or taggers.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2577,
+  "output_tokens": 1462
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzW3YgLCYJHfxdu2e"
+}

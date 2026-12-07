@@ -1,0 +1,115 @@
+{
+ "clip_id": "48zE-hRAYEA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "48zE-hRAYEA_000030.events.json",
+  "video": "48zE-hRAYEA_000030.video_tags.json",
+  "caption": "48zE-hRAYEA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence about 0.55 from both taggers) cover most of the clip, and the caption describes a man speaking then another man speaking. The video reports three people, none speaking on screen, and the caption says there is no voice-over, so the speech has no visible source."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption describes an explosion after the first speech, but the Explosion tagger confidence is very low (0.08). The video shows a machine gun, which could account for a loud bang, so the evidence is too thin to decide."
+  },
+  {
+   "name": "artillery fire",
+   "audioset_labels": [
+    "Artillery fire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "artillery fire",
+   "reason": "A single brief event heard only by BEATs (0.55) with PANNs at 0.0, and the caption does not mention artillery."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Weak, inconsistent detection (confidence 0.12, PANNs 0.16, BEATs 0.07) with no support from the caption or video."
+  },
+  {
+   "name": "helicopter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "helicopter",
+   "reason": "The caption mentions a helicopter flying overhead, but no audio event supports it and it has no timing. The video does not show a helicopter, so it is not removed."
+  }
+ ],
+ "notes": "Speech is the main sound and is judged off-screen because no one on screen speaks. The machine gun in view could produce gunfire, but no tagger or caption reports gunfire, so no gunfire sound is listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 1948
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaD4tz5q3oYscXp9"
+}

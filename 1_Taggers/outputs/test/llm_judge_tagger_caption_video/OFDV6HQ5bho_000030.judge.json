@@ -1,0 +1,64 @@
+{
+ "clip_id": "OFDV6HQ5bho_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OFDV6HQ5bho_000030.events.json",
+  "video": "OFDV6HQ5bho_000030.video_tags.json",
+  "caption": "OFDV6HQ5bho_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "faint continuous buzzing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "buzzing sound",
+   "reason": "Only the caption describes a faint continuous buzzing; no audio event supports it and no visible source produces a buzz, so it is too thin to decide and is not removed."
+  },
+  {
+   "name": "tap sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "The caption mentions a brief sharp tap but there is no audio event with timing, so it may not be present; it is not removed."
+  },
+  {
+   "name": "soft rustling sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling sound",
+   "reason": "The caption mentions a soft rustling at the end but no audio event supports it; the video shows a hand rotating a knife, which could plausibly make such a sound, so it remains uncertain and is not removed."
+  }
+ ],
+ "notes": "No tagger audio events were produced and the caption reports no speech or music. The only sounds come from caption descriptions without timing, so all are marked uncertain and none are removed. The video shows a hand rotating a knife, a possible source for the tap or rustle, but this is not confirmed by audio evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2312,
+  "output_tokens": 516
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8R2eXCgJfLxEtBA"
+}

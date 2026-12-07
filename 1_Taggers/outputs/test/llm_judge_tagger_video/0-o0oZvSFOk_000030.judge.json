@@ -1,0 +1,83 @@
+{
+ "clip_id": "0-o0oZvSFOk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-o0oZvSFOk_000030.events.json",
+  "video": "0-o0oZvSFOk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "human speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.4
+    },
+    {
+     "start": 5.55,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both models at moderate confidence (0.45-0.59) across the clip, but the video shows zero people and no one speaking or singing on screen, only sheep and a barn, so the speech is narration or an off-screen voice."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals",
+    "Sheep",
+    "Bleat",
+    "Animal",
+    "Goat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "sheep standing in an enclosure and outside a barn",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Sheep and bleat labels recur in three bursts, and the video shows sheep standing in view throughout, so the animal vocalizations have a visible source. The goat label is weak and likely a confusion with sheep, but it does not change the verdict."
+  }
+ ],
+ "notes": "The speech detections are the only sound judged off-screen. Sheep-related events are merged into one sound. Some low-confidence livestock and animal events are folded into the sheep group rather than listed separately.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2836,
+  "output_tokens": 1053
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gov5JjtLUTvieeuQ"
+}

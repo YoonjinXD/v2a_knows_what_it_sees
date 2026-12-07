@@ -1,0 +1,82 @@
+{
+ "clip_id": "L5UDz2PJ9sk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L5UDz2PJ9sk_000030.events.json",
+  "video": "L5UDz2PJ9sk_000030.video_tags.json",
+  "caption": "L5UDz2PJ9sk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    },
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "man playing a didgeridoo at a table indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "Didgeridoo is heard across the whole clip (conf 0.51, both taggers) and the caption describes a didgeridoo; the video shows a man playing one. The short Musical instrument events are weak duplicates of the same sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip (conf 0.63, both taggers) and the caption reports instrumental music with no background score. The only visible musical source is the didgeridoo player, so this music is the same performance and is not an added score."
+  },
+  {
+   "name": "wooden tapping and block sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wooden tapping",
+   "reason": "The caption mentions a wooden tapping sound and a wooden block sound, but no audio event supports them and they have no timing, so they are kept as uncertain."
+  }
+ ],
+ "notes": "",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2614,
+  "output_tokens": 542
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxp6NTxqvHydGE9Lu"
+}

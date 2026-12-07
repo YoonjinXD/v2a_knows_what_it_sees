@@ -1,0 +1,90 @@
+{
+ "clip_id": "9W4cZpE6tH8_000037",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9W4cZpE6tH8_000037.events.json",
+  "video": "9W4cZpE6tH8_000037.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hammering",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "blacksmith hammering the metal on an anvil",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "The Hammer tag at 0.0-0.65s is moderately confident (BEATs 0.51, PANNs 0.14), and the video shows a blacksmith hammering hot metal, so the source is visible."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle tag spans most of the clip but is weak (confidence 0.2; PANNs 0.22, BEATs 0.19), and no vehicle is visible in a blacksmith scene, so the evidence is too thin to decide."
+  },
+  {
+   "name": "train or subway passing",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Four rail-related labels appear in brief, low-confidence bursts (0.06-0.10), with BEATs scores of 0.01-0.03 and no train or rail setting visible, so the audio is too weak and inconsistent to believe."
+  }
+ ],
+ "notes": "The hammer is the only clearly supported sound. The vehicle is left uncertain because it is weak but spans the clip. The rail cluster is treated as false detections because only PANNs weakly supports it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2598,
+  "output_tokens": 1311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfVQRhMq7FfXQg4R"
+}

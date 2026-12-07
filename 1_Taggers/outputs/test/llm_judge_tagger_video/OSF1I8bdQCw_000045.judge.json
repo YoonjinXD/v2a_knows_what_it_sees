@@ -1,0 +1,108 @@
+{
+ "clip_id": "OSF1I8bdQCw_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OSF1I8bdQCw_000045.events.json",
+  "video": "OSF1I8bdQCw_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard for about 7 seconds (confidence 0.59, both taggers agree), but the video is a static illustration with no speaking or singing person on screen, so the source is not visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A moderately supported music event (confidence 0.53, BEATs 0.72, PANNs 0.35) runs to the end of the clip, but no musical instrument or performer is visible in the static illustration."
+  },
+  {
+   "name": "faint music blips",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 4.6,
+     "end": 5.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Three brief music events have low confidence (0.27 to 0.28) and PANNs scores near zero (0.01 to 0.12), so the audio evidence is too weak to trust."
+  },
+  {
+   "name": "sonar ping",
+   "audioset_labels": [
+    "Sonar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sonar ping",
+   "reason": "One brief event with low confidence (0.18) and weak scores from both taggers (PANNs 0.11, BEATs 0.25), with no visible source."
+  }
+ ],
+ "notes": "The clip is a static illustration with an edited overlay, so no sound source is depicted. Speech and the stronger music event are judged off-screen; the weak music blips and sonar event are treated as false detections and kept.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2220,
+  "output_tokens": 1271
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hjEWj1ZjqRkrw4FE"
+}

@@ -1,0 +1,126 @@
+{
+ "clip_id": "FTOafffuu5U_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FTOafffuu5U_000150.events.json",
+  "video": "FTOafffuu5U_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and adult voices)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.75
+    },
+    {
+     "start": 4.15,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both models over about 8 seconds (Speech conf 0.56, PANNs 0.44, BEATs 0.69), and the vision description says no people are speaking on screen, so the voices come from outside the frame, such as narration or voice-over."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event heard only by BEATs (0.53) with PANNs at 0.0, so the audio evidence is too weak to trust."
+  },
+  {
+   "name": "wail or moan",
+   "audioset_labels": [
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wail moan",
+   "reason": "Low confidence (0.17, PANNs 0.14, BEATs 0.19) and no visible source for a wail or moan in the description."
+  },
+  {
+   "name": "domestic animal sound",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pet animal sound",
+   "reason": "Very brief event with confidence 0.09 from both taggers, and no animal is visible in the scene."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Room-acoustic label with very low confidence (0.10 and 0.13) that appears only in short segments, so it is too weak to judge."
+  }
+ ],
+ "notes": "The main speech is judged off-screen because the vision model reports no speaking people on screen. The toy vehicles' possible beeps and vroom sounds have no audio events, so nothing is listed for them. Other low-confidence events are marked as false detections and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2484,
+  "output_tokens": 1835
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gZY1hwyiBL95J31q"
+}

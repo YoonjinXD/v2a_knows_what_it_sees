@@ -1,0 +1,65 @@
+{
+ "clip_id": "EAJT9Bk_GeQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EAJT9Bk_GeQ_000030.events.json",
+  "video": "EAJT9Bk_GeQ_000030.video_tags.json",
+  "caption": "EAJT9Bk_GeQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a brass instrument (trumpet visible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Tagger events for brass instruments span the whole clip, and the caption describes trombone and French horn playing; the video shows a person playing a brass instrument. Tagger confidences are low, but the visible source supports them."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a brass instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports classical brass ensemble music, with no background score, and the only visible source is the performer playing an instrument, so the music is produced on screen."
+  }
+ ],
+ "notes": "Brass tagger labels are merged into one sound. Confidences are modest (0.14 to 0.41), but the caption and video agree. Short low-confidence events (Musical instrument at 1.6-1.9 and 6.7-7.35) were folded into the brass sound rather than judged separately. No speech is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2916,
+  "output_tokens": 461
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAhWfkarmqNiLJ4Y"
+}

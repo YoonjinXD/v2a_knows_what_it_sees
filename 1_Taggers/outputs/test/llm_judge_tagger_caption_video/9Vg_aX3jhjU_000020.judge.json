@@ -1,0 +1,105 @@
+{
+ "clip_id": "9Vg_aX3jhjU_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9Vg_aX3jhjU_000020.events.json",
+  "video": "9Vg_aX3jhjU_000020.video_tags.json",
+  "caption": "9Vg_aX3jhjU_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "female speech",
+   "audioset_labels": [
+    "Speech",
+    "Radio"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected at 0-1.6 s with high confidence (0.74) and the caption describes a woman speaking, with no voice-over. The video is a static image of a siren tower with no people, so the speaker is not visible. The weak Radio label is merged here as a likely hierarchy duplicate."
+  },
+  {
+   "name": "telephone dialing",
+   "audioset_labels": [
+    "Telephone",
+    "Telephone dialing, DTMF",
+    "Telephone bell ringing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "telephone dialing",
+   "reason": "The caption describes telephone dialing after the speech, which supports the tagger events at 1.9-3.2 s, though their confidences are low (0.15-0.26). No telephone is visible; the frames show only a siren tower, power lines and sky."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Civil defense siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "yellow siren tower activating",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren is detected at 4.5-7.05 s by both taggers (confidence 0.35-0.41), the caption reports a siren blaring, and the video shows a siren tower activating."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 7.05-10.0 s with moderate confidence (0.43, BEATs 0.57, PANNs 0.30), but the caption says music is absent and no instrument or performer is visible. The conflict leaves it uncertain, so it is kept."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The woman's speech and the telephone sounds are not visible and are removed as off-screen. The siren is visible and kept. The music conflicts with the caption and is kept as uncertain.",
+ "remove": [
+  "woman speaking",
+  "telephone dialing"
+ ],
+ "usage": {
+  "input_tokens": 2777,
+  "output_tokens": 1765
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzghqu9qxHU4otUt5"
+}

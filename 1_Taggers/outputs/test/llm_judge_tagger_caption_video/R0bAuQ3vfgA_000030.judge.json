@@ -1,0 +1,82 @@
+{
+ "clip_id": "R0bAuQ3vfgA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "R0bAuQ3vfgA_000030.events.json",
+  "video": "R0bAuQ3vfgA_000030.video_tags.json",
+  "caption": "R0bAuQ3vfgA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "firecracker or fireworks popping",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks",
+    "Burst, pop",
+    "Explosion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "sparkler burning in a close-up hand (visible only at 0-1 s, not during the sound)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "firecracker popping",
+   "reason": "The caption describes crackling followed by a loud explosion, which supports the tagger events, but the tagger confidences are very low (0.07-0.16). The only visible source, a sparkler, is shown at 0-1 s, before the sound at 1.9-3.5 s, so the evidence conflicts."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers report speech at moderate confidence (0.55 and 0.45), and the caption confirms a man speaking with no voice-over flag. The video shows zero people and no one speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "clicking sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "The caption mentions a series of clicking sounds at the end, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The speech events are the clearest off-screen sound. The firecracker events are weak per the taggers but supported by the caption, so they are left unremoved. Clip contains no music.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2672,
+  "output_tokens": 1260
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxguBT4SzKrnEdh99"
+}

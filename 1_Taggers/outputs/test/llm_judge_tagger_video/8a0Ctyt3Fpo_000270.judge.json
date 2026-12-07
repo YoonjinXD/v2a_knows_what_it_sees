@@ -1,0 +1,91 @@
+{
+ "clip_id": "8a0Ctyt3Fpo_000270",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8a0Ctyt3Fpo_000270.events.json",
+  "video": "8a0Ctyt3Fpo_000270.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "freight train",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 4.45
+    },
+    {
+     "start": 5.1,
+     "end": 6.15
+    },
+    {
+     "start": 6.4,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "freight train moving through the rural scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A freight train is visible moving for the whole clip, and the rail and train tags cover its running sound across the clip. The clickety-clack tag is the wheel rattle of the same train, and the vehicle tag is the same source."
+  },
+  {
+   "name": "train wheel squeal",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "One brief event at confidence 0.15 with weak agreement from both taggers, and the visible train does not clearly squeal."
+  },
+  {
+   "name": "subway or metro",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "Very low confidence (0.09) with the two taggers disagreeing; the scene is a rural freight train, not a subway."
+  }
+ ],
+ "notes": "The train is visible throughout, so its sounds are kept. Later train tags at 5.1–9.3 s have weak PANNs scores but the train is on screen, so they are merged into the same sound. Low-confidence weak events are marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 1155
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gcGRePqe6Sqddvdn"
+}

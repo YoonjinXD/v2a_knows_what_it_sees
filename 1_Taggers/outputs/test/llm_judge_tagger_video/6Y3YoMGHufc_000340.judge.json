@@ -1,0 +1,85 @@
+{
+ "clip_id": "6Y3YoMGHufc_000340",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6Y3YoMGHufc_000340.events.json",
+  "video": "6Y3YoMGHufc_000340.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people seated at a table with a microphone, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech (conf about 0.58 and 0.62) across the clip, and the video shows two people speaking on screen at a microphone."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech synthesizer",
+   "reason": "One brief event of 0.3 s with very low confidence (0.11), and it falls inside the speech segment, so it is likely a misreading of speech."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing",
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "laptop on the table, but no typing is visible",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "Keyboard, typing and clicking labels are all weak (confidence 0.12 to 0.17) and split across overlapping short events, so the evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "The main speech is clearly on screen. The two weak typing-related and synthesizer events are treated as false detections and not removed, since removing on-screen sounds is worse than leaving a doubtful one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2288,
+  "output_tokens": 1134
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKgEp8EnJJYxWnRD"
+}

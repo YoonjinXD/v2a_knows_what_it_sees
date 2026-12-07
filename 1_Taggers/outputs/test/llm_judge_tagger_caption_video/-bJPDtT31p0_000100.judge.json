@@ -1,0 +1,103 @@
+{
+ "clip_id": "-bJPDtT31p0_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-bJPDtT31p0_000100.events.json",
+  "video": "-bJPDtT31p0_000100.video_tags.json",
+  "caption": "-bJPDtT31p0_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with confidence 0.69 and the caption confirms instrumental hard rock. The video is a static collage with no instruments or performers visible, so the music is added in editing."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Cymbal",
+    "Drum roll",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Hi-hat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Several drum-related tags overlap at 1.6 to 5.1 s with low confidence (about 0.3, mostly from PANNs), and the caption describes vigorous drumming within the music. No drum kit or drummer is visible in the static image."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Brief, weak guitar events (confidence 0.15 to 0.19, PANNs 0.11) are supported by the caption's mention of electric guitar feedback. No instrument is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption mentions camera clicking and shutter sounds, but no audio event supports them and they have no timing. No camera is visible, so the sound may not be present."
+  }
+ ],
+ "notes": "The clip is a static collage with edited text overlays and no visible sound sources. The drum and guitar tags are low-confidence, and the caption's camera-click description has no audio event behind it. Only the music and drums are removed as off-screen.",
+ "remove": [
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 3136,
+  "output_tokens": 1746
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxiPizm6bSr1n2vJv"
+}

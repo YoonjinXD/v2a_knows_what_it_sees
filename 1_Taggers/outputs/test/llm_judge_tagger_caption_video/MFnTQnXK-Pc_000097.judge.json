@@ -1,0 +1,88 @@
+{
+ "clip_id": "MFnTQnXK-Pc_000097",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MFnTQnXK-Pc_000097.events.json",
+  "video": "MFnTQnXK-Pc_000097.video_tags.json",
+  "caption": "MFnTQnXK-Pc_000097.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers strongly detect speech (conf about 0.61 to 0.62) across the clip, and the caption reports a man speaking. The video shows only a hand pressing buttons on an air conditioner, with no one speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events are brief and weak (conf 0.08 to 0.19), with both taggers scoring low. The caption does not mention vehicles and no vehicle is visible, so the detection is not reliable."
+  },
+  {
+   "name": "microwave beeping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping sound",
+   "reason": "The caption describes a microwave oven beeping, but no audio event supports it and it has no timing. The video shows an air conditioner control panel, and its possible beeping sounds are tied to button presses, so the sound may not be present."
+  }
+ ],
+ "notes": "Speech is the main sound, with both taggers agreeing, and the video shows no speaker. The vehicle events are weak and likely false detections. The microwave beep is caption-only and is kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2735,
+  "output_tokens": 1580
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJqCvvtLDGAhrbBW"
+}

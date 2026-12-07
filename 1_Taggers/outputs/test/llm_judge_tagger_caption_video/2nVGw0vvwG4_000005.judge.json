@@ -1,0 +1,98 @@
+{
+ "clip_id": "2nVGw0vvwG4_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2nVGw0vvwG4_000005.events.json",
+  "video": "2nVGw0vvwG4_000005.video_tags.json",
+  "caption": "2nVGw0vvwG4_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman then man)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers report speech at moderate confidence (about 0.38 to 0.39), and the caption describes a woman then a man speaking. The video shows no people (count 0, none speaking) and has an edited overlay, so the speech is likely narration or added audio."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sounds",
+   "reason": "The Animal event is weak (confidence 0.15; PANNs 0.19, BEATs 0.10), and the Wild animals event is very brief and weaker still (0.06). The caption does not describe animal vocalizations, so the evidence is too thin to believe."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "otters and a water-filled zoo enclosure (possible water splashing)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The Water event is brief and low-confidence (0.17; PANNs 0.11, BEATs 0.22). The caption mentions a stream but places it at the start of the clip, not at 8 to 9.3 seconds. Otters and water are visible, but the timing conflicts, so the verdict is uncertain."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions a bird chirping at the end of the clip. No audio event supports it and it has no timing, and no bird is visible, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "The speech is judged off-screen because no people appear on screen and the video has an edited overlay. The otters are visible but their vocalizations are not clearly tagged, so the animal event is treated as a false detection. Water timing conflicts between the tagger and the caption.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2616,
+  "output_tokens": 1957
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ5yvXvAQMdw1pmN"
+}

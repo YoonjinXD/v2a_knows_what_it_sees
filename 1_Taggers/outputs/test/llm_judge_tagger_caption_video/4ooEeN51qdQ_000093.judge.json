@@ -1,0 +1,108 @@
+{
+ "clip_id": "4ooEeN51qdQ_000093",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4ooEeN51qdQ_000093.events.json",
+  "video": "4ooEeN51qdQ_000093.video_tags.json",
+  "caption": "4ooEeN51qdQ_000093.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "erhu or violin music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Bowed string instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.05
+    },
+    {
+     "start": 1.6,
+     "end": 3.85
+    },
+    {
+     "start": 7.6,
+     "end": 7.9
+    }
+   ],
+   "visible_source": "woman playing an erhu (bowed stringed instrument) on a green platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "erhu music",
+   "reason": "The caption reports instrumental music with a solo violin-like melody, and the taggers hear music at 1.6-3.85s with moderate confidence. The video shows a woman playing an erhu, so the music has a visible source. The 0-1.05s and 7.6-7.9s music events are weaker, with BEATs carrying most of the score."
+  },
+  {
+   "name": "shofar or woodwind",
+   "audioset_labels": [
+    "Shofar",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "Both taggers give these events low confidence (0.09 to 0.17), and BEATs barely hears them (0.01 to 0.08). The caption does not mention wind or horn sounds, and nothing visible suggests them."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Civil defense siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Only a brief event at 4.5-5.45s is detected, with low confidence (0.08 to 0.12). BEATs scores it very weakly, and the caption does not mention a siren."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "The caption describes mechanism sounds at the start and a tick at the end, but no audio event supports them and they have no timing. They are not clearly on screen or off screen, so they are left in place."
+  }
+ ],
+ "notes": "The music is established by both taggers and the caption, and the erhu performer is visible, so it stays. The shofar/woodwind and siren detections are weak, inconsistent across the two taggers, and unsupported by the caption, so they are marked as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3134,
+  "output_tokens": 2276
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxTGPo6DvtyXMvtX9"
+}

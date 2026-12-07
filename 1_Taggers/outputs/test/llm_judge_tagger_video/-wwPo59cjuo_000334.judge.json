@@ -1,0 +1,49 @@
+{
+ "clip_id": "-wwPo59cjuo_000334",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-wwPo59cjuo_000334.events.json",
+  "video": "-wwPo59cjuo_000334.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "eating or chewing sounds",
+   "audioset_labels": [
+    "Crunch",
+    "Biting",
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.3
+    },
+    {
+     "start": 4.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "All four tagger events are low-confidence (about 0.18 to 0.27), with the brief 3.1-3.3 s crunch heard only by BEATs. The video shows a person talking at a microphone, not eating, so no visible source supports these sounds and the evidence is too weak to believe them."
+  }
+ ],
+ "notes": "Speech is visible (person talking at a microphone) but no speech event was tagger-detected, so no speech sound is listed. The eating-related cluster is judged a weak false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2125,
+  "output_tokens": 901
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hHwUELBy6LsbDLoU"
+}

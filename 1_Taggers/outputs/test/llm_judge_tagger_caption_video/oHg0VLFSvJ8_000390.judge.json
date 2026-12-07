@@ -1,0 +1,103 @@
+{
+ "clip_id": "oHg0VLFSvJ8_000390",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oHg0VLFSvJ8_000390.events.json",
+  "video": "oHg0VLFSvJ8_000390.video_tags.json",
+  "caption": "oHg0VLFSvJ8_000390.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 7.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in suit and turban seated, gesturing and speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by the taggers (Speech conf 0.45 to 0.52 with BEATs about 0.6) and by the caption, which says speech is present and not a voice-over. The video shows one man speaking on screen. The Male speech and Narration events are low-confidence duplicates of the same speech and are merged into it."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 1.7,
+     "end": 3.4
+    },
+    {
+     "start": 3.9,
+     "end": 6.3
+    },
+    {
+     "start": 6.65,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events have moderate BEATs scores (about 0.55) but very weak PANNs scores (0.02 to 0.23), and the caption says no music is present. No instrument is visible, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "bell or singing bowl",
+   "audioset_labels": [
+    "Tuning fork",
+    "Singing bowl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Both taggers give very low confidence (0.06 to 0.07, BEATs 0.0 to 0.03) for a brief event. The caption mentions a bell ringing, but without timing, and no bell or bowl is visible. The event is most likely not real."
+  }
+ ],
+ "notes": "Speech is the main sound and is clearly on screen. The music is in conflict: taggers suggest it, but the caption denies it and no instrument is visible. It is kept as uncertain. The bell is weakly supported by both sources and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3093,
+  "output_tokens": 1860
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4kR1q6TVQvUnWWU"
+}

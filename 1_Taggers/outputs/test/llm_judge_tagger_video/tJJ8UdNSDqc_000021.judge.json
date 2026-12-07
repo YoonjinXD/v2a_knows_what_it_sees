@@ -1,0 +1,107 @@
+{
+ "clip_id": "tJJ8UdNSDqc_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tJJ8UdNSDqc_000021.events.json",
+  "video": "tJJ8UdNSDqc_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.38 and 0.40), but the video reports no one speaking or singing on screen, and the edited overlay suggests added narration or commentary."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "A brief event heard strongly by BEATs (0.61) but almost absent to PANNs (0.03), so the evidence is inconsistent."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two short events at very low confidence (0.14 and 0.11), so the audio evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "spectators in an arena, cheering",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The crowd is visible and cheering, but the single tagger event is very weak (0.11 from both models), so the detection itself is doubtful."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial tagger support and is judged off-screen because no speaker is visible and the overlay suggests commentary. Other events are weak or inconsistent and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2275,
+  "output_tokens": 1355
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwdngn4GZa6RzMFe"
+}

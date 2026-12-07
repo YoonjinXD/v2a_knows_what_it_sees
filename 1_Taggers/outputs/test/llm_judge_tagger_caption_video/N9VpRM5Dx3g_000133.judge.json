@@ -1,0 +1,89 @@
+{
+ "clip_id": "N9VpRM5Dx3g_000133",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "N9VpRM5Dx3g_000133.events.json",
+  "video": "N9VpRM5Dx3g_000133.video_tags.json",
+  "caption": "N9VpRM5Dx3g_000133.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "two magpies perched on power lines",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Bird and Animal events cover 2.25-2.9 s and 6.7-8.3 s, and the caption describes birds chirping and a loud call. The video shows magpies on power lines, so the sound has a visible source. Tagger confidences are low (about 0.15), but the caption and video agree."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events at 2.9-3.5 s and 4.15-6.7 s have moderate confidence (about 0.3), with BEATs stronger than PANNs. The caption describes a man speaking, but its speech yes/no answer is false. No people are visible, so the speech would be off-screen if real, but the evidence conflicts."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief Animal event at 0.95-1.9 s with low confidence (0.13) from both taggers. The caption does not mention it and no animal sound is clearly heard at that time."
+  }
+ ],
+ "notes": "Bird and Animal events from 2.25 s to 8.3 s were merged into bird calls, which are on screen. The speech conflict (tagger and caption description versus the caption's speech yes/no answer) is left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2662,
+  "output_tokens": 1438
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxdvo3ozqJx4uux2v"
+}

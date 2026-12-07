@@ -1,0 +1,121 @@
+{
+ "clip_id": "gZ7snULupqE_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gZ7snULupqE_000000.events.json",
+  "video": "gZ7snULupqE_000000.video_tags.json",
+  "caption": "gZ7snULupqE_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Dubstep"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.75
+    },
+    {
+     "start": 4.15,
+     "end": 6.05
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the clip and the caption confirms electronic and rock music without a background-score flag. The video is a static animated logo sequence with no instruments or performers visible, so the music is added in editing and is off-screen. The Electronic music and Dubstep labels are hierarchy duplicates of the same music, merged here."
+  },
+  {
+   "name": "didgeridoo-like sound",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "Only BEATs hears this brief 0.2 s event (0.63), while PANNs gives 0.0, and the caption does not mention it. The evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "musical instrument hit",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief 0.3 s event with very low confidence from both taggers (0.11 and 0.08), and no instrument is visible."
+  },
+  {
+   "name": "sonar-like whirring",
+   "audioset_labels": [
+    "Sonar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sonar ping",
+   "reason": "BEATs scores it 0.67 while PANNs scores it 0.01, so the taggers conflict. The caption's high-pitched whirring might be the same sound, but this is not confirmed."
+  },
+  {
+   "name": "buzzing and whirring sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "buzzing sound",
+   "reason": "The caption describes a loud continuous buzzing followed by a high-pitched whirring, but no audio event matches it with timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Speech is absent per the caption and no people are on screen. The video is a static animated logo sequence with no visible sound sources, so all music is judged off-screen. Only the background music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2796,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzqPXoXCyHHx8kXpx"
+}

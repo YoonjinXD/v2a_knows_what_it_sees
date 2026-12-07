@@ -1,0 +1,101 @@
+{
+ "clip_id": "qL-ifTe9Reg_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qL-ifTe9Reg_000007.events.json",
+  "video": "qL-ifTe9Reg_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Steel guitar, slide guitar",
+    "Acoustic guitar",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "acoustic guitar being played by a seated person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Guitar and music labels span the whole clip, and the video shows a person playing an acoustic guitar indoors. The guitar is the visible source, so the sound is on screen."
+  },
+  {
+   "name": "electric guitar",
+   "audioset_labels": [
+    "Electric guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "A single brief event at low confidence (0.16), with PANNs at 0.11. No electric guitar is visible, and the acoustic guitar already accounts for the guitar sound."
+  },
+  {
+   "name": "electronic tuner",
+   "audioset_labels": [
+    "Electronic tuner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    },
+    {
+     "start": 4.2,
+     "end": 4.75
+    },
+    {
+     "start": 5.15,
+     "end": 6.45
+    },
+    {
+     "start": 7.3,
+     "end": 8.3
+    },
+    {
+     "start": 9.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic tuner beep",
+   "reason": "Several brief, low-confidence events (0.30 to 0.36) are heard only by BEATs, with PANNs near zero. The pattern is inconsistent with a real tuner and no tuner is visible."
+  }
+ ],
+ "notes": "The guitar sound is merged from the hierarchy duplicates and the split strum and steel-guitar events. Electric guitar and electronic tuner are weak, single-tagger detections and are kept but not removed. Inside, small room (2.9-3.2 s, conf 0.13) is too weak to list as a separate sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2784,
+  "output_tokens": 1501
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKvfvf3hCt96YS55"
+}

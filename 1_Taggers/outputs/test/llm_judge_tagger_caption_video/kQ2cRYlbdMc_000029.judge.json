@@ -1,0 +1,110 @@
+{
+ "clip_id": "kQ2cRYlbdMc_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kQ2cRYlbdMc_000029.events.json",
+  "video": "kQ2cRYlbdMc_000029.video_tags.json",
+  "caption": "kQ2cRYlbdMc_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle event is brief and weak (confidence 0.11; PANNs 0.15, BEATs 0.07). The caption describes an engine hum from the start, which does not match the 3.85-5.1 s timing, and no vehicle is visible."
+  },
+  {
+   "name": "animal call",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "two elk grazing by the river",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Only BEATs hears a brief Animal event (0.59 vs PANNs 0.06). Elk are visible, but the caption reports no animal sound, so the evidence is thin."
+  },
+  {
+   "name": "flute music",
+   "audioset_labels": [
+    "Music",
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "flute music",
+   "reason": "Music (0.31) and Flute (0.21) are overlapping hierarchy labels over the same window, with BEATs stronger than PANNs. The caption reports no music and no instrument is visible, so the evidence conflicts."
+  },
+  {
+   "name": "whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistle is a low-confidence event (0.12; PANNs 0.13, BEATs 0.12) that the caption does not mention."
+  },
+  {
+   "name": "clicks, screech and bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "screeching sound",
+   "reason": "The caption describes sharp clicks, a screech and a loud bang, but no audio event supports them and they have no timing. Nothing visible matches these sounds."
+  }
+ ],
+ "notes": "The video shows elk grazing by a river with no people or instruments. Most tagger events are weak and brief, and the caption's engine and screech sounds have no matching audio events, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 2215
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYmqU2TxdunNVcFx"
+}

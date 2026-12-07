@@ -1,0 +1,44 @@
+{
+ "clip_id": "zL1shfumYZI_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zL1shfumYZI_000000.events.json",
+  "video": "zL1shfumYZI_000000.video_tags.json",
+  "caption": "zL1shfumYZI_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "snake coiled around a rock in the terrarium",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "A single brief 'Snake' tagger event at 7.35-8.0 s with low confidence (0.23; PANNs 0.11, BEATs 0.36). The caption describes hissing, rattling and spraying but places the hissing at the start of the clip, not at 7.35 s. A snake is visible, so the source would be on screen if the sound is real, but the weak and mistimed evidence keeps the verdict uncertain."
+  }
+ ],
+ "notes": "The clip is a static image of a snake in a terrarium. The only audio evidence is one weak tagger event, and the caption's timing does not match it. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2304,
+  "output_tokens": 1019
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaWeBqFzxRoHqJWE"
+}

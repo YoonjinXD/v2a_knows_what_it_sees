@@ -1,0 +1,46 @@
+{
+ "clip_id": "NCSXKxmlusY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NCSXKxmlusY_000000.events.json",
+  "video": "NCSXKxmlusY_000000.video_tags.json",
+  "caption": "NCSXKxmlusY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crow cawing",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "crow perched on a metal post",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crow cawing",
+   "reason": "Caw (0.68) and Crow (0.62) from both taggers overlap at 1.6-4.15s, with the low-confidence Animal parent label merged in. The caption describes a crow cawing twice, and the video shows a crow perched in view, so the source is visible."
+  }
+ ],
+ "notes": "Only one distinct sound. The static-image flag does not matter here because the sound's source is depicted. No speech or music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2451,
+  "output_tokens": 472
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxcwGgaUifbuXtR2d"
+}

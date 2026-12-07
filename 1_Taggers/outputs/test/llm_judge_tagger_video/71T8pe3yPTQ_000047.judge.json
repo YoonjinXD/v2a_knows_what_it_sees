@@ -1,0 +1,84 @@
+{
+ "clip_id": "71T8pe3yPTQ_000047",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "71T8pe3yPTQ_000047.events.json",
+  "video": "71T8pe3yPTQ_000047.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or rowboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Two weak, brief boat detections (confidence 0.19 to 0.39, with the 0-1.3s event heard by both taggers but with low PANNs scores). The video shows only a scuba diver underwater and no boat, so if real the sound would be off-screen, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "water splash",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "A single brief event with very low confidence (0.08) and weak scores from both taggers. Water is visible in the scene, but the detection itself is unreliable."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Long span but very low confidence (0.18) with near-identical weak scores from both taggers. No vehicle is visible, and the detection is too weak to trust."
+  }
+ ],
+ "notes": "The clip shows a scuba diver underwater with no visible boat or vehicle. All tagger events are low-confidence, so none is removed. The boat sounds are marked uncertain rather than off_screen because the evidence is too thin to justify removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2282,
+  "output_tokens": 1516
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2b34S1bv1NJY4a"
+}

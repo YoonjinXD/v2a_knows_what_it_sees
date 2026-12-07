@@ -1,0 +1,98 @@
+{
+ "clip_id": "HoczhM-CEY8_000222",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HoczhM-CEY8_000222.events.json",
+  "video": "HoczhM-CEY8_000222.video_tags.json",
+  "caption": "HoczhM-CEY8_000222.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bongo and percussion",
+   "audioset_labels": [
+    "Percussion",
+    "Wood block",
+    "Cowbell",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person playing bongo drums in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bongo drums",
+   "reason": "Tagger events for percussion, wood block, cowbell and drum overlap at 0 to 4 s, and the video shows a person playing bongo drums. The cowbell's PANNs score is very low, but its BEATs score is moderate, and the caption also describes wooden percussion and a cowbell."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bongo drums are visible, but the bass line and vocal are not shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0 to 3.65 s and 3.8 to 10.01 s with moderate confidence, and the caption describes a reggaeton or latin track with bass and drums. The visible bongo may be one source, but the rest of the track has no visible source and the video has edited overlays, so the verdict is uncertain."
+  },
+  {
+   "name": "male rapping vocal",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "male rapping voice",
+   "reason": "The caption describes a male voice rapping over the beat and reports speech present with no voice-over. The only tagger event is weak (0.07 confidence, 8.65 to 9.3 s), but the video shows no one speaking or singing on screen, so the vocal is off-screen."
+  },
+  {
+   "name": "shaker",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shaker",
+   "reason": "Only the caption mentions a shaker after the wooden percussion, with no matching audio event, so its presence and timing are unconfirmed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The visible bongo player accounts for the percussion, but the bass line and rap vocal have no visible source. The rap is removed on the strength of the caption, despite the weak tagger support.",
+ "remove": [
+  "male rapping voice"
+ ],
+ "usage": {
+  "input_tokens": 3046,
+  "output_tokens": 2343
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxENM7oo2ntBvFq4W"
+}

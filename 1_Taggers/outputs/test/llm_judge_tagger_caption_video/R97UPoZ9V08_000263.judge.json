@@ -1,0 +1,112 @@
+{
+ "clip_id": "R97UPoZ9V08_000263",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "R97UPoZ9V08_000263.events.json",
+  "video": "R97UPoZ9V08_000263.video_tags.json",
+  "caption": "R97UPoZ9V08_000263.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Marimba, xylophone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "classical guitar being played, drums visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected strongly by both taggers (0.69) and the caption confirms a live salsa performance. However, the caption names marimba and steel pan, which are not visible, while the visible instruments are a classical guitar and drums, so the source is ambiguous."
+  },
+  {
+   "name": "maraca",
+   "audioset_labels": [
+    "Maraca"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca",
+   "reason": "Maraca is tagged at moderate-low confidence (0.28 to 0.29) by both models, and the caption describes a maraca sound. No maraca is visible on screen, but the evidence is too thin to decide the source."
+  },
+  {
+   "name": "rattle",
+   "audioset_labels": [
+    "Rattle (instrument)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rattle",
+   "reason": "The rattle tagger events have very low confidence (about 0.09 to 0.11), with both models weak. The caption mentions a rattle, but no rattle is visible and the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "harp",
+   "audioset_labels": [
+    "Harp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "A single brief harp event at 7.15 to 7.45 s is heard only by BEATs (0.55) while PANNs gives 0.01, and the caption does not mention a harp. No harp is visible, so the detection is inconsistent."
+  }
+ ],
+ "notes": "Marimba, xylophone and musical instrument events were merged into the music sound because they overlap the same performance and the caption describes marimba and steel pan within the music. The caption's steel pan and percussion descriptions are not listed separately. No speech is present, and no voice-over or background score is reported. Nothing is removed because the music and maraca sources cannot be confirmed as off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2983,
+  "output_tokens": 2411
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUW11t2VFqs3Pyjm"
+}

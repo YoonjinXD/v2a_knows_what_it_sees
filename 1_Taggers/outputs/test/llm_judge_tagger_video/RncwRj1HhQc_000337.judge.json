@@ -1,0 +1,64 @@
+{
+ "clip_id": "RncwRj1HhQc_000337",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RncwRj1HhQc_000337.events.json",
+  "video": "RncwRj1HhQc_000337.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "person eating spaghetti with a fork",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "The person on screen is eating spaghetti, which matches chewing and biting heard over 0.65-4.5 s. The crunch event is brief and lies inside this span, so it is merged here."
+  },
+  {
+   "name": "cutlery clinking",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "fork and cup in view",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "Both labels cover the same 1.3 s window with low confidence (0.11 and 0.13), and BEATs scores it weakly (0.04 and 0.08). The evidence is too thin to confirm, though a fork is visible if the sound is real."
+  }
+ ],
+ "notes": "The chewing sound is clearly tied to the visible eating action. The cutlery sound is weak and may be a false detection. Nothing here is off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2218,
+  "output_tokens": 912
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMSa3TwnakSZ5fbW"
+}

@@ -1,0 +1,118 @@
+{
+ "clip_id": "Xrvio1TAIt8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Xrvio1TAIt8_000030.events.json",
+  "video": "Xrvio1TAIt8_000030.video_tags.json",
+  "caption": "Xrvio1TAIt8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or pigeon vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Coo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 1.6
+    },
+    {
+     "start": 9.2,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird song",
+   "reason": "Bird and pigeon tags are strong at 0.05-1.6 s (Bird 0.43, Pigeon 0.39, both taggers agree) and the caption does not mention them. The video shows no birds, only a cat, a satellite dish, an antenna and a rooftop structure, so the source is not on screen. The 9.2-9.6 s Bird event is beats-only and weak, but it is kept in this entry."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 2.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 5.8,
+     "end": 6.35
+    },
+    {
+     "start": 6.6,
+     "end": 6.8
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech tags are mostly beats-only with PANNs near zero, except 7.7-9.3 s (PANNs 0.28, mean 0.32). The caption answers no to speech and the video shows no people, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Moo",
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Moo and cattle tags reach mean confidences of about 0.27-0.38, but PANNs scores are only 0.01-0.15, so only BEATS hears them. The caption does not mention animals and no cattle are visible, so the detection is doubtful."
+  },
+  {
+   "name": "low rumbling noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low rumbling noise",
+   "reason": "The caption describes a loud sudden noise and a low rumbling noise at the end, but no audio event supports either, and they have no timing, so they cannot be judged."
+  }
+ ],
+ "notes": "The video shows a cat walking and the model suggests meowing or purring, but no meow or purr is tagged or described in the audio, so no cat sound is listed. The caption's loud sudden noise and rapid high-pitched sounds have no matching audio events and were not listed separately.",
+ "remove": [
+  "bird song"
+ ],
+ "usage": {
+  "input_tokens": 3317,
+  "output_tokens": 2555
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BnnUJM4XYaZgkW"
+}

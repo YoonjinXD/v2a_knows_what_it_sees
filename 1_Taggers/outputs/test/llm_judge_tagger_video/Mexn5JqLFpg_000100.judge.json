@@ -1,0 +1,93 @@
+{
+ "clip_id": "Mexn5JqLFpg_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Mexn5JqLFpg_000100.events.json",
+  "video": "Mexn5JqLFpg_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "young man in the bedroom, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across nearly the whole clip with moderate confidence (0.52, both taggers agree), and the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 3.6
+    },
+    {
+     "start": 3.95,
+     "end": 7.05
+    },
+    {
+     "start": 7.3,
+     "end": 7.65
+    },
+    {
+     "start": 7.85,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in two solid segments (0.55-3.6 s and 3.95-7.05 s, confidence 0.42 and 0.57) while no instrument or performer is visible. The two later fragments are weak (PANNs scores 0.06 and 0.01) and are included only as part of the same music sound."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "A single brief event of 0.3 s with low confidence (0.34), heard by BEATs (0.59) but barely by PANNs (0.08). No vacuum or similar appliance is visible; the only visible object is a black item the person is moving, which is not a vacuum."
+  }
+ ],
+ "notes": "Speech is on screen and kept. Music is removed as off-screen background music. The vacuum event is judged a false detection and kept. Source separation for the music should be checked, since the two late music fragments are weak.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2250,
+  "output_tokens": 1494
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpAk3FkpyKN5SsMF"
+}

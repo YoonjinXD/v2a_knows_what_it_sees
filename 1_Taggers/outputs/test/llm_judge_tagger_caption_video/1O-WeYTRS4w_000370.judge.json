@@ -1,0 +1,195 @@
+{
+ "clip_id": "1O-WeYTRS4w_000370",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1O-WeYTRS4w_000370.events.json",
+  "video": "1O-WeYTRS4w_000370.video_tags.json",
+  "caption": "1O-WeYTRS4w_000370.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Percussion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drumsticks striking the drum kit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Several drum labels span the whole clip at moderate confidence, and the caption and video both show a drum kit being played by drumsticks."
+  },
+  {
+   "name": "cymbal",
+   "audioset_labels": [
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cymbal in the drum set",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Three consistent cymbal events from both taggers at low confidence, and a cymbal is visible in the drum set."
+  },
+  {
+   "name": "hi-hat",
+   "audioset_labels": [
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hi-hat",
+   "reason": "Hi-hat events are brief and very low confidence (about 0.12 to 0.14), and the caption does not mention them."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 9.65,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "The caption says a cowbell rings, but no cowbell is among the visible instruments, and the third event is inconsistent between models (panns 0.02, beats 0.63)."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Only the caption describes a cow mooing, with no audio event and no timing, and no animal is visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports a Latin dance tune with drums and says it is not a background score, but the music tagger confidence is low and the played drums are only partly tied to the music."
+  },
+  {
+   "name": "drum roll",
+   "audioset_labels": [
+    "Drum roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum roll",
+   "reason": "Drum roll events are very brief and low confidence (about 0.06 to 0.11), with weak beats scores, and the caption does not mention them."
+  }
+ ],
+ "notes": "Cowbell and music are not clearly on screen, but I kept them uncertain rather than removing them because the visible drum kit may account for part of the music. The cow mooing is caption-only with no timing and is never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3884,
+  "output_tokens": 3250
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyqc7ZHDEZtQUMACg"
+}

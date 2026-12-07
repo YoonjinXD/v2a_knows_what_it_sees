@@ -1,0 +1,114 @@
+{
+ "clip_id": "BMAruFZo5NM_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BMAruFZo5NM_000067.events.json",
+  "video": "BMAruFZo5NM_000067.video_tags.json",
+  "caption": "BMAruFZo5NM_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music / marching band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "people marching and playing instruments in a festival parade, with drums visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "The tagger's Music event (conf 0.62) spans the whole clip and the caption reports instrumental music with a trumpet and percussion, not a background score. The video shows a large parade of people marching and playing instruments, so the source is visible."
+  },
+  {
+   "name": "trumpet / brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 6.6,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "marching performers playing brass-type instruments (only drums are explicitly identified)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass and trumpet events are weak (conf about 0.24 to 0.31) and the caption mentions a trumpet solo, but the video identifies only drums as visible instruments, so the source is not confirmed."
+  },
+  {
+   "name": "trombone",
+   "audioset_labels": [
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "A single brief event at conf 0.14 with low scores from both taggers and no caption support."
+  },
+  {
+   "name": "swing music",
+   "audioset_labels": [
+    "Swing music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "swing music",
+   "reason": "Low confidence (0.11) with BEATs scoring only 0.02, and the caption does not mention swing music; the background Music event already covers this span."
+  },
+  {
+   "name": "door opening, closing and knocking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "The caption describes door sounds, but no audio event supports them and they have no timing, so they may not be present; the video shows no doors."
+  }
+ ],
+ "notes": "The clip is a festival parade with a marching band playing as the main sound, which is visible. Brass sounds are weak and uncertain. Nothing is removed because the only off-screen candidate is caption-only and unconfirmed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2900,
+  "output_tokens": 1696
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5zYN6eHUG6qp6HE"
+}

@@ -1,0 +1,109 @@
+{
+ "clip_id": "WeSU14QQw0U_000132",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WeSU14QQw0U_000132.events.json",
+  "video": "WeSU14QQw0U_000132.video_tags.json",
+  "caption": "WeSU14QQw0U_000132.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both PANNs (0.48) and BEATs (0.52) and the caption reports speech and a soft whispering sound, with no voice-over flag. The video shows no people, and nobody is speaking or singing on screen, so the source is off-screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes a continuous low wind sound, but no audio event supports it, so it has no timing. The forest scene could fit wind, but the evidence is too thin to decide."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "birds in flight",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "The caption describes a high-pitched melodic bird call and the video shows birds flying, but no tagger event detects it. It is caption-only with no timing, so it cannot be judged reliably."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "The caption describes a sharp high-pitched tick that recurs near the end, but no audio event supports it and no visible source is identified. It is caption-only with no timing."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Four brief Animal events have very low confidence (0.09 to 0.13), and both taggers score each one weakly. The caption does not mention animal sounds, so these detections are too weak to believe."
+  }
+ ],
+ "notes": "Speech is the only sound with strong, agreeing tagger and caption evidence, and it is removed because no person is visible. The caption-only sounds (wind, bird call, tick) are kept as uncertain and not removed. The low-confidence Animal events are treated as false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQ3RFmk5Edemjwqx"
+}

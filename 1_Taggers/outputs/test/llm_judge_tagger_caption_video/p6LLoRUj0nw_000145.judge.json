@@ -1,0 +1,75 @@
+{
+ "clip_id": "p6LLoRUj0nw_000145",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p6LLoRUj0nw_000145.events.json",
+  "video": "p6LLoRUj0nw_000145.video_tags.json",
+  "caption": "p6LLoRUj0nw_000145.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit music",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Percussion",
+    "Cymbal",
+    "Hi-hat",
+    "Rimshot",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drum kit with bass drum head and drumsticks hitting the drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum and drum kit events span the full clip with moderate confidence (0.42 to 0.52), and the caption describes a drum solo. The video shows a drum set with a bass drum and drumsticks striking it, so the source is visible. The individual cymbal, hi-hat, rimshot and musical instrument labels are weak but match the same kit, so they are merged here. Because the video is a static image with an overlay, the drumstick action timing is less reliable, but the source is still depicted."
+  },
+  {
+   "name": "drum roll",
+   "audioset_labels": [
+    "Drum roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum roll",
+   "reason": "Two drum roll events have very low confidence (0.10) and were heard by only one tagger at a time, though the caption mentions drum rolls. They are most likely part of the drum kit sound already listed and are not a separate sound."
+  }
+ ],
+ "notes": "Only one real sound was found: drum kit music, which is visible on screen. Nothing is removed. The video is a static image with an edited overlay, and the drumstick action is noted only for 0-2 s, so timing of visible action is uncertain, but the drum kit is depicted throughout.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3101,
+  "output_tokens": 1327
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEff25RaHW7m7b49"
+}

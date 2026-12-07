@@ -1,0 +1,62 @@
+{
+ "clip_id": "x0-ldlMh_TE_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "x0-ldlMh_TE_000024.events.json",
+  "video": "x0-ldlMh_TE_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "man in blue shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans nearly the whole clip with moderate confidence from both taggers (0.56 PANNs, 0.66 BEATs), and the video shows one man who is speaking on screen."
+  },
+  {
+   "name": "tambourine jingles",
+   "audioset_labels": [
+    "Tambourine",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man holding and rotating a tambourine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "Tambourine and Music overlap at the end of the clip with low confidence (0.37 and 0.39), and BEATs is the stronger model for both. A tambourine is visible and being rotated, so the jingle is plausibly on screen. The Music label is weak and has no separate visible musical source, so it may be a mislabel of the tambourine rather than added background music."
+  }
+ ],
+ "notes": "The video reports has_edited_overlay true, but the speaker is on screen, so the speech is not treated as voice-over. The late tambourine/music events are low-confidence and could be re-checked if a background score is suspected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2070,
+  "output_tokens": 966
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7HHCBHdVcAUER77"
+}

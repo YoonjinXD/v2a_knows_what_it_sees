@@ -1,0 +1,63 @@
+{
+ "clip_id": "ypOiMHz2Lz0_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ypOiMHz2Lz0_000000.events.json",
+  "video": "ypOiMHz2Lz0_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both labels cover one brief 1.3 s event at 0.0 s, but confidence is very low (0.09 and 0.12), and BEATs scores Car at only 0.03. The taggers agree weakly, and no vehicle is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "cupboard or door closing",
+   "audioset_labels": [
+    "Cupboard open or close",
+    "Door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cupboard door closing",
+   "reason": "Two overlapping low-confidence events (0.11 and 0.07) with BEATs scoring 0.0 for the cupboard label and 0.02 for Door. The video shows only a wall-mounted electronic device in a static image, so there is no visible source to support the sound."
+  }
+ ],
+ "notes": "All audio events are weak, with confidences between 0.07 and 0.12. The video is a static image with no people, instruments or visible sound sources, so none of the detections can be confirmed. Both sounds are marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2080,
+  "output_tokens": 791
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hYKVjyxBcjZ6SjxF"
+}

@@ -1,0 +1,98 @@
+{
+ "clip_id": "MVDR9JeJA6o_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MVDR9JeJA6o_000030.events.json",
+  "video": "MVDR9JeJA6o_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "turkey or fowl gobbling",
+   "audioset_labels": [
+    "Fowl",
+    "Turkey",
+    "Gobble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "turkey gobbling",
+   "reason": "Fowl, turkey and gobble labels recur in two clear segments (about 0.4-0.5 confidence from both taggers), but the forest scene shows no birds and the video lists no visible sound sources, so the source is not depicted."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bow-wow events are very weak (confidence 0.07-0.13), heard mainly by PANNs with BEATs near zero, and no dog is visible in the forest scene."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single low-confidence event (0.17) heard only by PANNs (0.29) with BEATs at 0.06, so it is too weak to believe."
+  }
+ ],
+ "notes": "Clip is a forest scene with no visible people, instruments or sound sources. The gobbling segments are the only moderately confident sound and are judged off-screen; the rest are weak single-tagger detections.",
+ "remove": [
+  "turkey gobbling"
+ ],
+ "usage": {
+  "input_tokens": 2807,
+  "output_tokens": 1429
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjxB2p4wuDPtMeaT"
+}

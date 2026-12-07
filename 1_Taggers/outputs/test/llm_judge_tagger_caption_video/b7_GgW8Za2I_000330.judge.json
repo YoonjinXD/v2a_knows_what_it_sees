@@ -1,0 +1,68 @@
+{
+ "clip_id": "b7_GgW8Za2I_000330",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b7_GgW8Za2I_000330.events.json",
+  "video": "b7_GgW8Za2I_000330.video_tags.json",
+  "caption": "b7_GgW8Za2I_000330.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crushing sound",
+   "reason": "Two Crushing events have very low confidence (0.08 and 0.07), with PANNs and BEATs both scoring weakly. The caption does not mention any such sound, and the video shows only a person walking on snow, so the detection is likely spurious."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "A Speech event from 8.0 to 10.01 s has solid confidence (0.62) from both taggers, and the caption reports speech from a woman and a child. The video shows one person walking silently through a forest, with no one speaking on screen and no visible speaker, so the speech comes from off screen."
+  }
+ ],
+ "notes": "The caption says speech starts the clip, but the taggers place speech only from 8.0 s onward, and the caption's speaker sequence (woman, child, woman) is not separated in time. The speech is treated as one sound. The walking person may produce footsteps on snow, but no footstep event was tagged, so no footstep sound is listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2490,
+  "output_tokens": 1034
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxnMizBHfQLPhLYjf"
+}

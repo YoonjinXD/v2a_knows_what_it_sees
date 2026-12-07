@@ -1,0 +1,120 @@
+{
+ "clip_id": "lAy3z-935w8_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lAy3z-935w8_000019.events.json",
+  "video": "lAy3z-935w8_000019.video_tags.json",
+  "caption": "lAy3z-935w8_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking or shouting",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.3
+    },
+    {
+     "start": 6.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man shouting",
+   "reason": "Four Speech events (confidence 0.27-0.36, BEATs stronger than PANNs) are supported by the caption's repeated man shouting and speech yes/no answer. The video describes no one speaking on screen, but shouting players could be in view at a distance, so the source cannot be confirmed and it is not removed."
+  },
+  {
+   "name": "vehicle or truck engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A Vehicle event (mean confidence 0.25, PANNs 0.36 but BEATs only 0.15) is joined by weak Truck and Car events with BEATs near zero. The caption does not mention vehicles and no vehicle is visible in the indoor rink, so the evidence conflicts."
+  },
+  {
+   "name": "loud thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud thud",
+   "reason": "The caption repeatedly describes loud thuds, but no tagger event matches them and no timing is available. Stick or puck impacts on the rink could produce them, so the source is uncertain."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering (0.09) and Crowd (0.13) are both low-confidence, brief, and overlap in time, and the caption does not mention a crowd."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief Music event with confidence 0.12 is weak in both taggers, and the caption reports no music."
+  }
+ ],
+ "notes": "Speech is the most reliable sound, but the video reports no one speaking on screen, so it is left uncertain rather than removed. The caption's thuds have no tagger support and no timing. No whistle is listed because no audio event or caption mention supports it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2989,
+  "output_tokens": 2471
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux13XwRJqvhuRGRqsd"
+}

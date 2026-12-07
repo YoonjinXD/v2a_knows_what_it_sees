@@ -1,0 +1,57 @@
+{
+ "clip_id": "negr4U79PUE_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "negr4U79PUE_000270.events.json",
+  "video": "negr4U79PUE_000270.video_tags.json",
+  "caption": "negr4U79PUE_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The tagger reports Music across the whole clip at confidence 0.59 (PANNs 0.5, BEATs 0.67), and the caption describes a slow pop ballad with piano, guitar, bass and drums. No instrument or performer is visible, and the caption does not call it a background score, so the music is treated as added in editing."
+  },
+  {
+   "name": "zipper sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "The caption mentions zipper opening and closing, but no audio event supports it and it has no timing. The video shows a person moving hands near a keyboard and paper, with no zipper visible, so it is kept as uncertain."
+  }
+ ],
+ "notes": "Only one tagger event (Music) was returned, and it spans the full clip. The video's possible sounds (paper shuffling, typing) have no matching audio events and are not listed as separate sounds.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2397,
+  "output_tokens": 416
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwztrd6up2Ugdo1BWr"
+}

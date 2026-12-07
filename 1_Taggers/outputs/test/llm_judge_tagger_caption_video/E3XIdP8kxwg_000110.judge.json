@@ -1,0 +1,119 @@
+{
+ "clip_id": "E3XIdP8kxwg_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E3XIdP8kxwg_000110.events.json",
+  "video": "E3XIdP8kxwg_000110.video_tags.json",
+  "caption": "E3XIdP8kxwg_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    },
+    {
+     "start": 5.25,
+     "end": 5.7
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over three spans and the caption reports a man speaking, but the caption reports no voice-over. The only person on screen is a skateboarder who is not speaking, so the speech source is not visible."
+  },
+  {
+   "name": "skateboard",
+   "audioset_labels": [
+    "Skateboard"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "skateboard sliding and jumping",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "skateboard wheels",
+   "reason": "A skateboard tagger event at 4.35-7.05 s is supported by the caption's skateboard sound and the video shows a skateboarder performing tricks."
+  },
+  {
+   "name": "impact thumps",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "skateboarder jumping and landing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thump impact",
+   "reason": "The Slam event is weak (confidence 0.13) but the caption describes a series of thumps and thuds, and the visible skateboarder's jumps and landings can produce them. Kept as on-screen because removal is not warranted."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "A single brief event at 7.35-8.0 s with confidence 0.08, weakly heard by both taggers, and the caption and video show no fireworks."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched squeal",
+   "reason": "The caption mentions a high-pitched squeal at the end, but no audio event supports it and it has no timing, so it cannot be confirmed."
+  }
+ ],
+ "notes": "Video has edited overlays, which may be relevant to the speech source. The Speech event at 5.25-5.7 s has low PANNs confidence (0.03) but is merged with the other speech spans because the caption supports speech.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2689,
+  "output_tokens": 1902
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzp9erz8nxh5Nkt5i"
+}

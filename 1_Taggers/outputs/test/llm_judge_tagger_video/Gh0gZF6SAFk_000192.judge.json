@@ -1,0 +1,97 @@
+{
+ "clip_id": "Gh0gZF6SAFk_000192",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Gh0gZF6SAFk_000192.events.json",
+  "video": "Gh0gZF6SAFk_000192.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Foghorn",
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn",
+    "Outside, urban or manmade",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle horn",
+   "reason": "Horn-type labels are weak (confidence 0.06 to 0.31) and inconsistent across labels and taggers. The first event is brief and low in both models, and the second is only moderate. No vehicle or horn is visible, so the evidence is too thin to decide and the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across three spans with moderate confidence (0.35 to 0.54), and both taggers agree on the 3.2-5.1 span. The video reports no one speaking or singing on screen, and the clip has an edited overlay, so the voice is likely narration or voice-over. The child's laughter could be partly mistagged as speech, which is a residual uncertainty."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event at confidence 0.29, heard only by BEATs (0.57) with PANNs at 0.0. No instrument or musical performance is visible, but the evidence is too weak to act on."
+  }
+ ],
+ "notes": "The horn events conflict in label and confidence, so they are left uncertain. The speech spans are the main removal candidates; the overlay and the absence of on-screen speech support off-screen, but the child's laughter is a possible source of the tags.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2566,
+  "output_tokens": 1635
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hx8Y4vEHcucadtSk"
+}

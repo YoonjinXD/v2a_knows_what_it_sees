@@ -1,0 +1,129 @@
+{
+ "clip_id": "fLZ5jPkCUOQ_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fLZ5jPkCUOQ_000004.events.json",
+  "video": "fLZ5jPkCUOQ_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 2.55
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    },
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "All three bird events are weak (confidence about 0.26-0.27) and only BEATs hears them (PANNs 0.0), so the sound is not reliably present."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 5.55
+    },
+    {
+     "start": 8.2,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "white gibbon on a branch, which the video says may chirp or squeak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "gibbon vocalization",
+   "reason": "A gibbon is visible for the whole clip and could make these sounds, though the tagger confidence is low (0.28-0.34, PANNs 0.01-0.10), so the source is plausible but the detection is weak."
+  },
+  {
+   "name": "opera singing",
+   "audioset_labels": [
+    "Opera"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "opera singing",
+   "reason": "One very brief event at confidence 0.28 heard only by BEATs (PANNs 0.0), with no singer or person visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Theremin",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Theremin and Music overlap as one event, but both have PANNs 0.0 and only BEATs hears them (confidence about 0.27-0.31); no instrument is visible."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Belly laugh",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Both labels have very low confidence (0.06-0.08), BEATs scores 0.0, and PANNs scores only 0.12-0.15, with no people visible."
+  }
+ ],
+ "notes": "Every event is weak. The clip shows only a gibbon, and the gibbon is the only plausible visible source, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2505,
+  "output_tokens": 1780
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHirBgqDxGGJAKPB"
+}

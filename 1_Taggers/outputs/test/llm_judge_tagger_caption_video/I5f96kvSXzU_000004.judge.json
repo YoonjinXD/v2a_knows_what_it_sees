@@ -1,0 +1,94 @@
+{
+ "clip_id": "I5f96kvSXzU_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "I5f96kvSXzU_000004.events.json",
+  "video": "I5f96kvSXzU_000004.video_tags.json",
+  "caption": "I5f96kvSXzU_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car horn honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn honking",
+   "reason": "The horn is heard at 0.52 confidence from both taggers and the caption describes two honks, so it is well established. The static image shows only a car engine bay, which is a vehicle part but does not clearly show a horn source, so the on-screen status is unclear and it is not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Only the caption mentions faint wind at the start and end of the clip, with no matching audio event and no timing, so it may not be present. Not removed."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Only the caption describes a series of generic impact sounds, with no tagger event and no timing. Not removed."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Three brief events at confidence 0.13 to 0.15, weakly heard by both taggers, and the caption does not mention urban sound, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The Vehicle and Car events are hierarchy duplicates of the car horn and were merged into it. The video is a static image of an engine bay, so no sound is removed; the horn's source is ambiguous and the wind and impact sounds are caption-only.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2911,
+  "output_tokens": 1530
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeRTrDv6AwtdxbeD"
+}

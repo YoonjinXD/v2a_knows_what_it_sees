@@ -1,0 +1,91 @@
+{
+ "clip_id": "vbd491cweJ0_000866",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vbd491cweJ0_000866.events.json",
+  "video": "vbd491cweJ0_000866.video_tags.json",
+  "caption": "vbd491cweJ0_000866.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "paper crumpling",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.55
+    }
+   ],
+   "visible_source": "person handling crumpled paper at the desk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crumpling paper",
+   "reason": "The caption describes paper being crumpled at the start, and the video shows a person handling crumpled paper. The Crushing event is brief and heard mainly by BEATs (0.57), but the caption and video both support it."
+  },
+  {
+   "name": "speech or whispering",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.6
+    },
+    {
+     "start": 4.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "whispering voice",
+   "reason": "The caption reports a woman whispering with no voice-over, and BEATs hears speech (0.57 to 0.67) in the same windows. The video shows one person writing and handling papers who is not speaking, so the speaker is not on screen. PANNs confidence is weak on the long speech event."
+  },
+  {
+   "name": "animal vocalization (dog or pig)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Canidae, dogs, wolves",
+    "Growling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalizing",
+   "reason": "PANNs hears dog or animal sounds (0.43 to 0.46), but BEATs barely does (0.01 to 0.10). The caption describes a pig oinking instead of a dog, and no animal is visible, so the identity and presence conflict."
+  }
+ ],
+ "notes": "The caption's pig oinking is matched to the animal event, whose label conflicts with the dog tags. Possible paper typing, pen scratching or rustling from the video description have no audio events, so they are not listed. No music is reported by the caption or taggers, and there is no voice-over.",
+ "remove": [
+  "whispering voice"
+ ],
+ "usage": {
+  "input_tokens": 2913,
+  "output_tokens": 2240
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTZZjwovW9aFMuLw"
+}

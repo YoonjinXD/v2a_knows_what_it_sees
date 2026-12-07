@@ -1,0 +1,121 @@
+{
+ "clip_id": "RyAJMDDxNBQ_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RyAJMDDxNBQ_000070.events.json",
+  "video": "RyAJMDDxNBQ_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at moderate confidence (0.51, both taggers agree), but the video reports no one speaking on screen; the only visible person is handling a toy gun, so the voice is likely narration or off-screen."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "Two brief events at very low confidence (0.06 and 0.07), with weak scores from both taggers, so the sound is unlikely to be real."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event at low confidence (0.15), and no typewriter or similar source is visible."
+  },
+  {
+   "name": "tools",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "A very brief, low-confidence event (0.09) with weak scores from both taggers, overlapping the speech segment; likely a false detection."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scissors",
+   "reason": "BEATs hears it at 0.63 while PANNs scores it 0.0, so the evidence conflicts; the video shows a person with a toy gun, not scissors."
+  }
+ ],
+ "notes": "Only the speech event is a confident detection, and it is removed as off-screen because no one on screen is speaking. The other sounds are low-confidence or conflicting and are kept rather than removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2270,
+  "output_tokens": 1373
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRAJJ7pE22ZsJRdN"
+}

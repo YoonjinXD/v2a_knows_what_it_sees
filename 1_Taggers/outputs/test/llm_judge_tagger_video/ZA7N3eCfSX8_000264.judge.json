@@ -1,0 +1,46 @@
+{
+ "clip_id": "ZA7N3eCfSX8_000264",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZA7N3eCfSX8_000264.events.json",
+  "video": "ZA7N3eCfSX8_000264.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine / vehicle noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "race car interior and rear wing of the race car, with the driver preparing to start",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The four tagger labels describe one vehicle/engine sound spanning the clip, though confidences are low (0.07 to 0.36). The race car is visible, and the video lists engine revving as a possible sound of the visible car, so the source is on screen and nothing is removed."
+  }
+ ],
+ "notes": "Merged the Vehicle, Car, revving and medium-engine events into one sound. Only the engine sound is listed because the audio events contain no seatbelt or other sounds. The video has an edited overlay, but it does not change the verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2227,
+  "output_tokens": 808
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ik1MheNTSAcJLV1k"
+}

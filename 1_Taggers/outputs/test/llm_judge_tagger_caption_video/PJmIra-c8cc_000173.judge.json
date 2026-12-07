@@ -1,0 +1,80 @@
+{
+ "clip_id": "PJmIra-c8cc_000173",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PJmIra-c8cc_000173.events.json",
+  "video": "PJmIra-c8cc_000173.video_tags.json",
+  "caption": "PJmIra-c8cc_000173.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "violin playing",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing violin",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin playing",
+   "reason": "Music, Musical instrument and Violin taggers all fire over the full clip at high confidence (0.74 to 0.86), and the caption describes a violin solo. The video shows a man playing a violin, so the source is visible. The 0.13-confidence Bowed string event at the start is a weak duplicate that was merged into this sound."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "Only the caption mentions a rhythmic sewing machine sound, with no matching audio event, and the video shows no sewing machine. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep tone",
+   "reason": "Only the caption mentions a loud high-pitched beep at the start, with no audio event and no visible source. It may not be present, so it is kept."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Only the caption mentions a metallic zipper sound, with no audio event and no visible source. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The caption reports no speech and no background score (background_score is false), so no voice-over or off-screen score is listed. The caption's sewing, beep and zipper sounds have no audio events and are never removed. The video has edited overlays, but the violin is visibly played on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2664,
+  "output_tokens": 1381
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxtK2PXWJU4cbp9KH"
+}

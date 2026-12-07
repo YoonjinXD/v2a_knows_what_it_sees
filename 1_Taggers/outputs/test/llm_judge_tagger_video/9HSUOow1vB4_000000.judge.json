@@ -1,0 +1,125 @@
+{
+ "clip_id": "9HSUOow1vB4_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9HSUOow1vB4_000000.events.json",
+  "video": "9HSUOow1vB4_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Both taggers hear bird calls at moderate confidence (about 0.3 to 0.4 for Bird), but the only visible bird is a perched owl and no other birds are shown, so the source is unclear."
+  },
+  {
+   "name": "owl hoot",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.9
+    },
+    {
+     "start": 1.5,
+     "end": 1.85
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 5.85
+    },
+    {
+     "start": 9.15,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "owl perched on a tree branch",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A visible owl could produce these hoots, but BEATs scores them about 0.6 while PANNs scores them only 0.04 to 0.13, and the video is a static image so the owl's vocalizing cannot be confirmed."
+  },
+  {
+   "name": "dove coo",
+   "audioset_labels": [
+    "Coo",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dove cooing",
+   "reason": "Only PANNs hears these coo or pigeon events weakly (about 0.13 to 0.18) while BEATs scores them near 0.02 to 0.07, and no pigeon or dove is visible."
+  }
+ ],
+ "notes": "Static image of a perched owl. Bird song and owl hoot overlap in the audio taggers' hierarchy and are kept as uncertain rather than removed, since removing on-screen sounds is worse than keeping off-screen ones. Coo and pigeon events are inconsistent across the two taggers and are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3345,
+  "output_tokens": 1568
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hnCyao3P1YLc3JTW"
+}

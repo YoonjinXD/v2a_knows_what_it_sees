@@ -1,0 +1,65 @@
+{
+ "clip_id": "LAAB6eDASpE_000361",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LAAB6eDASpE_000361.events.json",
+  "video": "LAAB6eDASpE_000361.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chiseling / rasping wood",
+   "audioset_labels": [
+    "Rub",
+    "Filing (rasp)",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "start": 2.55,
+     "end": 3.05
+    },
+    {
+     "start": 3.65,
+     "end": 4.35
+    },
+    {
+     "start": 4.95,
+     "end": 5.4
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    },
+    {
+     "start": 9.45,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "person carving wood with a chisel",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wood carving chisel",
+   "reason": "The video shows a person carving a piece of wood with a chisel for the whole clip, which matches the rasp and rub sound class. Tagger confidence is low and mostly beats-only, but the visible source makes the sound plausible, and the sound is not removed in any case."
+  }
+ ],
+ "notes": "One merged sound from several overlapping rub, rasp and wood events. Most events are weakly detected (PANNs near zero), so the detection itself is uncertain, but any remaining sound is tied to the visible chiseling, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2563,
+  "output_tokens": 820
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1greP5mTNtpyd2cwa"
+}

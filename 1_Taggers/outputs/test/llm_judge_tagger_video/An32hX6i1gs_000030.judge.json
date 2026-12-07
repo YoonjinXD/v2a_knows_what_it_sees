@@ -1,0 +1,126 @@
+{
+ "clip_id": "An32hX6i1gs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "An32hX6i1gs_000030.events.json",
+  "video": "An32hX6i1gs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "singing voice",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performer on stage singing while holding a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Speech events at 2.9-10.01s have solid confidence (0.45, both taggers around 0.42-0.47), and the video shows a person singing on screen. The brief 0-0.65s event and the 8.65-10.01s male speech event are the same vocal and are merged into it."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd are both low confidence (0.17 and 0.12), so the evidence is thin. The video lists audience cheering only as a possible sound and does not show an audience, so the source is unclear."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single 0.3-second event with conflicting taggers (0.1 PANNs vs 0.4 BEATs) and no sustained music in the clip. The evidence is too weak to believe."
+  },
+  {
+   "name": "shouting and whoop",
+   "audioset_labels": [
+    "Children shouting",
+    "Whoop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "Brief events with very low confidence (0.08 and 0.09) and weak agreement between taggers. Nothing in the video suggests children or a whoop."
+  },
+  {
+   "name": "narration",
+   "audioset_labels": [
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "narration voice",
+   "reason": "A 1-second event at very low confidence (0.08 mean, 0.04 BEATs). It overlaps the singing voice and is not separately supported by the audio."
+  }
+ ],
+ "notes": "The only solid sound is the vocal from the on-screen singer. Low-confidence events were not removed, since removing on-screen sounds is worse than keeping off-screen ones.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2503,
+  "output_tokens": 2499
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsupjffX5oTN3XSp"
+}

@@ -1,0 +1,108 @@
+{
+ "clip_id": "fn41SZiLTUQ_000137",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fn41SZiLTUQ_000137.events.json",
+  "video": "fn41SZiLTUQ_000137.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.55
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (conf 0.48 and 0.61, both taggers agree) but the video shows no people, and no one is speaking on screen, so the voice is narration or off-screen speech."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing",
+    "Car passing by"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "car engine running in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels over 5.45-8.95s are moderate-confidence (about 0.2-0.24) and the video shows a car engine running, so the source is plausibly visible. The race car and passing-by labels are weak but overlap the same sound, so they are merged here."
+  },
+  {
+   "name": "power windows",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "power windows",
+   "reason": "Low-confidence events (power windows 0.18, vehicle 0.09, car 0.07) with weak agreement between taggers, and no electric window is visible in the close-up engine shot."
+  },
+  {
+   "name": "outside urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "One brief event of 0.3 seconds at confidence 0.08, heard weakly by only one tagger, so the audio evidence is too thin to believe."
+  }
+ ],
+ "notes": "Speech is the only sound removed. The video shows only an engine close-up with no people, so the speech events are treated as off-screen. The car engine is kept because a visible engine is running. The two weak events are marked as false detections and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2563,
+  "output_tokens": 1836
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQR6AmPwTtcbkuAu"
+}

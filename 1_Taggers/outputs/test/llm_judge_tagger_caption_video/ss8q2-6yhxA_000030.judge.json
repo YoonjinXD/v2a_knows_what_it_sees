@@ -1,0 +1,94 @@
+{
+ "clip_id": "ss8q2-6yhxA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ss8q2-6yhxA_000030.events.json",
+  "video": "ss8q2-6yhxA_000030.video_tags.json",
+  "caption": "ss8q2-6yhxA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is the strongest tagger event (conf 0.61, both taggers), and the caption confirms speech with a man and a woman speaking, not a voice-over. The video shows three people but reports no one speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "dog howl or animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Howl",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Brief event at 1.5-2.2 s with low confidence (0.26-0.28), heard only by BEATs (PANNs scores 0). The caption and video do not mention any animal."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "The child is visible and may be the source, but the video only lists possible crying as an action.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption mentions a baby crying, but no audio event supports it and it has no timing. A visible child could produce it, so the verdict is uncertain and it is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Brief event (0.4 s) with confidence 0.31, heard only by BEATs (PANNs 0.01). The caption reports no music and no instrument is visible."
+  }
+ ],
+ "notes": "The male speech event (3.5-4.5 s, conf 0.09) is a hierarchy duplicate of Speech and is merged into the speech sound. Baby crying comes only from the caption, so it is listed as uncertain with no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2669,
+  "output_tokens": 1485
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwrYyYrs6ETZLndnx"
+}

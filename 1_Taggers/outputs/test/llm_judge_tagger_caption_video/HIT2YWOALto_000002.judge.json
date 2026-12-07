@@ -1,0 +1,93 @@
+{
+ "clip_id": "HIT2YWOALto_000002",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HIT2YWOALto_000002.events.json",
+  "video": "HIT2YWOALto_000002.video_tags.json",
+  "caption": "HIT2YWOALto_000002.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only a 1-second event at low confidence (0.35, panns 0.22); the caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Neigh/whinny is heard at moderate-low confidence (0.31), with weak Animal and Horse hits at 0.13. No horse is shown; the only animal on screen is a dinosaur, which may be the actual source, so the evidence conflicts."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A brief event at confidence 0.08 from one tagger only (panns 0.16, beats 0.01), and the caption does not mention it."
+  },
+  {
+   "name": "dinosaur roar and growls",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "dinosaur with mouth open wide (video)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "roaring",
+   "reason": "The caption describes roars and growls with no matching audio event, and the video shows a dinosaur opening its mouth. It has no timing, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a dinosaur scene with no speech or music per the caption. The tagger events are weak and mostly inconsistent with the caption, so only the neigh event is kept as uncertain. The caption's roar and growls are listed without timing and are not removed. Video has an edited overlay but no people or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2601,
+  "output_tokens": 2155
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCwJ8DpZ8MLnqb2r"
+}

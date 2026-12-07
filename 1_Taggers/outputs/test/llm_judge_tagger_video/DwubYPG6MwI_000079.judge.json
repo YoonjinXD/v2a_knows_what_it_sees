@@ -1,0 +1,136 @@
+{
+ "clip_id": "DwubYPG6MwI_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DwubYPG6MwI_000079.events.json",
+  "video": "DwubYPG6MwI_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "thump/thud",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Both thump events are low confidence (0.12 to 0.19), and in the second one BEATs scores only 0.05, so the taggers are too weak to trust. The snooker cue and balls could explain a real knock, but this is not established."
+  },
+  {
+   "name": "speech (early, weak)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The early speech event is brief, and the two taggers strongly disagree (PANNs 0.06, BEATs 0.58). The person on screen is not speaking, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 0.52 confidence over 7.95 to 10.0 s. The video reports no speaking or singing person on screen, only a snooker player, so this is narration or voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 7.65
+    },
+    {
+     "start": 9.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across several spans, with BEATs scoring it strongly (0.37 to 0.68). No instrument or performer is visible, only a snooker table, so the music is likely added in editing. PANNs scores are weaker, so this is not fully certain."
+  },
+  {
+   "name": "timpani/percussion",
+   "audioset_labels": [
+    "Timpani",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "timpani",
+   "reason": "Timpani and percussion events are each about 0.12 confidence with both taggers agreeing only weakly. No drums are visible, and the events are brief, so they are unlikely to be real."
+  }
+ ],
+ "notes": "Two sound types are judged off-screen: voice-over speech at the end and background music without a visible instrument. The weak thump, timpani and percussion events are treated as false detections and kept. The early speech is uncertain because the taggers disagree.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2564,
+  "output_tokens": 2549
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqQeAWKWjpwWbjvT"
+}

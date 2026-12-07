@@ -1,0 +1,72 @@
+{
+ "clip_id": "SXeSsEP3ieo_000145",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SXeSsEP3ieo_000145.events.json",
+  "video": "SXeSsEP3ieo_000145.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "trees and greenery around the road, with elk walking",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Both events have very low confidence (0.06 to 0.07), and BEATs scores only 0.02, so the taggers barely hear it. Foliage is visible, but the evidence is too weak to trust."
+  },
+  {
+   "name": "cat meow / animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "PANNs hears a meow-like sound at moderate confidence (0.4 to 0.65), but BEATs scores it low (0.02 to 0.12). No cat is visible; the only animals on screen are two elk, which could be misclassified as a cat-like vocalization."
+  }
+ ],
+ "notes": "The clip shows two elk on a road with no people. The only plausible on-screen sound is the elk, and the tagger hears no clear elk call. The rustling is too weak to count. The cat-like sounds conflict between taggers and have no visible cat source, so they are left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2507,
+  "output_tokens": 1244
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNBVeTrXdaacU613"
+}

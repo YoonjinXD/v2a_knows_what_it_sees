@@ -1,0 +1,48 @@
+{
+ "clip_id": "9Cy3tjg1tVw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9Cy3tjg1tVw_000030.events.json",
+  "video": "9Cy3tjg1tVw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Musical instrument",
+    "Trombone",
+    "Trumpet",
+    "French horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "trumpet, trombone and tuba being played by musicians in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass Instrument, Trombone and Trumpet tags span the whole clip at moderate confidence (about 0.34 to 0.47), and the video shows trumpet, trombone and tuba being played. The French horn and short Musical instrument events are weaker but fall in the same brass family, so they are merged here."
+  }
+ ],
+ "notes": "The Music tag (0.39) is treated as the same performance rather than a separate background score, because the instruments are visibly played throughout. The brief low-confidence French horn events are assumed to be part of the brass performance and do not need separate judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2582,
+  "output_tokens": 691
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfjs8jcnxDystZXA"
+}

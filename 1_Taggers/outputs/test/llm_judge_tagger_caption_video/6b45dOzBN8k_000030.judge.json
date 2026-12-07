@@ -1,0 +1,69 @@
+{
+ "clip_id": "6b45dOzBN8k_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6b45dOzBN8k_000030.events.json",
+  "video": "6b45dOzBN8k_000030.video_tags.json",
+  "caption": "6b45dOzBN8k_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 6.9,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.61 and 0.57, both taggers) match the caption's man, woman and man speaking. The static image shows one seated person, and the video model reports speaking_on_screen false, so no visible source produces the speech."
+  },
+  {
+   "name": "goat bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 6.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "A very short Bleat event (0.3 s, confidence 0.3) is heard only by BEATs (PANNs 0.0), but the caption also reports a goat bleating. No goat is visible, so the evidence conflicts and it is kept."
+  }
+ ],
+ "notes": "The video model describes the seated person as screaming for the whole clip, but no scream appears in the audio events or the caption, so no scream sound is listed. The two speech events are merged into one sound across the short gap at 6.7-6.9 s.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2460,
+  "output_tokens": 1592
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5FKnuZnD13oq5J4"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "pcGbob7fSgE_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pcGbob7fSgE_000040.events.json",
+  "video": "pcGbob7fSgE_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "marching band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "marching band performing on a football field",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "Music spans the whole clip with confidence 0.5 and both taggers agree, and a band is shown performing. However, the video reports zero people on screen while also listing band members, so the visible source is not clearly established."
+  },
+  {
+   "name": "drum percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 4.65,
+     "end": 5.35
+    },
+    {
+     "start": 6.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "drum being played by a band member",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum percussion",
+   "reason": "Drum and percussion events recur across the clip with low confidence, but the video shows a drum being played, so the source is visible. The 4.65-5.35s event is heard mainly by BEATs, which weakens it, though it is still consistent with the drumming."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "A single brief event at confidence 0.07, heard weakly by both taggers, with no wood block visible."
+  }
+ ],
+ "notes": "The clip shows a marching band with a visible drum. The people count of 0 conflicts with the description of band members in view, which is why the band music is marked uncertain. Nothing is marked off_screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2490,
+  "output_tokens": 1377
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gixTujW38hiKrbkw"
+}

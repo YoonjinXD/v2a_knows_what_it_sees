@@ -1,0 +1,75 @@
+{
+ "clip_id": "O8S1mItzKFk_000115",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "O8S1mItzKFk_000115.events.json",
+  "video": "O8S1mItzKFk_000115.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.71, both taggers agree), but the video is a static image of a vinyl record label with no instrument, performer, or playback device visible, so the music's source is not on screen."
+  },
+  {
+   "name": "disco music",
+   "audioset_labels": [
+    "Disco"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 1.4
+    },
+    {
+     "start": 6.15,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    },
+    {
+     "start": 9.15,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "disco music",
+   "reason": "Four brief Disco events have low confidence (0.25 to 0.33), with PANNs scores of 0.05 to 0.14, so only BEATs hears them weakly; they are likely false detections or a genre label for the same music already covered above."
+  }
+ ],
+ "notes": "The Disco events are treated as a separate low-confidence label rather than merged into the main Music sound, because they are short and weakly supported. The static image with an overlay gives no visible source for any sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2125,
+  "output_tokens": 774
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hyrz5WMrsnHbnyqK"
+}

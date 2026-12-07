@@ -1,0 +1,178 @@
+{
+ "clip_id": "FR9qGkCa78M_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FR9qGkCa78M_000140.events.json",
+  "video": "FR9qGkCa78M_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Both labels are very low confidence (0.06-0.07), with BEATs scoring 0.0, and no chicken is visible; the grill shows only food and tongs."
+  },
+  {
+   "name": "stirring",
+   "audioset_labels": [
+    "Stir"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stirring",
+   "reason": "Heard only by BEATs (0.6) with PANNs at 0.0, and brief; the tagger evidence is inconsistent."
+  },
+  {
+   "name": "metal clinking (cutlery and pans)",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 4.65,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "metal tongs being used to handle food",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "metal clinking",
+   "reason": "Two overlapping taggers agree on metallic clatter at low confidence (about 0.2-0.3). Visible tongs could plausibly make this sound, but the evidence is too thin to confirm it."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Only BEATs hears it (0.67) while PANNs gives 0.01, and no scissors are visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech at 0.26, though the confidence is modest. The video reports one person who is not speaking on screen, so the voice likely comes from off-screen narration."
+  },
+  {
+   "name": "mechanical gears",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Only BEATs hears gears and mechanisms (about 0.65) with PANNs at 0.0, and the event is very brief; no machinery is visible."
+  },
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "Very low confidence (0.11), brief, with BEATs at 0.06; no coin is visible."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Very low confidence (0.09) and brief; no clock is visible."
+  }
+ ],
+ "notes": "Most tagger events are weak (confidence under 0.35) and single-model, so many are false detections. Speech is the only sound removed; the cutlery and pan clatter is left as uncertain because the visible tongs make it plausible. Grill sizzling, which the video suggests, was not tagged and is not listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2786,
+  "output_tokens": 2533
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h34MouZwd66pSCo8"
+}

@@ -1,0 +1,62 @@
+{
+ "clip_id": "kfl9X8KIMTg_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kfl9X8KIMTg_000000.events.json",
+  "video": "kfl9X8KIMTg_000000.video_tags.json",
+  "caption": "kfl9X8KIMTg_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "organ music",
+   "audioset_labels": [
+    "Music",
+    "Organ",
+    "Hammond organ",
+    "Keyboard (musical)",
+    "Electronic organ",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "organ music",
+   "reason": "Taggers agree on organ and keyboard music across most of the clip (Organ 0.54, Music 0.39), and the caption describes classical music with harpsichord and organ. The video lists no visible musical instruments and is a static image with overlays, so the music has no visible source. The weaker keyboard and electronic organ events are merged into this sound as hierarchy duplicates."
+  },
+  {
+   "name": "church bell",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "church bell",
+   "reason": "The caption describes church bell and bell chime sounds, but no audio tagger event supports them and the caption gives no timing. The video shows no bell, so the evidence is too thin to decide and the sound is kept."
+  }
+ ],
+ "notes": "The video reports people singing on screen, but neither tagger detects singing or speech and the caption answers no to speech, so no singing sound is listed. Speech is absent, so no voice-over is listed.",
+ "remove": [
+  "organ music"
+ ],
+ "usage": {
+  "input_tokens": 2911,
+  "output_tokens": 1533
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyyJKiSBrsnAANZn5"
+}

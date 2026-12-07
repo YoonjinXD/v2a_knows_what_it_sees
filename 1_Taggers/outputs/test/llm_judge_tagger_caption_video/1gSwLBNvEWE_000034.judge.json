@@ -1,0 +1,190 @@
+{
+ "clip_id": "1gSwLBNvEWE_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1gSwLBNvEWE_000034.events.json",
+  "video": "1gSwLBNvEWE_000034.video_tags.json",
+  "caption": "1gSwLBNvEWE_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (instrumental pop)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "start": 2.05,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 5.15
+    },
+    {
+     "start": 5.45,
+     "end": 8.0
+    },
+    {
+     "start": 8.85,
+     "end": 9.4
+    },
+    {
+     "start": 9.6,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is reported by both taggers (BEATs about 0.5-0.6, PANNs weak) and by the caption, which says instrumental pop with trumpet and synthesizer. The video shows a clarinet player, but the caption's instruments do not match what is shown, so the source is unclear and the clip is not removed."
+  },
+  {
+   "name": "clarinet (woodwind)",
+   "audioset_labels": [
+    "Musical instrument",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "person playing clarinet on a chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "Instrument and woodwind events (confidence about 0.13-0.24) line up with the caption's soft wind-instrument sound and the video showing a person playing a clarinet for the whole clip."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.4
+    },
+    {
+     "start": 4.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Two brief trumpet events are heard by BEATs (about 0.55) but not PANNs (about 0.01), and the caption mentions a trumpet. No trumpet is visible, only a clarinet, so the evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "percussive tick and impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "percussive tick",
+   "reason": "The caption describes a sharp tick and a percussive impact repeating through the clip, but no audio event supports them, so timing is unknown and they are not removed."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "One brief event at 6.6-6.95 s, heard only by BEATs (0.62) with PANNs at 0.00, and the caption does not mention it."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Three short events with confidence about 0.06-0.08 and BEATs near 0.01-0.03. The caption and video do not support a horn."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event at 2.25-2.55 s with confidence 0.09 from both taggers at low scores, and no caption or visual support."
+  }
+ ],
+ "notes": "Music is the main uncertainty: the caption names trumpet and synthesizer while the video shows only a clarinet, so nothing is removed. No speech or voice-over was reported. The clarinet is on screen and is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3613,
+  "output_tokens": 2929
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6SMSED8UvzVEJKL"
+}

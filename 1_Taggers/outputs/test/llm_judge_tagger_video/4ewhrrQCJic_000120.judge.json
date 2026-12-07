@@ -1,0 +1,81 @@
+{
+ "clip_id": "4ewhrrQCJic_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4ewhrrQCJic_000120.events.json",
+  "video": "4ewhrrQCJic_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (confidence 0.51, PANNs 0.42, BEATs 0.6), but the person on screen is handling a revolver and is not speaking or singing, so the voice is narration or voice-over."
+  },
+  {
+   "name": "camera",
+   "audioset_labels": [
+    "Camera"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "A single brief event at 3.2-3.85 s with very low confidence (0.07) and weak agreement between taggers (PANNs 0.12, BEATs 0.02)."
+  },
+  {
+   "name": "inside, small room",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "This is a brief room-acoustic label at 5.45-6.1 s with low confidence (0.12) and both taggers weak (PANNs 0.12, BEATs 0.13), so it is probably not a real sound event."
+  }
+ ],
+ "notes": "Only speech is a credible sound event. The revolver handling may produce clicks, but no clicking or handling events were detected by the taggers, so nothing is added for it.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2119,
+  "output_tokens": 777
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gcmBYs2KQKtadzP7"
+}

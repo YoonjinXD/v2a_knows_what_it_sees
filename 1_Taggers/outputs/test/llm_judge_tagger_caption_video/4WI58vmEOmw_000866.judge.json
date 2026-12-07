@@ -1,0 +1,104 @@
+{
+ "clip_id": "4WI58vmEOmw_000866",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4WI58vmEOmw_000866.events.json",
+  "video": "4WI58vmEOmw_000866.video_tags.json",
+  "caption": "4WI58vmEOmw_000866.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brief speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A short event at 0-1.3 s with low confidence (0.21; PANNs 0.12, BEATs 0.29) and no caption support, so the detection is too weak to trust."
+  },
+  {
+   "name": "male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption describes a deep male voice speaking, and both taggers hear speech over 2.55-10.02 s (confidence 0.37). The video reports no one speaking on screen, so the voice likely comes from off-screen."
+  },
+  {
+   "name": "ball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "futsal players and ball on the court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Both taggers hear a bounce over 2.9-10.02 s (confidence 0.47). The futsal game with players moving on the court is visible, so a ball is a plausible source, though the label says basketball and the caption does not mention it."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "The caption describes loud crowd noise at the start, but no audio event supports it and it has no timing. Spectators are visible, so the sound could be on screen."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeaking sneakers",
+   "reason": "The caption mentions a squeal and a squeak, but no audio event supports them. They may come from players' shoes on the court, which is visible, but the evidence is thin."
+  }
+ ],
+ "notes": "The futsal game is visible, but the people on screen are not speaking, so the male voice is the main off-screen candidate. The caption's crowd and squeak sounds have no timing and are kept uncertain, never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 2096
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxHqyW67Qs7Bi8op4"
+}

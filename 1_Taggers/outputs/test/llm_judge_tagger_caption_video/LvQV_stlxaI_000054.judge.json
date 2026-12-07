@@ -1,0 +1,96 @@
+{
+ "clip_id": "LvQV_stlxaI_000054",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LvQV_stlxaI_000054.events.json",
+  "video": "LvQV_stlxaI_000054.video_tags.json",
+  "caption": "LvQV_stlxaI_000054.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "three young men sitting on a sports court, talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip at 0.67 confidence from both taggers, the caption reports a man speaking, and the video shows people talking on screen with no voice-over."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.2,
+     "end": 2.55
+    },
+    {
+     "start": 4.05,
+     "end": 4.4
+    },
+    {
+     "start": 5.25,
+     "end": 5.6
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "The caption describes a basketball bouncing, and BEATs hears several bounce events, but tagger confidences are low (0.24 to 0.35) and PANNs is very weak. No ball or bouncing is described in the visible sources, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "run",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "A single brief event at 0.08 confidence, with PANNs at 0.11 and BEATs at 0.04, is too weak to believe and the caption does not mention running."
+  }
+ ],
+ "notes": "Speech is well established and on screen. The basketball bounces are caption-supported but weakly tagged and have no visible source, so they are marked uncertain and not removed. No music is reported by the caption or the taggers, so no background score is listed. The edited overlay does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2724,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeRWgFNQ7xP5Ztds"
+}

@@ -1,0 +1,70 @@
+{
+ "clip_id": "FHrLulSgRpI_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FHrLulSgRpI_000039.events.json",
+  "video": "FHrLulSgRpI_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "Three brief events with very low confidence (0.12 to 0.22) and weak scores from both taggers. No person's stomach or body sound is shown as a source, so the detection is not credible."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sounds",
+   "reason": "Two overlapping events with very low confidence (0.07 to 0.10) and weak scores from both taggers. The scene is an underwater diver with no animal visible, so the detection is inconsistent and too weak to trust."
+  }
+ ],
+ "notes": "All audio events are low confidence, and no sound has strong agreement between the two taggers. The video shows a scuba diver underwater with bubbles and water movement, which could plausibly yield bubble or water sounds, but the taggers did not flag those. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2216,
+  "output_tokens": 769
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPeExvHDyhMdUXm9"
+}

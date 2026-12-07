@@ -1,0 +1,132 @@
+{
+ "clip_id": "Z9vYvEu9vC4_000370",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Z9vYvEu9vC4_000370.events.json",
+  "video": "Z9vYvEu9vC4_000370.video_tags.json",
+  "caption": "Z9vYvEu9vC4_000370.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 3.55,
+     "end": 5.8
+    },
+    {
+     "start": 6.1,
+     "end": 6.3
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "woman seated at a table speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Four Speech events are merged, and the caption confirms a woman speaking. The video shows one person speaking throughout. The 6.1-6.3 s event is weak in PANNs but is part of the same speech sequence."
+  },
+  {
+   "name": "background pop music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 0 to 7.75 s with moderate confidence from both taggers, and the caption describes a pop song with vocals, piano, guitar and drums. No instrument or singer is visible, and the only person on screen is speaking, so the source is not shown."
+  },
+  {
+   "name": "ding beep",
+   "audioset_labels": [
+    "Ding"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "The Ding event is brief and low-confidence (0.24), with weak scores from both taggers. The caption does mention a beep, so the sound may be real, but the evidence is thin and no source is visible."
+  },
+  {
+   "name": "camera shutter",
+   "audioset_labels": [
+    "Single-lens reflex camera"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter",
+   "reason": "The caption describes a camera sound and the tagger reports it, but PANNs confidence is only 0.18. The video shows no camera, so the source could be off-screen or the sound could be a weak false detection."
+  },
+  {
+   "name": "cricket chirping",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cricket chirping",
+   "reason": "Cricket and Insect are the same sound and are detected by both taggers with confidence 0.63 to 0.64. The caption also describes a cricket sound. No insect or animal is visible on screen."
+  }
+ ],
+ "notes": "The caption's speech and music claims are consistent with the taggers. The caption does not report a voice-over or background score, and the woman is seen speaking on screen. The video shows no singer or instrument, so the pop music is treated as added audio from outside the frame. The video has an edited rating overlay, which may account for the camera and beep sounds, but this is not confirmed.",
+ "remove": [
+  "background music",
+  "cricket chirping"
+ ],
+ "usage": {
+  "input_tokens": 2893,
+  "output_tokens": 2332
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2TrzAnD27M2nBTA"
+}

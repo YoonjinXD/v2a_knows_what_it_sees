@@ -1,0 +1,68 @@
+{
+ "clip_id": "X07KIUzogxU_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X07KIUzogxU_000026.events.json",
+  "video": "X07KIUzogxU_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip with agreement from both taggers (0.63 confidence). No instrument or performer is visible, the scene is a wrestling match with a crowd, and the video has edited overlays, so the score is likely added in editing. The weak Hip hop music event is a genre child of the same sound."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Two brief Rapping events have very low confidence (about 0.09 to 0.11), with weak scores from both taggers. No one is shown speaking or singing on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The Music event is strong and consistent, but no visible source explains it, so it is removed as off-screen. The rapping events are weak and inconsistent and are kept since they are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2133,
+  "output_tokens": 926
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iCkwLSFKKr5Mm7QE"
+}

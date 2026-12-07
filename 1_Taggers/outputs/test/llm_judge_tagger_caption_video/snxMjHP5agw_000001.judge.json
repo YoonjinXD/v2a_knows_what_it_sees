@@ -1,0 +1,81 @@
+{
+ "clip_id": "snxMjHP5agw_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "snxMjHP5agw_000001.events.json",
+  "video": "snxMjHP5agw_000001.video_tags.json",
+  "caption": "snxMjHP5agw_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a crowd of people in red shirts cheering and jumping at a nighttime sports event",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd tagger events cover the whole clip, with Cheering split across two segments, and the caption describes whoops. The video shows a cheering crowd, so the source is visible."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "One brief event of 0.35 s with low confidence (0.2), weak in PANNs (0.1) and only moderate in BEATs (0.29). The caption does not mention it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.25 s event that BEATs scores at 0.52 but PANNs scores at only 0.05. The caption reports no speech, and no one on screen is speaking, so the detection is inconsistent."
+  }
+ ],
+ "notes": "The crowd cheering is visible and kept. The two short low-confidence events are judged as false detections and never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 836
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2gmDN49vJ5DJYnu2"
+}

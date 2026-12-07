@@ -1,0 +1,95 @@
+{
+ "clip_id": "OSF1I8bdQCw_000045",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OSF1I8bdQCw_000045.events.json",
+  "video": "OSF1I8bdQCw_000045.video_tags.json",
+  "caption": "OSF1I8bdQCw_000045.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger hears speech from 0.15 to 7.05 s (confidence 0.59), and the caption reports a man speaking, not a voice-over. The video is a static illustration with one person who is not speaking on screen, so the speaker is not shown."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 4.6,
+     "end": 5.25
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music events are merged into one sound; the strongest spans from 6.4 to 10.01 s (confidence 0.53) are confirmed by the caption's yes/no answers, which describe a background score. No instrument or performer is visible in the static illustration, so the music is added in editing."
+  },
+  {
+   "name": "sonar ping",
+   "audioset_labels": [
+    "Sonar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sonar ping",
+   "reason": "One brief event at 8.0 to 8.65 s with low confidence (0.18), weak from both PANNs (0.11) and BEATs (0.25). The caption does not mention it."
+  }
+ ],
+ "notes": "The speech and background music are both judged off-screen because the video is a static illustration with no visible sound source. The speech judgment depends on the video's report that the depicted person is not speaking. The low-confidence Music events (panns_conf near 0) were merged into the background music sound because the caption confirms a score.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2694,
+  "output_tokens": 1365
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxymMFto1LSC2Js3M"
+}

@@ -1,0 +1,115 @@
+{
+ "clip_id": "ha8lvNZ7n7c_000046",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ha8lvNZ7n7c_000046.events.json",
+  "video": "ha8lvNZ7n7c_000046.video_tags.json",
+  "caption": "ha8lvNZ7n7c_000046.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing a melody",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.5,
+     "end": 7.9
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The video shows a person playing a clarinet, and the caption describes a clarinet melody with instrumental music that is not a background score. The tagger events for woodwind and music overlap these visible-performance spans."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 2.95,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The caption mentions a trumpet, but the video shows only a clarinet and the tagger is weak (PANNs 0.01, confidence 0.30). The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "shofar",
+   "audioset_labels": [
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    },
+    {
+     "start": 2.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "Shofar is heard only by BEATs (PANNs 0.01 and 0.07). The caption does not mention it and the clarinet explains the same passage, so it is likely a misclassification."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "A single brief event at 4.8-5.2 s is heard only by BEATs (PANNs 0.01), and no harmonica is visible or described by the caption."
+  }
+ ],
+ "notes": "The clarinet group merges the woodwind and music tagger events. The low-confidence 'Musical instrument' event at 5.45-5.75 s (confidence 0.06) and the 'Wind instrument' event at 8.65-9.3 s (confidence 0.12) were treated as part of the clarinet or as noise and not listed separately. No speech is present, and the music is not a background score, so no off-screen sound is removed. The video has an edited overlay, but it does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3271,
+  "output_tokens": 2241
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCw1Yw8AXvB8KBuc"
+}

@@ -1,0 +1,127 @@
+{
+ "clip_id": "1vByeH2oiHU_000260",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1vByeH2oiHU_000260.events.json",
+  "video": "1vByeH2oiHU_000260.video_tags.json",
+  "caption": "1vByeH2oiHU_000260.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gunfire and artillery",
+   "audioset_labels": [
+    "Gunshot, gunfire",
+    "Artillery fire"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.85
+    },
+    {
+     "start": 6.7,
+     "end": 7.4
+    },
+    {
+     "start": 7.7,
+     "end": 8.45
+    },
+    {
+     "start": 8.95,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "gunshot",
+   "reason": "Repeated gunshot and artillery events are heard by both taggers (BEATS strong, PANNs weaker), and the caption describes gunshots and a machine gun. The video shows only smoke and vehicles in the background, with no visible shooter or weapon, so the source is not on screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The speech event (confidence 0.34, both taggers agree) is confirmed by the caption, which reports a man speaking. The video reports two people who are not speaking on screen, and the caption denies a voice-over, so the speaker is not visible."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks",
+    "Firecracker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "Fireworks is tagged at moderate-low confidence (0.27 mean, PANNs 0.2, BEATs 0.34), and firecracker is weaker (0.10). The caption does not mention fireworks, and the video shows only smoke and vehicles, so the evidence is too thin to decide."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Three explosion events are each weak (confidence 0.12 to 0.16), with both taggers near 0.15, and the caption does not mention an explosion. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Gunfire and artillery are merged across overlapping tagger events and are supported by the caption. The explosion and fireworks detections are low-confidence tagger-only events, and the caption does not mention them. The visible smoke in the video is not a clear source for the gunfire.",
+ "remove": [
+  "gunshot",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3311,
+  "output_tokens": 2354
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxFN1gi9429xeEFf6"
+}

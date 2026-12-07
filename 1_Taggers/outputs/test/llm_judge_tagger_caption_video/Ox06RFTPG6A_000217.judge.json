@@ -1,0 +1,77 @@
+{
+ "clip_id": "Ox06RFTPG6A_000217",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ox06RFTPG6A_000217.events.json",
+  "video": "Ox06RFTPG6A_000217.video_tags.json",
+  "caption": "Ox06RFTPG6A_000217.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ball thumps",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "squash ball being hit by players with rackets",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball hitting",
+   "reason": "Two low-confidence thump events (0.17 and 0.22) are supported by the caption's loud thumps at the start and end, and the video shows a squash ball being hit back and forth, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music event (3.85-6.1s) has moderate BEATs confidence (0.34) but weak PANNs confidence (0.13), and the caption reports no music. No instrument or performer is visible, so the evidence conflicts."
+  },
+  {
+   "name": "squeaks",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeaking sound",
+   "reason": "The caption mentions squeaks alongside the thumps, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "Clip is a squash rally with ball-hit sounds that are visible. The only tagged music is weakly supported and conflicts with the caption, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2479,
+  "output_tokens": 1079
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxfuxgn4ijxkooXbK"
+}

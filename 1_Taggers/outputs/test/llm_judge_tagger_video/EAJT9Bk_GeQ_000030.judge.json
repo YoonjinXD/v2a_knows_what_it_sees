@@ -1,0 +1,47 @@
+{
+ "clip_id": "EAJT9Bk_GeQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EAJT9Bk_GeQ_000030.events.json",
+  "video": "EAJT9Bk_GeQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Musical instrument",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a brass instrument (trumpet visible) in a room with music stands and instruments",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Both taggers hear brass-type sound across the whole clip, and the video shows a person playing a brass instrument throughout. The specific labels (French horn, trombone) conflict with the visible trumpet, but the source is visibly present, so the sound is kept."
+  }
+ ],
+ "notes": "Merged the hierarchy-overlapping brass, French horn, trombone, musical instrument and music events into one sound. The brief low-confidence musical instrument events fall within the main brass span. Confidence is modest (about 0.4), but the sound is consistent with the visible performer, so no removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2453,
+  "output_tokens": 706
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2WeLxqnHTpGgFF"
+}

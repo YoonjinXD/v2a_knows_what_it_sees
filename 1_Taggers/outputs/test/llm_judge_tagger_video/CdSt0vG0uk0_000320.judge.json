@@ -1,0 +1,91 @@
+{
+ "clip_id": "CdSt0vG0uk0_000320",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CdSt0vG0uk0_000320.events.json",
+  "video": "CdSt0vG0uk0_000320.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "Crowd cheering",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "large crowd of people cheering and clapping outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The crowd tagger event spans the whole clip, and the video shows about 500 people cheering and clapping in view. Confidence is low (0.26), but the visible source matches the sound."
+  },
+  {
+   "name": "Battle cry",
+   "audioset_labels": [
+    "Battle cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "battle cry",
+   "reason": "Three brief events with weak confidence (0.14 to 0.17) from both taggers. The crowd's cheering may explain this, but no battle cry is evident, so the detection is too weak to trust."
+  },
+  {
+   "name": "Background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two very brief events, heard by BEATs at 0.6 but by PANNs at only 0.02 to 0.03. No instrument or musical performance is visible, so the evidence is inconsistent and too weak to believe."
+  }
+ ],
+ "notes": "The crowd is the only well-supported sound and is visible. The battle cry and music detections are weak, inconsistent across taggers, and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2288,
+  "output_tokens": 1220
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hWb3FK38XiBK1mdH"
+}

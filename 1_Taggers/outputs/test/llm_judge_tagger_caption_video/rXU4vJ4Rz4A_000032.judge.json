@@ -1,0 +1,66 @@
+{
+ "clip_id": "rXU4vJ4Rz4A_000032",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rXU4vJ4Rz4A_000032.events.json",
+  "video": "rXU4vJ4Rz4A_000032.video_tags.json",
+  "caption": "rXU4vJ4Rz4A_000032.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "footsteps on snow",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "person walking on snowy path",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The only tagger event is a brief, low-confidence 'Walk, footsteps' detection (0.17 mean, 0.13 PANNs, 0.21 BEATs), but the caption also describes a person walking and the video shows a person walking on snow, so the sound is supported and its source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption says the audio starts with wind blowing, but no audio event supports it and the video does not show wind effects, so it has no timing and is not removed."
+  },
+  {
+   "name": "passing car",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car passing",
+   "reason": "The caption mentions a car passing by, but no tagger event supports it and no car is visible in the video description, so the evidence is too thin to decide and it is not removed."
+  }
+ ],
+ "notes": "Only one weak tagger event exists. The caption-only sounds (wind, car) lack timing and visual confirmation, so they are kept as uncertain. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2336,
+  "output_tokens": 852
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzzK39ubee38PCBQq"
+}

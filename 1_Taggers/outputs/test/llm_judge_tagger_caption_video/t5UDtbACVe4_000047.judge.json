@@ -1,0 +1,117 @@
+{
+ "clip_id": "t5UDtbACVe4_000047",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "t5UDtbACVe4_000047.events.json",
+  "video": "t5UDtbACVe4_000047.video_tags.json",
+  "caption": "t5UDtbACVe4_000047.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart murmur",
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "Both taggers and the caption report a heartbeat across the whole clip, at low confidence (0.18 to 0.21). The video is a static grayscale ultrasound image of a fetus with no visible motion or source producing the heartbeat, so it is judged off-screen."
+  },
+  {
+   "name": "hum",
+   "audioset_labels": [
+    "Hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "humming",
+   "reason": "Three brief hum events with very low confidence (0.08 to 0.09), and both taggers score each only weakly. The caption does not mention a hum, so the evidence is too thin to believe it is there."
+  },
+  {
+   "name": "throbbing",
+   "audioset_labels": [
+    "Throbbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throbbing",
+   "reason": "Two throbbing events at low confidence (0.09 and 0.11), with weak PANNs and BEATs scores and no caption support, so the detection is not reliable."
+  },
+  {
+   "name": "motor vehicle engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption describes the start of the clip as a motor vehicle on the road, but no audio event supports it and no timing is given. The static ultrasound image shows no vehicle, so the evidence is too thin to decide."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind, but no audio event supports it and no timing is given. The static ultrasound image shows no outdoor scene, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Static ultrasound image with an edited overlay. No speech or music is reported by the caption or taggers. The only well-supported sound is the heartbeat, which is treated as off-screen under the static-image rule. The caption-only vehicle and wind sounds are uncertain and are never removed.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2677,
+  "output_tokens": 2114
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGQbAxwqqA5qrE7z"
+}

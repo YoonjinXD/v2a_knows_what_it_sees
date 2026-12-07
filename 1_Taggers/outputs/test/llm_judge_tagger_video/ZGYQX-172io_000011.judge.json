@@ -1,0 +1,54 @@
+{
+ "clip_id": "ZGYQX-172io_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZGYQX-172io_000011.events.json",
+  "video": "ZGYQX-172io_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "dog standing near a window, looking around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark labels from both taggers cover 0-1.6 s and 1.9-9.3 s, and the video shows a dog in the room that could produce these sounds. Weaker yip and whimper events are merged into the same sound."
+  }
+ ],
+ "notes": "Sound is merged into one dog-vocalisation entry. Individual yip events are low confidence but fall within the dog-barking spans. The dog is the only visible sound source, so the sound is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2801,
+  "output_tokens": 326
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iVsHBjLK6jjTS1qa"
+}

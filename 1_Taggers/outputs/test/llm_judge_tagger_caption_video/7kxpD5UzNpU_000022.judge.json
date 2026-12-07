@@ -1,0 +1,118 @@
+{
+ "clip_id": "7kxpD5UzNpU_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7kxpD5UzNpU_000022.events.json",
+  "video": "7kxpD5UzNpU_000022.video_tags.json",
+  "caption": "7kxpD5UzNpU_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 7.35,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man demonstrating pool table maintenance and speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events at 0-2.25s and 8.65-10.02s are strong in both taggers (about 0.59), and the caption reports a man speaking with no voice-over. The video shows a single man speaking on screen. The 7.35-8.35s event is weak in PANNs (0.12) but stronger in BEATs (0.48), so it is merged into the same speech sound."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "The caption describes a door opening, closing and a handle turning, but no tagger event supports it and it has no timing. The video shows a store with pool tables and no visible door, so the evidence is too thin to decide."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [
+    "Tick",
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Tick and Tick-tock events at 5.1-5.75s have very low confidence (0.05 and 0.08), and BEATs scores them near zero. The caption does not mention ticking."
+  },
+  {
+   "name": "dishes or pans clatter",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clattering",
+   "reason": "A single brief event at 7.35-7.7s with confidence 0.06, heard weakly by PANNs (0.11) and barely by BEATs (0.02). The caption does not mention it."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief room-acoustics event at 1.6-2.25s with confidence 0.12, weak in both taggers (0.16 and 0.08). The caption does not mention room tone."
+  }
+ ],
+ "notes": "The only confidently supported sound is the man's speech, and the video shows him speaking on screen, so nothing is removed. The caption's door sounds have no audio event and no timing, so they are kept as uncertain. The remaining tagger events are weak and are marked as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2760,
+  "output_tokens": 1692
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5zQvFS85tB39GXQ"
+}

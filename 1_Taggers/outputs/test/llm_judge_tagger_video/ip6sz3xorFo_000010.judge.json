@@ -1,0 +1,108 @@
+{
+ "clip_id": "ip6sz3xorFo_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ip6sz3xorFo_000010.events.json",
+  "video": "ip6sz3xorFo_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 3.4
+    },
+    {
+     "start": 3.65,
+     "end": 5.1
+    },
+    {
+     "start": 6.05,
+     "end": 6.4
+    },
+    {
+     "start": 6.9,
+     "end": 7.2
+    }
+   ],
+   "visible_source": "baby lying down and moving its mouth",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby vocalizing",
+   "reason": "The video reports one person speaking on screen, the baby moving its mouth, and BEATs hears speech in all four events at about 0.55 confidence. PANNs is weak, but the visible source supports the sound."
+  },
+  {
+   "name": "fart",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.75
+    },
+    {
+     "start": 4.85,
+     "end": 5.65
+    },
+    {
+     "start": 5.85,
+     "end": 6.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "BEATs hears fart-like sounds at 0.53 to 0.8 confidence, but PANNs scores are near zero for the later events. No visible source produces it, and the baby is not shown making this sound, so the evidence conflicts."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both labels are low confidence (0.13 to 0.27), with weak scores from both taggers, and no animal is visible. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Speech is attributed to the visible baby. The fart events are conflicting and left in place. Low-confidence animal events are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2545,
+  "output_tokens": 1248
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHyFhCNtFNjZgVp8"
+}

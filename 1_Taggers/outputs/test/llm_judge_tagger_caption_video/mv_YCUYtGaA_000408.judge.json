@@ -1,0 +1,88 @@
+{
+ "clip_id": "mv_YCUYtGaA_000408",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mv_YCUYtGaA_000408.events.json",
+  "video": "mv_YCUYtGaA_000408.video_tags.json",
+  "caption": "mv_YCUYtGaA_000408.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers (confidence 0.63) and the caption reports music with vocals and guitars, but the video shows only a drummer and a guitar in the background that is not clearly being played. The caption also mentions a man singing, and no singer is on screen, so the music source is ambiguous."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum",
+    "Drum kit",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummer playing a drum set",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-related tagger labels (confidence 0.25 to 0.39) are supported by the caption's drum kit being played and by the video showing a drummer playing a drum set."
+  },
+  {
+   "name": "cymbal and snare hits",
+   "audioset_labels": [
+    "Percussion",
+    "Cymbal",
+    "Rimshot",
+    "Snare drum",
+    "Drum roll",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummer playing drum set with cymbals and snare",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit cymbals and snare",
+   "reason": "Percussion sub-labels are brief and low-confidence (0.06 to 0.25), but they are visible drum-kit components played by the on-screen drummer, so they are not removed."
+  }
+ ],
+ "notes": "Only one person is visible, a drummer, and no one speaks or sings on screen. The caption's singing and heavy metal vocals are not supported by visible sources, so the vocal content is not listed as a separate sound; the music sound is left uncertain and not removed. The video has edited overlays, which may explain the mismatch.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3402,
+  "output_tokens": 689
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2y85iKAF1BneUYka"
+}

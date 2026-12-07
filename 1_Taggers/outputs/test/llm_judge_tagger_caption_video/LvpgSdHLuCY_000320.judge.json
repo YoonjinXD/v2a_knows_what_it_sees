@@ -1,0 +1,108 @@
+{
+ "clip_id": "LvpgSdHLuCY_000320",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LvpgSdHLuCY_000320.events.json",
+  "video": "LvpgSdHLuCY_000320.video_tags.json",
+  "caption": "LvpgSdHLuCY_000320.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.0
+    },
+    {
+     "start": 3.2,
+     "end": 7.8
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "adult and young boy in the room, both speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over most of the clip, and the caption confirms a man speaking. The video shows two people in the room, with speaking on screen, so the speech has a visible source. The child-speech events are weak but fall within the same speech spans."
+  },
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Belly laugh",
+    "Laughter",
+    "Giggle",
+    "Babbling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "young boy in the room, who may be laughing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter events are reported by both taggers, though with low confidence (0.07 to 0.23). The caption describes a baby laughing, and a young boy is visible, so the laughter plausibly comes from him."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption mentions a baby crying, but no tagger event supports it and it has no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very brief event at the end of the clip (0.16 s) is heard only by BEATs (0.6), with PANNs at 0.0. The caption reports no music."
+  }
+ ],
+ "notes": "Speech is on screen, since the people in the video are speaking. The only off-screen candidates are the caption-only baby crying and the brief music event, and neither is removed. No sound was judged off-screen, so the clip keeps all sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3430,
+  "output_tokens": 1627
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPJGKpk35FcBUeAX"
+}

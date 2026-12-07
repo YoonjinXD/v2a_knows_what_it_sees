@@ -1,0 +1,110 @@
+{
+ "clip_id": "dFKYXLU3hWg_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dFKYXLU3hWg_000098.events.json",
+  "video": "dFKYXLU3hWg_000098.video_tags.json",
+  "caption": "dFKYXLU3hWg_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "toy police car with flashing lights, held by a hand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Caption reports sirens at the start and end, and the taggers agree at moderate confidence (0.35 to 0.48). The only visible vehicle is a toy police car with flashing lights, so the siren plausibly comes from it and is not removed."
+  },
+  {
+   "name": "beep from remote control",
+   "audioset_labels": [
+    "Buzzer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.0,
+     "end": 4.75
+    }
+   ],
+   "visible_source": "remote control held in a hand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "beeping",
+   "reason": "Caption describes a beep between the two sirens, and BEATs hears two buzzer events (0.57 and 0.70) in that window. A remote control is visible and is a plausible beep source."
+  },
+  {
+   "name": "short siren burst",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Police car (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Brief event with low confidence (0.08 to 0.16) and weak agreement between the two taggers, and the caption does not clearly place a siren here."
+  },
+  {
+   "name": "alarm",
+   "audioset_labels": [
+    "Alarm",
+    "Alarm clock",
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "alarm",
+   "reason": "Low-confidence events (0.09 to 0.16) from three overlapping labels, with weak PANNs and BEATs scores, and no caption support."
+  }
+ ],
+ "notes": "Merged hierarchy duplicates into siren and buzzer groups. Dropped very weak events (fire engine siren 1.6-1.9 at 0.12, vehicle 7.7-8.0 at 0.06, and the fire engine and police labels at 7.7-8.3) as too thin to keep. No speech or music reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3499,
+  "output_tokens": 2143
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzz4nUbsfJUJag4qC"
+}

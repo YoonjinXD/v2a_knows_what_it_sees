@@ -1,0 +1,43 @@
+{
+ "clip_id": "JFX0wxrS5_o_000069",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JFX0wxrS5_o_000069.events.json",
+  "video": "JFX0wxrS5_o_000069.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "The only tagger event is Pink noise at 0.09 mean confidence, with BEATs at 0.03 and PANNs at 0.16, so the evidence is too weak to believe the sound is present. The visible waves are not a clear match for a pink noise label, and the event is not removed."
+  }
+ ],
+ "notes": "Only one weak tagger event was reported. The clip shows a beach with crashing waves, which is a plausible on-screen ambient source, but the tagger did not label waves, so no wave sound was listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1952,
+  "output_tokens": 386
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqenpbKGARJM7vAe"
+}

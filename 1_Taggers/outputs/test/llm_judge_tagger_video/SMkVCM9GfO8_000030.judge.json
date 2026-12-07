@@ -1,0 +1,77 @@
+{
+ "clip_id": "SMkVCM9GfO8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SMkVCM9GfO8_000030.events.json",
+  "video": "SMkVCM9GfO8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Harpsichord",
+    "Zither",
+    "Pizzicato",
+    "Sitar",
+    "Keyboard (musical)",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.35,
+     "end": 3.25
+    },
+    {
+     "start": 5.45,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and plucked or keyboard instrument labels recur across the clip, but the video is a static image of an empty hall with no instrument or performer visible. The tagger confidences are modest (about 0.3 to 0.43), so this is a background score added in editing."
+  },
+  {
+   "name": "change ringing (bells)",
+   "audioset_labels": [
+    "Change ringing (campanology)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "church bells",
+   "reason": "A single brief event with confidence 0.07, heard weakly by PANNs (0.13) and essentially not by BEATs (0.01). Nothing visible suggests bells."
+  }
+ ],
+ "notes": "The clip is a static image with no visible sources, so the music is judged off-screen. Its tagger confidences are low, so the judgement rests on the absence of any visible source rather than on strong audio evidence.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 1177
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfYHqkff83jrmu9"
+}

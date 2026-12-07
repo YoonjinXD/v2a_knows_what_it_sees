@@ -1,0 +1,89 @@
+{
+ "clip_id": "jIZvq9sRKvo_000041",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jIZvq9sRKvo_000041.events.json",
+  "video": "jIZvq9sRKvo_000041.video_tags.json",
+  "caption": "jIZvq9sRKvo_000041.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at 3.5-5.45 s (conf 0.54) and the caption reports a man speaking, but the video shows no people and no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "watercraft engine or boat sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "sailboat on choppy water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Several overlapping boat and vehicle events from both taggers are weak (conf about 0.1-0.25), but a sailboat is visible on the water, so a visible vehicle may be the source; the caption does not mention boats."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption mentions wind at the start, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "choppy water surface",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption mentions water splashing and the video shows choppy water that could produce it, but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "Speech is the only clearly off-screen sound, since no one is visible. Boat events are low-confidence and merged into one sound. The video has an edited overlay, but no music is reported by the caption or the taggers. Caption-only sounds are never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2881,
+  "output_tokens": 2023
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCwLG9cPLGZZJ3rQ"
+}

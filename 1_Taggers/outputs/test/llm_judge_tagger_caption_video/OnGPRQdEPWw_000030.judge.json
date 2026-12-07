@@ -1,0 +1,82 @@
+{
+ "clip_id": "OnGPRQdEPWw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OnGPRQdEPWw_000030.events.json",
+  "video": "OnGPRQdEPWw_000030.video_tags.json",
+  "caption": "OnGPRQdEPWw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "steelpan music",
+   "audioset_labels": [
+    "Music",
+    "Steelpan",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steel pans being played by musicians in a large indoor venue",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steelpan",
+   "reason": "Music (0.75) and Steelpan (0.67) are strongly detected across the whole clip, the caption describes steelpan music, and the video shows musicians playing steel pans. The generic Musical instrument label (0.30) is folded into this sound."
+  },
+  {
+   "name": "drum or percussion",
+   "audioset_labels": [
+    "Drum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steel pans, which produce percussive sounds",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Drum is detected at low confidence (0.28, beats 0.33, panns 0.22), and the caption mentions a percussion instrument. The likely source is the visible steel pans, but the evidence is too thin to confirm a separate drum."
+  },
+  {
+   "name": "short percussion hit",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "A brief 1.9-second Percussion event at very low confidence (0.18; panns 0.12, beats 0.24) is not mentioned by the caption and is not clearly supported by the audio."
+  }
+ ],
+ "notes": "No speech is reported and the caption says the music is not a background score. The visible performance accounts for the music, so nothing is removed. The video has an edited overlay, but no off-screen sound is supported by the evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2675,
+  "output_tokens": 1264
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaCpTvWc7hemzDje"
+}

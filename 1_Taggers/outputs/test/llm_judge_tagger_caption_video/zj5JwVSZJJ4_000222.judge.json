@@ -1,0 +1,99 @@
+{
+ "clip_id": "zj5JwVSZJJ4_000222",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zj5JwVSZJJ4_000222.events.json",
+  "video": "zj5JwVSZJJ4_000222.video_tags.json",
+  "caption": "zj5JwVSZJJ4_000222.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at 0-1.9 s and 4.15-6.7 s (confidence 0.45), and the caption reports a man speaking with no voice-over flag. The video shows no people and no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Only BEATs hears this brief event (about 0.3 s, panns_conf 0.01-0.03, beats_conf about 0.6); PANNs does not hear it and the caption does not mention a train."
+  },
+  {
+   "name": "tapping",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "A very brief, low-confidence event (0.27) heard only by BEATs (beats_conf 0.53, panns_conf 0.01), with no caption support."
+  },
+  {
+   "name": "sliding door",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sliding door",
+   "reason": "The caption describes a sliding door opening and closing, but no tagger event supports it and it has no timing. The video shows a hailstorm over a residential area and no door, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video shows falling hailstones, which may produce thudding or crashing sounds, but no matching audio event or caption mention exists, so no separate sound is listed for them. The speech is the only sound with solid tagger support and is judged off-screen because no one is visible.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2667,
+  "output_tokens": 1309
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMMwvFW2LcvpfEwh"
+}

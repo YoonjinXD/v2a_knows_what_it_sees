@@ -1,0 +1,102 @@
+{
+ "clip_id": "keVZ4cpnWXU_000490",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "keVZ4cpnWXU_000490.events.json",
+  "video": "keVZ4cpnWXU_000490.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cupboard or door opening/closing",
+   "audioset_labels": [
+    "Cupboard open or close",
+    "Door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "Both labels are very weak (confidence 0.11 and 0.06), and BEATs barely hears either (0.01 and 0.02), so the sound is probably not there."
+  },
+  {
+   "name": "dog barking or animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers hear an animal sound at low-to-moderate confidence (about 0.16 to 0.24), but no dog or pet is visible; the only visible source is a walking person, and the scene is a beehive area where the label could be mistaken."
+  },
+  {
+   "name": "writing",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "writing",
+   "reason": "A brief 0.3 s event with low PANNs confidence (0.12) and confidence 0.2 overall, with no visible writing activity."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Strong speech detection (confidence 0.63, both taggers agree), but the video reports no speaking or singing person on screen, and the edited overlay suggests a voice-over."
+  }
+ ],
+ "notes": "Only the speech event is confidently detected. The short low-confidence events are dropped as false detections. The animal sound is left as uncertain because no animal is visible and the evidence is moderate.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2325,
+  "output_tokens": 1474
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkT2iXwQ3kz7iJy3"
+}

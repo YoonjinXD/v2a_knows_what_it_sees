@@ -1,0 +1,62 @@
+{
+ "clip_id": "mrWO0Ib5HE4_000570",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mrWO0Ib5HE4_000570.events.json",
+  "video": "mrWO0Ib5HE4_000570.video_tags.json",
+  "caption": "mrWO0Ib5HE4_000570.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "hairdryer blowing air onto her hair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Tagger event with low confidence (0.3) but the caption explicitly describes a hair dryer and the video shows a hairdryer in use, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman on screen who is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged at moderate confidence (0.47), the caption reports a woman speaking with no voice-over, and the video shows a speaking woman on screen."
+  }
+ ],
+ "notes": "The hair dryer event is weakly scored but corroborated by caption and video, so kept as on-screen. Speech is not flagged as voice-over. No music reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2414,
+  "output_tokens": 386
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux12oCnbg9AL4ucn2g"
+}

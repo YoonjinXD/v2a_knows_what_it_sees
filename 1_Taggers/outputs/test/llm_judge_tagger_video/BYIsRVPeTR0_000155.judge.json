@@ -1,0 +1,63 @@
+{
+ "clip_id": "BYIsRVPeTR0_000155",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BYIsRVPeTR0_000155.events.json",
+  "video": "BYIsRVPeTR0_000155.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.55), but the video shows a person cutting chicken with speaking_on_screen false and no visible speaker, so the voice is likely narration or voice-over."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event of 0.3 seconds with very low confidence (0.12) from both taggers, and no musical instrument or music source is visible."
+  }
+ ],
+ "notes": "The speech event dominates the audio. The clip shows a knife cutting chicken, which would produce a cutting sound but no cutting sound was tagged, so no source-visible sound is listed for it.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2011,
+  "output_tokens": 559
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h91uqUA5xr3PSTua"
+}

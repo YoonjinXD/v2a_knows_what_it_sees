@@ -1,0 +1,88 @@
+{
+ "clip_id": "PS_uJXcbJ_A_000096",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PS_uJXcbJ_A_000096.events.json",
+  "video": "PS_uJXcbJ_A_000096.video_tags.json",
+  "caption": "PS_uJXcbJ_A_000096.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music (brief faint tagger event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single 0.3-second Music event at confidence 0.17 (PANNs 0.15, BEATs 0.19) is weak and brief, and the caption reports no music, so it is likely not real."
+  },
+  {
+   "name": "loud crash",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "car tire rolling over cans and balloons, which could produce a crash",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crash",
+   "reason": "Only the caption describes a loud crash, with no audio event timing. The visible tire-crushing action could be its source, but this is not confirmed."
+  },
+  {
+   "name": "splashing and gurgling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "wet pavement and crushed objects, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "splashing water",
+   "reason": "Only the caption mentions splashing and gurgling, with no audio event. The wet pavement is visible, but the source is unclear."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squealing",
+   "reason": "Only the caption mentions a high-pitched squeal, with no audio event. No visible source in the video clearly produces it."
+  },
+  {
+   "name": "low hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "Only the caption mentions a low hum at the start, with no audio event. No visible source clearly produces it."
+  }
+ ],
+ "notes": "The only tagger event is a weak, brief Music detection that both taggers scored low, so it is treated as a false detection. The caption's described sounds have no timing and are never removed. The video shows a tire crushing cans and balloons, but no sound source for the hum or squeal is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2371,
+  "output_tokens": 1181
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxq5uHvcbzr2cjTr9"
+}

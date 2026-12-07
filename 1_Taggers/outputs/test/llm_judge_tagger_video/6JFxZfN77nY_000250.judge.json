@@ -1,0 +1,99 @@
+{
+ "clip_id": "6JFxZfN77nY_000250",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6JFxZfN77nY_000250.events.json",
+  "video": "6JFxZfN77nY_000250.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing is tagged over 0-7.35s, but both taggers are weak (about 0.24) and the video reports no one singing or speaking on screen. A projector screen showing a video is visible, so the singing may come from that video, which makes the evidence conflict."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Clapping",
+    "Hands"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "young women performing a dance routine, with clapping listed as a possible sound",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "Clapping and Hands events cover about 0.9-8.95s, and the dancers on screen could be producing them. Both taggers agree at low-to-moderate confidence."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 8.2-10.01s with BEATs at 0.56 but PANNs at only 0.20, and no one is speaking on screen. The tagger disagreement and the edited overlay make it too thin to call off-screen."
+  },
+  {
+   "name": "hands",
+   "audioset_labels": [
+    "Hands"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hand clap",
+   "reason": "A brief event heard only by BEATs (0.66) with PANNs at 0.09, so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Singing and speech are both weak or conflicting tagger results and are left as uncertain rather than removed. Clapping is supported by visible dancers. The 'Child singing' events are merged into singing. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2384,
+  "output_tokens": 2003
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5noPbPGBs5PHbTH"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "Rp39_WnX5Fk_000380",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Rp39_WnX5Fk_000380.events.json",
+  "video": "Rp39_WnX5Fk_000380.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle (train)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "train moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "A train is visible travelling along the track for the whole clip, matching the Vehicle event, though the tagger confidence is low (0.23)."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Both wind labels are weak (confidence about 0.13) and brief, and they overlap a microphone-noise label, so the evidence is too thin to trust."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.4,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "No aircraft is visible, and the detections are inconsistent: the 6.1-7.05 s event is weak in both models, while the 7.4-8.05 s hits are heard only by BEATs (0.54-0.65) with PANNs near zero."
+  }
+ ],
+ "notes": "Only the train is visible. The aircraft and wind detections are weak or inconsistent and are not removed. The vehicle sound is kept as on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2414,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ii2AqumRFsKXqTzS"
+}

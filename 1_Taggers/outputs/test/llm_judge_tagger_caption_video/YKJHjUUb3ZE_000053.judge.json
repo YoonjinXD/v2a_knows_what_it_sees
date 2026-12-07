@@ -1,0 +1,111 @@
+{
+ "clip_id": "YKJHjUUb3ZE_000053",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YKJHjUUb3ZE_000053.events.json",
+  "video": "YKJHjUUb3ZE_000053.video_tags.json",
+  "caption": "YKJHjUUb3ZE_000053.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.9
+    },
+    {
+     "start": 7.95,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stomach rumbling",
+   "reason": "Both taggers hear stomach rumble at moderate confidence (0.35 and 0.28), and the caption describes a low rumbling. A person is visible in a close-up of neck and shoulder, but the stomach is not shown, so the source is unclear."
+  },
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Purr",
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr (confidence 0.28, BEATs 0.39, PANNs 0.16) and a weaker Cat event (0.15) overlap in time. The caption does not mention purring, and no animal is visible in the close-up, so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two brief Animal events have very low confidence (0.09 and 0.08) and are not corroborated by the caption or the other tagger's scores."
+  },
+  {
+   "name": "growling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low growling",
+   "reason": "The caption describes a low growling sound twice, but no audio event supports it and it has no timing. It may be a description of the stomach rumble."
+  },
+  {
+   "name": "clicking and scraping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking and scraping noise",
+   "reason": "The caption describes clicks and a scraping noise, but no tagger event supports them and they have no timing."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The video shows a person's neck and shoulder with no visible sound source, so nothing is removed. Purr and cat events are weak and only partly overlap, so they are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2633,
+  "output_tokens": 2067
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxRXiTaCKuVbxAJTz"
+}

@@ -1,0 +1,50 @@
+{
+ "clip_id": "ErOQx6MhANI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ErOQx6MhANI_000030.events.json",
+  "video": "ErOQx6MhANI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "frog croaking",
+   "reason": "Both taggers hear frog and croak sounds across nearly the whole clip (mean confidence about 0.46 to 0.49 for the Frog events). The video is a static image of a LEGO Mindstorms NXT set on a blue background with no animals or visible sound sources, so the source is not on screen."
+  }
+ ],
+ "notes": "The two Croak events and two Frog events are merged into one sound. The short Croak event at 8.65-10.01 is low confidence (0.28) but overlaps a stronger Frog event, so it is treated as part of the same sound. The video has edited overlays and is a static image, so the sound is treated as added audio.",
+ "remove": [
+  "frog croaking"
+ ],
+ "usage": {
+  "input_tokens": 2096,
+  "output_tokens": 579
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hA1GAMiaYNxnytsW"
+}

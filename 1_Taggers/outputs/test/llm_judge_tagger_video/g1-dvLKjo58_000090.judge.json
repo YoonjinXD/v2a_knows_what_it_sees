@@ -1,0 +1,107 @@
+{
+ "clip_id": "g1-dvLKjo58_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g1-dvLKjo58_000090.events.json",
+  "video": "g1-dvLKjo58_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Scary music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.4
+    },
+    {
+     "start": 4.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip, but the video is a static image of a game scene with no visible instrument or performer. Music of this kind is added in editing, so its source is off screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 3.85 to 8.0 s with confidence 0.6, but the video reports no one speaking on screen. The only visible person is a standing game character, so the voice is off screen."
+  },
+  {
+   "name": "glockenspiel and mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glockenspiel",
+   "reason": "Mallet-percussion labels appear over the last 2 s at low confidence (0.19 to 0.31), and both taggers are only weakly positive. No instrument is visible, but the evidence is too thin to decide, so the sound is kept."
+  },
+  {
+   "name": "gasp",
+   "audioset_labels": [
+    "Gasp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gasp",
+   "reason": "A single brief event at confidence 0.07, with BEATs scoring 0.0 and PANNs 0.13. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, so the visible character is not a source for the audio. Speech and music are judged off screen. Scary music was merged into the background music group because it overlaps the first music event.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2402,
+  "output_tokens": 1270
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMSPG6NMmfBioNc8"
+}

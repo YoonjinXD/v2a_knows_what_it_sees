@@ -1,0 +1,66 @@
+{
+ "clip_id": "rI4Y9pGtO9I_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rI4Y9pGtO9I_000018.events.json",
+  "video": "rI4Y9pGtO9I_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people seated in a recording studio, speaking on screen, one holding a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech and whispering events cover 2.15-10.0 s with moderate confidence from both taggers, and the video shows two people speaking on screen, so the source is visible."
+  },
+  {
+   "name": "brief speech blips",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 0.65,
+     "end": 0.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two very short Speech events with confidence around 0.27-0.28 where PANNs scores only 0.02-0.05, so the taggers disagree and the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The main speech is on screen and kept. The brief low-confidence events at the start are treated as false detections. The Whispering event at 5.7-6.05 s has very low PANNs confidence but falls inside the main speech span, so it was merged into the speech sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 871
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9Wgi3Lf4zTjHa6E"
+}

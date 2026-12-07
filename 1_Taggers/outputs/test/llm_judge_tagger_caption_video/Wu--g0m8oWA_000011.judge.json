@@ -1,0 +1,89 @@
+{
+ "clip_id": "Wu--g0m8oWA_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Wu--g0m8oWA_000011.events.json",
+  "video": "Wu--g0m8oWA_000011.video_tags.json",
+  "caption": "Wu--g0m8oWA_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine / motor vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.19
+    }
+   ],
+   "visible_source": "bus, stationary at its open door (engine idling is a plausible sound)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle events cover the whole clip at low-to-moderate confidence (0.17 to 0.32), and the caption describes a motor vehicle and a car. The video shows a stationary bus, which is a plausible source, so the sound is kept."
+  },
+  {
+   "name": "speech (man laughing / talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 6.85
+    },
+    {
+     "start": 8.0,
+     "end": 10.19
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two speech events (confidence 0.52 and 0.64) are confirmed by the caption, which describes a man laughing, and the caption reports speech present. The video shows one person entering a bus who is not speaking on screen, and the caption reports no voice-over, so the speaker is off-screen."
+  },
+  {
+   "name": "turkey / fowl gobble",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.45,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "turkey gobbling",
+   "reason": "Three overlapping labels cover one brief 0.5 s event, but PANNs scores it 0.0 on all three, so only BEATs hears it (0.70 to 0.76). The caption does not mention it and no animal is visible, so it is too weak to believe."
+  }
+ ],
+ "notes": "The vehicle sound is merged across Vehicle and Car events, and its low confidence is offset by the visible bus. The speech is the only likely off-screen sound. The caption's mention of a car is treated as supporting the vehicle sound, not as a separate sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2839,
+  "output_tokens": 1451
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGMX32oDZgpRXH81"
+}

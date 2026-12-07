@@ -1,0 +1,109 @@
+{
+ "clip_id": "RPscbFkdUto_000520",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RPscbFkdUto_000520.events.json",
+  "video": "RPscbFkdUto_000520.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Rain is tagged in two segments with low confidence (0.24-0.36) from both taggers. No rain is described on screen; the only visible water source is a waterfall, so the sound may be off-screen or a misread waterfall sound. Evidence is too thin to decide."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Both taggers hear thunder at moderate confidence (0.42-0.45), but no storm or sky is shown. Waterfall roar is a plausible confound, so the source cannot be confirmed as off-screen."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two brief events at very low confidence (0.07-0.09) with weak agreement between taggers. No ocean is visible, and the clip shows a forest waterfall rather than a sea."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single very brief event at confidence 0.07, heard only by PANNs. It is too weak to believe it is present."
+  }
+ ],
+ "notes": "The waterfall is visible and may produce water sound, but no water-flow tag appears in the audio events, so it is not listed as a separate sound. The video has an edited overlay, which could mean added sound effects, but nothing in the evidence establishes that. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2702,
+  "output_tokens": 1881
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMwHxfghJrxY35qC"
+}

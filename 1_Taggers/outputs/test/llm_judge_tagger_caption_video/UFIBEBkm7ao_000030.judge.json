@@ -1,0 +1,77 @@
+{
+ "clip_id": "UFIBEBkm7ao_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UFIBEBkm7ao_000030.events.json",
+  "video": "UFIBEBkm7ao_000030.video_tags.json",
+  "caption": "UFIBEBkm7ao_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "motorcycle engine while accelerating and turning",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Vehicle and Car labels from both taggers over 0-6.7 s, with a weaker revving label and a shorter race-car label inside that span. The caption also reports an engine sound, though it calls it a motorboat. The video shows a motorcycle accelerating, so the engine sound has a visible source."
+  },
+  {
+   "name": "late vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event at the end of the clip with conflicting taggers: BEATS scores it 0.55-0.62 while PANNs scores it 0.0-0.03. The caption does not mention it, so the evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Only the caption mentions water splashing against a boat, and no audio event supports it. The video shows a motorcycle on a road with no water visible, so the sound may not be present and is not removed."
+  }
+ ],
+ "notes": "The caption describes a motorboat, but the video shows a motorcycle on a winding road. The caption's engine sound is therefore merged with the tagged vehicle engine, and the motorboat wording is treated as an error. The caption's water-splashing sound has no audio event and is kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2721,
+  "output_tokens": 1708
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxbT5dS6FuEa58R4t"
+}

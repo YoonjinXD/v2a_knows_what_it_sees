@@ -1,0 +1,53 @@
+{
+ "clip_id": "j5_x1BgTo1Y_000437",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "j5_x1BgTo1Y_000437.events.json",
+  "video": "j5_x1BgTo1Y_000437.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person eating food from skewers indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Three merged tagger clusters of chewing, biting and crunch sounds, each heard by both taggers, align with the visible person eating from skewers for the whole clip. Confidences are low, but the pattern is consistent and the source is visible."
+  }
+ ],
+ "notes": "Hierarchy duplicates (Biting, Chewing, Crunch) were merged into one eating sound. Low individual confidences were weighed against consistent detection by both taggers and a visible matching source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2447,
+  "output_tokens": 546
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeJNDNfs3EQRPQ6"
+}

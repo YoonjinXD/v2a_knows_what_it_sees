@@ -1,0 +1,67 @@
+{
+ "clip_id": "dgpEiV4huf4_000690",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dgpEiV4huf4_000690.events.json",
+  "video": "dgpEiV4huf4_000690.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0.0-5.1 s (confidence 0.49, both taggers agree) and more weakly at 7.7-8.65 s. No instrument or performer is visible, the bowling scene shows no musical source, and the video has an edited overlay, so the music is likely a score added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 4.15-5.45 s with low confidence (0.26; panns 0.17, beats 0.34). No one is shown speaking, so the detection is too weak to trust and is not removed."
+  }
+ ],
+ "notes": "The two music events are merged into one sound. The speech event overlaps the music and is weak, so it is kept rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2082,
+  "output_tokens": 792
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTdxWf5LnjmMogu1"
+}

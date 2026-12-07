@@ -1,0 +1,71 @@
+{
+ "clip_id": "f1Z-HuZ-_ZA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f1Z-HuZ-_ZA_000030.events.json",
+  "video": "f1Z-HuZ-_ZA_000030.video_tags.json",
+  "caption": "f1Z-HuZ-_ZA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Dog",
+    "Domestic animals, pets",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Growling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two small white dogs running and jumping on a carpeted floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events span the whole clip with moderate confidence from both taggers, and the caption describes dog barking. Two dogs are visibly playing, so the vocalizations have a visible source. The brief yip and growl events are low-confidence variants of the same dog sound and are merged into it."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 3.85-5.1 s by both taggers (about 0.5 confidence) and the caption reports a man speaking with no voice-over flag. The video shows no people (count 0, none speaking), so the speech has no visible source."
+  }
+ ],
+ "notes": "The dog sounds are a single merged event supported by taggers and caption. Low-confidence yip, growl and canid events were folded into the dog sound rather than listed separately. No music is reported by the caption or taggers.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3223,
+  "output_tokens": 1213
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9xeMpPrpznCHMJh"
+}

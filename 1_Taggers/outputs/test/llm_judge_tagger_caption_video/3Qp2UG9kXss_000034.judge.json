@@ -1,0 +1,93 @@
+{
+ "clip_id": "3Qp2UG9kXss_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3Qp2UG9kXss_000034.events.json",
+  "video": "3Qp2UG9kXss_000034.video_tags.json",
+  "caption": "3Qp2UG9kXss_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes a bird chirping, but the taggers hear only a weak Animal event (confidence 0.11; BEATs 0.07) at 1.9-2.55 s. No bird is visible; the only animal on screen is a cheetah, so the evidence is too thin to decide."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Both taggers hear wind at 8.3-10.0 s at low confidence (0.13-0.18), and the caption reports wind at the start of the clip, which conflicts with the timing. The video shows a vehicle window but no clearly visible outdoor wind source."
+  },
+  {
+   "name": "rural outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 4.8-5.45 s with low confidence (0.11; PANNs 0.13, BEATs 0.08) and no caption support."
+  },
+  {
+   "name": "metal clanging",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "metal clanging",
+   "reason": "The caption describes a metal object clanging, but no audio event supports it and no timing is given. Nothing visible clearly produces a clang."
+  }
+ ],
+ "notes": "Only weak tagger events and caption descriptions are present, with no strong sound events. Nothing is removed. The caption's sound order (wind, then bird, then clang) does not match the tagger timings.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2626,
+  "output_tokens": 1703
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyWGFkhxvuZ7itHsB"
+}

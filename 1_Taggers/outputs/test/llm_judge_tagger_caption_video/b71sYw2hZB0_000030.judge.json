@@ -1,0 +1,74 @@
+{
+ "clip_id": "b71sYw2hZB0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b71sYw2hZB0_000030.events.json",
+  "video": "b71sYw2hZB0_000030.video_tags.json",
+  "caption": "b71sYw2hZB0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet melody",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Wind instrument, woodwind instrument",
+    "Shofar",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 4.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "boy playing a trumpet outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Taggers hear brass/trumpet sound across the clip, with Shofar and woodwind labels as likely confusions of the same instrument; the caption describes a solo trumpet melody, and the video shows a trumpet being played. The weak Music events are the same melody, so they are merged here."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fan noise",
+   "reason": "Only the caption describes a low continuous fan sound, with no tagger event and no fan visible in the video description, so it cannot be timed or confirmed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions a bird chirp, with no tagger event and no bird in the video description; it may not be present."
+  }
+ ],
+ "notes": "All brass-related tagger events (Trumpet, Shofar, Wind instrument, Brass instrument) are treated as one trumpet sound, since the video shows a trumpet being played and the caption describes a solo trumpet. No speech is present and the music is not a background score, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3464,
+  "output_tokens": 1342
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJLcHqDK4ZG6XJbT"
+}

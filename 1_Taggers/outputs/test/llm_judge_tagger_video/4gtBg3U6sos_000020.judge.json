@@ -1,0 +1,104 @@
+{
+ "clip_id": "4gtBg3U6sos_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4gtBg3U6sos_000020.events.json",
+  "video": "4gtBg3U6sos_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans nearly the whole clip (confidence 0.55) while no musical instrument or performer is visible, and the video has an edited overlay, which suggests a score added in editing."
+  },
+  {
+   "name": "string instrument (violin/cello)",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "A brief 0.6-second event with very low confidence (0.06 to 0.09) and weak scores from both taggers, with no instrument visible; too weak to believe."
+  },
+  {
+   "name": "organ",
+   "audioset_labels": [
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "organ",
+   "reason": "Single label with low confidence (0.10) and weak scores from both taggers, and no organ or keyboard is visible."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "horse running through a field (visible only in the 0-1 s window per the video description)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Horse neighing is detected with moderate confidence (0.53), and a horse is in the scene, but the video describes the horse's visible action only at 0-1 s, so it is unclear whether the source is on screen during 7-9.3 s."
+  }
+ ],
+ "notes": "Horse whinny and background music are the main sounds. The music is likely added in editing. The string and organ detections are weak and treated as false detections. The horse verdict is uncertain because the visible-source timing does not cover the neigh window.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2449,
+  "output_tokens": 1272
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKRvxrZVp7bjg4jf"
+}

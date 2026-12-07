@@ -1,0 +1,87 @@
+{
+ "clip_id": "m4Dj_vTsAt0_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m4Dj_vTsAt0_000022.events.json",
+  "video": "m4Dj_vTsAt0_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "turntable and DJ mixer being operated by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is heard across the whole clip (confidence 0.6, both taggers moderate), and a DJ operating a turntable and mixer is visible, so the recorded music has a visible source."
+  },
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Cymbal",
+    "Hi-hat",
+    "Drum roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "A brief 1.6 s cluster of drum labels with low confidence (about 0.07 to 0.23); BEATs scores are very weak (0.01 to 0.07) and no drum kit is visible, so the drum detection is probably spurious."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A single low-confidence event (0.09) that both taggers score weakly (PANNs 0.12, BEATs 0.06), with no clear matching instrument shown."
+  }
+ ],
+ "notes": "The music is attributed to a visible turntable and mixer, so it is kept. The percussion-like labels are weak and inconsistent between the two taggers and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2653,
+  "output_tokens": 1444
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gx6uPCiRbLtBPqrd"
+}

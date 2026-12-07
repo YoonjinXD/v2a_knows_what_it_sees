@@ -1,0 +1,66 @@
+{
+ "clip_id": "LSdLFRi_h-g_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LSdLFRi_h-g_000090.events.json",
+  "video": "LSdLFRi_h-g_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man standing in the jungle, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events agree across both taggers (about 0.45-0.5 confidence), and the video shows one man who is speaking on screen, so the source is visible."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "One brief event at 6.4-7.7 s with very low confidence (0.11), weakly heard by both taggers, and no water or sea is visible in the jungle scene."
+  }
+ ],
+ "notes": "The speech events are merged into one sound. The ocean and surf labels are hierarchy duplicates of one brief, weak event, judged a false detection. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2129,
+  "output_tokens": 668
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hhW5mhJhsr6Fhbo1"
+}

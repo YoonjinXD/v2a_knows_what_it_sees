@@ -1,0 +1,51 @@
+{
+ "clip_id": "Yb4A_pPqgfM_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Yb4A_pPqgfM_000019.events.json",
+  "video": "Yb4A_pPqgfM_000019.video_tags.json",
+  "caption": "Yb4A_pPqgfM_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pigeon cooing",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Coo",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 8.3
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "white pigeon held by a person in the tiled room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Taggers hear bird and pigeon/coo sounds over 4.15-8.3 s and 9.3-10.0 s, and the caption describes cooing; the video shows a pigeon being held, so the source is visible. Tagger confidences are modest, but the sound is consistent across sources and the visible pigeon supports it."
+  }
+ ],
+ "notes": "Low-confidence bird/coo events merged into one pigeon sound. Gap at 8.3-9.3 s has no events. The caption's low rumbling and gurgling sounds have no matching audio events and are not treated as separate sounds, since they are not clearly supported by the taggers. No speech or music reported by caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2900,
+  "output_tokens": 386
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaxKdhDNCwr451hr"
+}

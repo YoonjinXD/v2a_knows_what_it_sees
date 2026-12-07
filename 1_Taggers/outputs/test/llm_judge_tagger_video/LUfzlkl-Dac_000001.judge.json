@@ -1,0 +1,71 @@
+{
+ "clip_id": "LUfzlkl-Dac_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LUfzlkl-Dac_000001.events.json",
+  "video": "LUfzlkl-Dac_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.85
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    },
+    {
+     "start": 7.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "baby shown close-up, crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The video shows a baby on screen for the whole clip, and the baby is described as crying, matching the cry events. The wail/moan events overlap these cries and are treated as the same sound."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A single brief event with low confidence (0.15) from both taggers, and no cough source is visible. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The baby crying events from both taggers are consistent with the visible baby, so they are kept. The weak cough event is judged a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2454,
+  "output_tokens": 855
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrfu1X3e366EWrH4"
+}

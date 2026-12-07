@@ -1,0 +1,115 @@
+{
+ "clip_id": "eOrV9yNuT3o_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOrV9yNuT3o_000030.events.json",
+  "video": "eOrV9yNuT3o_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0-2.15s with moderate confidence (BEATs 0.71, PANNs 0.15), and a weak repeat at 6.1-7.05s. No instrument or performer is visible, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two speech events are tagged by both models at moderate confidence (0.31 and 0.27). The video reports one person climbing a ladder with no speaking on screen, so this is likely narration or voice-over."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird",
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird is tagged at 7.05-8.65s with equal scores from both models (0.21), and a very weak squawk overlaps at 7.35-7.7s. No bird is visible in a dark, possibly underwater scene, so the evidence conflicts."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neigh",
+   "reason": "Horse and neigh labels appear only in the last ~1 second, with low and inconsistent confidence (PANNs 0.39 vs BEATs 0.12 for neigh). No horse or animal is visible, so the detection is too thin to decide."
+  }
+ ],
+ "notes": "The video shows water flowing and splashing, but no water-related sound event was tagged, so nothing was listed for it. Speech and music are removed because nothing on screen produces them.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2427,
+  "output_tokens": 1713
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1r6pETumHubzNQm"
+}

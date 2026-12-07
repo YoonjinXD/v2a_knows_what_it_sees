@@ -1,0 +1,71 @@
+{
+ "clip_id": "JRIKh0r_We8_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JRIKh0r_We8_000098.events.json",
+  "video": "JRIKh0r_We8_000098.video_tags.json",
+  "caption": "JRIKh0r_We8_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drum playing (percussion music)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Drum",
+    "Percussion",
+    "Drum",
+    "Drum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums in front of a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Tagger events for drum, percussion and music span the whole clip, and the caption describes instrumental percussion music that is not a background score. The video shows a man playing conga drums, so the source is visible."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "Two weak wood block events (confidence 0.28 and 0.23) that the caption does not mention. The percussion on screen could plausibly produce this, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is absent and the music is not a background score. The sounds are percussion from the visible conga player, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2871,
+  "output_tokens": 1354
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLKkEem4kUqmbeRz"
+}

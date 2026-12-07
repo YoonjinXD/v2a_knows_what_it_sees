@@ -1,0 +1,118 @@
+{
+ "clip_id": "QMrxyrv_KXc_000226",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QMrxyrv_KXc_000226.events.json",
+  "video": "QMrxyrv_KXc_000226.video_tags.json",
+  "caption": "QMrxyrv_KXc_000226.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 0.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only BEATs hears this brief event (0.58 vs PANNs 0.01), the caption reports no music, and no instrument or performer is visible."
+  },
+  {
+   "name": "microphone wind noise",
+   "audioset_labels": [
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "A very brief, low-confidence event (0.07) that PANNs and BEATs both score weakly, and the caption does not mention it."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Both taggers give a low score (about 0.13) and the caption describes a thunderstorm, but no storm is visible. The volcanic eruption on screen could account for a booming sound, so the evidence conflicts."
+  },
+  {
+   "name": "motor vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption describes a motor vehicle on a road and PANNs gives a moderate score (0.23), but no vehicle is visible; the frames show only a volcano, trees and mountains."
+  },
+  {
+   "name": "eruption explosion",
+   "audioset_labels": [
+    "Eruption"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "volcano erupting with lava and ash",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption describes an explosion and the video shows a volcano erupting for the whole clip, so the visible source matches the sound, though both tagger scores are low."
+  }
+ ],
+ "notes": "The clip shows a volcanic eruption under a moon, and most tagger events are weak. Only the vehicle sound is judged off-screen and removed. Thunder is left uncertain because the caption's thunderstorm conflicts with the volcano visual.",
+ "remove": [
+  "motor vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2611,
+  "output_tokens": 1753
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxh9rhwryWUKwuFG9"
+}

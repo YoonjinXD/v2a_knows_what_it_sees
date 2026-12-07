@@ -1,0 +1,46 @@
+{
+ "clip_id": "E0AacWfbeRE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E0AacWfbeRE_000030.events.json",
+  "video": "E0AacWfbeRE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croak",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "frog croaking",
+   "reason": "Both taggers hear a croak-like frog sound at 5.1-6.7 s with moderate confidence (0.54 and 0.59, both models agree). The video shows only a gray cat swatting at a tablet on books, with no frog or amphibian visible, so the source is not on screen."
+  }
+ ],
+ "notes": "The two tagger labels are hierarchy duplicates over the same span and are merged into one sound. The cat's swatting is a visible action, but no tagger event matches a swatting sound, so it is not listed. The tagger confidence is moderate rather than weak, so the off-screen verdict is not downgraded to false_detection.",
+ "remove": [
+  "frog croaking"
+ ],
+ "usage": {
+  "input_tokens": 2006,
+  "output_tokens": 691
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hRsx8Y9VyQ6zmDDt"
+}

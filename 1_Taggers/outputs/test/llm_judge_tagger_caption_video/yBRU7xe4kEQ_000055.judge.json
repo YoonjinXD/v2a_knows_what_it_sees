@@ -1,0 +1,57 @@
+{
+ "clip_id": "yBRU7xe4kEQ_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yBRU7xe4kEQ_000055.events.json",
+  "video": "yBRU7xe4kEQ_000055.video_tags.json",
+  "caption": "yBRU7xe4kEQ_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "salsa music",
+   "audioset_labels": [
+    "Music",
+    "Music of Latin America",
+    "Salsa music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing keyboard (only the keyboard is visible; bongos and timbales are not shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "salsa music",
+   "reason": "All three tagger labels cover the same music over the whole clip, and the caption describes it as a salsa track with no background score. A keyboard is visibly played, but the percussion the caption describes is not shown, so the source is not clearly on screen."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "man singing into a microphone",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption mentions a man singing and the video shows a singing man, but no tagger event supports it and the caption gives no timing. The visible singer makes it likely on screen, but the evidence is thin, so it is kept."
+  }
+ ],
+ "notes": "Only one music sound was tagged, and the caption and video agree a performer is visible. No speech or voice-over is reported. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2519,
+  "output_tokens": 1136
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz3WozyY5AJfMJSxM"
+}

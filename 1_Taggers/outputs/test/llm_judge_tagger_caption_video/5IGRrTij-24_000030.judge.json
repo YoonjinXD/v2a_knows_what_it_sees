@@ -1,0 +1,106 @@
+{
+ "clip_id": "5IGRrTij-24_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5IGRrTij-24_000030.events.json",
+  "video": "5IGRrTij-24_000030.video_tags.json",
+  "caption": "5IGRrTij-24_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the whole clip with confidence 0.55 from both taggers, and the caption reports a man speaking with no voice-over flag. The video shows one person playing a clarinet who is not speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "clarinet being played (visible, but the caption describes harmonica and guitar)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is supported by both taggers (0.48) and the caption, but the caption names harmonica and guitar while the video shows a clarinet. The instrument mismatch leaves the source unclear, so it is kept."
+  },
+  {
+   "name": "clarinet",
+   "audioset_labels": [
+    "Clarinet",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "man playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The clarinet tagger event (6.4-7.9, BEATs 0.6 but PANNs 0.08) overlaps a weaker instrument event (6.7-8.0). The video shows a clarinet being played, so the sound is attributed to a visible source. The caption does not mention it."
+  },
+  {
+   "name": "musical instrument (brief events)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Two brief events with confidences of 0.15 and 0.11, weakly scored by both taggers and not mentioned by the caption. The evidence is too thin to believe these sounds are present."
+  }
+ ],
+ "notes": "Speech is removed as a voice-over-like sound with no visible speaker. Music is kept as uncertain because the caption's instrument description conflicts with the visible clarinet. The clarinet and the brief instrument events are handled separately.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2812,
+  "output_tokens": 1895
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy4yXWTMR4tzp2epT"
+}

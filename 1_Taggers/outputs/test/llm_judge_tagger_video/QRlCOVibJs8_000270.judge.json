@@ -1,0 +1,65 @@
+{
+ "clip_id": "QRlCOVibJs8_000270",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QRlCOVibJs8_000270.events.json",
+  "video": "QRlCOVibJs8_000270.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bicycle sound",
+   "audioset_labels": [
+    "Bicycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Brief event at 0.15-0.35s with confidence 0.3; PANNs scored it 0.01, so only BEATs heard it weakly. No bicycle is visible; only a skateboard and volleyball appear."
+  },
+  {
+   "name": "rattle",
+   "audioset_labels": [
+    "Rattle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.4
+    },
+    {
+     "start": 5.4,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rattling sound",
+   "reason": "Two low-confidence events (0.31 and 0.33) with PANNs scores of 0.01 and 0.02; only BEATs gives them moderate scores. The audio evidence is too weak to trust, and no rattling object is shown."
+  }
+ ],
+ "notes": "All tagger events have very low PANNs confidence, so both sounds are treated as likely false detections and nothing is removed. The visible pigeons and bathing basins could plausibly produce water or bird sounds, but the tagger did not report those, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2095,
+  "output_tokens": 724
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHUAwRWuTCrqKkwc"
+}

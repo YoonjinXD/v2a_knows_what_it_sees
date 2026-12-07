@@ -1,0 +1,97 @@
+{
+ "clip_id": "tBUVgCiHFds_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tBUVgCiHFds_000009.events.json",
+  "video": "tBUVgCiHFds_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle-like machine noise (first segment)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Single brief event with very low confidence (0.12); PANNs 0.21 and BEATs 0.04 disagree strongly. A visible vacuum cleaner is the only machine on screen, so the tag is probably a misread of its motor noise, but the audio evidence itself is too weak to believe."
+  },
+  {
+   "name": "vehicle-like machine noise (second segment)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Low-confidence event (0.09) with PANNs 0.17 and BEATs 0.02, so the taggers barely agree. No vehicle is visible, and the vacuum cleaner is the only machine on screen."
+  },
+  {
+   "name": "tools clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clattering",
+   "reason": "Very brief (0.2 s) event that only BEATs hears (0.54 against PANNs 0.01); confidence is 0.28. The evidence is inconsistent and too weak to accept."
+  },
+  {
+   "name": "blender-like machine noise",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blender motor",
+   "reason": "Short event with very low confidence (0.08), PANNs 0.13 and BEATs 0.02. No blender is shown, and the on-screen vacuum cleaner is a more plausible source of any motor-like sound."
+  }
+ ],
+ "notes": "All four tagger events are weak (confidence 0.08 to 0.28) and mostly single-model. The only visible sound source is a vacuum cleaner running throughout the clip, which may be the real sound behind the machine-type tags, but no sound is confidently established, so nothing is removed. The clip shows an edited overlay, which does not change these verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2161,
+  "output_tokens": 1329
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpC2sGYMxkXgsC72"
+}

@@ -1,0 +1,131 @@
+{
+ "clip_id": "XRXys1vQzvI_000069",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XRXys1vQzvI_000069.events.json",
+  "video": "XRXys1vQzvI_000069.video_tags.json",
+  "caption": "XRXys1vQzvI_000069.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument / French horn",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "The caption describes a brass solo and the taggers hear brass from 4.15-10.02 s, but the video shows only recorders, a piano and music stands, so no brass player is visible. The 0-0.3 s brass event is supported by BEATs alone (PANNs 0.04), so the evidence conflicts."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two musicians performing on stage; piano visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The caption reports instrumental music that is not a background score, and the taggers agree on music from 4.15-10.02 s. A piano and two performing musicians are visible on stage, so the music has a visible source."
+  },
+  {
+   "name": "foghorn",
+   "audioset_labels": [
+    "Foghorn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "foghorn",
+   "reason": "A single brief event with confidence 0.15, PANNs 0.23 and BEATs 0.07, and the caption does not mention it. The evidence is too weak and inconsistent to believe it is there."
+  },
+  {
+   "name": "clarinet / classical music",
+   "audioset_labels": [
+    "Clarinet",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "A brief event with confidence 0.08 that only PANNs weakly supports (0.13 and 0.11), and the caption does not mention a clarinet."
+  },
+  {
+   "name": "trombone",
+   "audioset_labels": [
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "A low-confidence event (0.11, both taggers around 0.11-0.12) that the caption does not mention. It is likely part of the brass texture and too weak to count as a separate sound."
+  }
+ ],
+ "notes": "The early 0-0.3 s brass/music events and the caption's loud opening sound may be the same event. The caption's piano accompaniment is consistent with the visible piano, but brass is not visible, so the brass sound is left uncertain and not removed. No speech or voice-over is reported, and the clip is not a static image or slideshow.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3129,
+  "output_tokens": 2251
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxraKHrGSQKsZcpXb"
+}

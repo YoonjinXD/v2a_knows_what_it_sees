@@ -1,0 +1,44 @@
+{
+ "clip_id": "QXnJ2manIdI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QXnJ2manIdI_000030.events.json",
+  "video": "QXnJ2manIdI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "seven people in a room having a discussion, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "people talking",
+   "reason": "The Speech event spans the whole clip with 0.68 confidence from both taggers, and the video shows seven people engaged in conversation with speaking on screen. The brief female speech events are low-confidence duplicates within the same speech sound."
+  }
+ ],
+ "notes": "The small room and female speech events at 4.8-5.1s, 0.95-1.3s and 9.3-9.6s are weak, brief detections (confidence around 0.1) and are folded into the speech sound rather than listed separately. Nothing in the video suggests off-screen speech, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2158,
+  "output_tokens": 311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iV8AqXFMdMSYKmuC"
+}

@@ -1,0 +1,99 @@
+{
+ "clip_id": "p4UUXfNGu_Y_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p4UUXfNGu_Y_000020.events.json",
+  "video": "p4UUXfNGu_Y_000020.video_tags.json",
+  "caption": "p4UUXfNGu_Y_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at moderate confidence (0.64 and 0.58) across both spans, and the caption reports a man speaking in a foreign language, not a voice-over. The video shows no people and no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "car engine being tested by a mechanic",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events cover the clip, and the caption describes an idling engine at the start. The video shows a car under test with a car engine among the visible objects, so the engine is on screen. Individual event confidences are low, but the caption and video support it."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two brief events at confidence 0.09 and 0.08 with weak agreement between the taggers. The caption does not mention it, so it is too weak to believe."
+  }
+ ],
+ "notes": "The video describes multimeter beeping at 0-3 s, but no audio event or caption supports beeping, so it was not listed. Speech is judged off-screen because no people are visible.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2843,
+  "output_tokens": 1485
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzmfqp9K1S6G4e68P"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "2g5hx_rynAI_000035",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2g5hx_rynAI_000035.events.json",
+  "video": "2g5hx_rynAI_000035.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar / brass wind playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Wind instrument, woodwind instrument",
+    "Shofar",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "shofar being blown by people in the group",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shofar blowing",
+   "reason": "The video shows people holding and blowing shofars, and the brass and wind tags overlap with that visible source. The tags are inconsistent in label but match the visible instrument, so the sound is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 2.4
+    },
+    {
+     "start": 3.2,
+     "end": 5.7
+    },
+    {
+     "start": 7.65,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged mostly by BEATs with near-zero PANNs confidence, so it may just be the shofar sound mislabelled. It could also be background music, but no other musical source is visible beyond the shofars, so the evidence is unclear and the sound is kept."
+  }
+ ],
+ "notes": "The visible shofar players likely produce most or all of the tagged brass and wind sounds. The music tags are weak and split across BEATs and PANNs, so they are left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2823,
+  "output_tokens": 1342
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsQypENhV9d2LiSz"
+}

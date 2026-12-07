@@ -1,0 +1,74 @@
+{
+ "clip_id": "XIYDWaFKK0g_000032",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XIYDWaFKK0g_000032.events.json",
+  "video": "XIYDWaFKK0g_000032.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports no one speaking or singing on screen; the only visible person is operating a woodworking machine. The first speech event is fairly confident (0.56, both taggers above 0.4), so the voice is likely off-screen narration. The second event (0.26, PANNs 0.11) is weaker and is merged into the same sound."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Insect",
+    "Cricket",
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Several overlapping insect and cricket labels all have very low confidence (0.06 to 0.15), and the two taggers disagree on most of them. No insects are visible in the scene, so the evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The visible woodworking machine would plausibly make a motor or cutting sound, but no audio event covers that, so nothing is listed for it. The speech verdict is off_screen because the video reports no speaking person on screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2470,
+  "output_tokens": 1061
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iZqXkW27izxgtTjH"
+}

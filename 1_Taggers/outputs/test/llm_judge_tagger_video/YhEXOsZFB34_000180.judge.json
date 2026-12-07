@@ -1,0 +1,43 @@
+{
+ "clip_id": "YhEXOsZFB34_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YhEXOsZFB34_000180.events.json",
+  "video": "YhEXOsZFB34_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rubbing",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.85,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "A single brief event of 0.5 s with low confidence (0.31). PANNs gives it 0.0 and only BEATs hears it (0.62), so the audio evidence is too weak to believe the sound is there. The video shows only walking and footsteps, which does not match a rub."
+  }
+ ],
+ "notes": "Only one tagger event, so the sound is treated as a likely false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1940,
+  "output_tokens": 365
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i7oCGz9CiSRBcysh"
+}

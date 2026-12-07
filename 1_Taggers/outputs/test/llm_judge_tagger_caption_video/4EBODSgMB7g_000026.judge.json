@@ -1,0 +1,103 @@
+{
+ "clip_id": "4EBODSgMB7g_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4EBODSgMB7g_000026.events.json",
+  "video": "4EBODSgMB7g_000026.video_tags.json",
+  "caption": "4EBODSgMB7g_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected by both taggers (confidence 0.61) and the caption confirms speech without voice-over. The video reports no one speaking on screen, but eight people are in view, so the speaker may be visible; not removed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Two overlapping weak events (Bird 0.23, Pigeon 0.16) with low confidence in both models. The caption does not mention birds and the video shows none."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "One brief event heard only by BEATs (0.63) while PANNs scores it at 0.03. The scene is volleyball, not basketball, and the caption does not mention a bounce."
+  },
+  {
+   "name": "motor vehicle engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption describes a low rumbling motor vehicle on a road, but no audio event supports it and the video shows an outdoor court with no road or vehicle visible."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "The caption describes a high-pitched metallic bicycle sound, but no audio event supports it and no bicycle is visible in the video."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound. Bird and basketball events are weak detections, and the caption-only vehicle and bicycle sounds have no timing and no visible source, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2663,
+  "output_tokens": 1765
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxms8jExDH8882GJP"
+}

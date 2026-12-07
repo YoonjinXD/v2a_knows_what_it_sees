@@ -1,0 +1,92 @@
+{
+ "clip_id": "KS_5Qiec4AI_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KS_5Qiec4AI_000009.events.json",
+  "video": "KS_5Qiec4AI_000009.video_tags.json",
+  "caption": "KS_5Qiec4AI_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "yellow and white parakeet inside a cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Several bird events from both taggers, though weak (mean conf about 0.12 to 0.27). The caption describes a bird chirping and the video shows a parakeet in the cage, so the source is visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Squeak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief, low-confidence events (conf 0.08 to 0.14) with weak agreement between taggers. The caption does not mention them and they may just be the parakeet's calls."
+  },
+  {
+   "name": "child speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption's free description mentions a child speaking, but its yes/no speech answer is false and no speech event was tagged. No people are on screen, so the conflict cannot be resolved."
+  },
+  {
+   "name": "wing flapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird wings flapping",
+   "reason": "The caption mentions a bird flapping its wings, but no audio event supports it and the video only shows the parakeet looking around in the cage."
+  }
+ ],
+ "notes": "The bird sounds are on screen. The caption's child speech conflicts with its own speech answer and with the video (no people visible), so it is left uncertain and not removed. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2926,
+  "output_tokens": 1477
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8Ax6rmopHbMsMPp"
+}

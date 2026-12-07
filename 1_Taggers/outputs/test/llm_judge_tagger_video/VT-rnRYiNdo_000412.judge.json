@@ -1,0 +1,86 @@
+{
+ "clip_id": "VT-rnRYiNdo_000412",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VT-rnRYiNdo_000412.events.json",
+  "video": "VT-rnRYiNdo_000412.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "race car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "race car accelerating on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle, revving and Car events cover 0-2.9s and a further Vehicle event runs 3.85-7.35s, while the video shows race cars accelerating on the track for 0-5s. The engine sound has a visible source, though the revving tagger confidence is low (0.11)."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Both boat labels are very weak (confidence 0.07 and 0.08, with BEATs at 0.01 to 0.03) and brief, and no boat or water is visible in the video."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "A single brief event at 8.65-9.3s with low confidence (0.15) from both taggers. Nothing in the described frames produces an explosion, but the evidence is too thin to call it off-screen."
+  }
+ ],
+ "notes": "The boat events are the weakest and look like a false detection. The vehicle events are merged into one engine sound with two spans, since the race car is visible. The cheering crowd in the video produces no audio events, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2455,
+  "output_tokens": 1511
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ivvEh8EAufHKiKzB"
+}

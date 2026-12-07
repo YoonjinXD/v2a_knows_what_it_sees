@@ -1,0 +1,66 @@
+{
+ "clip_id": "FAm2fNxtHOw_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FAm2fNxtHOw_000000.events.json",
+  "video": "FAm2fNxtHOw_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.75
+    }
+   ],
+   "visible_source": "leopard perched in a tree",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Four overlapping animal labels from both taggers over 0.0-2.75 s, with moderate confidence (0.44 for Roar). The leopard is the visible source and a big cat growl or roar is plausible, so the sound is kept. The static image makes the timing of any call uncertain."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music heard by both taggers from 5.3 s to the end (confidence 0.63, BEATs 0.77). No instrument or performer is visible, the scene is a static image of a leopard, and the image has an edited overlay, so the music was likely added in editing."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so sounds whose source is not depicted are treated as off-screen. The leopard is the only visible animal and no people or instruments appear on screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 891
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGhiyfpaus4iAenE"
+}

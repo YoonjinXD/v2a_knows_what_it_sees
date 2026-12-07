@@ -1,0 +1,133 @@
+{
+ "clip_id": "DSGMDArb1QI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DSGMDArb1QI_000030.events.json",
+  "video": "DSGMDArb1QI_000030.video_tags.json",
+  "caption": "DSGMDArb1QI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "speedboat racing across the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption describes a motorboat engine from the start, and a speedboat is visible for the whole clip. The Vehicle tagger event is moderate (0.35), and the Car and Race car events overlap it, so they are merged into this sound."
+  },
+  {
+   "name": "boat engine and water",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "speedboat on the lake",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat motor",
+   "reason": "A boat or water vehicle is heard at 8.65-10.01 s with confidence 0.27, and the speedboat is visible on the lake throughout."
+  },
+  {
+   "name": "water splashing and gurgling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water surface of the lake",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water splashing and gurgling, but no audio event supports it and it has no timing, so it is kept as uncertain."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "Aircraft labels appear at 1.3-2.55 s with a moderate BEATs score (0.27) but a weak PANNs score (0.14), and the caption does not mention aircraft. No aircraft is visible, so the evidence conflicts."
+  },
+  {
+   "name": "train or rail vehicle",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Rail labels are brief and low (confidence about 0.1) with weak agreement between the two taggers, and the caption and video show no train."
+  },
+  {
+   "name": "ocean sound",
+   "audioset_labels": [
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "A single very brief event at 9.3-9.6 s with confidence 0.07 and a weak BEATs score (0.03). The caption does not mention ocean sounds."
+  }
+ ],
+ "notes": "The clip is a speedboat on a lake. The main engine and boat sounds are on screen and are not removed. The aircraft and train detections are weak and unsupported by the video, so they are not removed either. No sound was judged off_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3002,
+  "output_tokens": 2143
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeyEP2hfZzeWnm2P"
+}

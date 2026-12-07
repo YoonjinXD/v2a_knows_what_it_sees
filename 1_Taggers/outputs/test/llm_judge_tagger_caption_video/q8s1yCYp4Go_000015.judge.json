@@ -1,0 +1,85 @@
+{
+ "clip_id": "q8s1yCYp4Go_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q8s1yCYp4Go_000015.events.json",
+  "video": "q8s1yCYp4Go_000015.video_tags.json",
+  "caption": "q8s1yCYp4Go_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brief cymbal/music blip",
+   "audioset_labels": [
+    "Cymbal",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Two overlapping low-confidence events (0.3 and 0.29) lasting about a quarter second; PANNs gives 0.0 for both, so only BEATs hears them. The caption does not mention cymbals or music and no instrument is visible."
+  },
+  {
+   "name": "tool or welding-related clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "welding torch welding metal",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "metal clanking",
+   "reason": "BEATs hears tools at 0.62 but PANNs gives only 0.1, and the caption does not mention it. A welding torch is visible and could make this sound, but the evidence is conflicting, so it is kept."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The caption describes a vacuum cleaner, but no audio event supports it and no vacuum is visible. It may be a caption error, so it is never removed."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fan noise",
+   "reason": "The caption mentions a mechanical fan, but no audio event or visible fan supports it. It has no timing and may not be present, so it is never removed."
+  }
+ ],
+ "notes": "The only tagger events are weak and brief, and the caption's vacuum and fan sounds have no tagger support. The visible welding scene may explain the single tools event, but the evidence conflicts, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2490,
+  "output_tokens": 1302
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4zkEjsXVXc96Y5S"
+}

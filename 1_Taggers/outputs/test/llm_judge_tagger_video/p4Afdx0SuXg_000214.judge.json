@@ -1,0 +1,101 @@
+{
+ "clip_id": "p4Afdx0SuXg_000214",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p4Afdx0SuXg_000214.events.json",
+  "video": "p4Afdx0SuXg_000214.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man outdoors who is speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.6 and 0.5, both taggers agree) match a single on-screen person whom the video description marks as speaking."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Single brief event with very low confidence (0.11, both taggers weak) and no animal visible in the frames."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Brief event with very low confidence (0.10, both taggers weak) and no bird or animal depicted."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low confidence (0.08, both taggers weak) and overlaps the weak bird event; the scene shows trees but the evidence is too thin to believe it."
+  }
+ ],
+ "notes": "The speech events are one sound with two spans, and the speaker is visible. The three low-confidence non-speech events are likely false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 1157
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkUM7tw9yw1PXz76"
+}

@@ -1,0 +1,104 @@
+{
+ "clip_id": "7SdJsHDzHqk_000190",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7SdJsHDzHqk_000190.events.json",
+  "video": "7SdJsHDzHqk_000190.video_tags.json",
+  "caption": "7SdJsHDzHqk_000190.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (South Asian folk/classical style)",
+   "audioset_labels": [
+    "Music",
+    "Folk music",
+    "Middle Eastern music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "saxophone and drums are being played by visible musicians, but the heard instruments (tabla, sitar) do not match the visible ones",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly tagged (Music conf 0.61, beats 0.71) and the caption confirms it, but the visible performers play saxophone and drums while the audio sounds like South Asian tabla and sitar. The caption says it is not a background score, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "male singing (vocal)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "The caption describes a male singing and a sad male vocal, but no tagger event supports it and the video shows no singer (singing_on_screen is false, and the visible players are on saxophone and drums). It has no timing, so it is not removed."
+  },
+  {
+   "name": "tabla (percussion)",
+   "audioset_labels": [
+    "Tabla"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 1.85
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "Short tabla events are heard by BEATs only (PANNs conf 0.01 to 0.02), and no tabla is visible; the wooden percussion may be part of the music bed. Too weak to trust, so it is not removed."
+  },
+  {
+   "name": "sitar / Carnatic string instrument",
+   "audioset_labels": [
+    "Sitar",
+    "Carnatic music",
+    "Musical instrument",
+    "Folk music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "Sitar and Carnatic tags are low confidence (0.08 to 0.14) and inconsistent across the two taggers, and no sitar is visible. Likely part of the background music, not a separate sound."
+  }
+ ],
+ "notes": "The clip has a single main musical bed. Speech is absent per the caption, and no voice-over is reported. The visible saxophone and drums do not match the heard tabla and sitar, so the source of the music cannot be confirmed and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3166,
+  "output_tokens": 1880
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPbdy27QSSL7gUDj"
+}

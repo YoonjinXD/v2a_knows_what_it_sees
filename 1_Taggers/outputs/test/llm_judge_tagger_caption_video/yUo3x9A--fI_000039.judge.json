@@ -1,0 +1,126 @@
+{
+ "clip_id": "yUo3x9A--fI_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yUo3x9A--fI_000039.events.json",
+  "video": "yUo3x9A--fI_000039.video_tags.json",
+  "caption": "yUo3x9A--fI_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Two Snoring events with low mean confidence (0.14 and 0.32). The first is heard only by PANNs (0.28, BEATs 0.0) and the second is mostly PANNs (0.54, BEATs 0.11), so the taggers disagree. The caption does not mention snoring."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "car engine",
+   "reason": "A Vehicle event at 1.6-2.3 s (confidence 0.35, BEATs 0.6, PANNs 0.1) is supported by the caption's car engine description. The video is a static cartoon tissue box on a black background, so no vehicle is shown."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief Animal event (0.3 s, confidence 0.09) that both taggers score very low, with no support from the caption or video."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "A brief Sneeze event (0.3 s, confidence 0.08) with very low scores from both taggers and no support from the caption or video."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "The caption describes a loud door slam at the start, but no audio event supports it and it has no timing. The video shows no door."
+  },
+  {
+   "name": "helicopter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "helicopter",
+   "reason": "The caption describes a helicopter flying overhead, but no audio event supports it and it has no timing. It may overlap with the Vehicle event, and no aircraft is visible."
+  }
+ ],
+ "notes": "The static image has no visible sound sources. The caption's car engine and helicopter may partly overlap the Vehicle event, so the vehicle was kept as one sound. Caption-only sounds are uncertain and not removed.",
+ "remove": [
+  "car engine"
+ ],
+ "usage": {
+  "input_tokens": 2571,
+  "output_tokens": 2149
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgxTFRt4RghTdnZ2"
+}

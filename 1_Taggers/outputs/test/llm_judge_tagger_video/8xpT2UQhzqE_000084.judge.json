@@ -1,0 +1,77 @@
+{
+ "clip_id": "8xpT2UQhzqE_000084",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8xpT2UQhzqE_000084.events.json",
+  "video": "8xpT2UQhzqE_000084.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "No musical instrument or performer is visible, which would point to off-screen music, but the taggers are weak and conflicting: BEATs scores 0.05-0.09 while PANNs reaches 0.43 on the 5.1-10.02 s span. The evidence is too thin to decide, so it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 0.85
+    },
+    {
+     "start": 1.45,
+     "end": 6.15
+    },
+    {
+     "start": 8.0,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports no one speaking or singing on screen, which suggests off-screen speech. However, the 1.45-6.15 s event is moderately confident and detected by both taggers, while the shorter events are weaker and single-model. The conflict is unresolved, so it is not removed."
+  }
+ ],
+ "notes": "The tennis ball throws and bounces visible on screen (0-5 s) are not tagged by the audio models, so they are not listed. Speech and music are both ambiguous, and neither is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2263,
+  "output_tokens": 1235
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h24zdXzf14Qn8cB4"
+}

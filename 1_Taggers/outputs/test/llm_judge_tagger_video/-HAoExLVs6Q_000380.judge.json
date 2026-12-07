@@ -1,0 +1,66 @@
+{
+ "clip_id": "-HAoExLVs6Q_000380",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-HAoExLVs6Q_000380.events.json",
+  "video": "-HAoExLVs6Q_000380.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground",
+    "Train",
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a train travelling through the forested area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The video shows a train moving through the clip for its whole duration, and the rail and vehicle tags all describe that same visible source. The low-confidence vehicle and subway tags are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.2 s is heard only by BEATs (0.55), while PANNs scores it 0.0, so the audio evidence is too weak to believe. No instrument or performer is visible."
+  }
+ ],
+ "notes": "The train is the only clear sound source. The brief music event is likely a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2457,
+  "output_tokens": 823
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDySpFPLCNw9iiBg"
+}

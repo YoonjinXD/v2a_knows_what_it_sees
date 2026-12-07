@@ -1,0 +1,76 @@
+{
+ "clip_id": "mkayu6dgMQs_000190",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mkayu6dgMQs_000190.events.json",
+  "video": "mkayu6dgMQs_000190.video_tags.json",
+  "caption": "mkayu6dgMQs_000190.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "gong",
+   "reason": "The Gong tagger event spans 1.6-9.96 s with moderate confidence (panns 0.45, beats 0.77), and the caption names a gong as a main instrument. The video is a static movie poster with no instrument visible, so the gong is off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports orchestral background score music across the clip, though the Music tagger fires only briefly at 0.35-0.6 s with low confidence (panns 0.0, beats 0.51). No instrument or performer is visible in the static poster, so the score is off-screen."
+  },
+  {
+   "name": "low rumbling, screeching and bang sound effects",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rumbling screech and bang",
+   "reason": "The caption describes a low rumble, a high-pitched screech and a sharp bang, but no audio event supports them and they have no timing. They may be part of the score, so they are kept."
+  }
+ ],
+ "notes": "The static promotional poster has edited overlays and no visible sound sources. The gong and background score are removed as off-screen, and the caption-only effects are left as uncertain.",
+ "remove": [
+  "gong",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2411,
+  "output_tokens": 1446
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAhuW9banBMcpY9N"
+}

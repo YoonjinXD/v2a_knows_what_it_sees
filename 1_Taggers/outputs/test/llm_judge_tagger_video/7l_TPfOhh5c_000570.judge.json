@@ -1,0 +1,72 @@
+{
+ "clip_id": "7l_TPfOhh5c_000570",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7l_TPfOhh5c_000570.events.json",
+  "video": "7l_TPfOhh5c_000570.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two chickens inside the enclosure, moving and interacting",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chickens are visible in the enclosure for the whole clip, and the taggers agree on fowl and clucking/crowing sounds across 0 to 8.65 s. The low-confidence livestock labels overlap with this sound and are merged into it."
+  },
+  {
+   "name": "human speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows no people, and the description reports no one speaking on screen. The 8.3 to 9.98 s event has moderate confidence (0.55) from both taggers, so it is likely a voice-over or other off-screen speech. The earlier 2.25 to 3.2 s event is weak and may be a chicken vocalization misread as speech."
+  }
+ ],
+ "notes": "Chicken sounds are clearly on screen. Speech has no visible speaker and is treated as off-screen. The early speech event is weak, but it is merged with the later speech and removed along with it.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2545,
+  "output_tokens": 1171
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h2KNCHbe4ZFN3azh"
+}

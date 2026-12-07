@@ -1,0 +1,57 @@
+{
+ "clip_id": "4V_-nmgCdCk_000380",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4V_-nmgCdCk_000380.events.json",
+  "video": "4V_-nmgCdCk_000380.video_tags.json",
+  "caption": "4V_-nmgCdCk_000380.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping insect labels cover one brief 1.6 s event, but confidences are low (0.16-0.21) and BEATs scores it at only 0.01. The caption does not mention insects and the video shows no insect."
+  },
+  {
+   "name": "zipper and impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person moving the hamster cage may produce cage sounds, but the caption's zipper and impact sounds have no matching audio event",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper sound",
+   "reason": "The caption describes impacts, a zipper, surface contact and a tick, but no tagger event supports them and they have no timing. They are too thin to judge, so they are kept."
+  }
+ ],
+ "notes": "Speech and music are absent from both the taggers and the caption. The only tagged sound is a weak, single-model insect detection, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2547,
+  "output_tokens": 953
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxcgo55oC4QnpwUdN"
+}

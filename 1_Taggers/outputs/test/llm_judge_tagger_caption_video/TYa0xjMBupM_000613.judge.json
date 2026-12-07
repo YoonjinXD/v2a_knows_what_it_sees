@@ -1,0 +1,76 @@
+{
+ "clip_id": "TYa0xjMBupM_000613",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TYa0xjMBupM_000613.events.json",
+  "video": "TYa0xjMBupM_000613.video_tags.json",
+  "caption": "TYa0xjMBupM_000613.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "person speaking on screen in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech and whispering are detected by both taggers from 0.0 to 6.1 s, the caption confirms speech without voice-over, and the video shows a person's face with speaking on screen."
+  },
+  {
+   "name": "chewing or biting sound",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Biting, chewing and crunch are all low-confidence (0.16 to 0.39) and brief near the clip end, and the caption does not mention them, so the evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "impact and tick sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sharp impact sound",
+   "reason": "The caption describes a loud sharp impact and a high-pitched tick, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound and is visibly produced by the on-screen person. The late chewing-related events are weak and likely false detections. The caption's impact and tick descriptions are unconfirmed by the taggers and are kept as uncertain without removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2651,
+  "output_tokens": 1177
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxEs3QfmuZpEGw9e8"
+}

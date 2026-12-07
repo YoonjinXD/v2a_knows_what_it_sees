@@ -1,0 +1,93 @@
+{
+ "clip_id": "mFuekXaEKXo_000330",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mFuekXaEKXo_000330.events.json",
+  "video": "mFuekXaEKXo_000330.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across 0.0-7.8 s (confidence 0.57, both taggers agree), but the video is a static image of a man in a suit on a white background with an overlay and no instrument or performer visible, so the music is likely added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0.0-1.1 s and 7.7-9.6 s (confidence about 0.44, both taggers agree), but the video reports the man is not speaking on screen and the image is static, so the voice is off-screen narration or voice-over."
+  },
+  {
+   "name": "piano or keyboard",
+   "audioset_labels": [
+    "Musical instrument",
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 4.8,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Instrument labels are weak (confidence 0.13-0.28, with several events heard only weakly) and no instrument is visible on screen, so the evidence is too thin to confirm the sound."
+  }
+ ],
+ "notes": "Static image with an edited overlay (Apple and Siv-Art logos). Speech and background music are likely off-screen; the piano-family detections are weak and unsupported by the video.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2332,
+  "output_tokens": 1282
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hmxsQeSwoTjWpHrZ"
+}

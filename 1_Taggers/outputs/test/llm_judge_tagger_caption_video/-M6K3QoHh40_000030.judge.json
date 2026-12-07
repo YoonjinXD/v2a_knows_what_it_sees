@@ -1,0 +1,123 @@
+{
+ "clip_id": "-M6K3QoHh40_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-M6K3QoHh40_000030.events.json",
+  "video": "-M6K3QoHh40_000030.video_tags.json",
+  "caption": "-M6K3QoHh40_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (tagger confidence 0.68) and the caption confirms music with piano and bassline. The video shows dancers in a room with no visible instrument, speaker or performer producing it, so the music is off-screen."
+  },
+  {
+   "name": "male singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "male singing",
+   "reason": "Two Singing events (confidence about 0.17 to 0.18) are supported by the caption, which describes a man singing. The video reports no one singing on screen, so the vocals are off-screen."
+  },
+  {
+   "name": "electronic music burst",
+   "audioset_labels": [
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic music",
+   "reason": "A brief 0.3 s event with confidence 0.12, heard weakly by both taggers and not mentioned by the caption. It is likely part of the background music."
+  },
+  {
+   "name": "speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.35 s Speech event with confidence 0.13. The caption reports no speech and no voice-over, so the event is too weak to believe."
+  },
+  {
+   "name": "musical instrument hit",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "A brief 0.3 s event with confidence 0.21, where BEATs scores 0.3 but PANNs only 0.12. The caption mentions piano in the music, but no instrument is visible, so the source is unclear."
+  }
+ ],
+ "notes": "The caption's piano and bassline descriptions are part of the background music and were not listed as separate sounds. No speech or voice-over is reported by the caption. No instruments or singers are visible, and dancers appear to move to music that comes from outside the frame.",
+ "remove": [
+  "background music",
+  "male singing"
+ ],
+ "usage": {
+  "input_tokens": 2695,
+  "output_tokens": 1942
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxtoVrhxQnFDpQWiA"
+}

@@ -1,0 +1,71 @@
+{
+ "clip_id": "MBRmjThZops_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MBRmjThZops_000000.events.json",
+  "video": "MBRmjThZops_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine / traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cars driving by on the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle label at 0-8.3 s has moderate confidence from both taggers (0.31), and the video shows cars driving by in 0-5 s. The Truck and Car events are brief and weak (0.10-0.16) but agree with the vehicle group."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Police car (siren)",
+    "Siren",
+    "Ambulance (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a police car is listed among visible objects, but no sounding siren is described",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Emergency vehicle (0.48) and Siren (0.44) are consistent across both taggers from 3.2 s to the end. A police car is visible, but the video does not confirm it is the sound source or that it is in view while the siren sounds, so the evidence is conflicting."
+  }
+ ],
+ "notes": "The Fire engine siren event has very low confidence (0.12) and is merged into the siren group. The brief Ambulance siren events at 4.8-5.1 and 6.9-8.3 fall within the siren span. Footsteps were suggested by the video description but no footstep event was tagged, so no footstep sound is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2634,
+  "output_tokens": 1353
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5YNGBiSPSQp3GnV"
+}

@@ -1,0 +1,75 @@
+{
+ "clip_id": "qAV40aPBnrI_000204",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAV40aPBnrI_000204.events.json",
+  "video": "qAV40aPBnrI_000204.video_tags.json",
+  "caption": "qAV40aPBnrI_000204.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (keyboard, bass, drum machine)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two PANNs/BEATs Music events cover most of the clip (confidence 0.42 and 0.54), and the caption describes instrumental keyboard, bass and drums. The video shows a snowy video game with no visible instrument or performer, so the music is added in editing or comes from off-screen game audio."
+  },
+  {
+   "name": "gunfire sound effect",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "machine gun fire",
+   "reason": "The caption mentions machine gun firing, a gunshot and sound effects, but no audio event supports them and they have no timing. The video shows a vehicle collision and no gun, so the evidence is too thin to decide."
+  },
+  {
+   "name": "jingle or tinkle",
+   "audioset_labels": [
+    "Jingle, tinkle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jingle tinkle",
+   "reason": "One brief event (0.95 s) with confidence 0.1, heard weakly by both taggers and not mentioned in the caption, so it is likely not really there."
+  }
+ ],
+ "notes": "The video shows a vehicle colliding, which could match a crash sound, but no crash audio event was detected, so no crash sound is listed. No speech is reported by the caption or taggers.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2552,
+  "output_tokens": 1211
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzubi8MDbAjQ4uuFp"
+}

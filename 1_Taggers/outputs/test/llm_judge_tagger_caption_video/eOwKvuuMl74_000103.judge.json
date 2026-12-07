@@ -1,0 +1,89 @@
+{
+ "clip_id": "eOwKvuuMl74_000103",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOwKvuuMl74_000103.events.json",
+  "video": "eOwKvuuMl74_000103.video_tags.json",
+  "caption": "eOwKvuuMl74_000103.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "large crowd at a stadium clapping and waving flags",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd and Cheering tagger events are low confidence (about 0.16 to 0.23) but the video shows a large crowd at a stadium cheering and waving flags, and the caption describes cheering-like screams. The crowd is in view, so the sound is on screen."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "Two Children shouting events with low confidence (0.13 and 0.25); the video shows no children, only an adult crowd, and the caption describes high-pitched whoops and screams without specifying children. Evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech tagger event spans the whole clip but has low confidence (0.35, with PANNs at 0.19); the caption reports no speech and no voice-over, and no one is seen speaking on screen."
+  }
+ ],
+ "notes": "The caption describes screams and whoops rather than the tagged crowd sounds, so the crowd-cheering sound is judged from the video and tagger confidences. No music is reported by the caption or tagged, and no off-screen sound is established for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2764,
+  "output_tokens": 660
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzT4oRppLmRf1oxTt"
+}

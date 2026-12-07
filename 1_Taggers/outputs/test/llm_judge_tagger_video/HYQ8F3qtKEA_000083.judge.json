@@ -1,0 +1,65 @@
+{
+ "clip_id": "HYQ8F3qtKEA_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HYQ8F3qtKEA_000083.events.json",
+  "video": "HYQ8F3qtKEA_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music (violin playing)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "musician playing a violin in the studio; drum set and music stand also visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin playing",
+   "reason": "Music and violin labels span the whole clip, and the video shows a musician playing a violin, so the source is on screen. Bowed string and string section labels are hierarchy duplicates of the same sound."
+  },
+  {
+   "name": "cello",
+   "audioset_labels": [
+    "Cello"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Brief event (about 1 second) with very low confidence (0.08) and weak scores from both taggers (PANNs 0.13, BEATs 0.02). No cello is visible, and the violin is the instrument on screen."
+  }
+ ],
+ "notes": "The clip's music is sourced from the visible violinist, so nothing is removed. The cello detection is too weak to trust and is kept unremoved as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2295,
+  "output_tokens": 1059
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gvNL3Py2XmwRyEu1"
+}

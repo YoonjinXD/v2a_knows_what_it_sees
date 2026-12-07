@@ -1,0 +1,92 @@
+{
+ "clip_id": "6VBURvUgzls_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6VBURvUgzls_000030.events.json",
+  "video": "6VBURvUgzls_000030.video_tags.json",
+  "caption": "6VBURvUgzls_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (brief low-confidence detections)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 0.65
+    },
+    {
+     "start": 0.9,
+     "end": 1.1
+    },
+    {
+     "start": 1.65,
+     "end": 1.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three very brief Speech events with confidence around 0.27, heard only by BEATs (PANNs 0.0), and the caption reports no speech and the video shows no people, so the detections are too weak to believe."
+  },
+  {
+   "name": "music (brief low-confidence detection)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single 0.25 s Music event at confidence 0.3, heard only by BEATs (PANNs 0.0), with no music reported by the caption and no instrument visible."
+  },
+  {
+   "name": "printer sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "printer processing paper",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "printer",
+   "reason": "The caption describes printer sounds at the start and end, and the video shows a printer, but no audio event supports it and it has no timing, so the verdict stays uncertain and it is not removed."
+  },
+  {
+   "name": "beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping",
+   "reason": "The caption mentions a series of beeps, but no audio event or visible source supports them and they have no timing, so the verdict is uncertain."
+  }
+ ],
+ "notes": "The clip is a close-up of a printer with an edited overlay. All tagger events are low-confidence and mostly heard by only one model, so they are judged false detections. The only plausible real sounds (printer, beeps) come from the caption alone and are kept as uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2509,
+  "output_tokens": 1111
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJqGDzFGzDogTiZK"
+}

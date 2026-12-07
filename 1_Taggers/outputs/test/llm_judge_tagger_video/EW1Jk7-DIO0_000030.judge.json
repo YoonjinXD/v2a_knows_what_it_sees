@@ -1,0 +1,63 @@
+{
+ "clip_id": "EW1Jk7-DIO0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EW1Jk7-DIO0_000030.events.json",
+  "video": "EW1Jk7-DIO0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip with moderate agreement from both taggers (0.44 PANNs, 0.46 BEATs). No musical instrument or performer is visible, and the video has an edited overlay in a cartoon game scene, so the music is most likely added in editing."
+  },
+  {
+   "name": "smash or crash",
+   "audioset_labels": [
+    "Smash, crash"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "smash crash",
+   "reason": "A single brief event at 5.1-5.45s with very low confidence (0.06), and both taggers score it weakly (0.10 PANNs, 0.02 BEATs). The audio evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The visible enemies could plausibly produce chasing or screeching sounds, but no such sounds were tagger-detected, so they are not listed. Only the music and the weak crash detection were judged.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2029,
+  "output_tokens": 577
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjSKCsTc9k18Xar"
+}

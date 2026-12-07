@@ -1,0 +1,93 @@
+{
+ "clip_id": "qA1XfVDXoMc_000295",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qA1XfVDXoMc_000295.events.json",
+  "video": "qA1XfVDXoMc_000295.video_tags.json",
+  "caption": "qA1XfVDXoMc_000295.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "man wearing glasses and a red shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Tagger Speech at 0-4.5s (conf 0.58) matches the caption's opening man speaking, and the video shows one man speaking on screen during 0-2s."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Tagger Speech at 9.3-10.02s (conf 0.58) and the caption's later woman speaking are consistent, but the video shows only one man and no woman on screen, so the source is unclear."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the caption mentions a door sound, with no audio event timing, and no door is described in the video, so it may not be present."
+  },
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Engine",
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Engine, Motorcycle and Vehicle events at 5.45-6.7s all have very low confidence (0.07-0.08), BEATs scores near zero, and the caption does not mention vehicles, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The speech events at 0-4.5s and 9.3-10.02s are split by the caption into a man and a woman; only the first is clearly tied to the visible speaker, so the later segment is left uncertain and not removed. Popcorn in the video is not an audible sound source here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2578,
+  "output_tokens": 1560
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzubpX4fHi6iNop48"
+}

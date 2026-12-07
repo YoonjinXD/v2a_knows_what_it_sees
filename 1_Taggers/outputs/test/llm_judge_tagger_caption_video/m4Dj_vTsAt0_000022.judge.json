@@ -1,0 +1,88 @@
+{
+ "clip_id": "m4Dj_vTsAt0_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m4Dj_vTsAt0_000022.events.json",
+  "video": "m4Dj_vTsAt0_000022.video_tags.json",
+  "caption": "m4Dj_vTsAt0_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person operating a turntable and DJ mixer",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.6), and the caption confirms an instrumental track that is not a background score. The video shows a DJ operating a turntable and mixer, which plausibly produces the music."
+  },
+  {
+   "name": "drums",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Cymbal",
+    "Rimshot",
+    "Snare drum",
+    "Drum roll",
+    "Hi-hat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Several overlapping drum-family events from 5.75 to 7.35 s are weak (confidence 0.07 to 0.23, with BEATs mostly below 0.1), but the caption describes a rhythmic drum beat. No drum kit is visible, and the drums may be part of the music track, so the evidence is inconclusive."
+  },
+  {
+   "name": "musical instrument (brief)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A single brief event with very low confidence (0.09; BEATs 0.06) that the caption does not mention. It is too weak to believe."
+  }
+ ],
+ "notes": "The caption's piano melody and synth are part of the same instrumental music track, so they are not listed as separate sounds. No speech is present, and the people count shows no one speaking or singing on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3135,
+  "output_tokens": 1902
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzdyxC83Bg53u973J"
+}

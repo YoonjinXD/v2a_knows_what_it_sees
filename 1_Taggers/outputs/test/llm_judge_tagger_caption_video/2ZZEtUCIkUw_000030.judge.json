@@ -1,0 +1,105 @@
+{
+ "clip_id": "2ZZEtUCIkUw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2ZZEtUCIkUw_000030.events.json",
+  "video": "2ZZEtUCIkUw_000030.video_tags.json",
+  "caption": "2ZZEtUCIkUw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog vocalizations (growl, bark)",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.75,
+     "end": 1.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "dog sitting on black leather couch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Bow-wow/Bark events at 8.65-10.01s (Dog conf 0.57 PANNs, 0.32 BEATs) match the caption's dog barking and the visible dog. The early Animal event at 0.75-1.3s is weak and inconsistent (PANNs 0.01) but fits the caption's opening growl, so it is kept within this sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.3
+    },
+    {
+     "start": 5.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events with moderate confidence (0.41 and 0.44, both taggers agree) but the caption answers no to speech and no one is speaking on screen. The evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The caption reports pop music present (not a background score), but the Music tagger is very weak (0.13 from both models) and no instrument or performer is visible. Evidence is too thin to decide."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "Caption mentions a woman laughing, but no audio event supports it and it has no timing, so it may not be present. No person is visible speaking or laughing on screen."
+  }
+ ],
+ "notes": "The dog is clearly visible, so the dog sounds are on-screen. Speech and music are conflicting or weak, so nothing is removed. The 0.75-1.3s dog growl is only weakly supported by the taggers but matches the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3025,
+  "output_tokens": 2610
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxK5kTib6AwiJdYVG"
+}

@@ -1,0 +1,43 @@
+{
+ "clip_id": "kWntScEF5_c_000014",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kWntScEF5_c_000014.events.json",
+  "video": "kWntScEF5_c_000014.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "The only event is a single low-confidence finger snapping detection (mean 0.1, PANNs 0.2, BEATs 0.01) that BEATs almost entirely rejects. The video shows a man chopping wood, with no visible hand snapping, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Only one tagger event, and it is very weak. The on-screen activity is wood chopping, which the tagger did not detect. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1959,
+  "output_tokens": 348
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hW6Ayh5Sg6edHqj6"
+}

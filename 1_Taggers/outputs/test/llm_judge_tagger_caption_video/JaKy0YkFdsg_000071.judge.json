@@ -1,0 +1,75 @@
+{
+ "clip_id": "JaKy0YkFdsg_000071",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JaKy0YkFdsg_000071.events.json",
+  "video": "JaKy0YkFdsg_000071.video_tags.json",
+  "caption": "JaKy0YkFdsg_000071.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip from both taggers (confidence 0.73) and the caption describes an instrumental pop track with keyboard, bass, drums and saxophone. No instrument or performer is visible, only a trampoline jumper, so the music is likely added in editing."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "The caption describes door opening and closing sounds, but no audio event supports them and no door is shown in the trampoline park scene. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "A brief 0.3-second event heard only by BEATs (0.59), with PANNs at 0.0 and no caption support. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The video shows a trampoline and its bounce or thud sounds appear only as possible sounds in the vision description, with no audio event or caption support, so they were not listed as separate sounds.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2523,
+  "output_tokens": 1068
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaCucuKZyLBqKBLf"
+}

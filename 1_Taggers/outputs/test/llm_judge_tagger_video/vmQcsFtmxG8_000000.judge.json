@@ -1,0 +1,103 @@
+{
+ "clip_id": "vmQcsFtmxG8_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vmQcsFtmxG8_000000.events.json",
+  "video": "vmQcsFtmxG8_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 8.5
+    },
+    {
+     "start": 8.95,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "woman seated indoors, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech over 1.9-8.5 s has moderate confidence (0.47, BEATs 0.56) and the video shows a woman who is speaking on screen. The short 8.95-9.35 s event is heard mainly by BEATs, but it is kept as part of the same speech sound and does not change the verdict."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "A brief event at 7.7-8.65 s with low confidence (0.15) and weak scores from both taggers. The evidence is too thin to believe it is there."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A brief room-acoustics tag at 5.45-6.7 s with very low confidence (0.12) and weak scores from both taggers. It is too weak to count as a sound in the clip."
+  },
+  {
+   "name": "mechanical clicks (gears/pulleys)",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Pulleys"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Three overlapping labels cover one 0.25 s event at 9.6-9.85 s. PANNs scores 0.0 on all three, so only BEATs hears it, and the scene shows no machinery. The evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "The woman's speech is the only sound with reasonable support and a visible source, so nothing is removed. The clip contains no sustained off-screen sound. Baby sounds (cooing, crying) were suggested by the video but no audio events were tagged for them, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2323,
+  "output_tokens": 1357
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBjpFnFebSyCzywG"
+}

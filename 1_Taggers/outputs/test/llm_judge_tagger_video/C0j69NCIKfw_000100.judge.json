@@ -1,0 +1,63 @@
+{
+ "clip_id": "C0j69NCIKfw_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C0j69NCIKfw_000100.events.json",
+  "video": "C0j69NCIKfw_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "chainsaw cutting through a tree trunk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "The chainsaw is visibly cutting a tree trunk for the whole clip, matching the Chainsaw event (conf 0.46, both taggers). The Tools and Power tool events overlap it in time and are hierarchy variants of the same machine sound."
+  },
+  {
+   "name": "dental drill",
+   "audioset_labels": [
+    "Dental drill, dentist's drill"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dental drill",
+   "reason": "A brief event at confidence 0.08, with PANNs at 0.15 and BEATs at 0.01, heard by essentially one tagger. No dental drill is plausible in a forest scene, and the sound is likely a chainsaw misclassification."
+  }
+ ],
+ "notes": "The chainsaw is the visible source of the whole mechanical sound. The dental drill detection is a low-confidence likely false positive and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2151,
+  "output_tokens": 821
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hY5ExpUDV7Uv6Eha"
+}

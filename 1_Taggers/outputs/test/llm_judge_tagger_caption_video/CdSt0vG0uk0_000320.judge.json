@@ -1,0 +1,114 @@
+{
+ "clip_id": "CdSt0vG0uk0_000320",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CdSt0vG0uk0_000320.events.json",
+  "video": "CdSt0vG0uk0_000320.video_tags.json",
+  "caption": "CdSt0vG0uk0_000320.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "large crowd of people cheering and clapping outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd tagged across the whole clip at moderate confidence (0.26), the caption mentions a crowd at the start, and the video shows a large cheering crowd in view."
+  },
+  {
+   "name": "music (brief events)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two very brief events heard only by BEATs (0.6) with PANNs near zero (0.02 to 0.03), and the caption reports no music and no visible instrument or performer is shown."
+  },
+  {
+   "name": "battle cry",
+   "audioset_labels": [
+    "Battle cry"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "crowd cheering in view, possibly the source of the cry-like sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "battle cry shouting",
+   "reason": "Three weak events (confidence 0.14 to 0.17) that the caption names, but the video shows only cheering crowd and no clear single shouting source, so the label may be a mislabel of crowd cheering."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Only the caption mentions a choir singing; no tagger event supports it, the video shows no singers (singing_on_screen is false), and the caption's music answer is no, so it may not be present."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "people in the crowd clapping",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "Only the caption mentions clapping, but the video shows the crowd clapping throughout, so a visible source is present and nothing needs removing."
+  }
+ ],
+ "notes": "Crowd is the well-supported sound and is on screen. Music tagger events are inconsistent across models and the caption denies music, so they are treated as false detections. Battle cry and choir singing are caption-driven or weakly tagged and are left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2690,
+  "output_tokens": 1919
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzACpQLA5MTEZxMR4"
+}

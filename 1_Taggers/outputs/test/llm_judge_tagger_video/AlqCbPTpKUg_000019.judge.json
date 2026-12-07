@@ -1,0 +1,46 @@
+{
+ "clip_id": "AlqCbPTpKUg_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlqCbPTpKUg_000019.events.json",
+  "video": "AlqCbPTpKUg_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crunching, tearing and crinkling sounds (weak cluster)",
+   "audioset_labels": [
+    "Crunch",
+    "Tearing",
+    "Crumpling, crinkling",
+    "Crack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "spatula spreading cream on a white surface (possible creaking or sliding, not a crunching or tearing source)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching crinkling sound",
+   "reason": "Four overlapping events from 3.2 to 7.05 s, all with confidence at or below 0.19; Tearing is 0.09 and Crumpling is 0.08 with only 0.02 from BEATs. The audio evidence is too weak and inconsistent to believe these sounds are present, so the sound is not removed."
+  }
+ ],
+ "notes": "Only one sound is listed: the four tagger events overlap in time and are all low-confidence, so they were merged into one weak cluster. The visible spatula could make a creaking or sliding sound, but no label matches it well. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2160,
+  "output_tokens": 812
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEUGk24rVJFpyh5Z"
+}

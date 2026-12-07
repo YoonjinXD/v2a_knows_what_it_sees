@@ -1,0 +1,45 @@
+{
+ "clip_id": "SCbqy_gry8c_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SCbqy_gry8c_000240.events.json",
+  "video": "SCbqy_gry8c_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the whole clip (PANNs 0.6, BEATs 0.51), but the video shows no people, no speaker, and a static phone-screen image with an edited overlay. The speech has no visible source, so it is likely narration or voice-over added in editing."
+  }
+ ],
+ "notes": "Single tagger event with moderate confidence, supported by both models. The only visible sound source is the phone, which the video says produces beeping or clicking, not speech. Speech is treated as off-screen rather than uncertain because the static image shows no possible speaker.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1944,
+  "output_tokens": 506
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaLCaxS8tjv9MaEX"
+}

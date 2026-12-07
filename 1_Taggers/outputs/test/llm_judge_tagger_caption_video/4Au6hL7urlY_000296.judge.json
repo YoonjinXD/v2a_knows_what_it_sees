@@ -1,0 +1,73 @@
+{
+ "clip_id": "4Au6hL7urlY_000296",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Au6hL7urlY_000296.events.json",
+  "video": "4Au6hL7urlY_000296.video_tags.json",
+  "caption": "4Au6hL7urlY_000296.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (confidence 0.63) and the caption reports a man and then a woman speaking. The video is a static abstract image with no people, no speaker on screen and no visible sound source, so the speech is off-screen."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 6.9
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech synthesizer",
+   "reason": "The caption mentions a speech synthesizer and the taggers hear it in three events, the 4.8-6.9 s event most clearly (0.45). The two shorter events are weak (0.3 and 0.26), and no synthesizer or any other source is visible, so it is off-screen."
+  }
+ ],
+ "notes": "The video is a static abstract image with overlays and no visible people or sound sources, so all detected speech is off-screen. The two shorter, weaker speech-synthesizer events are the least certain parts of the judgement.",
+ "remove": [
+  "man speaking",
+  "speech synthesizer"
+ ],
+ "usage": {
+  "input_tokens": 2504,
+  "output_tokens": 1641
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz3GC6E2LHLwCbQzx"
+}

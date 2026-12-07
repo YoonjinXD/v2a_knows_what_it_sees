@@ -1,0 +1,81 @@
+{
+ "clip_id": "8X0W6KSpWn4_000099",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8X0W6KSpWn4_000099.events.json",
+  "video": "8X0W6KSpWn4_000099.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (PANNs 0.54, BEATs 0.64), but no musical instrument or performer is visible; the person is only unboxing and handling items, so the music is likely added in editing."
+  },
+  {
+   "name": "speech (voice-over)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "BEATs hears speech at moderate confidence (0.62) but PANNs is weak (0.25), and the person is not speaking or singing on screen, so it may be off-screen narration or a false alarm; kept rather than removed."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.35-second event with PANNs confidence 0.01 and only a weak BEATs score (0.54) is too thin to believe, and it is likely part of the same speech or noise."
+  }
+ ],
+ "notes": "No instruments, speech or singing are visible, so the music is judged off-screen. The speech evidence is inconsistent and left uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2099,
+  "output_tokens": 1187
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJSBY7a7aXXVWehc"
+}

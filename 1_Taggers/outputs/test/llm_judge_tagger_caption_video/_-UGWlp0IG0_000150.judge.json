@@ -1,0 +1,73 @@
+{
+ "clip_id": "_-UGWlp0IG0_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_-UGWlp0IG0_000150.events.json",
+  "video": "_-UGWlp0IG0_000150.video_tags.json",
+  "caption": "_-UGWlp0IG0_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistle",
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "The caption describes a person whistling and the taggers give two Whistling events at 0.29 to 0.34 confidence, but the video shows a man in a suit beside a piano without describing him whistling. The brief Whistle events at 0.12 to 0.16 are weak, so the source cannot be confirmed as on or off screen."
+  },
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "grand piano in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The caption reports piano playing and instrumental music, and the Music event at 0.38 to 0.54 confidence is supported by the Piano events. A grand piano is visible on screen, though the video only describes its lid closing, so the performance is not fully confirmed."
+  }
+ ],
+ "notes": "No speech is reported and no voice-over or background score is indicated. The piano lid clunk is only a possible sound from the video and has no audio event, so it is not listed. Whistling is the only sound whose source is unresolved, and it is kept because removing an on-screen sound is worse.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2946,
+  "output_tokens": 1642
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyz33tYZj6S9egRFj"
+}

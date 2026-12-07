@@ -1,0 +1,92 @@
+{
+ "clip_id": "Wu--g0m8oWA_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Wu--g0m8oWA_000011.events.json",
+  "video": "Wu--g0m8oWA_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 6.85
+    },
+    {
+     "start": 8.0,
+     "end": 10.19
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in two spans (BEATs 0.66 and 0.69), but the video reports one person entering a bus with no speaking or singing on screen, so the voice has no visible source."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.65
+    },
+    {
+     "start": 9.8,
+     "end": 10.19
+    }
+   ],
+   "visible_source": "bus (stationary, engine idling possible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A stationary bus is visible and could produce an idling engine, but the vehicle and car events are low confidence (0.16 to 0.32) and the video does not confirm an engine sound."
+  },
+  {
+   "name": "turkey gobble",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.45,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "turkey gobble",
+   "reason": "One brief 0.5 s event heard only by BEATs (PANNs scores 0.0 for all three labels), with no animal or bird visible."
+  }
+ ],
+ "notes": "The bus and the person boarding are visible but the clip has no speaker on screen, so the speech spans are removed as off-screen. The vehicle sound is kept as uncertain because its confidence is low.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2420,
+  "output_tokens": 1276
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iZqdKor7e7qvL1Gp"
+}

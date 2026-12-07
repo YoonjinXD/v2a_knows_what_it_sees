@@ -1,0 +1,127 @@
+{
+ "clip_id": "YcBWuQDGrJc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YcBWuQDGrJc_000030.events.json",
+  "video": "YcBWuQDGrJc_000030.video_tags.json",
+  "caption": "YcBWuQDGrJc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "printer sound",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.75,
+     "end": 1.1
+    },
+    {
+     "start": 4.2,
+     "end": 5.85
+    },
+    {
+     "start": 6.4,
+     "end": 9.3
+    },
+    {
+     "start": 9.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "printer",
+   "reason": "Printer events are repeated across the clip, with strong BEATs scores on the longer events, and the caption also reports a printer sound. The video is a static image of a speaker and sound-wave graphics, so no printer is depicted and the source is off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The only Music event is brief and weak (confidence 0.11, PANNs 0.11, BEATs 0.10), and the caption reports no music."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "One brief event with very low confidence (0.08), heard only weakly by PANNs (0.15) and not at all by BEATs (0.01), and the caption does not mention a vehicle."
+  },
+  {
+   "name": "electric power windows",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric window motor",
+   "reason": "Two brief events with very low confidence (0.11 and 0.06), with BEATs scoring 0.0 on both, and the caption does not mention them."
+  },
+  {
+   "name": "cash register and beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "The caption describes a series of beeps and a cash register sound, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "The video is a static image with edited overlays, so the printer is judged off-screen. The vehicle and power window events are weak, single-model detections and are treated as false detections. The caption-only sounds lack timing and are never removed.",
+ "remove": [
+  "printer"
+ ],
+ "usage": {
+  "input_tokens": 2724,
+  "output_tokens": 1730
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxTGPWuSQCFFMHtgF"
+}

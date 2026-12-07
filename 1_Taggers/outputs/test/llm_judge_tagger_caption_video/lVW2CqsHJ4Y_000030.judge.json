@@ -1,0 +1,89 @@
+{
+ "clip_id": "lVW2CqsHJ4Y_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lVW2CqsHJ4Y_000030.events.json",
+  "video": "lVW2CqsHJ4Y_000030.video_tags.json",
+  "caption": "lVW2CqsHJ4Y_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.1
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "motorcycle being ridden on the rural road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Two Vehicle events (the later one heard by both taggers at 0.21) match the caption's engine revving and accelerating, and the video shows a motorcycle riding the whole clip, so the engine sound has a visible source."
+  },
+  {
+   "name": "steam whistle and hiss",
+   "audioset_labels": [
+    "Steam",
+    "Steam whistle",
+    "Hiss"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steam whistle",
+   "reason": "Several overlapping steam and hiss events are all low confidence (0.07 to 0.11), BEATs scores them 0.0, and the caption and video do not mention steam or any steam source."
+  },
+  {
+   "name": "train or rail vehicle",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Brief train and rail events at 0.07 to 0.08 confidence, heard only by PANNs, are too weak to believe, and nothing in the caption or video suggests a train."
+  }
+ ],
+ "notes": "The only plausible sound is the motorcycle engine, which is visible and kept. The steam and train events are weak, BEATs-silent detections with no support from the caption or video, so they are marked false_detection and not removed. No speech or music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2850,
+  "output_tokens": 1145
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwziwZY8QVKRoKwK6G"
+}

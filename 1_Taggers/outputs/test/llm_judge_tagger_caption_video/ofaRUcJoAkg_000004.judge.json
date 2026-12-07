@@ -1,0 +1,77 @@
+{
+ "clip_id": "ofaRUcJoAkg_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ofaRUcJoAkg_000004.events.json",
+  "video": "ofaRUcJoAkg_000004.video_tags.json",
+  "caption": "ofaRUcJoAkg_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "zipper",
+   "audioset_labels": [
+    "Zipper (clothing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Only one brief event at 4.65-4.85 s with confidence 0.29, heard by BEATs (0.58) but not PANNs (0.0). The caption does not mention a zipper and no clothing is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "footsteps on snow",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "a snow-covered boot stepping into snow",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps on snow",
+   "reason": "Only the caption reports footsteps on snow, with no audio event and no timing. The video shows a boot stepping in snow, but the audio evidence is too thin to confirm it, so it is not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Only the caption mentions wind blowing, with no audio event and no timing. No wind source is visible in the frames, so the sound cannot be confirmed."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Only the caption mentions a ticking clock, with no audio event and no timing. No clock appears in the visible objects, so the sound may not be there and is not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The only tagger event is a weak, brief zipper detection heard by one model. The remaining sounds come from the caption alone and have no timing, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2356,
+  "output_tokens": 1176
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6jRUPvYno4SUPEp"
+}

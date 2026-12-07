@@ -1,0 +1,70 @@
+{
+ "clip_id": "wRnBUv5KA94_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wRnBUv5KA94_000024.events.json",
+  "video": "wRnBUv5KA94_000024.video_tags.json",
+  "caption": "wRnBUv5KA94_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train passing (screeching wheels/rail)",
+   "audioset_labels": [
+    "Vehicle",
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 5.15,
+     "end": 5.5
+    }
+   ],
+   "visible_source": "a train passing under a cloudy sky, visible through the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train noise",
+   "reason": "The taggers hear train and vehicle sounds in the first 3.35 s and a brief train event at 5.15-5.5 s, with low-to-moderate confidence. The caption describes screeching, which fits a train, and the video shows a train passing, so the sound has a visible source."
+  },
+  {
+   "name": "aircraft or vehicle blip at end",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "A very brief event at 9.6-9.9 s is heard only by BEATs (0.56-0.61), while PANNs scores it at about 0.0-0.02, and no aircraft is visible. The evidence is too weak and inconsistent to believe the sound is there."
+  }
+ ],
+ "notes": "The caption's description of screeching is treated as support for the train sound, since the video shows a train and the caption does not name a source. The caption reports no speech or music. The clip's only visible sound source is the train, and the end-of-clip blip is the only candidate for an off-screen sound, but it is too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2803,
+  "output_tokens": 1314
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznAb5i68u6SYCGPi"
+}

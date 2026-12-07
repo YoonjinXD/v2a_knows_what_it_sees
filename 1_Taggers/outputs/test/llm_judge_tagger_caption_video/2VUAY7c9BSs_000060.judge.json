@@ -1,0 +1,105 @@
+{
+ "clip_id": "2VUAY7c9BSs_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2VUAY7c9BSs_000060.events.json",
+  "video": "2VUAY7c9BSs_000060.video_tags.json",
+  "caption": "2VUAY7c9BSs_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music over 2.35-7.1 s (confidence 0.55), and the caption describes instrumental keyboard and bass. The video is a static image with overlays and shows no instrument or performer, so the music has no visible source."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very short event at 0.35-0.6 s with confidence 0.3, heard only by BEATs (PANNs 0.04). The caption does not mention music at that time, so the evidence is too weak."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 4.45-6.1 s (confidence 0.52) and the caption confirms a man speaking, though it is not a voice-over. The video shows no people, so the speaker is not on screen."
+  },
+  {
+   "name": "loud static noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "static noise",
+   "reason": "The caption says the audio starts with loud static noise, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  },
+  {
+   "name": "loud crash",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crash",
+   "reason": "The caption mentions a loud crash, but no audio event supports it and it has no timing. The video shows no source, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video is a static image with edited overlays and no visible people or instruments, so every confidently detected sound lacks a visible source. Music and speech are removed as off-screen. The brief low-confidence music event is a false detection and is kept. The caption-only static and crash sounds are uncertain and kept.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2496,
+  "output_tokens": 1536
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxwXhZ4diQgwzPM4b"
+}

@@ -1,0 +1,63 @@
+{
+ "clip_id": "JaKy0YkFdsg_000071",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JaKy0YkFdsg_000071.events.json",
+  "video": "JaKy0YkFdsg_000071.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (PANNs 0.66, BEATs 0.81), but no instrument is visible and no one is singing or speaking on screen. The only visible source is the trampoline, so the music is most likely added in editing."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "A brief 0.3-second event with confidence 0.3. PANNs gives it 0.0 and only BEATs hears it (0.59), and no animal is visible in the scene."
+  }
+ ],
+ "notes": "The clip has a trampoline park scene with no visible musical source, so the whole-clip music is judged off-screen. The short bleat is a weak single-tagger detection and is kept as a false detection, not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2026,
+  "output_tokens": 543
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghDy7Mmce9yms9cM"
+}

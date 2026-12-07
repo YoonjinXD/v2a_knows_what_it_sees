@@ -1,0 +1,51 @@
+{
+ "clip_id": "6iZZQvXNBnI_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6iZZQvXNBnI_000009.events.json",
+  "video": "6iZZQvXNBnI_000009.video_tags.json",
+  "caption": "6iZZQvXNBnI_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roaring",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a single lion standing against a plain white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roaring",
+   "reason": "Both taggers hear roar-type sounds in two bursts, and the caption describes four roars. The video shows a lion, so the roars have a depicted source, though the video lists no visible sound sources and the clip is a static image, so the call is not fully certain."
+  }
+ ],
+ "notes": "The roars are merged into one sound across the two tagger bursts. Nothing is removed. The clip is a static image, so the on-screen call depends on the depicted lion being the source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 900
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzcjnHRNHov9mUqzr"
+}

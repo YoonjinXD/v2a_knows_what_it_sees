@@ -1,0 +1,103 @@
+{
+ "clip_id": "4t-WdXW3rYs_000200",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4t-WdXW3rYs_000200.events.json",
+  "video": "4t-WdXW3rYs_000200.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip at moderate confidence (0.55, both taggers above 0.4), but the only person visible is a man adjusting a camera, and the video reports no one speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "bee or wasp buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc."
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A single brief event of 0.25 seconds heard only by BEATs (0.65), with PANNs at 0.0, and no insects visible in the video."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Very low confidence (0.13) from both taggers, and no vehicle is shown in the video."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk",
+    "Crow",
+    "Caw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calling",
+   "reason": "PANNs hears goose or honk-like sounds (about 0.46) while BEATs hears crow or caw (0.65 to 0.72 on the shorter 9.35 to 9.98 window), so the taggers conflict on the species. No birds are visible, though the scene is outdoors, so the source is unresolved."
+  }
+ ],
+ "notes": "Only the speech is removed. The camera clicking or whirring suggested by the video has no matching tagger event, so it is not listed. The bird-call cluster is merged across the overlapping goose, fowl, honk, crow and caw labels and left as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2383,
+  "output_tokens": 1521
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7HCodhtbxJWjjv8"
+}

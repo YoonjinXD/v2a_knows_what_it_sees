@@ -1,0 +1,102 @@
+{
+ "clip_id": "dUjpH8UAycU_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dUjpH8UAycU_000012.events.json",
+  "video": "dUjpH8UAycU_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 2.65
+    },
+    {
+     "start": 3.5,
+     "end": 8.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across most of the clip (confidence 0.39 to 0.56, BEATs stronger), but the video reports no people on screen and no one speaking; the only visible source is a baby goat, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Domestic animals, pets",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "baby goat lying on a bed, moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "Several farm-animal labels (Goat, Bleat, Sheep, Animal) recur across three spans, and the video shows a baby goat on screen that could produce these sounds."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "A single brief event at 3.85 to 4.8 s with low confidence (0.19), weak in both PANNs (0.21) and BEATs (0.16), and no child is visible."
+  }
+ ],
+ "notes": "No people are on screen, so speech is treated as off-screen narration. The goat is the only visible source and matches the animal-related tags. Overlapping speech events are merged into one sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3213,
+  "output_tokens": 1361
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRuFbYvPc3EweLJU"
+}

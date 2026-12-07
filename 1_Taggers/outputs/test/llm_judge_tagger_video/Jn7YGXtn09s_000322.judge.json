@@ -1,0 +1,71 @@
+{
+ "clip_id": "Jn7YGXtn09s_000322",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Jn7YGXtn09s_000322.events.json",
+  "video": "Jn7YGXtn09s_000322.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (narration or voice-over)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence about 0.57 and 0.61, both taggers agree) cover most of the clip. The video reports one person in the car and not speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "car engine and vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Car passing by",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "sports car being driven on a highway, with engine and traffic in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events span the whole clip (confidence 0.37 and 0.24), and the video shows a sports car being driven on a highway. The weaker race-car and passing-car events fall within this span and match the same visible vehicle."
+  }
+ ],
+ "notes": "The brief 'Race car' (0.17), 'Car passing by' (0.08) and 'Motor vehicle (road)' (0.08) events were folded into the car sound rather than judged separately, since they overlap the visible vehicle. Both speech events were merged into one sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2334,
+  "output_tokens": 1114
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBVdQkp27KGfaQP9"
+}

@@ -1,0 +1,51 @@
+{
+ "clip_id": "5-FHy1Q61n8_000114",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5-FHy1Q61n8_000114.events.json",
+  "video": "5-FHy1Q61n8_000114.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog vocalizations (barking, yips, howls)",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bow-wow",
+    "Yip",
+    "Whimper (dog)",
+    "Howl",
+    "Bark",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "dogs walking and running through the forest with the group",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The Animal and Dog labels cover the whole clip with moderate confidence (0.5 to 0.62), and the video shows dogs moving around throughout. The short Yip, Whimper and Howl events are weak but consistent with the same dog sounds, so they are merged here rather than treated as separate sounds."
+  }
+ ],
+ "notes": "Only one distinct sound. The dog vocalizations are on screen, so nothing is removed. The individual short low-confidence events were merged into the main dog-sound group.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3018,
+  "output_tokens": 692
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3JnR2Kujkj9GcYY"
+}

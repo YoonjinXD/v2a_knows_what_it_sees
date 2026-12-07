@@ -1,0 +1,94 @@
+{
+ "clip_id": "aEuT4gYoOzg_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aEuT4gYoOzg_000020.events.json",
+  "video": "aEuT4gYoOzg_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song and chirps",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "A woodpecker pecking a tree trunk is visible, but no singing bird is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird labels are consistent across both taggers, but confidence is low (about 0.24-0.35). The only visible bird is a woodpecker, which taps rather than sings, so it is unclear whether the song comes from an unseen bird off-screen or from the visible scene."
+  },
+  {
+   "name": "ambient forest noise",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "A dense forest is shown, which could produce ambient sound.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ambient forest noise",
+   "reason": "The environment is visible, so this could be on-screen ambience, but the taggers give low confidence (about 0.11-0.2) and the events are fragmented."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event with very low confidence (0.08), and only PANNs and BEATs weakly agree on it. It is likely not real."
+  }
+ ],
+ "notes": "The woodpecker's tapping does not appear as an audio event, so it is not listed. Bird and ambient sounds are low-confidence and their source is ambiguous, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2536,
+  "output_tokens": 1576
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iB28JBg2wubgttyD"
+}

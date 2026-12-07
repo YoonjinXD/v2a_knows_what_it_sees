@@ -1,0 +1,99 @@
+{
+ "clip_id": "eqgRyEINfKM_000335",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eqgRyEINfKM_000335.events.json",
+  "video": "eqgRyEINfKM_000335.video_tags.json",
+  "caption": "eqgRyEINfKM_000335.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "PANNs and BEATs give a moderate 0.47 confidence for a 4.5 s speech event, but the caption answers no to speech and the video shows no one speaking on screen. The short 9.3-9.95 s event is weak and inconsistent (PANNs 0.11), so it is judged separately as a likely false detection."
+  },
+  {
+   "name": "speech (brief event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Brief 0.65 s event heard mainly by BEATs (0.57) with PANNs at only 0.11, and the caption does not report speech there."
+  },
+  {
+   "name": "tennis ball hits",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tennis ball being hit by rackets on court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tennis ball hit",
+   "reason": "The caption describes ball bouncing and racket hits, and the video shows a doubles tennis match with rackets hitting the ball; no tagger event supports it, so there is no timing."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions crowd cheering; no tagger event supports it and the video does not clearly show a crowd in view."
+  },
+  {
+   "name": "car passing and car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption mentions a passing car and a horn; no tagger event supports them and no vehicle is visible in the video description."
+  }
+ ],
+ "notes": "Speech evidence is conflicting: the caption and video contradict the moderate tagger event, so it stays uncertain and is not removed. The video has edited overlays, but no clear off-screen sound was established. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2499,
+  "output_tokens": 834
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzS5WQBe45XjSsrCc"
+}

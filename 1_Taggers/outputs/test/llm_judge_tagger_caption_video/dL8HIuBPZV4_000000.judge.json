@@ -1,0 +1,135 @@
+{
+ "clip_id": "dL8HIuBPZV4_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dL8HIuBPZV4_000000.events.json",
+  "video": "dL8HIuBPZV4_000000.video_tags.json",
+  "caption": "dL8HIuBPZV4_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "start": 0.55,
+     "end": 1.35
+    },
+    {
+     "start": 2.55,
+     "end": 4.35
+    },
+    {
+     "start": 5.75,
+     "end": 9.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events have moderate confidence (0.28-0.35) with strong BEATs scores but weak PANNs scores, and the caption reports no speech. No people are visible, so the source is unclear and the sound is not removed."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Livestock, farm animals, working animals",
+    "Sheep"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "sheep standing and lying in a fenced hay area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Farm-animal vocalization at 0.95-2.25 s is supported by several tagger labels and the caption's goat sound, and sheep are visible in the frames. Confidence is low, but the visible source fits, so it is kept."
+  },
+  {
+   "name": "chicken or rooster crowing",
+   "audioset_labels": [
+    "Animal",
+    "Livestock, farm animals, working animals",
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Bird",
+    "Cluck",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Fowl labels have very low confidence (0.06-0.09), are heard only by PANNs (BEATs about 0.01), and no chickens or birds are visible or described by the caption."
+  },
+  {
+   "name": "late animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Two brief Animal events have confidences of 0.09-0.12, weak agreement between taggers, and the caption does not mention them."
+  },
+  {
+   "name": "person screaming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person screaming",
+   "reason": "The caption describes a person screaming, but no audio event supports it and no timing is given. No people are visible, so it is not removed."
+  }
+ ],
+ "notes": "The caption says the clip begins with a goat scream, but the tagger events are weak. The sheep are visible, so the farm-animal sound is treated as on-screen. Speech is contested: BEATs hears it, PANNs and the caption do not, and no people are shown. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3411,
+  "output_tokens": 2199
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux16GXG7ZBNDR9YstX"
+}

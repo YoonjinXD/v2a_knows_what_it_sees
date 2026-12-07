@@ -1,0 +1,93 @@
+{
+ "clip_id": "kGwrxzwJdRA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kGwrxzwJdRA_000030.events.json",
+  "video": "kGwrxzwJdRA_000030.video_tags.json",
+  "caption": "kGwrxzwJdRA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "child babbling",
+   "audioset_labels": [
+    "Child singing",
+    "Child speech, kid speaking",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "baby in high chair reaching out",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "Low-confidence child-voice tagger events overlap from 0 to 7.35 s, and the caption describes a child babbling. The video shows a baby in a high chair, which is a plausible source, so the sound is kept."
+  },
+  {
+   "name": "thumps and thuds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the baby moving in the high chair",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thumping sound",
+   "reason": "Only the caption mentions thumps and thuds, with no audio event and no timing. It may not be present, so it is left alone."
+  },
+  {
+   "name": "adult male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A speech event at 9.3 to 10.01 s (confidence 0.38, BEATs 0.55) fits the caption's man speaking at the end. The caption's yes/no speech answer is negative, and the only visible person is a baby, so the evidence conflicts."
+  },
+  {
+   "name": "hand sound",
+   "audioset_labels": [
+    "Hands"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hand clapping",
+   "reason": "A brief 0.3 s event with confidence 0.09 from the tagger only, and the caption does not mention it."
+  }
+ ],
+ "notes": "The child babbling is consistent across the taggers and the caption, but its tagger confidences are low. The adult male speech at the end conflicts between the caption's description and its speech yes/no answer, so it is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2656,
+  "output_tokens": 1582
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGQV1fwGLYSnsbEc"
+}

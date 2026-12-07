@@ -1,0 +1,83 @@
+{
+ "clip_id": "HIT2YWOALto_000002",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HIT2YWOALto_000002.events.json",
+  "video": "HIT2YWOALto_000002.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0.0-1.05 s (confidence 0.35, both taggers weak to moderate), but no instrument or performer is visible, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "horse neigh",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "a dinosaur opening its mouth wide (possible roar, not a horse)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neigh",
+   "reason": "Neigh/horse labels at 0.65-1.6 s have low confidence (0.31 and 0.13), and no horse is shown; the only visible animal is a dinosaur, which could plausibly make a roar that was mis-tagged, so the evidence is too thin to decide."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A single brief event at 8.95-9.3 s with confidence 0.08, heard weakly by PANNs (0.16) and barely by BEATs (0.01), so it is likely not real."
+  }
+ ],
+ "notes": "Clip shows a dinosaur by a lake with no people or instruments. The neigh/horse events are not explained by any visible horse and may be a dinosaur roar mis-tagged, so they are left uncertain and kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2197,
+  "output_tokens": 1234
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDUqhw5XXz5LHUJH"
+}

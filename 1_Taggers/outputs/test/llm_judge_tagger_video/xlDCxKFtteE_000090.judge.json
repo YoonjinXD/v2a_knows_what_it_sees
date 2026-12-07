@@ -1,0 +1,120 @@
+{
+ "clip_id": "xlDCxKFtteE_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xlDCxKFtteE_000090.events.json",
+  "video": "xlDCxKFtteE_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.25,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "The strong laughter events (0.3-2.25 s and 3.5-5.45 s, confidence about 0.5, both taggers agree) match a visible baby in a high chair. The video describes the baby as crying, which conflicts somewhat, but the visible baby is a plausible source. The later 6.25-9.3 s events are weaker and partly single-tagger, so they are less certain."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A moderate-confidence speech event (0.43; BEATs 0.59, PANNs 0.27) overlaps the laughter, but no one is speaking on screen, so it could be narration or mislabeled laughter. The evidence is mixed, so it is kept."
+  },
+  {
+   "name": "speech (brief, weak)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.65,
+     "end": 7.05
+    },
+    {
+     "start": 8.25,
+     "end": 8.6
+    },
+    {
+     "start": 9.1,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three brief speech events have PANNs confidence of 0.01 to 0.03 and are heard only by BEATs, so they are too weak and inconsistent to believe."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.10 with weak agreement between the taggers is too thin to trust."
+  }
+ ],
+ "notes": "Laughter events were merged into one baby laughter sound. Speech is ambiguous: the only moderate speech event has no visible speaker, so it is marked uncertain and kept. Nothing is removed. The video's description of crying does not match the laughter audio, which lowers confidence in the laughter's source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3008,
+  "output_tokens": 1730
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5KZzfg4Etz7vaxH"
+}

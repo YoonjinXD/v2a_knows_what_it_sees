@@ -1,0 +1,83 @@
+{
+ "clip_id": "yUo3x9A--fI_000145",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yUo3x9A--fI_000145.events.json",
+  "video": "yUo3x9A--fI_000145.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Low confidence (0.25), with weak scores from both PANNs (0.32) and BEATs (0.19). Nothing on screen suggests snoring, and the scene is a static cartoon image."
+  },
+  {
+   "name": "housefly buzzing",
+   "audioset_labels": [
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "housefly buzzing",
+   "reason": "Very brief event (0.2 s) heard only by BEATs (0.57); PANNs scored it 0.0. No insect is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two speech events agree across both taggers (confidence 0.53 and 0.56). The only figure is a cartoon tissue box character on a static image, and the description reports no people or visible sound sources, so it is unclear whether the character is the speaker or whether this is narration."
+  }
+ ],
+ "notes": "Static image with no people and no visible sound sources. The speech may be narration or a cartoon character's voice, which the frames cannot settle, so it is kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2081,
+  "output_tokens": 1387
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iCWcd22hzDCifhQ3"
+}

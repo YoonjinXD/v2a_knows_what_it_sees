@@ -1,0 +1,78 @@
+{
+ "clip_id": "PWTA3tnJuWM_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PWTA3tnJuWM_000015.events.json",
+  "video": "PWTA3tnJuWM_000015.video_tags.json",
+  "caption": "PWTA3tnJuWM_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a young child dancing in front of a television, though the video model reports no speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech runs the whole clip with moderate confidence from both taggers, and the caption confirms a child speaking. A child is visible, but the video model says nobody is speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "child laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child laughing",
+   "reason": "Only the caption describes child laughter, with no audio event or timing, so it may not be present. It is never removed."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events at very low confidence (0.13 to 0.14) that both taggers weakly hear. The caption does not mention them, and an acoustic environment label is not a sound source."
+  }
+ ],
+ "notes": "The child speech may be the child on screen or an off-screen speaker; the video model's negative speaking answer conflicts with the visible child. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2579,
+  "output_tokens": 1340
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxdgJtjbf7zEdic6v"
+}

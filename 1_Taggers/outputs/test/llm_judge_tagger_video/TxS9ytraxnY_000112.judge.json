@@ -1,0 +1,81 @@
+{
+ "clip_id": "TxS9ytraxnY_000112",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TxS9ytraxnY_000112.events.json",
+  "video": "TxS9ytraxnY_000112.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (main)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech from 5.75 to 10.02 s (confidence 0.61). The video shows only a car door and interior, with no people on screen and no one speaking, so the voice is off-screen."
+  },
+  {
+   "name": "speech (brief early event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very short event at 4.25 to 4.65 s with confidence 0.27. PANNs scores it at 0.01 and only BEATs hears it (0.52), so the evidence is inconsistent."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Weak event at 4.5 to 5.75 s with confidence 0.15 (PANNs 0.17, BEATs 0.13). No animal is visible, and the detection is too weak to trust."
+  }
+ ],
+ "notes": "The clip shows a close-up of a car door opening and closing, with no people on screen. The sustained speech from 5.75 s onward is likely narration or dialogue added from off-screen, so it is removed. The early speech and animal events are low-confidence and are kept as false detections rather than removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2065,
+  "output_tokens": 1217
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPN7nDLxWZQ4HL2"
+}

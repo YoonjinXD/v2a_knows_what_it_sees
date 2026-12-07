@@ -1,0 +1,112 @@
+{
+ "clip_id": "BcBi3aKtqJk_000177",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BcBi3aKtqJk_000177.events.json",
+  "video": "BcBi3aKtqJk_000177.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.15
+    },
+    {
+     "start": 3.7,
+     "end": 4.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0-3.15s and 3.7-4.2s (confidence 0.53, supported by BEATs). No musical instrument or performer is visible, and the video describes only dancers with music playing in the background, so the music is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0-4.5s and 8.65-10.01s (confidence 0.51 and 0.36). The video reports no one speaking or singing on screen, so the voice is likely narration or voice-over."
+  },
+  {
+   "name": "foot taps",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 8.15
+    },
+    {
+     "start": 8.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "dancers moving in the studio (possible footfalls, not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "Tap is tagged at 3.7-8.15s and 8.35-10.01s with moderate BEATs scores (0.51, 0.43) but weak PANNs scores (0.14, 0.11). Dancers are visible, so the source could be on screen, but the evidence is inconsistent."
+  },
+  {
+   "name": "thump, thud",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "dancers moving (possible jumps or stomps, not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Thump, thud is tagged at 4.15-10.01s with low confidence (0.2, both models near 0.2). Dancing could produce it, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Chopping (food) (0.3-1.9s, confidence 0.14, BEATs 0.0) and Clapping (3.85-4.5s, confidence 0.06) are weak single-model or near-zero detections and are dropped as false detections. Clip has edited overlays and no visible instruments, so the music is likely added in post-production. Speech has no on-screen speaker, so it is treated as voice-over.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2453,
+  "output_tokens": 1514
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAFeJ8Bqsm51PsQy"
+}

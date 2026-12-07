@@ -1,0 +1,81 @@
+{
+ "clip_id": "q3kIovi3flQ_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q3kIovi3flQ_000018.events.json",
+  "video": "q3kIovi3flQ_000018.video_tags.json",
+  "caption": "q3kIovi3flQ_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a small bird perched on a branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers hear bird calls at low-to-moderate confidence across the clip, and the caption describes birds chirping and singing; the video shows a bird perched on a branch, so the source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "green foliage in the environment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind at the start and end, and the video shows foliage outdoors, but the tagger hits for rural ambience are brief and weak (confidence about 0.08), so the wind is not strongly supported by the audio events."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A brief event at 8.65-9.6 s with confidence 0.11, heard only weakly by the taggers and not described by the caption as a separate sound."
+  }
+ ],
+ "notes": "The bird is the only visible sound source and no speech or music is reported. The wind is a caption-only sound with no timed audio event, so its verdict is marked on_screen only because the foliage environment is shown; it is never removed in any case.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3044,
+  "output_tokens": 611
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJWR9D1F2biAVjC"
+}

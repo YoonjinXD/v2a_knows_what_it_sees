@@ -1,0 +1,46 @@
+{
+ "clip_id": "Skrr-UgHeHg_000008",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Skrr-UgHeHg_000008.events.json",
+  "video": "Skrr-UgHeHg_000008.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roar",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "lion roaring in grassy area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roaring",
+   "reason": "All four overlapping tagger labels cover the full clip and describe the same roaring animal sound. The video shows a lion roaring throughout, so the source is visible despite moderate-to-low tagger confidence."
+  }
+ ],
+ "notes": "Four hierarchy-overlapping labels were merged into one sound. Confidence is modest (0.21 to 0.36), but the visible lion matches the label, so nothing is removed. The video has edited overlays, which does not affect this judgment.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2133,
+  "output_tokens": 454
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9XzceGya9pJDfCT"
+}

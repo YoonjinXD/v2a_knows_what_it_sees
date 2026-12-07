@@ -1,0 +1,118 @@
+{
+ "clip_id": "URXTbbVjq70_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "URXTbbVjq70_000040.events.json",
+  "video": "URXTbbVjq70_000040.video_tags.json",
+  "caption": "URXTbbVjq70_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ball bounce/impact",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.7
+    }
+   ],
+   "visible_source": "squash ball being struck against the wall by a racket",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball bounce",
+   "reason": "Moderate confidence from both taggers (0.19 PANNs, 0.32 BEATs) at 3.5-4.7 s, and the caption's 'thumping' fits the visible squash ball hitting the wall, so the source is on screen."
+  },
+  {
+   "name": "squeaking and clattering (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeaking clattering",
+   "reason": "The caption describes squeaking and clattering, but no tagger event supports them and they have no timing; a court's squeak or racket contact could explain them, so they are left in place."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both events are weak (confidence 0.16-0.17) and no vehicle is visible in an indoor squash court."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [
+    "Bicycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 1.7,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only BEATs hears these brief events (PANNs about 0.01-0.02) and no bicycle is visible in the squash court."
+  },
+  {
+   "name": "boat or rowboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "Very low confidence (0.09-0.10) from both labels, with no water vehicle in an indoor court scene."
+  }
+ ],
+ "notes": "The squash court scene explains the impact sounds. The taggers' vehicle, bicycle and boat labels are likely spurious, and none are removed. Only the caption's squeak/clatter lacks an audio event, so it is kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 1937
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxwnBNGsqdd125zmg"
+}

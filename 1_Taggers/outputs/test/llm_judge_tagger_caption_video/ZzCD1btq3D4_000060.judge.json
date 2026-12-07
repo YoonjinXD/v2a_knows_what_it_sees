@@ -1,0 +1,151 @@
+{
+ "clip_id": "ZzCD1btq3D4_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZzCD1btq3D4_000060.events.json",
+  "video": "ZzCD1btq3D4_000060.video_tags.json",
+  "caption": "ZzCD1btq3D4_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (crowd talking and a man speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both Speech events are moderate (about 0.41 to 0.42) and the caption describes a crowd talking and a man speaking, which supports them. However, the caption's yes/no speech answer is false and the video shows one bowler who is not speaking, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "background music (pop song)",
+   "audioset_labels": [
+    "Music",
+    "Music",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    },
+    {
+     "start": 2.35,
+     "end": 7.2
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes a lively pop song with a guitar riff and the taggers agree on sustained music from 2.35 to 7.2 s and 8.0 to 10.01 s. No musical instrument or performer is visible, so the music comes from an unseen source such as a speaker or editing."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event with very low confidence (0.11) and both taggers weak; the caption does not mention singing and nobody sings on screen."
+  },
+  {
+   "name": "bowling impact (thump)",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "bowling ball hitting the lane or pins",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bowling ball impact",
+   "reason": "BEATs hears a thump at 0.65 confidence, though PANNs barely does. The caption mentions loud bangs and the video shows a bowling ball rolling down the lane, so the impact has a visible source."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A very brief event with PANNs at 0.0 and BEATs at 0.58, so the detection is weak and inconsistent. Nothing in the caption or video suggests a train."
+  },
+  {
+   "name": "large room reverberation",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "Confidence is only 0.06 and the two taggers disagree, so the event is too weak to believe. The caption does not mention it."
+  }
+ ],
+ "notes": "The bowling alley setting makes a crowd and background music plausible, but neither is visible beyond one bowler. Speech is left uncertain because the caption's speech answer conflicts with its own description. Only the music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2904,
+  "output_tokens": 2839
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4wn4oiuWxojYsZu"
+}

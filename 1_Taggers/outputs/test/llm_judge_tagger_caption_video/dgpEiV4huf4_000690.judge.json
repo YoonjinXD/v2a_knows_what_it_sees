@@ -1,0 +1,101 @@
+{
+ "clip_id": "dgpEiV4huf4_000690",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dgpEiV4huf4_000690.events.json",
+  "video": "dgpEiV4huf4_000690.video_tags.json",
+  "caption": "dgpEiV4huf4_000690.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music (mean conf 0.49 and 0.27 for the brief second event), and the caption confirms an instrumental keyboard and drum machine. No musical instrument or performer is visible, and the video has edited overlays, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only a weak, brief speech event (conf 0.26, PANNs 0.17) overlapping the music. The caption reports no speech and no one is speaking on screen."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "Only the caption mentions a skateboard rolling. No audio event supports it, and the video shows a bowling ball and pins rather than a skateboard."
+  },
+  {
+   "name": "man shouting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man shouting",
+   "reason": "Only the caption mentions a man shouting, with no audio event and no timing. The caption reports no speech, and the one visible person is not speaking on screen."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions crowd cheering, with no audio event and no timing. The video shows a single person and no crowd."
+  }
+ ],
+ "notes": "The caption's sound sequence (music, skateboard, shouting, cheering) only partly matches the taggers and the video. Only the music is removed. Speech is a weak false detection, and the caption-only sounds are kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2537,
+  "output_tokens": 1807
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzw67AGh8cmUqa85b"
+}

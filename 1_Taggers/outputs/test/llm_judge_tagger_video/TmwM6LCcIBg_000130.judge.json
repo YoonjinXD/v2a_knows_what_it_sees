@@ -1,0 +1,120 @@
+{
+ "clip_id": "TmwM6LCcIBg_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TmwM6LCcIBg_000130.events.json",
+  "video": "TmwM6LCcIBg_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Middle Eastern music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    },
+    {
+     "start": 9.5,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across nearly the whole clip with moderate confidence (0.59), but no instrument is visible. The video reports the dancer singing on screen, which could be the source, while the edited overlay and absent instruments suggest a backing track, so the evidence conflicts."
+  },
+  {
+   "name": "tabla and percussion",
+   "audioset_labels": [
+    "Tabla",
+    "Percussion",
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 0.05,
+     "end": 0.7
+    },
+    {
+     "start": 0.35,
+     "end": 0.55
+    },
+    {
+     "start": 4.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 5.65
+    },
+    {
+     "start": 6.35,
+     "end": 6.6
+    },
+    {
+     "start": 9.05,
+     "end": 9.6
+    },
+    {
+     "start": 9.15,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tabla drum",
+   "reason": "Brief, low-confidence tabla, percussion and drum events are heard almost only by BEATs (PANNs scores near 0). No percussion instrument is visible, and the events are inconsistent across the clip."
+  },
+  {
+   "name": "string instrument (banjo or violin)",
+   "audioset_labels": [
+    "Banjo",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "banjo or violin",
+   "reason": "Two very brief events with confidence 0.06 and 0.09 and near-zero BEATs scores for banjo and low PANNs scores for violin. The audio evidence is too weak to believe these sounds are present."
+  }
+ ],
+ "notes": "Only the 'music' sound could plausibly be off-screen. It is marked uncertain because the dancer is singing on screen. Removal is withheld for all sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2799,
+  "output_tokens": 1895
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKxF1TdS6TndpnYg"
+}

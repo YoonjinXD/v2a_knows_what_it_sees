@@ -1,0 +1,111 @@
+{
+ "clip_id": "Zc7DmNELxM8_000524",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Zc7DmNELxM8_000524.events.json",
+  "video": "Zc7DmNELxM8_000524.video_tags.json",
+  "caption": "Zc7DmNELxM8_000524.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence about 0.45 to 0.54) and the caption reports a man speaking with no voice-over. The video shows no people, so the speaker is off screen."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption describes a motorboat at the start, but the tagger confidences are low (Vehicle 0.2, Car 0.1) and the Car events are weak for BEATs. No boat or vehicle is visible, only a rooftop pool and city buildings, so the evidence conflicts."
+  },
+  {
+   "name": "traffic noise",
+   "audioset_labels": [
+    "Traffic noise, roadway noise",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "traffic noise",
+   "reason": "Brief events with confidence around 0.06 to 0.08, heard weakly by one or both taggers, and the caption does not mention traffic. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water in rooftop pool, flowing and splashing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption mentions water splashing and the video shows water splashing in the pool, but no audio event supports it, so it has no timing and cannot be confirmed as audible."
+  }
+ ],
+ "notes": "Speech is the main off-screen candidate, since no one visible speaks. The motorboat sound is plausible from the caption but weakly tagged and not visible, so it is left uncertain. Traffic events are too weak to act on.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2923,
+  "output_tokens": 2178
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9QhtW4khUJPPziJ"
+}

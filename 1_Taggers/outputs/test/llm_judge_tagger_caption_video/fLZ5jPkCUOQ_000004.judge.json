@@ -1,0 +1,141 @@
+{
+ "clip_id": "fLZ5jPkCUOQ_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fLZ5jPkCUOQ_000004.events.json",
+  "video": "fLZ5jPkCUOQ_000004.video_tags.json",
+  "caption": "fLZ5jPkCUOQ_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 2.55
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    },
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes bird chirping and singing, and the taggers agree on birds, but each event is weak and only BEATs hears the later two. No bird is visible, though the gibbon could plausibly make chirp-like sounds, so the source is undecided."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 5.55
+    },
+    {
+     "start": 8.2,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal call",
+   "reason": "BEATs hears an animal sound at 5.05-5.55 s (0.59) but PANNs barely does, and the 8.2-8.55 s event is near-silent to PANNs. The caption does not mention an animal call, but the visible gibbon could be the source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no audio event and no dog visible. It has no timing and may not be there, so it is kept."
+  },
+  {
+   "name": "opera singing",
+   "audioset_labels": [
+    "Opera"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "opera singing",
+   "reason": "A 0.2 s event at 0.28 confidence heard only by BEATs, with no matching caption or visible singer."
+  },
+  {
+   "name": "theremin-like music",
+   "audioset_labels": [
+    "Theremin",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin music",
+   "reason": "Two overlapping events heard only by BEATs (0.62 and 0.54) while PANNs reports nothing. The caption reports no music and no instrument is visible, so the detection is inconsistent."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Belly laugh",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Very low confidence (0.06-0.08), with PANNs weak and BEATs at zero. The caption does not mention laughter and no person is on screen."
+  }
+ ],
+ "notes": "The gibbon is the only visible sound source, and the tagged bird and animal sounds may come from it or from unseen animals. Nothing is marked for removal because the evidence is too thin to call any sound off-screen with confidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2898,
+  "output_tokens": 2699
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJCaEV6kiLH1jtx"
+}

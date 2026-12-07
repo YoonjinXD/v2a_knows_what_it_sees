@@ -1,0 +1,124 @@
+{
+ "clip_id": "nC3S8LBLL9I_000564",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nC3S8LBLL9I_000564.events.json",
+  "video": "nC3S8LBLL9I_000564.video_tags.json",
+  "caption": "nC3S8LBLL9I_000564.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver",
+   "audioset_labels": [
+    "Electric shaver, electric razor",
+    "Electric toothbrush"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.35
+    },
+    {
+     "start": 7.95,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "barber using clippers on a person's hair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "Both taggers and the caption report an electric shaver, and the video shows a barber cutting hair, which is consistent with clippers buzzing. The source is visible, so it is kept."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "Only brief, low-confidence tagger events (0.13 and 0.2) are present, and the caption does not mention a toothbrush. The detection is too weak to trust and is merged into the shaver sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.15
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with moderate to strong confidence (0.58 over the main span) and the caption reports a man speaking. The video describes no one speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "inside, small room",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.09 is a room-acoustics label rather than a distinct sound. The evidence is too weak to believe it is present."
+  },
+  {
+   "name": "man coughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man coughing",
+   "reason": "The caption mentions a man coughing, but no audio event supports it and it has no timing. It is too thin to decide, so it is not removed."
+  }
+ ],
+ "notes": "The video has an edited overlay and no one speaking on screen, so the speech is judged off-screen and removed. The coughing is caption-only and has no timing, so it stays uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2741,
+  "output_tokens": 1618
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCScMeYoAMmnXJjH"
+}

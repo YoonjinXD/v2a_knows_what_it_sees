@@ -1,0 +1,80 @@
+{
+ "clip_id": "ioTmuyoOeV8_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ioTmuyoOeV8_000018.events.json",
+  "video": "ioTmuyoOeV8_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief event with conflicting taggers (PANNs 0.01, BEATs 0.53) and low mean confidence 0.27; no instrument or performer is visible."
+  },
+  {
+   "name": "brief vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle sound",
+   "reason": "Very short event with weak, agreeing scores from both taggers (0.12 each), too thin to believe."
+  },
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "car tire pressing down on objects on pavement",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Merged Vehicle and Car events over 6.1-10.0 s with low confidence (about 0.2-0.3). A car tire is visible, which could produce a crunching or rolling sound, but no engine or full vehicle is shown, so the evidence conflicts."
+  }
+ ],
+ "notes": "The Vehicle and Car events overlap in the hierarchy and were merged. The 2.55-2.9 s vehicle event and the 0.15-0.35 s music event are weak detections. Nothing is removed, since the only sustained sound is ambiguous and the visible tire could plausibly be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2199,
+  "output_tokens": 1387
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipidbWyfJ5hxPnKo"
+}

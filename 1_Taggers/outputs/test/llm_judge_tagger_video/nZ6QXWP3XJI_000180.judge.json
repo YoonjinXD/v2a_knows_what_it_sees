@@ -1,0 +1,100 @@
+{
+ "clip_id": "nZ6QXWP3XJI_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nZ6QXWP3XJI_000180.events.json",
+  "video": "nZ6QXWP3XJI_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Ukulele"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and Ukulele events overlap from 0 to 5.05 s and both taggers hear them (BEATs 0.73 for Music). The video lists no visible musical instruments and only a person speaking, and the overlay flag suggests edited-in music, so the source is not on screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "single person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech from 7.05 to 10.01 s is heard by both taggers (confidence 0.59), and the video shows one person speaking on screen."
+  },
+  {
+   "name": "mandolin",
+   "audioset_labels": [
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "A 0.2 s event with PANNs confidence 0.02 and BEATs 0.52, so only one tagger hears it weakly. No instrument is visible."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "A brief event with overall confidence 0.07 (PANNs 0.1, BEATs 0.05) that both taggers barely register, so the audio evidence is too weak."
+  }
+ ],
+ "notes": "The video mentions rustling wind from clouds, but no wind event appears in the audio taggers, so no wind sound is listed. The background music is judged off-screen because no instrument or performer is visible while music plays.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2200,
+  "output_tokens": 1487
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyqcgdoQzAp3iHz5"
+}

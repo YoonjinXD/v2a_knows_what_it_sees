@@ -1,0 +1,79 @@
+{
+ "clip_id": "mR8Hj0PLPz0_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mR8Hj0PLPz0_000017.events.json",
+  "video": "mR8Hj0PLPz0_000017.video_tags.json",
+  "caption": "mR8Hj0PLPz0_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine / vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The Vehicle tagger fires across the whole clip (confidence 0.38, PANNs 0.52, BEATs 0.24) and the caption describes an idling and revving motorcycle engine passing by. The video shows only a fire extinguisher, snow and fire, with no vehicle or engine visible, so the engine sound is off-screen."
+  },
+  {
+   "name": "car, truck or engine pass-by (weak)",
+   "audioset_labels": [
+    "Car",
+    "Truck",
+    "Engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "These brief Car, Truck and Engine events have very low confidence (0.06 to 0.09), with BEATs scores of 0.08 or less, so they are too weak to trust as separate sounds. The caption's passing vehicle is already covered by the whole-clip vehicle sound above."
+  }
+ ],
+ "notes": "The video shows a fire extinguisher spraying and fire crackling, but no audio events or caption mention these sounds, so they are not listed. No speech or music is reported by either the taggers or the caption.",
+ "remove": [
+  "motorcycle engine"
+ ],
+ "usage": {
+  "input_tokens": 2841,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzACsyqSSF5jaTKGf"
+}

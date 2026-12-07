@@ -1,0 +1,66 @@
+{
+ "clip_id": "_XyxrZDZ36E_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_XyxrZDZ36E_000034.events.json",
+  "video": "_XyxrZDZ36E_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events with low confidence (0.21 and 0.3) and weak PANNs scores (0.15 and 0.13), so the evidence is inconsistent. The video reports no speaking or singing person on screen, only a construction worker who is not described as talking."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Animal and Bird are the same hierarchical sound in one window at 8.65-10.0 s, with very low confidence (0.14 and 0.15) from both taggers. No bird or animal is visible; only trees appear in the background, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The clip shows a construction worker on a roof, and the video reports no hammering or sawing audio events, so no on-screen sound is tagged. All four tagger events are weak and low-confidence, so they are judged false detections and none is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2144,
+  "output_tokens": 1086
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEk1pGRmjRVmj69A"
+}

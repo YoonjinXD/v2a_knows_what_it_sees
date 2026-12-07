@@ -1,0 +1,53 @@
+{
+ "clip_id": "TOEwQXeyNe8_000210",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TOEwQXeyNe8_000210.events.json",
+  "video": "TOEwQXeyNe8_000210.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "three cows in a fenced area, which could moo or grunt but are not clearly vocalizing; no dog is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Taggers weakly report animal or dog sounds (confidence 0.11 to 0.27). The visible animals are cows, which can plausibly make these sounds, but the dog label has no visible dog to match, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "Every tagger event is low-confidence (at most 0.27), and the dog-labelled events are brief and weak. The sound is kept as uncertain rather than removed because a visible cow could be the source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2330,
+  "output_tokens": 1069
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hzMfbHjwDupsZV71"
+}

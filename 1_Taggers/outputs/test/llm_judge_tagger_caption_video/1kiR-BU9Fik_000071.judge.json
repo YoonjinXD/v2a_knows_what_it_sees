@@ -1,0 +1,120 @@
+{
+ "clip_id": "1kiR-BU9Fik_000071",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1kiR-BU9Fik_000071.events.json",
+  "video": "1kiR-BU9Fik_000071.video_tags.json",
+  "caption": "1kiR-BU9Fik_000071.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (whispering, person speaking into microphone)",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "person sitting in bedroom speaking into a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech and Whispering events cover 0 to 7.75 s with moderate confidence (0.52 and 0.49) from both taggers, and the caption confirms soft whispering. The video shows one person speaking into a microphone, so the source is visible."
+  },
+  {
+   "name": "chewing or biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing and Biting events are brief and weak (confidence 0.09 to 0.17), and the caption does not mention chewing or biting. Nothing visible eats on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single 0.3 s event with very low confidence (0.06 to 0.07), heard weakly by only one tagger. The caption and video show no animal."
+  },
+  {
+   "name": "late speech blips",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.1,
+     "end": 8.35
+    },
+    {
+     "start": 9.1,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events after 8 s have very low confidence (0.26 and 0.27). PANNs scores are near zero (0.0 and 0.01) while BEATs alone gives about 0.5, so the detection is inconsistent."
+  },
+  {
+   "name": "tick and breathing sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption repeatedly describes high-pitched tick sounds and rhythmic breathing, but no audio event supports them and there is no timing. The caption text is degenerate and repetitive, so these may not be present."
+  }
+ ],
+ "notes": "Speech is the main sound and is on screen. Caption output is degenerate repetition, so caption-only sounds are kept as uncertain and never removed. No speech or music is reported as voice-over or background score, and no music is reported, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3842,
+  "output_tokens": 1974
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyNLD9sybkbn1h1dR"
+}

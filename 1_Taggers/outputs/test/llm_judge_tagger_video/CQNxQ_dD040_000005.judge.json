@@ -1,0 +1,47 @@
+{
+ "clip_id": "CQNxQ_dD040_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CQNxQ_dD040_000005.events.json",
+  "video": "CQNxQ_dD040_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "knock",
+   "audioset_labels": [
+    "Knock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.4,
+     "end": 1.65
+    },
+    {
+     "start": 9.15,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "knock",
+   "reason": "Two brief Knock events with low confidence (0.31 and 0.30). PANNs scores are near zero (0.04 and 0.00), so only BEATs hears them weakly. No knocking source is visible; the video shows a horse running in a field."
+  }
+ ],
+ "notes": "The horse's galloping hooves and breathing are possible sounds but the taggers did not detect them, so they are not listed. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2007,
+  "output_tokens": 357
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAzjQr3GZQJEJ5bM"
+}

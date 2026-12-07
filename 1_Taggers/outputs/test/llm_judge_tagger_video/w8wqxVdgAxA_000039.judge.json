@@ -1,0 +1,46 @@
+{
+ "clip_id": "w8wqxVdgAxA_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "w8wqxVdgAxA_000039.events.json",
+  "video": "w8wqxVdgAxA_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train or vehicle noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "All events are very low confidence (0.05 to 0.12), and the train-related labels are weak in both taggers (BEATS is near 0 for most). The only visible source is a metalworking lathe, which does not match a train or vehicle, so the detection is likely spurious."
+  }
+ ],
+ "notes": "The clip shows a close-up of a metalworking lathe with no people or vehicles visible. The rail and vehicle labels are weak and inconsistent between the two taggers, so they are treated as false detections and not removed. The lathe's whirring or screeching is not tagged and is not evaluated here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2415,
+  "output_tokens": 760
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqvhBj73mUfX361j"
+}

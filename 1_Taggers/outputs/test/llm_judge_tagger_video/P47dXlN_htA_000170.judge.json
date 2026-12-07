@@ -1,0 +1,50 @@
+{
+ "clip_id": "P47dXlN_htA_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "P47dXlN_htA_000170.events.json",
+  "video": "P47dXlN_htA_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "choral music / singing",
+   "audioset_labels": [
+    "Music",
+    "Choir",
+    "Singing",
+    "Opera",
+    "Christian music",
+    "Gospel music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "choir singing",
+   "reason": "Music is heard across the whole clip at 0.57 confidence from both taggers, with choir and singing labels overlapping. The video is a static image of a tree, rocks and sky, with no singer, choir or instrument visible, so the source is off-screen. The brief opera and gospel events are weak and add no separate sound."
+  }
+ ],
+ "notes": "Only one distinct sound was kept: the sustained choral music, merged from overlapping hierarchy labels. The brief low-confidence opera events were folded into it. The camera shutter click suggested by the video description has no matching audio event, so it was not listed.",
+ "remove": [
+  "choir singing"
+ ],
+ "usage": {
+  "input_tokens": 2468,
+  "output_tokens": 782
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hzMfot146DbYM4De"
+}

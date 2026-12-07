@@ -1,0 +1,114 @@
+{
+ "clip_id": "8kbHA22EWd0_000330",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8kbHA22EWd0_000330.events.json",
+  "video": "8kbHA22EWd0_000330.video_tags.json",
+  "caption": "8kbHA22EWd0_000330.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Punk rock",
+    "Rock music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rock music",
+   "reason": "Music is strongly detected by both taggers over 0-6.4 s (conf 0.62), and the caption describes a rock song with vocals, drums, guitar and bass. The video shows no visible instrument and no singer on screen, and the overlay flag suggests editing, so the music is added rather than visibly produced. The punk rock and rock music events are hierarchy duplicates that overlap this span."
+  },
+  {
+   "name": "male speech (late clip)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (conf 0.53) and the caption reports a man speaking. The video says no one is speaking or singing on screen and the voice is not visibly produced, so the speaker is judged off-screen."
+  },
+  {
+   "name": "brief speech (early clip)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event at 1.3-1.6 s with conf 0.29 is heard by only one tagger (BEATs 0.56, PANNs 0.02). The caption does not describe speech at this point, so the detection is too weak to trust."
+  },
+  {
+   "name": "skateboard sound",
+   "audioset_labels": [
+    "Skateboard"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "skateboarder on a skateboard (visible in the 0-2 s falling action)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard",
+   "reason": "A brief, low-confidence event (0.26, both taggers agree) at 3.2-3.85 s. A skateboard is visible in the clip, but the video places the skateboarder's action at 0-2 s, and the caption does not mention a skateboard here, so the evidence is too thin to decide."
+  },
+  {
+   "name": "car sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "cars are visible among other objects in the scene",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption repeatedly describes a car sound and a car skidding, but no audio event supports it and it has no timing. Cars appear in the video, but whether they make this sound is unclear, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "The caption is highly repetitive and unreliable in its later parts, so it is weighted less than the tagger events. The speech and music calls rest on both taggers agreeing and on the video showing no visible speakers or instruments. The skateboard and car sounds are both unresolved and kept.",
+ "remove": [
+  "rock music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3419,
+  "output_tokens": 2720
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDRjFk8Y6ePumTnB"
+}

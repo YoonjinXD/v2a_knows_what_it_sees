@@ -1,0 +1,118 @@
+{
+ "clip_id": "LEnZ2fTT1cE_000307",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LEnZ2fTT1cE_000307.events.json",
+  "video": "LEnZ2fTT1cE_000307.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (voice-over)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice-over",
+   "reason": "Strong speech event (confidence 0.57, PANNs 0.61, BEATs 0.53) late in the clip, but no one on screen is speaking or singing and the video has an edited overlay, so this is likely narration added in editing."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event where the taggers disagree strongly (PANNs 0.02, BEATs 0.55), so the detection is inconsistent and weak."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Low confidence (0.12) and weakly heard by both taggers (PANNs 0.18, BEATs 0.07); no vehicle is visible on the skiing slope."
+  },
+  {
+   "name": "animal or dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Merged Animal and Dog events are low confidence (0.14 and 0.07) with weak agreement between taggers, and no animal is visible."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very weak single event (confidence 0.09, PANNs 0.12, BEATs 0.06) that is too thin to believe."
+  }
+ ],
+ "notes": "The visible skiing sound (skis on snow) has no matching audio event, so it is not listed. The late speech is removed as off-screen voice-over because no one on screen speaks and the video has overlays. The other events are weak and marked as false detections, so they are kept.",
+ "remove": [
+  "speech voice-over"
+ ],
+ "usage": {
+  "input_tokens": 2270,
+  "output_tokens": 1805
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h824CzJKWb27zkT2"
+}

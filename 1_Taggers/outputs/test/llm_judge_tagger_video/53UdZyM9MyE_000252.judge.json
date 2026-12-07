@@ -1,0 +1,47 @@
+{
+ "clip_id": "53UdZyM9MyE_000252",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "53UdZyM9MyE_000252.events.json",
+  "video": "53UdZyM9MyE_000252.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crushing sound",
+   "reason": "Two short Crushing events with low confidence (0.15 and 0.21) where BEATs scores are near zero (0.02 and 0.01), so only PANNs weakly hears them. The person handling yellow material could make a crinkling sound, but the tagger evidence is too weak to believe a crushing sound is present."
+  }
+ ],
+ "notes": "Both events are the same label and were kept as separate spans because they do not overlap. The video shows a person manipulating yellow material with no speech or instruments, and it has an edited overlay, but none of this changes the weak audio evidence. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2013,
+  "output_tokens": 493
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJByoPa8y2eCtmci"
+}

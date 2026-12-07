@@ -1,0 +1,109 @@
+{
+ "clip_id": "VEmOUHxessE_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VEmOUHxessE_000010.events.json",
+  "video": "VEmOUHxessE_000010.video_tags.json",
+  "caption": "VEmOUHxessE_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "man at desk speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech tagged at 0.59 by both taggers over 0-6.2s, the caption reports speech with no voice-over, and the video shows one man speaking on screen."
+  },
+  {
+   "name": "room acoustics",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room reverberation",
+   "reason": "A single brief event at 0.10 confidence, weak in both taggers, and it describes room acoustics rather than a distinct sound."
+  },
+  {
+   "name": "impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption repeatedly describes series of impact sounds with no timing, and the only tagger match is a weak cap gun event, so the evidence is too thin to decide."
+  },
+  {
+   "name": "cap gun",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun shot",
+   "reason": "A brief event at 0.09 confidence, weak in both taggers, and the caption does not clearly confirm a gun sound at that time."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged at 0.54 by both taggers over 8.65-10.01s, but the caption says there is no music and the video shows no instrument or music source, so the evidence conflicts."
+  }
+ ],
+ "notes": "The caption's repeated speech and impact text is degenerate, so it was weighed lightly. The keyboard typing listed as a possible laptop sound has no matching audio event and was not added as a sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3257,
+  "output_tokens": 1684
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyX1f7rmpe7R3n8nv"
+}

@@ -1,0 +1,91 @@
+{
+ "clip_id": "9W4cZpE6tH8_000037",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9W4cZpE6tH8_000037.events.json",
+  "video": "9W4cZpE6tH8_000037.video_tags.json",
+  "caption": "9W4cZpE6tH8_000037.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hammer strike",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "blacksmith hammering the metal",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "The Hammer tagger event at 0.0-0.65s (confidence 0.33, both taggers weakly agree) matches the blacksmith visibly hammering the glowing metal. The caption does not mention hammering, but the video shows the source."
+  },
+  {
+   "name": "machine or vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "machine running",
+   "reason": "A long Vehicle event (confidence 0.2, panns 0.22, beats 0.19) is weak. The caption describes a machine running and stopping, which may be this sound, but no vehicle is visible and the only visible machinery is the blacksmith's tools. Evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Subway, metro, underground",
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Several train and subway labels recur in three short bursts, but every event has low confidence (0.06-0.10) and BEATs scores are near zero (0.01-0.03). The caption and video show no trains, so the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The caption reports no speech or music. Its 'machine running' and 'door opening' descriptions have no clear tagger counterpart beyond the weak Vehicle event, and no door is visible. No off-screen sound is confirmed, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3001,
+  "output_tokens": 1530
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5jtDQAGo9TLoxEQ"
+}

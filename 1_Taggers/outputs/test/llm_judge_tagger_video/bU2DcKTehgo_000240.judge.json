@@ -1,0 +1,98 @@
+{
+ "clip_id": "bU2DcKTehgo_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bU2DcKTehgo_000240.events.json",
+  "video": "bU2DcKTehgo_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip at confidence 0.6, with both taggers agreeing. The video reports no one speaking or singing on screen, and the visible guitar-shaped object produces no voice, so the speech is off-screen."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban outdoor ambience",
+   "reason": "Four brief events at confidence 0.07 to 0.11 with weak scores from both taggers. The evidence is too thin to believe this sound is present."
+  },
+  {
+   "name": "children playing and running",
+   "audioset_labels": [
+    "Children playing",
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Two short events at confidence 0.08 and 0.14, heard weakly by the taggers and not clearly consistent with each other. The video shows no running or playing children, so this is most likely a false detection."
+  }
+ ],
+ "notes": "The video shows a guitar-shaped object being played, but no audio event matches strumming, so no instrument sound is listed. The speech is the only sound strong enough to judge, and it is removed as off-screen. The other events are weak and short, so they are marked as false detections and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2356,
+  "output_tokens": 1093
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZZouUWSs29oVtC"
+}

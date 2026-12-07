@@ -1,0 +1,115 @@
+{
+ "clip_id": "9S69B4UvI-M_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9S69B4UvI-M_000000.events.json",
+  "video": "9S69B4UvI-M_000000.video_tags.json",
+  "caption": "9S69B4UvI-M_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (reggae track)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers over most of the clip (confidence 0.62), and the caption confirms music with an instrumental reggae description. The video is a static cartoon image with no visible instrument or performer, so the music is added in editing and not produced on screen."
+  },
+  {
+   "name": "percussion",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "A brief event at confidence 0.12, with both taggers weak (PANNs 0.15, BEATs 0.08). The caption does not mention percussion."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief event at confidence 0.14, with both taggers weak (PANNs 0.17, BEATs 0.1). The caption does not mention an instrument, and none is visible."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption describes a bell at the start, but no audio event supports it and no bell is visible in the video. It has no timing and may not be present."
+  },
+  {
+   "name": "door opening",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "The caption mentions a door opening, but no audio event supports it and no door is listed among the visible objects. It may not be present."
+  },
+  {
+   "name": "footsteps on hard surface",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption describes a person walking on a hard surface, but no audio event supports it. The video shows a cartoon boy and girl riding a bicycle, not walking, so the evidence conflicts."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so visible sources are limited. Only the background music is confidently off-screen and removed. The two weak tagger events are judged false detections. Caption-only sounds are kept as uncertain and never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1472
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzs7u1uCM2NZg2ifN"
+}

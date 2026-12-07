@@ -1,0 +1,67 @@
+{
+ "clip_id": "OoUncWICg-s_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OoUncWICg-s_000110.events.json",
+  "video": "OoUncWICg-s_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip at moderate confidence (0.68, both taggers agree). The video is a static image of chord diagrams and lyrics with no performer or playing instrument shown, so the music has no visible source."
+  },
+  {
+   "name": "plucked string instrument (ukulele, mandolin, guitar)",
+   "audioset_labels": [
+    "Musical instrument",
+    "Plucked string instrument",
+    "Ukulele",
+    "Mandolin",
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "ukulele shown only as a depiction, if at all",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ukulele playing",
+   "reason": "Instrument labels are low confidence (0.09 to 0.28) and inconsistent across ukulele, mandolin and guitar, with short overlapping spans. The video lists a ukulele among visible instruments, but the frame is a static chord-diagram image, so it is unclear whether a real instrument is producing the sound."
+  }
+ ],
+ "notes": "Static image with overlay and website URL. The music is likely the main sound and is probably a backing track. The instrument labels are weak and overlap, so they are kept as uncertain rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2598,
+  "output_tokens": 1130
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hdHHA1GoeYCn3N9p"
+}

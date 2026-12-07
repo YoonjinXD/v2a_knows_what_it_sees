@@ -1,0 +1,132 @@
+{
+ "clip_id": "AlsDSDTiaWI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlsDSDTiaWI_000030.events.json",
+  "video": "AlsDSDTiaWI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Race car, auto racing",
+    "Vehicle",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.45
+    },
+    {
+     "start": 8.6,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "car driving through a dusty road at night",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A car is visible driving, and the video lists engine revving as a possible sound. Car, race car and vehicle labels agree on the same events, though confidences are moderate (0.25 to 0.56)."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "car tires on the dusty road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "The visible car is driving and the video lists wheels screeching as a possible sound. Skidding is heard by both taggers, though the tire squeal label itself is weak (0.11 to 0.19)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows no people and no one speaking on screen, and it has edited overlays, so the speech is likely narration. Beats-only support in later events is weak, but the speech is off-screen when present."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.5,
+     "end": 7.35
+    },
+    {
+     "start": 9.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "No musical instrument or performer is visible, and the video has edited overlays, so the music is likely added in editing. BEATs hears it (0.63), but PANNs is weak (0.16)."
+  }
+ ],
+ "notes": "Race car and motor vehicle labels were merged into the car engine sound, and skidding into tire squeal. The speech verdict is the least certain: it could be a false detection, since the PANNs scores are low.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3001,
+  "output_tokens": 1503
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hy8865uGne2wyEw5"
+}

@@ -1,0 +1,79 @@
+{
+ "clip_id": "qae-O4JFM0M_000135",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qae-O4JFM0M_000135.events.json",
+  "video": "qae-O4JFM0M_000135.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "conga drums being played by hands",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.73, both taggers agree). Conga drums are visibly played, which could produce it, but the edited overlay means a music score may have been added, so the source cannot be confirmed."
+  },
+  {
+   "name": "drumming",
+   "audioset_labels": [
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "conga drumming",
+   "reason": "A brief event at 2.25-3.2 s with very low confidence (0.18; 0.11 PANNs, 0.25 BEATs). Conga drumming is visible, but this weak, short detection is not reliable enough to count as a distinct sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 4.15-6.7 s has low confidence (0.2; 0.13 PANNs, 0.27 BEATs). The video shows one person playing drums and not speaking, so the detection is weak and unsupported."
+  }
+ ],
+ "notes": "The clip shows conga drums being played, and the music event spans the whole clip. Whether the music is the live drumming or an added score is unclear because of the edited overlay, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2057,
+  "output_tokens": 1260
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hveFrnMr6s1sD9sT"
+}

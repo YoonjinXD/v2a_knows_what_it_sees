@@ -1,0 +1,45 @@
+{
+ "clip_id": "ZfhY0JZqbQU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZfhY0JZqbQU_000030.events.json",
+  "video": "ZfhY0JZqbQU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine noise",
+   "audioset_labels": [
+    "Lawn mower",
+    "Vehicle",
+    "Engine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small engine-powered vehicle with engine running",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "Lawn mower and Vehicle cover the whole clip and two Engine events fall inside it, all matching a visibly running small engine. Tagger confidences are low (0.16 to 0.28), but the sound is consistent with a source shown on screen, so it is kept."
+  }
+ ],
+ "notes": "The lawn mower, vehicle and engine events are merged into one machine sound. Confidence is low, but the visible running engine supports keeping it. No speech or music is tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2134,
+  "output_tokens": 734
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijknmgKKZjDHv5Ud"
+}

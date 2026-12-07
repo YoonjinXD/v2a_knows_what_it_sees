@@ -1,0 +1,93 @@
+{
+ "clip_id": "V2CoRIDCU3U_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V2CoRIDCU3U_000030.events.json",
+  "video": "V2CoRIDCU3U_000030.video_tags.json",
+  "caption": "V2CoRIDCU3U_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Tagger hears speech at 0-2.25s (conf 0.41) and the caption reports a man speaking with speech present. The video shows no people (count 0, no one speaking on screen), so the speaker is off-screen. The caption's voice-over answer is false, so this is not narration, but the source is still not visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.75
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger hears music at 2.25-5.75s and 8.0-8.95s (conf 0.54 and 0.41). The caption describes a lively country tune with acoustic guitar and banjo and says it is a background score. No musical instrument or performer is visible, so the music was added in editing."
+  },
+  {
+   "name": "goose honking and calling",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "geese gathered in a field, moving slightly",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "Fowl, Goose and Honk are tagged together at 5.45-8.0s and 8.65-10.01s (confidences 0.43 to 0.54, consistent across both taggers). The caption describes duck calls, quacks and a honk in the same windows, and the video shows a flock of geese in view that could produce these calls."
+  }
+ ],
+ "notes": "The caption's duck call and quack descriptions are merged into the goose sound, since no separate audio event supports them. The tagged sounds have no audio events before 5.45s beyond speech and music, so the caption's start-of-clip duck call is not treated as a separate sound. Speech and music are judged off-screen because no people or instruments are visible.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2886,
+  "output_tokens": 1377
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxvJCTRWdemRPr8DA"
+}

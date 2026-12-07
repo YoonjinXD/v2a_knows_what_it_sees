@@ -1,0 +1,117 @@
+{
+ "clip_id": "JiBAkAwK0GM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JiBAkAwK0GM_000030.events.json",
+  "video": "JiBAkAwK0GM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.1
+    },
+    {
+     "start": 1.45,
+     "end": 2.25
+    },
+    {
+     "start": 2.8,
+     "end": 4.1
+    },
+    {
+     "start": 4.4,
+     "end": 4.95
+    },
+    {
+     "start": 9.45,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "All five Music events are weak (confidence 0.32-0.38) and PANNs scores them 0.0, so only BEATs hears them. No instrument or performer is visible, so the sound is not confirmed either way."
+  },
+  {
+   "name": "shuffle",
+   "audioset_labels": [
+    "Shuffle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 2.1
+    },
+    {
+     "start": 3.2,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shuffling sound",
+   "reason": "Two short Shuffle events at confidence about 0.31-0.36, with PANNs at 0.0 and only BEATs responding. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "A single brief event at confidence 0.12, with both taggers scoring it very low (PANNs 0.11, BEATs 0.12). No vehicle is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.95,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.25-second event with PANNs at 0.04 and BEATs at 0.53, so only one tagger responds. The video shows no one speaking on screen."
+  }
+ ],
+ "notes": "No sound is confirmed by both taggers at a usable level. All events are weak, so nothing is removed. The only visible source is a person climbing, which the tagger events do not match.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2428,
+  "output_tokens": 1237
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmBwggGbbw6ZqGoL"
+}

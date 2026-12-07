@@ -1,0 +1,103 @@
+{
+ "clip_id": "2e1tRszQIPE_000057",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2e1tRszQIPE_000057.events.json",
+  "video": "2e1tRszQIPE_000057.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the whole clip at moderate confidence (0.53, both taggers agree), but the video reports no one speaking or singing on screen and shows dialogue boxes, which suggests narration or game dialogue rather than a visible speaker."
+  },
+  {
+   "name": "background music (early)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music at 1.3-2.25 s is heard by both taggers at moderate confidence (0.37 PANNs, 0.47 BEATs), but no musical instruments are visible and the scene is a combat scene with no performer, so the music is likely added in editing or game audio."
+  },
+  {
+   "name": "music (late, weak)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The 7.05-7.55 s music event is brief and the taggers disagree strongly (PANNs 0.03, BEATs 0.56), so the evidence is too inconsistent to trust."
+  },
+  {
+   "name": "bird or fowl call",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird, rooster, cluck and fowl labels all come from one brief event at very low confidence (about 0.07), with BEATs scoring 0 and PANNs only weakly, and nothing in the video suggests birds."
+  }
+ ],
+ "notes": "Speech dominates the clip and is judged off-screen since no one on screen speaks. The early music is removed as off-screen, while the late music and the bird-like event are treated as false detections and left in place.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2327,
+  "output_tokens": 1320
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5YNKCHQRcEe36HY"
+}

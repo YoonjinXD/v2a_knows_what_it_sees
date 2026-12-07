@@ -1,0 +1,90 @@
+{
+ "clip_id": "yOq3d33TSic_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yOq3d33TSic_000240.events.json",
+  "video": "yOq3d33TSic_000240.video_tags.json",
+  "caption": "yOq3d33TSic_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle tagger hears a sound across the whole clip (confidence 0.39, both taggers moderate), and the caption describes an idling engine, a passing vehicle and a car driving away. The video description lists no vehicle on screen; the only visible sources are firefighters, a ladder and the building, so the vehicle is heard but not shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events with low confidence (0.32 and 0.39, PANNs only 0.15 and 0.30). The caption answers no to speech, and the video shows no people, so the speech detection is not credible."
+  },
+  {
+   "name": "traffic noise",
+   "audioset_labels": [
+    "Traffic noise, roadway noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "traffic noise",
+   "reason": "Two very short events with confidence around 0.09 to 0.11, with both taggers weak. The caption does not mention traffic, so this is too thin to believe."
+  }
+ ],
+ "notes": "The video suggests firefighting sounds such as sirens, water spraying and shouting, but none are detected in the audio or described in the caption, so they are not listed. The vehicle sound may be a fire engine just out of frame; it is judged off-screen because no vehicle is depicted.",
+ "remove": [
+  "vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2637,
+  "output_tokens": 1562
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4WAeBPjndg4UtHF"
+}

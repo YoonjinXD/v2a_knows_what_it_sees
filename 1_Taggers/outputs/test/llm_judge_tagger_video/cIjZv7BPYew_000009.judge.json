@@ -1,0 +1,106 @@
+{
+ "clip_id": "cIjZv7BPYew_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cIjZv7BPYew_000009.events.json",
+  "video": "cIjZv7BPYew_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip, with strong agreement from both taggers over 4.5-10.02 s (0.47). No instrument or performer is visible, the only visible source is a snowboarder, and the video has an edited overlay, so the music was likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief, weak speech event (confidence 0.22, 0.2 and 0.24 from the two taggers) overlaps the early music. The one visible person is not speaking, so it could be a voice-over, but the evidence is too thin to decide."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "One very brief event (0.2 s) with confidence 0.35. PANNs gives it 0.0 and only BEATs hears it at 0.7, and no fireworks are visible."
+  },
+  {
+   "name": "train or vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Rail transport",
+    "Train",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Weak, inconsistent detections: Vehicle is at 0.16 and the train-related labels are at 0.08-0.09, with mostly low scores from each tagger. No train or vehicle is visible, and the scene shows only a snowboarder on a slope."
+  }
+ ],
+ "notes": "The clip shows a snowboarder on a snowy slope. The only clear sound is music that is probably added in editing, which is removed. The early speech is uncertain and kept. The fireworks and train/vehicle detections are weak, inconsistent and unsupported by the visuals, so they are marked as false detections. The snowboarder's snow and wind sounds were not detected by the taggers.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2415,
+  "output_tokens": 1692
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYM8CGpC56zMu4Xq"
+}

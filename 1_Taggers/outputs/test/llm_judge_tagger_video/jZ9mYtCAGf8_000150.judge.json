@@ -1,0 +1,131 @@
+{
+ "clip_id": "jZ9mYtCAGf8_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jZ9mYtCAGf8_000150.events.json",
+  "video": "jZ9mYtCAGf8_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on screen, 4 people with speaking_on_screen true",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with moderate-to-high confidence (0.34 and 0.61), and the video shows 4 people with speaking on screen, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.7
+    },
+    {
+     "start": 4.85,
+     "end": 7.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.44), but no musical instrument is listed as visible; drums appear among the objects, which could be the source. The second event is weak on PANNs (0.04), so the evidence conflicts."
+  },
+  {
+   "name": "crowd chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "A single low-confidence event (0.15) where PANNs (0.21) and BEATs (0.09) disagree, and it mostly overlaps the speech event."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Three brief events with very low confidence (0.08 to 0.14) and weak agreement between the two taggers."
+  },
+  {
+   "name": "running",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "One brief event at very low confidence (0.09), with PANNs 0.12 and BEATs 0.06."
+  }
+ ],
+ "notes": "The barrel clattering seen on screen is not among the tagger events, so it is not listed. Music is kept as uncertain rather than removed because drums are visible but no instrument is confirmed as played.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2448,
+  "output_tokens": 1602
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRepBqjzPxJjU1Yy"
+}

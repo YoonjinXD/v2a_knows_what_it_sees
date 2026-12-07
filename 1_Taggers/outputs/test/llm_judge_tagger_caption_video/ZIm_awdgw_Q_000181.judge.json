@@ -1,0 +1,68 @@
+{
+ "clip_id": "ZIm_awdgw_Q_000181",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIm_awdgw_Q_000181.events.json",
+  "video": "ZIm_awdgw_Q_000181.video_tags.json",
+  "caption": "ZIm_awdgw_Q_000181.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.58), and the caption describes instrumental keyboard and drums. No instrument or performer is visible; the only visible activity is bowling in an alley, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the caption mentions door sounds, with no audio event and no timing. No door is described as visible, so the sound may not be present and is not removed."
+  },
+  {
+   "name": "door slamming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slamming",
+   "reason": "Only the caption mentions a door slamming, with no audio event and no timing. It is not confirmed by the taggers, so it is not removed."
+  }
+ ],
+ "notes": "The caption reports no speech or voice-over. The bowling ball and pins are possible sources of impact sounds, but the taggers do not report them, so they are not listed. The music is judged off-screen mainly because no instrument is visible and the video has an edited overlay.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2415,
+  "output_tokens": 886
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxZDViWSGMTGx5LQf"
+}

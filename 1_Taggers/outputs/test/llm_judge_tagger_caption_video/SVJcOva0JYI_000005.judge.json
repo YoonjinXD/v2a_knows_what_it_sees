@@ -1,0 +1,90 @@
+{
+ "clip_id": "SVJcOva0JYI_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SVJcOva0JYI_000005.events.json",
+  "video": "SVJcOva0JYI_000005.video_tags.json",
+  "caption": "SVJcOva0JYI_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "two white goats standing in a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "Goat and bleat labels from both taggers over 0-5.45s, and the caption describes goat bleating; the video shows two goats standing in the field, so the source is visible."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Sheep",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "two white goats standing in a field; no sheep is identified",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "The caption says a sheep bleats after the first goat, and the Sheep label is weak (about 0.22-0.30); the video shows only goats, so the sheep is not confirmed as visible or absent."
+  },
+  {
+   "name": "goat bleating (second occurrence)",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "two white goats standing in a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "The caption describes a second goat bleat near the end, and the Goat and Bleat labels over 7.7-9.6s are consistent with it; the goats are visible in the frame."
+  }
+ ],
+ "notes": "The video is a static image with two goats visible and no people. Goat bleating is supported by both taggers and the caption; the sheep sound is only weakly tagged and not seen on screen, so it is left uncertain and not removed. No speech or music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2910,
+  "output_tokens": 651
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxBPkxN5Voc2ovG2p"
+}

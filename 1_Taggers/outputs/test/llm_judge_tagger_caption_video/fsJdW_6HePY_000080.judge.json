@@ -1,0 +1,88 @@
+{
+ "clip_id": "fsJdW_6HePY_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fsJdW_6HePY_000080.events.json",
+  "video": "fsJdW_6HePY_000080.video_tags.json",
+  "caption": "fsJdW_6HePY_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two brief Animal events at very low confidence (0.10 and 0.12), with both taggers weak on each, and the caption and video show no animal."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "A 0.3 s footsteps event at low confidence (0.14, both taggers weak) is loosely supported by the caption's mention of a person running, but the video shows a tennis player on a clay court with no running sound source visible in that window."
+  },
+  {
+   "name": "ball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tennis ball being hit by the player (video suggests thunk or bounce)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "The caption describes a basketball bouncing, but no audio event supports it and the video shows a tennis ball, so the caption may be wrong and the sound's presence is unconfirmed."
+  },
+  {
+   "name": "person breathing heavily",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "heavy breathing",
+   "reason": "Only the caption reports heavy breathing, with no audio event and no timing; the visible player could produce it, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption describes a basketball scene, which conflicts with the video showing a tennis player, so caption-only sounds are treated as uncertain and never removed. No speech or music was reported by either source, so no off-screen removals are proposed for this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2534,
+  "output_tokens": 1334
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwywK4k8ydEAjcM4xw"
+}

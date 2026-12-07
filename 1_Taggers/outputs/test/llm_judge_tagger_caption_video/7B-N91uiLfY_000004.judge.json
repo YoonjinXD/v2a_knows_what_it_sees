@@ -1,0 +1,96 @@
+{
+ "clip_id": "7B-N91uiLfY_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7B-N91uiLfY_000004.events.json",
+  "video": "7B-N91uiLfY_000004.video_tags.json",
+  "caption": "7B-N91uiLfY_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fly buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Bee, wasp, etc.",
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "a fly resting in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "fly buzzing",
+   "reason": "Fly and Insect taggers agree strongly (0.75 and 0.78) over 0-6.4 s, and the caption describes a fly buzzing. The fly is visible resting in the frame. The Bee and Mosquito labels are weaker overlapping hierarchy duplicates of the same buzzing and are merged into this sound."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions birds chirping; no tagger event supports it and no birds are visible in the video, so it may not be present and has no timing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech tagger (0.5) and the caption both report a man speaking from about 7 s on, and the caption says it is not a voice-over. The video shows no people, so the speaker is not on screen."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A brief 0.65 s event with low confidence (0.16) heard weakly by both taggers and not mentioned by the caption, so it is too weak to believe."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The fly buzzing is the only visible sound source. The caption's birds are unconfirmed and left uncertain. The speech is removed as off-screen because no speaker is visible and it is not a voice-over.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2704,
+  "output_tokens": 1437
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzs832zPDq4S3pz5C"
+}

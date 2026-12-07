@@ -1,0 +1,72 @@
+{
+ "clip_id": "XI8dx3Qd-rQ_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XI8dx3Qd-rQ_000000.events.json",
+  "video": "XI8dx3Qd-rQ_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Belly laugh",
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "All four laughter labels are hierarchy duplicates over one 0.95 s event, with low confidence (0.09 to 0.19) and near-zero BEATs scores (0.02 to 0.06), so the detection is weak. No people are on screen, so it would be off-screen if real, but it is not removed because the evidence is too thin."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Pig",
+    "Oink",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "donkey standing in a fenced area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "The taggers hear animal vocalizations from about 5.45 to 8.0 s, with the strongest event at 0.28 confidence. A donkey is the only animal visible and is plausibly the source, although the tagger labels pig and oink do not match a donkey, so the sound is kept."
+  }
+ ],
+ "notes": "The laughter is likely a weak false detection, since no people are on screen and BEATs barely hears it. The animal sounds are attributed to the visible donkey, and the pig labels may be a species misclassification. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2580,
+  "output_tokens": 1341
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeEbiGd7JRW6gYB"
+}

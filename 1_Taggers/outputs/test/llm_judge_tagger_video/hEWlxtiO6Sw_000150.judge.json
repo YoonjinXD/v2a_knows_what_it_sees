@@ -1,0 +1,84 @@
+{
+ "clip_id": "hEWlxtiO6Sw_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hEWlxtiO6Sw_000150.events.json",
+  "video": "hEWlxtiO6Sw_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Single Vehicle event at low confidence (0.14; PANNs 0.17, BEATs 0.11). No vehicle is visible, only horses in an arena, so the detection is too weak to trust."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two overlapping hierarchy duplicates (Wind and Wind noise) at very low confidence (0.07), with BEATs scoring only 0.03–0.04. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Two brief events at very low confidence (0.06), with BEATs at 0.01–0.02. Trees are visible, but the audio evidence is too weak to confirm the sound."
+  }
+ ],
+ "notes": "All audio events are low confidence (max 0.14). Nothing is removed because no sound is confidently detected. The horses on screen are not heard clearly in the tagger output, and no speech or music is detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2222,
+  "output_tokens": 965
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPRfTC4P7LBVpoWC"
+}

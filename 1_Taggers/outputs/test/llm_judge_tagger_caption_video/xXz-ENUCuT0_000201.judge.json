@@ -1,0 +1,126 @@
+{
+ "clip_id": "xXz-ENUCuT0_000201",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xXz-ENUCuT0_000201.events.json",
+  "video": "xXz-ENUCuT0_000201.video_tags.json",
+  "caption": "xXz-ENUCuT0_000201.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events with low confidence (0.23 and 0.28), and the audio caption reports no speech. The video has no people on screen, so the detection is too weak to trust."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very low confidence (0.07 to 0.08) from weak tagger hits, and the caption does not mention waves or ocean. The scene is a branch, not a shoreline."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "leaves and twigs on a branch, possibly moving in the wind",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes wind at the start of the clip, but the tagger hits are weak (0.10) and fall at 5.45 to 6.7 s. The timing conflicts, and the leaves may be moving in the wind, so the verdict is uncertain."
+  },
+  {
+   "name": "rural outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event with low confidence (0.08) from both taggers, not mentioned by the caption."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "chipmunk (possible chirping source, not a bird)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no audio event timing. No bird is visible, though the chipmunk could make sounds, so the verdict is uncertain."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions dog barking, with no audio event timing and no dog visible. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The speech and ocean detections are weak and conflict with the caption, so they are treated as false detections. Wind is supported by the caption but has weak, mistimed tagger hits, so it is uncertain. Nothing is removed because no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2743,
+  "output_tokens": 2436
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYHD54My7nEudifz"
+}

@@ -1,0 +1,81 @@
+{
+ "clip_id": "2eYaXTKSpMI_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2eYaXTKSpMI_000004.events.json",
+  "video": "2eYaXTKSpMI_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    },
+    {
+     "start": 9.7,
+     "end": 9.89
+    }
+   ],
+   "visible_source": "black and white cat sitting on a porch, meowing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "The video shows a cat that is described as meowing during 0-2s, and the Cat, Meow and Domestic animals labels agree across both taggers in the 0-2.9s and 3.2-7.05s events. The later weaker events are consistent with the same cat."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 3.5
+    },
+    {
+     "start": 9.3,
+     "end": 9.89
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "No people are on screen to speak, so the speech may be a misread of the cat's vocalizations. BEATs gives moderate scores at 2.5-3.5s, but PANNs is weak there (0.24) and very weak at 9.3-9.89s (0.12), so the evidence conflicts."
+  }
+ ],
+ "notes": "Cat meows are visible and consistent across both taggers. The speech detections have no visible speaker and conflicting tagger scores, so they are left in place as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3190,
+  "output_tokens": 1343
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h4JgUTuzFn7RM1MH"
+}

@@ -1,0 +1,108 @@
+{
+ "clip_id": "Vdh_JIJCLxA_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Vdh_JIJCLxA_000070.events.json",
+  "video": "Vdh_JIJCLxA_000070.video_tags.json",
+  "caption": "Vdh_JIJCLxA_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "outdoor fjord and mountain scenery with open air",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two taggers agree on wind over 0-8 s and the caption describes wind throughout. The shown outdoor environment accounts for it, so it is ambient sound of the visible setting, though the tagger confidences are low (about 0.16)."
+  },
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "large cruise ship sailing through the fjord",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A tagger event for a water vehicle at 0.3-3.5 s, weak (confidence 0.10, BEATs 0.07). The visible cruise ship is a water vehicle, so the sound has a visible source. The caption does not mention it."
+  },
+  {
+   "name": "ocean waves and surf",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "fjord water surrounding the cruise ship",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf tagger events overlap in time and are merged. Confidences are low (about 0.10), but the visible fjord water and the ship's wake fit. The caption does not mention waves."
+  },
+  {
+   "name": "motor vehicle or car engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a motor vehicle on a road and a car, but no audio event supports this and it has no timing. The video shows a cruise ship, not a road or car, so it may not be there."
+  },
+  {
+   "name": "human voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human voice",
+   "reason": "The caption says a human voice is heard towards the end, but its speech yes/no answer is false and no speech event was detected. No people are visible, so the evidence conflicts and is too thin to decide."
+  }
+ ],
+ "notes": "The clip's audio is mostly low-confidence wind and water sounds, with the visible cruise ship and fjord accounting for most of them. The caption's vehicle and voice mentions have no audio event support and are kept, never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2857,
+  "output_tokens": 1883
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFGJMtEXUsc5jc1"
+}

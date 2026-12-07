@@ -1,0 +1,72 @@
+{
+ "clip_id": "JoE9F2eO_jE_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JoE9F2eO_jE_000080.events.json",
+  "video": "JoE9F2eO_jE_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.8
+    },
+    {
+     "start": 6.7,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events at moderate confidence (about 0.5-0.6) from both taggers, but the only person is not speaking on screen and the video has an edited overlay, so this is likely narration or voice-over."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "A brief event at 1.3-1.9 s with very low confidence (0.06-0.07) that only the PANNs tagger weakly hears (BEATs score 0.01); no keyboard is visible, the sewing machine is the only visible source."
+  }
+ ],
+ "notes": "The visible sewing machine's likely sounds (clicking, whirring) are not tagged, so they are not listed. The speech is treated as off-screen because no one on screen speaks.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2190,
+  "output_tokens": 766
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqRvB9BUeXYC8rV6"
+}

@@ -1,0 +1,118 @@
+{
+ "clip_id": "7GjdyxNBxZQ_000220",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7GjdyxNBxZQ_000220.events.json",
+  "video": "7GjdyxNBxZQ_000220.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "band behind the performer and a visible guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected by both taggers at about 0.5 confidence across most of the clip, and the video shows a band with a guitar on stage, so the instrumental sound has a visible source."
+  },
+  {
+   "name": "singing and speech vocals",
+   "audioset_labels": [
+    "Singing",
+    "Speech",
+    "Shout"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "performer singing on stage with a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing, speech and shout events are contiguous and overlapping from 0.3 to 8.65 s, all describing one vocal source. The video shows the performer singing on screen, so the voice is on-screen, though the tagger confidences are low (0.11 to 0.3)."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd and cheering are the same sound, heard at about 0.22 confidence from 6.7 s to the end. The video shows a performer and band but no audience, so the source is neither confirmed nor ruled out as off-screen."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "This is a single brief event of about 0.4 s with low confidence (0.16; PANNs 0.12, BEATs 0.21) and no visible children, so it is too weak to trust."
+  },
+  {
+   "name": "room reverberation",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor reverberation",
+   "reason": "This is a brief environmental label at very low confidence (0.1) from both taggers, so it is too weak to count as a real sound."
+  }
+ ],
+ "notes": "Music and vocals are supported by a visible band, guitar and singing performer. The crowd sound is the main ambiguity because the audience is not described. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2392,
+  "output_tokens": 1798
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iC1jD73Poii9D3QM"
+}

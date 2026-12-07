@@ -1,0 +1,49 @@
+{
+ "clip_id": "xFR4p6t6hcg_000265",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xFR4p6t6hcg_000265.events.json",
+  "video": "xFR4p6t6hcg_000265.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "black cow near a person in a grassy field, which could moo",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Tagger confidences are low (0.14 to 0.21), and the dog-specific labels do not match the visible animal, which is a cow. A cow vocalization is plausible, so the evidence is too thin and conflicting to call it on or off screen."
+  }
+ ],
+ "notes": "The dog and domestic animal labels are hierarchy duplicates of the broad Animal event and are merged into one sound. No speech or instruments are visible or tagged. The clip has no music events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2182,
+  "output_tokens": 844
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gv84J2bZ5J4dxBEK"
+}

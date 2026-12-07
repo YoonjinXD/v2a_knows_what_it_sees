@@ -1,0 +1,130 @@
+{
+ "clip_id": "h55nHk2mJgY_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h55nHk2mJgY_000022.events.json",
+  "video": "h55nHk2mJgY_000022.video_tags.json",
+  "caption": "h55nHk2mJgY_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 6.7
+    },
+    {
+     "start": 7.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 1.6-6.7 s and 7.2-10.02 s (confidence about 0.6), and the caption reports speech with no voice-over flag. The video shows only a person using tweezers, with no one speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "brief speech at clip start",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A short event at 0-0.65 s with confidence 0.31 where PANNs gives 0.01 and BEATs gives 0.61. The models disagree strongly, and the caption does not mention speech at the start, so this is likely spurious."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "Two brief events with confidence 0.08 and both taggers below 0.15. The caption does not mention room acoustics, so the evidence is too weak to believe."
+  },
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "A single brief event with confidence 0.08. PANNs gives 0.16 and BEATs gives 0.0, and the caption does not mention a sniff, so it is not believable."
+  },
+  {
+   "name": "ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tweezers may produce clicking when handled, but no ticking is confirmed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking",
+   "reason": "The caption describes ticking, but no audio event supports it and it is repeated in a looping pattern that looks unreliable. The video shows tweezers, which could click, so the source is ambiguous and it is not removed."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption describes breathing, but no audio event supports it and it appears only in the repeated caption loop. No visible breathing source is shown, so it is too thin to decide and is not removed."
+  }
+ ],
+ "notes": "The audio caption is a degenerate repetition loop (a man speaking, ticking, breathing repeated dozens of times), so only its speech yes/no answer is treated as reliable. The speech is confirmed by both taggers, while the ticking and breathing claims rest on the caption alone.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3247,
+  "output_tokens": 2333
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux13nMNipTg9DAheug"
+}

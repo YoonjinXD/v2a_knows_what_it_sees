@@ -1,0 +1,87 @@
+{
+ "clip_id": "LWKaNv6asYM_000264",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LWKaNv6asYM_000264.events.json",
+  "video": "LWKaNv6asYM_000264.video_tags.json",
+  "caption": "LWKaNv6asYM_000264.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.65
+    },
+    {
+     "start": 5.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events (confidences 0.55-0.61) are supported by the caption's description of a man speaking, with no voice-over flagged. The video shows one person working on a smartphone who is not speaking on screen, so no visible source produces the speech."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.2
+    },
+    {
+     "start": 4.35,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two weak Music events (confidences 0.27-0.3, PANNs scores 0.03-0.14) are not mentioned by the caption, which reports no music. The 4.35-4.55 s event is heard by only one tagger, so the detection is too weak to trust."
+  },
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Only the caption mentions a telephone ringing, with no matching audio event and no timing. A phone is on the desk, but it is not shown ringing, so the sound may not be present."
+  }
+ ],
+ "notes": "The video's possible clicking and squeaking from the smartphone are not in the audio outputs, so they are not listed. The edited overlay does not change the verdict, because the caption reports no voice-over.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2597,
+  "output_tokens": 1336
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDP3UkXGb7QjXGG5"
+}

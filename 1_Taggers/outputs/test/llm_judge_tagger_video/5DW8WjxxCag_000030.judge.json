@@ -1,0 +1,63 @@
+{
+ "clip_id": "5DW8WjxxCag_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5DW8WjxxCag_000030.events.json",
+  "video": "5DW8WjxxCag_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "green truck driving on the dirt road",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event at 6.7-7.35 s with very low confidence (0.11; PANNs 0.12, BEATs 0.11), too weak to confirm. A truck is visible, but the audio evidence is too thin to rely on, so it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.08
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 8.65-10.08 s is heard with moderate confidence (0.44; PANNs 0.37, BEATs 0.52), but the video shows no people (count 0, no one speaking on screen), so the voice has no visible source and is likely narration or voice-over."
+  }
+ ],
+ "notes": "The clip shows a green truck on a dirt road near a construction site. The only visible sound source is the truck, and its one weak vehicle event is treated as a false detection. The speech event is the only sound judged off-screen and marked for removal.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2019,
+  "output_tokens": 806
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPtWqgQ2nxHVWsyh"
+}

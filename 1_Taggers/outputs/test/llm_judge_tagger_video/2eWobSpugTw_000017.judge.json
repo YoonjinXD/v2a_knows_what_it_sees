@@ -1,0 +1,98 @@
+{
+ "clip_id": "2eWobSpugTw_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2eWobSpugTw_000017.events.json",
+  "video": "2eWobSpugTw_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.25,
+     "end": 4.05
+    },
+    {
+     "start": 4.45,
+     "end": 5.1
+    },
+    {
+     "start": 5.4,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Five low-confidence Speech events (mean 0.28-0.34); BEATs scores moderate but PANNs is near zero after 3.2s, so the evidence conflicts. The only visible character is silent, with no speaker on screen, so it would be off-screen if real, but the detection is too thin to decide."
+  },
+  {
+   "name": "pig oinking",
+   "audioset_labels": [
+    "Oink",
+    "Pig"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig oink",
+   "reason": "Oink and Pig events have confidences of only 0.11 and 0.09, and BEATs scores are near zero (0.02 and 0.03). No pig is described on screen, so this is likely a spurious detection."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Fowl",
+    "Chicken, rooster",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Fowl, Chicken/rooster and Cluck events have low confidences (0.06-0.16) and BEATs scores near zero (0.01-0.04). The three taggers disagree and no fowl is visible, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The clip is an animated video with an edited overlay and one silent character. The speech detections are weak and inconsistent, and the animal sounds are low-confidence false detections, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2493,
+  "output_tokens": 1383
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggEQyLKVm7AaBF48"
+}

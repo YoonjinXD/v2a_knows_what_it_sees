@@ -1,0 +1,95 @@
+{
+ "clip_id": "mbIaXWp46po_000088",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mbIaXWp46po_000088.events.json",
+  "video": "mbIaXWp46po_000088.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.4
+    },
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 5.4,
+     "end": 6.55
+    },
+    {
+     "start": 7.6,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four Music events with moderate mean confidence (0.27-0.39), driven mainly by BEATs; PANNs is near zero on the 5.4-6.55s event. The static image shows a piano, a tuning fork and guitars, but no instrument is shown being played, so the source is ambiguous."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Electric piano",
+    "Keyboard (musical)",
+    "Musical instrument",
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano-family labels appear only briefly within 3.2-4.15s at low confidence (0.15-0.17), and both taggers are weak on each, so the detection is not reliable."
+  },
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone",
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "A brief event at 0.65-1.9s with very low confidence (0.12); PANNs and BEATs both score it weakly, and nothing on screen suggests a tone."
+  }
+ ],
+ "notes": "Static image with edited overlays and no people or sound sources visibly producing sound. The music events are the only plausible real sound, but whether it is off-screen background music or depicted instruments is unclear, so it is left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2509,
+  "output_tokens": 1400
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrvNunrmS1hPR653"
+}

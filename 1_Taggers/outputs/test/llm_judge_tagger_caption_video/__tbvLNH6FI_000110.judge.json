@@ -1,0 +1,48 @@
+{
+ "clip_id": "__tbvLNH6FI_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "__tbvLNH6FI_000110.events.json",
+  "video": "__tbvLNH6FI_000110.video_tags.json",
+  "caption": "__tbvLNH6FI_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "harpsichord music",
+   "audioset_labels": [
+    "Harpsichord",
+    "Music",
+    "Keyboard (musical)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "harpsichord music",
+   "reason": "Harpsichord and music are heard across the whole clip, and the caption describes harpsichord and keyboard playing a classical piece. The video is a static image of musical notes and loops with no instrument or performer visible, so nothing on screen produces the sound. The short keyboard events are merged here as the same instrument family."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay and no visible instrument. The caption reports no speech and no background-score flag, so the music is judged off-screen because no source is shown. The brief keyboard events at 0-1.9 s and 4.5-5.1 s are weak but consistent with the caption, so they are merged rather than marked as false detections.",
+ "remove": [
+  "harpsichord music"
+ ],
+ "usage": {
+  "input_tokens": 2552,
+  "output_tokens": 939
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAQ5z3M21uqGFu2o"
+}

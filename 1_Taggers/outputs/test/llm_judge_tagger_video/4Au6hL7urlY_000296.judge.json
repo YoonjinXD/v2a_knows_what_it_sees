@@ -1,0 +1,46 @@
+{
+ "clip_id": "4Au6hL7urlY_000296",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Au6hL7urlY_000296.events.json",
+  "video": "4Au6hL7urlY_000296.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip (Speech conf 0.63, both taggers agree), and the video is a static abstract/cosmic image with no people, speakers, or sound sources visible, so the voice is narration or voice-over. The speech synthesizer events fall within this span and are merged into it."
+  }
+ ],
+ "notes": "Static image with edited overlays and no visible sound source. The short speech synthesizer events at 2.55-4.15 s and 8.65-8.95 s are weak in one tagger, but they are merged into the speech sound rather than listed separately.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2108,
+  "output_tokens": 760
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gr9YssxqGp7h6VJY"
+}

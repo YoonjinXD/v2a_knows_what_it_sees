@@ -1,0 +1,67 @@
+{
+ "clip_id": "7Tdbu-kCGPI_000077",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7Tdbu-kCGPI_000077.events.json",
+  "video": "7Tdbu-kCGPI_000077.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "birds flying and landing at the bird feeder; ducks walking nearby",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "All bird and animal events are very low confidence (0.08 to 0.14) and the taggers only weakly agree, so the sound may not be present. Birds are visible, so if it is real it would be on screen. Not removed either way."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "grass, water and a natural outdoor setting shown on screen",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at confidence 0.08, heard weakly by both taggers. The setting is visible, so any real ambience would be on screen. Not removed."
+  }
+ ],
+ "notes": "All audio events are weak (max confidence 0.13). The bird sounds are plausible given the visible birds, but the tagger evidence is too thin to confirm them. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2341,
+  "output_tokens": 1192
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hve8ttNi5ZW1ouX4"
+}

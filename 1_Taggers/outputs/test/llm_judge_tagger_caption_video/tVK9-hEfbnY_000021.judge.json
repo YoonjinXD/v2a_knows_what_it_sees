@@ -1,0 +1,111 @@
+{
+ "clip_id": "tVK9-hEfbnY_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tVK9-hEfbnY_000021.events.json",
+  "video": "tVK9-hEfbnY_000021.video_tags.json",
+  "caption": "tVK9-hEfbnY_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "small animals (possibly chinchillas) interacting in a clear plastic enclosure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal squeaking",
+   "reason": "Both taggers give low-to-moderate confidence to animal sounds across the clip, and the caption describes squeaks and rustling. The video shows the animals in the enclosure, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Only PANNs hears a cat (0.30) while BEATs gives 0.04, and the caption and video show no cat. The evidence is too inconsistent to believe."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "A brief event with confidence 0.11, weak in both models, and nothing in the caption or video suggests a chicken or rooster."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only PANNs gives a weak score (0.20) and BEATs gives 0.02. The caption and video show no dog, so the detection is not credible."
+  }
+ ],
+ "notes": "The animal vocalizations are on screen and kept. The cat, rooster and dog events are weak, single-model detections with no visual or caption support, so they are marked as false detections and not removed. No speech or music is reported by the caption, and no off-screen sounds are found, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2901,
+  "output_tokens": 1686
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbVsQ5MnibpRkzR6"
+}

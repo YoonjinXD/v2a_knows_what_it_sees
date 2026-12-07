@@ -1,0 +1,86 @@
+{
+ "clip_id": "0g_-KI5NZ-E_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0g_-KI5NZ-E_000030.events.json",
+  "video": "0g_-KI5NZ-E_000030.video_tags.json",
+  "caption": "0g_-KI5NZ-E_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "keyboard visible in the studio, but the caption says the beat is the main instrument and the video does not show it being played",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hip hop music",
+   "reason": "Music is detected by both taggers (conf 0.47) and the caption describes a hip hop track that is not a background score. A keyboard is visible, but nothing shows it producing the beat, so the source is unclear."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistle",
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "the man in the studio, though the video describes him singing rather than whistling",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person whistling",
+   "reason": "The caption reports a person whistling and the Whistling events are moderate in confidence (0.26 to 0.34). The only visible person is singing according to the video, so the source is ambiguous. The 1.9 to 2.55 s Whistle event is very weak (0.09) and is merged here as a hierarchy duplicate."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking in the background. There is no audio event or timing, and no dog is visible, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "The video describes the man as singing on screen while the caption reports whistling, and the keyboard is visible but the beat's source is unconfirmed. Both music and whistling are left uncertain and not removed. The dog barking is caption-only and has no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 1698
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxcC8NepRppgYdfrM"
+}

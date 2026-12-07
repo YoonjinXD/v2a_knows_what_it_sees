@@ -1,0 +1,82 @@
+{
+ "clip_id": "ph0-RkqW1vM_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ph0-RkqW1vM_000000.events.json",
+  "video": "ph0-RkqW1vM_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard playing",
+   "audioset_labels": [
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "keyboard being played by the person in the home studio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "keyboard piano",
+   "reason": "Several overlapping piano and keyboard labels from both taggers cover 0 to 7.35 s, and the video shows a person playing a keyboard for the whole clip. The brief low-confidence musical instrument events fall within this span and are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "keyboard being played, which may be the music source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music label spans the whole clip at moderate confidence (0.64), but no separate score or speaker is visible. The music may simply be the keyboard being played, so the source is unclear and it is kept."
+  },
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heartbeat",
+   "reason": "A single brief event at 9.4 to 9.65 s with very low PANNs confidence (0.02) against BEATs at 0.53, so the taggers disagree and nothing visible suggests a heartbeat."
+  }
+ ],
+ "notes": "The keyboard sounds are on screen. The whole-clip Music label is the only ambiguous sound and is left in place. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2533,
+  "output_tokens": 1225
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h6nUxghUv2gs5qyf"
+}

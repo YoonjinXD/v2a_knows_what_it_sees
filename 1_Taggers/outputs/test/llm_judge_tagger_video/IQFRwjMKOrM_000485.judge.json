@@ -1,0 +1,98 @@
+{
+ "clip_id": "IQFRwjMKOrM_000485",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IQFRwjMKOrM_000485.events.json",
+  "video": "IQFRwjMKOrM_000485.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.3,
+     "end": 4.65
+    },
+    {
+     "start": 4.8,
+     "end": 6.2
+    },
+    {
+     "start": 7.2,
+     "end": 7.65
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The only person visible is not speaking on screen (speaking_on_screen false, no speech visible), and the speech events are fairly confident (0.49 to 0.62 mean), so the voice is off-screen. The 7.2-7.65 s event is weak in PANNs (0.01) and is kept within this sound rather than split out."
+  },
+  {
+   "name": "cap gun",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "A single brief event at confidence 0.13, with both taggers weak (0.16 and 0.11), and no firearm or toy gun visible."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief, low-confidence event (0.14) heard weakly by both taggers, with no animal visible in the scene."
+  }
+ ],
+ "notes": "Visible activity is a person moving (footsteps and clothing rustling are possible), which has no matching tagger event. Speech is the only substantial sound and is attributed off-screen because the one person is not shown speaking.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2405,
+  "output_tokens": 1091
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqRvyZVVHkba2Aj6"
+}

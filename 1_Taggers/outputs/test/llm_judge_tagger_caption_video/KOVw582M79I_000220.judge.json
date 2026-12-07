@@ -1,0 +1,65 @@
+{
+ "clip_id": "KOVw582M79I_000220",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KOVw582M79I_000220.events.json",
+  "video": "KOVw582M79I_000220.video_tags.json",
+  "caption": "KOVw582M79I_000220.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and child speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip from both taggers (confidence 0.57) and the caption describes a man and a child speaking. The video shows one person adjusting an overhead compartment, who is not speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "car door opening and closing",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door",
+   "reason": "The caption describes a car door opening and later closing, and the taggers place Car and Vehicle events at 4.15-7.05 s, but both confidences are low (0.09 and 0.12). The video shows a bus interior with no visible door, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video's possible clicking of the overhead compartment mechanism has no matching audio event, so it is not listed. The caption's child speaking is merged into the speech sound because it falls within the same speech span.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2477,
+  "output_tokens": 1021
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMK2C9dUNtJ41ELU"
+}

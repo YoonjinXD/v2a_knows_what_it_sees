@@ -1,0 +1,73 @@
+{
+ "clip_id": "nJPOGVKPbcw_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nJPOGVKPbcw_000210.events.json",
+  "video": "nJPOGVKPbcw_000210.video_tags.json",
+  "caption": "nJPOGVKPbcw_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief speech event at 0.65-1.3 s has low confidence (0.19; PANNs 0.12, BEATs 0.25), and the caption reports no speech. No people are visible or speaking."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "car driving along a winding mountain road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a vehicle sound and the video shows a car on the road. The tagger confidence is weak and the two models disagree (PANNs 0.02, BEATs 0.66), but the visible source makes the sound plausible and it is not removed either way."
+  },
+  {
+   "name": "waterfall / flowing water",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "waterfalls flowing on either side of the road",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "waterfall sound",
+   "reason": "The caption describes waterfall and stream sounds, but no tagger event supports them and they have no timing. Waterfalls are visible, so the sound may be on screen, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only the vehicle event is supported by both sources. The speech event is a false detection. The caption-only water sound is uncertain and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 1175
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJTD9bxNGR7YdRU"
+}

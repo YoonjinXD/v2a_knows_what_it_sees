@@ -1,0 +1,77 @@
+{
+ "clip_id": "YhEXOsZFB34_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YhEXOsZFB34_000180.events.json",
+  "video": "YhEXOsZFB34_000180.video_tags.json",
+  "caption": "YhEXOsZFB34_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rubbing sound",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.85,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "A single brief event at 0.5 s, heard only by BEATs (0.62) with PANNs at 0.0 and a mean confidence of 0.31, is too weak to trust. No visible source produces a rubbing sound."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions generic impact sounds, but no tagger event supports them and they have no timing, so they are left in place."
+  },
+  {
+   "name": "printer printing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "printer printing",
+   "reason": "Only the caption mentions a printer, with no audio event and no printer visible in the video. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "child speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption's free description mentions a child speaking, but its speech yes/no answer is false and no speech event was tagged. The video shows one adult and no speaking, so the evidence conflicts and the sound is not removed."
+  }
+ ],
+ "notes": "Only one weak tagger event was found, and the caption's non-speech mentions have no timing. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2341,
+  "output_tokens": 1130
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxra43RAuCHmh6t4d"
+}

@@ -1,0 +1,102 @@
+{
+ "clip_id": "l4yv0-9H7nU_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l4yv0-9H7nU_000270.events.json",
+  "video": "l4yv0-9H7nU_000270.video_tags.json",
+  "caption": "l4yv0-9H7nU_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lawn mower",
+   "audioset_labels": [
+    "Lawn mower"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.6
+    }
+   ],
+   "visible_source": "lawn mower being pushed while mowing the lawn (0-2s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lawn mower",
+   "reason": "The caption describes a lawn mower running at the start and the video shows a lawn mower mowing in the first two seconds. The tagger confidence is low (PANNs 0.01, BEATs 0.78), but the visual and caption evidence support it."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A long but weak Vehicle event (confidence 0.24, PANNs 0.31, BEATs 0.18). The caption does not mention a vehicle, and the overlap with the lawn mower suggests it may be the same engine noise, so it is not clearly real or off-screen."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A single brief event of 0.3s with confidence 0.06, heard only weakly by both taggers and not mentioned by the caption or video."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "one person on screen who is speaking, holding a small object in a garage",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events are well supported and the video reports a speaking person on screen. However, the caption describes three different men, while the video shows only one person, so some of the voices may be off-screen."
+  }
+ ],
+ "notes": "The caption's account of three separate speakers conflicts with the single visible person, which is why the speech is left uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2657,
+  "output_tokens": 1682
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfiFax6MzJ6cCXpg"
+}

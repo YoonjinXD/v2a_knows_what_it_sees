@@ -1,0 +1,87 @@
+{
+ "clip_id": "6Y8wSI1l-Lw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6Y8wSI1l-Lw_000030.events.json",
+  "video": "6Y8wSI1l-Lw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people in the vehicle taking a selfie, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech spans the whole clip with moderate confidence (0.51; PANNs 0.58, BEATs 0.44), and the video shows two people speaking on screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "the vehicle the people are sitting in, which is moving",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A visible vehicle is moving, but the vehicle tags are weak (0.17 and 0.09 confidence) and the second event is very brief, so it is unclear whether the vehicle sound is really present."
+  },
+  {
+   "name": "air conditioning",
+   "audioset_labels": [
+    "Air conditioning"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "air conditioning",
+   "reason": "Both events have very low confidence (0.09 and 0.08), and BEATs barely hears them (0.01), so the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Speech is the only clearly supported sound. The vehicle tags are weak but consistent with a visible moving vehicle, so they are left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 1230
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvPtERGCyHWgRH6p"
+}

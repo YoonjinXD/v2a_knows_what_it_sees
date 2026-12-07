@@ -1,0 +1,88 @@
+{
+ "clip_id": "TAJ8u7TjF6Q_000138",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TAJ8u7TjF6Q_000138.events.json",
+  "video": "TAJ8u7TjF6Q_000138.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "marker writing scribble",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "hand writing Korean words with a white marker on a black surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marker writing",
+   "reason": "The video shows a hand writing with a marker throughout the clip, which matches the writing sound. The tagger confidence is low (0.17 and 0.08), but a visible source explains it, so the sound is kept."
+  },
+  {
+   "name": "rubbing or rasp scratch",
+   "audioset_labels": [
+    "Rub",
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.55,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scratching rub",
+   "reason": "One brief event (0.35 s) heard only by BEATs (0.59) while PANNs scores it near zero (0.04 and 0.01). The two labels are a single weak, inconsistent detection."
+  },
+  {
+   "name": "food chopping",
+   "audioset_labels": [
+    "Chopping (food)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.3,
+     "end": 3.6
+    },
+    {
+     "start": 5.05,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chopping food",
+   "reason": "Two brief events, each heard only by BEATs (0.55) with PANNs near zero (0.0 and 0.01). No food or knife is visible, so the detection is more likely a false positive than real off-screen audio."
+  }
+ ],
+ "notes": "The only plausible real sound is the marker writing, which has a visible source. The rub and chopping detections are weak, single-tagger events and are not removed. The writing confidence is low overall, but the visible source supports keeping it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2249,
+  "output_tokens": 1478
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iy9gGQLw28pmkh3v"
+}

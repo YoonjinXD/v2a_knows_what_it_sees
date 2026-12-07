@@ -1,0 +1,141 @@
+{
+ "clip_id": "mt2jS_qjpkk_000613",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mt2jS_qjpkk_000613.events.json",
+  "video": "mt2jS_qjpkk_000613.video_tags.json",
+  "caption": "mt2jS_qjpkk_000613.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (conf about 0.5) at both ends of the clip, and the caption describes a man speaking twice. The video shows no people, no speaker and no visible speech source, with an edited overlay, so the speech is off-screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "stormy sky, trees and weather moving in the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is reported by the caption and both taggers, though with low confidence (about 0.08 to 0.13). The video shows a stormy sky and trees, which are an environment where wind is plausible, so the source is treated as visible."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "ocean waves",
+   "reason": "The caption describes waves crashing and the taggers report ocean or surf at low confidence (about 0.1 to 0.19). The video shows a stormy sky, trees and a streetlight but no sea or surf, so the source is not depicted."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief events at very low confidence (about 0.11) from both taggers, and the caption does not mention a vehicle. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Brief, very low-confidence events (about 0.07 to 0.08) and not mentioned by the caption. The evidence is too weak to decide that a boat is present."
+  }
+ ],
+ "notes": "The video has an edited overlay and no people, so the speech is not visibly sourced. Most tagger confidences are low, so the wind, waves, vehicle and boat judgments rely heavily on the caption and the scene.",
+ "remove": [
+  "man speaking",
+  "ocean waves"
+ ],
+ "usage": {
+  "input_tokens": 3193,
+  "output_tokens": 2183
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzw6KJauR6Y4yh3YP"
+}

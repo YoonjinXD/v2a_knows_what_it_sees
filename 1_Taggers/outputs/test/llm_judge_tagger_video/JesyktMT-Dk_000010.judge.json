@@ -1,0 +1,73 @@
+{
+ "clip_id": "JesyktMT-Dk_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JesyktMT-Dk_000010.events.json",
+  "video": "JesyktMT-Dk_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Generic Music event spans the whole clip at moderate confidence (0.47, both taggers agree). The video shows a hallway and a seated person in a conference room, with no musical instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Cymbal",
+    "Drum roll",
+    "Musical instrument",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Drum Kit (0.51), Drum (0.50) and Bass drum (0.43) are consistent across both taggers, with weaker overlapping percussion labels. No drum kit or percussion instrument is visible; the video shows only a seated person, so the drums are off-screen."
+  }
+ ],
+ "notes": "Drum roll and Hi-hat are weak or brief and were merged into the drum kit sound as hierarchy or split duplicates rather than treated as separate detections. Possible chair creaking or table clinking from the person sitting are not in the audio events and were not evaluated.",
+ "remove": [
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 2637,
+  "output_tokens": 1173
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gekEEesiSUjQW5Qg"
+}

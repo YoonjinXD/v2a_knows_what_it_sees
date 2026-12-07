@@ -1,0 +1,105 @@
+{
+ "clip_id": "afYfDTELw4c_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "afYfDTELw4c_000012.events.json",
+  "video": "afYfDTELw4c_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 4.45,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two speech events with moderate confidence (0.46 and 0.57) that both taggers hear. The only person on screen is not speaking and the video shows no speaker, so the voice is off-screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief music event with low confidence (0.31) and a weak PANNs score (0.18) against a stronger BEATs score (0.43). No instrument or performer is visible, so if it is real it would be off-screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Low-confidence animal events (0.24 and 0.14) with BEATs scores of only 0.10 and 0.07, so essentially one weak tagger. No animal appears in the forest scene."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.3,
+     "end": 6.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very short speech event where PANNs scores it at 0.02 but BEATs at 0.59, so the taggers strongly disagree. It is not reliable enough to count as a real sound."
+  }
+ ],
+ "notes": "Only one person is visible, moving through a forest, and does not speak or sing. Speech is the main off-screen candidate. The music and animal events are weak and the brief speech event is inconsistent across taggers.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2369,
+  "output_tokens": 1829
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQRCnncQ9A9FBUs2"
+}

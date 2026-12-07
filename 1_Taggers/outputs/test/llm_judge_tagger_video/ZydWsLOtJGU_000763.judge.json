@@ -1,0 +1,83 @@
+{
+ "clip_id": "ZydWsLOtJGU_000763",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZydWsLOtJGU_000763.events.json",
+  "video": "ZydWsLOtJGU_000763.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "table tennis ping",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "start": 0.85,
+     "end": 1.1
+    },
+    {
+     "start": 2.55,
+     "end": 4.95
+    },
+    {
+     "start": 7.2,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "Ping pong ball bouncing off the table and being hit back and forth between two players",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ping pong ball hit",
+   "reason": "Repeated ping events line up with a visible ping pong ball being hit and bounced on the table; the 0.0-0.7 s event is weak in PANNs but strong in BEATs, and the sound is consistent with the visible action."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.6
+    },
+    {
+     "start": 0.95,
+     "end": 7.8
+    },
+    {
+     "start": 8.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected with moderate confidence (0.58-0.61 overall, PANNs about 0.53-0.55 on the main span), but the video model reports no one speaking on screen during a table tennis scene, so the voice source is not visible."
+  }
+ ],
+ "notes": "Ping events are merged into one sound and the brief 0.3-0.6 s speech event is folded into the speech sound. The speech verdict rests on the video model's report that no one speaks on screen; the 0.3-0.6 s speech detection is weak, so it is the least certain part.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2333,
+  "output_tokens": 1182
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5KcAynghyugR2t2"
+}

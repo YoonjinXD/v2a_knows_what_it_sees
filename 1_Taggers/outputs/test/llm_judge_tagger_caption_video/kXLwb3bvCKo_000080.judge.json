@@ -1,0 +1,94 @@
+{
+ "clip_id": "kXLwb3bvCKo_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kXLwb3bvCKo_000080.events.json",
+  "video": "kXLwb3bvCKo_000080.video_tags.json",
+  "caption": "kXLwb3bvCKo_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "two birds near a cage in the yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird-call events from both taggers (moderate confidence) and the caption describes birds chirping and tweeting; the video shows two birds moving around in view, so the source is visible."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "birds in view, which can whistle",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistling events are low confidence and split between taggers (BEATs strong on the first, PANNs weak); the caption describes a bird whistling, and the visible birds could be the source, so the evidence conflicts. Not removed."
+  },
+  {
+   "name": "short whistling blips",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Very brief, low-confidence whistling events (0.10 and 0.14) that only one tagger weakly hears and the caption does not separately report."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The bird sounds are the main content and are supported by the visible birds. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2882,
+  "output_tokens": 608
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzK8kaSSuVq8Wfa6X"
+}

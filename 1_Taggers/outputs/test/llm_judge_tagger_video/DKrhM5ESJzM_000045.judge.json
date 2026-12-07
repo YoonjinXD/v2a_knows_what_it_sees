@@ -1,0 +1,48 @@
+{
+ "clip_id": "DKrhM5ESJzM_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DKrhM5ESJzM_000045.events.json",
+  "video": "DKrhM5ESJzM_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "All four tagger events are weak (confidence 0.07 to 0.23), and the Car labels are nearly unheard by BEATs (0.01). The scene shows a welder in a factory with no vehicle visible, so the detection is too thin to trust, and it is not removed."
+  }
+ ],
+ "notes": "Only one candidate sound. The welding sparks and hiss described by the video model were not tagged, so nothing else is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2130,
+  "output_tokens": 518
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gWp5igHX9tGuPw7x"
+}

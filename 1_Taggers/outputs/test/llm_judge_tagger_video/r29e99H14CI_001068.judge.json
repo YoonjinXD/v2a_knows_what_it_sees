@@ -1,0 +1,67 @@
+{
+ "clip_id": "r29e99H14CI_001068",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "r29e99H14CI_001068.events.json",
+  "video": "r29e99H14CI_001068.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "acoustic guitars being played by men under trees",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "Music is detected across the whole clip at 0.52 confidence, and the video shows four people playing acoustic guitars for the full duration, so a visible instrument plausibly produces it."
+  },
+  {
+   "name": "violin or bowed strings",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin and bowed-string labels appear in two sustained stretches at about 0.2 to 0.25 confidence, with both taggers agreeing on the longer spans. No violin is visible, only acoustic guitars, which are plucked, so the evidence conflicts and the sound is kept."
+  }
+ ],
+ "notes": "The brief Bowed string event at 2.9-4.15 and 8.65-9.3 is a hierarchy duplicate of the violin detection and was merged into it. The violin label may be a misclassification of guitar playing, but the conflict is unresolved, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2337,
+  "output_tokens": 1239
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJgWxkdcguMGTMwb"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "-JTbHL7OKf0_000052",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-JTbHL7OKf0_000052.events.json",
+  "video": "-JTbHL7OKf0_000052.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Three overlapping siren-related labels cover one brief window (about 1.25 s), but all have low confidence (0.16 to 0.25) and BEATS scores are weak (0.07 to 0.2). The video shows only a lone walking figure in an open field with no vehicle, so the detection is too weak to trust and is not removed."
+  }
+ ],
+ "notes": "Only one candidate sound. The video describes footsteps and grass rustling, which the tagger did not detect. The siren detection is weak and unsupported by the visuals, so it is marked as a false detection and kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2081,
+  "output_tokens": 421
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hx8cwe3cW5hLsHse"
+}

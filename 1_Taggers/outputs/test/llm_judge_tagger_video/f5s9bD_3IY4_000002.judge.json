@@ -1,0 +1,91 @@
+{
+ "clip_id": "f5s9bD_3IY4_000002",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f5s9bD_3IY4_000002.events.json",
+  "video": "f5s9bD_3IY4_000002.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.15,
+     "end": 2.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two weak Speech events (confidence 0.4 and 0.36) with no people on screen; the second is heard almost only by BEATs (PANNs 0.08), so it may be a false detection, and the first is too thin to call off-screen speech."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.95
+    },
+    {
+     "start": 5.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected in two spans (confidence 0.46 and 0.6, both taggers agree) while the video shows only a cow in a dark barn with no instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "cow",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "A moo is heard from 2.9 to 5.45 s (confidence 0.6 to 0.66, both taggers agree) and a cow is the main subject in close-up, so the source is visible."
+  }
+ ],
+ "notes": "Clip shows a cow in a dark barn. The cow mooing is on screen and kept. The music is removed as off-screen. The speech events are weak and unresolved, so they are kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2319,
+  "output_tokens": 1320
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ifHzn8iqob15YkWV"
+}

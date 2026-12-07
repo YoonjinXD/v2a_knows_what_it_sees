@@ -1,0 +1,64 @@
+{
+ "clip_id": "UxBvDjoU8JI_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UxBvDjoU8JI_000067.events.json",
+  "video": "UxBvDjoU8JI_000067.video_tags.json",
+  "caption": "UxBvDjoU8JI_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech over most of the clip (confidence 0.64), and the caption reports a man then a woman then a man speaking. The video shows only a hand holding a match, with zero people and no one speaking on screen, so the speaker is not visible. The caption's voice_over=false answer conflicts with this, but nothing on screen produces the speech."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event of 0.3 s with low confidence (0.12), weakly heard by both taggers (0.13 and 0.12). The caption reports no music and no background score, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The visible crackling flame from the burning match has no matching audio event and is not mentioned by the caption, so it was not listed as a separate sound. The speech is judged off-screen because no person is visible, despite the caption's voice_over=false answer.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2389,
+  "output_tokens": 1025
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzssBcK1cgyjsQoAC"
+}

@@ -1,0 +1,102 @@
+{
+ "clip_id": "9pfZ4sXXsE4_000330",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9pfZ4sXXsE4_000330.events.json",
+  "video": "9pfZ4sXXsE4_000330.video_tags.json",
+  "caption": "9pfZ4sXXsE4_000330.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "children's music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music over 0-5.45 s and 9.6-10.01 s, and the caption describes a children's song with piano, guitar, drums, bass and synthesizer. No instrument or performer is visible, and the video is a static cartoon image with an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "rooster",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Rooster and crowing are tagged at 0.6-0.65 confidence by both taggers over 5.1-9.6 s, and the caption describes a rooster crowing. The video shows a rooster appearing, so the source is visible; the video's timing ('start') is loosely aligned with the 5.1 s onset."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Only the caption mentions a child singing at the start, with no matching audio event and no singing on screen. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.95,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2 s music event at 6.95-7.15 s is heard only by BEATs (0.52, PANNs 0.0) and falls within the rooster segment, so it is too weak and brief to believe."
+  }
+ ],
+ "notes": "The children's music is continuous and the rooster sound overlaps it from 5.1 to 5.45 s. The video is a static image with an edited overlay, and no speech is reported.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3081,
+  "output_tokens": 2055
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzu7LFCwWB7kKR1h6"
+}

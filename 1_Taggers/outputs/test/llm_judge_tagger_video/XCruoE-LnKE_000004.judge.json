@@ -1,0 +1,43 @@
+{
+ "clip_id": "XCruoE-LnKE_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XCruoE-LnKE_000004.events.json",
+  "video": "XCruoE-LnKE_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event at 3.2-4.5 s with low confidence (0.33), where PANNs is weak (0.15) and BEATs only moderate (0.51). The video shows one golfer who is not speaking on screen, so the speech detection is too weak to trust."
+  }
+ ],
+ "notes": "Only one tagger event. The visible golf club swing could produce a clack sound, but no clack was tagged, so it is not listed as a sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1949,
+  "output_tokens": 336
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJDEG1UqomS3ptHJ"
+}

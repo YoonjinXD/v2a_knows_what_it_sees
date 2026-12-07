@@ -1,0 +1,97 @@
+{
+ "clip_id": "4oEjg-ZPXBc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4oEjg-ZPXBc_000030.events.json",
+  "video": "4oEjg-ZPXBc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.7,
+     "end": 6.9
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Four speech events are heard with moderate confidence from both taggers (0.31 to 0.48), but the video reports no one speaking on screen and the clip has an edited overlay, which suggests added voice-over. The visible badminton players are not shown speaking."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "Both slam events are very weak (confidence 0.12 and 0.08), and BEATs scores them at only 0.04 and 0.02, so the evidence is too inconsistent to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at 4.5 to 5.45 s with low confidence (0.21, PANNs 0.14). No musical instrument is visible, so the detection is weak and unsupported."
+  }
+ ],
+ "notes": "Speech events were merged into one sound across four spans. The badminton shuttlecock could produce thud or whizz sounds, but no tagger reported these, so none are listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2335,
+  "output_tokens": 1316
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsAgRicqnbPmQJue"
+}

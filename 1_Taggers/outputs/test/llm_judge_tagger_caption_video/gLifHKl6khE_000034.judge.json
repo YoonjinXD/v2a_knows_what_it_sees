@@ -1,0 +1,92 @@
+{
+ "clip_id": "gLifHKl6khE_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gLifHKl6khE_000034.events.json",
+  "video": "gLifHKl6khE_000034.video_tags.json",
+  "caption": "gLifHKl6khE_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "bird perched on a branch, opening and closing its beak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three bird events from both taggers (confidence about 0.21-0.31) match the caption's chirping and singing, and a bird is visible on the branch for the whole clip. The source is on screen, so it is kept."
+  },
+  {
+   "name": "flowing stream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stream flowing water",
+   "reason": "The caption mentions a stream flowing, but no audio event supports it and no water source is visible. It has no timing and is not removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "The two environment labels have low confidence (about 0.10-0.17), are weak in both taggers, and the caption does not describe an ambient background. The evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The bird is the only clearly visible source. The stream sound is caption-only and is left uncertain. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3198,
+  "output_tokens": 1437
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDvjjUKs1qsJVSHw"
+}

@@ -1,0 +1,132 @@
+{
+ "clip_id": "hvQMOTh-fSM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hvQMOTh-fSM_000030.events.json",
+  "video": "hvQMOTh-fSM_000030.video_tags.json",
+  "caption": "hvQMOTh-fSM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or pigeon calls",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Coo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calling",
+   "reason": "Bird and pigeon tags are weak (confidence 0.12 and 0.11) and PANNs-only, with BEATs at 0.0. The caption does not mention birds and no birds are visible."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Very low confidence (0.09, BEATs 0.06) and the caption does not describe a room sound. It is unsupported and overlaps the weak bird event."
+  },
+  {
+   "name": "man speaking or screaming",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.25,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man screaming",
+   "reason": "Speech is detected by both taggers (0.33) and the caption reports a man screaming with speech present. The video shows no people (count 0, none speaking) in the miniature battle scene, so the source is not visible."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [
+    "Jackhammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "Brief 0.2-second event heard only by BEATs (0.7) with PANNs at 0.0. The caption and video do not support construction or machinery sounds."
+  },
+  {
+   "name": "gunfire",
+   "audioset_labels": [
+    "Gunshot, gunfire",
+    "Machine gun"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "miniature tanks and soldiers, which the video lists as a possible gunfire source but no firing is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The caption describes gunshots and the taggers agree at moderate confidence (0.23 and 0.37). Miniature tanks are visible, but the video does not show firing, so the source is unclear."
+  },
+  {
+   "name": "man running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps running",
+   "reason": "Only the caption mentions a man running, with no audio event for it and no timing. No running person is visible, but the sound may not be there, so it is left in place."
+  }
+ ],
+ "notes": "The clip is a miniature battle scene with no visible people. Tagged bird, room and jackhammer sounds are weak or single-model and treated as false detections. Speech is removed as off-screen. Gunfire is uncertain because tanks are visible but no firing is shown.",
+ "remove": [
+  "man screaming"
+ ],
+ "usage": {
+  "input_tokens": 2802,
+  "output_tokens": 2337
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZm9Syr6EBLkixuf"
+}

@@ -1,0 +1,100 @@
+{
+ "clip_id": "hGMrZZaTRSE_000450",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hGMrZZaTRSE_000450.events.json",
+  "video": "hGMrZZaTRSE_000450.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 0 to 4.15 s at 0.6 confidence from both taggers, but the one visible person is not speaking or singing, and no speaker is shown, so the voice is off-screen."
+  },
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vacuum cleaner",
+    "Hair dryer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vacuum cleaner on carpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The video shows a person using a vacuum cleaner on a carpet. The Vacuum cleaner and Hair dryer labels in 6.7-10.01 s are low-confidence but match the visible appliance, so the sound is kept."
+  },
+  {
+   "name": "blender noise",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "A single brief event at 0.14 confidence, with PANNs at 0.18 and BEATs at 0.1, and no blender is visible. The audio evidence is too weak to believe."
+  },
+  {
+   "name": "tools clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "A 0.3 s event at 0.07 confidence from weak tagger scores, with no tools visible. Too weak to count as a real sound."
+  }
+ ],
+ "notes": "The clip shows a vacuum cleaner on carpet. The speech is heard without a visible speaker and is removed as off-screen. The appliance-like labels overlapping 6.7-10.01 s are merged into the visible vacuum sound. The Blender and Tools events are weak false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2274,
+  "output_tokens": 1396
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iW7wbCX5bEArSgAa"
+}

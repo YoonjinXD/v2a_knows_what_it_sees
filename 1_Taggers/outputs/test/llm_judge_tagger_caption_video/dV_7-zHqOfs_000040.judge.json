@@ -1,0 +1,87 @@
+{
+ "clip_id": "dV_7-zHqOfs_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dV_7-zHqOfs_000040.events.json",
+  "video": "dV_7-zHqOfs_000040.video_tags.json",
+  "caption": "dV_7-zHqOfs_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    },
+    {
+     "start": 9.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bird feeding chicks in a nest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers and the caption report bird chirping across the clip, and the video shows a bird at a nest with chicks. Confidences are moderate; the final 9.5-10.02 s event is weak in PANNs but strong in BEATs, so it is kept within this sound rather than dropped."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the free-text caption mentions a loud bang; no tagger event supports it and it has no timing, so it is not removed."
+  },
+  {
+   "name": "person talking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "The caption's free text mentions a person talking, but its speech yes/no answer is false and no tagger reports speech; the video shows no people. Evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the caption mentions a door opening and closing; no tagger event supports it and no door is visible, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "The bird sound is on-screen and is the only tagger-supported sound. The caption-only sounds (bang, talking, door) lack audio events and are left uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3021,
+  "output_tokens": 1608
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhTDKXGuhPLRojBs"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "LK0um3j89a0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LK0um3j89a0_000030.events.json",
+  "video": "LK0um3j89a0_000030.video_tags.json",
+  "caption": "LK0um3j89a0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car or motor vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes car and motor vehicle sounds, but the taggers are weak (Vehicle 0.23 over the whole clip, Car 0.10 and 0.13 in short events). The only visible vehicle is a boat, whose engine could plausibly be the source, but no car or road is shown, so the source is unclear."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The video shows water splashing and waves, but no audio event or caption mentions water sounds, so no sound is listed for it. The boat could be a source of the vehicle-like sound, which is why the verdict is uncertain rather than off_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2478,
+  "output_tokens": 895
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwuXCZLQXQ6NAMpJP"
+}

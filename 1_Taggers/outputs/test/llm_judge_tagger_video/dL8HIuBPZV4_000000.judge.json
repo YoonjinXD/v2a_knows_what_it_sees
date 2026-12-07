@@ -1,0 +1,123 @@
+{
+ "clip_id": "dL8HIuBPZV4_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dL8HIuBPZV4_000000.events.json",
+  "video": "dL8HIuBPZV4_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "start": 0.55,
+     "end": 1.35
+    },
+    {
+     "start": 2.55,
+     "end": 4.35
+    },
+    {
+     "start": 5.75,
+     "end": 9.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard in four spans, with no person on screen; the video shows only sheep, so it may be voice-over. However, BEATs scores it strongly (0.5-0.6) while PANNs scores it very weakly (0.06-0.14), so the evidence conflicts and it is left unremoved."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Livestock, farm animals, working animals",
+    "Sheep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "a group of sheep standing and lying in a fenced hay area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Sheep, the bleat-type sound, are clearly visible in the scene, and the Bleat, Goat and Sheep labels agree on this window, though confidences are low (about 0.12-0.15)."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two brief Animal events with low confidence (0.12 and 0.09) and weak BEATs scores (0.12 and 0.06) are too thin to believe."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Animal",
+    "Livestock, farm animals, working animals",
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Bird",
+    "Cluck",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Chicken and crowing labels appear only in a short window with low confidence (0.06-0.09), BEATs scores near zero (0.00-0.02), and no chickens or fowl are visible; the sheep-only scene makes this unlikely."
+  }
+ ],
+ "notes": "No people are on screen, so speech has no visible source. The sheep are the only visible sound source. Sheep bleating is kept because the source is visible, even though confidence is low. Brief, weak events were judged as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3017,
+  "output_tokens": 2095
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iytVP48mUkSKK1vq"
+}

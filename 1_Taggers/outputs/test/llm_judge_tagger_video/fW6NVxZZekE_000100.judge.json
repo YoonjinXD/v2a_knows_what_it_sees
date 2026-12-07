@@ -1,0 +1,44 @@
+{
+ "clip_id": "fW6NVxZZekE_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fW6NVxZZekE_000100.events.json",
+  "video": "fW6NVxZZekE_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "a person playing a keyboard near a window, with the keyboard listed as a visible musical instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "The Music event spans the whole clip at 0.70 confidence, backed by both taggers (PANNs 0.56, BEATs 0.83). A keyboard is visibly being played, so the music has an on-screen source. The three Piano events are weak (about 0.11 to 0.13) and fall inside the Music span, so they are merged into this sound rather than treated as separate sounds."
+  }
+ ],
+ "notes": "Only one distinct sound. The low-confidence Piano events add no separate sound and do not change the verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2141,
+  "output_tokens": 694
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEVYSrwpk756pFCV"
+}

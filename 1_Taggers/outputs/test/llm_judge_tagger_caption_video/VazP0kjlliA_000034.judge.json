@@ -1,0 +1,103 @@
+{
+ "clip_id": "VazP0kjlliA_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VazP0kjlliA_000034.events.json",
+  "video": "VazP0kjlliA_000034.video_tags.json",
+  "caption": "VazP0kjlliA_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hammer strikes",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 1.05
+    },
+    {
+     "start": 1.4,
+     "end": 1.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hammer hitting",
+   "reason": "Both taggers hear two short hammer-like events, and the caption describes a hammer hitting a surface. However, PANNs confidence is very low (0.01-0.02), and the video shows only hands moving a small cylindrical object on a textured surface, with no hammer visible."
+  },
+  {
+   "name": "music or instrument (weak)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "BEATs hears music and an instrument at moderate confidence, but PANNs scores them at 0.01-0.02 and the caption reports no music. No instrument is visible."
+  },
+  {
+   "name": "music (weak, late)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.7,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Only BEATs gives a moderate score (0.36), PANNs gives 0.11, and the caption reports no music. Nothing on screen suggests music."
+  },
+  {
+   "name": "tapping or chop",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "person holding a small cylindrical object on a textured surface (possible tapping or clicking)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "The caption mentions taps, and BEATs hears a chop-like event (0.55), but PANNs gives 0.0. The video shows hands working on a surface, which could make the tap on-screen, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Caption and taggers disagree on the hammer and music sounds, and PANNs scores are near zero for most events. Nothing is marked for removal, since off-screen verdicts are not clearly supported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2658,
+  "output_tokens": 1825
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxBeRCCcXfYXqmyAo"
+}

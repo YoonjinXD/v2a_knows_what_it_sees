@@ -1,0 +1,144 @@
+{
+ "clip_id": "IodeRr1vIgE_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IodeRr1vIgE_000010.events.json",
+  "video": "IodeRr1vIgE_000010.video_tags.json",
+  "caption": "IodeRr1vIgE_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers across the whole clip (conf 0.72) and the caption confirms speech with no voice-over. The video reports no one speaking on screen, but four costumed people are visible and could be the source, so the evidence conflicts."
+  },
+  {
+   "name": "crowd babble",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "four costumed people playing in a grassy park",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "Hubbub is detected at moderate confidence (0.22-0.27) in two spans and a brief Crowd event is weak (0.11). The caption describes a chaotic crowd, and the visible group of people is in view, so the babble is plausibly on screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 0.65-1.3 s with low confidence (0.23) where only BEATs is moderately confident (0.35) and PANNs is weak (0.11). The caption and video do not mention a vehicle."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two short events with very low confidence (0.08-0.10), and neither the caption nor the video mentions urban or outdoor sounds beyond the park setting."
+  },
+  {
+   "name": "shouting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "The caption describes a loud shout, but no audio event supports it and it has no timing. The costumed people playing could produce it, so it is never removed."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes laughter, but no audio event supports it. The visible group engaged in play could be laughing, so the evidence is too thin to decide."
+  },
+  {
+   "name": "toy weapon click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "toy weapons being swung and fired",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking toy weapon",
+   "reason": "The caption describes a sharp tick and the video shows toy weapons being fired from 0-5 s, which could make the sound on screen. No audio event supports it and it has no timing, so it is not removed."
+  }
+ ],
+ "notes": "Only speech and crowd babble have strong tagger support. The vehicle and outdoor events are weak, one-model or very-low-confidence detections. Caption-only sounds have no timing and are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2810,
+  "output_tokens": 2509
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxs5EogTChF4Uygbz"
+}

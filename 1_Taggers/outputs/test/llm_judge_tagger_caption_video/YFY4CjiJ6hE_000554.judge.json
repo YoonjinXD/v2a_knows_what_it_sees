@@ -1,0 +1,96 @@
+{
+ "clip_id": "YFY4CjiJ6hE_000554",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YFY4CjiJ6hE_000554.events.json",
+  "video": "YFY4CjiJ6hE_000554.video_tags.json",
+  "caption": "YFY4CjiJ6hE_000554.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by the taggers at moderate confidence (0.57) and the caption confirms a man speaking at the start and end, with no voice-over flagged. The video shows one person trimming grass who is not speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "chainsaw / weed trimmer",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "weed trimmer being used to trim grass along a sidewalk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Chainsaw is detected at 6.4-10.01 s (confidence 0.43, both taggers agree), with overlapping power tool events, and the caption describes a chainsaw. The visible weed trimmer matches this sound."
+  },
+  {
+   "name": "vehicle / outdoor ambience",
+   "audioset_labels": [
+    "Vehicle",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 2.25-3.5 s has very low confidence (0.12 for Vehicle, 0.07 for Outside) and the caption does not mention any vehicle. It is too weak to believe it is there."
+  },
+  {
+   "name": "engine starting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine starting",
+   "reason": "The caption mentions a loud engine starting, but no audio event supports it. It most likely corresponds to the weed trimmer heard in the chainsaw events, so it has no timing and is not removed."
+  }
+ ],
+ "notes": "The on-screen weed trimmer accounts for the chainsaw-like sound from 6.4 s onward. The speech is the main off-screen candidate, since the only visible person is not speaking. The vehicle event is too weak to count.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2807,
+  "output_tokens": 1869
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz1HGHnyAxpC44YEX"
+}

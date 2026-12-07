@@ -1,0 +1,103 @@
+{
+ "clip_id": "H7hvpCMoScQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H7hvpCMoScQ_000030.events.json",
+  "video": "H7hvpCMoScQ_000030.video_tags.json",
+  "caption": "H7hvpCMoScQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Bow-wow",
+    "Bark",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and animal tags from both taggers at moderate confidence (about 0.4) on two spans, and the caption describes a dog barking at the start and end. The video shows only a wind turbine, cloudy sky and a building structure, with no animal visible, so the barking is off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief speech events with low confidence (0.26 to 0.28), and PANNs gives 0.0 for the second. The caption's yes/no answer says no speech is present, and no one is visible speaking on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no audio event to time it. No bird is visible in the video, so the evidence is too thin to decide, and it is not removed."
+  },
+  {
+   "name": "child speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption's free description mentions a child speaking, but its yes/no speech answer is no and no speech tagger event is strong. No person is visible on screen, so the evidence conflicts and it is not removed."
+  }
+ ],
+ "notes": "The dog barking is the only well-supported sound; the speech events are weak and likely false detections. The caption's child speaking and bird chirping have no supporting audio events and are left uncertain. The wind turbine's whirring is a possible visible source but no tagger reports it, so it is not listed.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 3323,
+  "output_tokens": 1639
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6V1W9vbDzPgmcJr"
+}

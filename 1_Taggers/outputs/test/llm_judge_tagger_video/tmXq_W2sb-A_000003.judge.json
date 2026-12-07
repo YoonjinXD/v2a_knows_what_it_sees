@@ -1,0 +1,63 @@
+{
+ "clip_id": "tmXq_W2sb-A_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tmXq_W2sb-A_000003.events.json",
+  "video": "tmXq_W2sb-A_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tuning fork tone",
+   "audioset_labels": [
+    "Tuning fork"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "tuning fork ringing",
+   "reason": "A sustained tonal sound lasting about 4 seconds is heard by both taggers at moderate confidence (0.50 and 0.55), but the only visible sources are water and a wooden stick in a metal container, and none of them would produce a steady tone. It is most likely an added sound effect."
+  },
+  {
+   "name": "sine tone",
+   "audioset_labels": [
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sine wave tone",
+   "reason": "A brief event of about 0.65 seconds with very low confidence (0.07 combined, 0.10 and 0.04 from each tagger) and no visible source. It overlaps the tuning fork event and is most likely part of the same tone or noise."
+  }
+ ],
+ "notes": "The tuning fork event is the only substantial sound and no tuning fork or tonal source is visible. The sine wave event is merged with the tone evidence but kept as a false detection because of its weak scores.",
+ "remove": [
+  "tuning fork ringing"
+ ],
+ "usage": {
+  "input_tokens": 2022,
+  "output_tokens": 1057
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7XKrakJb5EdMX6p"
+}

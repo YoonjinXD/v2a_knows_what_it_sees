@@ -1,0 +1,91 @@
+{
+ "clip_id": "QUygd54m8uc_000112",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QUygd54m8uc_000112.events.json",
+  "video": "QUygd54m8uc_000112.video_tags.json",
+  "caption": "QUygd54m8uc_000112.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trombone playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Trombone",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a man playing a trombone indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "The trombone is visibly played for the whole clip, and the caption describes a trombone melody. The brass and music tagger events are hierarchy duplicates of this sound."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The caption describes a trumpet joining the trombone, but the trumpet tagger confidence is low (0.17) and no trumpet is visible on screen. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "french horn",
+   "audioset_labels": [
+    "French horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "Brief French horn events have low confidence (0.11 to 0.2), the caption does not mention a French horn, and no French horn is visible. The events are likely misdetections of the trombone."
+  }
+ ],
+ "notes": "The clip is a trombone performance on screen. The caption's trumpet and the weak tagger events are the only uncertain or false-detection elements. No speech or voice-over was reported, and the music is not a background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3015,
+  "output_tokens": 1303
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyYzfDrDkFkRUq2Hn"
+}

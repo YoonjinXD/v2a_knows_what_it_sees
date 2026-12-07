@@ -1,0 +1,47 @@
+{
+ "clip_id": "yGeSIM_8BHY_000037",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGeSIM_8BHY_000037.events.json",
+  "video": "yGeSIM_8BHY_000037.video_tags.json",
+  "caption": "yGeSIM_8BHY_000037.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "engine and vehicle noise",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Idling",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "jet engine attached to the rear of a modified Volkswagen Beetle, shown spinning",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "Engine and vehicle tags span the whole clip, with idling events inside them. Confidences are low, but the caption describes a motor running and a vehicle moving, and the video shows a spinning jet engine on the car, so the source is visible."
+  }
+ ],
+ "notes": "Only one sound was found. The tagger events are hierarchy duplicates of one engine sound, and no speech or music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2637,
+  "output_tokens": 655
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzqdzS1biQYjBrjMe"
+}

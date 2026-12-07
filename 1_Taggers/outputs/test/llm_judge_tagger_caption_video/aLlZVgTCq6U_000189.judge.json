@@ -1,0 +1,157 @@
+{
+ "clip_id": "aLlZVgTCq6U_000189",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aLlZVgTCq6U_000189.events.json",
+  "video": "aLlZVgTCq6U_000189.video_tags.json",
+  "caption": "aLlZVgTCq6U_000189.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.85
+    },
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly tagged (0.52 at 0-3.85s) and the caption describes a man speaking and shouting, but the video reports no one speaking on screen and only badminton players are visible. The caption's voice-over answer is no, so this is most likely speech from outside the frame."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 2.7
+    },
+    {
+     "start": 3.8,
+     "end": 5.9
+    },
+    {
+     "start": 6.1,
+     "end": 6.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs gives moderate scores (about 0.4-0.6) across several events, but PANNs is weak (0.03-0.16) and the caption explicitly reports no music. The conflicting evidence means it is left uncertain and kept."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "Both events are low confidence (0.09 and 0.19), and the scene is a badminton match with no basketball visible. The caption does not mention bouncing, so the detection is most likely spurious."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "A single brief event at 0.11 confidence, with both taggers weak (PANNs 0.14, BEATs 0.08). The caption does not mention a slam."
+  },
+  {
+   "name": "ding",
+   "audioset_labels": [
+    "Ding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ding sound",
+   "reason": "One brief event at 0.19 confidence, with PANNs weak at 0.09 and only BEATs at 0.28. The caption's beep is placed earlier in the clip, so this does not match it."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "The caption mentions a beep after the opening speech, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The video shows a badminton match, which does not match the basketball bounce tag. The caption and tagger disagree on music. Speech is the only sound with strong support, and no one is visibly speaking, so it is removed as off-screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3033,
+  "output_tokens": 2557
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSX37cEPQZQkvMKt"
+}

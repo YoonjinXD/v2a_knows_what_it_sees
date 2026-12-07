@@ -1,0 +1,104 @@
+{
+ "clip_id": "8X0W6KSpWn4_000099",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8X0W6KSpWn4_000099.events.json",
+  "video": "8X0W6KSpWn4_000099.video_tags.json",
+  "caption": "8X0W6KSpWn4_000099.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "instrumental pop music",
+   "reason": "Music is detected by both taggers across the whole clip (confidence 0.59) and the caption describes a keyboard and bass instrumental. No instrument or performer is visible, and the video shows only a person unboxing items, so the music is added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and says it is not a voice-over. Both taggers hear speech from 4.5 s, though PANNs confidence is low (0.25). The video shows a person who is not speaking on screen, so the speaker's location conflicts with the evidence."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.35 s speech event with very low confidence (0.28) that only BEATs hears (PANNs 0.01). The caption does not mention speech at this time, so it is too weak to believe."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "The caption mentions a zipper sound at the start, but no audio event supports it and it has no timing. A zipper could fit the unboxing action on screen, so it is left uncertain and kept."
+  },
+  {
+   "name": "ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a ticking sound, but no audio event supports it and it has no timing. No ticking source is visible in the video description, so it is left uncertain and kept."
+  }
+ ],
+ "notes": "The video's possible sounds (unboxing noises, item handling) are visual guesses with no matching audio events, so they are not listed as separate sounds. The zipper and ticking are caption-only and cannot be removed.",
+ "remove": [
+  "instrumental pop music"
+ ],
+ "usage": {
+  "input_tokens": 2558,
+  "output_tokens": 1882
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2QdwTg62S2WBBr"
+}

@@ -1,0 +1,119 @@
+{
+ "clip_id": "kRoKSjo1ONs_000226",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kRoKSjo1ONs_000226.events.json",
+  "video": "kRoKSjo1ONs_000226.video_tags.json",
+  "caption": "kRoKSjo1ONs_000226.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is reported by both taggers at 0-2.25 s and 9.3-10.01 s, and the caption describes a woman speaking. The video shows only a hand stirring a pan, with no one speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.1
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 2.25-5.1 s and 6.1-10.01 s, and the caption describes a lively pop song with a guitar riff as background score. No musical instrument or performer is visible, so the music is added in editing."
+  },
+  {
+   "name": "frying food and stirring",
+   "audioset_labels": [
+    "Sizzle",
+    "Frying (food)",
+    "Stir"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 6.7
+    },
+    {
+     "start": 7.75,
+     "end": 8.9
+    },
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "hand stirring noodles and mushrooms in a frying pan",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frying food",
+   "reason": "Sizzle and Frying (food) events recur across the clip, and the caption mentions frying food. The video shows a hand stirring food in a frying pan, so the source is visible. The weak Stir event (conf 0.13) falls inside the frying span and is folded in."
+  },
+  {
+   "name": "running water (tap)",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "The Water event at 1.6-3.2 s has confidence 0.06, with BEATs at 0.01 and PANNs at 0.11. The caption's tap sound is not clearly supported by the audio, and nothing visible shows a tap."
+  }
+ ],
+ "notes": "The caption's speech and music are judged from its yes/no answers and are consistent with the taggers. The video reports no speaking or singing on screen and no instruments. The caption's tap is treated as the weak Water detection and is not listed separately.",
+ "remove": [
+  "woman speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3133,
+  "output_tokens": 2327
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzqdfxtx5pHjSo7ga"
+}

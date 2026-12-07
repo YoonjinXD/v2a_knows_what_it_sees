@@ -1,0 +1,115 @@
+{
+ "clip_id": "TxS9ytraxnY_000112",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TxS9ytraxnY_000112.events.json",
+  "video": "TxS9ytraxnY_000112.video_tags.json",
+  "caption": "TxS9ytraxnY_000112.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking (main speech)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 5.75-10.02 s (confidence 0.61), and the caption reports a man speaking with no voice-over flag. The video shows only a car door and interior with no people, so the speaker is off-screen."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.4 s speech event with confidence 0.27, heard by BEATs (0.52) but almost ignored by PANNs (0.01). The caption does not mention speech at this time, so the evidence is too weak."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A 1.25 s Animal event with confidence 0.15 (PANNs 0.17, BEATs 0.13) and no caption or visual support, so it is too weak to believe."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle",
+   "reason": "The caption describes a motor vehicle on the road at the start, but no tagger event supports it and it has no timing. The video shows a car door and interior, not a moving vehicle, so it cannot be decided."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption mentions wind noise, but no audio event supports it and it has no timing. It may not be present, so it is never removed."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "The caption mentions a tick, which could match the car door clicking shown in the video, but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "The clip is a close-up of a car door with no people visible. The main speech is heard by both taggers and reported by the caption, so it is judged off-screen and removed. The two short tagger events are weak and are marked false_detection. The vehicle, wind and tick sounds appear only in the caption and are kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2482,
+  "output_tokens": 1771
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2Tu2yCxPvao8ZEg"
+}

@@ -1,0 +1,62 @@
+{
+ "clip_id": "pK5UyBgIZQU_000071",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pK5UyBgIZQU_000071.events.json",
+  "video": "pK5UyBgIZQU_000071.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "possibly the tambourine being played, which is the only instrument shown; no other music source is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with moderate confidence (0.64, both taggers agree). The only visible instrument is the tambourine, so the music may be its rhythm rather than an added track, which leaves the source unclear."
+  },
+  {
+   "name": "tambourine",
+   "audioset_labels": [
+    "Tambourine",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "tambourine being held and rotated by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "Tambourine is tagged across the whole clip (confidence 0.47, BEATs 0.69) and a tambourine is visibly held and rotated, so its jingles have a visible source. The short, weak 'Musical instrument' events are treated as the same instrument sound."
+  }
+ ],
+ "notes": "The video shows a single tambourine on a plain white background with no speech or singing. The weak 'Musical instrument' events (confidence 0.13 to 0.15) are merged into the tambourine entry rather than kept as separate sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2194,
+  "output_tokens": 1097
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hjjA4f1Bxhre3C2m"
+}

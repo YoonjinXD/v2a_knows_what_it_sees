@@ -1,0 +1,93 @@
+{
+ "clip_id": "V1iHWOwTbUQ_000159",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V1iHWOwTbUQ_000159.events.json",
+  "video": "V1iHWOwTbUQ_000159.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.45
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across most of the clip with moderate confidence from both taggers, but the video reports no one speaking on screen. The only visible person is opening a box silently, so the voice is off-screen narration or voice-over."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A single brief event at 0.0-0.65 s with very low confidence (0.11) from both taggers, and no birds are visible in the scene."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.85
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jingling",
+   "reason": "Two short events with inconsistent support: PANNs gives 0.0 for the first and BEATs gives 0.01 for the second, and the overall confidence is low (0.37 and 0.07). No keys are visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech events were merged into one sound. The clip shows a person opening a box with no visible speaker, so the speech is treated as off-screen. The bird and keys detections are weak and inconsistent, so they are marked false_detection and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2270,
+  "output_tokens": 928
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTtQ7Qg2i76Z5Xev"
+}

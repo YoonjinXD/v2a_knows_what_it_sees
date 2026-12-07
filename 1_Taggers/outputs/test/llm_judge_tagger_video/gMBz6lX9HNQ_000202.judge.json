@@ -1,0 +1,124 @@
+{
+ "clip_id": "gMBz6lX9HNQ_000202",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gMBz6lX9HNQ_000202.events.json",
+  "video": "gMBz6lX9HNQ_000202.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events (confidence about 0.55 to 0.58, both taggers agree) but the video shows one person's hands manipulating a device, with no one speaking or singing on screen, so the voice is off-screen."
+  },
+  {
+   "name": "fire alarm",
+   "audioset_labels": [
+    "Fire alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 3.4
+    },
+    {
+     "start": 5.75,
+     "end": 6.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fire alarm",
+   "reason": "Two brief events heard only by BEATs (PANNs score 0.0, confidence 0.34 to 0.42), and no alarm is depicted, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "electric shaver or toothbrush buzz",
+   "audioset_labels": [
+    "Electric shaver, electric razor",
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 3.85
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush buzzing",
+   "reason": "Overlapping low-confidence events (0.08 to 0.13) with weak and inconsistent scores between the two taggers, so the sound is unlikely to be present."
+  },
+  {
+   "name": "drill",
+   "audioset_labels": [
+    "Drill"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drill",
+   "reason": "A single brief event with confidence 0.06 and PANNs 0.11, BEATs 0.0, so the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The 'Inside, small room' label (confidence 0.15 to 0.18) describes room acoustics rather than a distinct sound, so it was not listed as a separate sound. The on-screen device is labelled 'SO WHITE' and could plausibly be an electric appliance, but the shaver and toothbrush detections are too weak to confirm it. The speech removal depends on there being no visible speaker; the video reports none.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2715,
+  "output_tokens": 1603
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1isC8L2fBHZWDnCcp"
+}

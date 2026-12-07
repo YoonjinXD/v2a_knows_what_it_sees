@@ -1,0 +1,52 @@
+{
+ "clip_id": "gwIRjBMGTmo_000580",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gwIRjBMGTmo_000580.events.json",
+  "video": "gwIRjBMGTmo_000580.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Percussion",
+    "Tabla",
+    "Musical instrument",
+    "Middle Eastern music",
+    "Folk music",
+    "Music of Bollywood",
+    "Carnatic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at 0.53 confidence by both taggers, and the tabla and percussion labels are weaker hierarchy duplicates of the same sound. The video shows a static image of a lake at sunset with a fisherman in a boat, with no instrument or performer visible, so the music is off-screen."
+  }
+ ],
+ "notes": "The many tabla, percussion, instrument and regional-genre labels were merged into one music sound because they overlap in time with the whole-clip Music event. Water and birds were suggested by the video description but no matching audio events were tagged, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2708,
+  "output_tokens": 647
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeTozqzvxYi3NqM"
+}

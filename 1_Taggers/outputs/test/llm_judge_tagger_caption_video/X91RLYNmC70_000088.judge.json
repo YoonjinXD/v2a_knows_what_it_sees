@@ -1,0 +1,78 @@
+{
+ "clip_id": "X91RLYNmC70_000088",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X91RLYNmC70_000088.events.json",
+  "video": "X91RLYNmC70_000088.video_tags.json",
+  "caption": "X91RLYNmC70_000088.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two cats standing on a tiled patio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Strong tagger events (Cat, Meow, Animal, Domestic animals) from both PANNs and BEATs across the clip, and the caption describes a cat meowing. Two cats are visible on screen, so the source is shown. The weak Caterwaul events (mostly under 0.3 confidence) are folded into this sound and do not change the verdict."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no matching audio event and no timing. No bird is visible, but the sound may not be present, so it is left uncertain and not removed."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions dog barking, with no audio event and no timing. No dog is visible, but the caption may be wrong, so the verdict is uncertain and the sound is not removed."
+  }
+ ],
+ "notes": "The cat sound is the only sound supported by the taggers. Bird chirping and dog barking come only from the caption and have no timing, so they are marked uncertain and never removed. The video describes no speech or music, and the caption agrees on that.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3473,
+  "output_tokens": 1057
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXjKo9Nc1PpCZUMp"
+}

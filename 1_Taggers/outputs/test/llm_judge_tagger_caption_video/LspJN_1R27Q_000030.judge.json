@@ -1,0 +1,79 @@
+{
+ "clip_id": "LspJN_1R27Q_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LspJN_1R27Q_000030.events.json",
+  "video": "LspJN_1R27Q_000030.video_tags.json",
+  "caption": "LspJN_1R27Q_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at 7.05-9.3 s (confidence 0.56) and the caption confirms a man speaking, but the video shows no people, only a dog on a cushion, so the speaker is not on screen."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Two brief Sneeze events have very low confidence (0.07 and 0.19), with one model weak or silent on each, and the caption does not mention a sneeze."
+  },
+  {
+   "name": "motorcycle engine revving",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The caption describes motorcycle engine revving at the start and end, but no audio event supports it and it has no timing; no motorcycle is visible in the video."
+  }
+ ],
+ "notes": "The video shows only a dog in a room with an edited overlay, so the speech is judged off-screen. The dog's possible barking is not in the audio events or caption and is not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2489,
+  "output_tokens": 1195
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWVMYmtxnFmhFd1s"
+}

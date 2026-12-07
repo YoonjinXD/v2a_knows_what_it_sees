@@ -1,0 +1,109 @@
+{
+ "clip_id": "zBabZOv4dGw_000380",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zBabZOv4dGw_000380.events.json",
+  "video": "zBabZOv4dGw_000380.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Whimper (dog)",
+    "Yip",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Repeated dog-bark events are heard in three bursts, with PANNs confidence moderate to high but BEATs weaker. The only visible source is a standing person behind a fence, and no dog is shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person standing behind a fence, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across most of the clip with both taggers agreeing (confidence about 0.5). The video shows one person who speaks on screen."
+  },
+  {
+   "name": "insect/cricket chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 2.6
+    },
+    {
+     "start": 2.8,
+     "end": 3.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "Brief events are heard only by BEATs, with PANNs near zero, so the evidence is weak. No insects are visible."
+  }
+ ],
+ "notes": "The clip has an edited overlay, but the visible person supports the speech as on-screen. The dog events are low-to-moderate confidence and no dog is shown, so they are marked off-screen and removed.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 3750,
+  "output_tokens": 1320
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEy5NSyahwm6xdTF"
+}

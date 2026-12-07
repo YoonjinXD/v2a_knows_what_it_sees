@@ -1,0 +1,55 @@
+{
+ "clip_id": "PHrIb6nPmN8_000106",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PHrIb6nPmN8_000106.events.json",
+  "video": "PHrIb6nPmN8_000106.video_tags.json",
+  "caption": "PHrIb6nPmN8_000106.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "A man is visible playing pool, but the video reports he is not speaking on screen and no voice-over is flagged.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.56) and the caption confirms a man speaking. The only visible person is not speaking on screen, and the voice-over flag is false, so the source could be on or off screen."
+  },
+  {
+   "name": "zipper pulling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "The caption repeatedly describes a zipper being pulled, but no audio event supports it and no zipper is visible in the video. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a man playing pool, and the taggers report only one weak speech event over 0 to 4.8 seconds. The caption's repeated speech and zipper pattern is not supported by audio events beyond that first span, so timing is uncertain. The pool-ball sounds suggested by the video are not in the audio evidence and are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3095,
+  "output_tokens": 1012
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5SbpEHu7XpsPsHp"
+}

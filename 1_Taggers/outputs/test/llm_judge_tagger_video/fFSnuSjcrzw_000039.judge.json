@@ -1,0 +1,152 @@
+{
+ "clip_id": "fFSnuSjcrzw_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fFSnuSjcrzw_000039.events.json",
+  "video": "fFSnuSjcrzw_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    },
+    {
+     "start": 2.9,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across most of the clip (mean confidence about 0.29 to 0.45), but no people are on screen, and the scene shows only an alligator in water. The video also has an edited overlay, which suggests voice-over narration."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Motorcycle and Vehicle events are weak (confidence 0.08 to 0.23) and nothing in the scene resembles a vehicle. The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [
+    "Jackhammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    },
+    {
+     "start": 5.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "Both events are brief and heard only by BEATs (PANNs scores 0.0), with confidence about 0.3. No construction tool is visible."
+  },
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "A single brief event heard only by BEATs (PANNs 0.0, confidence 0.28). No person or animal is visibly sleeping or snoring."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A brief, low-confidence event (0.1) with weak support from both taggers. The scene shows an alligator, not a cat."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "A very brief, low-confidence event (0.07) that both taggers hear only weakly. No children are on screen."
+  }
+ ],
+ "notes": "No people are visible, so the speech is judged off-screen. The alligator's mouth movements could produce chomping sounds, but no tagger event matches them, so none is listed. Several weak one-model events are treated as false detections and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2573,
+  "output_tokens": 1806
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBmSjaLAi5QwxYev"
+}

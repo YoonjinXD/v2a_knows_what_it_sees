@@ -1,0 +1,68 @@
+{
+ "clip_id": "n4ppElF9kQE_000002",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "n4ppElF9kQE_000002.events.json",
+  "video": "n4ppElF9kQE_000002.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.3
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (conf about 0.57-0.58, both taggers agree) cover most of the clip, and a weak Musical instrument event overlaps the first one. No musical instrument or performer is visible, the scene shows people preparing to zipline, and the video has an edited overlay, so the music is likely a score added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief Speech event (0.65 s, conf 0.23, PANNs 0.14, BEATs 0.32) is weakly heard by both taggers. The video does show three people who speak on screen, so the sound could be real and on-screen, but the evidence is too thin to rely on and it is not removed."
+  }
+ ],
+ "notes": "The Musical instrument event was merged into the music sound because it overlaps the music span and is weak. The speech event is kept but not removed, since on-screen people could produce it.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2160,
+  "output_tokens": 1219
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyqXSY8CX2usRtF3"
+}

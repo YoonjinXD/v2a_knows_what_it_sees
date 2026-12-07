@@ -1,0 +1,62 @@
+{
+ "clip_id": "QSaX7QfeWog_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QSaX7QfeWog_000030.events.json",
+  "video": "QSaX7QfeWog_000030.video_tags.json",
+  "caption": "QSaX7QfeWog_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band performing on stage with a guitar being played, plus drums and microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "live band music",
+   "reason": "The Music event is heard across the whole clip with confidence 0.70 from both taggers. The caption describes country music and reports no background score, and the video shows a band playing guitars and drums on stage."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performers on stage, with singing_on_screen true",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "The Singing tagger event is weak (confidence 0.21), but the caption describes a woman, then a man, then a choir singing, and the video reports people singing on screen. The vocals are therefore likely real and visible, so the sound is kept. A choir is not clearly visible, so the caption's choir part is less certain."
+  }
+ ],
+ "notes": "No speech or voice-over is reported by the caption, and no background score is detected. The singing sound is merged with the music's live performance. The choir the caption mentions is not clearly shown on screen and could be off-screen, but it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2433,
+  "output_tokens": 843
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyNLJrmS34hKcSiGz"
+}

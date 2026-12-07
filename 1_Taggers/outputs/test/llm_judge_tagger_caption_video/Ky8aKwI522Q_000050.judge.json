@@ -1,0 +1,106 @@
+{
+ "clip_id": "Ky8aKwI522Q_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ky8aKwI522Q_000050.events.json",
+  "video": "Ky8aKwI522Q_000050.video_tags.json",
+  "caption": "Ky8aKwI522Q_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person speaking indoors near a sign, visible at 0-2 s",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0-3.2 s matches the on-screen speaker at 0-2 s, and the caption confirms speech with no voice-over. The second speech span at 7.7-10.01 s has no matching visible speaker (the animated figure appears at 4-6 s), so the source is unclear."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.53) and the caption describes a background score with synthesizers, piano and guitar. No musical instrument or performer is visible, so the music is added in editing."
+  },
+  {
+   "name": "cartoon sound effect",
+   "audioset_labels": [
+    "Boing",
+    "Plop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cartoon sound effect",
+   "reason": "Boing and Plop are weak (confidence 0.25 and 0.31, PANNs only 0.11 to 0.21) but the caption mentions a sound effect after the speech. The animated scene around 4 s may be its source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "children's music jingle",
+   "audioset_labels": [
+    "Jingle, tinkle",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jingle chime",
+   "reason": "Jingle and children's-music events are weak (confidence 0.15 to 0.25, PANNs 0.12 to 0.18) and not mentioned in the caption. They likely overlap the background score and are not a separate sound."
+  }
+ ],
+ "notes": "Speech and music are the main sounds. The background score is the clearest off-screen sound and is marked for removal. Second speech segment and low-confidence effects are kept as uncertain or false detections.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2883,
+  "output_tokens": 2406
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5CRR21UsLnvBeeH"
+}

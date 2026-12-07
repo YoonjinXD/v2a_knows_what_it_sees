@@ -1,0 +1,91 @@
+{
+ "clip_id": "3_OLj6XChvM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3_OLj6XChvM_000030.events.json",
+  "video": "3_OLj6XChvM_000030.video_tags.json",
+  "caption": "3_OLj6XChvM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Engine",
+    "Engine starting",
+    "Accelerating, revving, vroom",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "car engine, car interior with steering wheel and dashboard visible, car shown idling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (0.35) and Car (0.23) cover 0-2.9s, with weaker engine labels inside that span; the caption describes an engine starting and running. The video shows a car interior with the car idling, so the engine sound has a visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 4.8-8.65s with confidence 0.6 from both taggers, and the caption describes a pop song. No instrument or performer is visible; the video shows only a car interior, so the music is added in editing."
+  },
+  {
+   "name": "male singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "Only the caption mentions a male voice singing, with no matching audio event and no timing. The video shows no one singing, but the caption's speech flag is negative, so the evidence is too thin to decide."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Only the caption's music description mentions a ticking clock, with no audio event and no timing. It may not be there, so it is kept."
+  }
+ ],
+ "notes": "The engine sound is merged from six overlapping tagger labels. The music is judged off-screen because no instrument or performer is visible, even though the caption says it is not a background score. Singing and the ticking clock come from the caption alone and are never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2806,
+  "output_tokens": 1515
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5CJ6c3PPA9QtJjd"
+}

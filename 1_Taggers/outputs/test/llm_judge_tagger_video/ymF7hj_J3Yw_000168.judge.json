@@ -1,0 +1,76 @@
+{
+ "clip_id": "ymF7hj_J3Yw_000168",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ymF7hj_J3Yw_000168.events.json",
+  "video": "ymF7hj_J3Yw_000168.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snare drum playing",
+   "audioset_labels": [
+    "Drum",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Musical instrument",
+    "Percussion",
+    "Rimshot",
+    "Snare drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    },
+    {
+     "start": 9.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "drumsticks striking a snare drum in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snare drum",
+   "reason": "A snare drum is visible and being struck by drumsticks throughout the clip, matching the drum and percussion tags over 0-8.65 s. The 9.25-10 s Drum event is supported only by BEATs (PANNs 0.01), but it is still the same visible source, so it is kept with the drum sound and not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged over 0-8.95 s with moderate BEATs support (0.5) but weak PANNs support (0.25), and the only visible source is the snare drum, which could be the music itself. The video has an edited overlay, so an added score is possible, but the evidence is too thin to call it off-screen."
+  }
+ ],
+ "notes": "Drum-family tags are merged into one on-screen snare drum sound. The Music tag is left uncertain and not removed. The 9.45-9.85 s Music event has very low PANNs confidence (0.02) and is merged into that sound's spans rather than treated as separate.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2994,
+  "output_tokens": 1425
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGCwUBRnLza1dW8q"
+}

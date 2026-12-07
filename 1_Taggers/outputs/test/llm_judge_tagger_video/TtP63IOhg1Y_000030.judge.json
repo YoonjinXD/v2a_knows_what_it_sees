@@ -1,0 +1,80 @@
+{
+ "clip_id": "TtP63IOhg1Y_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TtP63IOhg1Y_000030.events.json",
+  "video": "TtP63IOhg1Y_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    },
+    {
+     "start": 4.8,
+     "end": 7.4
+    },
+    {
+     "start": 8.15,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in three spans, and the video reports two people working outdoors with no one speaking on screen. The 8.15-9.1s event is weak in PANNs (0.03) but strong in BEATs (0.61), so it is less certain, but the speech source is not visible in any case."
+  },
+  {
+   "name": "sheep and goat bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "sheep bleating",
+   "reason": "Sheep and bleat labels recur across both taggers over two spans at moderate confidence (about 0.28 to 0.43). The video shows no animals, only two people with tools, a metal structure and greenery, so the animal source is not visible."
+  }
+ ],
+ "notes": "The speech and animal sounds are both plausibly real but have no visible source. The mechanical clicking and turning suggested by the video produced no audio events, so no sound is listed for it.",
+ "remove": [
+  "man speaking",
+  "sheep bleating"
+ ],
+ "usage": {
+  "input_tokens": 2759,
+  "output_tokens": 1104
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihGyTLe7Mfg8coex"
+}

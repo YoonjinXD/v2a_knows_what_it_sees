@@ -1,0 +1,140 @@
+{
+ "clip_id": "Of8M-fPb4bA_000247",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Of8M-fPb4bA_000247.events.json",
+  "video": "Of8M-fPb4bA_000247.video_tags.json",
+  "caption": "Of8M-fPb4bA_000247.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "filing rasp",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rasping sound",
+   "reason": "Two taggers report a rasp/rub at 1.6-3.85 s with modest confidence (about 0.24 and 0.33). No visible tool or rubbing object, and the caption describes chainsaw and chipper sounds instead, so the evidence conflicts."
+  },
+  {
+   "name": "rubbing",
+   "audioset_labels": [
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "A rub event at 5.75-8.95 s (confidence 0.24) overlaps a weak sanding event (confidence 0.09). Both are low-confidence and no rubbing source is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "rub (brief)",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Only BEATs hears this brief rub (0.64 versus PANNs 0.07), and the caption does not mention it."
+  },
+  {
+   "name": "music (early)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very brief music event at 4.15-4.8 s has confidence 0.10, with both taggers weak, and the caption reports no music."
+  },
+  {
+   "name": "music (brief)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.55,
+     "end": 5.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only BEATs hears this short music event (0.61 versus PANNs 0.02), and the caption reports no music."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "The caption describes a chainsaw cutting wood, but no audio event supports it and no chainsaw is visible; it has no timing, so it is not removed."
+  },
+  {
+   "name": "wood chipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood chipper",
+   "reason": "The caption mentions a wood chipper shredding wood, but no audio event or visible machine supports it; it has no timing, so it is not removed."
+  }
+ ],
+ "notes": "Tagger events are low-confidence and disagree between PANNs and BEATs. The caption's chainsaw and chipper sounds conflict with the video of swallows in a nest, which shows no machinery, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2754,
+  "output_tokens": 2486
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxiPWsJ3mkKMyim9r"
+}

@@ -1,0 +1,90 @@
+{
+ "clip_id": "NTyKi3QGd4k_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NTyKi3QGd4k_000090.events.json",
+  "video": "NTyKi3QGd4k_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard/organ music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Keyboard (musical)",
+    "Organ",
+    "Piano",
+    "Electric piano",
+    "Electronic organ",
+    "Hammond organ",
+    "Synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing a keyboard in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "keyboard music",
+   "reason": "Taggers agree on keyboard/organ/piano-type music across most of the clip, and the video shows a man playing a keyboard for the whole clip, so the source is visible. Individual confidences are modest, but the sound is consistent with the visible instrument."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.47 mean), but the video reports no one speaking or singing on screen, and the only visible person is playing the keyboard. The voice is therefore off-screen."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A brief 0.35-second event with very low confidence (0.07 and 0.06), and BEATs gives it almost no score. No guitar is visible, so it is most likely a false detection."
+  }
+ ],
+ "notes": "The keyboard music is treated as on-screen because the man is visibly playing a keyboard. The speech is removed as off-screen since no one on screen is speaking. The guitar event is dropped as a false detection and kept, since only removal of off-screen sounds is applied.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3083,
+  "output_tokens": 1389
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEU5ijjmSET3WTw7"
+}

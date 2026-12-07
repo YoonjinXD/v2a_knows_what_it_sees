@@ -1,0 +1,47 @@
+{
+ "clip_id": "UO5UJJWJ6ps_000066",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UO5UJJWJ6ps_000066.events.json",
+  "video": "UO5UJJWJ6ps_000066.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    },
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in orange shirt in workshop, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.64 and 0.52, both taggers agree) match a single on-screen man who is marked as speaking. The short gap at 1.7-2.55 s is treated as a pause within the same speech."
+  }
+ ],
+ "notes": "Both Speech events are merged into one sound. The video's workshop tool sounds (sawing, hammering, drilling) are possible but no matching tagger events were produced, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2017,
+  "output_tokens": 439
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icpATQvkRFV6ZznG"
+}

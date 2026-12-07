@@ -1,0 +1,143 @@
+{
+ "clip_id": "iG0P6bjyUNI_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iG0P6bjyUNI_000070.events.json",
+  "video": "iG0P6bjyUNI_000070.video_tags.json",
+  "caption": "iG0P6bjyUNI_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0-3.5s by both taggers (mean 0.57) and the caption describes a woman speaking. No people are on screen and the video shows only an underwater fish scene."
+  },
+  {
+   "name": "singing voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption mentions a man singing, but no audio event supports it and it has no timing. Nothing on screen could produce singing, so it is left in place as uncertain."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged from 2.55s to the end by both taggers (mean 0.58) and the caption describes instrumental jazz fusion. No instrument or performer is visible, and the video shows only an underwater scene."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Drum roll",
+    "Cymbal",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Several overlapping drum labels appear from 3.5-5.75s, with low individual confidences (about 0.2-0.3), and the caption lists drums in the jazz music. No drum kit or percussionist is visible, so the drums are treated as part of the off-screen music."
+  },
+  {
+   "name": "brief early music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 1.1,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two short music events at the start have low PANNs confidence (0.07 and 0.04) and are not corroborated by the caption as a separate sound. They are too weak and inconsistent to trust."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "splash",
+   "reason": "A single brief event at 0.3-0.95s with very low confidence (0.11), with BEATs at 0.02 and no caption support. It is too weak to believe."
+  }
+ ],
+ "notes": "The video shows an underwater scene with water flowing and possible bubbles, but no tagger event or caption mention matches these, so no water sound was listed. The speech and music are judged off-screen because no people or instruments are visible and the video has edited overlays.",
+ "remove": [
+  "speech",
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 3198,
+  "output_tokens": 2387
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzH9aYgiy4n3KbSdw"
+}

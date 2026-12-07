@@ -1,0 +1,119 @@
+{
+ "clip_id": "aYYPHq5eFeE_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aYYPHq5eFeE_000014.events.json",
+  "video": "aYYPHq5eFeE_000014.video_tags.json",
+  "caption": "aYYPHq5eFeE_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chanting or humming vocals",
+   "audioset_labels": [
+    "Mantra",
+    "Chant",
+    "Humming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chanting voice",
+   "reason": "Three brief, low-confidence tagger events (0.14 to 0.21, mostly one model each) with no caption support. The video shows a woman adjusting glasses, with no singing or speaking on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Moderate tagger confidence (0.31, BEATs 0.40, PANNs 0.22) but the caption explicitly reports no music, and no instrument is visible. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "dog howling or barking",
+   "audioset_labels": [
+    "Animal",
+    "Howl",
+    "Dog",
+    "Canidae, dogs, wolves",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog howling",
+   "reason": "Both taggers and the caption (howl, then dog barking) agree on a canine sound from 6.6 to 8.3 s. The only visible subject is a woman adjusting glasses indoors, so the animal is not shown."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "The caption describes a siren, but the taggers are very weak (0.09 to 0.11, BEATs below 0.08). No vehicle is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Mentioned only in the caption, with no audio event timing. It may overlap the weak 8.65 to 9.3 s vehicle events, and no vehicle is visible, so it is never removed."
+  }
+ ],
+ "notes": "The clip's clearest sound is a dog howl at 6.6 to 8.3 s, which is off-screen because the only visible subject is a woman indoors. Speech is absent per the caption. The chanting cluster and the siren are weak and are not removed.",
+ "remove": [
+  "dog howling"
+ ],
+ "usage": {
+  "input_tokens": 3145,
+  "output_tokens": 2071
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLKZur848SinBkpX"
+}

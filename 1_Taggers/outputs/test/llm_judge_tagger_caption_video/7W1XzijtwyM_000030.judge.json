@@ -1,0 +1,85 @@
+{
+ "clip_id": "7W1XzijtwyM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7W1XzijtwyM_000030.events.json",
+  "video": "7W1XzijtwyM_000030.video_tags.json",
+  "caption": "7W1XzijtwyM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bagpipers playing bagpipes in a church",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes are detected across the whole clip by both taggers (BEATs 0.92), and the caption describes a live bagpipe performance while the video shows bagpipers playing."
+  },
+  {
+   "name": "woodwind-like pipe sound",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bagpipes (the pipe drones and chanter are the wind instrument heard)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "These events have weak confidence (0.33-0.36) and overlap the bagpipe performance; the caption's 'wind instrument' describes the same bagpipe playing, so it is merged into the bagpipe sound."
+  },
+  {
+   "name": "generic musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A very brief event (0.35 s) with confidence 0.09, and both models score it low; it is most likely part of the bagpipe performance."
+  }
+ ],
+ "notes": "The caption reports no speech and no background score. Music is present, and it comes from the visible bagpipers, so nothing is removed. The generic 'Music' tag is merged into the bagpipe sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2721,
+  "output_tokens": 621
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1qQx2LMKNqhpUVrH"
+}

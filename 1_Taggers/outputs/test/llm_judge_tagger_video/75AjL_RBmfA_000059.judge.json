@@ -1,0 +1,46 @@
+{
+ "clip_id": "75AjL_RBmfA_000059",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "75AjL_RBmfA_000059.events.json",
+  "video": "75AjL_RBmfA_000059.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Both taggers hear a siren across nearly the whole clip (confidence 0.46 and 0.58, both models agree on the merged event). The video is a static image of a tall statue structure and bare trees with no siren, vehicle, or person visible, so the source is not depicted."
+  }
+ ],
+ "notes": "The two tagger events are hierarchy duplicates and were merged. The clip is a static image with an edited overlay, so per the rules a sound whose source is not depicted counts as off-screen.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2016,
+  "output_tokens": 455
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqf6MtYV2Ei1o13L"
+}

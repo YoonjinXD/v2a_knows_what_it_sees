@@ -1,0 +1,116 @@
+{
+ "clip_id": "gd2-qjVH_DI_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gd2-qjVH_DI_000020.events.json",
+  "video": "gd2-qjVH_DI_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at moderate confidence (0.52), but the only visible instrument is a snare drum and it is not clearly being played, so it may be a score added in editing or drum sounds from the visible drum. The video also has an edited overlay. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "percussion and drum hits",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "snare drum (visible, behind a person)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snare drum hits",
+   "reason": "Drum and cowbell events around 2.3-3.9 s are inconsistent: cowbell has strong BEATs scores (0.67, 0.64) but near-zero PANNs scores (0.03, 0.01), and the percussion label is weak (0.24). A snare drum is visible, but the person is shown clapping, so it is unclear whether the drum is what makes the sound."
+  },
+  {
+   "name": "maraca or rattle shaking",
+   "audioset_labels": [
+    "Maraca",
+    "Rattle (instrument)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maraca shaking",
+   "reason": "Brief, low-confidence events (0.06-0.07) heard by only one tagger at most, with no maraca or rattle visible on screen."
+  },
+  {
+   "name": "generic musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Several generic instrument events are all at low confidence (about 0.12-0.13) with weak agreement between the two taggers, and no instrument other than the snare drum is visible."
+  }
+ ],
+ "notes": "The clip is mainly a person clapping behind a snare drum on a black background with an edited overlay. Music is the main uncertain sound, and the weak percussion-type events are too inconsistent to judge. Nothing is removed because removing an on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2621,
+  "output_tokens": 2288
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNgWa7SsDDqmdnk1"
+}

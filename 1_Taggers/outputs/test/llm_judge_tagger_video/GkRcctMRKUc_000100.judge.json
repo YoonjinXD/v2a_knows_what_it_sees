@@ -1,0 +1,112 @@
+{
+ "clip_id": "GkRcctMRKUc_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GkRcctMRKUc_000100.events.json",
+  "video": "GkRcctMRKUc_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip (confidence 0.74, both taggers agree), but the video lists no visible musical instruments and no performer, only a person handling a metallic object. The music therefore has no visible source and is likely added in editing, which the overlay flag supports."
+  },
+  {
+   "name": "maraca or rattle shaking",
+   "audioset_labels": [
+    "Maraca",
+    "Rattle (instrument)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 1.6
+    },
+    {
+     "start": 2.35,
+     "end": 3.15
+    },
+    {
+     "start": 4.3,
+     "end": 5.3
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person manipulating a metallic object (possible shaker)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca shaking",
+   "reason": "Repeated short shaker-like events are heard, with BEATs moderately confident (about 0.5 to 0.65) but PANNs weak (0.04 to 0.2). The video shows a held metallic object that could make this sound, but no maraca is identified, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event with low confidence (0.23) and weak PANNs score (0.11). The video shows no one speaking on screen, so the detection is not reliable."
+  },
+  {
+   "name": "musical instrument (generic)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A very brief event with very low confidence (0.09) from both taggers, and no instrument is visible in the video."
+  }
+ ],
+ "notes": "Music is the only sound with strong agreement between both taggers. The shaker-like events are a repeated pattern that may be real, so they are kept as uncertain rather than removed. The video reports an edited overlay, which supports the off-screen judgment for the music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2430,
+  "output_tokens": 1624
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1huu9XL21TLSm5vXV"
+}

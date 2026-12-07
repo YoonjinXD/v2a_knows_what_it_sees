@@ -1,0 +1,97 @@
+{
+ "clip_id": "3sDUymEIwJw_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sDUymEIwJw_000029.events.json",
+  "video": "3sDUymEIwJw_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "power tool motor (immersion blender)",
+   "audioset_labels": [
+    "Drill",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "immersion blender mashing potatoes in a pot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "immersion blender motor",
+   "reason": "The video shows an immersion blender being used on potatoes for the whole clip, and the tagger events for drill/power tool/tools recur in the same pattern across the clip, consistent with the visible blender motor. Confidences are modest but the source is visible."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "A single brief event at 0.08 confidence, with beats_conf 0.01, and no sewing machine is visible; it is likely a misclassification of the motor sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.6,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief 0.3-second event heard only by BEATs (beats_conf 0.59, panns_conf 0.0), and no people are on screen or speaking."
+  }
+ ],
+ "notes": "The tool-motor events are merged into one sound and kept on screen because the immersion blender is visible. The low-confidence sewing machine and speech events are treated as false detections, and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2816,
+  "output_tokens": 1274
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goB1scNNvwVr6tGV"
+}

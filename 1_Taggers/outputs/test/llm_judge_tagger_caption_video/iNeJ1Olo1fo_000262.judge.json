@@ -1,0 +1,159 @@
+{
+ "clip_id": "iNeJ1Olo1fo_000262",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iNeJ1Olo1fo_000262.events.json",
+  "video": "iNeJ1Olo1fo_000262.video_tags.json",
+  "caption": "iNeJ1Olo1fo_000262.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 5.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "child speaking",
+   "reason": "Both taggers hear speech (0.6 and 0.49) across two spans, and the caption says a child speaks. The only person on screen, a boy diving into a pool, is not speaking or singing, so the speaker is not visible."
+  },
+  {
+   "name": "gears or mechanical clicks",
+   "audioset_labels": [
+    "Mechanisms",
+    "Gears"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 6.1
+    },
+    {
+     "start": 6.35,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gears clicking",
+   "reason": "Only BEATs hears these brief events (about 0.6), while PANNs scores them near zero. The caption does not mention gears and no machinery is visible."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "water splashing as a boy dives into the swimming pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "splash",
+   "reason": "Tagger confidence is low (0.08 and 0.12), but the caption mentions a splash and the video shows water splashing from the diving boy."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very low confidence (0.07 and 0.06) with BEATs near zero, and the caption does not mention waves. The scene is a swimming pool, not a sea."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Two brief events with confidences of 0.06 to 0.07, heard weakly by only one tagger each, and the caption does not mention a boat. No boat is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes wind blowing at the start, but no tagger event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "bicycle riding",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "The caption describes a bicycle or tricycle being ridden, but no tagger event supports it and no bicycle is visible in the video, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The clip is a boy diving into a pool. The child's speech is the only strong sound and is removed as off-screen. The splash is kept as on-screen. The gear, ocean, and boat detections are weak tagger outputs and are treated as false detections. Caption-only wind and bicycle sounds are uncertain and are not removed.",
+ "remove": [
+  "child speaking"
+ ],
+ "usage": {
+  "input_tokens": 3192,
+  "output_tokens": 3393
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPMMTKFthedrddLq"
+}

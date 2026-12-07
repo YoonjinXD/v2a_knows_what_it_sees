@@ -1,0 +1,71 @@
+{
+ "clip_id": "UztuiHbZvCw_000991",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UztuiHbZvCw_000991.events.json",
+  "video": "UztuiHbZvCw_000991.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting of food",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person eating, shown in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "eating sounds",
+   "reason": "The video shows a person eating, and the video model lists chewing as a visible source. The main chewing event is held by both taggers (confidence 0.36), so the sound is on screen and should be kept. The late events at 9.45-10.01 s are less consistent between models, but they fall within the same eating action, so they are merged here."
+  },
+  {
+   "name": "room tone (inside small room)",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events at confidence 0.12 are heard only weakly by both taggers and are not supported by any visible sound source. The evidence is too thin to believe the sound is present, so it is not removed."
+  }
+ ],
+ "notes": "Chewing, biting and crunch are treated as one eating sound because they overlap in time and share the same visible source. The late crunch event at 10.01 s has a very low PANNs score (0.01) and may be a false detection, but it is kept with the eating sound because removing on-screen sounds is the worse error. The video model also reports speaking on screen, but no speech was tagged, so no speech sound is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2381,
+  "output_tokens": 1105
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYqor5w7eR6R5uTY"
+}

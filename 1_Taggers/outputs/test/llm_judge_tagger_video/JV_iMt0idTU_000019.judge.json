@@ -1,0 +1,87 @@
+{
+ "clip_id": "JV_iMt0idTU_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JV_iMt0idTU_000019.events.json",
+  "video": "JV_iMt0idTU_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people in the background near the road, but the video reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on moderate confidence (0.47 and 0.38), but the people visible are distant and not shown speaking, so the source cannot be confirmed as on or off screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "a herd of elk is visible, but no animal is shown vocalising",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A single brief event of 0.3 s at very low confidence (0.13 from both taggers), so the audio evidence is too weak to trust."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Two short events at very low confidence (0.07 and 0.06), with BEATs scoring only 0.01 and 0.03, so the detection is not credible."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial tagger support; its off-screen status depends on whether the distant background people are talking, so it is left as uncertain and not removed. The animal and pink noise detections are weak and treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2240,
+  "output_tokens": 1234
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwtDfxtmSj4tQHZj"
+}

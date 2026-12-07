@@ -1,0 +1,58 @@
+{
+ "clip_id": "EkNx30baO0I_000111",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EkNx30baO0I_000111.events.json",
+  "video": "EkNx30baO0I_000111.video_tags.json",
+  "caption": "EkNx30baO0I_000111.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (Speech conf 0.62 from both taggers) and the caption confirms speech with no voice-over. The only visible person is a man playing pool, and the video reports no one speaking on screen, so the voice is off-screen. The two short male-speech events are low-confidence (0.07 and 0.09) and fall inside the main speech span, so they are merged into it."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump impact",
+   "reason": "The caption describes thumps between the speech segments, but no audio event supports them and they have no timing. A cue ball or pool shot could produce them, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is the main sound. The low-confidence male-speech events were merged into it. The caption's thumps have no tagger support and are kept as uncertain, so they are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2496,
+  "output_tokens": 1033
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux14H9y1Atnd1gtLN1"
+}

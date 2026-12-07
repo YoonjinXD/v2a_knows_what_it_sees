@@ -1,0 +1,55 @@
+{
+ "clip_id": "gLifHKl6khE_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gLifHKl6khE_000034.events.json",
+  "video": "gLifHKl6khE_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "bird perched on a branch, opening and closing its beak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A bird is visible on screen and its beak moves throughout the clip, matching the chirping and tweeting sounds. Tagger confidences are low (about 0.2 to 0.3), but both PANNs and BEATs agree across three recurring segments, so the sound is kept rather than removed."
+  }
+ ],
+ "notes": "Single distinct sound after merging hierarchy duplicates. The 'Outside, rural or natural' and 'Environmental noise' events are weak (confidence about 0.1 to 0.17) and are folded into the bird sound rather than listed separately. No people or instruments are visible and the video is not a static image.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2792,
+  "output_tokens": 768
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9XqaSKVsDBT5Fh1"
+}

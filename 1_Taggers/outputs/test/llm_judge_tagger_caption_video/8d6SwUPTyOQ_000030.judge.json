@@ -1,0 +1,114 @@
+{
+ "clip_id": "8d6SwUPTyOQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8d6SwUPTyOQ_000030.events.json",
+  "video": "8d6SwUPTyOQ_000030.video_tags.json",
+  "caption": "8d6SwUPTyOQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train moving",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Subway, metro, underground"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "subway train moving through the station",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine noise",
+   "reason": "Tagger events for rail transport and train are strong (confidence 0.57 to 0.62) over 0 to 7.7 s, the caption describes a train moving, and the video shows a subway train moving through a station. The subway label is a hierarchy duplicate of the same sound."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "train wheels on the moving subway train",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "The caption reports train wheel squealing and the taggers hear it at 0.44 confidence over 3.85 to 7.05 s, with weaker detections earlier. The visible subway train on tracks can produce this sound."
+  },
+  {
+   "name": "train horn",
+   "audioset_labels": [
+    "Train horn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "subway train, the only plausible source in view",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The caption mentions a train horn, but the only tagger is Train horn at 0.13 confidence with weak BEATs support (0.06), so the timing is thin. The visible train could be the source, so it is left in place."
+  },
+  {
+   "name": "clicking rail joints",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clickety-clack",
+   "reason": "A single brief event at 0.16 confidence with weak support from both taggers (0.13 and 0.19), and the caption does not mention it."
+  }
+ ],
+ "notes": "The clip is a subway train moving through a station with no speech or music. The train and its wheel sounds are visible and kept. The weak horn and clickety-clack detections are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3259,
+  "output_tokens": 1651
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1EwaK9evhDa2Pegw"
+}

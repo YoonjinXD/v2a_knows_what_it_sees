@@ -1,0 +1,125 @@
+{
+ "clip_id": "-lJctvybAJ8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-lJctvybAJ8_000030.events.json",
+  "video": "-lJctvybAJ8_000030.video_tags.json",
+  "caption": "-lJctvybAJ8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vibraphone or mallet percussion",
+   "audioset_labels": [
+    "Marimba, xylophone",
+    "Music",
+    "Musical instrument",
+    "Glockenspiel",
+    "Mallet percussion",
+    "Vibraphone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "man playing vibraphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vibraphone",
+   "reason": "Several overlapping percussion tags from both taggers, though individually weak, fit the vibraphone that the video shows the man playing. The caption does not mention it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly tagged by both models (0.61) and the caption confirms speech with no voice-over. The only person on screen is playing vibraphone and is not speaking, so the speech has no visible source. The caption's voice-over answer conflicts with this, which lowers confidence."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.95,
+     "end": 3.15
+    },
+    {
+     "start": 4.25,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events are heard only by BEATs (PANNs scores 0.0 and 0.01), and the caption reports no music. They are too weak and inconsistent to believe."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption mentions a bell ringing, but no audio event supports it and it has no timing. The video shows no bell."
+  },
+  {
+   "name": "tuning fork sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tuning fork",
+   "reason": "The caption mentions a tuning fork sound, but no audio event supports it and it has no timing. The video shows no tuning fork."
+  },
+  {
+   "name": "background noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background noise",
+   "reason": "The caption mentions background noise at the start, but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "The speech is the only sound removed. Its off-screen verdict depends on the speaker not being visible, and the caption's voice-over answer (no) conflicts with that, so it is the main uncertainty. The caption-only sounds are never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2901,
+  "output_tokens": 2122
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxpLhpD71pxwTmEDv"
+}

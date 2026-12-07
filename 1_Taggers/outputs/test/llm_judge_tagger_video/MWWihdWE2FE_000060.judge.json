@@ -1,0 +1,63 @@
+{
+ "clip_id": "MWWihdWE2FE_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MWWihdWE2FE_000060.events.json",
+  "video": "MWWihdWE2FE_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (narration over slide)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (confidence 0.58, both taggers agree at 0.5 and 0.67). The video is a static blue title slide with no people, no visible speaker, and no sound sources, so the speech must be narration or voice-over."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief event in the last 1.3 seconds with very low confidence (0.09) and weak scores from both taggers (0.11 and 0.08). The audio evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The clip is a static title slide with overlaid text and no visible sound sources. The main sound is speech, judged to be narration. The room-ambience event is likely spurious.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 1951,
+  "output_tokens": 599
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkCM2ZK87MrUXsx6"
+}

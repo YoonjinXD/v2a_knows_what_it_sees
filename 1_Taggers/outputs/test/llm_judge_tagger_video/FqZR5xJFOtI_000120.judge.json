@@ -1,0 +1,44 @@
+{
+ "clip_id": "FqZR5xJFOtI_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FqZR5xJFOtI_000120.events.json",
+  "video": "FqZR5xJFOtI_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Croak and Frog events cover the whole clip and are merged as one sound. PANNs scores it strongly (0.71) but BEATs weakly (0.30), and the Croak label is low-confidence (0.25). No frog is visible; the video shows water, grass and small fish, so if the sound is real it is off-screen, but the evidence conflicts."
+  }
+ ],
+ "notes": "The video has an edited overlay, so added audio is possible. Only one sound was listed because the two tagger labels describe the same event. The verdict is uncertain rather than off-screen because of the taggers' disagreement, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2007,
+  "output_tokens": 720
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAkaHH869ofurPwZ"
+}

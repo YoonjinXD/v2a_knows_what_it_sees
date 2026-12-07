@@ -1,0 +1,64 @@
+{
+ "clip_id": "GwBS2NzjAvA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GwBS2NzjAvA_000030.events.json",
+  "video": "GwBS2NzjAvA_000030.video_tags.json",
+  "caption": "GwBS2NzjAvA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "black car driving away down a gravel road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle taggers agree over most of the clip, and the caption describes a car accelerating and revving; the video shows a black car driving away, so the engine sound has a visible source."
+  },
+  {
+   "name": "race car engine revving",
+   "audioset_labels": [
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "race car engine",
+   "reason": "A brief event at 6.4-7.05 s with confidence 0.08, heard weakly by both taggers, and the caption does not mention a race car; likely a false detection, and it overlaps the car engine sound already accounted for."
+  }
+ ],
+ "notes": "The clip shows a single car driving away on a gravel road, and the audio is consistent with that car's engine. The caption's mention of driving away is consistent with the visible action. No speech or music is reported. Tagger 'Accelerating, revving' is low-confidence (0.15) but is merged into the car engine sound since the caption and video support it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2581,
+  "output_tokens": 477
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1WZdtpFsooSD1GU9"
+}

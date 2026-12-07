@@ -1,0 +1,86 @@
+{
+ "clip_id": "RG-Tky7XSqw_000460",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RG-Tky7XSqw_000460.events.json",
+  "video": "RG-Tky7XSqw_000460.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard for 0.0-7.55s (conf 0.49, both taggers moderate), and the instrument label is a weak hierarchy duplicate. No instrument or performer is visible, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.75,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief speech event at 8.75-9.8s has conflicting taggers (PANNs 0.05, BEATs 0.59). Nobody on screen is speaking, so it could be off-screen narration, but the evidence is too thin to decide."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Animal-related labels cover 8.95-10.01s, but confidences are low (0.16-0.2, Caterwaul 0.06). PANNs hears them moderately while BEATs barely does (0.01-0.03), and no cat is visible, so the detection is weak and inconsistent."
+  }
+ ],
+ "notes": "The video shows a person jumping off a platform, which may produce a jumping sound, but no matching audio event was tagged, so nothing is listed for it. Music is the only sound removed, based on the edited overlay and the absence of any visible instrument or performer.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2382,
+  "output_tokens": 1230
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEFUgFZs4LTwTcb3"
+}

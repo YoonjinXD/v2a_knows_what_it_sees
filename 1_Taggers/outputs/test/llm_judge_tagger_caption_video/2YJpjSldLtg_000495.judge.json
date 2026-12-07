@@ -1,0 +1,140 @@
+{
+ "clip_id": "2YJpjSldLtg_000495",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2YJpjSldLtg_000495.events.json",
+  "video": "2YJpjSldLtg_000495.video_tags.json",
+  "caption": "2YJpjSldLtg_000495.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (fast rock)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Taggers detect Music at 0-4.8s (conf 0.59) and 6.05-7.35s (conf 0.44, BEATs 0.73). The caption describes fast rock with electric guitar and drums, but the video shows only a snowmobile rider and no instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.95-2.9s (conf 0.46) and 8.3-10.01s (conf 0.4), and the caption reports a man speaking. The video says no one on screen is speaking, and the only visible person is a snowmobile rider, so the voice comes from off screen."
+  },
+  {
+   "name": "brief weak speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single short Speech event at 6.4-7.05s has low confidence (0.17; PANNs 0.13, BEATs 0.2) and falls inside the louder music and engine segment, so it is too weak to trust."
+  },
+  {
+   "name": "car or snowmobile engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "snowmobile with its engine running, moving across snowy terrain",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine roar",
+   "reason": "Vehicle events cover 0.95-1.6s, 5.1-6.4s and 7.35-10.01s (conf 0.12 to 0.29), and the caption describes revving, passing and skidding. The video shows a snowmobile in motion, which is a visible vehicle whose engine roar and tyre noise match these sounds."
+  },
+  {
+   "name": "singing or yelling",
+   "audioset_labels": [
+    "Singing",
+    "Yell",
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing (conf 0.1, BEATs 0.01), Yell (conf 0.07) and the room label (conf 0.05) are weak and inconsistent. The caption does not mention singing or yelling, and no one on screen is singing."
+  }
+ ],
+ "notes": "The caption repeats a car passing and skidding loop many times, which looks like a degenerate output, so it was only used to confirm the vehicle and speech events. The video has an edited overlay, which supports the view that the music and speech are added in editing.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3813,
+  "output_tokens": 2583
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKpvhhyR9gRBe1ca"
+}

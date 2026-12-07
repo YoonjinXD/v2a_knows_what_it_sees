@@ -1,0 +1,102 @@
+{
+ "clip_id": "rglibN33aks_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rglibN33aks_000012.events.json",
+  "video": "rglibN33aks_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric power windows",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 9.15,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "Two weak power-window events conflict across taggers: the 2.9-3.5 s event has similar low scores from both models, while the 9.15-9.5 s event is strong for BEATs (0.63) but near zero for PANNs (0.02). A black SUV is visible, so a window motor could be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event at confidence 0.08 with weak scores from both taggers; the parked SUV is not moving, so this is likely a false detection."
+  },
+  {
+   "name": "printer",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "printer",
+   "reason": "A brief event at confidence 0.09 with PANNs at 0.16 and BEATs at 0.02; no printer is visible in a garage scene."
+  },
+  {
+   "name": "cupboard or drawer opening and closing",
+   "audioset_labels": [
+    "Cupboard open or close",
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cupboard or drawer door",
+   "reason": "Two overlapping hierarchy-neighbour labels at low confidence (0.06 and 0.10), mostly from PANNs with near-zero BEATs scores; no cupboard or drawer is shown, but the evidence is too weak to count as real."
+  }
+ ],
+ "notes": "All audio events are low confidence (mostly under 0.15) except one BEATs-only power-window event at 0.33. Nothing is confidently present, so nothing is removed. The visible key fob clicks are not tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2280,
+  "output_tokens": 1643
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwjVNYtYnjFFakj"
+}

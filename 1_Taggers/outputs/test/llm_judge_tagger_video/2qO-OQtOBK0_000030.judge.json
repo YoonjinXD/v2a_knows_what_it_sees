@@ -1,0 +1,49 @@
+{
+ "clip_id": "2qO-OQtOBK0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2qO-OQtOBK0_000030.events.json",
+  "video": "2qO-OQtOBK0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the full clip by both taggers (mean confidence 0.48), with drum, percussion and wood block as weaker overlapping labels that likely describe the same music. The video shows no musical instrument or performer, and the has_edited_overlay flag suggests the music was added in editing, so it is off-screen."
+  }
+ ],
+ "notes": "Footsteps and groaning appear only in the video description, not in the audio events, so they are not listed. The percussion-family labels are low-confidence (0.15 to 0.3) and were merged into the single music sound rather than treated as separate sounds.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2234,
+  "output_tokens": 656
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVbcu1UYWoBpvjEQ"
+}

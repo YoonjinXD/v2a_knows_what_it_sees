@@ -1,0 +1,119 @@
+{
+ "clip_id": "3mkiTkMVemM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3mkiTkMVemM_000030.events.json",
+  "video": "3mkiTkMVemM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers at confidence 0.70, but the video shows no people (count 0) and no one speaking or singing on screen, so the voice is likely narration or voice-over."
+  },
+  {
+   "name": "vehicle (boat engine)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "start": 0.95,
+     "end": 5.55
+    },
+    {
+     "start": 5.8,
+     "end": 6.2
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two fishing boats moving through choppy water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Vehicle events recur across the clip with modest confidence (0.29-0.35), and visible fishing boats are a plausible source, so the sound is kept. PANNs scores are weak, so the match is only moderately supported."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Two brief Car events have very low confidence (0.09) and are weak in both taggers, with no car visible on screen."
+  },
+  {
+   "name": "outside urban or manmade",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two short events with confidence around 0.07-0.08 are heard weakly by only one tagger, and the scene is open water with no urban setting shown."
+  }
+ ],
+ "notes": "Water churning and splashing is visible but was not tagged, so it is not listed. The speech is the only sound judged off-screen and removed. The boat-related vehicle events are kept as on-screen, though their confidence is low.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2457,
+  "output_tokens": 1379
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3ohgj9yY3yBS25w"
+}

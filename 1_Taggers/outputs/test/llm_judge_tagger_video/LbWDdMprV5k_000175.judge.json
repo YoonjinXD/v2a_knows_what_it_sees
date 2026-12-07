@@ -1,0 +1,66 @@
+{
+ "clip_id": "LbWDdMprV5k_000175",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LbWDdMprV5k_000175.events.json",
+  "video": "LbWDdMprV5k_000175.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Bird",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "chickens pecking and moving on the grass behind the wire fence",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chickens are clearly visible and the video shows them pecking and moving, matching the clucking and fowl labels that both taggers hear across most of the clip. Bird and livestock labels are hierarchy or generic overlaps of the same chicken sound."
+  },
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Goat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "A single brief event at confidence 0.07, with BEATs at 0.01, is too weak to believe. No goat is visible, and the chickens better explain the surrounding sounds."
+  }
+ ],
+ "notes": "The chicken sound is merged from many overlapping tagger events. Only the goat event is treated as a false detection; nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2897,
+  "output_tokens": 955
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hutzQ21DycLd3VqD"
+}

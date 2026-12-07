@@ -1,0 +1,55 @@
+{
+ "clip_id": "Jh-upSoOqTc_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Jh-upSoOqTc_000270.events.json",
+  "video": "Jh-upSoOqTc_000270.video_tags.json",
+  "caption": "Jh-upSoOqTc_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "The only tagger event is brief and very weak (confidence 0.08, PANNs 0.13, BEATs 0.03), but the caption describes rain falling at the start and end of the clip. The scene is a dark forest with no visible rain source, so the evidence conflicts and the sound is left in place."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Only the caption mentions thunder in the distance, with no audio event to give timing, so it cannot be confirmed. Nothing visible in the sky or scene produces it, but it is not removed because the evidence is thin."
+  }
+ ],
+ "notes": "Only one weak tagger event exists. The caption supports rain and thunder, but the taggers barely hear anything, and no visible source is shown, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2293,
+  "output_tokens": 966
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7BBht4T8htBt21u"
+}

@@ -1,0 +1,95 @@
+{
+ "clip_id": "jiNF8appg9Y_000043",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jiNF8appg9Y_000043.events.json",
+  "video": "jiNF8appg9Y_000043.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 0.9,
+     "end": 1.1
+    },
+    {
+     "start": 2.95,
+     "end": 3.75
+    },
+    {
+     "start": 4.6,
+     "end": 6.1
+    },
+    {
+     "start": 8.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Five short Speech events are weakly supported: PANNs scores are near zero (0.00-0.17) while BEATs is moderate (about 0.5-0.6), and the video shows no one speaking or singing on screen. The evidence is inconsistent, so I judge it likely a false detection and do not remove it."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event with confidence 0.07, where BEATs scores 0.02 and PANNs 0.11, is heard by neither tagger strongly. No vehicle is visible in the scene."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A brief event at the clip end with confidence 0.14 (PANNs 0.11, BEATs 0.18) is weak and unconfirmed. The visible child is eating an apple and no coughing is shown."
+  }
+ ],
+ "notes": "All detections are low-confidence. The video shows a child eating an apple with no speech, vehicle or cough visible, so nothing is removed. The speech events are the only ones that could be real off-screen sounds, but PANNs barely supports them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2316,
+  "output_tokens": 1289
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipDcAUtsT9D845WA"
+}

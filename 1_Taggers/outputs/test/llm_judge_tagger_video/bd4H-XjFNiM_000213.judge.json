@@ -1,0 +1,63 @@
+{
+ "clip_id": "bd4H-XjFNiM_000213",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bd4H-XjFNiM_000213.events.json",
+  "video": "bd4H-XjFNiM_000213.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip (confidence 0.48, BEATs 0.63, PANNs 0.34), but no instrument or performer is visible; the only visible activity is a woman jumping rope, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event of 1.25 s with low confidence (0.26; PANNs 0.19, BEATs 0.32) and no on-screen speaker or singer, so the audio evidence is too weak to confirm the speech."
+  }
+ ],
+ "notes": "Speech detection is weak and brief, so it is treated as a false detection rather than removed. The music is judged off-screen because no instrument or performer is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2007,
+  "output_tokens": 739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1inyinnFn9tqzW3eV"
+}

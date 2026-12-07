@@ -1,0 +1,45 @@
+{
+ "clip_id": "KnzKguXRJ-4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KnzKguXRJ-4_000030.events.json",
+  "video": "KnzKguXRJ-4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or watercraft sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "The merged watercraft labels are all low confidence (0.22 to 0.26 on the long events), and the second rowboat event is weak (0.14, heard mainly by PANNs). The video shows only an underwater view of bubbles and water with no boat visible, so the evidence conflicts and the sound is not removed."
+  }
+ ],
+ "notes": "Only one distinct sound is listed: the four watercraft/vehicle labels are hierarchy and split-event duplicates. Overall tagger confidence is low and the visible source (underwater bubbles) does not explain a boat sound, so the verdict is uncertain rather than off_screen. The bubble and water sounds suggested by the video are not among the audio events and are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2143,
+  "output_tokens": 882
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3JynDnJnGNskqWi"
+}

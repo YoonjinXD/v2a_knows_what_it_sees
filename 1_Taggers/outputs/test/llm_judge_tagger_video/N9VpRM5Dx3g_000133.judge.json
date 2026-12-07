@@ -1,0 +1,70 @@
+{
+ "clip_id": "N9VpRM5Dx3g_000133",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "N9VpRM5Dx3g_000133.events.json",
+  "video": "N9VpRM5Dx3g_000133.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "two magpies perched on power lines",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Animal and Bird events are low confidence (0.13 to 0.16), but magpies are clearly visible and the video describes birds chirping, so the source is on screen. Not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at moderate confidence (0.28 and 0.31, BEATs 0.42 and 0.39), but no people are on screen and only birds are visible. The sound could be bird vocalization mislabelled as speech, or voice-over added in editing, and the video has an edited overlay. The evidence conflicts, so it is not removed."
+  }
+ ],
+ "notes": "Two distinct sounds after merging hierarchy duplicates. Most tagger confidences are low, so the bird events are judged on screen from the visible magpies, and the speech is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 1128
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4podjKkEGcqnaZw"
+}

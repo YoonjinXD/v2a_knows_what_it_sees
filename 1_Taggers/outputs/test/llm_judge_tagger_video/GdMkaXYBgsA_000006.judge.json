@@ -1,0 +1,83 @@
+{
+ "clip_id": "GdMkaXYBgsA_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GdMkaXYBgsA_000006.events.json",
+  "video": "GdMkaXYBgsA_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "door",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door sliding",
+   "reason": "Door and Sliding door labels overlap in 3.2-4.15s but both taggers are very weak (confidence 0.07-0.08), so the sound is probably not there even though glass doors are visible."
+  },
+  {
+   "name": "engine starting",
+   "audioset_labels": [
+    "Engine starting",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "engine starting",
+   "reason": "Engine starting and Vehicle are brief (0.65 s) and weak (confidence 0.09-0.10) with no vehicle in the scene, so the detection is unreliable."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 6.1-9.01 s with moderate-to-high confidence (0.59, both taggers agree), but no instrument or performer is visible, the video has an edited overlay, and the only visible source is a walking woman."
+  }
+ ],
+ "notes": "Only the music event is strong enough to act on. Door and engine events are weak, brief, and hear-only-by-one-tagger-ish, so they are marked false_detection and not removed. The woman's footsteps and conversation are only possible sounds and are not tagged, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2201,
+  "output_tokens": 939
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h15VecY62XxSjrjs"
+}

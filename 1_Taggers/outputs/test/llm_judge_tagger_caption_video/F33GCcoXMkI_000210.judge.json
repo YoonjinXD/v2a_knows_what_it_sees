@@ -1,0 +1,117 @@
+{
+ "clip_id": "F33GCcoXMkI_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F33GCcoXMkI_000210.events.json",
+  "video": "F33GCcoXMkI_000210.video_tags.json",
+  "caption": "F33GCcoXMkI_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Mosquito",
+    "Bee, wasp, etc."
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.1
+    },
+    {
+     "start": 7.65,
+     "end": 8.05
+    },
+    {
+     "start": 8.4,
+     "end": 8.65
+    },
+    {
+     "start": 8.8,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Insect and fly/mosquito/bee tags are strong on BEATs (0.5 to 0.9) and the caption reports insects buzzing. The video is a static landscape image with no insects shown, so the source is off-screen."
+  },
+  {
+   "name": "crickets chirping",
+   "audioset_labels": [
+    "Cricket"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 3.55,
+     "end": 7.35
+    },
+    {
+     "start": 7.6,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cricket chirping",
+   "reason": "Cricket tags are strong on BEATs (0.56 to 0.79) and the caption reports crickets chirping. No crickets are visible in the static landscape image, so the source is off-screen."
+  },
+  {
+   "name": "birdsong",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Only the caption mentions birds tweeting; no audio event supports it and it has no timing. It is kept because it may not be present."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event with confidence 0.06 and BEATs score 0.0, not heard by BEATs at all and not mentioned by the caption or visible in the video."
+  }
+ ],
+ "notes": "The clip is a static landscape image with no visible sound sources and no speech or music. The insect and cricket sounds are supported by both taggers' BEATs scores and the caption, but their sources are not depicted, so they are judged off-screen. Low-confidence late insect events (7.65 to 9.2s) were kept under the insect buzzing sound because they follow the same sound.",
+ "remove": [
+  "insect buzzing",
+  "cricket chirping"
+ ],
+ "usage": {
+  "input_tokens": 3243,
+  "output_tokens": 1950
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyyHvC3PrBTuzRej3"
+}

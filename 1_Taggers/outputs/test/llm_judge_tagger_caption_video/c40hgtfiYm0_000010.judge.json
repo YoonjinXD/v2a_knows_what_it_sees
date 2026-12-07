@@ -1,0 +1,55 @@
+{
+ "clip_id": "c40hgtfiYm0_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c40hgtfiYm0_000010.events.json",
+  "video": "c40hgtfiYm0_000010.video_tags.json",
+  "caption": "c40hgtfiYm0_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vintage typewriter being typed on by a person on the desk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "The tagger hears a typewriter from 3.85s to the end at confidence 0.57, and the caption also names a typewriter. The video shows a person typing on a vintage typewriter, so the source is visible."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fan noise",
+   "reason": "Only the caption mentions a mechanical fan, with no audio event and no fan in the video. It has no timing and may not be present, so it is kept."
+  }
+ ],
+ "notes": "The caption's sequence of sounds (typewriter, fan, typewriter) is not fully supported by the taggers, which report one typewriter event over the last 6 seconds. The typewriter is on screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2379,
+  "output_tokens": 391
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzL85LaRBJPQEoVZp"
+}

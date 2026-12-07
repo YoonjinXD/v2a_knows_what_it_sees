@@ -1,0 +1,89 @@
+{
+ "clip_id": "g_EQ7Ir1d_0_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g_EQ7Ir1d_0_000000.events.json",
+  "video": "g_EQ7Ir1d_0_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "owl call",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A single 0.25 s event with mean confidence 0.34, heard only by BEATs (0.69) while PANNs scored it 0.0. No owl is visible; the only bird is a perched bird that the video describes as chirping."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers report speech at low confidence (0.16 PANNs, 0.21 BEATs) and no person is on screen, so it would be off-screen if real, but the evidence is too weak to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on a pine tree (the bird may be the source at 0-1 s, but its chirping is not clearly matched to these events)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Weak, inconsistent animal tags (domestic pets, rodents, generic animal) at 0.09 to 0.23 confidence. A perched bird is visible and could make these sounds, but the tags do not point to it, so the source cannot be confirmed."
+  }
+ ],
+ "notes": "The clip shows only a bird on a pine tree with no people. All audio tags are weak (mostly under 0.25 confidence), so nothing is marked for removal. The owl tag is the weakest and is likely a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2383,
+  "output_tokens": 1753
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFyv2ehfjJvZ94qg"
+}

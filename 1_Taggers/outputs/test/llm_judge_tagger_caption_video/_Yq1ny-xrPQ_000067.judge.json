@@ -1,0 +1,148 @@
+{
+ "clip_id": "_Yq1ny-xrPQ_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_Yq1ny-xrPQ_000067.events.json",
+  "video": "_Yq1ny-xrPQ_000067.video_tags.json",
+  "caption": "_Yq1ny-xrPQ_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Animal",
+    "Caw",
+    "Crow",
+    "Bird",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "bird walking through grass (possible source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Several overlapping crow/caw/bird labels over about 1.5 s, but both taggers are weak (confidence about 0.2) and the caption does not mention birds. A bird is visible, so the source is plausible but not confirmed."
+  },
+  {
+   "name": "goose or fowl honk",
+   "audioset_labels": [
+    "Goose",
+    "Honk",
+    "Fowl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "honking",
+   "reason": "Moderate tagger confidence (about 0.25) and the caption reports a honking horn, but the caption calls it a car horn and no car is visible. The only visible animal is a bird, so it is unclear whether the honk is on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "bird walking through grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird label at 0.4 confidence, supported by both taggers, with chirp and bird-song labels in the same window. A bird is visible walking, and the video notes possible chirping."
+  },
+  {
+   "name": "rooster crow",
+   "audioset_labels": [
+    "Fowl",
+    "Chicken, rooster"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.8,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Brief event (about 0.3 s) heard only by BEATs, with PANNs at 0.00 to 0.02. The caption does not mention it."
+  },
+  {
+   "name": "brief crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.95,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Very brief event (0.2 s) heard only by BEATs, with PANNs at 0.02. It is too weak to trust."
+  },
+  {
+   "name": "car engine hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption reports a low motor vehicle engine hum, with no matching audio event. No vehicle is visible, and the timing is unknown."
+  },
+  {
+   "name": "car backfire",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car backfire",
+   "reason": "Only the caption describes a sharp car backfire, with no audio event or visible vehicle. It may not be present."
+  }
+ ],
+ "notes": "The caption describes car sounds (engine, horn, backfire) that the taggers do not support, and no vehicle is visible. The video shows a single bird, and the bird chirping is the only well-supported on-screen sound. The 3.5 to 6.7 s honk is ambiguous, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3205,
+  "output_tokens": 3343
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWVKq4bfDpVC221J"
+}

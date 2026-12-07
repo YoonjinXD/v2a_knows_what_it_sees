@@ -1,0 +1,118 @@
+{
+ "clip_id": "Q2m7w_aktCo_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q2m7w_aktCo_000000.events.json",
+  "video": "Q2m7w_aktCo_000000.video_tags.json",
+  "caption": "Q2m7w_aktCo_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ice cream truck music",
+   "audioset_labels": [
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 8.05,
+     "end": 8.55
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "ice cream truck music",
+   "reason": "The caption describes an ice cream truck playing music throughout, but the taggers are weak (PANNs 0.02 to 0.13) and no ice cream truck is visible, only cars on a rainy street. Treated as an off-screen sound, though its weak tagger support makes this a moderate-confidence call."
+  },
+  {
+   "name": "background instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music (confidence 0.53 to 0.57) and the caption describes instrumental pop-rock with keyboard, guitar, bass and drums. No instrument or performer is visible, so the music is added in editing and is off-screen."
+  },
+  {
+   "name": "chime",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chime",
+   "reason": "A brief 0.25 s event at low confidence, with PANNs at 0.0 and only BEATs hearing it at 0.71. The caption does not mention it."
+  },
+  {
+   "name": "rain falling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "The caption reports rain falling, but no audio event supports it and it has no timing. The video shows a rainy street, so the sound may be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "wind blowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption reports wind blowing, but no audio event supports it and it has no timing. Trees are visible, but the wind is not confirmed by the audio evidence."
+  }
+ ],
+ "notes": "Cars are visible driving on a wet road, but no car or tyre sound is reported by the taggers or the caption, so no entry was made for them. Speech is absent and no voice-over is reported.",
+ "remove": [
+  "ice cream truck music",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2911,
+  "output_tokens": 2106
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxpqgZXYcYTKGL3CV"
+}

@@ -1,0 +1,103 @@
+{
+ "clip_id": "muuSxbHjipw_000112",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "muuSxbHjipw_000112.events.json",
+  "video": "muuSxbHjipw_000112.video_tags.json",
+  "caption": "muuSxbHjipw_000112.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "alarm clock",
+   "audioset_labels": [
+    "Alarm clock",
+    "Alarm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "alarm clock",
+   "reason": "A sustained alarm clock sound is heard from 2.85 to 9.3 s by both taggers and the caption describes alarm clock sounds, but the only visible source is a small robot that is rotating its wheels, so it is unclear whether the alarm comes from the robot or from off screen."
+  },
+  {
+   "name": "squawk",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squawk",
+   "reason": "A brief squawk at 0.65 to 1.6 s has confidence 0.08, with PANNs at 0.16 and BEATs at 0.0, and the caption does not mention it."
+  },
+  {
+   "name": "short alarm clock chirp",
+   "audioset_labels": [
+    "Alarm clock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.8,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "alarm clock",
+   "reason": "A 0.3 s alarm clock event at 1.8 to 2.1 s is heard only by BEATs (0.57, PANNs 0.0), and the caption's chirp tone at the start is not clearly the same sound."
+  },
+  {
+   "name": "speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 3.95
+    },
+    {
+     "start": 9.2,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events, each heard only by BEATs (PANNs 0.0, confidence about 0.27), and the caption reports no speech."
+  }
+ ],
+ "notes": "The video shows only a robot on a wooden floor with no people, so the main alarm sound is not clearly tied to a visible source and is left uncertain. The caption's impact and breathing sounds have no matching audio events and are not listed. The robot's possible beeping or whirring is not detected by the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2654,
+  "output_tokens": 793
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaFtDnKcMjZ6j29N"
+}

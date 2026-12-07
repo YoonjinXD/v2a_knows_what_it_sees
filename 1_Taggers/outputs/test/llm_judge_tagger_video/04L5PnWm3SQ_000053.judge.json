@@ -1,0 +1,139 @@
+{
+ "clip_id": "04L5PnWm3SQ_000053",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "04L5PnWm3SQ_000053.events.json",
+  "video": "04L5PnWm3SQ_000053.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Strong speech event (confidence 0.56, both taggers around 0.55) while the video shows zero people and no one speaking; the video has an edited overlay, so this is likely narration or voice-over."
+  },
+  {
+   "name": "speech (brief BEATs-only events)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.1,
+     "end": 4.6
+    },
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief events heard only by BEATs (PANNs 0.02 on both), too weak and inconsistent to trust."
+  },
+  {
+   "name": "dog vocalization or movement (animal)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "dog drinking from a bowl",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog",
+   "reason": "A dog is visible drinking in this span, which could produce the sound, but the tagger confidence is low (0.16; BEATs 0.08)."
+  },
+  {
+   "name": "animal (late)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Low-confidence event (0.10; BEATs 0.06, PANNs 0.14) that is inconsistent between taggers, even though a dog is visible later in the clip."
+  },
+  {
+   "name": "domestic animals, pets (brief)",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pet sound",
+   "reason": "Very brief event with confidence 0.06, heard weakly by PANNs (0.10) and barely by BEATs (0.02)."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Weak environmental label (confidence 0.11, both taggers around 0.10) for a brief span, not a distinct sound."
+  }
+ ],
+ "notes": "Only the 1.9-3.85 s speech is a confident detection, and it is off-screen because no people are visible in a clip with an edited overlay. The dog is visible but its tagged sounds are weak, so those are left in place.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2389,
+  "output_tokens": 1896
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hNetpUbGmiUFK5LC"
+}

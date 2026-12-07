@@ -1,0 +1,102 @@
+{
+ "clip_id": "4Tcahn7PwQU_000280",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Tcahn7PwQU_000280.events.json",
+  "video": "4Tcahn7PwQU_000280.video_tags.json",
+  "caption": "4Tcahn7PwQU_000280.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech tagged at 0-0.95s (confidence 0.53) and the caption says a woman speaks, but no people are on screen and the video is a static image of an empty stadium with a text overlay, so the speaker is not visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Television"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music tagged 0.3-7.4s (confidence 0.41) and the caption reports music with no background-score flag; no instrument or performer is visible, and the scene is an empty stadium still image, so the music is added in editing. The Television tag at 6.4-7.05s has confidence 0.07 and is merged here only as a weak hierarchy-related label."
+  },
+  {
+   "name": "organ sound",
+   "audioset_labels": [
+    "Electronic organ",
+    "Hammond organ",
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 7.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "organ music",
+   "reason": "Organ events at 0.95-2.9s and 4.5-7.0s have moderate confidence (0.34 and 0.36) from both taggers, and the caption does not mention an organ; no instrument is visible in the empty stadium still image, so it is likely part of the added music."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The caption mentions a sewing machine being heard, but no audio event supports it and it has no timing; the video shows no sewing machine, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay and a film strip frame, so sounds without a depicted source are off-screen. The music caption text is truncated and does not state a background score, so the music is judged from the taggers and the absence of visible sources. The Television event has very low confidence and is not treated as a separate sound.",
+ "remove": [
+  "woman speaking",
+  "background music",
+  "organ music"
+ ],
+ "usage": {
+  "input_tokens": 2899,
+  "output_tokens": 826
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxrpaWwaMmgHgrDFS"
+}

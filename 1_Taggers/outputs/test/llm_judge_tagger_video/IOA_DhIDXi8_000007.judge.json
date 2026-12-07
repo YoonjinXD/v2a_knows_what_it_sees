@@ -1,0 +1,100 @@
+{
+ "clip_id": "IOA_DhIDXi8_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IOA_DhIDXi8_000007.events.json",
+  "video": "IOA_DhIDXi8_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roaring",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two lions mating in grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roaring",
+   "reason": "Lions are visible and the video lists roaring as a possible sound. Both taggers hear roar-like sounds over 4.5 to 10.02 s, with moderate confidence (about 0.36 to 0.43)."
+  },
+  {
+   "name": "speech-like vocalization",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "No people are on screen, so a speaker would be off-screen. But BEATs (0.58) and PANNs (0.24) disagree, and the sound may be a misread lion growl."
+  },
+  {
+   "name": "early animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "One weak event (confidence 0.12, PANNs 0.11, BEATs 0.14) with no matching sound in the other events. Too weak to trust."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Low-confidence event (0.22) with no vehicle in the video description. Taggers disagree (PANNs 0.26, BEATs 0.17)."
+  }
+ ],
+ "notes": "Lion roars are the main sound and are on screen. The speech and vehicle detections have no visible source, but their evidence is weak or conflicting, so neither is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2470,
+  "output_tokens": 1526
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gezYJLUEJLewSBDj"
+}

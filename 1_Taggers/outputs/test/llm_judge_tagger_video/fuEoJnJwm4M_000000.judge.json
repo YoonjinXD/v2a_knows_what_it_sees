@@ -1,0 +1,86 @@
+{
+ "clip_id": "fuEoJnJwm4M_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fuEoJnJwm4M_000000.events.json",
+  "video": "fuEoJnJwm4M_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Rain is tagged from 0.65 to 3.5 s, with PANNs at 0.64 and BEATs at 0.25. The video is a static close-up portrait with no visible rain, wet surface, or outdoor scene, so the source is not depicted."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "thunder",
+   "reason": "Thunder and Thunderstorm are tagged over the same 0.65 to 3.5 s window at moderate confidence, but BEATs is weak (0.27). No storm or sky is visible in the static portrait, so the source is not on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged from 3.5 s to the end at confidence 0.49, with both taggers agreeing. No instrument or performer is visible, and the video is a static image, so the music is added in editing."
+  }
+ ],
+ "notes": "The rain and thunder events share the same time window and are likely a single ambient or edited soundscape. Rain is a merge of three hierarchy-related labels; Raindrop is weak (0.13) but is absorbed into the rain group. Thunder is the least certain of the removals because BEATs gives it low support, but nothing visible would produce it.",
+ "remove": [
+  "rain",
+  "thunder",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2191,
+  "output_tokens": 1225
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNS4CK1ieyWoMQww"
+}

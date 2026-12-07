@@ -1,0 +1,84 @@
+{
+ "clip_id": "EXhkQXpZmN8_000093",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EXhkQXpZmN8_000093.events.json",
+  "video": "EXhkQXpZmN8_000093.video_tags.json",
+  "caption": "EXhkQXpZmN8_000093.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip at confidence 0.58 from both taggers, and the caption confirms music with a female vocal and flute. No instrument is visible and the person is not singing or playing on screen, so the music is added without a visible source."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [
+    "Singing",
+    "Lullaby"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 3.45,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "female singing voice",
+   "reason": "The caption describes a woman singing, but both taggers rate the singing and lullaby events weakly (0.11 to 0.22). The only visible person is a silhouette who is not singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person standing in silhouette (possible source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing and no audio event supports it, so it has no timing and may not be present. A standing person is visible, but the breathing is not confirmed."
+  }
+ ],
+ "notes": "Rustling leaves from the palm tree is visible in the video but is not in the audio events or caption, so it is not listed. The flute is mentioned only inside the caption's music description and is treated as part of the background music rather than a separate sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2630,
+  "output_tokens": 1954
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7jLdzpDMYoQtHDK"
+}

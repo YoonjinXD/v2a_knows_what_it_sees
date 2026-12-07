@@ -1,0 +1,67 @@
+{
+ "clip_id": "wjLClGwjeIU_000114",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wjLClGwjeIU_000114.events.json",
+  "video": "wjLClGwjeIU_000114.video_tags.json",
+  "caption": "wjLClGwjeIU_000114.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "airplane engine and vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "airplane taxiing on the runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "The broad Vehicle event covers the whole clip with good confidence (0.66, BEATs 0.81), and the later Aircraft and Aircraft engine events (2.85 to 10.02 s) are moderately strong. The caption describes a vehicle and a fixed-wing aircraft, and the video shows an airplane taxiing with engine roar as a possible sound."
+  },
+  {
+   "name": "early jet engine sound",
+   "audioset_labels": [
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 2.35
+    }
+   ],
+   "visible_source": "airplane on the runway, which could produce the engine sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jet engine",
+   "reason": "Several short, low-confidence events (0.1 to 2.35 s) are heard mostly by BEATs, with PANNs near zero. The caption does say the audio starts with a jet engine sound, so the sound may be real but the timing evidence is thin. It is kept, not removed."
+  }
+ ],
+ "notes": "The sustained aircraft and vehicle sound is on screen, since the video shows the airplane taxiing. No speech or music is reported by the caption or taggers, so no voice-over or background score is listed. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2950,
+  "output_tokens": 1790
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz12jhd1XpqyAfzfo"
+}

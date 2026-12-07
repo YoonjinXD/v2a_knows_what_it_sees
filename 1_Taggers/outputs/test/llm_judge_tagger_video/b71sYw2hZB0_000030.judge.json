@@ -1,0 +1,72 @@
+{
+ "clip_id": "b71sYw2hZB0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b71sYw2hZB0_000030.events.json",
+  "video": "b71sYw2hZB0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 4.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "boy playing a trumpet outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The video shows a boy playing a trumpet for the whole clip, and BEATs hears brass sustained across the clip. The Shofar and woodwind labels are hierarchy or misclassification noise for the same brass sound, so they are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.45,
+     "end": 7.9
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events, with PANNs confidence very low (0.02 and 0.11), may be the trumpet melody itself rather than an added score. No non-visible music source is clearly evident, so it is not removed."
+  }
+ ],
+ "notes": "The brass sound is one trumpet performed on screen, and the many overlapping labels collapse into it. The short Music events are weak and ambiguous, so they are left in place.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2964,
+  "output_tokens": 1157
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ign4rmjHeftRRuhM"
+}

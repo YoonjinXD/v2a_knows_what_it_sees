@@ -1,0 +1,145 @@
+{
+ "clip_id": "q6meFp5fTd8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q6meFp5fTd8_000030.events.json",
+  "video": "q6meFp5fTd8_000030.video_tags.json",
+  "caption": "q6meFp5fTd8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Frog",
+    "Croak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "two frogs sitting in the sand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Frog and Croak events from both taggers cover 0-3.5 s and 4.5-7.85 s, the caption describes croaking, and the video shows two frogs, so the source is visible."
+  },
+  {
+   "name": "brief frog call",
+   "audioset_labels": [
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frog croak",
+   "reason": "A short Frog event is heard by beats only (0.61) while panns gives 0.01, so the audio evidence is inconsistent and too weak to trust."
+  },
+  {
+   "name": "buzzing insect",
+   "audioset_labels": [
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "ants flying around, which the video suggests could buzz",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "buzzing insect",
+   "reason": "A brief Mosquito event is heard by beats (0.52) but almost not by panns (0.04); the caption's fly buzzing is only loosely supported, so the detection is weak."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "The Plop event has very low confidence (0.09) from both taggers, and the caption's plopping is described early in the clip rather than at this time."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "no instrument or performer is visible",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports a pop background score with synthesizers, drums and guitars, and a Music event is tagged at 8.45-9.6 s, but no instrument or performer is visible, so the music is likely added in editing."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions birds chirping at the start, with no audio event timing, and the video shows no birds."
+  },
+  {
+   "name": "crying sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crying",
+   "reason": "Only the caption mentions a crying sound at the end, with no audio event and no visible source, so it may not be there."
+  }
+ ],
+ "notes": "The video has an edited overlay, and the caption's sequence (birds, plop, fly, croak, crying) does not match the tagger timings well. The off-screen music is the only removal candidate; the frog croaks are supported by both sources and visible on screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2834,
+  "output_tokens": 2502
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9Tbk7P2xqFx8kF7"
+}

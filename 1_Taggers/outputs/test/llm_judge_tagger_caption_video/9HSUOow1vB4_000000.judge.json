@@ -1,0 +1,137 @@
+{
+ "clip_id": "9HSUOow1vB4_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9HSUOow1vB4_000000.events.json",
+  "video": "9HSUOow1vB4_000000.video_tags.json",
+  "caption": "9HSUOow1vB4_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.9
+    },
+    {
+     "start": 1.5,
+     "end": 1.85
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 5.85
+    },
+    {
+     "start": 9.15,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "owl perched on a tree branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Five Owl events are heard mainly by BEATs (0.58-0.62 on the short events), and the caption describes hoots. A small owl is visible perched on a branch for the whole clip, so the hooting has a visible source."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "owl perched on a tree branch (a bird)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird events recur at moderate confidence (0.26-0.43) from both taggers, and the caption reports bird-like hoots. The only bird visible is the perched owl, which is a plausible source, so the sound is kept."
+  },
+  {
+   "name": "cooing or dove call",
+   "audioset_labels": [
+    "Coo",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Coo and Pigeon labels have low confidence (0.08-0.13) and are weak in BEATs (0.02-0.08). The caption does not mention cooing, so the detection is not reliable."
+  },
+  {
+   "name": "mechanical sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption describes a single tick at the start and a continuous sound of mechanisms, but no audio event supports it and it has no timing. No mechanism is visible, so it cannot be judged, and it is not removed."
+  }
+ ],
+ "notes": "The video is a static image of an owl, so the owl-linked hooting is on-screen. The coo/dove labels are weak and likely spurious. The caption's mechanical sound is unsupported by the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3744,
+  "output_tokens": 1878
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzLcvY1yc6ShD6szg"
+}

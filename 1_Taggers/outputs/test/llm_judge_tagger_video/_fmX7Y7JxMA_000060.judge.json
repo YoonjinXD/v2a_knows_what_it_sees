@@ -1,0 +1,79 @@
+{
+ "clip_id": "_fmX7Y7JxMA_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_fmX7Y7JxMA_000060.events.json",
+  "video": "_fmX7Y7JxMA_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "fart sound",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.25
+    },
+    {
+     "start": 2.45,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "child on screen, but the child is not shown producing the sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "Two Fart events, the first heard by both taggers (conf 0.49) and the second weaker (conf 0.35, PANNs 0.15), are likely one sound split in two. A child is visible and could be the source, but the sound is not clearly tied to any visible action, so the evidence is too thin to decide."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 4.0,
+     "end": 4.3
+    },
+    {
+     "start": 4.75,
+     "end": 5.05
+    },
+    {
+     "start": 6.1,
+     "end": 9.99
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across most of the clip (strongest at 6.1-9.99 s, conf 0.61), and the video shows no instrument or performer, while the video has an edited overlay. The two short 4.0-4.3 s and 4.75-5.05 s events have PANNs 0.0 and are weak, but the main spans support added music."
+  }
+ ],
+ "notes": "The siren, police car and emergency vehicle events at 5.1-6.1 s are all low-confidence (0.16-0.24) and weak in both taggers, with no vehicle visible, so they are marked as a false detection and not removed. The video reports a child speaking on screen, but no speech event was tagged, so no speech sound is listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2435,
+  "output_tokens": 1358
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ig2wo9irxYuCoXjy"
+}

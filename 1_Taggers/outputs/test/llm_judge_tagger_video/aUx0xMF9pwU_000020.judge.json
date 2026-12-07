@@ -1,0 +1,73 @@
+{
+ "clip_id": "aUx0xMF9pwU_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aUx0xMF9pwU_000020.events.json",
+  "video": "aUx0xMF9pwU_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the full clip with moderate confidence (0.65; PANNs 0.54, BEATs 0.75). No musical instrument or performer playing music is visible, only a gymnast on a floor, and the video has edited overlays, so the music is likely added in editing."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Musical instrument",
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Instrument-type events are short and weak (confidence 0.13 to 0.23 across overlapping labels), with no instrument visible in the frames. The evidence is too thin to confirm a piano sound, so it is treated as a false detection and not removed."
+  }
+ ],
+ "notes": "Audience cheering or clapping is described in the video but no matching audio events were tagged, so it is not listed. The piano and instrument labels overlap and are merged into one weak detection; the background music is the only sound with substantial tagger support.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2333,
+  "output_tokens": 891
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieJCTmrPg2mdzftp"
+}

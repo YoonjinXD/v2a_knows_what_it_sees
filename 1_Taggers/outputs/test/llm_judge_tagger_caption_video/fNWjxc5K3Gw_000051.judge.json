@@ -1,0 +1,66 @@
+{
+ "clip_id": "fNWjxc5K3Gw_000051",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fNWjxc5K3Gw_000051.events.json",
+  "video": "fNWjxc5K3Gw_000051.video_tags.json",
+  "caption": "fNWjxc5K3Gw_000051.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "waterfall",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water spraying from pipes or structures in the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "Both taggers rate the waterfall events weakly (confidence 0.12 and 0.09, BEATs 0.02 and 0.04), but the caption reports a waterfall sound at the start and the video shows water spraying, so the source is visible. Not removed either way."
+  },
+  {
+   "name": "speech (man and woman)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (1.9-4.15 s and 4.5-10.02 s, confidence 0.35 and 0.43, both taggers agree) are merged. The caption's free text describes a man then a woman speaking, but its yes/no speech answer is false, and the video shows no people, so the evidence conflicts."
+  }
+ ],
+ "notes": "Only one sound is listed per distinct source. The video's possible 'fog dispersing' sound has no audio event or caption support, so it is not listed. The waterfall and speech evidence is weak overall, so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2533,
+  "output_tokens": 1649
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwza1bkRmTRmQG9SZe"
+}

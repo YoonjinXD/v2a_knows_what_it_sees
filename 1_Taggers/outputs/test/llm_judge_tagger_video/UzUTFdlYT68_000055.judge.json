@@ -1,0 +1,66 @@
+{
+ "clip_id": "UzUTFdlYT68_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UzUTFdlYT68_000055.events.json",
+  "video": "UzUTFdlYT68_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.3
+    },
+    {
+     "start": 5.45,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "owl perched on a tree branch, looking around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Hoot and Owl events from both taggers cover two spans (0.65-4.3s and 5.45-9.85s) with confidence about 0.7-0.75, and the video shows an owl on a branch that could produce hooting."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A single brief event at 0.1-0.4s with confidence 0.3, heard only by BEATs (PANNs score 0.0), so the audio evidence is too weak to trust; no insects are visible."
+  }
+ ],
+ "notes": "The two Hoot/Owl pairs are hierarchy duplicates of one owl-hooting sound. Nothing is removed, since the only off-screen candidate is a weak detection that is not believed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2181,
+  "output_tokens": 573
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ibpd2tqsU1GTigxa"
+}

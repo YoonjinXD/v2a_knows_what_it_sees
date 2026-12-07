@@ -1,0 +1,86 @@
+{
+ "clip_id": "OGnBrabqdP4_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OGnBrabqdP4_000040.events.json",
+  "video": "OGnBrabqdP4_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Theme music",
+    "Orchestra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "orchestra members playing instruments",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestra music",
+   "reason": "Music spans the whole clip at confidence 0.53 with both taggers agreeing, and the video shows an orchestra performing with visible instruments. The brief weak Theme music and Orchestra events overlap this same sound."
+  },
+  {
+   "name": "brass instruments",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "French horn being played by an orchestra member",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instruments",
+   "reason": "Brass instrument (0.38) and French horn (0.55, both taggers) are clear and a French horn is visible. The trombone and trumpet events are weak and overlap the same passage, so they are merged here."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violin played by an orchestra member",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin, fiddle (0.32, PANNs 0.41) is heard from 8.65 s and a violin is visible on screen. The overlapping Musical instrument and Bowed string events are merged into it."
+  }
+ ],
+ "notes": "The sounds are orchestral and all of their sources are visible, so nothing is removed. The weak trombone, trumpet and theme-music events are treated as part of the merged sounds rather than as separate detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2602,
+  "output_tokens": 1384
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gov7L3C9wMUEQnT8"
+}

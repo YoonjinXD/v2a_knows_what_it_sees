@@ -1,0 +1,91 @@
+{
+ "clip_id": "VFXf1DTi2IA_000383",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VFXf1DTi2IA_000383.events.json",
+  "video": "VFXf1DTi2IA_000383.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "Both taggers give moderate confidence (about 0.46 to 0.48) for a motor-like sound across two spans. The video shows a person manipulating a device on a cloth-covered table, and a blue and black device is visible, but the description lists only clicking or snapping as possible sounds, so the source is not confirmed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at low confidence (0.28) with PANNs nearly silent (0.02), heard only by BEATs. No one is speaking on screen."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Room-acoustics label with low confidence (0.15 to 0.18) in short, scattered events. It is a weak background label rather than a distinct sound source."
+  }
+ ],
+ "notes": "The shaver events are the only sound with substantial support. Its verdict is uncertain because the device is not clearly identified as a shaver. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2291,
+  "output_tokens": 1004
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPYAGPdePSCNaGu"
+}

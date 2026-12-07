@@ -1,0 +1,68 @@
+{
+ "clip_id": "AzcRIvaea7o_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AzcRIvaea7o_000030.events.json",
+  "video": "AzcRIvaea7o_000030.video_tags.json",
+  "caption": "AzcRIvaea7o_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman speaking on screen in the garden",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech tagged across the whole clip (confidence 0.49, both taggers above 0.39) and the caption reports a woman speaking; the video shows one woman who is speaking on screen."
+  },
+  {
+   "name": "water flowing",
+   "audioset_labels": [
+    "Water",
+    "Gush",
+    "Trickle, dribble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small waterfall in the backyard garden",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "Water, gush and trickle events are weak (confidence about 0.12 to 0.23) but the caption describes waterfall and stream sounds and a waterfall is visibly flowing in the frames, so the source is on screen."
+  }
+ ],
+ "notes": "Speech is the dominant tagged sound and is consistent with the on-screen woman. Water events are individually weak but are merged into one waterfall sound that matches the visible source. No music reported by caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2721,
+  "output_tokens": 450
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4FgPsXMqndx2CWm"
+}

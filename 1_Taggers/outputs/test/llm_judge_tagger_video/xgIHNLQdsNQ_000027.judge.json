@@ -1,0 +1,47 @@
+{
+ "clip_id": "xgIHNLQdsNQ_000027",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xgIHNLQdsNQ_000027.events.json",
+  "video": "xgIHNLQdsNQ_000027.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Techno"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip with confidence 0.7 from both taggers. The video shows a judo competition with judokas and spectators, and no musical instrument or performer is visible, so the music must be added in editing or come from an unseen source. The weak electronic music and techno events are hierarchy duplicates of this music and are merged into it."
+  }
+ ],
+ "notes": "Only one distinct sound. The short electronic music and techno events have confidences of about 0.1 and are merged into the music sound rather than kept as separate detections. Judokas' grunts, shouts and claps are possible but were not tagged, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2218,
+  "output_tokens": 601
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPQ8Waz2JZHS5pVh"
+}

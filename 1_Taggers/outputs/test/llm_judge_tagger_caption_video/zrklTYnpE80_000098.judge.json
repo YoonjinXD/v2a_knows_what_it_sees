@@ -1,0 +1,125 @@
+{
+ "clip_id": "zrklTYnpE80_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zrklTYnpE80_000098.events.json",
+  "video": "zrklTYnpE80_000098.video_tags.json",
+  "caption": "zrklTYnpE80_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard from 3.85 to 8.0 s (BEATs 0.51, PANNs 0.14) and the caption reports a woman speaking, but the only visible person is a hand stirring a pot and the video reports no one speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "metal clinking (dishes and cutlery)",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Cutlery, silverware"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "spoon clinking against pot",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clinking metal utensils",
+   "reason": "Both taggers report a moderate event at 2.25-4.15 s (confidence about 0.2) and the caption describes dishes clattering, while the visible spoon and pot could produce clinking, so the source is ambiguous. The weak 0.3-1.3 s events (confidence 0.08) are treated as false detections."
+  },
+  {
+   "name": "knife cutting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knife cutting",
+   "reason": "The caption mentions a knife cutting, but no audio event supports it and no knife is visible in the video, so it has no timing and may not be present."
+  },
+  {
+   "name": "stirring",
+   "audioset_labels": [
+    "Stir"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "hand stirring popcorn kernels in a pot with a spoon",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "stirring pot",
+   "reason": "Two Stir events (confidence about 0.13-0.14) match the visible person stirring the pot throughout the clip, so the sound has a visible source even though the tagger confidence is low."
+  },
+  {
+   "name": "frying and sizzling",
+   "audioset_labels": [
+    "Frying (food)",
+    "Sizzle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sizzling food",
+   "reason": "Frying and Sizzle are brief events with confidence 0.06-0.07, and BEATs scores Frying at 0.0, so the evidence is too weak to believe the sound is present; the caption does not mention it."
+  }
+ ],
+ "notes": "The clip has one visible source, a hand stirring popcorn in a pot, and no visible speaker. The speech is the main off-screen candidate, and the metal clinking is ambiguous because the visible spoon and pot could produce it. Weak events at 0.3-1.3 s (dishes and cutlery, confidence 0.08) were judged false detections and folded into the uncertain clinking entry.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3008,
+  "output_tokens": 2833
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzzZVMQasZFfQP3Pw"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "mwoQMUhI9nY_000139",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mwoQMUhI9nY_000139.events.json",
+  "video": "mwoQMUhI9nY_000139.video_tags.json",
+  "caption": "mwoQMUhI9nY_000139.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.6
+    },
+    {
+     "start": 3.1,
+     "end": 4.45
+    },
+    {
+     "start": 4.85,
+     "end": 5.25
+    },
+    {
+     "start": 5.45,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events are weak (confidence 0.27 to 0.37, PANNs mostly below 0.1, BEATs around 0.5), and the caption's yes/no answer says no speech, though its description mentions a man speaking. No one is seen speaking on screen, but the evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "spectators surrounding the table tennis court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The tagger's Crowd event is weak (confidence 0.09) but the caption describes a crowd cheering at the end, and spectators are visible around the court, so the sound is kept as on screen."
+  },
+  {
+   "name": "ball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "table tennis ball being hit back and forth between players",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Only the caption mentions a bouncing ball at the start, with no audio event to give timing. The ball and players are visible, but the sound is not confirmed by the taggers, so it is not removed."
+  }
+ ],
+ "notes": "The speech events are weak and conflict with the caption's speech answer; no one is seen speaking on screen, so the sound is left as uncertain rather than removed. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2671,
+  "output_tokens": 1694
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSa4kQKioUQq8ZPY"
+}

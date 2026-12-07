@@ -1,0 +1,117 @@
+{
+ "clip_id": "1I5QQBbZP8g_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1I5QQBbZP8g_000150.events.json",
+  "video": "1I5QQBbZP8g_000150.video_tags.json",
+  "caption": "1I5QQBbZP8g_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a crowd of about 15 people gathered near a bus and a tent",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "The Crowd tagger is moderately confident over the whole clip (0.45), the caption describes crowd noise, and the video shows a crowd in view, so the ambient crowd sound has a visible source."
+  },
+  {
+   "name": "battle cry / shouting",
+   "audioset_labels": [
+    "Battle cry"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "Two Battle cry events with moderate confidence (0.29 and 0.39) are supported by the caption's shout and battle cry, but no one is clearly seen shouting; the crowd could be the source, so the evidence is inconclusive."
+  },
+  {
+   "name": "cheering",
+   "audioset_labels": [
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cheering",
+   "reason": "Two brief Cheering events have very low confidence (0.09 and 0.15) and the caption does not mention cheering, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A 0.3 s Speech event is heard weakly by PANNs (0.12) and more by BEATs (0.37), and the caption reports no speech and no voice-over, so the detection is likely spurious."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "people clapping and waving red hats",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "The caption mentions clapping sounds with no matching tagger event and no timing; people clapping are visible, but the sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a crowd scene with visible people, so most of the audio is plausibly on-screen. No speech or music is reported by the caption, and no sound is judged off-screen, so nothing is removed. The battle cry/shouting events are the main uncertainty.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2686,
+  "output_tokens": 1963
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5CFDfPLjUemuw7L"
+}

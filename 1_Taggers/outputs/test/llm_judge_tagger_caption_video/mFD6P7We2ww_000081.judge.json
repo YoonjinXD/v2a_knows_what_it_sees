@@ -1,0 +1,65 @@
+{
+ "clip_id": "mFD6P7We2ww_000081",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mFD6P7We2ww_000081.events.json",
+  "video": "mFD6P7We2ww_000081.video_tags.json",
+  "caption": "mFD6P7We2ww_000081.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two telephones visible near the hand manipulating wires",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Taggers hear telephone bell ringing in three bursts, with low but consistent confidences across both models (about 0.2 to 0.3). The caption independently describes a telephone ringing twice, and the video shows telephones in the frame, so the source is visible."
+  },
+  {
+   "name": "wire manipulation clicks",
+   "audioset_labels": [],
+   "evidence": "tagger",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "",
+   "reason": "The video describes possible clicking or snapping from the hand manipulating wires, but no audio event or caption mentions such a sound, so it is not listed as a detected sound."
+  }
+ ],
+ "notes": "All tagger events are either hierarchy duplicates of the telephone ringing or the same ringing split into bursts, so they were merged into one sound. No speech or music is reported by the caption or taggers. The low tagger confidences are offset by caption agreement and the visible telephones. The wire-clicking entry is included only as a note and has no audio support, so it is not a detected sound and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3105,
+  "output_tokens": 911
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9xNQqc5nxmbjjnA"
+}

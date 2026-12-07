@@ -1,0 +1,65 @@
+{
+ "clip_id": "k7WzaCeUIrI_000136",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k7WzaCeUIrI_000136.events.json",
+  "video": "k7WzaCeUIrI_000136.video_tags.json",
+  "caption": "k7WzaCeUIrI_000136.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "piano being played by a person in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.62), and the caption describes a keyboard melody. The video shows a person playing a piano throughout, so the music has a visible source. The piano and keyboard events are weak individually but agree with the visible instrument and the caption. The string section in the caption is not visible and is not separated here."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.35,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The caption reports a woman speaking and the caption's yes/no check confirms speech, with no voice-over. The Speech event is brief and inconsistent: BEATs gives 0.54 but PANNs gives 0.01. The video reports no one speaking on screen, though a standing person is visible, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "The piano events are low-confidence individually but were merged into one piano music sound because the piano is visibly played. The speech event is kept as uncertain because the taggers disagree and the speaker is not confirmed on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2933,
+  "output_tokens": 1297
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2iGzogY3LysD4K"
+}

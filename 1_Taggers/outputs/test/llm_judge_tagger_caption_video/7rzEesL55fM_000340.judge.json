@@ -1,0 +1,89 @@
+{
+ "clip_id": "7rzEesL55fM_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7rzEesL55fM_000340.events.json",
+  "video": "7rzEesL55fM_000340.video_tags.json",
+  "caption": "7rzEesL55fM_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music (harp)",
+   "audioset_labels": [
+    "Music",
+    "Harp",
+    "Musical instrument",
+    "Pizzicato"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "harp music",
+   "reason": "The Music tagger fires across the whole clip (conf 0.58, both models agree), and the caption describes classical harp music without a background-score label. No musical instrument or performer is visible on the fashion-show runway, so the music is added off-screen."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "The caption mentions a person whistling, but no audio event supports it and it has no timing. The video shows people walking and sitting, with no whistling visible, so it cannot be confirmed."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "The caption mentions a sound of an animal, but no audio event supports it and it has no timing. No animal is listed among the visible objects, so the caption claim is unverified."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "A single brief event of 1.7 s with low confidence (0.14; PANNs 0.17, BEATs 0.10). The caption does not mention singing, and no one is singing on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The clip is a fashion show on a street runway with a patterned carpet and no visible instruments or speakers. Background harp-style music is the only well-supported sound and is judged off-screen. Whistling and animal sounds come only from the caption and are left uncertain. Weak singing is treated as a false detection.",
+ "remove": [
+  "harp music"
+ ],
+ "usage": {
+  "input_tokens": 2689,
+  "output_tokens": 1491
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCgnWvU2W2Qtsv9U"
+}

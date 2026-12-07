@@ -1,0 +1,114 @@
+{
+ "clip_id": "puxjtmU7H70_000077",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "puxjtmU7H70_000077.events.json",
+  "video": "puxjtmU7H70_000077.video_tags.json",
+  "caption": "puxjtmU7H70_000077.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people in the room conversing, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (conf 0.53 and 0.46, both taggers agree) match the caption's man speaking, and the video shows 5 people with speaking on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three brief Music events with low confidence (mean 0.31, PANNs 0.12 to 0.24); the caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "whip",
+   "audioset_labels": [
+    "Whip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whip crack",
+   "reason": "One 0.2 s event where BEATs gives 0.63 but PANNs gives 0.01; the caption does not mention a whip or crack, so the detection is inconsistent."
+  },
+  {
+   "name": "thumps and thuds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Only the caption describes repeated thumps and thuds; no audio event supports them and they have no timing, so they cannot be judged or removed."
+  },
+  {
+   "name": "groan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "Only the caption mentions a groan; no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "Speech is visible on screen, so nothing is removed. The fire in the video may explain crackling but no audio event reports crackling. The caption-only thumps and groan are left as uncertain because they have no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2689,
+  "output_tokens": 1624
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPbgENJKcBD9hvm3"
+}

@@ -1,0 +1,86 @@
+{
+ "clip_id": "il1Jf4JAysQ_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "il1Jf4JAysQ_000029.events.json",
+  "video": "il1Jf4JAysQ_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "A heartbeat is heard across the whole clip with moderate confidence (0.68, BEATs 0.8), but the only visible source is a person holding a camera against a plain white background, and nothing on screen produces a heartbeat."
+  },
+  {
+   "name": "throbbing or hum",
+   "audioset_labels": [
+    "Throbbing",
+    "Hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throbbing hum",
+   "reason": "Throbbing and hum events are brief and weak (confidence about 0.28, PANNs 0.12-0.13) and are fragmented across several short events. They are too weak to trust, and a camera motor could explain a faint hum, so they are not removed."
+  },
+  {
+   "name": "heart murmur",
+   "audioset_labels": [
+    "Heart murmur"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heart murmur",
+   "reason": "A single 0.3-second event with confidence 0.12 (PANNs 0.1, BEATs 0.13) is too weak and brief to believe, and it is likely a hierarchy-related duplicate of the heartbeat detection."
+  }
+ ],
+ "notes": "The clip shows a person moving a camera against a white background. The heartbeat is the only moderately confident sound and has no visible source, so it is judged off-screen. The weak throbbing, hum and murmur detections are kept but not removed.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 1311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1itS4zotqUAjTh9pe"
+}

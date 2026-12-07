@@ -1,0 +1,67 @@
+{
+ "clip_id": "FAm2fNxtHOw_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FAm2fNxtHOw_000000.events.json",
+  "video": "FAm2fNxtHOw_000000.video_tags.json",
+  "caption": "FAm2fNxtHOw_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.75
+    }
+   ],
+   "visible_source": "leopard perched in a tree at the start of the clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Four overlapping tagger events cover 0 to 2.75 s, with moderate confidence (0.26 to 0.44), and the caption describes roaring at the start. The video shows a leopard, a big cat that can roar, at the start, so the roar plausibly comes from the visible animal. The tagger scores are modest, so this is not a certain match."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music event from 5.3 to 10.01 s has high confidence (0.63, with BEATs at 0.77), and the caption reports a background score. No people, instruments or performers are visible, and the video is a static image with an edited overlay, so the music is added in editing."
+  }
+ ],
+ "notes": "The video is a static image with an overlay, so the leopard is the only depicted source and any sound not tied to it is off-screen. The caption's mention of a repeated roar series fits the same roar event and adds no separate sound. The leopard's possible growl or whimper is not detected by the taggers, so it is not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2645,
+  "output_tokens": 938
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6V1CS47DzVyH3cn"
+}

@@ -1,0 +1,112 @@
+{
+ "clip_id": "z6oqPB07X3o_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "z6oqPB07X3o_000030.events.json",
+  "video": "z6oqPB07X3o_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music at moderate confidence (0.41 overall), but no instrument or performer is visible and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    },
+    {
+     "start": 6.3,
+     "end": 7.75
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman sitting in a chair talking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech events are merged into one sound; the description confirms a woman talking on screen during 2-10s. The 2.2-2.4s event is weak (PANNs 0.0) but falls within her speaking time."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [
+    "Beep, bleep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.25
+    },
+    {
+     "start": 7.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "Two beep events, heard mainly by BEATs (0.47 and 0.53) with weak PANNs scores (0.12). No visible source, but it could be an edited bleep sound effect, so the evidence is too thin to decide."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Laughter and snicker are both low-confidence (0.21 and 0.19) and weakly scored by each model (PANNs 0.15-0.22, BEATs 0.20-0.23), so the audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Speech is merged across three events and kept as on-screen because the woman is visibly talking. Background music is removed as off-screen because no instrument or performer is visible and the video has an edited overlay. Beep and laughter are not removed because their evidence is weak or ambiguous.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2426,
+  "output_tokens": 1648
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkSuogR13FtNLMBX"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "L6V8S8U9iLs_000312",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L6V8S8U9iLs_000312.events.json",
+  "video": "L6V8S8U9iLs_000312.video_tags.json",
+  "caption": "L6V8S8U9iLs_000312.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music with congas and bongos",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing conga drums against a plain white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers at 0.55 confidence and the caption reports music with congas and bongos. The caption says it is not a background score, and a man playing conga drums is visible, so the music is produced on screen."
+  },
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Percussion at 0.32 and wood block at 0.26 are merged with the weaker Drum and Musical instrument hierarchy duplicates. The caption describes low and sharp percussive hits, and the video shows a man playing conga drums throughout."
+  }
+ ],
+ "notes": "No speech is reported by the caption or the taggers, and there is no voice-over. The drumming and the music are treated as one performance that is visible on screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2632,
+  "output_tokens": 878
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ5wxDQcj4avb6db"
+}

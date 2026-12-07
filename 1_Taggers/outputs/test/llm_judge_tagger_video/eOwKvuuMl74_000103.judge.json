@@ -1,0 +1,88 @@
+{
+ "clip_id": "eOwKvuuMl74_000103",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOwKvuuMl74_000103.events.json",
+  "video": "eOwKvuuMl74_000103.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a large crowd in a stadium clapping and waving flags",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The video shows about 50 people in a stadium crowd clapping and cheering, and the Crowd and Cheering taggers agree over most of the clip, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip at low confidence (0.35; PANNs 0.19, BEATs 0.51), and no one is shown speaking. It could be crowd chatter in view or off-screen voice, so the evidence is too thin to decide."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "Children shouting is tagged at low confidence (0.25 for the first event, 0.13 for the brief second one), and the video shows no children specifically. It may be part of the crowd noise, so it is left as uncertain."
+  }
+ ],
+ "notes": "The crowd is clearly visible and accounts for the cheering. Speech is the main ambiguity, since the crowd could produce it without a speaker being identifiable. Nothing is marked for removal, and the low-confidence children-shouting events are kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2333,
+  "output_tokens": 1349
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iiX6HMp5o4ZXYn11"
+}

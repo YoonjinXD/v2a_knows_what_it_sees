@@ -1,0 +1,56 @@
+{
+ "clip_id": "HO_dmqI-nmw_000152",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HO_dmqI-nmw_000152.events.json",
+  "video": "HO_dmqI-nmw_000152.video_tags.json",
+  "caption": "HO_dmqI-nmw_000152.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crunching",
+   "audioset_labels": [
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching sound",
+   "reason": "Biting and Crunch are the same brief event (8.65-9.6 s) and both are very weak (confidence 0.08 and 0.09, each model below 0.15). The caption does not mention any crunching, so the detection is too thin to believe."
+  },
+  {
+   "name": "crinkling and crumpling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person manipulating a yellow squishy substance on the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crinkling plastic",
+   "reason": "The caption describes crinkling, crumpling and a tearing sound, but no audio event supports them and the caption gives no timing. The visible person handling a squishy object could plausibly make these sounds, so the source is not clearly settled."
+  }
+ ],
+ "notes": "The clip has no speech or music per the caption, and the only tagger events are weak and brief. The video says the person is speaking on screen, but the audio caption reports no speech, so that conflict is left unresolved. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2460,
+  "output_tokens": 1072
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFYJMcDDyYbmCfD"
+}

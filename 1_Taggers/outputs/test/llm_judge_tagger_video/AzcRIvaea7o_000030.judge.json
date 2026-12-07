@@ -1,0 +1,67 @@
+{
+ "clip_id": "AzcRIvaea7o_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AzcRIvaea7o_000030.events.json",
+  "video": "AzcRIvaea7o_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman in the garden speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.49, both taggers agree), and the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "flowing water",
+   "audioset_labels": [
+    "Water",
+    "Gush",
+    "Trickle, dribble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "waterfall flowing in the backyard garden",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Water, gush and trickle events recur in two blocks (0.3-3.5 s and 4.5-10.01 s) at low but consistent confidence (about 0.2, both taggers agree), and a waterfall is visibly flowing throughout the clip."
+  }
+ ],
+ "notes": "Speech and water are the two distinct sounds. The water events are merged into one sound; their confidence is low, but both taggers agree and the visible waterfall matches the sound, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2322,
+  "output_tokens": 967
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBk8dxNG7HhBDC1j"
+}

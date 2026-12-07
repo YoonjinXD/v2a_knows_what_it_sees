@@ -1,0 +1,94 @@
+{
+ "clip_id": "1kiR-BU9Fik_000071",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1kiR-BU9Fik_000071.events.json",
+  "video": "1kiR-BU9Fik_000071.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.75
+    },
+    {
+     "start": 8.1,
+     "end": 8.35
+    },
+    {
+     "start": 9.1,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "person sitting in a bedroom, speaking into a microphone while wearing earphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The Speech and Whispering events cover most of the clip, and the video shows one person speaking into a microphone. The later short Speech events are weak in PANNs but the same sound, so they are merged here."
+  },
+  {
+   "name": "chewing or biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Both events have very low confidence (0.09 to 0.15) and the two taggers disagree, with BEATs scoring near zero for Biting. No eating is shown on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at 0.3 seconds with confidence around 0.07, and BEATs gives almost nothing. No animal is visible in the video."
+  }
+ ],
+ "notes": "Whispering events are merged into the speech sound because they are the same voice on screen. The low-confidence chewing, biting and animal events are rejected as false detections, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2633,
+  "output_tokens": 1178
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghisDsgBifrJxh7B"
+}

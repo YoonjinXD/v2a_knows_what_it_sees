@@ -1,0 +1,109 @@
+{
+ "clip_id": "YwoYv1REVss_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YwoYv1REVss_000050.events.json",
+  "video": "YwoYv1REVss_000050.video_tags.json",
+  "caption": "YwoYv1REVss_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "church bell",
+   "audioset_labels": [
+    "Church bell",
+    "Bell",
+    "Change ringing (campanology)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.9
+    },
+    {
+     "start": 3.05,
+     "end": 3.6
+    },
+    {
+     "start": 5.15,
+     "end": 5.8
+    },
+    {
+     "start": 6.95,
+     "end": 8.05
+    },
+    {
+     "start": 8.75,
+     "end": 9.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "church bell",
+   "reason": "The caption describes church bell ringing and the video shows a large stone church, but no bell or ringing is seen. Church Bell events are moderately confident (about 0.3) and mainly from BEATs, so the source is unclear."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.9,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by both taggers (confidence about 0.39) and the caption describes a man speaking. The video reports no one speaking on screen, so the speaker is not visible among the crowd."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes slow meditative music, and the 2.9-10.01s music event is supported by PANNs (0.42). No instrument or performer is visible, so the music is not produced on screen. The brief 0-0.3s music event (confidence 0.11) is too weak to count."
+  }
+ ],
+ "notes": "The 0-0.3s music event is too weak and brief to keep as a separate sound. The church bell is treated as uncertain because the bell is not visible, though the church is. The speech and music are removed as off-screen.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3065,
+  "output_tokens": 1714
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxZDbs4jU4NpqZxZV"
+}

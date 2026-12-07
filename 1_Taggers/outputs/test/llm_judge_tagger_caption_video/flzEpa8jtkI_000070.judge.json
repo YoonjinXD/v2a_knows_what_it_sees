@@ -1,0 +1,80 @@
+{
+ "clip_id": "flzEpa8jtkI_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "flzEpa8jtkI_000070.events.json",
+  "video": "flzEpa8jtkI_000070.video_tags.json",
+  "caption": "flzEpa8jtkI_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "engine idling",
+   "audioset_labels": [
+    "Engine",
+    "Idling",
+    "Car",
+    "Medium engine (mid frequency)",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "car engine under the hood, running",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Tagger engine and vehicle events cover most of the clip with moderate confidence (0.13-0.38), and the caption describes a medium engine running. The video shows a car engine running under the hood for the whole clip, so the source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.4
+    },
+    {
+     "start": 7.55,
+     "end": 8.0
+    },
+    {
+     "start": 8.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected (confidence 0.63-0.66 in the main segments) and the caption reports a man speaking with no voice-over. No person is visible or speaking on screen, only an engine, so the speech source is off-screen. The 7.55-8.0 event is weak in PANNs (0.01) and is kept only as part of the speech spans."
+  }
+ ],
+ "notes": "The engine and vehicle sounds are visible as the engine under the hood. The caption's car passing by is not depicted, but it is covered by the engine sound and not separated. The 7.55-8.0 speech fragment is inconsistent between taggers but is a minor part of the speech spans.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3333,
+  "output_tokens": 1299
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzT4qCaLXwnB53jin"
+}

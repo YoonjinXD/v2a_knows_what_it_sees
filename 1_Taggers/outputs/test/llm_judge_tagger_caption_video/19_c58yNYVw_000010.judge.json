@@ -1,0 +1,157 @@
+{
+ "clip_id": "19_c58yNYVw_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "19_c58yNYVw_000010.events.json",
+  "video": "19_c58yNYVw_000010.video_tags.json",
+  "caption": "19_c58yNYVw_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "thunder and rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunder (conf 0.47, heard by both taggers) and rain (0.32) and thunderstorm (0.4) are detected at the start, and the caption describes rain and thunder. The video shows a hooded figure in a desolate landscape and does not show any storm or rain, so the source is not visible, but the evidence is moderate and the sky is not described, so the verdict is uncertain and it is kept."
+  },
+  {
+   "name": "thunder (weak repeat)",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunder (conf 0.15) and thunderstorm (0.14) at 2.55-3.5 s are very low confidence, and the caption does not mention thunder here."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are weak (conf 0.2 and 0.19, panns 0.25 and 0.11), and the caption reports no speech and the video shows no one speaking."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect",
+    "Fly, housefly",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Only BEATs hears these events (panns_conf 0.0, beats 0.56-0.6) and the caption does not mention insects, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Bleat",
+    "Sheep",
+    "Animal",
+    "Goat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "sheep grazing on screen (possible baaing)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Bleat and sheep are detected by both taggers (conf 0.31-0.38) at 4.8-6.1 s, the caption describes a sheep bleating, and the video shows sheep grazing."
+  },
+  {
+   "name": "slosh",
+   "audioset_labels": [
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "splashing water",
+   "reason": "A single brief event with confidence 0.06 and beats 0.0, not supported by the caption or video."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption mentions a whooshing noise but no audio event supports it and it has no timing, so it may not be there."
+  }
+ ],
+ "notes": "Rain and thunder are kept as uncertain because no storm is visible in the video description. The sheep bleat is the only well-supported sound, and it is on screen. No speech or music is reported by the caption, so no off-screen speech or score is listed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3230,
+  "output_tokens": 2582
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDNu8KCAueDWKVgF"
+}

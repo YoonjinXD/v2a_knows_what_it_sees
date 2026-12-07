@@ -1,0 +1,130 @@
+{
+ "clip_id": "8xoenlVVBZw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8xoenlVVBZw_000030.events.json",
+  "video": "8xoenlVVBZw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat",
+    "Meow",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "black and white cat sitting against a wall, looking up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat and Meow events are heard from both taggers across the first 5 seconds, and a cat is visible on screen for the whole clip, so the source is shown."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and Crow are strong in BEATs (0.64, 0.74) but weak in PANNs (0.35, 0.41), and no crow is depicted, only the cat. The cat could be a misread vocalization, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs gives Speech 0.81 but PANNs gives only 0.02, a direct conflict. No people are on screen, so if the speech is real it would be off-screen, but the detection itself is doubtful."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "One brief event at confidence 0.09, with both taggers weak (0.10 and 0.08) and no bird visible."
+  },
+  {
+   "name": "faint cat vocalization",
+   "audioset_labels": [
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.0
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "cat on screen",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Brief cat events with very low confidence (0.09 to 0.29), where PANNs scores are near zero for the 5.75 to 6.0 event. The evidence is too weak to trust."
+  }
+ ],
+ "notes": "The cat meowing is the main on-screen sound. Caw/Crow and Speech are contested between the two taggers and are left in place as uncertain. The Caterwaul event at 1.6 to 1.9 s (confidence 0.12) is merged into the cat meowing sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2910,
+  "output_tokens": 2502
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hycbhgCa9daSuE8i"
+}

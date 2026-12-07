@@ -1,0 +1,118 @@
+{
+ "clip_id": "ZIIHbHQKgjo_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIIHbHQKgjo_000024.events.json",
+  "video": "ZIIHbHQKgjo_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.5
+    },
+    {
+     "start": 0.85,
+     "end": 1.15
+    },
+    {
+     "start": 1.4,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across most of the clip, strongest in BEATs (0.63 to 0.71), but the video is a static image of text and sound waveforms with no instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "maraca shaking",
+   "audioset_labels": [
+    "Maraca"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca",
+   "reason": "A single maraca event at 2.9 to 5.45 s has low confidence (0.3) with PANNs at 0.39 and BEATs at 0.22, and it overlaps the music event. No maraca is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum",
+    "Drum kit",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Several drum labels at 6.7 to 7.7 s have very low confidence (0.08 to 0.11), and the two taggers disagree strongly (for example, BEATs 0.02 to 0.03). This is likely a false detection."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "One brief event at 3.85 to 4.5 s has confidence 0.08, with PANNs at 0.11 and BEATs at 0.05. It is too weak to believe."
+  }
+ ],
+ "notes": "The video is a static image with overlays and no visible sound sources or people, so any real audio is off-screen. Music is the only robust sound; the percussion and instrument events are weak and inconsistent across the two taggers.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2498,
+  "output_tokens": 1671
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iStuyECnWTxoGsf7"
+}

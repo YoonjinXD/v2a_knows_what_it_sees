@@ -1,0 +1,67 @@
+{
+ "clip_id": "9fMBtDjXvcg_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9fMBtDjXvcg_000011.events.json",
+  "video": "9fMBtDjXvcg_000011.video_tags.json",
+  "caption": "9fMBtDjXvcg_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle tagger fires across the whole clip at 0.38 confidence, with weak Car and Truck events, and the caption describes a vehicle engine running. The video shows only a burning flame in a dark scene, with no vehicle visible, so the source is off-screen."
+  },
+  {
+   "name": "aircraft or helicopter",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "helicopter engine",
+   "reason": "The aircraft events last about 0.25 s at the end of the clip, and only BEATs hears them (PANNs scores 0.0). The caption mentions a helicopter, but the brief, one-model evidence is too weak to trust, and no aircraft is visible."
+  }
+ ],
+ "notes": "The video mentions possible flame crackling, but no audio event or caption supports it, so it is not listed. The caption's helicopter description is not confirmed by the taggers beyond the brief 9.65 to 9.9 s event.",
+ "remove": [
+  "vehicle engine"
+ ],
+ "usage": {
+  "input_tokens": 2603,
+  "output_tokens": 1111
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwqoSBEJc546DCbGf"
+}

@@ -1,0 +1,88 @@
+{
+ "clip_id": "g9MeGil2Kys_000057",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g9MeGil2Kys_000057.events.json",
+  "video": "g9MeGil2Kys_000057.video_tags.json",
+  "caption": "g9MeGil2Kys_000057.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crushing or crumpling of play-doh",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "hands squeezing and molding play-doh",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "squeezing play-doh",
+   "reason": "Two Crushing events are weak (confidence 0.16 and 0.14, BEATs near 0.01), but the caption describes crumpling and crinkling at the start and the hands are visibly squeezing and molding play-doh, which would produce this sound."
+  },
+  {
+   "name": "clicking or clinking of small pieces",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "play-doh pieces and small toy figures on the white surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "Clicking has moderate confidence (0.32, PANNs 0.39, BEATs 0.25), the caption describes a tick at the end, and the visible pieces and figures could make a small clinking sound."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sounds",
+   "reason": "The caption mentions the sound of mechanisms, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions generic impact sounds, but no audio event supports them and they have no timing, so they are never removed."
+  }
+ ],
+ "notes": "No speech or music is present according to the caption and no speech is on screen. The caption-only sounds (mechanisms, impacts) lack audio events and timing, so they are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2524,
+  "output_tokens": 1484
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhwrtyTNKnUyrnK6"
+}

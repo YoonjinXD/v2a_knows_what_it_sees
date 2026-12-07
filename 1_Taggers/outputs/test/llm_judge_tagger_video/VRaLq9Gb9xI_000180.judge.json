@@ -1,0 +1,65 @@
+{
+ "clip_id": "VRaLq9Gb9xI_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VRaLq9Gb9xI_000180.events.json",
+  "video": "VRaLq9Gb9xI_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both Music events are very low confidence (0.10 to 0.15) and the video shows no instrument or performer, so the audio evidence is too weak to confirm the sound is present. Not removed."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "sewing machine operated by a woman, with fabric and thread spools in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The sewing machine tagger event is low confidence (0.11) but matches a sewing machine that is visibly operating on screen throughout the clip, so the sound is on-screen."
+  }
+ ],
+ "notes": "Tagger confidences are all low. The music events are treated as false detections because nothing visible could produce music and the scores are weak. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2077,
+  "output_tokens": 970
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1imk4WHsKDQycAGCw"
+}

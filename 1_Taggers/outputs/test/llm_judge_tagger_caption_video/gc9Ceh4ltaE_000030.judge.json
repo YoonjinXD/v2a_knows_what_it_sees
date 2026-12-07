@@ -1,0 +1,94 @@
+{
+ "clip_id": "gc9Ceh4ltaE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gc9Ceh4ltaE_000030.events.json",
+  "video": "gc9Ceh4ltaE_000030.video_tags.json",
+  "caption": "gc9Ceh4ltaE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (tagger conf 0.59, both taggers) and the caption confirms a man speaking, but the caption says it is not a voice-over. The video reports no one speaking or singing on screen, and the visible person's muttering (6-8 s) is not counted as speech, so the speaker is judged off-screen."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two brief events at 4.5-5.75 s with low confidence (0.18 and 0.16) and almost no BEATs support (0.05 and 0.04). The caption does not mention ocean or waves, so the detection is too weak to trust."
+  },
+  {
+   "name": "outdoor natural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 6.4-7.7 s with confidence 0.10, heard weakly by PANNs (0.15) and barely by BEATs (0.04). The caption does not mention it, so it is likely a false detection."
+  },
+  {
+   "name": "waterfall or stream sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "The caption describes a waterfall followed by a stream, but no audio event supports it and it has no timing. The video shows a fire hose spraying water (0-2 s), which could explain a water sound, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Video-described sounds such as aircraft engine humming, fire truck engine revving and water gushing have no matching audio events, so they are not listed as audio sounds. The speech verdict is the main judgement call; the person muttering on screen was not counted as speaking.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2677,
+  "output_tokens": 1947
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJb1kKAHCi3Fynm"
+}

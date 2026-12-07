@@ -1,0 +1,61 @@
+{
+ "clip_id": "QSaX7QfeWog_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QSaX7QfeWog_000030.events.json",
+  "video": "QSaX7QfeWog_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band performing on stage with a visible guitar being played, plus drums and microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "live band music",
+   "reason": "PANNs (0.72) and BEATs (0.69) both detect music across the whole clip, and the video shows a band playing guitars and drums on stage, so the sound has a visible source."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "three people on stage, with singing reported on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Both taggers give Singing only low confidence (0.18 and 0.23) over the whole clip, but the video reports a singer on stage, so the evidence conflicts and the sound is kept."
+  }
+ ],
+ "notes": "The Singing label overlaps with the Music event and is weak in both taggers, so it is kept as uncertain rather than removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1999,
+  "output_tokens": 846
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHURgTXLFMBbSbgj"
+}

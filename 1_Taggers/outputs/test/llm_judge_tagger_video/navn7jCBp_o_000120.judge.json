@@ -1,0 +1,46 @@
+{
+ "clip_id": "navn7jCBp_o_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "navn7jCBp_o_000120.events.json",
+  "video": "navn7jCBp_o_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A 'Music' event spans the whole clip with 0.59 confidence, agreed on by both taggers. The video shows 30 people walking on a dirt path with no visible instruments and no one speaking or singing, so the music has no visible source. The two brief 'Musical instrument' events (0-1.3s and 6.4-8.0s, confidence 0.13 and 0.09) are weak hierarchy duplicates and were merged here rather than treated as separate sounds."
+  }
+ ],
+ "notes": "Footsteps and conversations are possible sounds from the walking crowd, but the taggers did not detect them, so they are not listed. The low-confidence instrument events were folded into the music sound and not judged separately.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2098,
+  "output_tokens": 686
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1rCTxvh5UZUATHk"
+}

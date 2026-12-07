@@ -1,0 +1,131 @@
+{
+ "clip_id": "Tr9Xd0qwVrU_000320",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Tr9Xd0qwVrU_000320.events.json",
+  "video": "Tr9Xd0qwVrU_000320.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.63, BEATs 0.73, PANNs 0.53). Performers are on stage, but no musical instrument is visible and no one is singing on screen, so the source is unclear."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performers on stage speaking into microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at the start and end with moderate confidence (0.46 and 0.4), and the video shows five people on stage who are speaking on screen."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Both singing events are very weak (confidence 0.14 and 0.07) and the video reports no singing on screen. The events are likely spurious."
+  },
+  {
+   "name": "tambourine",
+   "audioset_labels": [
+    "Tambourine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.6
+    },
+    {
+     "start": 6.4,
+     "end": 6.65
+    },
+    {
+     "start": 6.8,
+     "end": 7.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "The tambourine events are heard only by BEATs (PANNs near 0), at low confidence (about 0.28 to 0.33), and no tambourine is visible."
+  },
+  {
+   "name": "marimba xylophone",
+   "audioset_labels": [
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.15,
+     "end": 5.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "marimba xylophone",
+   "reason": "A single brief event heard only by BEATs (PANNs 0.01), with low confidence (0.32), and no xylophone or marimba is visible."
+  }
+ ],
+ "notes": "Music is the main ambiguity: performers are on stage but no instrument is visible, so it is marked uncertain and kept. Speech is on screen and kept. The percussion and singing events are weak, single-model or low-confidence detections and are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2438,
+  "output_tokens": 1552
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHirfh1FZd8a988U"
+}

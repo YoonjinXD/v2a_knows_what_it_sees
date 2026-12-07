@@ -1,0 +1,83 @@
+{
+ "clip_id": "d6np1zhRar0_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d6np1zhRar0_000240.events.json",
+  "video": "d6np1zhRar0_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.45). The visible trumpet player could be the source, but the video is a static image with an edited overlay, so an added score cannot be ruled out."
+  },
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trombone",
+    "French horn",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a musician playing a trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Overlapping brass and trumpet events from both taggers (brass instrument conf 0.31) match the trumpet the video shows being played. The brass sound source is depicted, so it is not removed."
+  },
+  {
+   "name": "saxophone",
+   "audioset_labels": [
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "A single brief event of 0.3 seconds at low confidence (0.10) from both taggers, with no saxophone visible; likely a false detection."
+  }
+ ],
+ "notes": "Brass and trumpet events are merged into one on-screen sound. The full-clip music is left uncertain because the trumpet could be its source or it could be an added score over a static image with an overlay.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2792,
+  "output_tokens": 1240
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5KjDCoJWxVRNdeL"
+}

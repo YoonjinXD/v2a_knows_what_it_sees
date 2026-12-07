@@ -1,0 +1,79 @@
+{
+ "clip_id": "y3b46Xk89rM_000114",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y3b46Xk89rM_000114.events.json",
+  "video": "y3b46Xk89rM_000114.video_tags.json",
+  "caption": "y3b46Xk89rM_000114.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken or rooster crowing (fowl)",
+   "audioset_labels": [
+    "Fowl",
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken crowing",
+   "reason": "Fowl, chicken/rooster and crowing labels are all very weak (confidence 0.08-0.09, BEATS 0.01-0.02) and the caption does not mention any birdcall. The only visible bird is a small bird with flapping wings, not a crowing fowl."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief 0.3 s event with low confidence (0.12, BEATS 0.10) and no matching caption or visible vocalizing animal."
+  },
+  {
+   "name": "screech, growl and squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "screech",
+   "reason": "The caption describes a loud high-pitched screech, a low growl and a sharp squeak, but no audio event supports them and the caption gives no timing. The clip may not contain them, so they are kept."
+  }
+ ],
+ "notes": "Tagger evidence is weak throughout; no tagger event reaches meaningful confidence. Caption reports no speech or music. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2622,
+  "output_tokens": 1236
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzghpSGW8sM357c8c"
+}

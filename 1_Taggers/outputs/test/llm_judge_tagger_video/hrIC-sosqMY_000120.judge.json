@@ -1,0 +1,72 @@
+{
+ "clip_id": "hrIC-sosqMY_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hrIC-sosqMY_000120.events.json",
+  "video": "hrIC-sosqMY_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.6,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.41 and 0.46) across two spans, but no musical instrument or performer is visible; the only instrument tag (0-0.95 s, confidence 0.10) is weak, so it is merged here. The scene is a hospital corridor with no visible music source, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people in the hospital corridor (speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at moderate confidence (0.43 and 0.56) in two spans, and the video reports three people speaking on screen in the corridor, so the speech has a visible source."
+  }
+ ],
+ "notes": "The wheeling or gurney sounds described in the video have no matching audio event, so they are not listed. The 0-0.95 s musical instrument tag is weak and was merged into the music sound rather than kept as a separate event. The video has an edited overlay, which supports the music being added in post.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2227,
+  "output_tokens": 1000
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ignGADGuY6Ymbj4M"
+}

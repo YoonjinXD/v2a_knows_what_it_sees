@@ -1,0 +1,92 @@
+{
+ "clip_id": "cYS85XxZMuE_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cYS85XxZMuE_000120.events.json",
+  "video": "cYS85XxZMuE_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman in a floral dress speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip with confidence 0.53, and the video reports a person speaking on screen. The brief female-speech event at 5.45-6.1 s is very weak (0.07) and is merged into this sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 6.25,
+     "end": 7.25
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Three short Music events (confidence 0.29-0.36) are tagged, but no musical instrument or performer is visible and the video lists none. The 6.25-7.25 s event is weak on PANNs (0.01) and strong on BEATs (0.64), so the evidence is mixed, but the sound is most likely added music."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Bathtub (filling or washing)",
+    "Water",
+    "Water tap, faucet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "toilet being flushed (possible source of water sound)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water running",
+   "reason": "Bathtub, Water and tap labels are all weak (confidence 0.09-0.2) and do not match a flush. The video shows a toilet being flushed, which could produce this water sound, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "Speech is on screen. The music is probably added and off-screen, and it is the only removal. The water sound is ambiguous because the flush could explain it, so it is left in.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2450,
+  "output_tokens": 1410
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJDW47wdjK9yeGcH"
+}

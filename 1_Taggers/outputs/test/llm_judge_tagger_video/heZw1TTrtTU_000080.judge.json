@@ -1,0 +1,85 @@
+{
+ "clip_id": "heZw1TTrtTU_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "heZw1TTrtTU_000080.events.json",
+  "video": "heZw1TTrtTU_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers give moderate confidence (0.35 and 0.22) for music, but no instrument or performer is visible, and the video has an edited overlay, which suggests music added in editing."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "sewing machine stitching purple fabric",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The sewing machine is the main visible subject and is stitching throughout the clip, matching the tagged machine sound (beats_conf 0.56)."
+  },
+  {
+   "name": "mechanical sound",
+   "audioset_labels": [
+    "Mechanisms"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "A brief event at very low confidence (0.1), with both taggers agreeing only weakly, so the evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The sewing machine is visible and its sound is on screen. The music events are weak and unaccompanied by any visible instrument, so they are treated as edited-in background music. The short mechanism event is discarded as a false detection.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2134,
+  "output_tokens": 1212
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijkhBcCvj2TuwSj7"
+}

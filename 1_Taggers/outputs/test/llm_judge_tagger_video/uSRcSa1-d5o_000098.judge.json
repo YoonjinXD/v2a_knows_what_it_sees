@@ -1,0 +1,88 @@
+{
+ "clip_id": "uSRcSa1-d5o_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uSRcSa1-d5o_000098.events.json",
+  "video": "uSRcSa1-d5o_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.55
+    },
+    {
+     "start": 4.2,
+     "end": 4.85
+    },
+    {
+     "start": 7.05,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events, but the video shows no person speaking; the parrot is visible and could mimic speech. Mean confidences are low (0.27-0.33), and PANNs scores only 0.01-0.14, so the evidence is mixed."
+  },
+  {
+   "name": "parrot vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "parrot perched on a stand, moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "parrot squawking",
+   "reason": "An animal sound at 7.35-8.3 s overlaps the speech event, and a parrot is visible and could be the source. Tagger confidence is low, but the visible source matches the sound, so it is kept."
+  },
+  {
+   "name": "cutlery clinking",
+   "audioset_labels": [
+    "Cutlery, silverware"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "One brief event at 6.4-6.7 s with very low confidence (0.10), with PANNs at 0.13 and BEATs at 0.07, and no cutlery or eating is visible."
+  }
+ ],
+ "notes": "Speech and animal events overlap near 7-8.5 s. No people are on screen. The parrot is the only visible sound source, so the animal sound is judged on screen. Speech is left uncertain, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2269,
+  "output_tokens": 1333
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfytcTdnFh4snQvX"
+}

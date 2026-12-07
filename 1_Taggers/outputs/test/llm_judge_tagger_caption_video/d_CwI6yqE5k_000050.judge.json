@@ -1,0 +1,62 @@
+{
+ "clip_id": "d_CwI6yqE5k_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d_CwI6yqE5k_000050.events.json",
+  "video": "d_CwI6yqE5k_000050.video_tags.json",
+  "caption": "d_CwI6yqE5k_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Taggers hear bird sounds at moderate confidence (about 0.2 to 0.4) in two spans, and the caption describes a bird chirping. The video shows only a tree with sparse foliage and no visible birds, so the source may be hidden in the tree or may be off-screen; the evidence is too thin to decide."
+  },
+  {
+   "name": "motor vehicle on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Only the caption mentions a motor vehicle on the road, at the start and end of the clip. No audio event supports it and no vehicle is visible on screen, so it has no timing and is kept."
+  }
+ ],
+ "notes": "The bird sounds are the only audio-event-supported sound and the caption agrees, but no bird is visible, so both the bird sound and the caption-only vehicle are left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2695,
+  "output_tokens": 1151
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzoQXBQxt8r6XFuUz"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "gNmZoBiNLzU_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gNmZoBiNLzU_000180.events.json",
+  "video": "gNmZoBiNLzU_000180.video_tags.json",
+  "caption": "gNmZoBiNLzU_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "accordion music",
+   "audioset_labels": [
+    "Music",
+    "Accordion",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a blue and silver accordion",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "accordion music",
+   "reason": "Music spans the whole clip (0.68 confidence, both taggers agree) and the Accordion tag from 5.45 to 10.01 s (0.68) matches the accordion being played on screen. The caption also describes a live folk recording with accordion."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "singing voice",
+   "reason": "Both taggers agree on Singing from 0 to 4.8 s, though weakly (0.15), and the caption describes a male and then a female singer. The video shows only one person playing the accordion, with no singing on screen, so the vocal is off-screen."
+  },
+  {
+   "name": "speech and crowd chatter",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech throughout, with men and women talking and crowd chatter in the background, and not as a voice-over. The only Speech tag is brief (4.6 to 4.9 s) and the two taggers strongly disagree (PANNs 0.03, BEATs 0.53). No crowd or speaker is visible, so the source is unclear."
+  }
+ ],
+ "notes": "The caption mentions a double bass, which is not visible and has no separate audio event, so it is not listed separately; it is treated as part of the accordion music. The singing and speech judgments depend on the caption, since the taggers are weak on both. Speech is left uncertain and not removed.",
+ "remove": [
+  "singing voice"
+ ],
+ "usage": {
+  "input_tokens": 2682,
+  "output_tokens": 2060
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzT5BAvN86fRCSHZB"
+}

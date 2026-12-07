@@ -1,0 +1,65 @@
+{
+ "clip_id": "O70kWGbFbbY_000204",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "O70kWGbFbbY_000204.events.json",
+  "video": "O70kWGbFbbY_000204.video_tags.json",
+  "caption": "O70kWGbFbbY_000204.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "percussion/drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Drum and percussion events span the whole clip, and the caption describes wooden percussion and wood block sounds; a man is visibly playing conga drums throughout, so the drumming is on screen."
+  },
+  {
+   "name": "background music (Latin instrumental)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums; no other instrument or performer visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip (confidence 0.57) and the caption reports a lively Latin instrumental with bongo and bass line, but the caption says it is not a background score and the only visible source is the drummer, so whether the bass and other parts are present on screen is unclear."
+  }
+ ],
+ "notes": "Wood block and Musical instrument events are hierarchy duplicates or weak, short events merged into the drumming sound; the second wood block event (8.65 to 10.02 s, confidence 0.23) is low-confidence but was merged rather than separated. No speech is reported by the caption or taggers. The bass line described by the caption has no visible source and no separate tagger event, so it is not listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2785,
+  "output_tokens": 529
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hJkTZcuAShX8eN"
+}

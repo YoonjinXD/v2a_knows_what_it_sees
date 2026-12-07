@@ -1,0 +1,120 @@
+{
+ "clip_id": "TmwM6LCcIBg_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TmwM6LCcIBg_000130.events.json",
+  "video": "TmwM6LCcIBg_000130.video_tags.json",
+  "caption": "TmwM6LCcIBg_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Middle Eastern music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    },
+    {
+     "start": 9.5,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected by both taggers (mean 0.59) and the caption confirms non-score music. The video shows a dancer on stage but no visible instrument, and the caption says music is not a background score, so the source is unclear and the sound is left in."
+  },
+  {
+   "name": "tabla and percussion",
+   "audioset_labels": [
+    "Tabla",
+    "Percussion",
+    "Drum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 4.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 5.65
+    },
+    {
+     "start": 6.35,
+     "end": 6.6
+    },
+    {
+     "start": 9.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "Short tabla and percussion hits are heard, with BEATs at 0.5 to 0.7 but PANNs near zero, so the taggers disagree. The caption names tabla within its music description, but no instrument is visible in the video."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "dancer on stage (video model reports a singer on screen)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption describes a man singing, but no singing or speech audio event was tagged and the speech yes/no answer is false. The video model reports singing on screen, but the single visible person is described as dancing, so the evidence conflicts."
+  },
+  {
+   "name": "violin or banjo",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Banjo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Banjo and violin events are very brief with confidences of 0.06 and 0.09, and the caption does not mention stringed instruments. No instrument is visible, so these are too weak to believe."
+  }
+ ],
+ "notes": "Audience clapping appears only in the video model's possible sounds and is not in the audio events or caption, so it is not listed. Nothing is removed: the only candidate off-screen sounds are music and percussion with no visible instrument, but the taggers disagree or the evidence conflicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3249,
+  "output_tokens": 2578
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxvnwQUqe63oHVJu5"
+}

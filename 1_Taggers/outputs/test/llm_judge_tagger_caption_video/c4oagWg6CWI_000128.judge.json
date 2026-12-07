@@ -1,0 +1,85 @@
+{
+ "clip_id": "c4oagWg6CWI_000128",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c4oagWg6CWI_000128.events.json",
+  "video": "c4oagWg6CWI_000128.video_tags.json",
+  "caption": "c4oagWg6CWI_000128.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pouring liquid",
+   "audioset_labels": [
+    "Drip",
+    "Liquid"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person pouring water into a bowl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pouring water",
+   "reason": "Drip and Liquid events at 7.35-8.65 s are merged as one pouring sound; the caption describes liquid being poured and the video shows a person pouring water. Taggers are weak (confidence 0.12-0.2), but the visible source and caption support it."
+  },
+  {
+   "name": "clanging",
+   "audioset_labels": [
+    "Chink, clink"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clanging metal",
+   "reason": "The caption describes a loud clanging at the start, matching a Chink, clink event at 0-0.3 s, but both taggers are weak (0.12 and 0.18) and no visible clanging source is shown, so the evidence conflicts."
+  },
+  {
+   "name": "beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping",
+   "reason": "The caption mentions a series of beeps, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud",
+   "reason": "The caption mentions a thud, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Speech and music are absent from both the taggers and the caption. The only well-supported sound is pouring water, which is visible and kept. The clanging is weak but caption-supported, so it is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2490,
+  "output_tokens": 1313
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzuMgqqhUD2ShjJ6E"
+}

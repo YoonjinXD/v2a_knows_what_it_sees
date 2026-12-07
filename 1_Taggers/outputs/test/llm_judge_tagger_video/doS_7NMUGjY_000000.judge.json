@@ -1,0 +1,65 @@
+{
+ "clip_id": "doS_7NMUGjY_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "doS_7NMUGjY_000000.events.json",
+  "video": "doS_7NMUGjY_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "A cartoon pig character on a white background, which the video says is speaking on screen.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events at low confidence (0.26 and 0.29, PANNs only 0.11 to 0.13). The pig is described as speaking, but the cartoon's mouth movement is not confirmed, so the evidence is too thin to decide. Kept, since removing an on-screen sound is worse."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single 0.3-second Animal event at confidence 0.32, with PANNs at only 0.11. No animal is visible, and the weak, brief evidence does not support a real sound."
+  }
+ ],
+ "notes": "All three tagger events are low-confidence. The two Speech events are merged into one sound. The pig character is the only visible source and is a cartoon, so nothing in the frames is clearly producing sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2059,
+  "output_tokens": 1043
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGyTFXN43UxZPcLn"
+}

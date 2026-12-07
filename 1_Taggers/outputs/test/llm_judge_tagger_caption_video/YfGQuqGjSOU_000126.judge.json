@@ -1,0 +1,190 @@
+{
+ "clip_id": "YfGQuqGjSOU_000126",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YfGQuqGjSOU_000126.events.json",
+  "video": "YfGQuqGjSOU_000126.video_tags.json",
+  "caption": "YfGQuqGjSOU_000126.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chirping or squeaking of parakeet",
+   "audioset_labels": [
+    "Squeak",
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "blue and white parakeet in a cage, looking out of the window",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes high-pitched repetitive bird sounds and a parakeet is visible in the cage. The squeak events are heard mainly by BEATs (panns 0.0), but the bird-like character matches the visible source."
+  },
+  {
+   "name": "speech (early, 0.3-1.45 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Low confidence (0.34), PANNs only 0.06 against BEATs 0.63, and the caption reports no speech, so the taggers disagree."
+  },
+  {
+   "name": "music (1.4-2.3 s)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.4,
+     "end": 2.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Heard only by BEATs (0.54) with PANNs at 0.0, and the caption reports no music; too weak to believe."
+  },
+  {
+   "name": "music (3.3-3.6 s)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.3,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief event heard only by BEATs (0.55) with PANNs at 0.0, and the caption reports no music."
+  },
+  {
+   "name": "speech (3.65-3.85 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Very brief event with PANNs 0.02 and confidence 0.27, and the caption reports no speech."
+  },
+  {
+   "name": "speech (4.1-5.1 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.1,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Confidence 0.35 with PANNs only 0.16 against BEATs 0.54, and the caption reports no speech."
+  },
+  {
+   "name": "speech (7.6-9.6 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.6,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two-second event with moderate confidence (0.39; PANNs 0.33, BEATs 0.46), but the caption reports no speech and the only visible source is a parakeet, so the evidence conflicts."
+  },
+  {
+   "name": "speech (9.8-10.02 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event with PANNs 0.08 and confidence 0.35, and the caption reports no speech."
+  },
+  {
+   "name": "animal or pet sound (6.1-6.4 s)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Very low confidence (0.06 and 0.07) from both labels, with a 0.3 s duration; the caption describes only bird sounds, which the parakeet already covers."
+  }
+ ],
+ "notes": "The caption reports no speech or music, and the video has no people or instruments. The only plausible real sound is the parakeet's chirping. Most speech and music events are weak, single-model detections and are marked false_detection. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3051,
+  "output_tokens": 2619
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXyiBpQ4rMm196Qv"
+}

@@ -1,0 +1,104 @@
+{
+ "clip_id": "m1n5_ga1zp0_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m1n5_ga1zp0_000080.events.json",
+  "video": "m1n5_ga1zp0_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Fill (with liquid)",
+    "Water tap, faucet",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "washing machine drum; no water source or tap is shown in the frames",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Several overlapping water and tap events cover most of the clip, but the confidences are low (0.06 to 0.23). The video shows a washing machine drum, which could plausibly take in water, but no water inflow is visible, so the source cannot be confirmed."
+  },
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toilet flush",
+   "reason": "A single brief event at confidence 0.08, with PANNs at 0.16 and BEATs at 0.01, so the taggers disagree. No toilet is shown."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.1,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "A 0.2-second event heard only by BEATs (0.53) while PANNs gives 0.0. It is too brief and single-model to trust."
+  },
+  {
+   "name": "sink filling or washing",
+   "audioset_labels": [
+    "Sink (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    },
+    {
+     "start": 9.75,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sink water",
+   "reason": "Two weak sink events (confidence 0.11 and 0.3). The taggers disagree (BEATs 0.52 vs PANNs 0.07 on the late event), and no sink is visible. The evidence is too thin to decide."
+  }
+ ],
+ "notes": "The washing machine's whirring and beeping, which the video describes, have no matching audio events, so they are not listed. All water-related events are low confidence, so the verdict on the water sound is uncertain and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2650,
+  "output_tokens": 1628
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1geFM1bSzuxPcXS57"
+}

@@ -1,0 +1,114 @@
+{
+ "clip_id": "U7vFb50UjgY_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U7vFb50UjgY_000040.events.json",
+  "video": "U7vFb50UjgY_000040.video_tags.json",
+  "caption": "U7vFb50UjgY_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "adult speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at 0.0-4.15s and 6.1-9.98s (conf about 0.56-0.58), and the caption reports a woman speaking. The video shows visitors at the enclosure, but the VLM found no one speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking",
+    "Children playing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption reports a child speaking at the start, but the taggers are weak (confidence 0.18-0.22) and no child is visible on screen."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Bow-wow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bow-wow events are very weak (confidence 0.08-0.12, BEATs mostly near zero) and the caption does not mention a dog. The visible animal is a lion, not a dog."
+  },
+  {
+   "name": "door slamming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slamming",
+   "reason": "The caption mentions a door slamming but no audio event supports it, and it has no timing."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "The caption mentions a woman laughing but no audio event supports it, and it has no timing."
+  }
+ ],
+ "notes": "The video shows a lion roaring, but no lion-roar audio event was tagged, so it is not listed. The speech verdict depends on whether the visible visitors are the speakers, which the VLM did not confirm.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2858,
+  "output_tokens": 2328
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNJXKFAoHKsf7JiT"
+}

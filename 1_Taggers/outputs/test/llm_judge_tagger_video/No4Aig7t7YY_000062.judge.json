@@ -1,0 +1,81 @@
+{
+ "clip_id": "No4Aig7t7YY_000062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "No4Aig7t7YY_000062.events.json",
+  "video": "No4Aig7t7YY_000062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Repeated bird-call events across three segments, but all confidences are low (about 0.08 to 0.22) and no birds are visible; the frames show only a tree against the sky, so the birds could be in the tree or off screen. Not removed because the evidence is thin and conflicting."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Environmental noise",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Generic labels with very low confidence (about 0.07 to 0.16) that only partly overlap the bird events; the taggers give no clear sound, so the detection is weak."
+  }
+ ],
+ "notes": "Only weak tagger evidence for bird sounds, and no visible birds. The bird song is marked uncertain and kept, since removing an on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2861,
+  "output_tokens": 1248
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gy6f1zYv9r9m5KFn"
+}

@@ -1,0 +1,120 @@
+{
+ "clip_id": "aOOqSWgmRJM_000033",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aOOqSWgmRJM_000033.events.json",
+  "video": "aOOqSWgmRJM_000033.video_tags.json",
+  "caption": "aOOqSWgmRJM_000033.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger covers the whole clip with moderate confidence (0.42; BEATs 0.67, PANNs 0.17), and the caption reports music and a background score. But the violin is visibly played on screen, so the music may come from the visible performer, which conflicts with the background-score label."
+  },
+  {
+   "name": "violin playing",
+   "audioset_labels": [
+    "Musical instrument",
+    "Plucked string instrument",
+    "Bowed string instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    },
+    {
+     "start": 7.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a young girl playing the violin",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Several overlapping violin and bowed-string events are heard in the same stretches, and the caption names the violin. The video shows a girl playing a violin throughout, so the source is visible."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "A single brief event at 0.08 confidence, with PANNs at 0.16 and BEATs at 0.0. The caption does not mention a siren, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "wind instrument",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "A very brief event at 0.11 confidence from both taggers, and the caption and video do not mention a wind instrument. The evidence is too thin to believe it is there."
+  },
+  {
+   "name": "mechanical sounds at start",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption says the clip starts with the sound of mechanisms, but no audio event supports it and it has no timing. It is not removed."
+  }
+ ],
+ "notes": "The violin is visible and played throughout, so the violin sounds are kept. The background-music label is left uncertain because the caption calls it a background score while a visible violinist is playing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3026,
+  "output_tokens": 1629
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8R96oD2zUeRhh24"
+}

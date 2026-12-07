@@ -1,0 +1,107 @@
+{
+ "clip_id": "jJBgSsVyQns_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jJBgSsVyQns_000010.events.json",
+  "video": "jJBgSsVyQns_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Animal",
+    "Domestic animals, pets",
+    "Howl",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "black dog lying on a carpeted floor, described as barking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Strong, consistent dog and howl events from both taggers over 2.2-6.35 s, and the video shows a dog that is described as barking throughout the clip."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Wind instrument, woodwind instrument",
+    "Bagpipes"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 3.65,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.55
+    },
+    {
+     "start": 7.0,
+     "end": 8.4
+    },
+    {
+     "start": 9.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music, bagpipes and woodwind events recur across the clip, mostly from BEATs with weak PANNs scores, and no instrument or person is visible on screen, so the music is likely added in editing."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "A single brief event at 0.11 confidence, with both PANNs and BEATs scoring it weakly, so the detection is unreliable."
+  }
+ ],
+ "notes": "The dog is visible and its barking is well supported. The music tagger events are split across several short windows and the two taggers disagree on strength, but no source is visible, so the music is treated as off-screen. The siren is too weak to keep.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3206,
+  "output_tokens": 1305
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGjFqvWJFSncN9Zs"
+}

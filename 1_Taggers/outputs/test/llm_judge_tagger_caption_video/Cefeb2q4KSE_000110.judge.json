@@ -1,0 +1,103 @@
+{
+ "clip_id": "Cefeb2q4KSE_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cefeb2q4KSE_000110.events.json",
+  "video": "Cefeb2q4KSE_000110.video_tags.json",
+  "caption": "Cefeb2q4KSE_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman and man)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0.63 confidence by both taggers over 0-5.1s and the caption describes a woman then a man speaking, but people count is 0 and no one speaks on screen; the video shows only a gong being struck."
+  },
+  {
+   "name": "beep / chirp and sine tones",
+   "audioset_labels": [
+    "Chirp tone",
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beep tone",
+   "reason": "Chirp tone and sine wave events have low confidences (0.11-0.21) with weak agreement between the taggers, and the caption's beep is not visible on screen; too weak to trust."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    },
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports music throughout and describes it as a background score with synthesizers, bass, drums and guitar; no such instruments are visible, only a gong, and the tagger's Music event is brief and weak (0.31) at 7.15-7.45s."
+  },
+  {
+   "name": "gong strike",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "gong being struck by a mallet",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gong",
+   "reason": "The video shows a gong being struck and the VLM lists a resonant metallic ring, but no audio event or caption mention supports it, so it is left as uncertain and not removed."
+  }
+ ],
+ "notes": "The caption's music description names instruments (synthesizers, bass, drums, guitar) that are not visible, so the background score is judged off-screen. The gong is visible but no audio tagger detected a gong sound, so its presence in the audio is unconfirmed.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2711,
+  "output_tokens": 773
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyyYRjfwUqytS3RZq"
+}

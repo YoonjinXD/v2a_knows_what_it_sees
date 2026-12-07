@@ -1,0 +1,48 @@
+{
+ "clip_id": "-l-E3kyNcag_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-l-E3kyNcag_000150.events.json",
+  "video": "-l-E3kyNcag_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "French horn",
+    "Musical instrument",
+    "Trombone",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "musicians playing brass instruments (trombone and tuba visible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument music",
+   "reason": "The brass label family spans the whole clip and the video shows five musicians playing trombone and tuba, so the source is visible. The short French horn, trombone and trumpet events are hierarchy duplicates or weak repeats of the same sound and are merged into this entry. The overlay does not change the verdict because the instruments are on screen."
+  }
+ ],
+ "notes": "Only one distinct sound was found. The brass family is merged into one on-screen sound. The sparse low-confidence events are absorbed into it and are not listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2758,
+  "output_tokens": 578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gixiqhdfzav52Wmn"
+}

@@ -1,0 +1,74 @@
+{
+ "clip_id": "pH-qdjZgqis_000113",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pH-qdjZgqis_000113.events.json",
+  "video": "pH-qdjZgqis_000113.video_tags.json",
+  "caption": "pH-qdjZgqis_000113.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "white vehicle parked nearby",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (0.15) and Car (0.06) are both low-confidence, brief events, and the caption does not mention a vehicle. A white vehicle is visible, so a real on-screen source is plausible, but the evidence is too thin to confirm."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 6.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech has confidence 0.26 but PANNs scores it at only 0.02 while BEATs scores it at 0.51, so the taggers disagree. The caption answers no to speech and no person is on screen."
+  },
+  {
+   "name": "caption-only hum and repetitive high-pitched sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "The caption describes a low continuous hum, a high-pitched repetitive sound and a loud sudden noise, but no tagger event supports them and they have no timing. They may not be present, so they are kept."
+  }
+ ],
+ "notes": "The clip is mostly quiet. The only tagger events are weak and brief, and nothing is removed because none of the sounds is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2492,
+  "output_tokens": 1241
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4WCwrJu42PedXxG"
+}

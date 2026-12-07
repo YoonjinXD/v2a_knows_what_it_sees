@@ -1,0 +1,97 @@
+{
+ "clip_id": "yUo3x9A--fI_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yUo3x9A--fI_000039.events.json",
+  "video": "yUo3x9A--fI_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Two overlapping Snoring events (0.3-1.6 s and 2.25-3.5 s) are merged. Evidence conflicts: PANNs is moderate on the second event (0.54) but BEATs is weak (0.11), and the first event is weak in both models (confidence 0.14). The static cartoon image shows no snoring source, so it would be off-screen if real, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event where BEATs is moderate (0.6) but PANNs is weak (0.1), giving a mean confidence of 0.35. No vehicle is visible on a black background with a tissue box character."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A very brief event with low confidence in both taggers (PANNs 0.11, BEATs 0.07, mean 0.09). No animal is visible."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "A very brief event with low confidence in both taggers (PANNs 0.13, BEATs 0.03, mean 0.08). The static image shows no person or source that could sneeze."
+  }
+ ],
+ "notes": "The clip is a static image of a cartoon tissue box with no visible sound sources and no speech. Most events are weak and inconsistent between the two taggers, so none are removed. The snoring events are the only ones with any substantive evidence, and they are left as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2142,
+  "output_tokens": 1503
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gu88shCDYm7gfwLq"
+}

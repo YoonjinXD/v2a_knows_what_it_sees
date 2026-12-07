@@ -1,0 +1,45 @@
+{
+ "clip_id": "0Wxl_LzqguI_000288",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0Wxl_LzqguI_000288.events.json",
+  "video": "0Wxl_LzqguI_000288.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a woman and a man talking indoors, with speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The Speech event spans the whole clip at 0.7 confidence with both taggers agreeing. The male speech and narration events are hierarchy duplicates or weak overlaps of the same speech. The video shows two people speaking on screen, so the speech is on-screen."
+  }
+ ],
+ "notes": "Only one distinct sound. The low-confidence male speech and narration events were merged into the speech event. The visible running water was not detected by the taggers, so it is not listed. The edited overlay does not change the verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2256,
+  "output_tokens": 580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hve7CoTH3Qx3fmsQ"
+}

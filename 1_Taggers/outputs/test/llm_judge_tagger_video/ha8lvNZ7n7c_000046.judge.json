@@ -1,0 +1,147 @@
+{
+ "clip_id": "ha8lvNZ7n7c_000046",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ha8lvNZ7n7c_000046.events.json",
+  "video": "ha8lvNZ7n7c_000046.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The video shows a person playing a clarinet throughout the clip, and the woodwind tags overlap that playing. The first span has strong confidence (0.4) and the later spans are weaker, but the visible source matches."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.7,
+     "end": 1.4
+    },
+    {
+     "start": 1.65,
+     "end": 2.1
+    },
+    {
+     "start": 2.9,
+     "end": 3.55
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.5,
+     "end": 7.9
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "clarinet being played by the visible person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet music",
+   "reason": "The only visible musical source is the clarinet player, so the music is plausibly the clarinet performance. The tags are low confidence (about 0.23 to 0.33) and no background score is evident, so this is not removed."
+  },
+  {
+   "name": "shofar",
+   "audioset_labels": [
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    },
+    {
+     "start": 2.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "PANNs gives it almost no support (0.01 and 0.07) while BEATs gives 0.53 to 0.73, so the taggers disagree. No shofar is visible, and the sound is more likely the clarinet being mislabelled."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.95,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "One brief event with PANNs at 0.01 and BEATs at 0.59, and no trumpet is visible. The audio evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "PANNs gives it 0.01 while BEATs gives 0.65, and no harmonica is visible. The single brief event is inconsistent across taggers."
+  }
+ ],
+ "notes": "The clip has an edited overlay, but the only visible sound source is the clarinet, so no sound is clearly off-screen. Most tagger events are low confidence and overlap the clarinet, so the on-screen verdicts are the main outcome. Musical instrument event 5.45-5.75 (confidence 0.06) was not listed separately because it duplicates the clarinet sound and is too weak to stand alone.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2766,
+  "output_tokens": 2247
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idZUNkZn2UXniDFA"
+}

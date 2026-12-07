@@ -1,0 +1,110 @@
+{
+ "clip_id": "TOEwQXeyNe8_000227",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TOEwQXeyNe8_000227.events.json",
+  "video": "TOEwQXeyNe8_000227.video_tags.json",
+  "caption": "TOEwQXeyNe8_000227.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "outdoor muddy field with cows, the wind is ambient to the shown environment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Three overlapping low-confidence wind and outdoor events (0.07 to 0.09) are supported by the caption describing wind blowing at the start. The scene is an outdoor field, so the wind is ambient sound of the shown environment."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single weak event at 0.12 confidence, with both taggers equally low. The caption does not mention a vehicle and none is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events at 0.20 to 0.21 confidence, with PANNs weak at 0.14 to 0.17. The caption reports no speech and no people are on screen."
+  },
+  {
+   "name": "dog or animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "three cows in a muddy field (possible source); no dog is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog panting",
+   "reason": "The caption describes dog panting and running and the taggers agree on animal and dog sounds, with the strongest event at 0.39. However, the only visible animals are cows, so the source is conflicting and cannot be decided."
+  }
+ ],
+ "notes": "Wind is the only sound with support from both the caption and the video. The vehicle and speech events are weak and unsupported, so they are marked as false detections. The animal sound conflicts between a dog in the caption and visible cows, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2905,
+  "output_tokens": 1959
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxhPvkwMWsgMLk7hh"
+}

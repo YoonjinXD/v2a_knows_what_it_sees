@@ -1,0 +1,83 @@
+{
+ "clip_id": "CfnFpH_Xe4Y_000013",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CfnFpH_Xe4Y_000013.events.json",
+  "video": "CfnFpH_Xe4Y_000013.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ice cream truck chime",
+   "audioset_labels": [
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "white van driving through the neighborhood, possibly an ice cream van",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "The tagger labels the whole clip as an ice cream truck at confidence 0.55, and a white van is visible. The description does not confirm it is an ice cream van or that it is playing a jingle, so the evidence is too thin to decide."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is heard across the whole clip at confidence 0.5, but no instrument or performer is visible. It could be a score added in editing (off-screen) or a jingle from the visible van (on-screen), so it is left uncertain."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "white van driving along the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two Vehicle events are heard at low confidence (0.21 and 0.28), but a van is visibly driving for the whole clip, which supports a real vehicle sound from an on-screen source."
+  }
+ ],
+ "notes": "Only the tagger events were used. Both Vehicle events are weak, but they match the visible van. The ice cream truck and music labels are ambiguous because the van may be playing a jingle, so neither is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2152,
+  "output_tokens": 1550
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwtEAoAqcphLbKEr"
+}

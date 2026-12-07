@@ -1,0 +1,78 @@
+{
+ "clip_id": "dBxAjOGP6os_000069",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dBxAjOGP6os_000069.events.json",
+  "video": "dBxAjOGP6os_000069.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Coo",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bird standing on a wooden cage, held by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "A bird is visible on screen, and the bird-call events overlap it in time. Confidences are low (0.1 to 0.3), but the source is shown, so the sound is kept."
+  },
+  {
+   "name": "bird wing flapping",
+   "audioset_labels": [
+    "Bird flight, flapping wings"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "bird on screen, but it appears to be perched rather than flying",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird flapping wings",
+   "reason": "Two weak events (confidence 0.15 and 0.18) suggest wing flapping. The bird is visible but appears stationary, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "Bird sounds are mostly low-confidence tagger events. The only visible sound source is the bird, so the bird-call events are treated as on-screen. No speech or music is detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2648,
+  "output_tokens": 1097
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1injLk3LcUPaZ9LBo"
+}

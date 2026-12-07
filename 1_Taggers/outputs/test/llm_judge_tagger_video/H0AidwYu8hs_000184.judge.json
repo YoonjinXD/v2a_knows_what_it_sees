@@ -1,0 +1,87 @@
+{
+ "clip_id": "H0AidwYu8hs_000184",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H0AidwYu8hs_000184.events.json",
+  "video": "H0AidwYu8hs_000184.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gargling",
+   "reason": "Both taggers hear gargling with high confidence (0.84 and 0.79), but no one on screen is shown gargling; the two visible people are described as speaking, and the overlay edit could mean an added sound effect. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 7.9,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "two people sitting in front of the camera, described as speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports two people on screen who are speaking. BEATs hears speech at 0.67 to 0.69 across both events, though PANNs is very weak (0.02 and 0.11), so the detection is not certain, but a visible speaker explains it."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "One brief event of 0.25 seconds with low confidence (0.28), and PANNs scores it at only 0.06, so it is too weak to believe."
+  }
+ ],
+ "notes": "Speech and gargling overlap in time, and the gargling events are heard strongly by both taggers. Nothing is removed because the only off-screen candidate, the gargling, has no clear visible source, and removing a real on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2202,
+  "output_tokens": 1446
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfWjah83CKbPTao"
+}

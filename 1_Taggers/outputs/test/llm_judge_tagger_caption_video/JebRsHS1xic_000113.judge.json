@@ -1,0 +1,111 @@
+{
+ "clip_id": "JebRsHS1xic_000113",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JebRsHS1xic_000113.events.json",
+  "video": "JebRsHS1xic_000113.video_tags.json",
+  "caption": "JebRsHS1xic_000113.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip (confidence 0.53, both taggers agree) and the caption describes instrumental jazz fusion. No musical instrument or performer is visible; the video is a static image with an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "saxophone solo",
+   "audioset_labels": [
+    "Saxophone",
+    "Brass instrument",
+    "Wind instrument, woodwind instrument",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.3
+    },
+    {
+     "start": 4.7,
+     "end": 5.15
+    },
+    {
+     "start": 5.7,
+     "end": 6.1
+    },
+    {
+     "start": 8.15,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "saxophone",
+   "reason": "Saxophone and brass events recur (strongest at 8.2-9.6 s, confidence 0.47) and the caption mentions a saxophone solo. The only visible source is a person standing in a snowy forest, with no saxophone or brass instrument shown, so the sound is off-screen."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Brief, very low-confidence events (0.09 and 0.06), with the BEATs score near 0.01 for both labels. The caption does not mention guitar and no instrument is visible."
+  },
+  {
+   "name": "loud bang, crash and thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bang crash thud",
+   "reason": "The caption describes a loud bang, a crash and a thud, but no audio event supports them and they have no timing. They may not be present, so they are kept."
+  }
+ ],
+ "notes": "Visible sound sources (footsteps and rustling leaves) come from the video description only and are not audio events, so they are not listed. The music and saxophone sounds are judged off-screen because the video is a static image with no instrument or performer shown.",
+ "remove": [
+  "background music",
+  "saxophone"
+ ],
+ "usage": {
+  "input_tokens": 3505,
+  "output_tokens": 1771
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4TFxf8BW16RJfTd"
+}

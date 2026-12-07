@@ -1,0 +1,48 @@
+{
+ "clip_id": "YWf3I4jKusI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YWf3I4jKusI_000030.events.json",
+  "video": "YWf3I4jKusI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Techno",
+    "Dubstep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with confidence 0.75 from both taggers. The electronic subgenre labels (Techno, Dubstep, Electronic music) are hierarchy duplicates of the same music. The video shows one person running on a sports court with no instrument or speaker visible, and the overlay flag suggests the music was added in editing."
+  }
+ ],
+ "notes": "Only one distinct sound. Footsteps and breathing are plausible from the running person but no tagger detected them, so they are not listed. The subgenre labels are low-confidence individually (0.14 to 0.27), but the merged Music event is strong enough to keep.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2186,
+  "output_tokens": 479
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFjWWubAgLqMZDiM"
+}

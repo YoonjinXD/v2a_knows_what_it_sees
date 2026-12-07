@@ -1,0 +1,53 @@
+{
+ "clip_id": "mFD6P7We2ww_000081",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mFD6P7We2ww_000081.events.json",
+  "video": "mFD6P7We2ww_000081.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two LG telephones in frame, but no ringing or call is shown and the hand is only manipulating wires",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Three bursts of ringing are tagged, but every event is low confidence (0.16 to 0.35) and the taggers disagree on the exact labels. Two telephones are visible, so a real ring from them would be on screen, yet the video shows no ringing action, so the evidence is too thin to decide and the sound is kept."
+  }
+ ],
+ "notes": "The tagger events all describe one repeated ringing sound merged into three spans. The video's visible sources (the hand and wires) could plausibly produce clicking or snapping, but no such sound was tagged, so nothing else is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2700,
+  "output_tokens": 1017
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkhUX2j18d8cK6Et"
+}

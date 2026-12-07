@@ -1,0 +1,47 @@
+{
+ "clip_id": "CSn5FP1c1AQ_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSn5FP1c1AQ_000055.events.json",
+  "video": "CSn5FP1c1AQ_000055.video_tags.json",
+  "caption": "CSn5FP1c1AQ_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine and vehicle sounds",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "car engine",
+   "reason": "Both taggers hear a vehicle and car over 2.55-10.02 s at low confidence (0.33 and 0.21), and the caption describes a car driving, a door opening and closing, and an engine starting. The video shows a tornado over a rural road with no vehicle visible, so the car sound is off-screen."
+  }
+ ],
+ "notes": "The caption's car-door and engine-start descriptions have no separate audio events, so they are folded into the single car sound. The tornado's whirling or roaring wind has no audio event and is not listed. Tagger confidence is low, so the removal rests on the caption agreeing with both taggers and no vehicle being visible.",
+ "remove": [
+  "car engine"
+ ],
+ "usage": {
+  "input_tokens": 2430,
+  "output_tokens": 855
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzz4jq9oTNSRqfuzP"
+}

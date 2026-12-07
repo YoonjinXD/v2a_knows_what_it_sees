@@ -1,0 +1,81 @@
+{
+ "clip_id": "XUlxqSC9j9s_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XUlxqSC9j9s_000007.events.json",
+  "video": "XUlxqSC9j9s_000007.video_tags.json",
+  "caption": "XUlxqSC9j9s_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chime / wind chime tones",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "Tibetan Harmonizing Bell swaying on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bell chime",
+   "reason": "Chime and Wind chime are both detected across the full clip with strong BEATs confidence (0.93 and 0.97) and the caption describes a bell sound. The video shows a harmonizing bell swaying, so the source is visible."
+  },
+  {
+   "name": "glockenspiel / mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glockenspiel",
+   "reason": "Three brief events around 1.3 to 2.25 s have very low confidence (0.06 to 0.07) and BEATs scores near zero. The caption mentions a glockenspiel, but the audio evidence is too weak to believe these sounds are present."
+  },
+  {
+   "name": "instrumental music (xylophone/glockenspiel-like)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "possibly the visible Tibetan Harmonizing Bell",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "The caption reports music present with a melodic xylophone and glockenspiel, but background_score is false and no tagger detects music. The only visible instrument is the bell, which may produce these tones, so the source cannot be decided."
+  }
+ ],
+ "notes": "The video has an edited overlay flag, but no tagger evidence for added music. The caption's music claim is not backed by the taggers. Nothing is removed, since the only strong sound is visibly produced by the bell.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2688,
+  "output_tokens": 1640
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxS2RCphkx3MgfoBm"
+}

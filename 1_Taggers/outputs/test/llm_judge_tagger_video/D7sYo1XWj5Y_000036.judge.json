@@ -1,0 +1,94 @@
+{
+ "clip_id": "D7sYo1XWj5Y_000036",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D7sYo1XWj5Y_000036.events.json",
+  "video": "D7sYo1XWj5Y_000036.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip at moderate confidence from both taggers (0.61), but the video reports no one speaking or singing on screen and the clip has an edited overlay, which suggests narration or voice-over. The people visible are playing volleyball in the background."
+  },
+  {
+   "name": "bouncing ball",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 3.15
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "The label is basketball bounce, but the scene is a volleyball court. The first event is heard only by BEATs (PANNs 0.05), and the second is weak (PANNs 0.27), so the evidence is inconsistent."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 5.65,
+     "end": 8.95
+    },
+    {
+     "start": 9.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in three segments with moderate BEATs confidence (0.45 to 0.6) but weak PANNs confidence (0.02 to 0.33). No instrument or performer is visible, and the clip has an edited overlay, so the music was likely added in editing."
+  }
+ ],
+ "notes": "Speech is the dominant sound and is likely narration. The final music segment (9.65-10.02, PANNs 0.02) is weak and could be a false detection, but it is merged with the other music segments and removed with them.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2283,
+  "output_tokens": 1503
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsAbCNiVncisWAtR"
+}

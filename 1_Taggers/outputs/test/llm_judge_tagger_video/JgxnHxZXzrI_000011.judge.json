@@ -1,0 +1,84 @@
+{
+ "clip_id": "JgxnHxZXzrI_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JgxnHxZXzrI_000011.events.json",
+  "video": "JgxnHxZXzrI_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "knock or door sound",
+   "audioset_labels": [
+    "Knock",
+    "Door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "knocking sound",
+   "reason": "Knock events are low confidence (0.08 and 0.11) and the 5.1-5.75 s event is heard mainly by PANNs (0.13 vs BEATs 0.02). The Door tag overlaps the second knock at low confidence (0.07). No door or knocking source is visible on the desert scene."
+  },
+  {
+   "name": "arrow sound",
+   "audioset_labels": [
+    "Arrow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "arrow whoosh",
+   "reason": "A single brief event at very low confidence (0.07, PANNs 0.12, BEATs 0.01) with no matching visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.05,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The taggers strongly disagree (BEATs 0.53, PANNs 0.01) on a brief event, and the video shows no people speaking or singing."
+  }
+ ],
+ "notes": "All audio events are weak (confidence 0.27 or below). The visible explosion of a cylindrical object is not an audio event in the tagger output, so nothing is removed. Verdicts rely on low and inconsistent tagger scores rather than on confirmed sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2192,
+  "output_tokens": 1380
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPPiGw1Vhx3aVWNQ"
+}

@@ -1,0 +1,87 @@
+{
+ "clip_id": "yOq3d33TSic_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yOq3d33TSic_000240.events.json",
+  "video": "yOq3d33TSic_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (0.65 s at conf 0.32 and 1.6 s at conf 0.39) are moderately weak, and the video shows no person speaking (count 0), though firefighters working nearby could plausibly shout. The conflict is not resolved, so the sound is kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A Vehicle event spans the whole clip at conf 0.39 (PANNs 0.24, BEATs 0.54). The scene shows firefighters, a ladder and a burning building but no vehicle is clearly visible, so the source could be off-screen fire trucks or sirens, or ambient noise not tied to a visible vehicle."
+  },
+  {
+   "name": "traffic noise",
+   "audioset_labels": [
+    "Traffic noise, roadway noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "traffic noise",
+   "reason": "Two brief Traffic noise events have very low confidence (0.07 to 0.11) and both taggers score them weakly, and no roadway is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech and vehicle are the only sounds with moderate tagger support, and neither has a clearly visible source, so both are marked uncertain and kept. Nothing is removed because the evidence does not establish off-screen sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2229,
+  "output_tokens": 1207
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hY5BmRB695RWw4sb"
+}

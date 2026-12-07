@@ -1,0 +1,77 @@
+{
+ "clip_id": "No4Aig7t7YY_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "No4Aig7t7YY_000018.events.json",
+  "video": "No4Aig7t7YY_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on a branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A bird is visible on a branch for the whole clip, and the bird-call events line up with the bird's presence. Confidences are low (about 0.1), but the visible source supports the sound, so it is kept."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Environmental noise",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "outdoor natural setting (bare trees, blue sky)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind ambience",
+   "reason": "Both taggers give these scene labels very low confidence (about 0.08 to 0.12). The outdoor setting is visible, but no specific ambient source such as wind is shown, so the verdict is uncertain and the sound is not removed."
+  }
+ ],
+ "notes": "All tagger confidences are low (0.07 to 0.13). Bird-call events are merged into one bird sound and matched to the visible bird. Scene and environmental labels are grouped as weak outdoor ambience. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3074,
+  "output_tokens": 1156
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwjXXzMe3hRy9iF"
+}

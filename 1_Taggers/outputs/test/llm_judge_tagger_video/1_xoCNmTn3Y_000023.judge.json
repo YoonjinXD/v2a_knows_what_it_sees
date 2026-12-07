@@ -1,0 +1,114 @@
+{
+ "clip_id": "1_xoCNmTn3Y_000023",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1_xoCNmTn3Y_000023.events.json",
+  "video": "1_xoCNmTn3Y_000023.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "coyote howling",
+   "audioset_labels": [
+    "Howl",
+    "Dog",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip",
+    "Bark",
+    "Howl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "coyote howling in grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "coyote howling",
+   "reason": "The video shows a coyote howling, which matches the canine howl events. The taggers disagree on the exact label, but the visible source accounts for the sound, so it is kept."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Low confidence (0.20) with weak PANNs score (0.14), and no siren or vehicle is visible in the scene."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Cat",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Very low confidence (0.06 to 0.10) and weak beats scores; no cat is visible, and the brief events are probably a misread of the coyote's calls."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "coyote in field, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Both taggers are weak (0.12 to 0.15) on a short event; a coyote is visible, but it is not clearly vocalizing at this time."
+  }
+ ],
+ "notes": "The clip is a nature shot of a coyote howling. The dog and canine labels were merged with the howl events as one canine vocal sound. The siren and cat events are weak detections with no visible source, and none of the sounds are marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2878,
+  "output_tokens": 1742
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCz5xMjvVeieFPTW"
+}

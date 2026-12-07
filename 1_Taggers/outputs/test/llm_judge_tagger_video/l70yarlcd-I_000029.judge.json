@@ -1,0 +1,81 @@
+{
+ "clip_id": "l70yarlcd-I_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l70yarlcd-I_000029.events.json",
+  "video": "l70yarlcd-I_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    }
+   ],
+   "visible_source": "a red fire truck parked outside the fire station, which could be the siren's source but is not shown sounding",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Both taggers hear a siren at the start, but PANNs confidence is modest (0.5 for Siren, 0.23 for Civil defense siren). The parked fire truck is a plausible source, but nothing shows it sounding, so the evidence is too thin to call it on or off screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "two people standing nearby, with speaking on screen confirmed by the video description",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at good confidence (0.68, both taggers above 0.6), and the video shows two people standing nearby who are speaking on screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "a red fire truck parked outside the fire station",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is detected at 0.57 confidence (BEATs 0.77) and the Truck label overlaps it within the same span. A visible fire truck is the likely source, though it is parked and PANNs scores the Truck label very low (0.09)."
+  }
+ ],
+ "notes": "Siren and vehicle are both tied to the visible fire truck, but the truck is parked and the siren is not shown sounding, so the siren is left as uncertain. Nothing is removed; only the speech and vehicle sounds are judged on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2194,
+  "output_tokens": 1509
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJSB6AraKkN3k19M"
+}

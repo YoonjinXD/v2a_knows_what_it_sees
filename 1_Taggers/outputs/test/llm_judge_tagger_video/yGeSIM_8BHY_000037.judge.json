@@ -1,0 +1,46 @@
+{
+ "clip_id": "yGeSIM_8BHY_000037",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGeSIM_8BHY_000037.events.json",
+  "video": "yGeSIM_8BHY_000037.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine noise",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Idling",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "modified Volkswagen Beetle with a jet engine attached to its rear, shown spinning",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "Vehicle and engine labels span the whole clip, and the video shows a visible engine source that is spinning. Tagger confidences are low (0.08 to 0.29), but the visible source supports the sound, so it is kept."
+  }
+ ],
+ "notes": "Five tagger events collapse into one engine/vehicle sound because they are hierarchy duplicates or overlapping splits. Confidence is low overall, but the visible jet engine makes on-screen the most plausible verdict. The video reports possible whirring or humming from the jet engine, which is consistent with the tagged sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2230,
+  "output_tokens": 581
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnBmCXr5TVmcjbjV"
+}

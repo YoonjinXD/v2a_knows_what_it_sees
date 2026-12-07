@@ -1,0 +1,48 @@
+{
+ "clip_id": "CQNxQ_dD040_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CQNxQ_dD040_000005.events.json",
+  "video": "CQNxQ_dD040_000005.video_tags.json",
+  "caption": "CQNxQ_dD040_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "knocking or tapping",
+   "audioset_labels": [
+    "Knock"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.4,
+     "end": 1.65
+    },
+    {
+     "start": 9.15,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knocking sound",
+   "reason": "Two brief Knock events are weak: PANNs gives 0.04 and 0.00, BEATs gives about 0.6. The caption describes a series of taps, which supports a tapping sound, but the taggers find only two short events. No knocking source is visible; the only visible source is a horse running, so the evidence conflicts and is too thin to decide."
+  }
+ ],
+ "notes": "The caption's tap series is untimed and the taggers capture only two short events, so the tapping is kept as uncertain and not removed. The horse's galloping hooves are listed as a possible sound in the video output but have no audio event or caption support, so no hoof sound is included.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2411,
+  "output_tokens": 1056
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2pSuVUaXLzjBbS2W"
+}

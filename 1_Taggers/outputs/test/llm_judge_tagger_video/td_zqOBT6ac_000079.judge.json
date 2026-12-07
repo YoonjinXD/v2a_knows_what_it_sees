@@ -1,0 +1,74 @@
+{
+ "clip_id": "td_zqOBT6ac_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "td_zqOBT6ac_000079.events.json",
+  "video": "td_zqOBT6ac_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 2.95,
+     "end": 4.4
+    },
+    {
+     "start": 5.4,
+     "end": 5.9
+    }
+   ],
+   "visible_source": "zebras walking in the grassy field",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sounds",
+   "reason": "Zebras are visible, so an on-screen source is plausible, but the animal events are low-confidence (0.23-0.35) and PANNs barely hears them except the first event, while BEATs carries most of the score. The zebras are only walking, so the vocalization source is unconfirmed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both speech events are weak (average confidence 0.13-0.15, BEATs 0.11-0.15) and no people are on screen to speak. The evidence is too thin to believe speech is present."
+  }
+ ],
+ "notes": "The video is a static image, so a sound whose source is not depicted would be off-screen. Here the zebras are depicted, but the animal tagger evidence is weak and inconsistent, so the animal sound is left as uncertain and not removed. Speech is treated as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2250,
+  "output_tokens": 1373
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i45g3CbYvGHA3nG9"
+}

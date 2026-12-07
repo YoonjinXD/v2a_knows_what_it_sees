@@ -1,0 +1,81 @@
+{
+ "clip_id": "9S69B4UvI-M_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9S69B4UvI-M_000000.events.json",
+  "video": "9S69B4UvI-M_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across nearly the whole clip (confidence 0.62, both taggers agree), but the video is a static cartoon image of a boy and girl on a bicycle with no visible instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "percussion hit",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "One brief event at very low confidence (0.12; panns 0.15, beats 0.08), so the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "musical instrument sound",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Brief low-confidence event (0.14; panns 0.17, beats 0.10) with no instrument visible in the video, so it is likely not a real sound."
+  }
+ ],
+ "notes": "Only the broad Music event is credible. The percussion and instrument events are weak, short detections that may be part of the same background music; they are kept as false_detection and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2024,
+  "output_tokens": 854
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i7o9dQMcrPSyZNJA"
+}

@@ -1,0 +1,49 @@
+{
+ "clip_id": "S1Q2jwEX11U_000260",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "S1Q2jwEX11U_000260.events.json",
+  "video": "S1Q2jwEX11U_000260.video_tags.json",
+  "caption": "S1Q2jwEX11U_000260.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "firecracker / fireworks popping",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "firecracker popping",
+   "reason": "Both taggers give very low confidence (0.06-0.10, BEATs around 0.01-0.03) for brief firecracker/fireworks events, and the caption describes only wind, a skateboard and impact sounds, with no fireworks visible on the dock scene."
+  }
+ ],
+ "notes": "The caption's impact sounds are not clearly matched by any tagger event with usable confidence. No speech or music is reported by the caption, and the video shows no fireworks. The sound of wind and water is not tagged, so it is not listed. The 'impact sounds' and 'skateboard rolling' from the caption have no audio event and no visible skateboard, so they are not listed as sounds to remove.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2553,
+  "output_tokens": 354
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAeUVLj3LBJ6RZK3"
+}

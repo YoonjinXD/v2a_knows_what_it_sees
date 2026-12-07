@@ -1,0 +1,155 @@
+{
+ "clip_id": "LhL0H-LI8SE_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LhL0H-LI8SE_000090.events.json",
+  "video": "LhL0H-LI8SE_000090.video_tags.json",
+  "caption": "LhL0H-LI8SE_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughter",
+   "reason": "Baby laughter is tagged in both models over 0.3-2.25 s and 3.5-5.45 s, and the caption also reports baby laughter. The only visible person is a baby, so the sound plausibly comes from the visible source. The 8.0-8.95 s event is weak (confidence 0.13) but is kept in the same sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 2.65-4.15 s is tagged by both models (confidence 0.46) and the caption describes a man speaking. The video shows only a baby who is not speaking, and no speaker is visible, so the speech is off-screen."
+  },
+  {
+   "name": "brief speech blips",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    },
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two very brief speech events are heard only by BEATS (PANNs 0.01 and 0.0) at confidence 0.26, and the caption does not support them."
+  },
+  {
+   "name": "toothbrush",
+   "audioset_labels": [
+    "Toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toothbrush",
+   "reason": "A 0.2 s toothbrush event is heard only by BEATS (PANNs 0.0) at confidence 0.33, and the caption and video do not support it."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief room-acoustics event at confidence 0.1 is weak and unsupported by the caption."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions mechanisms at the start but no audio event supports it and it has no timing, so it cannot be confirmed."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing twice but no audio event supports it and it has no timing, so it may not be there."
+  }
+ ],
+ "notes": "The video describes the baby as crying, while the taggers and caption describe laughter, which is a conflict. The caption's yes/no answers report speech present and no voice-over, and no music. The man speaking is the only sound removed. Brief low-confidence events are kept as false detections and never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3274,
+  "output_tokens": 2921
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwwqoow5yWyc6veSQW"
+}

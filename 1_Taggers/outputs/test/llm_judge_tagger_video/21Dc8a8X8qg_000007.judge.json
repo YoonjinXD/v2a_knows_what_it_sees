@@ -1,0 +1,62 @@
+{
+ "clip_id": "21Dc8a8X8qg_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "21Dc8a8X8qg_000007.events.json",
+  "video": "21Dc8a8X8qg_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two people on screen, reported as speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (confidence 0.52, both taggers agree) and the video reports two people speaking on screen. The edited overlay leaves some chance of narration, but the speakers are visible, so the sound is kept."
+  },
+  {
+   "name": "vehicle or boat sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event at 7.05-8.0 s with very low confidence (0.06-0.07); BEATS scores it at 0.01 and nothing visible matches a boat or vehicle sound at that time."
+  }
+ ],
+ "notes": "The speech is kept as on_screen based on the reported on-screen speakers. The low-confidence boat and vehicle events are treated as a single false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2086,
+  "output_tokens": 756
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTrvgQnKSyEY5MDT"
+}

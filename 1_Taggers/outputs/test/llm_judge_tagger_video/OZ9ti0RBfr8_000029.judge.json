@@ -1,0 +1,82 @@
+{
+ "clip_id": "OZ9ti0RBfr8_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OZ9ti0RBfr8_000029.events.json",
+  "video": "OZ9ti0RBfr8_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is heard throughout (confidence 0.73, BEATs 0.9, PANNs 0.56), but a performer singing and playing tambourine is on screen, so the music may be a backing track with no visible source. The video also has edited overlays, so the verdict stays uncertain."
+  },
+  {
+   "name": "tambourine",
+   "audioset_labels": [
+    "Tambourine",
+    "Musical instrument",
+    "Percussion",
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing a tambourine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tambourine jingles",
+   "reason": "A tambourine is visible and played by the woman throughout the clip, and the Tambourine event (BEATs 0.8) matches it. The short Musical instrument, Drum and Percussion events are weak hierarchy duplicates of the same percussion sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief speech event at 8.65-10.01s has moderate confidence (0.41, BEATs 0.54, PANNs 0.28). The woman is singing on screen, not speaking, so the speech could be sung vocals or an off-screen voice, and the evidence conflicts."
+  }
+ ],
+ "notes": "The woman is singing on screen, but speech is not shown as speaking. The tagged percussion events are merged into the visible tambourine. The edited overlay means narration may be present, which is why the speech stays uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2338,
+  "output_tokens": 1342
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPe6PJ57dkqXDzPc"
+}

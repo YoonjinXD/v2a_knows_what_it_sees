@@ -1,0 +1,105 @@
+{
+ "clip_id": "ghOfjHwwA-o_000223",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ghOfjHwwA-o_000223.events.json",
+  "video": "ghOfjHwwA-o_000223.video_tags.json",
+  "caption": "ghOfjHwwA-o_000223.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves (clip-clop)",
+   "audioset_labels": [
+    "Horse",
+    "Clip-clop",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.6,
+     "end": 4.15
+    },
+    {
+     "start": 7.4,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "Brief, low-confidence horse and clip-clop events (about 0.3 to 0.36) are heard mainly by BEATs, with PANNs near zero. The caption does not mention hooves, and no horse is visible on a tennis court."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief speech event at 0.31 confidence, with PANNs at 0.01. The caption reports no speech, and no one is speaking on screen."
+  },
+  {
+   "name": "animal sounds (birds chirping)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.65
+    },
+    {
+     "start": 9.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes birds chirping at the start, and the Animal events are present but weak (0.23 to 0.33). Birds are not depicted in the video, but the taggers' evidence is thin, so the verdict is left uncertain."
+  },
+  {
+   "name": "tennis ball bounce and racket hit",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tennis ball and tennis racket being hit back and forth on the court",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tennis ball hit",
+   "reason": "The caption describes a ball bouncing and a racket hitting it, and the video shows tennis play. No audio events time these sounds, so the verdict is uncertain and they are not removed."
+  }
+ ],
+ "notes": "The horse and speech detections are weak and unsupported by the caption or the video, so they are marked false_detection. Nothing is removed in this clip. The bird sounds are left uncertain because the caption and the weak taggers only partly agree.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2944,
+  "output_tokens": 1975
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux14XfV7m7dkHaqwdT"
+}

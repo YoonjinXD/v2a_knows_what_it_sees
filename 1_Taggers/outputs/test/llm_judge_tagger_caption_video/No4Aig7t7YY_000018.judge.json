@@ -1,0 +1,114 @@
+{
+ "clip_id": "No4Aig7t7YY_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "No4Aig7t7YY_000018.events.json",
+  "video": "No4Aig7t7YY_000018.video_tags.json",
+  "caption": "No4Aig7t7YY_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on a branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Several bird events from both taggers, though at low confidence (about 0.09 to 0.13), match the caption's bird chirps and tweets. The video shows a bird perched on a branch, so the source is visible."
+  },
+  {
+   "name": "outdoor ambient sound",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "outdoor natural setting with bare trees and sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Outdoor and environmental labels from both taggers, at low confidence (about 0.08 to 0.12), fit the visible outdoor scene of trees and sky. The caption does not mention them."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Three brief generic Animal events with very low confidence (about 0.07 to 0.08) that the caption does not mention. Any animal sound is likely the visible bird, so the detection is too weak to trust."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "The caption mentions a thump between bird calls, but no audio event supports it and it has no timing. It is kept as uncertain."
+  }
+ ],
+ "notes": "All tagger confidences are low, with the highest around 0.13. The visible bird plausibly explains the bird and animal sounds. Nothing is removed because no sound is judged off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3488,
+  "output_tokens": 1828
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxH6X4BNKwd9MvJqJ"
+}

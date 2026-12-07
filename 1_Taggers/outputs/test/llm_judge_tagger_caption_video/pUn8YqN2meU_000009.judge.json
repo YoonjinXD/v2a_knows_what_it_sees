@@ -1,0 +1,74 @@
+{
+ "clip_id": "pUn8YqN2meU_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pUn8YqN2meU_000009.events.json",
+  "video": "pUn8YqN2meU_000009.video_tags.json",
+  "caption": "pUn8YqN2meU_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing (music)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Musical instrument",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "woman playing trumpet indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass, Trumpet and Music events cover the whole clip, and the caption describes a trumpet solo with no background score. The video shows a woman playing trumpet, so the sound has a visible source."
+  },
+  {
+   "name": "woodwind / saxophone",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "Woodwind and Saxophone events are brief and very low confidence (0.07 to 0.09), with weak scores from one or both taggers. The caption does not mention a saxophone or any other woodwind, and the video shows only a trumpet."
+  }
+ ],
+ "notes": "The trumpet sound is one continuous performance, so the Music, Brass and Trumpet events were merged into it. The caption's repeated trumpet text adds nothing new. No speech or voice-over was reported, and the caption says the music is not a background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3776,
+  "output_tokens": 1321
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4khvH9VmszgiNQE"
+}

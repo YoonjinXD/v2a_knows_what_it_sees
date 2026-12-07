@@ -1,0 +1,131 @@
+{
+ "clip_id": "JiBAkAwK0GM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JiBAkAwK0GM_000030.events.json",
+  "video": "JiBAkAwK0GM_000030.video_tags.json",
+  "caption": "JiBAkAwK0GM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background electronic dance music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.1
+    },
+    {
+     "start": 1.45,
+     "end": 2.25
+    },
+    {
+     "start": 2.8,
+     "end": 4.1
+    },
+    {
+     "start": 4.4,
+     "end": 4.95
+    },
+    {
+     "start": 9.45,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers (BEATs about 0.64-0.76, PANNs 0) and the caption describes a techno background score. The only visible subject is a person climbing a wall with no instrument or performer on screen, so the music is added in editing."
+  },
+  {
+   "name": "shuffling sound",
+   "audioset_labels": [
+    "Shuffle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 2.1
+    },
+    {
+     "start": 3.2,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shuffling sound",
+   "reason": "Shuffle events are heard only by BEATs with low confidence (about 0.31-0.36, PANNs 0), and the caption does not mention them. They overlap the music and are probably part of it or a false detection."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "One brief event at confidence 0.12 with both taggers weak (PANNs 0.11, BEATs 0.12). The caption does not mention an alarm."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.95,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event with PANNs at 0.04 and BEATs at 0.53, and the caption answers that no speech is present. The evidence is inconsistent, and the person on screen is not speaking."
+  },
+  {
+   "name": "car engine and car door sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine starting and car doors opening and closing, but no audio event supports this and no car is visible. It has no timing and may not be present, so it is kept."
+  }
+ ],
+ "notes": "The video shows a person climbing a wall next to a metal staircase, with possible climbing noise and no visible speech or instruments. The climbing noise appears only as a possible sound in the video description and has no matching audio event, so it is not listed as a separate sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2874,
+  "output_tokens": 1883
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQ3FNv3mZar6CUgr"
+}

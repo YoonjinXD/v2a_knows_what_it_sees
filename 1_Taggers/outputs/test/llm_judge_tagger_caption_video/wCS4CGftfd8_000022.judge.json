@@ -1,0 +1,120 @@
+{
+ "clip_id": "wCS4CGftfd8_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wCS4CGftfd8_000022.events.json",
+  "video": "wCS4CGftfd8_000022.video_tags.json",
+  "caption": "wCS4CGftfd8_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.0
+    },
+    {
+     "start": 2.75,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (conf 0.34 and 0.53, beats_conf up to 0.67) plus a short electronic music event, and the caption reports a background-score pop song. The video is a static image with no musical instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "speech or singing voice",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 8.6,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events (conf 0.23 to 0.39) and the caption's speech=true and voice_over=false agree that a voice is present. The caption also describes melodic singing, possibly the music's vocals. The single cartoon character is not shown speaking or singing, and the last event is weak in PANNs (0.01), so the source is unclear."
+  },
+  {
+   "name": "pig oink",
+   "audioset_labels": [
+    "Oink",
+    "Grunt",
+    "Pig"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "pig oink",
+   "reason": "Oink, Grunt and Pig events overlap at 2.55 to 3.85 s, with the caption describing a low, throaty oink. The video shows a cartoon character cooking at a campsite and no pig is visible, so the animal is off screen. Confidence is low (about 0.2)."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Animal",
+    "Caw",
+    "Crow",
+    "Duck",
+    "Quack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Animal, Caw, Crow, Duck and Quack all sit at confidence 0.06 to 0.12, with beats_conf near 0 for most of them. The caption does not mention birds or ducks, so the evidence is too weak and inconsistent to believe the sound is there."
+  }
+ ],
+ "notes": "The caption's repeated high-pitched sharp and singing segments match the music and speech events and do not add a separate sound. The grill sizzle listed under visible sources has no matching audio event, so it was not added as a sound.",
+ "remove": [
+  "background music",
+  "pig oink"
+ ],
+ "usage": {
+  "input_tokens": 3391,
+  "output_tokens": 2164
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzx5a8Qz1NoFvpazm"
+}

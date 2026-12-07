@@ -1,0 +1,89 @@
+{
+ "clip_id": "4Z-JoGVIs2k_000051",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Z-JoGVIs2k_000051.events.json",
+  "video": "4Z-JoGVIs2k_000051.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 3.15,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events, but confidence is low (0.26 to 0.39) and the taggers disagree (BEATs 0.39 to 0.6 versus PANNs 0.14 to 0.19). The three people in view are silhouettes and none is speaking on screen, so if the speech is real it is off-screen, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "animal or dog sound",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "One brief event (about 1 s) with low confidence (0.13 to 0.29) from both taggers; no animal is visible in the nighttime city scene."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "screaming",
+   "reason": "A single brief event with very low confidence (0.18), where PANNs scores 0.19 and BEATs 0.17, and no screaming person is visible."
+  }
+ ],
+ "notes": "Only the speech events are plausibly real, and they are low confidence. Nothing is removed because the speech is uncertain and the other two sounds are likely false detections. Cars are visible but no car sound event was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2322,
+  "output_tokens": 1329
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwj7s282zrNDLDC"
+}

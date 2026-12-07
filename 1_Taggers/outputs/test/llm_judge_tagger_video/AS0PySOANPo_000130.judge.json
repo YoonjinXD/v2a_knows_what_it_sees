@@ -1,0 +1,143 @@
+{
+ "clip_id": "AS0PySOANPo_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AS0PySOANPo_000130.events.json",
+  "video": "AS0PySOANPo_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Police car (siren)",
+    "Siren",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Several siren labels from both taggers (emergency vehicle conf 0.33, police car siren 0.30) cover 2.9-5.1 s, but the video shows only a boat, sea and pier and no emergency vehicle, so the siren is an off-screen sound."
+  },
+  {
+   "name": "vehicle engine (early)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief generic Vehicle event at 0-1.6 s with low confidence (0.22) and weak agreement between the two taggers; no vehicle is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "open outdoor sea environment around the boat",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind labels from both taggers span 6.4-10.01 s at conf around 0.25, and the clip shows an exposed outdoor seascape where wind is a natural ambient sound."
+  },
+  {
+   "name": "waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "sea waves",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waves",
+   "reason": "Ocean and Waves labels agree on 6.7-9.6 s (conf 0.20-0.21), and the video shows a sea whose water is flowing."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "boat the person is riding on",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat labels cover 6.7-9.6 s with low confidence (0.14), and a boat is visible with the person riding on it, so any boat sound would be on screen; the sailboat label at 0.08 is very weak."
+  },
+  {
+   "name": "vehicle (late)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A generic Vehicle event at 6.7-10.01 s with very low confidence (0.12) from both taggers; no road vehicle is visible."
+  }
+ ],
+ "notes": "The clip is a boat ride on a calm sea. Only the siren cluster is judged off-screen, since no emergency vehicle is shown; the siren is removed. Wind, waves and the boat are visible sources and are kept.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2792,
+  "output_tokens": 3045
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzLPBqcn3Me5qS5C"
+}

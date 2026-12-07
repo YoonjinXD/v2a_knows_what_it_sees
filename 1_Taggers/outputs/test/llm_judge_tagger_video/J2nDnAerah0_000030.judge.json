@@ -1,0 +1,88 @@
+{
+ "clip_id": "J2nDnAerah0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J2nDnAerah0_000030.events.json",
+  "video": "J2nDnAerah0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across 0-8s at 0.5 confidence, but the video shows no people, and no one is speaking or singing on screen. The voice is most likely narration or added audio."
+  },
+  {
+   "name": "helicopter vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "helicopter in flight, seen from inside another helicopter",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "helicopter rotor noise",
+   "reason": "Vehicle is tagged across the whole clip at 0.29 confidence, and the video shows a helicopter flying, which can produce the rotor noise and engine hum. The Car events are weak (about 0.08-0.10) and are treated as part of this vehicle sound."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train and rail labels appear only briefly near the end at about 0.07-0.08 confidence, with weak support from BEATs (0.02-0.03). No train or rail line is visible, so this is most likely a false detection."
+  }
+ ],
+ "notes": "The helicopter is visible throughout, so the vehicle sound is kept. The speech has no visible speaker and is removed as off-screen. The late train and rail events are weak and inconsistent and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2332,
+  "output_tokens": 1166
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2NbcW5nXGH5TdD"
+}

@@ -1,0 +1,99 @@
+{
+ "clip_id": "_WJFzZwYgoQ_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_WJFzZwYgoQ_000000.events.json",
+  "video": "_WJFzZwYgoQ_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events cover 0 to about 6 seconds with moderate PANNs confidence (Dog 0.53), but the video shows only a chicken and no dog, so the barking has no visible source."
+  },
+  {
+   "name": "chicken clucking and crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Cluck",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a black chicken walking and pecking on the lawn",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "The video shows a chicken that is clucking-type sound source, and the strong 8.65 to 10.02 s events (Chicken, rooster PANNs 0.64; Fowl 0.45) match it. The early 4.45 to 4.8 s crowing is weak and heard only by BEATs, but it is kept with this sound because it is a visible-source type and removal is not warranted."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Two brief events at 5.75 to 6.4 s and 7.35 to 8.0 s have low confidence (0.12 to 0.18) and weak per-model scores, and no bird is visible, so they are likely spurious."
+  }
+ ],
+ "notes": "The clip shows a chicken, and the chicken-related sounds are treated as on-screen. The dog barking is the only off-screen candidate. The weak early crowing hit at 4.45 to 4.8 s is folded into the chicken sound but is the least certain part of it.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2982,
+  "output_tokens": 2134
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJTndSyfuEvSsbAd"
+}

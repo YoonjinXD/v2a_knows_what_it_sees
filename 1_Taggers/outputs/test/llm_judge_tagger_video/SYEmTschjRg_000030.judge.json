@@ -1,0 +1,63 @@
+{
+ "clip_id": "SYEmTschjRg_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SYEmTschjRg_000030.events.json",
+  "video": "SYEmTschjRg_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.57), but the video shows only turkeys and a fence, with no instrument or performer visible, so the music is added in editing or comes from an unseen source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 1.6s to the end, but at low confidence (0.38; PANNs 0.3, BEATs 0.47), and the video shows no people speaking. The evidence is too thin to decide whether this is a voice-over or a false detection, so it is kept."
+  }
+ ],
+ "notes": "Only two tagger events, both long and covering most of the clip. No people or instruments are visible, so neither sound can be tied to an on-screen source. Turkey gobbling was suggested as a possible sound but has no tagger event, so it is not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2006,
+  "output_tokens": 944
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPmhoQ6i27KxWna"
+}

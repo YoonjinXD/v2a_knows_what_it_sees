@@ -1,0 +1,110 @@
+{
+ "clip_id": "KqEIYizIYsc_000266",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KqEIYizIYsc_000266.events.json",
+  "video": "KqEIYizIYsc_000266.video_tags.json",
+  "caption": "KqEIYizIYsc_000266.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Taggers hear speech in three spans and the caption confirms a man speaking, but the video shows no people and no one speaking on screen, so the source is not visible."
+  },
+  {
+   "name": "air conditioner hum",
+   "audioset_labels": [
+    "Hum",
+    "Mains hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 3.8,
+     "end": 5.15
+    }
+   ],
+   "visible_source": "window air conditioning unit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "air conditioner humming",
+   "reason": "Mains hum (BEATs 0.68) and hum events are heard in the 3.8-5.15 s range, and the visible window air conditioning unit is a plausible humming source. The 2.55-3.5 s event is weak (0.14) but consistent with the same hum. The caption does not mention a hum."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption describes a loud vehicle-like mechanical sound at the start, but both tagger events are very weak (0.07 confidence, BEATs 0.02) and no vehicle is visible; the mechanical sound may be the air conditioning unit."
+  },
+  {
+   "name": "electric shaver buzzing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver buzzing",
+   "reason": "Only the caption mentions a buzzing electric shaver near the end, with no matching audio event and no visible shaver; it may be a misdescription of the hum, so it is not removed."
+  }
+ ],
+ "notes": "Speech has no visible speaker and is judged off-screen, though the caption's voice_over answer is false. The AC unit is the only visible source and matches the hum. Vehicle and shaver claims rest on weak or caption-only evidence and are left alone.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2852,
+  "output_tokens": 2501
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwwkyNArfUed7xADE"
+}

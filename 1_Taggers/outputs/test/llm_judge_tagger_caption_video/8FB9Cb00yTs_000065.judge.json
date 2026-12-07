@@ -1,0 +1,91 @@
+{
+ "clip_id": "8FB9Cb00yTs_000065",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8FB9Cb00yTs_000065.events.json",
+  "video": "8FB9Cb00yTs_000065.video_tags.json",
+  "caption": "8FB9Cb00yTs_000065.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.4
+    },
+    {
+     "start": 2.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on a green branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Several bird-vocalization events from both taggers, with the caption describing chirping, tweeting and singing, and a bird is visible on a branch in the frame. The source is on screen, so it is kept."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [
+    "Squeak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "Only PANNs hears it (0.46) while BEATs scores it at 0.1, and the caption does not mention any squeak. The detection is weak and inconsistent, and it may be bird sound misclassified."
+  },
+  {
+   "name": "animal or domestic animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both events have very low confidence (0.13 to 0.14) with weak scores from each tagger, and the caption does not mention any such animal. Nothing else in the audio supports them, so they are treated as false detections."
+  }
+ ],
+ "notes": "The clip is a static image of a bird, so the bird song is on screen. The caption reports no speech or music. The weak squeak and animal-sound detections are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2759,
+  "output_tokens": 1195
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvqhvsD3e538vXAc"
+}

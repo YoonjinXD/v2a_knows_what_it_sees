@@ -1,0 +1,72 @@
+{
+ "clip_id": "EP8QFFUA3xE_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EP8QFFUA3xE_000005.events.json",
+  "video": "EP8QFFUA3xE_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 6.1
+    },
+    {
+     "start": 7.45,
+     "end": 8.35
+    },
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "Rain and raindrops on the car windshield, with wipers visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "The video shows rain on a fogged car windshield, so the rain sound has a visible source. The taggers agree on the 2.25-6.1 s span, while the later short spans are weaker and mostly heard by BEATs."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunderstorm",
+    "Thunder"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Both labels are very low confidence (0.11 and 0.10) and nothing on screen shows a storm or thunder. The sound is likely a misdetection within the rain."
+  }
+ ],
+ "notes": "The 0.5-0.8 s Rain event is heard only by BEATs (panns_conf 0.01) and was left out of the rain spans as a probable false detection. Rain and Rain on surface were merged as hierarchy duplicates of one sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2462,
+  "output_tokens": 1063
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFhzmic3QizkfZ2Q"
+}

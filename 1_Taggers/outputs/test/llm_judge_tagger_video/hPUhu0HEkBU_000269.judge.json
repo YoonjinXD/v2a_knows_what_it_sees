@@ -1,0 +1,85 @@
+{
+ "clip_id": "hPUhu0HEkBU_000269",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hPUhu0HEkBU_000269.events.json",
+  "video": "hPUhu0HEkBU_000269.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "live band/ensemble playing, with trombones, clarinets and a drum set visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tag spans the whole clip (confidence 0.6, BEATs 0.73) and the video shows a band performing with visible instruments, so the music has a visible source. The short Classical music hits at 6.4-7.05 and 8.95-9.3 are weak and fall within this same sound."
+  },
+  {
+   "name": "percussion (drum kit or timpani)",
+   "audioset_labels": [
+    "Timpani",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "drum set played by a musician",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Timpani (confidence 0.56, BEATs 0.82) overlaps the Musical instrument events at 0.65-2.25 and 3.85-5.75, and the video shows a drum set being played at 2-4 s. The timpani label may be a loose match for the drum kit, but the percussion source is visible."
+  },
+  {
+   "name": "bowed strings (cello/violin)",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "These labels are weak (confidence 0.10-0.16, and each model scores them 0.07-0.18). The video shows trombones, clarinets and a drum set but no cello or violin, so the detection is likely spurious. It is not removed in any case."
+  }
+ ],
+ "notes": "The video shows trombones and clarinets playing, but the taggers do not label brass or woodwind separately; they are covered by the Music sound. Nothing in the clip is off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2727,
+  "output_tokens": 1569
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHDxW7Xuv7mDVjin"
+}

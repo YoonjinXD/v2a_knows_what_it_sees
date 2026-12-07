@@ -1,0 +1,66 @@
+{
+ "clip_id": "F5iBhMGDdwE_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F5iBhMGDdwE_000070.events.json",
+  "video": "F5iBhMGDdwE_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "percussion playing (congas and cajon)",
+   "audioset_labels": [
+    "Music",
+    "Percussion",
+    "Wood block",
+    "Drum",
+    "Cowbell",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two men playing conga drums and a cajon",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "The clip shows two men playing conga drums and a cajon for the whole duration, and the tagged percussion, drum and wood block sounds match these instruments. The cowbell and wood block tags are not clearly visible but fall within the same percussion performance."
+  },
+  {
+   "name": "salsa music",
+   "audioset_labels": [
+    "Salsa music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "salsa music",
+   "reason": "A single short event with low confidence (0.15) that only PANNs hears weakly (0.24) and BEATs barely hears (0.05). The visible percussion already explains the audio in that window."
+  }
+ ],
+ "notes": "The on-screen percussionists account for the main audio. The genre tag Salsa music is weak and inconsistent between taggers, so it is treated as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3174,
+  "output_tokens": 1165
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpgs6etkMbvGVuq5"
+}

@@ -1,0 +1,73 @@
+{
+ "clip_id": "ErOQx6MhANI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ErOQx6MhANI_000030.events.json",
+  "video": "ErOQx6MhANI_000030.video_tags.json",
+  "caption": "ErOQx6MhANI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "frog croaking",
+   "reason": "PANNs and BEATs both tag Frog and Croak over most of the clip (confidences 0.34 to 0.49), and the caption describes frog croaking. The video is a static image of a LEGO set on a blue background with no animal or frog visible, so the source is off-screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions a bird chirping in the background; no audio event supports it and it has no timing. No bird is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "object falling or being dropped",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "object falling",
+   "reason": "Only the caption describes a sudden sound of something falling or being dropped, with no audio event and no timing. The static LEGO image shows no visible source, but the sound may not be present."
+  }
+ ],
+ "notes": "The frog event is the only sound with tagger support. The caption-only sounds are kept as uncertain and never removed, since they have no timing and may not be present. The video has edited overlays and is a static image, which supports treating non-depicted sources as off-screen.",
+ "remove": [
+  "frog croaking"
+ ],
+ "usage": {
+  "input_tokens": 2524,
+  "output_tokens": 948
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHeLtBAQTBft8SR8"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "TYa0xjMBupM_000613",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TYa0xjMBupM_000613.events.json",
+  "video": "TYa0xjMBupM_000613.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "person's face and mouth in close-up, described as speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech and Whispering events from both taggers cover 0.0-6.1 s, and the video reports one person speaking on screen in a close-up, so the voice has a visible source. The hierarchy duplicates were merged."
+  },
+  {
+   "name": "chewing or biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing sound",
+   "reason": "Biting, Chewing and Crunch appear only in a brief window at the clip's end, with low confidence (0.16-0.39) and weak agreement between the two taggers. The video shows no eating, so the evidence is too thin to keep as a real sound."
+  }
+ ],
+ "notes": "Only one sound is likely real and on screen. The end-of-clip chewing/crunch events are weak and unsupported by the visible scene.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2238,
+  "output_tokens": 821
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioivsGu9DaVtMqTQ"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "JXbDyO4vRiE_000192",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JXbDyO4vRiE_000192.events.json",
+  "video": "JXbDyO4vRiE_000192.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 7.85
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "car engine under repair in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car tags cover 1.3-7.85s and 8.65-10.01s, with revving at 8.65-9.6s. The video shows a car engine as a visible object being worked on, so the source is on screen. Beats confidence is moderate, but the sound is not treated as off-screen."
+  },
+  {
+   "name": "lawn mower",
+   "audioset_labels": [
+    "Lawn mower"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "lawn mower",
+   "reason": "One brief event at 1.3-1.6s with confidence 0.06, heard only weakly by PANNs (0.12) and not at all by BEATs (0.0). No lawn mower is visible."
+  },
+  {
+   "name": "high frequency light engine whine",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "high frequency whine",
+   "reason": "Event at 0.95-2.25s has confidence 0.12, with PANNs at 0.21 and BEATs at 0.03. Only one tagger responds, so the evidence is too weak to trust."
+  }
+ ],
+ "notes": "Vehicle, car and revving tags were merged into one car engine sound, which is visible on screen and kept. The two weak, single-tagger events were marked false_detection and not removed. No speech or music was detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2320,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfDpQNRR1PBZJmn"
+}

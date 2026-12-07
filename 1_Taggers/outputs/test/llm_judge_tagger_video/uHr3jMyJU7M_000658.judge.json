@@ -1,0 +1,112 @@
+{
+ "clip_id": "uHr3jMyJU7M_000658",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uHr3jMyJU7M_000658.events.json",
+  "video": "uHr3jMyJU7M_000658.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.7,
+     "end": 1.9
+    },
+    {
+     "start": 3.1,
+     "end": 3.3
+    },
+    {
+     "start": 3.6,
+     "end": 3.9
+    },
+    {
+     "start": 4.55,
+     "end": 5.45
+    },
+    {
+     "start": 6.3,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "single person on screen, described as speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech events are weak (confidence about 0.25-0.28) and PANNs scores 0 on every event, so only BEATs hears them. The video says the person is speaking on screen, which conflicts with the weak audio evidence, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 5.1
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating papaya",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "The person on screen is eating papaya, which matches the chewing and biting sounds. Confidence is low (about 0.1-0.2), but the visible source is clear, so the sound is kept."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverb",
+   "reason": "One brief event at 7.05-7.35 s with confidence 0.09, heard only weakly by both taggers. It is too weak to believe."
+  }
+ ],
+ "notes": "Speech is the main ambiguity: the video says a person is speaking, but the audio evidence is weak and PANNs misses it entirely. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2695,
+  "output_tokens": 1387
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hmDgezjKK2RP2fDC"
+}

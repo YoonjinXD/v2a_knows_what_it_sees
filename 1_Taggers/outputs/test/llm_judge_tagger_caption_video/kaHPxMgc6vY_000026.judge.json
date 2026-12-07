@@ -1,0 +1,75 @@
+{
+ "clip_id": "kaHPxMgc6vY_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kaHPxMgc6vY_000026.events.json",
+  "video": "kaHPxMgc6vY_000026.video_tags.json",
+  "caption": "kaHPxMgc6vY_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Emergency vehicle",
+    "Police car (siren)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "police vehicles stopped at a traffic light",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren is heard across the clip from several taggers, including repeated police car siren events, and the caption reports a siren at the start. Police vehicles are visible at the traffic light, so the source is plausibly on screen."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "The caption reports a car alarm going off and the tagger hears it across the clip, but confidence is only 0.28 and no alarm-producing car is clearly shown, so the evidence is thin."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Only the caption mentions a car horn honking, with no matching audio event, so it may not be present and has no timing."
+  }
+ ],
+ "notes": "Emergency vehicle and the short police-siren events were merged into the siren sound. No speech or music is reported by the caption or the taggers. The car horn has no audio event and is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 1147
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRLEU8Q51vC2VpY6"
+}

@@ -1,0 +1,79 @@
+{
+ "clip_id": "N4a0QKUEg90_000278",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "N4a0QKUEg90_000278.events.json",
+  "video": "N4a0QKUEg90_000278.video_tags.json",
+  "caption": "N4a0QKUEg90_000278.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (conf 0.54, both taggers agree) and the caption describes it as a pop song used as background score. No musical instrument or performer is visible, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "chef and other people in the kitchen, with people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in two spans (conf 0.56 for the main span, 0.38 for the short later one); the caption reports a man speaking, with no voice-over. The video shows people speaking on screen, so the speech is plausibly on-screen. The short second span is weaker but the caption supports it."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "The caption mentions a beep sound between the two speech segments, but no audio tagger event supports it and it has no timing, so it may not be present. It is never removed."
+  }
+ ],
+ "notes": "The video shows chopping and kitchen appliances (whirring), but the taggers report no matching audio events and the caption does not mention them, so they are not listed. The speech verdict is based on the video showing people speaking, and the music is judged off-screen because no instrument is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2568,
+  "output_tokens": 1162
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYyBZdvbUv8om976"
+}

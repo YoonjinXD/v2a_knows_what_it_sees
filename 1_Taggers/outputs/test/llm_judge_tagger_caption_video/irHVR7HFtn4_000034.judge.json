@@ -1,0 +1,47 @@
+{
+ "clip_id": "irHVR7HFtn4_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "irHVR7HFtn4_000034.events.json",
+  "video": "irHVR7HFtn4_000034.video_tags.json",
+  "caption": "irHVR7HFtn4_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat",
+    "Heart murmur"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "Both taggers hear a heartbeat across the whole clip (0.59 mean confidence, with Heart murmur as a hierarchy-related duplicate), and the caption describes a repeating heartbeat. The only visible source is a person lying still with eyes closed, and no heart or sound-producing action is shown; the video is a static image with an overlay, so the heartbeat is judged off-screen."
+  }
+ ],
+ "notes": "Only one distinct sound was found. The caption reports no speech or music, and the video shows no instrument or speaker. The heartbeat's source is internal to a visible person, so the off-screen verdict rests on the static-image rule and could be argued as uncertain.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2404,
+  "output_tokens": 930
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQbCHFfpGd15S6BD"
+}

@@ -1,0 +1,48 @@
+{
+ "clip_id": "xgIHNLQdsNQ_000027",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xgIHNLQdsNQ_000027.events.json",
+  "video": "xgIHNLQdsNQ_000027.video_tags.json",
+  "caption": "xgIHNLQdsNQ_000027.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electronic dance music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Techno"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.7), and the caption describes an electronic techno track. No musical instrument or performer is visible; the judo competition shows only judokas and spectators, so the music is added in editing. The weak Electronic music and Techno events (confidence 0.08 to 0.15) are hierarchy duplicates and are merged into this sound."
+  }
+ ],
+ "notes": "The caption's sound effects at the start and end are not in the audio events, so they are not listed. The visible judokas could produce grunts, shouts or claps, but the taggers did not detect any such sounds, so no sound is listed for them. Speech is absent, and the caption says the music is not a background score, but the verdict still rests on the lack of a visible music source.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2638,
+  "output_tokens": 722
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhhTLQvbmXj3vNpB"
+}

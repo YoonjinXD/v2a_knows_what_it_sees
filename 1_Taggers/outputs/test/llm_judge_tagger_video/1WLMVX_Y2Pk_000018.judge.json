@@ -1,0 +1,89 @@
+{
+ "clip_id": "1WLMVX_Y2Pk_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1WLMVX_Y2Pk_000018.events.json",
+  "video": "1WLMVX_Y2Pk_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two speech events (confidence 0.56 and 0.74) are heard across most of the clip, but no person is on screen speaking or singing and the video shows only an elephant in nature. The video has an edited overlay, which suggests added narration or voice-over."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "Both events have very low confidence (0.09 and 0.06) and beats_conf is 0.0 and 0.01, so only the weak PANNs tagger hears them. No basketball or court is visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "elephant eating leaves",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief animal event (confidence 0.22, beats_conf 0.32) fits the visible elephant, which is eating leaves and could make chewing or snorting sounds. The event is short and weak, so it is not removed."
+  }
+ ],
+ "notes": "The elephant is the only visible source and there are no people. The speech events are the main candidates for removal, and the overlay makes narration likely. The basketball bounces are weak false detections with no visible source.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2212,
+  "output_tokens": 1250
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmwKY4uR6zoWTrZM"
+}

@@ -1,0 +1,81 @@
+{
+ "clip_id": "B0YP60j1VR4_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B0YP60j1VR4_000012.events.json",
+  "video": "B0YP60j1VR4_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 1.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 5.5
+    },
+    {
+     "start": 8.0,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Four speech events with moderate confidence (0.40-0.52) from both taggers, but the video shows only a garage door opener mechanism, with no people on screen (count 0, no speaking on screen), so the voice is not produced by anything visible."
+  },
+  {
+   "name": "door or drawer mechanical sound",
+   "audioset_labels": [
+    "Door",
+    "Drawer open or close",
+    "Sliding door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Door, drawer and sliding-door labels are all low confidence (0.08-0.18), with weak agreement between taggers (BEATs scores as low as 0.02-0.13), so the evidence is too weak to believe the sound is present, even though a garage door opener is visible."
+  }
+ ],
+ "notes": "Speech is removed as off-screen because no person is visible or speaking. The door-type events are low-confidence and inconsistent across the two taggers, so they are marked as false detections and kept. The garage door opener is visible, but the weak evidence does not establish its sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2432,
+  "output_tokens": 1096
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hMQp5ZbEbQMhHvHL"
+}

@@ -1,0 +1,69 @@
+{
+ "clip_id": "3VfSV1vJydw_000191",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3VfSV1vJydw_000191.events.json",
+  "video": "3VfSV1vJydw_000191.video_tags.json",
+  "caption": "3VfSV1vJydw_000191.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "mandolin music",
+   "audioset_labels": [
+    "Mandolin",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a person playing a mandolin, visible throughout the clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "Mandolin is detected by both taggers over the whole clip (confidence 0.73), and the caption describes a mandolin melody. The video shows a person playing a mandolin, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "percussion instrument",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "percussion instrument",
+   "reason": "The caption mentions a short, sharp percussion sound, but no audio event supports it and no percussion instrument is visible. It has no timing and is not removed."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The caption describes a sustained violin note at the end, but no audio event supports it and no violin is visible in the video. It has no timing and is not removed."
+  }
+ ],
+ "notes": "The caption's music description also names a banjo, which no tagger or visual source supports; it was not listed separately. The mandolin music is merged from four overlapping tagger labels across the full clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2624,
+  "output_tokens": 942
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxZiDXB8njrswsPN4"
+}

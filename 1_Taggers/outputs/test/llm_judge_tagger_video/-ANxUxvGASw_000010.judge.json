@@ -1,0 +1,99 @@
+{
+ "clip_id": "-ANxUxvGASw_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-ANxUxvGASw_000010.events.json",
+  "video": "-ANxUxvGASw_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "a train moving along tracks at night",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The video shows a train moving along tracks for the whole clip, and the train-family labels cover the same span with moderate confidence (0.33 to 0.53)."
+  },
+  {
+   "name": "wheel clatter and squeal",
+   "audioset_labels": [
+    "Clickety-clack",
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.4,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "train wheels on the tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels on rails",
+   "reason": "These are the mechanical sounds of the visible moving train. BEATs hears them consistently, though PANNs scores are low in the later events."
+  },
+  {
+   "name": "subway train",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "Two brief events with very low confidence (0.11 and 0.19), and PANNs scores of 0.10 and 0.14, so the label is too weak to believe. The visible train is already covered by the train sound."
+  }
+ ],
+ "notes": "The train sounds are on screen. The edited overlay flag does not change the verdicts. No speech or music is detected, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2915,
+  "output_tokens": 1220
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hWLRNjfzPibtb6CK"
+}

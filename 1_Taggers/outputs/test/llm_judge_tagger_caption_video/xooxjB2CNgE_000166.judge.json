@@ -1,0 +1,134 @@
+{
+ "clip_id": "xooxjB2CNgE_000166",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xooxjB2CNgE_000166.events.json",
+  "video": "xooxjB2CNgE_000166.video_tags.json",
+  "caption": "xooxjB2CNgE_000166.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (0.58 mean) and the caption describes a pop song with guitars, drums and synthesizers. The video shows no musical instruments and no performers playing, so the music is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 5.0
+    },
+    {
+     "start": 5.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.35,
+     "end": 9.15
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "five people playing dodgeball in a trampoline park, but none is shown speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged in four segments, but PANNs confidence is low (0.05 to 0.24) while BEATs is higher, and the caption confirms a man speaking. Voice-over is ruled out, but the video shows people nearby without speaking on screen, so the speaker's visibility is unclear."
+  },
+  {
+   "name": "thud",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "people throwing dodgeballs",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball impact thud",
+   "reason": "A brief slam event is weakly tagged (0.10), but the caption describes a loud thud and the video shows people throwing dodgeballs, which can produce that impact sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "A very brief singing event with confidence 0.09 that only PANNs (0.14) and not BEATs supports, and the caption does not mention singing."
+  },
+  {
+   "name": "man screaming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man screaming",
+   "reason": "The caption describes a man screaming, but no audio event gives timing for it, so it may be part of the speech detections."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "The caption describes a woman laughing, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Music is the clearest off-screen sound since no instrument or performer is visible. Speech is left uncertain because people are visible but the video reports no one speaking on screen. The caption-only screaming and laughing have no timing and are never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2776,
+  "output_tokens": 2452
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjwAujQTnME9dVr6"
+}

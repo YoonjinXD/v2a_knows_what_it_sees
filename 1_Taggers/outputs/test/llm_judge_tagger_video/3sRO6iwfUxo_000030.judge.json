@@ -1,0 +1,68 @@
+{
+ "clip_id": "3sRO6iwfUxo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sRO6iwfUxo_000030.events.json",
+  "video": "3sRO6iwfUxo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.75), and the video is a static close-up of a vinyl record label with no instrument or performer visible, so the music's source is not on screen. The weaker hip hop label is a genre tag of the same sound."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Rapping is detected in two spans, but both taggers give only weak confidence (0.28 and 0.41 in the first span, 0.20 and 0.38 in the second), and no person is visible to produce it. The evidence is too thin to decide, so it is kept."
+  }
+ ],
+ "notes": "The vinyl label image is static with an edited overlay. Hip hop music is merged into the music bed because it is a genre label for the same sound. The rapping detection is weak and could be a false detection or vocals within the off-screen music, so it is left uncertain and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2136,
+  "output_tokens": 954
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2b8PUgKvYhcJ7EG"
+}

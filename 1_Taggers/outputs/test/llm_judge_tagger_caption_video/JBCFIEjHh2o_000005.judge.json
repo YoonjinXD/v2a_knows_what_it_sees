@@ -1,0 +1,100 @@
+{
+ "clip_id": "JBCFIEjHh2o_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JBCFIEjHh2o_000005.events.json",
+  "video": "JBCFIEjHh2o_000005.video_tags.json",
+  "caption": "JBCFIEjHh2o_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "writing",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "writing",
+   "reason": "A very brief 0.2 s event with a weak confidence of 0.27, heard only by BEATs (0.54) and not by PANNs (0.0). The caption does not mention it and nothing on screen writes."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "Confidence is 0.06, with PANNs at 0.12 and BEATs at 0.01. The caption does not mention it, so the evidence is too weak to believe it is present."
+  },
+  {
+   "name": "blender motor",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "Qoono food processor on the kitchen counter, which the scene description shows being used to prepare food",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "Both taggers give a weak 0.16 for Blender at 8.95-10 s, and the caption describes a blender running. However, the caption places the blender at the start of the clip, while the tagged event is only at the end. A food processor is visible, but the timing conflicts, so the verdict is uncertain."
+  },
+  {
+   "name": "power tool drilling",
+   "audioset_labels": [
+    "Tools",
+    "Chainsaw",
+    "Power tool"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power tool",
+   "reason": "The caption says a power tool is drilling, but the taggers give only low confidences of 0.06 to 0.10 for Tools, Chainsaw and Power tool. No power tool is visible, so the evidence is thin and conflicting."
+  }
+ ],
+ "notes": "The clip is a food-preparation scene. Most tagger events are weak, and the caption's sound sequence does not match the event timings. Nothing is removed because the evidence is not strong enough to call any sound off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2688,
+  "output_tokens": 1724
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWysYvZH75yWgo8e"
+}

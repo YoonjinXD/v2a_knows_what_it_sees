@@ -1,0 +1,94 @@
+{
+ "clip_id": "OnJaLTDVxjQ_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OnJaLTDVxjQ_000240.events.json",
+  "video": "OnJaLTDVxjQ_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.55
+    },
+    {
+     "start": 1.95,
+     "end": 5.75
+    },
+    {
+     "start": 6.35,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "shirtless person standing indoors, reported as speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video model reports a person speaking on screen, and the speech is tagged across most of the clip with BEATs confidence of 0.55 to 0.63. Lip movement is not described, so the match is not certain."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet",
+    "Fill (with liquid)",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Water and faucet events have low confidence (0.09 to 0.2) and are fragmented across several overlapping events. No tap or water source is visible, only a door and a wall outlet, so the evidence is too weak to trust."
+  },
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 4.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toilet flush",
+   "reason": "A single brief event of 0.35 seconds is heard only by BEATs (0.56), with PANNs at 0.0. No toilet is visible, so this is probably a false detection."
+  }
+ ],
+ "notes": "Only the speech is strong and consistent with the on-screen person. The water-related events and the brief toilet flush are weak or single-tagger detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1350
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hycgSM8vMQhoJMmb"
+}

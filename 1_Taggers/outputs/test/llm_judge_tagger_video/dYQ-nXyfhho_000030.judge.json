@@ -1,0 +1,70 @@
+{
+ "clip_id": "dYQ-nXyfhho_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dYQ-nXyfhho_000030.events.json",
+  "video": "dYQ-nXyfhho_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Cymbal",
+    "Drum roll",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum set being played by the band on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "The drum set is visible and being played for the whole clip, matching the drum, drum kit, snare, bass drum and cymbal tags. The low-confidence drum roll and hi-hat events are consistent with the same kit and are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a band performing on stage, with a drum set and sheet music stands visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip with moderate confidence. A band performing is visible, but only a drum set is shown as a source, and the edited overlay could mean added background music, so the source is not clearly on screen."
+  }
+ ],
+ "notes": "The drum events are merged into one on-screen sound. The general Music tag is kept as uncertain and not removed, since other instruments or a backing track may be involved and only the drum set is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2570,
+  "output_tokens": 1012
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ivfYYXdv9BrG6D8Q"
+}

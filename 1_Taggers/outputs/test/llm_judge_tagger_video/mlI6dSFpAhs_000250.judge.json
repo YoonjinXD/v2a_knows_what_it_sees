@@ -1,0 +1,56 @@
+{
+ "clip_id": "mlI6dSFpAhs_000250",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mlI6dSFpAhs_000250.events.json",
+  "video": "mlI6dSFpAhs_000250.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Saxophone",
+    "Wind instrument, woodwind instrument",
+    "Harmonica",
+    "Clarinet",
+    "Brass instrument",
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and instrument labels cover the whole clip, with the strongest evidence from the Music tags (0.47 and 0.34). The video shows a person receiving cupping therapy, with no musical instrument or performer visible, so the music is likely added in editing. The individual instrument labels are weak and inconsistent between models, but they all describe the same musical content."
+  }
+ ],
+ "notes": "Only one sound is listed. The video's visible sources (suction and sliding from cupping therapy) have no matching tagger events, so they are not listed. The instrument-specific tags are merged into the music sound as hierarchy duplicates or weak alternatives.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2769,
+  "output_tokens": 1075
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDNzACfyQkCYDjR"
+}

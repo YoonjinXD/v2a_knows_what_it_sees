@@ -1,0 +1,68 @@
+{
+ "clip_id": "3_OLj6XChvM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3_OLj6XChvM_000030.events.json",
+  "video": "3_OLj6XChvM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Engine",
+    "Engine starting",
+    "Accelerating, revving, vroom",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "car interior with steering wheel, dashboard and gear shift, with the car shown idling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car labels cover the full 0.0-2.9 s span and the engine sub-labels overlap them. The video shows a car idling, so the engine sound has a visible source. Tagger confidences are low, but the visual context supports the sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 4.8 to 8.65 s at confidence 0.6, with both taggers agreeing. No instrument or performer is visible, and the scene is a static car interior, so the music is likely added in editing."
+  }
+ ],
+ "notes": "Two distinct sounds after merging the vehicle/engine hierarchy. The engine sound is kept because the car is visibly idling. The music is removed because no source is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2336,
+  "output_tokens": 854
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gtdPYWD6349tZDdL"
+}

@@ -1,0 +1,83 @@
+{
+ "clip_id": "EIzBD62ja8E_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EIzBD62ja8E_000030.events.json",
+  "video": "EIzBD62ja8E_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Acoustic guitar",
+    "Plucked string instrument",
+    "Musical instrument",
+    "Flamenco"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "man playing a classical guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "A man is visibly playing a classical guitar for the whole clip, so the guitar sound has a visible source. The guitar-family labels overlap and are low-confidence (0.21-0.29) but consistent across both taggers. Flamenco is a genre guess with low confidence and is merged here."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "man playing a classical guitar",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected at moderate confidence (0.62) by both taggers across the whole clip. The guitar playing is a plausible visible source, but the VLM marks the video as a static image while also describing a man playing, so the conflict leaves the source unclear. Not removed."
+  },
+  {
+   "name": "zither",
+   "audioset_labels": [
+    "Zither"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.0,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "zither",
+   "reason": "A brief 0.35 s event at the clip end, heard only by BEATs (0.54 vs PANNs 0.04). No zither is visible, and the event is likely a false detection of the guitar."
+  }
+ ],
+ "notes": "The VLM reports the video as a static image yet describes a man playing guitar, which conflicts with the motion implied by the audio. Nothing is removed, since the guitar is visible and the other sounds are either uncertain or false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2382,
+  "output_tokens": 1568
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gek8zQ9q6eg2w3WZ"
+}

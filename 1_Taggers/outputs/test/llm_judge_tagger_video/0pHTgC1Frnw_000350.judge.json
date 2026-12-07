@@ -1,0 +1,88 @@
+{
+ "clip_id": "0pHTgC1Frnw_000350",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0pHTgC1Frnw_000350.events.json",
+  "video": "0pHTgC1Frnw_000350.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.49), but the only visible subject is a person applying makeup and no instrument or performer is shown. The video has an edited overlay, which suggests the music was added in editing."
+  },
+  {
+   "name": "mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone",
+    "Vibraphone",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "marimba xylophone",
+   "reason": "Pitched mallet sounds are heard from 0.3 to 7.5 s from both taggers, with confidences of 0.2 to 0.31. No marimba, vibraphone or glockenspiel is visible; the only visible source is a person applying makeup."
+  },
+  {
+   "name": "piano or keyboard",
+   "audioset_labels": [
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Two brief events at very low confidence (0.07 and 0.06), with the beats tagger scoring 0.02 on both. The evidence is too weak to believe a keyboard is playing."
+  }
+ ],
+ "notes": "The music and mallet sounds are probably one background score, but they are kept as two sounds. Both are off-screen because no instrument is visible. The makeup-application sounds (brushing, squeezing) are not among the tagger events, so they are not listed.",
+ "remove": [
+  "background music",
+  "marimba xylophone"
+ ],
+ "usage": {
+  "input_tokens": 2763,
+  "output_tokens": 1152
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htAVayq5pD2Rr89F"
+}

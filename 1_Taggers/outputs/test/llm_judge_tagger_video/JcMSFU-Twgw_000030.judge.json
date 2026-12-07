@@ -1,0 +1,97 @@
+{
+ "clip_id": "JcMSFU-Twgw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JcMSFU-Twgw_000030.events.json",
+  "video": "JcMSFU-Twgw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "banjo playing",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Banjo",
+    "Plucked string instrument",
+    "Guitar",
+    "Acoustic guitar",
+    "Strum",
+    "Ukulele",
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.5
+    },
+    {
+     "start": 7.35,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "man playing a banjo",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo playing",
+   "reason": "A banjo is visible and the man is playing it throughout the clip, so the instrument tags (Banjo, Plucked string instrument, Strum) match a visible source. The Ukulele, Guitar and Mandolin tags are likely confusions within the same instrument family."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 8.1
+    },
+    {
+     "start": 8.7,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech over the first span (confidence 0.49), but the video reports no one speaking or singing on screen and the only visible person is playing the banjo. The weaker second span (PANNs 0.05) is consistent with the same off-screen voice."
+  },
+  {
+   "name": "small room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room acoustics",
+   "reason": "A single brief event at confidence 0.08 that is weak in both taggers, so it is too thin to trust."
+  }
+ ],
+ "notes": "The banjo and its harmonic-family tags are merged into one on-screen sound and are kept. The speech is the only candidate for removal, because no speaker is visible. The clip has no static-image or overlay issues.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3405,
+  "output_tokens": 1668
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1heH62tqcjmF3K6ao"
+}

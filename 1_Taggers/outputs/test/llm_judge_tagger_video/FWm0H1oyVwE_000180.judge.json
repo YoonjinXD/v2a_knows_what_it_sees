@@ -1,0 +1,47 @@
+{
+ "clip_id": "FWm0H1oyVwE_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FWm0H1oyVwE_000180.events.json",
+  "video": "FWm0H1oyVwE_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.6
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Two brief events at confidence about 0.3, with PANNs scoring only 0.01 and BEATs 0.6-0.64, so only one tagger hears them weakly. The scene is a diver and fish on a shipwreck with no whales visible, but the audio evidence is too inconsistent to trust, so the sound is marked as a false detection and kept."
+  }
+ ],
+ "notes": "Only one sound was detected. Both tagger events are the same label and were merged. Because PANNs barely detects them, they are treated as likely false detections rather than off-screen whale sounds, and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2018,
+  "output_tokens": 435
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4aJBEUEDoK51Ts4"
+}

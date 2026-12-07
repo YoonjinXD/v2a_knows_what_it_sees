@@ -1,0 +1,112 @@
+{
+ "clip_id": "WHPs1ypOoNc_000327",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WHPs1ypOoNc_000327.events.json",
+  "video": "WHPs1ypOoNc_000327.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected in two segments with moderate confidence (0.53 and 0.46) from both taggers. The video reports no one speaking or singing on screen, and the clip has an edited overlay, so this is likely narration or voice-over."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.25
+    },
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "lacrosse players running on the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "Run is tagged at low confidence (0.25 and 0.14), but the video shows lacrosse players running on the field, which plausibly produces it. Not removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events with very low confidence (0.16 and 0.15), and the environment label is not supported by any specific visible source. Too weak to believe."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd (0.11) and Cheering (0.09) are both very low confidence, and BEATS scores cheering at only 0.06. The video does not show a crowd, so this is likely a false detection."
+  }
+ ],
+ "notes": "The video reports one person, yet describes a lacrosse game with multiple players running, so the people count may be unreliable. The referee whistle appears in the video description but has no matching audio event, so it was not listed. Speech was judged off-screen because no one is shown speaking and the clip has edited overlays.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2384,
+  "output_tokens": 2089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iT9Q95dSYrL6c1vb"
+}

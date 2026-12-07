@@ -1,0 +1,110 @@
+{
+ "clip_id": "NSbXOm-dmxs_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NSbXOm-dmxs_000170.events.json",
+  "video": "NSbXOm-dmxs_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 7.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across most of the clip (confidence 0.72 and 0.64 on the main spans, with a weaker 0.28 at the end), but the video reports no one speaking on screen. The two people visible are not shown talking, so the voice comes from an unseen source such as narration."
+  },
+  {
+   "name": "pouring water",
+   "audioset_labels": [
+    "Pour",
+    "Trickle, dribble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "water being poured over a man's head",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pouring water",
+   "reason": "A visible water pour matches the sound, but the tagger scores are very low (Pour 0.24, Trickle 0.1) and the two models disagree on Pour (0.12 vs 0.36), so the evidence is too thin to decide."
+  },
+  {
+   "name": "water splash",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Slosh",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Three weak, overlapping water labels (confidences 0.07 to 0.11) with beats_conf near 0 for Splash and Slosh. The evidence is too inconsistent to believe the sound is there."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "One brief event at confidence 0.08, with panns 0.11 and beats 0.05. No boat or water vehicle is visible, so this is a weak, likely spurious detection."
+  }
+ ],
+ "notes": "Speech is the main sound and is off-screen because the people on screen are not speaking. The water-related events are weak and sporadic; the pour is plausibly on-screen but too uncertain to act on, and none of the water-related sounds are removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2432,
+  "output_tokens": 1979
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hbYVNna1MuXauBv7"
+}

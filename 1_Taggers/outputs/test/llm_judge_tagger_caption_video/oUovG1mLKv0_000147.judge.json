@@ -1,0 +1,95 @@
+{
+ "clip_id": "oUovG1mLKv0_000147",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oUovG1mLKv0_000147.events.json",
+  "video": "oUovG1mLKv0_000147.video_tags.json",
+  "caption": "oUovG1mLKv0_000147.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "firefighters standing and talking on screen, 3 people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged over the whole clip at 0.61 confidence by both taggers, and the caption describes alternating male and female speakers. The video shows firefighters standing and talking, so the speech has a visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief 0.65 s Music event at low confidence (0.23), with PANNs at 0.11, and the caption reports no music."
+  },
+  {
+   "name": "vehicle sounds",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Outside, rural or natural",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle, Car and environment labels are all low confidence (0.08 to 0.16), with the strongest at 0.16, and the caption does not mention vehicles. The video shows no vehicle, so the evidence is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound. The remaining events are weak, scattered and not confirmed by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2882,
+  "output_tokens": 610
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzN7DazjZyBNZMW7c"
+}

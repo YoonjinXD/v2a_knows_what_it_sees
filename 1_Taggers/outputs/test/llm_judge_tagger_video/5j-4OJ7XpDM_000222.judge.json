@@ -1,0 +1,68 @@
+{
+ "clip_id": "5j-4OJ7XpDM_000222",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5j-4OJ7XpDM_000222.events.json",
+  "video": "5j-4OJ7XpDM_000222.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "blue tit bird perched on a branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A blue tit is visible on a branch for the whole clip, and both taggers agree on bird calls from 0 to 5.45 s. The brief 7.35-7.7 s event is weaker but fits the same visible bird."
+  },
+  {
+   "name": "cricket or insect sound",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "Both labels are low confidence (0.19 and 0.21), and BEATs scores them only 0.09 and 0.11 while PANNs is 0.30 and 0.31. No insect is visible, and the events sit right after the clear bird calls, so the detection is inconsistent."
+  }
+ ],
+ "notes": "The clip shows a single blue tit with no people or instruments. The only confident sound is the bird call in the first 5.45 s. The late cricket/insect detection is weak and unsupported by the video, so it is treated as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2355,
+  "output_tokens": 960
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCyvBNZ5JY4d4Hp6"
+}

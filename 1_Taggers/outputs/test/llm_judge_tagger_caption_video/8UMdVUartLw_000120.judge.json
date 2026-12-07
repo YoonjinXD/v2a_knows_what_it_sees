@@ -1,0 +1,59 @@
+{
+ "clip_id": "8UMdVUartLw_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8UMdVUartLw_000120.events.json",
+  "video": "8UMdVUartLw_000120.video_tags.json",
+  "caption": "8UMdVUartLw_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Only the caption reports wind, with no audio event to give timing. The outdoor greenery could make it ambient, but the sound is unconfirmed, so it is kept."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Only the caption mentions a zipper opening or closing, with no audio event and no visible source. The evidence is too thin to decide."
+  },
+  {
+   "name": "camera click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions a camera click, with no audio event and no visible camera. The evidence is too thin to decide."
+  }
+ ],
+ "notes": "The taggers returned no audio events, and the caption reports no speech or music. The three caption-only sounds have no timing and are never removed. The video shows guinea pigs chewing grass, but no audio event or caption mentions chewing, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2328,
+  "output_tokens": 732
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1YYgK2fC6U4c9Psm"
+}

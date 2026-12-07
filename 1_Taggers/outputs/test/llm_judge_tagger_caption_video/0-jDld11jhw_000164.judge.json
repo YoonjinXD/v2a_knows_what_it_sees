@@ -1,0 +1,69 @@
+{
+ "clip_id": "0-jDld11jhw_000164",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-jDld11jhw_000164.events.json",
+  "video": "0-jDld11jhw_000164.video_tags.json",
+  "caption": "0-jDld11jhw_000164.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing (brass music)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in a suit playing a trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass and trumpet taggers fire across the whole clip, the caption describes a brass melody with no background score, and the video shows the man playing a trumpet throughout."
+  },
+  {
+   "name": "trombone",
+   "audioset_labels": [
+    "Trombone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "Two brief trombone events are heard only weakly (mean confidence about 0.2, PANNs 0.11), and no trombone is visible; the caption's trombone mention is likely a confusion with the trumpet."
+  }
+ ],
+ "notes": "The caption's piano, violin and cello accompaniment is not supported by the taggers or the video, so it was not listed as a separate sound. The visible organ is not reflected in the audio events. The trumpet is the only visible sound source and is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2868,
+  "output_tokens": 1284
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxor4gVa3knP3xJj1"
+}

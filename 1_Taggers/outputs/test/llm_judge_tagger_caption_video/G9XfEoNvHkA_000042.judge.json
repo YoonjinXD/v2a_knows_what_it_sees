@@ -1,0 +1,92 @@
+{
+ "clip_id": "G9XfEoNvHkA_000042",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "G9XfEoNvHkA_000042.events.json",
+  "video": "G9XfEoNvHkA_000042.video_tags.json",
+  "caption": "G9XfEoNvHkA_000042.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief 0.35 s event at confidence 0.17 (PANNs 0.16, BEATs 0.18), not mentioned by the caption, and no vehicle is visible in the scene."
+  },
+  {
+   "name": "animal sound (early)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event at confidence 0.16 (PANNs 0.13, BEATs 0.19), not mentioned by the caption, and too weak to be believed."
+  },
+  {
+   "name": "chinchilla vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "chinchilla sitting and looking around on a white surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chinchilla squeaking",
+   "reason": "The two animal tags at 7.7-8.95 s are the same sound and reach moderate confidence (0.26, with PANNs 0.23 and BEATs 0.28). The only animal on screen is a chinchilla, which the video says may chirp, so the source is visible."
+  },
+  {
+   "name": "low rumbling sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low rumbling sound",
+   "reason": "The caption describes a low rumbling sound, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The clip has no speech or music. The only moderately supported sound is the chinchilla's vocalization, which is on screen. The other tagged events are weak and were marked as false detections, and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2551,
+  "output_tokens": 1779
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzH9nfTR7wUn6CzVY"
+}

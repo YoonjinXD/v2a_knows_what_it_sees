@@ -1,0 +1,98 @@
+{
+ "clip_id": "gZX50sNGgwE_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gZX50sNGgwE_000010.events.json",
+  "video": "gZX50sNGgwE_000010.video_tags.json",
+  "caption": "gZX50sNGgwE_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "sewing machine",
+   "reason": "The caption describes a sewing machine at the start, and the taggers hear it weakly (confidence 0.09 to 0.13) in two short events. The video shows only two anchored ships, with no sewing machine or person in view."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Car",
+    "Idling",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two anchored ships, possibly a ship engine hum (not a vehicle)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption describes a vehicle engine revving and driving away, and the taggers agree with moderate confidence (the 4.8 to 10.01 s Vehicle event reaches 0.30). No car or truck is shown, but the stationary ships could plausibly produce an engine hum, so the source is ambiguous."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "One brief event at 7.05 to 7.35 s is heard weakly, with confidence 0.07 and BEATs at only 0.02, and the caption does not mention it."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, showing two ships under a clear sky. Speech and music are absent from both the taggers and the caption. The sewing machine is judged off-screen because nothing visible makes that sound. The vehicle engine stays uncertain because the ships are the only candidate source.",
+ "remove": [
+  "sewing machine"
+ ],
+ "usage": {
+  "input_tokens": 3049,
+  "output_tokens": 2516
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzwLe6Noc3oC4aCKu"
+}

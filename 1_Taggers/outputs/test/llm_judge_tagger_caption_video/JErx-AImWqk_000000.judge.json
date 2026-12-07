@@ -1,0 +1,131 @@
+{
+ "clip_id": "JErx-AImWqk_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JErx-AImWqk_000000.events.json",
+  "video": "JErx-AImWqk_000000.video_tags.json",
+  "caption": "JErx-AImWqk_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 9.76
+    }
+   ],
+   "visible_source": "puppy sitting on a tiled floor, looking up and moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events from both taggers (Dog confidence about 0.6) across the clip, and the caption describes a dog barking. The puppy is the visible source, so the sound is on screen."
+  },
+  {
+   "name": "dog growling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog growling",
+   "reason": "The caption mentions a dog growling, but no audio event supports it and it has no timing. It may be part of the barking, so it is kept."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping, but no audio event or visible bird supports it. It is never removed without timing evidence."
+  },
+  {
+   "name": "yip vocalization",
+   "audioset_labels": [
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.76
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog yip",
+   "reason": "Yip events are brief and low-confidence (about 0.1 to 0.14) and heard weakly by both taggers. They are likely noise or part of the dog vocalizations."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 6.4-6.65 s with PANNs confidence 0.0 and BEATs 0.55. The caption reports no speech and there are no people on screen."
+  }
+ ],
+ "notes": "The clip is a puppy on a tiled floor, and the dog barking is the only well-supported sound. The bird and growl come from the caption alone and have no timing, so they are uncertain and not removed. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3519,
+  "output_tokens": 1528
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxqL8ggtuKAmgRZQs"
+}

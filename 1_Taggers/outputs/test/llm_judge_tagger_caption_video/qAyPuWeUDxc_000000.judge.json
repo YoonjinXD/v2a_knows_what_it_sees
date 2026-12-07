@@ -1,0 +1,64 @@
+{
+ "clip_id": "qAyPuWeUDxc_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAyPuWeUDxc_000000.events.json",
+  "video": "qAyPuWeUDxc_000000.video_tags.json",
+  "caption": "qAyPuWeUDxc_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fly buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a fly perched on a plant stem",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "fly buzzing",
+   "reason": "Fly and Insect taggers both fire at 0.65-0.66 over the whole clip, Mosquito is weaker but overlaps the same buzz, and the caption describes a fly buzzing. The video shows a fly on a plant stem, so the source is visible."
+  },
+  {
+   "name": "bee or wasp buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc."
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bee buzzing",
+   "reason": "Only one tagger label at low confidence (0.25, with PANNs 0.25 and BEATs 0.26), and the caption's mention of a bee or wasp conflicts with the video, which shows only a fly. The evidence is too weak to trust."
+  }
+ ],
+ "notes": "The clip is a static image of a fly, so the buzzing is most likely the visible fly. The bee/wasp sound is treated as a weak, likely spurious detection. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2551,
+  "output_tokens": 1075
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHPqtzLSFQBDLmd2"
+}

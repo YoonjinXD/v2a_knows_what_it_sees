@@ -1,0 +1,66 @@
+{
+ "clip_id": "zF4yWUxbEME_000008",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zF4yWUxbEME_000008.events.json",
+  "video": "zF4yWUxbEME_000008.video_tags.json",
+  "caption": "zF4yWUxbEME_000008.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Medium engine (mid frequency)",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "black Ferrari sports car revving its engine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (0.43, both taggers) and car and revving events overlap from about 2.6s to the end, and the caption describes an idling engine followed by revving. The video shows a Ferrari visibly revving, so the source is on screen."
+  },
+  {
+   "name": "motorcycle",
+   "audioset_labels": [
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "A single brief event of 0.42s at low confidence (0.10) from both taggers, not mentioned by the caption, and no motorcycle is visible."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, so the scene has no people or speech. The only real sound is the car engine, whose source is visible. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2712,
+  "output_tokens": 941
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfiHtdj5ihMrN9Ng"
+}

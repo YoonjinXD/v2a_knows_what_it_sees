@@ -1,0 +1,135 @@
+{
+ "clip_id": "Gh0gZF6SAFk_000192",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Gh0gZF6SAFk_000192.events.json",
+  "video": "Gh0gZF6SAFk_000192.video_tags.json",
+  "caption": "Gh0gZF6SAFk_000192.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brief horn at clip start",
+   "audioset_labels": [
+    "Foghorn",
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "air horn",
+   "reason": "Both horn labels are very weak (confidence 0.06 and 0.08, with PANNs and BEATs each near or below 0.11), and the event lasts only 0.35 s. The caption's opening air horn may match, but the tagger evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "air horn / car horn",
+   "audioset_labels": [
+    "Air horn, truck horn",
+    "Outside, urban or manmade",
+    "Vehicle",
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "air horn",
+   "reason": "Several horn and vehicle labels agree on 4.5-5.75 s at moderate confidence (0.22 to 0.31), and the caption describes a second air horn. The video shows a child being tickled near a fence with no vehicle or horn visible, so the source is off-screen."
+  },
+  {
+   "name": "speech (woman and man voices)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.35 to 0.54 confidence across three spans, and the caption reports a woman's and a man's voice. The caption says it is not a voice-over, but the video reports no one speaking or singing on screen, so the voices come from unseen people."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only BEATs hears music (0.57) while PANNs scores it 0.0, and the event is a brief 0.3 s overlap inside the speech. The caption reports no music, so the evidence is inconsistent."
+  },
+  {
+   "name": "scream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption mentions a scream, but no audio event supports it and it has no timing. The video shows a child being tickled, which could explain a laugh or scream on screen."
+  },
+  {
+   "name": "car engine starting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine starting, but no tagger event supports it and it has no timing. No vehicle is visible in the video description."
+  }
+ ],
+ "notes": "The clip has an edited overlay and the video shows a child being tickled near a fence. The speech verdict rests on the video's report that no one speaks on screen, so it is the main removal decision and is worth a manual check.",
+ "remove": [
+  "air horn",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2993,
+  "output_tokens": 2866
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzouJuNBEPHWV6L8X"
+}

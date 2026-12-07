@@ -1,0 +1,91 @@
+{
+ "clip_id": "g0RO_LNR_hQ_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g0RO_LNR_hQ_000039.events.json",
+  "video": "g0RO_LNR_hQ_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.4
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "Four low-confidence events (0.07 to 0.3 mean confidence) with PANNs scores of 0.07 to 0.17, so the taggers mostly disagree and the sound is not convincingly present. Nothing visible in the underwater scene would produce a stomach rumble."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event (0.65 s) with a confidence of 0.32, where PANNs scores it at 0.01 and only BEATs (0.64) hears it. No instrument or performer is visible, so the taggers' conflict makes the detection unreliable."
+  },
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.9,
+     "end": 5.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "A brief 0.35 s event where PANNs gives 0.05 and only BEATs gives 0.63. No whale or marine animal is visible, and the water is the only visible source, so the detection is inconsistent."
+  }
+ ],
+ "notes": "All detections are weak or single-tagger events with no clear visible source, so nothing is marked for removal. The only visible sound source is water bubbling, which the taggers did not report.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2264,
+  "output_tokens": 1067
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1irTG4LBA7q9VnRgB"
+}

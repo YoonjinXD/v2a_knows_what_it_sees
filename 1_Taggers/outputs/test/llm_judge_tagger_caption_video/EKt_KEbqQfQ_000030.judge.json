@@ -1,0 +1,67 @@
+{
+ "clip_id": "EKt_KEbqQfQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EKt_KEbqQfQ_000030.events.json",
+  "video": "EKt_KEbqQfQ_000030.video_tags.json",
+  "caption": "EKt_KEbqQfQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with moderate-to-high confidence (0.73, both taggers agree), and the caption confirms music that is not a background score. The visible drum machine could produce electronic music, but the caption describes piano and strings that are not visible, so the source is unclear."
+  },
+  {
+   "name": "drum machine beats",
+   "audioset_labels": [
+    "Drum machine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "person adjusting knobs and pressing buttons on a drum machine, with a MIDI controller visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum machine",
+   "reason": "Both drum machine events are low-confidence (about 0.18 to 0.19), but both taggers hear them and the caption describes a rhythmic beat and clicks. A person is visibly operating a drum machine, so the source is on screen."
+  }
+ ],
+ "notes": "The caption's piano and strings are not visible and no tagger supports them, so they were not listed as a separate sound. The short electronic music event at 7.35-7.7 s (confidence 0.16) was merged into the music sound rather than kept as its own event. No speech was reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2716,
+  "output_tokens": 1335
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux22pegqWNaKW144ro"
+}

@@ -1,0 +1,80 @@
+{
+ "clip_id": "5QI6qaX5DNg_000238",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5QI6qaX5DNg_000238.events.json",
+  "video": "5QI6qaX5DNg_000238.video_tags.json",
+  "caption": "5QI6qaX5DNg_000238.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0.0-1.6 s by both taggers (confidence 0.46) and the caption describes a man speaking at the start. The video shows one person, chopping wood, who is not speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "wood chopping impacts",
+   "audioset_labels": [
+    "Chop",
+    "Chop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person chopping wood with an axe on a log",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "Two Chop events (1.3-4.8 s and 8.65-9.6 s, confidence about 0.33) are supported by the caption's hammer-like hitting and hammering sounds. The video shows a person chopping wood with an axe, so the source is visible."
+  },
+  {
+   "name": "person breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "Only the caption mentions breathing, with no audio event and no timing. The chopping person is visible and could be the source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The two Chop events are merged into one wood-chopping sound. The caption's hammer wording matches the visible axe chopping. The speech is judged off-screen because the only person visible is not speaking.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2484,
+  "output_tokens": 1175
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSGsVNKwQQPGf2Bp"
+}

@@ -1,0 +1,129 @@
+{
+ "clip_id": "Xrvio1TAIt8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Xrvio1TAIt8_000030.events.json",
+  "video": "Xrvio1TAIt8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or pigeon vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Coo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird vocalization",
+   "reason": "Moderate tagger agreement (confidence 0.22 to 0.43) on bird sounds in the first 1.6 s, but the video lists only a cat and rooftop objects and no birds are visible, so the source is not shown."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.2,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A brief 0.4 s event heard only by BEATs (0.58); PANNs scores it 0.0, so the evidence is too weak to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 2.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 5.8,
+     "end": 6.35
+    },
+    {
+     "start": 6.6,
+     "end": 6.8
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The video reports no people on screen and no one speaking, so the voice is likely narration or off-screen speech. Most events are weak in PANNs, but the 7.7-9.3 s event is sustained and heard by both taggers."
+  },
+  {
+   "name": "cattle moo",
+   "audioset_labels": [
+    "Moo",
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.3
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 3.6,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "BEATs scores these high (0.58 to 0.70) but PANNs gives near-zero scores (0.01 to 0.15), and no cattle are visible, so the detection is inconsistent."
+  }
+ ],
+ "notes": "The video shows a cat walking on a rooftop, and a cat meow or purr would be a plausible source, but no meow is tagged. The speech and bird calls are judged off-screen because no people or birds are visible, and the moo events are discarded as inconsistent between the two taggers.",
+ "remove": [
+  "bird vocalization",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2898,
+  "output_tokens": 2541
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieJNBpKB3m3hgZ7u"
+}

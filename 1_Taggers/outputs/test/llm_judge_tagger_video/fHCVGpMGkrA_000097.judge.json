@@ -1,0 +1,54 @@
+{
+ "clip_id": "fHCVGpMGkrA_000097",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fHCVGpMGkrA_000097.events.json",
+  "video": "fHCVGpMGkrA_000097.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Purr",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 8.05
+    },
+    {
+     "start": 8.9,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "a fluffy cat being petted by a person on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "A cat is visible and the video describes soft purring as a possible sound, so the source is plausibly on screen. However, all tagger confidences are low (about 0.26-0.32), and PANNs scores are near zero for the later events, so the evidence conflicts and is too thin to confirm."
+  }
+ ],
+ "notes": "All events are low-confidence and the later purr events are heard only by BEATs. The cat is the only plausible source, so the sound is kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2338,
+  "output_tokens": 910
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPfx9uWLCETfwTr4"
+}

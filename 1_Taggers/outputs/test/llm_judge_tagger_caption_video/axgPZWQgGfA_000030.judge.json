@@ -1,0 +1,154 @@
+{
+ "clip_id": "axgPZWQgGfA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "axgPZWQgGfA_000030.events.json",
+  "video": "axgPZWQgGfA_000030.video_tags.json",
+  "caption": "axgPZWQgGfA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "quack",
+   "audioset_labels": [
+    "Quack",
+    "Duck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.15,
+     "end": 2.1
+    },
+    {
+     "start": 7.65,
+     "end": 8.6
+    },
+    {
+     "start": 8.95,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "duck quacking",
+   "reason": "Caption reports a quack and BEATS strongly detects Quack/Duck events (0.76 to 0.87), though PANNs scores are near zero. The only visible creature is a bird in a static game image, which does not depict a duck, so the quacking has no visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 4.4,
+     "end": 5.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events have low mean confidence (0.19 to 0.30), PANNs scores are very low, and the caption says there is no music. The evidence is too weak and inconsistent to believe it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event at confidence 0.11, with both taggers weak and the caption reporting no speech and no one on screen."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "One brief event at confidence 0.06 with BEATS at 0.0 and PANNs at 0.11. The caption does not mention it and no vehicle is visible."
+  },
+  {
+   "name": "whoosh sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "Caption mentions a whoosh sound, but no audio event supports it and it has no timing. The game screen shows a bird flying away, which could plausibly be the source."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "Caption mentions a series of clicks, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "beeping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping sound",
+   "reason": "Caption mentions a series of beeps, but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "The clip is a pixelated game screen with a static image and overlay, so game-style sound effects are likely. The quack is the only well-supported sound, and it is judged off-screen because no duck is shown. The other tagger events are weak and the caption reports no speech or music.",
+ "remove": [
+  "duck quacking"
+ ],
+ "usage": {
+  "input_tokens": 2953,
+  "output_tokens": 2205
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMZM2uJ7XGYsm82Z"
+}

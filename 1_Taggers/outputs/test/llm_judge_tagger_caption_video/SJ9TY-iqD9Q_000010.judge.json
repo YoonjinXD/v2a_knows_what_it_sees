@@ -1,0 +1,140 @@
+{
+ "clip_id": "SJ9TY-iqD9Q_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SJ9TY-iqD9Q_000010.events.json",
+  "video": "SJ9TY-iqD9Q_000010.video_tags.json",
+  "caption": "SJ9TY-iqD9Q_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "kids song music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 6.1
+    },
+    {
+     "start": 6.35,
+     "end": 6.65
+    },
+    {
+     "start": 6.95,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "television playing an animated kids show",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Taggers give moderate music confidence (0.44-0.54, BEATs stronger) and the caption describes a kids song, but the caption's yes/no music answer is no. The visible TV could be the source, which would make it on screen, so the verdict is uncertain."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.6
+    },
+    {
+     "start": 3.15,
+     "end": 3.35
+    },
+    {
+     "start": 3.85,
+     "end": 4.1
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The 4.5-7.35 s speech event has moderate confidence (0.38), but the 3.15-3.35 and 3.85-4.1 s events are very weak (PANNs 0.04-0.05) and likely false. The caption reports a child's voice while its speech answer is no, and no one is shown speaking, so the verdict is uncertain."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Child singing",
+    "Female singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    },
+    {
+     "start": 8.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    },
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "The caption describes a child's voice singing along and taggers report child singing at low-to-moderate confidence (0.23-0.34). The visible child is watching TV and is not singing on screen, and the singing may come from the TV, so the verdict is uncertain."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions a camera shutter click, with no audio event or timing, and no camera is visible. It may not be present, so it is left uncertain and not removed."
+  },
+  {
+   "name": "paper crumpling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "paper crumpling",
+   "reason": "Only the caption mentions paper being crumpled, with no audio event or timing, and no paper is visible. It may not be present, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "Nothing is removed because the TV, the child and the sounds are all ambiguous. The taggers are weak overall, and the caption's yes/no answers conflict with its own description of a kids song and child singing. Very short low-confidence speech and singing events are likely false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3123,
+  "output_tokens": 3526
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxms7ghEVnyni86dx"
+}

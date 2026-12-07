@@ -1,0 +1,64 @@
+{
+ "clip_id": "0x9TnOQ5Nhw_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0x9TnOQ5Nhw_000020.events.json",
+  "video": "0x9TnOQ5Nhw_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "pigeon/bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Coo",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.45
+    }
+   ],
+   "visible_source": "pigeons moving around inside a bird cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Pigeons are clearly visible throughout the clip and the video notes possible cooing; both taggers hear bird/pigeon sounds across the full duration (Pigeon, dove conf 0.65, Bird conf 0.77)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event of under one second with low confidence (0.35, panns 0.21), and no people are visible or speaking on screen, so the detection is likely spurious."
+  }
+ ],
+ "notes": "The bird sounds are on-screen and the speech detection is weak and unsupported by the video, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2207,
+  "output_tokens": 695
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hxNhD6C45mkjvDYM"
+}

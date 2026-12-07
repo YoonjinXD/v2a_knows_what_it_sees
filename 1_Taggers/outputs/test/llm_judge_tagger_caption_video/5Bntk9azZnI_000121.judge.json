@@ -1,0 +1,138 @@
+{
+ "clip_id": "5Bntk9azZnI_000121",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5Bntk9azZnI_000121.events.json",
+  "video": "5Bntk9azZnI_000121.video_tags.json",
+  "caption": "5Bntk9azZnI_000121.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "race car engine and vehicle noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "race car in the pit stop; mechanics working on a car",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both taggers and the caption report a vehicle, engine revving and a car passing, and a race car is visible in the pit stop, so the source is plausibly on screen. Tagger confidences are low, but the caption supports them."
+  },
+  {
+   "name": "man yelling / speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at 0.95-5.75 s and the caption describes a man yelling (not a voice-over). The video reports no one speaking on screen, though mechanics may be shouting during the pit stop, so the source is unclear."
+  },
+  {
+   "name": "background rock music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 8.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports a fast-paced rock song as background score, and the taggers hear music at the clip start and end. No instrument or performer is visible, so the music is added in editing."
+  },
+  {
+   "name": "mechanical ratchet and gears",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.35
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ratchet tool",
+   "reason": "Only BEATs hears these brief low-confidence mechanical events (PANNs scores are 0), and the caption does not mention them. The evidence is too weak to confirm."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "A single brief event with very low confidence (0.08) from both taggers, not mentioned by the caption."
+  }
+ ],
+ "notes": "The video has an edited overlay and no visible speaker, so the speech and music verdicts depend on the caption's yes/no answers. The speech is kept as uncertain because mechanics are shown and may be shouting. Only the background music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3260,
+  "output_tokens": 2882
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyMqbwhz6wcL9vLJN"
+}

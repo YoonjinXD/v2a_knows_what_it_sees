@@ -1,0 +1,112 @@
+{
+ "clip_id": "QKhVI1l78Uc_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QKhVI1l78Uc_000014.events.json",
+  "video": "QKhVI1l78Uc_000014.video_tags.json",
+  "caption": "QKhVI1l78Uc_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a motor vehicle on a road and a passing car, but the taggers are weak (confidence about 0.21) and the video shows only a glider over a coastline, with no road or car. The only visible vehicle is the glider, whose sound is not clearly a motor vehicle, so the evidence conflicts."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.1
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "outdoor coastal environment during skydiving flight",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption reports wind blowing and the taggers report wind noise, although with low confidence. The clip shows an open outdoor aerial scene where wind is expected, so it is ambient sound of the environment shown."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Only the taggers report a boat, with low confidence (0.07 to 0.10), and the beats model scores it very low (0.03 to 0.05). The caption does not mention it and no boat is visible."
+  },
+  {
+   "name": "eruption",
+   "audioset_labels": [
+    "Eruption"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Two brief events with low confidence (about 0.10 to 0.12) and inconsistent model scores, one of which is very low for beats (0.06). The caption does not mention an explosion, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The video is game footage with an edited overlay (map, health bar, ammo count), so sounds may be added in editing. All audio events are low-confidence, and the caption reports no speech or music.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2885,
+  "output_tokens": 2032
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxksGNnJS491HwvYB"
+}

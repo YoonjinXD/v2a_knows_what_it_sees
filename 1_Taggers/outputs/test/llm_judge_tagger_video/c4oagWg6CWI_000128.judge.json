@@ -1,0 +1,62 @@
+{
+ "clip_id": "c4oagWg6CWI_000128",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c4oagWg6CWI_000128.events.json",
+  "video": "c4oagWg6CWI_000128.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clink",
+   "audioset_labels": [
+    "Chink, clink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clinking sound",
+   "reason": "A single brief event at 0.0-0.3 s with confidence 0.15, weakly heard by both taggers (PANNs 0.12, BEATs 0.18). Nothing on screen clearly makes a clink."
+  },
+  {
+   "name": "water dripping or pouring",
+   "audioset_labels": [
+    "Drip",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person pouring water into a bowl",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water pouring",
+   "reason": "Drip and Liquid are overlapping labels for the same 1.3 s span, with low confidence (0.2 and 0.12) and weak BEATS scores (0.06 and 0.05). The audio evidence is thin, though a visible person pours water, so the sound is plausible and not removed."
+  }
+ ],
+ "notes": "Only two distinct tagger sounds. Neither is removed. The clink is a weak single-event detection. The water sound matches visible pouring but its audio evidence is weak, so it is not treated as a confirmed sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2083,
+  "output_tokens": 937
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijm1D3GQSRa4b4iW"
+}

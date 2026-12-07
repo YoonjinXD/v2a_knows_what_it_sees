@@ -1,0 +1,105 @@
+{
+ "clip_id": "tIRHm8VhK_4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tIRHm8VhK_4_000030.events.json",
+  "video": "tIRHm8VhK_4_000030.video_tags.json",
+  "caption": "tIRHm8VhK_4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sitar music",
+   "audioset_labels": [
+    "Sitar",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing sitar on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "Music is detected across the clip by both taggers (0.64), sitar events are heard, and the caption describes a sitar; the video shows a woman playing a sitar."
+  },
+  {
+   "name": "tabla percussion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "The caption mentions a tabla, but no audio event supports it and no tabla is visible in the video; it has no timing and is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports music with a fusion of electronic beats that is not a background score, and the video shows only a sitar player, so the electronic part is unexplained; the music is likely the sitar performance itself, so this is kept as uncertain."
+  },
+  {
+   "name": "carnatic music",
+   "audioset_labels": [
+    "Carnatic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "carnatic music",
+   "reason": "Very low confidence (0.08 to 0.11) brief events heard only weakly, and the caption does not mention Carnatic music."
+  }
+ ],
+ "notes": "The sitar is the main on-screen source. The electronic beats and tabla are not supported by the video or by a clear audio event, so they are left uncertain and never removed. Low-confidence Musical instrument events are merged into the sitar and carnatic detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2866,
+  "output_tokens": 719
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQ6YQsfxfotVCtq2"
+}

@@ -1,0 +1,124 @@
+{
+ "clip_id": "SZGBlB8DlYM_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SZGBlB8DlYM_000016.events.json",
+  "video": "SZGBlB8DlYM_000016.video_tags.json",
+  "caption": "SZGBlB8DlYM_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech tagger (0.45, both models agree) and the caption's narrative describe men and women talking, but the caption's yes/no speech answer is no and the video shows zero people, so the speakers are not on screen."
+  },
+  {
+   "name": "crowd and cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd (0.21) and Cheering (0.25) are low-confidence and overlapping, and the caption mentions a crowd talking. No people are visible, but a crowd could be just off frame, so the evidence is too thin to decide."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child shouting",
+   "reason": "The tagger (0.23) and the caption ('a child screams') both report it, but the tagger confidence is low and no children are visible, so the source is unclear."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.1,
+     "end": 5.95
+    },
+    {
+     "start": 7.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The second Music event is fairly confident (0.46, beats 0.52), and the first is weaker (0.31). The caption says there is no music and no instrument or performer is visible, so the music is likely added in editing."
+  },
+  {
+   "name": "ambient public space",
+   "audioset_labels": [
+    "Inside, public space"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "public space ambience",
+   "reason": "One brief event (0.11) that both taggers weakly report, and the caption does not mention it."
+  }
+ ],
+ "notes": "The caption's yes/no speech and music answers conflict with its narrative and with the tagger events. Speech and music are judged from tagger confidence and the absence of visible sources. The roller coaster scene shows no people, so all crowd and voice sounds have no visible source.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2778,
+  "output_tokens": 2378
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxoMAmjtkaU1T5qQN"
+}

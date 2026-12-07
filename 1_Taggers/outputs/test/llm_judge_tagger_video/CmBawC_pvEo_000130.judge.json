@@ -1,0 +1,95 @@
+{
+ "clip_id": "CmBawC_pvEo_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CmBawC_pvEo_000130.events.json",
+  "video": "CmBawC_pvEo_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 1.4
+    },
+    {
+     "start": 2.65,
+     "end": 2.85
+    },
+    {
+     "start": 4.45,
+     "end": 5.2
+    },
+    {
+     "start": 8.1,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four short Music events are mostly heard by BEATs (about 0.5) while PANNs is near zero (0.0 to 0.05), so the evidence conflicts. No instrument or performer is visible, so if the music is real it would be off-screen, but the thin, inconsistent detection is too weak to remove on."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.5
+    },
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 6.1-8.5 s (PANNs 0.21, BEATs 0.46) and at 9.6-10.02 s (BEATs 0.64, PANNs 0.01). No one is shown speaking, which points to narration or voice-over, but the video shows a cheering crowd that could produce speech-like yells, and the edited overlay adds ambiguity, so the verdict is uncertain."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at 9.3-9.6 s with confidence 0.11, with both taggers equally weak (0.11), and no vehicle is visible in the stadium scene."
+  }
+ ],
+ "notes": "The clip shows a stadium crowd cheering with no visible speaker. The speech and music events are only weakly supported, and the only clearly weak detection is the vehicle event. Nothing is removed because the off-screen cases are not confident enough.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2321,
+  "output_tokens": 1530
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h44GGBbz1gBssxXD"
+}

@@ -1,0 +1,117 @@
+{
+ "clip_id": "4--05CAaDsg_000460",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4--05CAaDsg_000460.events.json",
+  "video": "4--05CAaDsg_000460.video_tags.json",
+  "caption": "4--05CAaDsg_000460.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech is tagged by both models at moderate confidence (0.46), and the caption describes a child speaking, but its yes/no speech check reports no speech. The vision model sees one baby in a pool and no speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged with confidence 0.59 over most of the clip, and the caption describes a Latin American folk song with accordion and no background score. No instrument or performer is visible, and the video has an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "splashing water",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "water splashing in the pool around the baby swimming",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "The vision model sees water flowing and splashing in the pool, and the caption describes water flowing. The splash tag is weak (0.15), but the visible source supports it."
+  },
+  {
+   "name": "boat or rowboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Two overlapping boat labels are each at about 0.12 confidence over a 0.3 s window. No boat is visible or mentioned by the caption."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Only the caption reports a child singing near the end of the clip. No tagger event supports it and the caption gives no timing, and the vision model sees no singing on screen."
+  }
+ ],
+ "notes": "The taggers' speech and music labels are only moderately confident, and the caption's speech check conflicts with its own description of a child speaking. The splash is judged on screen from the visible water. The overlay in the video means the music is probably added in editing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2763,
+  "output_tokens": 1931
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVkF8nsJ7ZZ8T8CM"
+}

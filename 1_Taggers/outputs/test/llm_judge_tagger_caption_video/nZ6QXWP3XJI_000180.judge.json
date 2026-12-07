@@ -1,0 +1,123 @@
+{
+ "clip_id": "nZ6QXWP3XJI_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nZ6QXWP3XJI_000180.events.json",
+  "video": "nZ6QXWP3XJI_000180.video_tags.json",
+  "caption": "nZ6QXWP3XJI_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Ukulele"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers (conf 0.58) and the caption confirms instrumental music with a harp and stringed instrument. The ukulele tag (conf 0.43) is merged in as the same sound. No instrument or performer is visible, and the caption describes a documentary-style score, so the music is off-screen."
+  },
+  {
+   "name": "inside small room",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Brief event at very low confidence (0.07), with both taggers weak and not mentioned by the caption."
+  },
+  {
+   "name": "mandolin",
+   "audioset_labels": [
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "Very brief event (0.2 s) heard only by BEATs (0.52), with PANNs at 0.02. The caption does not mention it, so it is too weak to believe."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a person on screen who is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by both taggers (conf 0.59) and the video shows one person speaking on screen. The caption answers no to speech, which conflicts, but the visible speaker supports an on-screen source, and removal is avoided here."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "birds chirping",
+   "reason": "Only the caption mentions birds chirping, with no audio event and no timing. No birds appear in the video description, so the sound may not be present."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only the caption mentions a bicycle, with no audio event and no timing. No bicycle is visible in the video description, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video has edited overlays, and the caption's speech answer conflicts with the tagger and the visible speaker. Wind is visible through moving clouds but has no audio event, so it is not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2699,
+  "output_tokens": 2207
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzT54k4VGD3yaKBu4"
+}

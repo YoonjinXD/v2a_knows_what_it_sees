@@ -1,0 +1,86 @@
+{
+ "clip_id": "e4Xh8ZImhUA_000097",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "e4Xh8ZImhUA_000097.events.json",
+  "video": "e4Xh8ZImhUA_000097.video_tags.json",
+  "caption": "e4Xh8ZImhUA_000097.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "police siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Police car (siren)",
+    "Ambulance (siren)",
+    "Fire engine, fire truck (siren)",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "toy police car with flashing lights on the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "The caption and the strong Siren and Emergency vehicle events (confidence about 0.5, both taggers) agree that sirens are present. The only visible source is a toy police car, which may or may not be the sound source, so the source is unclear and it is not removed."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "Two car alarm events have mixed support: the first is brief with weak PANNs confidence (0.1), and the second is heard mainly by BEATs (0.68 vs PANNs 0.24). The caption does not mention a car alarm and no alarm source is visible, so the evidence conflicts."
+  },
+  {
+   "name": "generic impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a generic impact sound, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The siren is the main sound and the toy police car is a plausible visible source, but it is unclear whether the toy produces the audio, so nothing is removed. The brief low-confidence car alarm and fire engine events were merged or weighed against the caption. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3302,
+  "output_tokens": 1568
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUom87agByWqP7xS"
+}

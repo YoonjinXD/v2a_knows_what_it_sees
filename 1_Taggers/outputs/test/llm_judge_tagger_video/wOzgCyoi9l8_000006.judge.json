@@ -1,0 +1,89 @@
+{
+ "clip_id": "wOzgCyoi9l8_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wOzgCyoi9l8_000006.events.json",
+  "video": "wOzgCyoi9l8_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog or animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Moderate tagger confidence (mean about 0.2 to 0.4) for dog or howl sounds at the very start. No dog is visible, but the visible gibbon could plausibly make howl-like calls, so the source is not clearly off screen."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Weak bird and owl tags (confidence 0.1 to 0.23), with the stronger 5.75-6.7 s event heard by both taggers. No birds are visible, though the gibbon's chirping could be the source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "faint animal or owl sound",
+   "audioset_labels": [
+    "Animal",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal call",
+   "reason": "A very brief event at 8.65-8.95 s with low confidence (0.07 to 0.16) and weak agreement between the taggers. It is too weak to count as a real sound."
+  }
+ ],
+ "notes": "The clip shows a gibbon climbing a tree with no speech or music. The animal and bird tags are all weak, and none of the sources is clearly visible or clearly absent, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2507,
+  "output_tokens": 1740
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hLAkhdigc9Pm6zCS"
+}

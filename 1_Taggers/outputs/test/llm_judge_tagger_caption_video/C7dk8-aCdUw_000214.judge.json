@@ -1,0 +1,122 @@
+{
+ "clip_id": "C7dk8-aCdUw_000214",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C7dk8-aCdUw_000214.events.json",
+  "video": "C7dk8-aCdUw_000214.video_tags.json",
+  "caption": "C7dk8-aCdUw_000214.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (pop song with vocals)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.8
+    },
+    {
+     "start": 5.15,
+     "end": 5.4
+    },
+    {
+     "start": 5.55,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers over 0-3.8s and in short events around 5-6.6s, and the caption describes a pop song with vocalist, guitar, drums and bass. No instrument or singer is visible, and the video shows only a woman jumping rope, so the music is added off-screen. PANNs confidence is low, but BEATs is strong."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.45,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected from 3.45-9.1s by both taggers with moderate confidence, and the caption reports a woman speaking with no voice-over. The only visible person is jumping rope and is marked as not speaking or singing on screen, so the speech source is not shown."
+  },
+  {
+   "name": "dog barking or animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A single brief event at 6.4-7.05s with very low confidence (0.08-0.09) from both models, and the caption does not mention any animal. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "breathing or gasp",
+   "audioset_labels": [
+    "Gasp"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "woman jumping rope (physical exertion)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "A gasp is tagged at 8.95-9.6s with low confidence (0.17), and the caption describes breathing at the start and end of the clip. The visible woman is jumping rope, so the breathing is plausibly produced on screen."
+  },
+  {
+   "name": "tap or tap dance sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tap dance",
+   "reason": "The caption mentions a tap and a tap dance, but no audio event supports it and it has no timing. The video shows a woman jumping rope, not tap dancing, so the sound may not be there and is not removed."
+  }
+ ],
+ "notes": "Merged the three music events into one sound. The caption-only tap sound is uncertain and kept. The jump-rope thunk or swish from the video is not in the audio events and is not listed. The speech verdict relies on the video reporting no on-screen speaking, so it is the least certain removal.",
+ "remove": [
+  "background music",
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2878,
+  "output_tokens": 2448
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztMktSi1E71bc2Ck"
+}

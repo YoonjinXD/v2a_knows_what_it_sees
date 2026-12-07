@@ -1,0 +1,89 @@
+{
+ "clip_id": "PMlDxwK0ZoI_000190",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PMlDxwK0ZoI_000190.events.json",
+  "video": "PMlDxwK0ZoI_000190.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.85
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "woman sitting in the room, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Two Speech events (confidence 0.68 and 0.41) are heard while the video shows one person who is speaking on screen, so the visible speaker produces the sound and it should stay."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "The room-acoustic label has very low confidence (about 0.09 to 0.14) and is not a distinct sound source, so the evidence is too weak to count."
+  },
+  {
+   "name": "cat or animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A single brief event at 6.4 to 7.35 s is heard weakly by both taggers (confidence 0.08 to 0.14), and no animal is visible, so the detection is not credible."
+  }
+ ],
+ "notes": "Speech from the on-screen woman is the main sound. The weak room and animal labels are low-confidence, brief, and not supported by the video, so they are marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2317,
+  "output_tokens": 1073
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i3b1NsghrZA6trEX"
+}

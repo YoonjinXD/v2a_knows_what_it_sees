@@ -1,0 +1,89 @@
+{
+ "clip_id": "y7BjYF0OAv0_000237",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y7BjYF0OAv0_000237.events.json",
+  "video": "y7BjYF0OAv0_000237.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "airplane engine roar",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "commercial airplane flying low over desert",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Multiple taggers agree on aircraft and engine sounds across most of the clip, and the video shows an airplane in flight for the whole clip. The jet engine events fall inside the same aircraft sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief event of 0.2 s heard only by BEATs (0.52) with PANNs at 0.0, and no musical source is visible."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Boom",
+    "Explosion",
+    "Eruption"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Very low confidence (0.07 to 0.12) with both taggers weak on each event, and no explosion is visible; the events are too thin to believe."
+  }
+ ],
+ "notes": "The airplane engine is clearly visible and is kept. The music and explosion-type events are weak, inconsistent detections and are not removed. The video has an edited overlay, but it does not change the audio judgments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2575,
+  "output_tokens": 1092
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1haZ9swa9zqxuZ2Vd"
+}

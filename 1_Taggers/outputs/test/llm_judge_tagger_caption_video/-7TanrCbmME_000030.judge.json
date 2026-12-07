@@ -1,0 +1,125 @@
+{
+ "clip_id": "-7TanrCbmME_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-7TanrCbmME_000030.events.json",
+  "video": "-7TanrCbmME_000030.video_tags.json",
+  "caption": "-7TanrCbmME_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (tagger confidence 0.79, both taggers agree) and the caption describes a country song with guitar and male singer. No instrument or performer is visible; the only person is a boy reading, so the music is off-screen."
+  },
+  {
+   "name": "acoustic guitar",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Guitar-family labels in the first 2.9 s are weak (confidence 0.12 to 0.28) and the two taggers disagree; the caption mentions a guitar within the music description. No instrument is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "singing voice",
+   "audioset_labels": [
+    "Singing",
+    "Female singing",
+    "Child singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing labels are weak and overlapping (confidence 0.13 to 0.39, with panns and beats disagreeing on child singing). The caption reports a child singing and a male singer in the music, but the only visible person is a boy reading and not singing, while he speaks on screen. The source is unclear."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.55,
+     "end": 6.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief speech event at 5.55 to 6.05 s is heard only by beats (0.64) while panns gives 0.01, and the caption reports no speech."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions birds chirping but no audio event supports it and it has no timing. The scene is outdoors with greenery, but no birds are visible, so it is never removed."
+  }
+ ],
+ "notes": "Only the background music is clearly off-screen and is removed. The singing and guitar are uncertain because the taggers are weak and the caption conflicts with the visible scene. The speech event is a likely false detection.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3033,
+  "output_tokens": 2608
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxk8TphMty3VUqjQQ"
+}

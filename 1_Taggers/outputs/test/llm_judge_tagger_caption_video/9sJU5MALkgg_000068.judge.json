@@ -1,0 +1,91 @@
+{
+ "clip_id": "9sJU5MALkgg_000068",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9sJU5MALkgg_000068.events.json",
+  "video": "9sJU5MALkgg_000068.video_tags.json",
+  "caption": "9sJU5MALkgg_000068.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.36
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.52) and the caption reports a man and a woman speaking, with no voice-over. The video reports no one speaking or singing on screen, and the visible rowing team is not shown producing speech, so the voices are judged off-screen."
+  },
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.36
+    },
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "rowboat (oars move, but the sound is not an engine)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is weakly detected over the whole clip (confidence 0.28) and Car is weak in two short events (0.12 and 0.10). The caption does not mention a vehicle engine, and the visible rowboat is not clearly the source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Motorboat, speedboat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The Motorboat event is brief (about 1 second) with very low confidence (0.07; PANNs 0.12, BEATs 0.03). The caption mentions a motorboat at the start of the clip, which does not match this later timing, and no motorboat is visible, so the detection is not trusted."
+  }
+ ],
+ "notes": "The water flowing and oars splashing noted in the video description have no matching audio events, so they are not listed. The caption's motorboat mention at the start is not matched by any tagger event at that time.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2609,
+  "output_tokens": 1669
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzscdLpNQ6AAZWAPm"
+}

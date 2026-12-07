@@ -1,0 +1,94 @@
+{
+ "clip_id": "38F6eeIR-s0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "38F6eeIR-s0_000030.events.json",
+  "video": "38F6eeIR-s0_000030.video_tags.json",
+  "caption": "38F6eeIR-s0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers detect speech (conf about 0.5) in two spans, and the caption confirms a man speaking. The video shows no people on screen, and the only visible source is a forklift, so the speaker is off-screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events have low confidence (0.23 and 0.28), with PANNs at 0.14 and 0.15. The caption reports no music, so the detection is too weak to believe."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "forklift (possible beeping source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beeping",
+   "reason": "The caption describes several beeps, but no audio event supports them and they have no timing. The forklift is visible and could be the source, but the evidence is too thin to decide."
+  },
+  {
+   "name": "door closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "Only the caption mentions a door closing, with no audio event and no timing. No door is visible in the video description, so it may not be present."
+  }
+ ],
+ "notes": "Engine noise is listed as a possible sound of the visible forklift in the video description, but neither the audio taggers nor the caption report it, so it is not listed. The speech is judged off-screen because no person is shown speaking.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2577,
+  "output_tokens": 1513
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAQR3tESgHCGzwoB"
+}

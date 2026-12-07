@@ -1,0 +1,128 @@
+{
+ "clip_id": "dTV7UbA_QB8_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dTV7UbA_QB8_000003.events.json",
+  "video": "dTV7UbA_QB8_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.1
+    },
+    {
+     "start": 4.8,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (confidence about 0.4, both taggers moderate) cover most of the clip, but no musical instrument or performer is visible, so the music is added in editing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.55, both taggers agree) occur while the one visible person, a boy looking out over the coast, is not speaking on screen, so this is likely narration or voice-over."
+  },
+  {
+   "name": "ringtone",
+   "audioset_labels": [
+    "Ringtone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ringtone",
+   "reason": "One brief event with confidence 0.08, PANNs 0.15 and BEATs 0.01, so the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "A 0.2-second event where PANNs gives 0.0 and BEATs 0.56, so the two taggers are inconsistent and no whale is shown."
+  },
+  {
+   "name": "horse hooves",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Clip-clop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Three overlapping events (confidence 0.12 to 0.15, with BEATs often below 0.1) are weak, and no horse or animal is visible on screen, so the detection is not reliable."
+  }
+ ],
+ "notes": "The video mentions a seagull squawk and crashing waves, but the audio taggers returned no events for either, so they are not listed. The ocean and seagull are visible, but no audio event supports a sound from them. The clip has an edited overlay, which supports music and narration added in editing.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2500,
+  "output_tokens": 1503
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWN3SxNwCT57XxPf"
+}

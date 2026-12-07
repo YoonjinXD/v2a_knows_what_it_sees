@@ -1,0 +1,130 @@
+{
+ "clip_id": "UOBs7M0hW2M_000031",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UOBs7M0hW2M_000031.events.json",
+  "video": "UOBs7M0hW2M_000031.video_tags.json",
+  "caption": "UOBs7M0hW2M_000031.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or aircraft engine at start",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "Vehicle has beats_conf 0.73 but panns_conf 0.05 and a combined confidence of 0.39; the Aircraft event is weaker. The caption describes wind at the start, not an engine, and no vehicle is visible on the skiing slope."
+  },
+  {
+   "name": "brief vehicle noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A 0.3 s event with confidence 0.1 from both taggers is too weak to trust."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "The caption mentions waves crashing, but the tagger confidences are about 0.1 with beats_conf near 0, and the video shows only a snowy slope with no sea, so the sound is too inconsistent to believe."
+  },
+  {
+   "name": "car passing",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car passing by, which supports the tagger's Vehicle event at 2.55-6.4 s, but the tagger confidence is only 0.14 and the 8.65-9.3 s event is weaker still. No car is visible; only a ski lift and mountains are shown in the background."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly trees and mountains outdoors",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption reports wind blowing, with no audio event and no timing. The outdoor scene could make it on-screen ambient sound, but this cannot be confirmed."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "Only the caption mentions laughter, with no tagger event. The only visible person is a skier who is not speaking, so the sound is unconfirmed and may not be present."
+  }
+ ],
+ "notes": "Clip shows a solo skier on a snowy slope, but the caption describes waves, laughter and a car that the video does not show. Caption-only sounds are kept as uncertain and never removed. No speech or music is reported by either source. Nothing is marked for removal because the audio evidence is weak or conflicting throughout.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2895,
+  "output_tokens": 3538
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgevUkFR2W451tav"
+}

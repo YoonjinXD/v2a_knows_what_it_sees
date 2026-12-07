@@ -1,0 +1,101 @@
+{
+ "clip_id": "EJ8CM855AjA_000107",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EJ8CM855AjA_000107.events.json",
+  "video": "EJ8CM855AjA_000107.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers with confidence 0.68 across most of the clip, but no people are on screen and none are speaking or singing. The video has an edited overlay, so this is most likely narration or voice-over."
+  },
+  {
+   "name": "horse clip-clop",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "A brief 0.5 s event heard mainly by BEATs (0.62-0.66), with PANNs near zero (0.00-0.01). No horse is shown; the visible animals are alligators."
+  },
+  {
+   "name": "owl hoot",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A very brief 0.25 s event with confidence 0.34, heard only by BEATs (0.67) and not by PANNs (0.00). No owl is visible."
+  },
+  {
+   "name": "fart",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "Very low confidence (0.07), with PANNs at 0.13 and BEATs at 0.01. Nothing on screen could produce it, and the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The crow's cawing and the alligators' growling or snoring are plausible on-screen sources, but the taggers did not detect them, so they are not listed. The speech verdict rests on the absence of any speaker on screen together with the edited overlay.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2300,
+  "output_tokens": 1199
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hemq8sT99YCbaTig"
+}

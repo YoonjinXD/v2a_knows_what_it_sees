@@ -1,0 +1,89 @@
+{
+ "clip_id": "rOolowH8rI4_000023",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rOolowH8rI4_000023.events.json",
+  "video": "rOolowH8rI4_000023.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "chimpanzee moving through foliage (chimpanzee vocalizations are plausible but the tagger labels suggest pets or cats, which are not shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A chimpanzee is visible and could produce animal vocalizations, but the taggers' labels (pets, cat) do not match it and confidences are low (0.10 to 0.34). The evidence conflicts, so the sound is left in place."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Three brief Bird events have very low confidence (0.07 to 0.12) and no bird is visible in the jungle scene. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [
+    "Squeak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "One 0.2-second event is heard only by BEATs (0.6) while PANNs scores it at 0.01, so the taggers are inconsistent. The sound is not credible."
+  }
+ ],
+ "notes": "The clip is a chimpanzee in jungle foliage with no speech or music. All audio events are weak (mostly under 0.35 confidence) and the animal labels do not match the visible chimpanzee well, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2502,
+  "output_tokens": 1227
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGhooPmjt8pKETZQ"
+}

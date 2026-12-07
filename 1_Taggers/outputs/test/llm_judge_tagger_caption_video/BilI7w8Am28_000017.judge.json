@@ -1,0 +1,76 @@
+{
+ "clip_id": "BilI7w8Am28_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BilI7w8Am28_000017.events.json",
+  "video": "BilI7w8Am28_000017.video_tags.json",
+  "caption": "BilI7w8Am28_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird song",
+   "reason": "Bird taggers fire in two windows (about 0.15-0.22 mean confidence) and the caption describes intermittent birdsong, so the sound is likely present. The video is a static misty landscape of rice terraces and a high-rise with no birds visible, so the source is not depicted."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Environmental noise",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "outdoor misty rural landscape (ambient wind)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes wind blowing throughout the clip and the environmental-noise tagger agrees at about 0.15-0.17 confidence. The shown outdoor landscape is the environment that would produce wind, so it is treated as ambient sound of the visible scene."
+  }
+ ],
+ "notes": "The 3.85-4.15 s Environmental noise event is very weak (beats_conf 0.02, panns_conf 0.11) and was left out of the wind spans as a likely false detection. The caption's wind is the basis for the wind entry and it has tagger support in the main windows. Bird-song spans come from the tagged events; the 8.0-8.3 s bird event is inside the 6.1-8.3 s window and is merged.",
+ "remove": [
+  "bird song"
+ ],
+ "usage": {
+  "input_tokens": 3024,
+  "output_tokens": 2085
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz22JFLehTJuYLYsp"
+}

@@ -1,0 +1,63 @@
+{
+ "clip_id": "nsNtEAfJfd0_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nsNtEAfJfd0_000055.events.json",
+  "video": "nsNtEAfJfd0_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A moderate-confidence Music event (0.48, PANNs 0.43, BEATs 0.53) spans the whole clip, but the only visible sound source is a man holding a microphone while speaking, with no instrument visible and no singing. Music with no visible instrument or singer is treated as added audio."
+  },
+  {
+   "name": "instrument sound (weak)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief event at 8.65-9.6 s with very low confidence (0.10; PANNs 0.14, BEATs 0.07) and no visible instrument. It is too weak to believe it is present."
+  }
+ ],
+ "notes": "The speaking man on screen has no speech event in the audio tagger output, so no speech sound is listed. The music call is the main judgement and rests on the absence of a visible instrument or singer; it is removed as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2000,
+  "output_tokens": 862
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5nxoBhBH8YZHpHt"
+}

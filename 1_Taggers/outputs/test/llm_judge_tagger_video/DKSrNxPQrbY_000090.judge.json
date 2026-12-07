@@ -1,0 +1,44 @@
+{
+ "clip_id": "DKSrNxPQrbY_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DKSrNxPQrbY_000090.events.json",
+  "video": "DKSrNxPQrbY_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks",
+    "Firecracker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "fireworks exploding against a dark sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "fireworks explosion",
+   "reason": "Both taggers hear fireworks/firecracker sounds across the full clip (confidence 0.68 for Fireworks), and the video shows fireworks exploding for the whole clip, so the source is visible. The Firecracker label is a hierarchy duplicate and is merged in."
+  }
+ ],
+ "notes": "Only one distinct sound after merging the Fireworks and Firecracker labels. The video reports an edited overlay, but it does not change the on-screen source for the fireworks sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2003,
+  "output_tokens": 282
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hohPSbGR5TiPXMiP"
+}

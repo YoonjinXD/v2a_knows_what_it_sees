@@ -1,0 +1,107 @@
+{
+ "clip_id": "CmBawC_pvEo_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CmBawC_pvEo_000130.events.json",
+  "video": "CmBawC_pvEo_000130.video_tags.json",
+  "caption": "CmBawC_pvEo_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 1.4
+    },
+    {
+     "start": 2.65,
+     "end": 2.85
+    },
+    {
+     "start": 4.45,
+     "end": 5.2
+    },
+    {
+     "start": 8.1,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four brief music events have low confidence (0.26-0.31) with PANNs near zero (0.00-0.05) while BEATs gives about 0.5, and the caption reports no music. The evidence is too weak and inconsistent to believe music is present."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.5
+    },
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events at 6.1-8.5 s (PANNs 0.21, BEATs 0.46) and 9.6-10.02 s are reported, and the caption describes a woman then a man speaking, but the caption's yes/no speech answer is false. No one on screen is speaking, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at 9.3-9.6 s with very low confidence (0.11) from both taggers, and the caption and video do not mention a vehicle."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption describes a crowd cheering and clapping at the start, and the video shows a stadium crowd cheering, but no tagger event supports it and it has no timing, so it is left unremoved."
+  }
+ ],
+ "notes": "Taggers miss the crowd sound that the caption and video describe. The speech evidence conflicts: the caption's yes/no answer says no speech, but its description and the taggers report speech, and no on-screen person is speaking, so it stays uncertain and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2720,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzt7RFvgMhvatF2Aa"
+}

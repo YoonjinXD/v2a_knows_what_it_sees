@@ -1,0 +1,90 @@
+{
+ "clip_id": "TXW3Qm9qT0c_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TXW3Qm9qT0c_000030.events.json",
+  "video": "TXW3Qm9qT0c_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.59 and 0.39, with beats_conf 0.67 and 0.65) plus a weak male-speech overlap. The video shows one dancing man with no speaking on screen, and the overlay flag suggests added narration or voice-over, so the speech is off-screen."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A single brief event with confidence 0.07, heard weakly by PANNs (0.12) and barely by BEATs (0.02). The audio evidence is too thin to believe it is there."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Two low-confidence events (0.12 and 0.13) with weak scores from both taggers (PANNs 0.10 to 0.13, BEATs 0.11 to 0.16). The dancer's footsteps could explain them, but the evidence is too weak to confirm the sound."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial tagger support. Its source is not visible: the dancer does not speak on screen and the video has an edited overlay. The weak impact events are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2272,
+  "output_tokens": 1125
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i3arqW8frbHPACDa"
+}

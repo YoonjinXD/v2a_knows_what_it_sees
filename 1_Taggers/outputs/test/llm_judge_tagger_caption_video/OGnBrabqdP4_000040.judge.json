@@ -1,0 +1,87 @@
+{
+ "clip_id": "OGnBrabqdP4_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OGnBrabqdP4_000040.events.json",
+  "video": "OGnBrabqdP4_000040.video_tags.json",
+  "caption": "OGnBrabqdP4_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Theme music",
+    "Orchestra"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "orchestra members playing violin, French horn and clarinet on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestra music",
+   "reason": "Music is tagged across the whole clip (confidence 0.53) and the caption describes an orchestral piece with brass; the video shows an orchestra performing with visible instruments, so the music has a visible source."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "French horn and other brass players in the orchestra",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "French horn (confidence 0.55, both taggers) and brass instrument (0.38) are heard around 5.5-8.3s, and the caption names the brass section and French horn; the French horn is visible in the orchestra."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violin played by an orchestra member",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin (confidence 0.32) and bowed string instrument (0.11) are heard at the end of the clip, and a violin is visible on screen; the caption does not mention strings, so confidence is moderate."
+  }
+ ],
+ "notes": "Tagger sounds are all instrumental music with visible instruments and the video shows an orchestra. The brief Trombone and Trumpet events and Orchestra event at 2.9-5.45s are low confidence and overlap with the brass and music detections, so they were merged rather than listed separately. No speech or voice-over is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3032,
+  "output_tokens": 702
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxEsLjRRUGAVpsQeB"
+}

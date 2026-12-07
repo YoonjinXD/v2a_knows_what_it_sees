@@ -1,0 +1,102 @@
+{
+ "clip_id": "CMCtge02AnU_000260",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CMCtge02AnU_000260.events.json",
+  "video": "CMCtge02AnU_000260.video_tags.json",
+  "caption": "CMCtge02AnU_000260.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "live music (jazz band)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two musicians on stage, one playing guitar and one playing piano",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip by both taggers (conf 0.6) and the caption confirms music that is not a background score. The video shows a guitarist and pianist performing on stage, so the music has a visible source."
+  },
+  {
+   "name": "guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument",
+    "Strum",
+    "Acoustic guitar",
+    "Electric guitar",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "guitarist playing guitar on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Several guitar-family tagger events overlap in two bursts, with weak confidence (0.1 to 0.3), and the caption mentions electric guitar riffs. The video shows a guitar being played throughout, so the guitar sound is likely on screen."
+  },
+  {
+   "name": "organ / keyboard",
+   "audioset_labels": [
+    "Organ",
+    "Electronic organ",
+    "Hammond organ"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "piano visible on stage, but no organ is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "organ",
+   "reason": "Organ labels appear near the end of the clip (conf about 0.27, beats_conf 0.46) and the caption mentions a jazzy organ and keyboard. Only a piano is visible, and it is unclear whether the keyboard sound is the piano or an organ, so the evidence conflicts."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption describes a bell ringing after the keyboard, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Video has edited overlays, which does not change the on-screen music judgement. No speech is detected by taggers or caption. The music is consistent with the visible performance, so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3429,
+  "output_tokens": 1743
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzzZe8i1hobb5QXw5"
+}

@@ -1,0 +1,95 @@
+{
+ "clip_id": "LvQV_stlxaI_000054",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LvQV_stlxaI_000054.events.json",
+  "video": "LvQV_stlxaI_000054.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "three young men sitting on a sports court, talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip with agreement from both taggers (0.67), and the video shows three people speaking on screen."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.2,
+     "end": 2.55
+    },
+    {
+     "start": 4.05,
+     "end": 4.4
+    },
+    {
+     "start": 5.25,
+     "end": 5.6
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "Several brief events at low confidence (0.24–0.35) are heard mainly by BEATs, while PANNs scores are near zero for most of them. The court is visible but no ball or bouncing is shown, so the evidence is too weak to trust."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "A single 0.3-second event with very low confidence (0.08) from both taggers, with no running visible on screen."
+  }
+ ],
+ "notes": "The speech is on-screen and is kept. Both the basketball bounce and run events are weak, inconsistent detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 1159
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hboCZ9FZLZ31A5cP"
+}

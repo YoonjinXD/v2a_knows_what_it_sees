@@ -1,0 +1,48 @@
+{
+ "clip_id": "HU7oqkJeItQ_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HU7oqkJeItQ_000000.events.json",
+  "video": "HU7oqkJeItQ_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "balalaika playing (plucked strings)",
+   "audioset_labels": [
+    "Mandolin",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Guitar",
+    "Ukulele"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "balalaika being played by an older man seated on a couch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "Tagger labels for mandolin, guitar, ukulele and plucked strings all describe one plucked-string sound over the whole clip, and the video shows a man playing a balalaika throughout. Some sub-labels are weak in PANNs, but the visible instrument accounts for the sound."
+  }
+ ],
+ "notes": "Merged the overlapping instrument and music labels into one sound. The genre-level labels (mandolin, ukulele, guitar) are likely hierarchy or model confusion for the balalaika. No speech or singing is on screen, and no off-screen music source is indicated.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2693,
+  "output_tokens": 690
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnS6AWUTQZ3HxhpF"
+}

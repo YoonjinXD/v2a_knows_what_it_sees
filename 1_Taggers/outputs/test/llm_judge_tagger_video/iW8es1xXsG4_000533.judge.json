@@ -1,0 +1,70 @@
+{
+ "clip_id": "iW8es1xXsG4_000533",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iW8es1xXsG4_000533.events.json",
+  "video": "iW8es1xXsG4_000533.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "marching band members walking and playing instruments, with a tuba visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "Music is heard across the whole clip, and the video shows a marching band playing instruments, including a visible tuba. The source is on screen, though the edited overlay leaves some doubt about added music."
+  },
+  {
+   "name": "drum and percussion hits",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Timpani",
+    "Musical instrument",
+    "Drum kit",
+    "Bass drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Many short, low-confidence drum and timpani events appear, mostly supported by BEATs (about 0.2 to 0.66) while PANNs scores are near zero for timpani (0.04 to 0.11). No drum kit or timpani is visible, though the band may have percussion out of frame, so the evidence conflicts."
+  }
+ ],
+ "notes": "The drum cluster is merged from many overlapping, weak events. Its taggers disagree, and no percussion source is visible, so it is left uncertain and not removed. The music verdict rests on the visible marching band.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2878,
+  "output_tokens": 1492
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLCf4rMFzSKQaUSy"
+}

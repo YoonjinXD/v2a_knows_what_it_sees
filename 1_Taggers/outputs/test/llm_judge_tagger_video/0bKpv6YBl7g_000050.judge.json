@@ -1,0 +1,65 @@
+{
+ "clip_id": "0bKpv6YBl7g_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0bKpv6YBl7g_000050.events.json",
+  "video": "0bKpv6YBl7g_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (voice-over or narration)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the whole clip with moderate confidence (0.59), but the video reports no one speaking on screen, the man is only working on a car door, and the overlay flag suggests added narration. The narration and male-speech labels are hierarchy duplicates of this sound."
+  },
+  {
+   "name": "drawer open or close",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer opening",
+   "reason": "One brief event at very low confidence (0.07), with PANNs at 0.12 and BEATs at 0.01, so the taggers disagree. Nothing in the video suggests a drawer."
+  }
+ ],
+ "notes": "The speech event dominates the clip and the man is not shown speaking, so it is treated as off-screen voice-over. The short low-confidence speech-like events at 7.05-8.3 s are merged into the main speech sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2142,
+  "output_tokens": 1000
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gz62gQ8jo52U6H9L"
+}

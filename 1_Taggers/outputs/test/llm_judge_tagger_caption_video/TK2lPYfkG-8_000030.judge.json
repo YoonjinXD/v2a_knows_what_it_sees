@@ -1,0 +1,125 @@
+{
+ "clip_id": "TK2lPYfkG-8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TK2lPYfkG-8_000030.events.json",
+  "video": "TK2lPYfkG-8_000030.video_tags.json",
+  "caption": "TK2lPYfkG-8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking over loudspeaker)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.54 and 0.46), and the caption reports a man speaking over a loudspeaker. The video shows no one speaking or singing on screen, and the audio is an announcement-style voice with no visible source."
+  },
+  {
+   "name": "background music (pop song)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes a lively pop song and reports music present, and both taggers pick up music (0.2 and 0.34). No musical instrument or performer is visible, so the music is added in editing or otherwise unseen. The tagger confidence is low, but the caption supports it."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "spectators in the stadium",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption mentions a crowd and the video shows spectators in a stadium. The tagger confidence is low (0.12), so the event is brief and weak, but the visible source supports it."
+  },
+  {
+   "name": "public space ambience",
+   "audioset_labels": [
+    "Inside, public space"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "public space ambience",
+   "reason": "Two brief events with very low confidence (0.07 and 0.09) and no supporting caption or visual evidence. The scene labels are too weak to believe."
+  },
+  {
+   "name": "horse sounds (neighing and galloping)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Only the caption mentions a horse neighing and galloping. No audio event supports it and no horse is visible on screen, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "The video is a stadium track event with a possible edited overlay. Speech and music are judged off-screen because no speaker or instrument is visible. The crowd is supported by visible spectators. Removal applies only to the speech and the music.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2879,
+  "output_tokens": 2404
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwww1pdEwpK2pxchFm"
+}

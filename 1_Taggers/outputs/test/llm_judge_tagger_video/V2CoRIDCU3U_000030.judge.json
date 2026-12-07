@@ -1,0 +1,91 @@
+{
+ "clip_id": "V2CoRIDCU3U_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V2CoRIDCU3U_000030.events.json",
+  "video": "V2CoRIDCU3U_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0.0-2.25 s with low confidence (0.41; PANNs 0.43, BEATs 0.39). No people are on screen, only geese, so the source is not visible, but the weak and possibly mislabelled goose vocalisation leaves the evidence too thin to call it off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.75
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 2.25-5.75 s and 8.0-8.95 s (confidence 0.54 and 0.41). No musical instrument or performer is visible; the scene shows only geese in a field, so the music was likely added in editing."
+  },
+  {
+   "name": "goose honking",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "flock of geese in a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "Fowl, Goose and Honk are tagged together at 5.45-8.0 s and 8.65-10.01 s with moderate confidence (0.43-0.54) from both taggers. A flock of geese is clearly visible and can produce these calls."
+  }
+ ],
+ "notes": "Speech at 0-2.25 s is the weakest call and could be a goose vocalisation mislabelled as speech. The music segments are the only clear off-screen sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2439,
+  "output_tokens": 1225
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEVYazK1YdQAqRBr"
+}

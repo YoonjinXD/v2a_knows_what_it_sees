@@ -1,0 +1,66 @@
+{
+ "clip_id": "P8Uwpp00DBk_000067",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "P8Uwpp00DBk_000067.events.json",
+  "video": "P8Uwpp00DBk_000067.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "Outdoor grassy scene with dandelions, where wind could move the vegetation, but no wind is shown directly.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is tagged at low confidence (about 0.17) and the wind-noise microphone events are likely a recording artifact of the same sound. The outdoor setting makes wind plausible, but the evidence is too thin to call it on-screen with confidence."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief vehicle events have very low confidence (about 0.13 to 0.25) and no vehicle is visible in the frames. The weak, inconsistent evidence suggests these are not real sounds."
+  }
+ ],
+ "notes": "The clip shows only a pheasant walking in a grassy area, with no people or instruments. All audio detections are weak (confidence under 0.2), so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2219,
+  "output_tokens": 1146
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsfL3aGcUeWYEQmE"
+}

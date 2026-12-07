@@ -1,0 +1,64 @@
+{
+ "clip_id": "OnGPRQdEPWw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OnGPRQdEPWw_000030.events.json",
+  "video": "OnGPRQdEPWw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "steel pan music",
+   "audioset_labels": [
+    "Music",
+    "Steelpan",
+    "Musical instrument",
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steel pans being played by musicians on a stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steel pan",
+   "reason": "Steelpan (conf 0.67) and Music (conf 0.75) are heard across the whole clip and the video shows musicians playing steel pans. The low-confidence Drum and Musical instrument labels are hierarchy or weak duplicates, merged here."
+  },
+  {
+   "name": "percussion hit",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "A brief 1.9 s event with low confidence (0.18; PANNs 0.12, BEATs 0.24) heard by only weak agreement from the taggers. It is likely not a real separate sound and is not removed."
+  }
+ ],
+ "notes": "The clip is a live steel pan performance with visible musicians, so the main music is on screen. Edited overlays are present but do not affect the audio judgement. The percussion event is too weak to treat as a distinct sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2213,
+  "output_tokens": 879
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h6HWVX54Pu7ZJTGg"
+}

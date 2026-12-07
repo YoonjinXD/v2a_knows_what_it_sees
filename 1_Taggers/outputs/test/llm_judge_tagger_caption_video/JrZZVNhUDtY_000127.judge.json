@@ -1,0 +1,79 @@
+{
+ "clip_id": "JrZZVNhUDtY_000127",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JrZZVNhUDtY_000127.events.json",
+  "video": "JrZZVNhUDtY_000127.video_tags.json",
+  "caption": "JrZZVNhUDtY_000127.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "snowmobile moving downhill through the snowy forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine revving",
+   "reason": "The caption describes a revving engine and the video shows a snowmobile in motion, so the engine sound has a visible source. The tagger confidences are low (about 0.1 to 0.3), but the sound is consistent across both the caption and the scene."
+  },
+  {
+   "name": "camera shutter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions a camera shutter at the start, and no audio event supports it, so it cannot be timed or confirmed."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "A single brief event at 0.09 confidence from weak tagger scores, with no boat in the video and no support from the caption. It is likely a misdetection of the snowmobile engine."
+  }
+ ],
+ "notes": "The clip shows a snowmobile, and the caption calls it a motorcycle. The engine sound is treated as on-screen. No speech or music is reported by the caption or the taggers, so none is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2803,
+  "output_tokens": 1185
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWVC67pjGFLgfAhh"
+}

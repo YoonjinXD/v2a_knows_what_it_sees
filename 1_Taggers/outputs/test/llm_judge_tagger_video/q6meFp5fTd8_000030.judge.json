@@ -1,0 +1,106 @@
+{
+ "clip_id": "q6meFp5fTd8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q6meFp5fTd8_000030.events.json",
+  "video": "q6meFp5fTd8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Frog",
+    "Croak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.85
+    },
+    {
+     "start": 8.85,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "two frogs sitting on the sand among plants and rocks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Frog and Croak events at 0-3.5s and 4.5-7.85s are heard by both taggers at moderate confidence (0.27-0.49), and two frogs are visible on screen. The late Frog event at 8.85-9.65s is heard by BEATs only, but it is the same sound and the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single low-confidence event (0.27) with PANNs at only 0.12 and BEATs at 0.43. No instrument or performer is visible and the video has an edited overlay, so it could be added background music, but the evidence is too thin to decide."
+  },
+  {
+   "name": "mosquito buzzing",
+   "audioset_labels": [
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mosquito buzzing",
+   "reason": "A brief 0.2 s event heard only by BEATs (0.52) while PANNs gives 0.04. The video shows flying ants, which might explain a buzz, but the detection itself is inconsistent."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plop",
+   "reason": "A very brief event at 0.09 confidence (PANNs 0.11, BEATs 0.06), too weak to believe it is present."
+  }
+ ],
+ "notes": "The frog croaking is clearly visible, so it stays. The ants visible in the video are a possible source for the weak mosquito detection, but that event is treated as a false detection. Nothing is marked for removal, since the only candidate for off-screen (background music) is uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2366,
+  "output_tokens": 1739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAkEbGDEdhRzbD5t"
+}

@@ -1,0 +1,71 @@
+{
+ "clip_id": "p1yLo4O1sK4_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p1yLo4O1sK4_000026.events.json",
+  "video": "p1yLo4O1sK4_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.9
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across nearly the whole clip with agreement from both taggers (confidence 0.57 and 0.65), and the narration label suggests voice-over. The video shows only pheasants in an enclosure, with no people and no one speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "animal vocalization (possible dog bark)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "These events are weak (confidence 0.06 to 0.15) and the BEATs scores are very low, so the audio evidence is inconsistent. No dog is visible, though pheasants on screen could explain a bird or animal sound, so the detection is not reliable enough to remove anything."
+  }
+ ],
+ "notes": "The speech events are hierarchy duplicates and were merged into one sound. The animal-related events are low-confidence and were treated as a single weak detection. The pheasants in view may produce chirping, but no tagger event matches that clearly.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2351,
+  "output_tokens": 1068
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3oqdSFZyb6m7sNp"
+}

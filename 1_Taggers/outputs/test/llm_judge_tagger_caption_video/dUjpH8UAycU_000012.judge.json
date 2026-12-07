@@ -1,0 +1,82 @@
+{
+ "clip_id": "dUjpH8UAycU_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dUjpH8UAycU_000012.events.json",
+  "video": "dUjpH8UAycU_000012.video_tags.json",
+  "caption": "dUjpH8UAycU_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 2.65
+    },
+    {
+     "start": 3.5,
+     "end": 8.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is well supported by the taggers (Speech conf 0.39 to 0.56) and the caption reports a woman speaking. The video shows no people (count 0, no one speaking on screen), so the speaker is off-screen."
+  },
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Livestock, farm animals, working animals",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.85
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "baby goat lying on a bed, moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "Animal and goat/bleat events (confidence about 0.3 to 0.4) recur in the same windows, and the caption describes a sheep bleating. The video shows a baby goat in the clip, so the bleating is plausibly from a visible animal. The goat/sheep label mix adds some uncertainty, but the sound is kept."
+  }
+ ],
+ "notes": "Only two sound groups are established. The speech is a woman's voice with no visible speaker, so it is removed. The bleats come from a visible baby goat, so they are kept. The caption's voice-over answer is false, but no person is visible, so the speech is treated as off-screen. Goat versus sheep labelling is inconsistent; the visible animal is a goat.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3610,
+  "output_tokens": 1342
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyxJZWYxRCbo6sD89"
+}

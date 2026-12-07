@@ -1,0 +1,125 @@
+{
+ "clip_id": "MmMtqNIzmjg_000075",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MmMtqNIzmjg_000075.events.json",
+  "video": "MmMtqNIzmjg_000075.video_tags.json",
+  "caption": "MmMtqNIzmjg_000075.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman whispering/speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.75
+    },
+    {
+     "start": 6.3,
+     "end": 6.55
+    },
+    {
+     "start": 8.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard in three events, and the caption reports a woman whispering and speaking, with no voice-over. The video shows a person eating spaghetti and not speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "running water / tap",
+   "audioset_labels": [
+    "Sink (filling or washing)",
+    "Water",
+    "Water tap, faucet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Three overlapping water labels all have low confidence (0.13 to 0.17), and BEATs barely hears them (0.05 to 0.08). The caption does not mention water and no sink or tap is visible."
+  },
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "One brief event with very low confidence (0.07), heard weakly by PANNs (0.13) and barely by BEATs (0.01). The caption does not mention snoring and nothing on screen suggests it."
+  },
+  {
+   "name": "chewing / mastication",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person eating spaghetti (video)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Only the caption describes chewing, and there is no audio event with timing. The video shows a person eating, which makes it plausible, but the evidence is not decisive."
+  },
+  {
+   "name": "thuds, ticks and impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud impact",
+   "reason": "The caption describes a thud, a generic impact and repeated ticks, but no audio event supports them and no visible source is evident in the video."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions soft breathing, with no audio event for it. The person is visible but breathing is not clearly tied to a source, so it stays uncertain."
+  }
+ ],
+ "notes": "Only speech has a strong, consistent tagger signal with caption support. The water and snoring events are weak detections, so they are marked false_detection. Caption-only sounds have no timing and are kept as uncertain, not removed.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2859,
+  "output_tokens": 1955
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8fefrHeQCoUjbbu"
+}

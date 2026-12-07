@@ -1,0 +1,75 @@
+{
+ "clip_id": "BMAruFZo5NM_000088",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BMAruFZo5NM_000088.events.json",
+  "video": "BMAruFZo5NM_000088.video_tags.json",
+  "caption": "BMAruFZo5NM_000088.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "folk music with drums",
+   "audioset_labels": [
+    "Music",
+    "Swing music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummer playing a drum in a large crowd of people in traditional costume",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "folk music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.59) and the caption describes folk instrumental music with drums. The video shows a drum being played, so the music has a visible source. The weak 'Swing music' event (confidence 0.09) is merged into this sound as a hierarchy duplicate."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet and brass events from 4.45 to 7.35 s have moderate confidence (0.38 and 0.31), with BEATs stronger than PANNs, and the caption names trumpet. The video lists only a drum as a visible instrument, so the trumpet's source is unconfirmed and may be off-screen in the crowd."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption mentions a man speaking, but its speech yes/no answer is false and no speech event was detected by either tagger. The video shows no speaking person. The conflicting evidence and missing timing mean it is kept."
+  }
+ ],
+ "notes": "The drum is visible and the folk music is plausibly on screen. The trumpet is the main ambiguity: the caption and taggers suggest it, but the video does not show a trumpet, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2587,
+  "output_tokens": 1469
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUJsUsZUjzXVzWG7"
+}

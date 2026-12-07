@@ -1,0 +1,109 @@
+{
+ "clip_id": "fLZ5jPkCUOQ_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fLZ5jPkCUOQ_000014.events.json",
+  "video": "fLZ5jPkCUOQ_000014.video_tags.json",
+  "caption": "fLZ5jPkCUOQ_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gibbon hooting",
+   "audioset_labels": [
+    "Owl",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.4,
+     "end": 2.8
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 8.4,
+     "end": 8.6
+    },
+    {
+     "start": 9.2,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "white gibbon on a tree branch making vocalizations",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "gibbon call",
+   "reason": "Taggers find repeated hoot-like events (BEATs 0.51-0.62, PANNs near 0), and the caption describes repeated hoots. The video shows a gibbon vocalizing, so the hoots have a visible source."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Only the caption mentions bird calls, with no matching audio event. No bird is visible, though the gibbon may be the source of the call-like sounds."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "A single brief event with very low confidence (0.07), with PANNs at 0.14 and BEATs at 0.0. The caption does not mention laughter and no person is visible."
+  },
+  {
+   "name": "theremin-like tone",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "A brief event heard only by BEATs (0.71), with PANNs at 0.01. It overlaps the gibbon hoot at 8.4-9.5 s and no musical instrument is visible or mentioned by the caption."
+  }
+ ],
+ "notes": "The caption's repeated bird call and hoot pattern is not reliable in detail. The taggers only find sparse hoot events, and the visible gibbon is the most plausible source of the hoots. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3392,
+  "output_tokens": 2157
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDRi8jfDJsiZLnEv"
+}

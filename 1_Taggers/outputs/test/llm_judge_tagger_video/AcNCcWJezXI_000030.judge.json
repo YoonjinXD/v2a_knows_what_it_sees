@@ -1,0 +1,131 @@
+{
+ "clip_id": "AcNCcWJezXI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AcNCcWJezXI_000030.events.json",
+  "video": "AcNCcWJezXI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "two people on stage playing harmonicas",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "The harmonica is heard across the whole clip and the video shows two people playing harmonicas, so the source is visible. BEATs is confident (0.79) but PANNs is weak (0.13), which lowers the overall confidence."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.7
+    }
+   ],
+   "visible_source": "possibly the harmonica performance; no other musical source is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Generic music label spans nearly the whole clip at moderate confidence (0.44 from both models). It may be the visible harmonica playing, but the video has an edited overlay, so a background score added in editing cannot be ruled out."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Two accordion events have low overall confidence (0.09 and 0.17). BEATs scores 0.0 on both, and no accordion is visible, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.8,
+     "end": 4.85
+    },
+    {
+     "start": 5.45,
+     "end": 5.9
+    },
+    {
+     "start": 7.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.4,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Four brief events are heard only by BEATs (0.57 to 0.76), and PANNs scores 0.0 on all of them. No beatboxing or vocal percussion is visible, so the evidence is inconsistent."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event at low confidence (0.19) from both taggers. The video shows no one speaking on screen, so the evidence is too weak to trust."
+  }
+ ],
+ "notes": "Harmonica is the main on-screen sound. The weak accordion, beatboxing and speech detections are likely false positives, and the generic music track is left uncertain because the video has an edited overlay.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1732
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKRq5m9a9m8XnEug"
+}

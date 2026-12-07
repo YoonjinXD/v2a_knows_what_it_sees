@@ -1,0 +1,83 @@
+{
+ "clip_id": "LAAB6eDASpE_000361",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LAAB6eDASpE_000361.events.json",
+  "video": "LAAB6eDASpE_000361.video_tags.json",
+  "caption": "LAAB6eDASpE_000361.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chisel scraping on wood",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "start": 2.55,
+     "end": 3.05
+    },
+    {
+     "start": 3.65,
+     "end": 4.35
+    },
+    {
+     "start": 4.95,
+     "end": 5.4
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    },
+    {
+     "start": 9.45,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "person carving wood with a chisel",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chisel scraping wood",
+   "reason": "Repeated rasping and rubbing events across the clip match the caption's rasping and squeaking, and the video shows a person chiseling a piece of wood. Confidence is low on some events, but the visible source accounts for the sound."
+  },
+  {
+   "name": "wood impact knocks",
+   "audioset_labels": [
+    "Wood"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "person carving wood with a chisel",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood knock",
+   "reason": "The caption describes percussive impacts, which could be chisel strikes on the visible wood, but the Wood tag is very weak (confidence 0.10, BEATs 0.06) and overlaps the scraping sound, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only one visible sound source (chisel on wood) is present. No speech or music is reported by the caption or taggers, so no off-screen sounds are listed. The weak overlapping events were merged into the scraping sound rather than kept as separate detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2989,
+  "output_tokens": 1269
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDsabqqBPrj9Xn6q"
+}

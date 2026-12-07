@@ -1,0 +1,90 @@
+{
+ "clip_id": "XhFQ3kIyjdU_000363",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XhFQ3kIyjdU_000363.events.json",
+  "video": "XhFQ3kIyjdU_000363.video_tags.json",
+  "caption": "XhFQ3kIyjdU_000363.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person eating chips at a table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "eating chips crunching",
+   "reason": "Three taggers' events for biting, chewing and crunch cover two bursts, at low confidence (about 0.2). The caption names chewing and crunch, and the video shows a person eating chips throughout, so the sound is on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.2,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 5.2-5.6 s, heard by BEATs (0.51) but barely by PANNs (0.01). The caption reports no speech, so the evidence is too weak to believe."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions a sound of mechanisms at the start, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "glass chink",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glass clinking",
+   "reason": "The caption mentions a glass chink, but no audio event or visible glass source supports it, so it may not be there."
+  }
+ ],
+ "notes": "The chewing and crunching sounds are well supported and on screen. The speech event is a likely false detection, since PANNs barely hears it and the caption reports no speech. Caption-only sounds are listed as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2718,
+  "output_tokens": 1235
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwppDfeRtUYBNMdPF"
+}

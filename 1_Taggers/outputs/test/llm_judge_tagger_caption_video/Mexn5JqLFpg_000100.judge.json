@@ -1,0 +1,86 @@
+{
+ "clip_id": "Mexn5JqLFpg_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Mexn5JqLFpg_000100.events.json",
+  "video": "Mexn5JqLFpg_000100.video_tags.json",
+  "caption": "Mexn5JqLFpg_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "man in the bedroom who is speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event spans the clip and the caption reports a man speaking, with voice_over false. The video shows one person who is speaking on screen, so the speech has a visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 3.6
+    },
+    {
+     "start": 3.95,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events are heard by both taggers, and the caption describes a pop song that is a background score. No instrument or performer is visible, so the music is added in editing. The two very weak PANNs events at 7.3-8.65 s are treated as part of this music, not as separate sounds."
+  },
+  {
+   "name": "hair dryer or vacuum cleaner",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "possibly the black object the person is holding, if it is a hair dryer",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "The Vacuum cleaner event is brief and weak in PANNs (0.08) but stronger in BEATs (0.59). The caption describes a hair dryer blowing near the end, which fits the timing, but the video does not confirm the object's identity, so the evidence conflicts."
+  }
+ ],
+ "notes": "The speech and music are clear. The end-of-clip appliance sound is ambiguous between a tagger label and a caption-only description, so it is left uncertain and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2709,
+  "output_tokens": 1638
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2xmRyBSSCEXVs6M"
+}

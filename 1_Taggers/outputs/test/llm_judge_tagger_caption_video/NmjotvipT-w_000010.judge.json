@@ -1,0 +1,129 @@
+{
+ "clip_id": "NmjotvipT-w_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NmjotvipT-w_000010.events.json",
+  "video": "NmjotvipT-w_000010.video_tags.json",
+  "caption": "NmjotvipT-w_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (pop song with male vocals)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers at 0-3.35s (confidence 0.57) and the caption describes a pop song with a male vocalist, guitar and drums. No instrument or singer is visible (the person is lying down and not singing), and the video is a static image, so the music is added in editing."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Rain, rain on surface and raindrop events from both taggers (confidence about 0.2-0.28) overlap in two merged spans, and the caption reports the sound of rain. No rain or wet surface is visible; the frame shows a red background with a lying person, so the rain is off-screen."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "A single very brief event at 0-0.3s with confidence 0.05, scored 0.1 by PANNs and 0.0 by BEATs. The caption does not mention it, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "stream (water flow)",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water stream",
+   "reason": "A brief event at 5.1-5.75s with confidence 0.08, heard weakly by both taggers. The caption does not mention running water, so it is likely a false detection near the rain sound."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption mentions footsteps at the end of the clip, but no audio event supports it and it has no timing. The person is lying down, so there is no visible walking source, and the evidence is too thin to decide."
+  },
+  {
+   "name": "whoop",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoop",
+   "reason": "The caption mentions a whoop sound after the singing, but no audio event or visible source supports it, so it may not be present."
+  }
+ ],
+ "notes": "Tagger events were merged by label hierarchy. The caption's male singing is treated as part of the background music, since the caption describes it as a pop song with a male vocalist and the person on screen is not singing. No speech is reported by the caption and no voice-over is indicated. The video is a static image with an edited overlay, so the sounds with no visible source are judged off-screen.",
+ "remove": [
+  "background music",
+  "rain"
+ ],
+ "usage": {
+  "input_tokens": 2864,
+  "output_tokens": 2216
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfTxRdynRjGQRA52"
+}

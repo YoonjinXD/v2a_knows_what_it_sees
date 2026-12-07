@@ -1,0 +1,150 @@
+{
+ "clip_id": "4YAjFV2nEI0_000198",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4YAjFV2nEI0_000198.events.json",
+  "video": "4YAjFV2nEI0_000198.video_tags.json",
+  "caption": "4YAjFV2nEI0_000198.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "adult female speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.85,
+     "end": 8.2
+    },
+    {
+     "start": 8.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged at 0-6.7s (conf 0.55) and in shorter events later; the caption reports a woman speaking with no voice-over flag. The video shows only a Minecraft character with no people or speakers on screen, so the speech is off-screen."
+  },
+  {
+   "name": "pop music with vocals",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 7.3,
+     "end": 7.6
+    },
+    {
+     "start": 8.0,
+     "end": 8.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0-5.45s (conf 0.41) and in weaker BEATs-only events later; the caption describes a pop track with a female vocalist, not a background score. No instruments or performers are visible, so the music is added off-screen."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "child speaking",
+   "reason": "Two low-confidence child speech events (conf 0.17 and 0.12) are supported by the caption, which reports a child speaking at the start. No child is visible on screen, so the speech is off-screen, though the tagger scores are weak."
+  },
+  {
+   "name": "child laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Baby laughter",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child laughing",
+   "reason": "The caption reports a child laughing at the end, but the taggers are very weak (conf 0.07 to 0.11) and split across overlapping labels. No laughing person is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "music for children",
+   "audioset_labels": [
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children's music",
+   "reason": "Two brief events with very low confidence (conf 0.1) and weak scores from both taggers. The sound is probably a duplicate of the main music and is not reliably present."
+  }
+ ],
+ "notes": "The video is a Minecraft gameplay screen with no visible people or instruments, so all speech and music are judged off-screen. The video lists possible footsteps, wind and birds as visible-source sounds, but no audio events or caption mention them, so they are not listed. Child laughter and child speech rely on weak tagger scores, but the caption supports both.",
+ "remove": [
+  "woman speaking",
+  "background music",
+  "child speaking"
+ ],
+ "usage": {
+  "input_tokens": 3153,
+  "output_tokens": 2704
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaxHvkWTej4Pv7TY"
+}

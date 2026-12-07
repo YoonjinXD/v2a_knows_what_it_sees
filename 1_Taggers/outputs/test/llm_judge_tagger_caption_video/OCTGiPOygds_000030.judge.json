@@ -1,0 +1,75 @@
+{
+ "clip_id": "OCTGiPOygds_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OCTGiPOygds_000030.events.json",
+  "video": "OCTGiPOygds_000030.video_tags.json",
+  "caption": "OCTGiPOygds_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected across the clip by the taggers (Speech conf 0.6) and the caption confirms a woman speaking, but the video reports no one speaking on screen, only a female singer who is singing. The source is therefore unclear, so it is kept."
+  },
+  {
+   "name": "crowd clapping and laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd clapping and laughing",
+   "reason": "The caption describes crowd clapping and laughing, but no audio event supports it and it has no timing. The video shows a stage performance without a clearly visible audience, so it stays uncertain and is not removed."
+  },
+  {
+   "name": "indoor room reverberation",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room reverberation",
+   "reason": "A brief event with low confidence (0.08), heard weakly by only one tagger (BEATs 0.03) and not mentioned in the caption, so it is likely a false detection."
+  }
+ ],
+ "notes": "Drums, guitars and a female singer are visible and singing, but no music tagger event or caption music is reported, so no music sound is listed. The speech and crowd sounds conflict with the visible performance, and the narration and speech tagger events were merged into a single speech sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2670,
+  "output_tokens": 1318
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeRd8TfPTo5rcsXu"
+}

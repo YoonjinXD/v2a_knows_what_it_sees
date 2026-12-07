@@ -1,0 +1,62 @@
+{
+ "clip_id": "dIIiaO12I5Q_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dIIiaO12I5Q_000006.events.json",
+  "video": "dIIiaO12I5Q_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "baby lying on bed, shown crying for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers hear crying from 0.65 s to the end, and the video shows a baby crying on the bed for the whole clip. The two labels are the same sound and are merged."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "babbling",
+   "reason": "A single brief 0.2 s event with PANNs confidence 0.02 and BEATs 0.58, so only one tagger hears it weakly. It is likely a fragment of the baby's vocalizations and is not kept as a separate sound."
+  }
+ ],
+ "notes": "The only sustained sound is the baby's crying, which is on screen. The babbling event is too weak and brief to trust, and it is not removed in any case.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2079,
+  "output_tokens": 556
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ii2515nV8Zt2RRSN"
+}

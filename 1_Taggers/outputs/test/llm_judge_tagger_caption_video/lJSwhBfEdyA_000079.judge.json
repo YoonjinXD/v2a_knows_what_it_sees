@@ -1,0 +1,79 @@
+{
+ "clip_id": "lJSwhBfEdyA_000079",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lJSwhBfEdyA_000079.events.json",
+  "video": "lJSwhBfEdyA_000079.video_tags.json",
+  "caption": "lJSwhBfEdyA_000079.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.15,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "cows standing and grazing in the muddy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Strong mooing at 0-2.25 s heard by both taggers (confidence 0.66-0.68), and the caption reports cow mooing. A weaker second moo at 3.15-4.1 s, mostly BEATs, is merged in. Cows are visible on screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event with very low confidence (0.08), and both taggers are weak (PANNs 0.14, BEATs 0.02). The caption does not mention any vehicle."
+  },
+  {
+   "name": "wind blowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "grass and trees, possibly wind-blown, but no wind is explicitly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes wind blowing several times, but no audio event supports it, so there is no timing. Grass and trees are visible, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The second cow moo is detected mainly by BEATs and merged with the first moo. The wind sound comes only from the caption and has no timing, so it is kept as uncertain and never removed. No speech or music is present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2788,
+  "output_tokens": 1173
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzV4E5xJpcKudjigm"
+}

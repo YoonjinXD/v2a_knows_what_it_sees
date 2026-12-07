@@ -1,0 +1,85 @@
+{
+ "clip_id": "JIRCCthKAh0_000118",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JIRCCthKAh0_000118.events.json",
+  "video": "JIRCCthKAh0_000118.video_tags.json",
+  "caption": "JIRCCthKAh0_000118.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip at 0.66 confidence from both taggers, and the caption confirms a man speaking. The video reports no one speaking or singing on screen, and the scene shows soccer players, so the speech has no visible source."
+  },
+  {
+   "name": "basketball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "The caption describes repeated basketball bouncing, but no audio event supports it and no timing is given. The video shows soccer, not basketball, so the caption may be wrong."
+  },
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Outside, urban or manmade",
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and urban labels appear in short bursts at confidences of 0.07 to 0.14, with only weak agreement between the two taggers. The caption does not mention any vehicle, so the detections are too weak to trust."
+  }
+ ],
+ "notes": "The caption describes basketball bouncing, but the video shows soccer and the taggers detect no bounce sound, so the caption is likely unreliable on that point. The speech is the only well-supported sound and is judged off-screen because no one on screen is speaking.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2747,
+  "output_tokens": 1600
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWF46Xe4i2huMK4N"
+}

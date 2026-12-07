@@ -1,0 +1,92 @@
+{
+ "clip_id": "fMRkwcjjozw_000250",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fMRkwcjjozw_000250.events.json",
+  "video": "fMRkwcjjozw_000250.video_tags.json",
+  "caption": "fMRkwcjjozw_000250.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (Music confidence 0.62, with BEATs at 0.77), and the caption describes instrumental jazz fusion with bass, drums, keyboard and whistling. No instrument or performer is visible; the only visible source is a makeup brush, so the music is added in editing."
+  },
+  {
+   "name": "drum kit percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Brief drum and percussion events have confidences of only 0.10 to 0.15, and the two taggers agree only weakly. The caption's drumming refers to the music, not to separate hits, so these are likely false detections."
+  },
+  {
+   "name": "printer printing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "printer printing",
+   "reason": "Only the caption mentions a printer printing, with no matching audio event, so it may not be present. No printer is visible in the video, and it is never removed."
+  },
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Only the caption mentions a telephone ringing, with no matching audio event, and no telephone is visible. The evidence is too thin to decide, so it is never removed."
+  }
+ ],
+ "notes": "The caption's printer and telephone sounds have no audio events and no visible source, so they are marked uncertain. The caption's whistling solo and instrument details are folded into the background music entry. The brush swish mentioned in the video description is not an audio event and is not listed. No speech is reported by either the caption or the taggers.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2686,
+  "output_tokens": 1910
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwynP9UWfvyTve7caF"
+}

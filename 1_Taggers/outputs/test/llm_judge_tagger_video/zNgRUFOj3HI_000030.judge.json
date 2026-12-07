@@ -1,0 +1,89 @@
+{
+ "clip_id": "zNgRUFOj3HI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zNgRUFOj3HI_000030.events.json",
+  "video": "zNgRUFOj3HI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "DJ operating turntables in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "turntable music",
+   "reason": "Music is detected across the whole clip with high confidence (0.86), and the video shows a person DJing on visible turntables, so the music plausibly comes from the on-screen source."
+  },
+  {
+   "name": "scratching",
+   "audioset_labels": [
+    "Scratching (performance technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.1
+    },
+    {
+     "start": 8.35,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "person manipulating turntables",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "record scratching",
+   "reason": "Scratching is heard for most of the clip with confidence 0.53 (BEATs 0.78), and the visible DJ is manipulating turntables, which matches the sound."
+  },
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "Brief, low-confidence events (0.24 and 0.13) from weak, inconsistent taggers, with no didgeridoo or wind instrument visible on screen; likely spurious."
+  }
+ ],
+ "notes": "Electronic music events were merged into the music entry as hierarchy duplicates. No speech or voice-over is present. Nothing is removed, since the only non-visible candidate is a weak false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2498,
+  "output_tokens": 1320
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfF6ZwAwte5tfG65"
+}

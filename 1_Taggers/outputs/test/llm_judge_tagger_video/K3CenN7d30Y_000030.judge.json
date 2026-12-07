@@ -1,0 +1,93 @@
+{
+ "clip_id": "K3CenN7d30Y_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K3CenN7d30Y_000030.events.json",
+  "video": "K3CenN7d30Y_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "rooster walking and standing in grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Chicken/rooster and crowing events are strong in both taggers (about 0.5 to 0.65 confidence) across two spans, and the video shows a rooster as the only visible sound source."
+  },
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Weak bird and chirp labels (about 0.2 confidence, PANNs about 0.15) over a short span, and no birds are visible; the rooster is not active then, so the evidence is too thin to believe."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.0,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged in two brief spans, but PANNs scores are very low (0.13 and 0.04) while BEATs is higher (0.47 and 0.52), so the taggers disagree and no person is on screen."
+  }
+ ],
+ "notes": "The rooster is the only visible source and accounts for the strong events. The bird and speech detections are weak and inconsistent between taggers, so they are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3180,
+  "output_tokens": 1464
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h4oBfSXKeVqotisB"
+}

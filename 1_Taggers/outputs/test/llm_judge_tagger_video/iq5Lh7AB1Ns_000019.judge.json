@@ -1,0 +1,46 @@
+{
+ "clip_id": "iq5Lh7AB1Ns_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iq5Lh7AB1Ns_000019.events.json",
+  "video": "iq5Lh7AB1Ns_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "xylophone / mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "xylophone being struck by a yellow mallet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "xylophone",
+   "reason": "Glockenspiel, mallet percussion, and marimba/xylophone labels all describe one sustained tonal percussion sound over the whole clip, and the video shows a xylophone being played with a mallet. The generic Music label is treated as the same playing rather than a separate score, since no other music source is evident, though its confidence is low."
+  }
+ ],
+ "notes": "Taggers are moderate in confidence (0.32 to 0.46) but agree on the same mallet instrument, and the visible xylophone accounts for the sound, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2153,
+  "output_tokens": 776
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ia5uDBKSiqzuU1vf"
+}

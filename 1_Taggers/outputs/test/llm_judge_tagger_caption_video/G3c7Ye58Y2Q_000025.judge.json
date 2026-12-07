@@ -1,0 +1,86 @@
+{
+ "clip_id": "G3c7Ye58Y2Q_000025",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "G3c7Ye58Y2Q_000025.events.json",
+  "video": "G3c7Ye58Y2Q_000025.video_tags.json",
+  "caption": "G3c7Ye58Y2Q_000025.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "snowmobile being ridden on a snowy path",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "Vehicle (0.58) and Car (0.35) are heard across the clip, and the caption describes an engine revving and accelerating. The video shows a snowmobile moving forward, which is a plausible source, so the engine sound is treated as on-screen."
+  },
+  {
+   "name": "race car engine",
+   "audioset_labels": [
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "race car engine",
+   "reason": "Two brief events with low confidence (0.19 and 0.24) that only weakly match the engine sound. The caption does not mention racing, so these are most likely misclassified parts of the vehicle engine."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Skidding (0.10) and Tire squeal (0.14) overlap in one short event with very low confidence from both taggers. The caption does not mention it, so the evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The caption reports no speech or music, and the video shows no speaker or instrument. The main sound is the snowmobile engine, which is visible. The low-confidence racing and skidding events are likely false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2672,
+  "output_tokens": 1266
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7yh4EzKg1oHwdRF"
+}

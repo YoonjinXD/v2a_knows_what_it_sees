@@ -1,0 +1,64 @@
+{
+ "clip_id": "NIRF2ugmr9o_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NIRF2ugmr9o_000030.events.json",
+  "video": "NIRF2ugmr9o_000030.video_tags.json",
+  "caption": "NIRF2ugmr9o_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft or vehicle engine noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Traffic noise, roadway noise"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "commercial airplane taxiing on a wet runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "Vehicle, car and traffic-noise events overlap from 1.6s to the end at low confidence, and the caption describes a motor vehicle and aircraft engine. The video shows an airplane taxiing, so the source is visible."
+  },
+  {
+   "name": "brief vehicle sound at clip start",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A 0.35s event with confidence 0.34 where BEATs scores 0.6 but PANNs only 0.07, so the taggers disagree. The caption does not mention it and it is too brief to trust."
+  }
+ ],
+ "notes": "The video shows an airplane taxiing, so the vehicle and aircraft engine sound is on screen. The video also lists possible tire screeching, but no audio event or caption supports it, so it is not listed. The overlay flag does not change any verdict. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2614,
+  "output_tokens": 1221
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGbk3cQWxgmfNzSK"
+}

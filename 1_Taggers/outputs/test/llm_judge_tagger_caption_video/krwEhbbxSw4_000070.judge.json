@@ -1,0 +1,109 @@
+{
+ "clip_id": "krwEhbbxSw4_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "krwEhbbxSw4_000070.events.json",
+  "video": "krwEhbbxSw4_000070.video_tags.json",
+  "caption": "krwEhbbxSw4_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "water lapping against the ship and dock",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers hear a long but weak sound (mean confidence about 0.15, BEATs only 0.06 to 0.08). The caption does not mention it, but the video shows water moving against the ship and dock, so the source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "outdoor port environment under overcast sky with trees",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Weak but repeated wind events from both taggers, and the caption describes wind blowing through the clip. The scene is an open outdoor port with trees, so the wind is ambient sound of the visible environment."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.1
+    },
+    {
+     "start": 6.85,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain falling",
+   "reason": "The caption says rain is falling and BEATs is fairly confident (0.62 to 0.65), but PANNs gives about 0.01 on both short events. No rain is visible in the static image, so the evidence conflicts."
+  },
+  {
+   "name": "vehicle or train",
+   "audioset_labels": [
+    "Vehicle",
+    "Train"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption describes a motor vehicle on the road, but it places it at the start of the clip while the taggers place it at 9.3 to 10.01 s. Train is heard by BEATs only (0.58, PANNs 0.03), and no road vehicle or train is visible in the cargo ship scene."
+  }
+ ],
+ "notes": "The video is a static image of a cargo ship at a port, so sounds without a depicted source are off-screen. Here the uncertain events are kept since the caption and taggers conflict on timing and strength. The caption's claim that the clip starts with a vehicle does not match the tagged times.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3005,
+  "output_tokens": 2299
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvqrdksTSQ8JbWE6"
+}

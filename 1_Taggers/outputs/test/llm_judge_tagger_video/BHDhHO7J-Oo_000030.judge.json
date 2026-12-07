@@ -1,0 +1,67 @@
+{
+ "clip_id": "BHDhHO7J-Oo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BHDhHO7J-Oo_000030.events.json",
+  "video": "BHDhHO7J-Oo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip at moderate confidence (0.59, both taggers agree), but no instrument or musician is visible, and the skateboarder is the only visible sound source. The music is therefore most likely added in editing."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Two brief Singing events have very low confidence (0.08 and 0.07), and the taggers disagree strongly on them. No one on screen is singing, so these detections are too weak to believe."
+  }
+ ],
+ "notes": "The skateboard wheel and ramp sounds described by the video model do not appear as audio events, so they are not listed. The music is judged off-screen because no performer or instrument is shown.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2080,
+  "output_tokens": 692
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i45og8pdJjQdVrbr"
+}

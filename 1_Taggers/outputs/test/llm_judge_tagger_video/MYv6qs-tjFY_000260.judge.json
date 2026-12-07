@@ -1,0 +1,118 @@
+{
+ "clip_id": "MYv6qs-tjFY_000260",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MYv6qs-tjFY_000260.events.json",
+  "video": "MYv6qs-tjFY_000260.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "man reading a book, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Strong agreement from both taggers (confidence 0.65) over 0-3.5 s, and the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "the seated man could plausibly make the sound, but no hiccup is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Moderate confidence (0.41) from both taggers, but the sound is brief and its source is a human action that is not clearly visible, so the evidence is thin."
+  },
+  {
+   "name": "dog bark or animal",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal, Dog, Domestic animals and Bark all have very low confidence (0.06 to 0.12), with weak scores from both taggers, and no animal is visible."
+  },
+  {
+   "name": "brief speech (4.35-5.1 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Only BEATs hears this short event (0.55 vs 0.0 from PANNs), and it overlaps the hiccup event, so the audio evidence is inconsistent."
+  },
+  {
+   "name": "brief speech (8.45-9.75 s)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Only BEATs hears this event (0.53 vs 0.0 from PANNs) with low overall confidence (0.27), so it is too weak to be believed."
+  }
+ ],
+ "notes": "The only confidently detected sound is speech from the on-screen man. The other events are weak or inconsistent. None of them are removed, because the uncertain and false-detection verdicts are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2374,
+  "output_tokens": 1711
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hf1x5PdyS9awWsu5"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "kyWb3ON16R0_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kyWb3ON16R0_000000.events.json",
+  "video": "kyWb3ON16R0_000000.video_tags.json",
+  "caption": "kyWb3ON16R0_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain and thunder",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain and thunder",
+   "reason": "Rain, Thunder and Thunderstorm are heard over 0-2.25 s by both taggers at moderate confidence (about 0.34-0.43). The caption does not mention them, and the video shows a burning house in a forest with no storm or rain visible, so nothing on screen produces them. The two weak rain-texture labels are merged into this group."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Light engine (high frequency)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is heard from 3.2 to 10.01 s by both taggers (confidence 0.24), and the caption describes an idling engine, a truck and a car. The video shows no vehicle, only fire, trees and smoke, so the engine sound is off-screen. The brief high-frequency engine event is merged into this span."
+  },
+  {
+   "name": "train or subway",
+   "audioset_labels": [
+    "Train",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Train and Subway are short, low-confidence events (0.09 and 0.06) from only one or two weak tagger scores, and the caption does not mention a train or subway. The sound is likely a false detection within the vehicle passage."
+  }
+ ],
+ "notes": "The video's fire sounds (crackling, roaring) are not in any audio event or caption, so they are not listed. No speech or music is reported by either the taggers or the caption.",
+ "remove": [
+  "rain and thunder",
+  "car engine"
+ ],
+ "usage": {
+  "input_tokens": 2860,
+  "output_tokens": 1851
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSaPjjWTWgCMdHK6"
+}

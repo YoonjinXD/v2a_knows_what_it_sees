@@ -1,0 +1,48 @@
+{
+ "clip_id": "3sflCnetnS0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sflCnetnS0_000030.events.json",
+  "video": "3sflCnetnS0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine idling",
+   "audioset_labels": [
+    "Engine",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Vehicle",
+    "Car",
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "stationary black Harley-Davidson motorcycle in a parking lot, engine idling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The taggers consistently hear an engine-type sound across the whole clip (low confidences, 0.09 to 0.39), and the video shows a parked motorcycle whose engine could be idling. The source is visible, so the sound is kept; the weak car and motorcycle labels are treated as part of the same engine sound."
+  }
+ ],
+ "notes": "All tagger events are hierarchy duplicates or splits of one engine sound. Confidences are low overall, but the visible source makes on_screen the best verdict, and no removal is applied.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2329,
+  "output_tokens": 603
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghibeDy49bEeX3e3"
+}

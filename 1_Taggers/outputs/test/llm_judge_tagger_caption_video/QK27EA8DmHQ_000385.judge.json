@@ -1,0 +1,79 @@
+{
+ "clip_id": "QK27EA8DmHQ_000385",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QK27EA8DmHQ_000385.events.json",
+  "video": "QK27EA8DmHQ_000385.video_tags.json",
+  "caption": "QK27EA8DmHQ_000385.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (confidence 0.54) and the caption reports one man, then another, speaking. The video shows no people, only a static virtual DJ interface, so no visible source produces the speech."
+  },
+  {
+   "name": "electronic music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "virtual turntables on a DJ interface (virtual, not a performed instrument)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electronic music",
+   "reason": "Two non-overlapping music events are heard by both taggers, though at low confidence (0.43), and the caption describes instrumental techno that is not a background score. Virtual turntables are shown, but the frames are a static image with overlays, so whether they are the source is unclear."
+  },
+  {
+   "name": "scratch sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the virtual turntables, which are shown but not clearly played",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scratch sound",
+   "reason": "Only the caption mentions a scratch sound near the end, with no audio event to give timing. It may be a turntable scratch, but it is not confirmed."
+  }
+ ],
+ "notes": "The clip is a static image of a virtual DJ interface with overlays. Speech has no visible speaker and is removed; the music and scratch sound are kept because the virtual turntables make their source ambiguous.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2517,
+  "output_tokens": 1369
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxK5WuNncXAF6gkB7"
+}

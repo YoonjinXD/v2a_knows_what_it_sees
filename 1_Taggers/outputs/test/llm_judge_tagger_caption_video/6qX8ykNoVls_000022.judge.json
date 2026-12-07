@@ -1,0 +1,51 @@
+{
+ "clip_id": "6qX8ykNoVls_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6qX8ykNoVls_000022.events.json",
+  "video": "6qX8ykNoVls_000022.video_tags.json",
+  "caption": "6qX8ykNoVls_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "live percussion (bongo and drums)",
+   "audioset_labels": [
+    "Music",
+    "Percussion",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.55
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing bongo drums and a metal instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum beats",
+   "reason": "Tagger events for Music, Percussion, Drum and Musical instrument overlap across 0-7.55s and 8.95-10.02s. The caption describes a home percussion jam with no background score, and the video shows a person playing bongo drums and a metal instrument, so the source is visible. The caption's bangs, clicks and thuds are the same performance, so they are not listed separately."
+  }
+ ],
+ "notes": "Only one sound was found. The tagger confidences are low (0.15 to 0.45), but the caption and the video agree on live percussion, so nothing is removed. No speech or voice-over is reported, and the video has an edited overlay that does not change the audio judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3137,
+  "output_tokens": 896
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzmfYXctvoT8HHd2E"
+}

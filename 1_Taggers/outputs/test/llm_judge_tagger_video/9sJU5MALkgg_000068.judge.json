@@ -1,0 +1,65 @@
+{
+ "clip_id": "9sJU5MALkgg_000068",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9sJU5MALkgg_000068.events.json",
+  "video": "9sJU5MALkgg_000068.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.36
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip (confidence 0.52, PANNs 0.6, BEATs 0.43), but the video reports no one speaking or singing on screen. The rowers are visible without any speech being shown, so the voice is likely off-screen."
+  },
+  {
+   "name": "motor vehicle or engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.36
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car, Vehicle and Motorboat events are all weak (confidences 0.07 to 0.28), and the car events are heard by only one tagger at low scores. The scene shows only a rowing boat on a river with no motor vehicle or motorboat visible, so these detections are likely spurious."
+  }
+ ],
+ "notes": "Water splashing and oars are plausible on-screen sounds from the rowing team, but no audio events cover them, so they are not listed. The speech removal depends on the rowers not speaking audibly on screen, which the video description supports.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2203,
+  "output_tokens": 1215
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjTTgrdqPXQamxeZ"
+}

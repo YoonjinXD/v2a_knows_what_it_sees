@@ -1,0 +1,78 @@
+{
+ "clip_id": "AAdciXShS1c_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AAdciXShS1c_000019.events.json",
+  "video": "AAdciXShS1c_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three moderate-confidence Speech events (about 0.4 from both taggers), but no person is on screen; only a parrot is shown, and parrots can mimic speech, so the source is unclear."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Meow",
+    "Domestic animals, pets",
+    "Cat",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 6.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cat meowing",
+   "reason": "Meow, Cat and pet labels recur around 5.3-6.8s and 7.7-8.95s, with the 7.7-8.95s cluster heard by both taggers at about 0.4. The only visible animal is a parrot, so the cat sound has no visible source. PANNs gives the early meows near-zero confidence, so this rests mainly on BEATs there."
+  }
+ ],
+ "notes": "Static image of a parrot with no people or instruments visible. Speech events are weak and ambiguous, so they are kept as uncertain; the cat-like vocalisations are removed as off-screen.",
+ "remove": [
+  "cat meowing"
+ ],
+ "usage": {
+  "input_tokens": 2631,
+  "output_tokens": 1195
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpSiB7fRYmVB5Ddy"
+}

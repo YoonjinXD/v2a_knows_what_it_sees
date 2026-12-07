@@ -1,0 +1,99 @@
+{
+ "clip_id": "IMQtdwaG8I8_000101",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IMQtdwaG8I8_000101.events.json",
+  "video": "IMQtdwaG8I8_000101.video_tags.json",
+  "caption": "IMQtdwaG8I8_000101.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rubbing, wood and sawing sounds",
+   "audioset_labels": [
+    "Rub",
+    "Wood",
+    "Sawing",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0,
+     "end": 3.9
+    }
+   ],
+   "visible_source": "person operating a welding torch on a metal plate (possible hissing and sparkling, not rubbing or sawing)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood rubbing",
+   "reason": "Overlapping tagger events at 0-3.9 s have low confidence (0.14-0.33), and sawing is at 0.14 from both models. The caption does not mention them and the video shows welding rather than sawing, so the evidence is too thin to decide."
+  },
+  {
+   "name": "hammer strikes",
+   "audioset_labels": [
+    "Hammer",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "person hammering a heated metal block",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "Hammer and Wood events at 4.8-6.1 s are weak (confidence 0.06-0.10, BEATS 0.04 for hammer, PANNs 0.17), so the audio evidence is weak even though the video shows hammering in the same window."
+  },
+  {
+   "name": "aircraft or airplane engine",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "airplane engine",
+   "reason": "Aircraft and vehicle events at 8.05-9.6 s have moderate confidence (about 0.3), with BEATS at about 0.55, and the caption's high-pitched buzzing fits. No aircraft or vehicle is visible in the frames, which show a welding torch and a hammer."
+  },
+  {
+   "name": "loud bang and whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption describes a loud bang and a whooshing sound, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "The aircraft cluster is the only sound clearly off-screen: its source is not depicted, and it is the only one removed. The welding and hammering sounds are not clearly heard in the taggers, so they are left in place.",
+ "remove": [
+  "airplane engine"
+ ],
+ "usage": {
+  "input_tokens": 3099,
+  "output_tokens": 2776
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7BMjcdAsfiKtJ8D"
+}

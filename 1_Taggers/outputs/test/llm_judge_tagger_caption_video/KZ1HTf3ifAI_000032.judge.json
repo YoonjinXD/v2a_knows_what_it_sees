@@ -1,0 +1,130 @@
+{
+ "clip_id": "KZ1HTf3ifAI_000032",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KZ1HTf3ifAI_000032.events.json",
+  "video": "KZ1HTf3ifAI_000032.video_tags.json",
+  "caption": "KZ1HTf3ifAI_000032.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "outdoor snowy path environment (ambient wind)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Caption explicitly describes wind blowing at the start, and the taggers hear wind in the same windows. The clip is an outdoor snowy path, so the ambient wind is a shown environmental sound, though the tagger confidences are low (about 0.1)."
+  },
+  {
+   "name": "boat or sailboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Only low-confidence tagger events (about 0.06 to 0.09) with near-zero BEATs scores. The caption does not mention a boat and no water vehicle is visible on the snowy path."
+  },
+  {
+   "name": "animal",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event at confidence 0.11 heard only weakly by the taggers. The caption's horse trotting is not supported by any animal event in this window."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Brief event at confidence 0.14 with a weak BEATs score. The caption answers no to music being present, so the detection is not supported."
+  },
+  {
+   "name": "horse trotting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse trotting",
+   "reason": "Caption-only sound with no audio event and no timing. The video shows only a walking person on a snowy path, so the horse is neither shown nor confirmed."
+  },
+  {
+   "name": "person running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps running",
+   "reason": "Caption-only sound with no audio event and no timing. The video shows a walking person, which could explain footsteps on snow, but running is not confirmed."
+  }
+ ],
+ "notes": "Clip is mostly wind and footsteps-like activity on a snowy path. Boat and music detections are weak and likely spurious. Nothing is removed, since no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2845,
+  "output_tokens": 2011
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxtK58rJXoPDgnKLi"
+}

@@ -1,0 +1,179 @@
+{
+ "clip_id": "FR9qGkCa78M_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FR9qGkCa78M_000140.events.json",
+  "video": "FR9qGkCa78M_000140.video_tags.json",
+  "caption": "FR9qGkCa78M_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster or cluck",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Very low confidence (0.06 and 0.07) with near-zero scores from one tagger; the caption does not mention poultry and no animal is visible."
+  },
+  {
+   "name": "stirring",
+   "audioset_labels": [
+    "Stir"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stirring",
+   "reason": "Brief 0.25 s event heard only by BEATs (0.6), with PANNs at 0.0; the caption does not mention it."
+  },
+  {
+   "name": "pots and pans clanging",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 4.65,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "possibly tongs handling food on the grill (not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pots and pans clanging",
+   "reason": "The caption describes clanging dishes and pans at the start and again later, and both taggers give moderate scores, but no pots or pans are visible and the tongs are the only possible source."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Only BEATs detects it (0.67) while PANNs gives 0.01; the tagger outputs are inconsistent and the caption does not mention it."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Both taggers and the caption report speech, and the caption says a woman is speaking, but the video reports no one speaking on screen and the caption says it is not a voice-over, so the speaker is not visible."
+  },
+  {
+   "name": "gears or mechanism",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical gears clicking",
+   "reason": "Brief 0.3 s event heard only by BEATs (0.64 and 0.66) with PANNs at 0.0; the caption does not mention it."
+  },
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "Very low confidence (0.11) with weak scores from both taggers; the caption does not mention it."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "Very low confidence (0.09) with weak scores from both taggers; the caption does not mention it and no clock is visible."
+  }
+ ],
+ "notes": "Only the woman's speech is removed as off-screen. The pot-clanging sound is kept as uncertain because tongs are the only visible possible source. Most other tagger events are brief, low-confidence or single-tagger detections and are treated as false detections. The video describes no music, so none is listed.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3204,
+  "output_tokens": 3090
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPbdjkcjq8CXS5kf"
+}

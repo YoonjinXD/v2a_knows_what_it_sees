@@ -1,0 +1,84 @@
+{
+ "clip_id": "3LvZUtupOCs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3LvZUtupOCs_000030.events.json",
+  "video": "3LvZUtupOCs_000030.video_tags.json",
+  "caption": "3LvZUtupOCs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and howling",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.85,
+     "end": 1.15
+    },
+    {
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "start": 2.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "dog sitting near the laptop and Christmas tree",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Many overlapping tagger events (Dog, Howl, Bark, Canidae) with moderate confidence, and the caption reports a dog howling then barking; the video shows a dog in the room, so the source is visible and must be kept."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers (conf 0.62) and the caption reports a woman speaking, but the video shows zero people, no one speaking on screen, and only a dog, laptop and Christmas tree, so the speaker is not visible."
+  }
+ ],
+ "notes": "Typing or clicking from the laptop was suggested by the video model but has no audio event or caption support, so it was not listed. The dog sounds are mostly moderate confidence; the early low-confidence events were merged into the dog sound because the caption also describes a dog at the start.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3402,
+  "output_tokens": 1409
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxFrsrMimQ8vBpViv"
+}

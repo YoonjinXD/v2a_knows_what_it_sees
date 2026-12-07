@@ -1,0 +1,63 @@
+{
+ "clip_id": "a9nYajr1QhQ_000087",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a9nYajr1QhQ_000087.events.json",
+  "video": "a9nYajr1QhQ_000087.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "A single brief event at low confidence (0.13), with both taggers weak (PANNs 0.15, BEATs 0.10), and no coin or similar object is visible in a welding scene."
+  },
+  {
+   "name": "mechanical gears and ratchet clicking",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "welding machine and metal structure in a factory, a possible source of mechanical noise",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Three overlapping mechanical labels over the same 3.85-6.4 s window, but confidence is low (0.16-0.26) and the welding machine is the only visible operating equipment, so it is unclear whether the sound comes from it or is absent from the frame."
+  }
+ ],
+ "notes": "The welding machine's expected hissing and crackling is not tagged, so the tagger output does not capture the main visible sound. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2144,
+  "output_tokens": 764
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQQvavNsXYfjzFpB"
+}

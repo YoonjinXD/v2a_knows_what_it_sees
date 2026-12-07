@@ -1,0 +1,107 @@
+{
+ "clip_id": "cgLHn7xt_GY_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cgLHn7xt_GY_000130.events.json",
+  "video": "cgLHn7xt_GY_000130.video_tags.json",
+  "caption": "cgLHn7xt_GY_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.0-3.2 s and 4.5-6.1 s with moderate confidence (0.54-0.56), and the caption describes a man speaking. The video shows no people (count 0, none speaking on screen), so the speech source is not visible and is not a voice-over."
+  },
+  {
+   "name": "pigeon and bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 1.75
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of pigeons on a paved area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird sound",
+   "reason": "Bird events recur throughout the clip at low-to-moderate confidence (0.12-0.26), and the caption describes a bird flapping its wings and flying away. Pigeons are clearly visible on screen, so the bird sounds have a visible source; the 1.5-1.75 s event is weak (PANNs 0.02) but is kept as on-screen rather than removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 2.25-3.2 s has very low confidence (0.11) and both taggers weakly disagree (PANNs 0.13, BEATs 0.09), and the caption does not mention ambience."
+  },
+  {
+   "name": "man whistling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "The caption mentions a man whistling, but no tagger event supports it and the caption gives no timing. No person is visible on screen, so the source cannot be confirmed; it is not removed."
+  }
+ ],
+ "notes": "Speech is the only sound clearly off-screen, since no people are visible. Pigeon sounds are plausibly on-screen. The caption's whistling and wing-flapping are either unsupported by timing or covered by the visible pigeons.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2818,
+  "output_tokens": 1742
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXXvujSZXFfR6823"
+}

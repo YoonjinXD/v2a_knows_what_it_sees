@@ -1,0 +1,117 @@
+{
+ "clip_id": "2M9isBM1ChU_000108",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2M9isBM1ChU_000108.events.json",
+  "video": "2M9isBM1ChU_000108.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tools",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clinking",
+   "reason": "Single brief event at confidence 0.07, with both taggers weak (PANNs 0.11, BEATs 0.03) and no tool-like object visible."
+  },
+  {
+   "name": "sneeze or nose blowing",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "woman blowing her nose into a tissue",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Both taggers hear a sneeze (BEATs 0.58, PANNs 0.32), and the visible woman is blowing her nose into a tissue, so the source is on screen. The timing differs slightly from the 0-2 s description, which keeps this from being fully certain."
+  },
+  {
+   "name": "rubbing",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing",
+   "reason": "Very brief event (0.2 s) heard only by BEATs (0.63), with PANNs at 0.0, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.35,
+     "end": 6.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech (confidence 0.59), but the video reports no one speaking on screen and the only visible person is the woman blowing her nose, so the voice is off screen."
+  },
+  {
+   "name": "small room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Environment label at low confidence (0.15) that overlaps the speech event; it describes acoustics rather than a separate sound source."
+  }
+ ],
+ "notes": "The speech at 5.35-6.95 s is the only sound judged off screen and is removed. The sneeze is attributed to the visible woman, though its timing (2.9-3.85 s) differs from the 0-2 s nose-blowing description. The room label is treated as acoustics of the speech rather than its own sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2220,
+  "output_tokens": 1691
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1geF9X4AUKhj8wAMc"
+}

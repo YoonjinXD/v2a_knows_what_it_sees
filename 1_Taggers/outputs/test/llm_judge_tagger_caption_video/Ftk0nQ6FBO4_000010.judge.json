@@ -1,0 +1,136 @@
+{
+ "clip_id": "Ftk0nQ6FBO4_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ftk0nQ6FBO4_000010.events.json",
+  "video": "Ftk0nQ6FBO4_000010.video_tags.json",
+  "caption": "Ftk0nQ6FBO4_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing and clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Cluck",
+    "Fowl",
+    "Bird",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.9
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "chickens fighting on the dirt ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Strong, consistent tagger events across both models, and the caption describes rooster crowing. The video shows chickens fighting, so the source is visible."
+  },
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "two men are visible, but the video model reports neither speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (0.56) and the caption confirms a man speaking with no voice-over. Two men are visible, but the video model says they are not speaking on screen, so the source cannot be confirmed."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief event at 0.36 confidence, with PANNs at only 0.23. The caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "animal sound (brief)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Very brief event at 0.26 confidence. PANNs gives it 0.0, so only BEATs hears it, and it is not in the caption."
+  },
+  {
+   "name": "urban outside ambience (brief)",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very brief, very low-confidence event (0.10) heard by both taggers weakly. Not in the caption and not supported by the scene."
+  },
+  {
+   "name": "skateboard",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard",
+   "reason": "The caption mentions a skateboard at the start, but no audio event supports it and it has no timing. It may not be there, so it is left in place."
+  }
+ ],
+ "notes": "Rooster and chicken events are merged into one on-screen sound. The speech is the main ambiguity: the men are visible, but the video model says they are not speaking, so it is kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3475,
+  "output_tokens": 1818
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHtj8jqYRL4R8GaB"
+}

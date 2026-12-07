@@ -1,0 +1,70 @@
+{
+ "clip_id": "R0bAuQ3vfgA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "R0bAuQ3vfgA_000030.events.json",
+  "video": "R0bAuQ3vfgA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "fireworks or firecracker bursts",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks",
+    "Burst, pop",
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "firecracker burst",
+   "reason": "The fireworks and firecracker events are weak (confidence 0.15-0.16, BEATs 0.04-0.07), and the explosion and burst events are weaker still (0.07), so the evidence is inconsistent. The only visible source is a sparkler at 0-1 s, which does not match the 1.9-3.5 s window."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two speech events (confidence 0.55 and 0.45, both models agree) occur while the video reports zero people on screen and no one speaking. The source is not visible, so this is likely narration or voice-over."
+  }
+ ],
+ "notes": "The sparkler crackling is visible at 0-1 s but no matching tagger event is heard there, so it is not listed as a sound. The speech events are the only strong detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2266,
+  "output_tokens": 946
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikVxpkuSrmn3kgNX"
+}

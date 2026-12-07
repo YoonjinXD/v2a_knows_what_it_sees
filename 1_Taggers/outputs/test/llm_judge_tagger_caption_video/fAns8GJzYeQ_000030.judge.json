@@ -1,0 +1,63 @@
+{
+ "clip_id": "fAns8GJzYeQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fAns8GJzYeQ_000030.events.json",
+  "video": "fAns8GJzYeQ_000030.video_tags.json",
+  "caption": "fAns8GJzYeQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "water flowing (waterfall)",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "waterfall cascading over rocks through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waterfall rushing water",
+   "reason": "The caption describes a waterfall, stream and river, and the video shows a waterfall with flowing water throughout. The Pink noise tagger label is weak (0.21) but matches a broadband rushing-water sound from a visible source, so it is kept."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both labels are very weak (confidence 0.06), BEATs scores them at 0.01, and the event is brief. The caption does not mention ocean or surf sounds and no sea is shown."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, and the only visible source is the waterfall. The caption reports no speech or music. The water sound is treated as on-screen because its source is depicted.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2470,
+  "output_tokens": 1316
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7iz2pE2VJQyo5S3"
+}

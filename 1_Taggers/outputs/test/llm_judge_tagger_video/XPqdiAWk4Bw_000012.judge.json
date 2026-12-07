@@ -1,0 +1,73 @@
+{
+ "clip_id": "XPqdiAWk4Bw_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XPqdiAWk4Bw_000012.events.json",
+  "video": "XPqdiAWk4Bw_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "All four Vehicle events have low mean confidence (0.10 to 0.36), and the only strong one (0-0.35 s, beats 0.7) has panns 0.02, so the taggers disagree. The cruise ship is visible, but no engine or moving vehicle is shown, so the evidence is too weak to trust."
+  },
+  {
+   "name": "foghorn",
+   "audioset_labels": [
+    "Foghorn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "foghorn",
+   "reason": "A single 0.25 s event heard only by BEATs (0.58) while PANNs scores it 0.01. Brief and single-model, so it is likely a false detection."
+  }
+ ],
+ "notes": "Static image of a cruise ship by a coastline with no people or instruments. The only visible sound source is water, and no speech or music is detected, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2222,
+  "output_tokens": 1343
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMSHRHvLo9pPzB7S"
+}

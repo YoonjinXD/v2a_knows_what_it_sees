@@ -1,0 +1,86 @@
+{
+ "clip_id": "tmXq_W2sb-A_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tmXq_W2sb-A_000003.events.json",
+  "video": "tmXq_W2sb-A_000003.video_tags.json",
+  "caption": "tmXq_W2sb-A_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tuning fork",
+   "audioset_labels": [
+    "Tuning fork"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "tuning fork",
+   "reason": "Both taggers hear a tuning fork tone from 2.55 to 6.7 s (confidence 0.52), and the caption also describes a tuning fork sound. The video shows only a metal container of water being disturbed by a wooden stick, which would not produce a tuning fork tone, so the source is not on screen."
+  },
+  {
+   "name": "sine wave tone",
+   "audioset_labels": [
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sine wave tone",
+   "reason": "A brief 0.65 s event with very low confidence (0.07, PANNs 0.1, BEATs 0.04) and no matching caption mention. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption says a bell rings, but no tagger event supports it and it has no timing. No visible bell appears in the video, so it cannot be judged and is not removed."
+  },
+  {
+   "name": "chirp tone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "The caption describes chirp tones at the start and end, but no tagger event supports them and they have no timing. Nothing visible produces them, so the verdict is uncertain and they are not removed."
+  }
+ ],
+ "notes": "The tuning fork is the only well-supported sound. Its source is not visible, so it is removed as off-screen. The caption-only bell and chirp sounds have no timing and are kept as uncertain.",
+ "remove": [
+  "tuning fork"
+ ],
+ "usage": {
+  "input_tokens": 2429,
+  "output_tokens": 1294
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwsHpnjooHKAffHw1"
+}

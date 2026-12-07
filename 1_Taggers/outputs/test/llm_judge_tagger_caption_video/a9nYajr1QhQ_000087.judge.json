@@ -1,0 +1,64 @@
+{
+ "clip_id": "a9nYajr1QhQ_000087",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a9nYajr1QhQ_000087.events.json",
+  "video": "a9nYajr1QhQ_000087.video_tags.json",
+  "caption": "a9nYajr1QhQ_000087.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "The only tagger event is brief and weak (confidence 0.13, PANNs 0.15, BEATs 0.10), and the caption mentions coin drops twice, but nothing on screen shows coins, so the evidence conflicts and it is kept."
+  },
+  {
+   "name": "machinery running",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "welding machine operating on a metal structure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "machine running",
+   "reason": "Three overlapping mechanical-sound tags (confidences 0.16 to 0.26) match the caption's machine-running sound, and the video shows a welding machine operating throughout the clip."
+  }
+ ],
+ "notes": "The mechanical sound is attributed to the visible welding machine. The coin-drop sound is weak and unsupported visually, so it is left as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2550,
+  "output_tokens": 1048
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZmDQeHA13StaBUF"
+}

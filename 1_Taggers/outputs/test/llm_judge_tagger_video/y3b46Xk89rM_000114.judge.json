@@ -1,0 +1,67 @@
+{
+ "clip_id": "y3b46Xk89rM_000114",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y3b46Xk89rM_000114.events.json",
+  "video": "y3b46Xk89rM_000114.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or rooster vocalization",
+   "audioset_labels": [
+    "Fowl",
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "All fowl and crowing events have very low confidence (0.08 to 0.16), and BEATS scores are near zero (0.01 to 0.02), so only one tagger weakly hears them. The only visible source is a small bird whose sounds are described as fluttering wings, not crowing, so the evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event of 0.3 seconds with low confidence (0.12), and neither tagger is strong on it. No animal call is identifiable beyond the bird, which is not shown vocalizing."
+  }
+ ],
+ "notes": "All audio events are weak (confidence at most 0.12 overall), and the video shows only a bird with wing flapping and a fish tank, with no people or instruments. Nothing is removed because no sound is confidently detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2210,
+  "output_tokens": 1226
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hQ9GiX14DbdUiUat"
+}

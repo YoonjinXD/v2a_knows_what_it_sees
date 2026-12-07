@@ -1,0 +1,112 @@
+{
+ "clip_id": "3sDUymEIwJw_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sDUymEIwJw_000029.events.json",
+  "video": "3sDUymEIwJw_000029.video_tags.json",
+  "caption": "3sDUymEIwJw_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "immersion blender motor",
+   "audioset_labels": [
+    "Drill",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "immersion blender mashing potatoes in a pot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "blender motor",
+   "reason": "Recurring drill and power tool events (confidences 0.13 to 0.43, both taggers mostly agree on Drill) match the caption's blender sound, and the video shows an immersion blender running in the pot."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "A single brief event with confidence 0.08, heard weakly by PANNs (0.16) and almost not by BEATs (0.01), overlapping the blender sound; the caption and video show no sewing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.6,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.3-second event heard only by BEATs (0.59), with PANNs at 0.0; the caption reports no speech and no one is speaking on screen."
+  },
+  {
+   "name": "tools clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "A brief low-confidence event (0.09) with weak support from both taggers at the clip's end, with no matching sound in the caption."
+  }
+ ],
+ "notes": "The caption describes the blender sound, and the video shows an immersion blender, so the main sound is on-screen and kept. The brief sewing machine, speech and tools events are weak, single-tagger detections and are marked as false detections, so none are removed. No speech or music is reported by the caption, and none is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3240,
+  "output_tokens": 1422
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8fUSLx9swTBGpRi"
+}

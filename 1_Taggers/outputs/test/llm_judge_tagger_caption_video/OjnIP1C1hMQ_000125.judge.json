@@ -1,0 +1,69 @@
+{
+ "clip_id": "OjnIP1C1hMQ_000125",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OjnIP1C1hMQ_000125.events.json",
+  "video": "OjnIP1C1hMQ_000125.video_tags.json",
+  "caption": "OjnIP1C1hMQ_000125.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.75,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music in two spans (BEATs 0.62 and 0.77), and the caption describes an electronic dance track. No instrument or performer is visible; the scene is a desktop game with an edited overlay, so the music is most likely a soundtrack added in editing."
+  },
+  {
+   "name": "gunfire",
+   "audioset_labels": [
+    "Fusillade",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "gun is visible as an object in the game, but no firing action is described",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The taggers are weak (Fusillade 0.27, Gunshot 0.13), but the caption describes gunshots and gun cocking. A gun is visible in the game, yet the video does not show it firing, so the source cannot be confirmed."
+  }
+ ],
+ "notes": "Caption-only gun cocking is folded into the gunfire entry rather than listed separately. The rustling wind suggested by the swaying cactus has no audio event and is not in the caption, so it is not listed. No speech is reported. Music is not a background score per the caption, but it has no visible source, so it is judged off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2595,
+  "output_tokens": 1224
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxguRNqbGYVnfgcjG"
+}

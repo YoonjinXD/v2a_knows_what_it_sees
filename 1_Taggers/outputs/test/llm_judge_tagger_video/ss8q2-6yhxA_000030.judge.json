@@ -1,0 +1,84 @@
+{
+ "clip_id": "ss8q2-6yhxA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ss8q2-6yhxA_000030.events.json",
+  "video": "ss8q2-6yhxA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip by both taggers (BEATs 0.76, PANNs 0.45), and the video reports no one speaking or singing on screen; the only visible sound source is a child who may cry, laugh or coo. The weak 'Male speech' event at 3.5-4.5s is a hierarchy duplicate and is merged here."
+  },
+  {
+   "name": "dog howl",
+   "audioset_labels": [
+    "Animal",
+    "Howl",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog howl",
+   "reason": "A brief event at 1.5-2.2s with confidence about 0.27, heard only by BEATs (PANNs gives 0.0 for all three labels). No dog or animal is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very brief event of 0.4s with confidence 0.31, heard only by BEATs (0.62) while PANNs gives 0.01. No instrument or performer is visible, but the audio evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The child in the video is not speaking on screen, so the speech track is judged off-screen. The two short low-confidence events are judged false detections, not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2267,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gusSwmpVGroSM6nT"
+}

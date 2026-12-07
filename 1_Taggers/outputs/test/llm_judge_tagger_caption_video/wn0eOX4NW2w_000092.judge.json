@@ -1,0 +1,109 @@
+{
+ "clip_id": "wn0eOX4NW2w_000092",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wn0eOX4NW2w_000092.events.json",
+  "video": "wn0eOX4NW2w_000092.video_tags.json",
+  "caption": "wn0eOX4NW2w_000092.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalizations (howl, bark, growl)",
+   "audioset_labels": [
+    "Animal",
+    "Canidae, dogs, wolves",
+    "Domestic animals, pets",
+    "Howl",
+    "Dog",
+    "Whale vocalization"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog howling",
+   "reason": "The caption describes howls, barks and growls over the same period and the taggers agree on an animal sound at 4.8-6.45 s (Animal 0.35, Howl 0.15, Whale vocalization 0.34-0.37 with BEATs strong). The video shows only an ocean with no animals, so the source is not visible; the whale label conflicts with PANNs and the dog labels are weak, but the sound is clearly off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 4.0
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0.9-4.0 s (conf 0.49, both taggers moderate) and 8.3-9.6 s (conf 0.34, BEATs 0.57 but PANNs 0.11) is heard by the taggers, but the caption answers no to speech and no people are on screen. The evidence conflicts, so the verdict is uncertain and the sound is not removed."
+  },
+  {
+   "name": "speech (brief)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.65,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.2 s event with conf 0.28, PANNs 0.0 and only BEATs at 0.56, unsupported by the caption, is too weak and brief to believe."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very brief event at 0-0.35 s with conf 0.32 where PANNs scores 0.01 and only BEATs is moderately confident; the caption reports no music, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The video-only water sound (waves or splashing) has no matching audio event or caption mention, so it is not listed. The animal sound is judged off-screen because no animal is visible on the ocean scene. The speech conflict between taggers and caption is the main uncertainty.",
+ "remove": [
+  "dog howling"
+ ],
+ "usage": {
+  "input_tokens": 3080,
+  "output_tokens": 2323
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzq8p42oU5sgE6P7k"
+}

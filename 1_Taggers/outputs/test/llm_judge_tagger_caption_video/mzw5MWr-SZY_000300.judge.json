@@ -1,0 +1,127 @@
+{
+ "clip_id": "mzw5MWr-SZY_000300",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mzw5MWr-SZY_000300.events.json",
+  "video": "mzw5MWr-SZY_000300.video_tags.json",
+  "caption": "mzw5MWr-SZY_000300.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "cartoon frog sitting on the rock",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Croak and Frog events from both taggers (mean conf about 0.4) cover 1.9-4.15s, the caption describes a frog croaking, and the frog is the only visible sound source."
+  },
+  {
+   "name": "mosquito or insect buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mosquito buzzing",
+   "reason": "The caption mentions a mosquito buzzing, but at the start of the clip, while the taggers place weak buzz events at 3.35-4.8s, with PANNs at 0 for the strongest one. No insect is visible, so the sound may be off-screen or a false detection, and it is kept."
+  },
+  {
+   "name": "theremin-like tone",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "A brief event at 1.9-2.1s heard only by BEATs (PANNs 0.0), with low confidence 0.27 and no matching caption or visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very low-confidence event (0.15) at 0.95-1.6s, with the caption reporting no music and both taggers weak."
+  },
+  {
+   "name": "whip cracking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whip cracking",
+   "reason": "Only the caption mentions a whip cracking, with no audio event to give timing, so it may not be present and is not removed."
+  },
+  {
+   "name": "man grunting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man grunting",
+   "reason": "Only the caption mentions a man grunting, with no audio event and no person visible in the video, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "The caption's sound order (mosquito at the start, then frog, grunt, whip) does not match the tagger timings, so the caption is weighted lower for timing. No speech or music is reported by the caption or flagged by the taggers with usable confidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2930,
+  "output_tokens": 1854
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2JCS4RYEfkkvQ8BE"
+}

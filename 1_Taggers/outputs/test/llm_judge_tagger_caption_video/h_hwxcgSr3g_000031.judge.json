@@ -1,0 +1,59 @@
+{
+ "clip_id": "h_hwxcgSr3g_000031",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h_hwxcgSr3g_000031.events.json",
+  "video": "h_hwxcgSr3g_000031.video_tags.json",
+  "caption": "h_hwxcgSr3g_000031.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind blowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "dry open landscape with sparse vegetation (ambient environment, not a clearly identified source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind at the start, but no audio event supports it, so there is no timing. The open landscape could make it on-screen ambient sound, but the evidence is too thin to decide."
+  },
+  {
+   "name": "passing vehicle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle passing",
+   "reason": "Only the caption mentions a vehicle passing by, with no audio event and no visible vehicle in the video description. It may not be present, so it is not removed."
+  },
+  {
+   "name": "passing bicycle or tricycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle passing",
+   "reason": "Only the caption mentions a bicycle or tricycle passing, with no audio event and no visible bicycle in the video description. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The taggers returned no audio events, and the caption reports no speech or music. Every sound comes from the caption alone, so all are uncertain and none is removed. The video shows wild ass, which the caption does not link to any sound. The video has an edited overlay (a website watermark), which does not affect the audio judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2318,
+  "output_tokens": 918
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGem8Xb9Azaagu2h"
+}

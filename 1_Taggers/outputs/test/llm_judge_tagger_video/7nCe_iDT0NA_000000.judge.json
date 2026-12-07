@@ -1,0 +1,83 @@
+{
+ "clip_id": "7nCe_iDT0NA_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7nCe_iDT0NA_000000.events.json",
+  "video": "7nCe_iDT0NA_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "horse neigh",
+   "reason": "Both taggers agree on a neigh/whinny from 5.1 to 7.05 s (confidence 0.65), but the static image shows only a cuckoo clock with a small animal figure, and no horse is depicted or plausibly producing this sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.3 s with very low confidence (0.13; PANNs 0.12, BEATs 0.14), so the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.3 s event heard only by BEATs (0.57) while PANNs scores it 0.0, so the detection is inconsistent across taggers; no person is on screen either."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay of a cuckoo clock and no people. The horse neighing is the only sound with solid tagger support, and nothing visible produces it, so it is marked off-screen. The music and speech events are brief and weak, so they are treated as false detections and not removed.",
+ "remove": [
+  "horse neigh"
+ ],
+ "usage": {
+  "input_tokens": 2191,
+  "output_tokens": 1130
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ha4Mpg7p2KTAsFFG"
+}

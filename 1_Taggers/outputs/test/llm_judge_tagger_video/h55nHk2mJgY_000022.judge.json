@@ -1,0 +1,107 @@
+{
+ "clip_id": "h55nHk2mJgY_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h55nHk2mJgY_000022.events.json",
+  "video": "h55nHk2mJgY_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 6.7
+    },
+    {
+     "start": 7.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two moderate-confidence Speech events (both taggers agree, conf 0.58-0.61) while the only visible person is using tweezers and is not speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "speech (brief early event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event where PANNs gives 0.01 and BEATs gives 0.61, so the taggers disagree and the detection is weak and inconsistent."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Both events have very low confidence (0.08) and weak scores from each tagger, so the evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniff",
+   "reason": "Single brief event at confidence 0.08 with BEATs at 0.0 and PANNs at only 0.16, so it is too weak to trust."
+  }
+ ],
+ "notes": "Speech events are the only sounds with solid tagger agreement; the person on screen is handling tweezers without speaking, so the main speech is off-screen and removed. The remaining low-confidence events are treated as false detections and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2271,
+  "output_tokens": 1244
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRezVjkeC9g3PnK8"
+}

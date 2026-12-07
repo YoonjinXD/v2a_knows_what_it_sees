@@ -1,0 +1,66 @@
+{
+ "clip_id": "CWxZNhucY8o_000573",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CWxZNhucY8o_000573.events.json",
+  "video": "CWxZNhucY8o_000573.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating food in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Both taggers agree on biting and chewing in two spans, though confidence is low (0.15 to 0.27). The video shows a close-up of a person eating, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "A single brief event at 0.12 confidence, with both taggers scoring it equally low. It falls inside the chewing span and is too weak to trust as a separate sound."
+  }
+ ],
+ "notes": "The eating sounds are plausibly on screen, but all tagger confidences are low. Nothing is removed because the only candidate for removal would be an on-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2178,
+  "output_tokens": 704
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1L2ir3ddC79MtM1"
+}

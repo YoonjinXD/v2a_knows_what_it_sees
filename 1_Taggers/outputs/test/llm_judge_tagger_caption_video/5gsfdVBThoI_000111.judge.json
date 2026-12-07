@@ -1,0 +1,110 @@
+{
+ "clip_id": "5gsfdVBThoI_000111",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5gsfdVBThoI_000111.events.json",
+  "video": "5gsfdVBThoI_000111.video_tags.json",
+  "caption": "5gsfdVBThoI_000111.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit / bass drum playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.15
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing the bass drum and drum kit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum and bass drum taggers agree across 3.2-8.15 s and 8.95-10.02 s, and the video shows a person playing a visible bass drum, so the source is on screen. The caption does not mention drums."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.15
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged with moderate confidence (0.52 and 0.48) over the same spans as the drumming, but the caption answers no to music. The tagged music may just be the visible drumming, so it is not removed."
+  },
+  {
+   "name": "cymbal, rimshot, drum roll and snare hits",
+   "audioset_labels": [
+    "Drum roll",
+    "Rimshot",
+    "Cymbal",
+    "Snare drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snare drum",
+   "reason": "Each of these labels is brief and low-confidence (0.08 to 0.24), with weak agreement between the two taggers. The caption does not mention them."
+  },
+  {
+   "name": "low rumble, screech and explosion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption describes a low rumble, a high-pitched screech and a loud explosion, but no audio event supports them and the caption gives no timing. They are not removed."
+  }
+ ],
+ "notes": "Taggers hear drumming on screen, and the caption describes different sounds (rumble, screech, explosion) with no tagger support. The video has an edited overlay, which may explain the music tag, but no music is verified. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3361,
+  "output_tokens": 1622
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxhtr3KXBdiBNw25o"
+}

@@ -1,0 +1,61 @@
+{
+ "clip_id": "UvgwelALqcs_000181",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UvgwelALqcs_000181.events.json",
+  "video": "UvgwelALqcs_000181.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "filing rasp",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "filing rasp",
+   "reason": "Brief 0.2 s event with confidence 0.3. PANNs scores it 0.0 and only BEATs (0.6) hears it, so the evidence is inconsistent. The bird nest scene shows no filing tool or rasping source."
+  },
+  {
+   "name": "rub",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Very low confidence (0.07) with both taggers weak (PANNs 0.11, BEATs 0.02). The audio evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Both tagger events are weak, brief and inconsistently supported, so both are marked false_detection and kept. The video shows a bird feeding chicks in a nest with no people speaking or instruments, and the sounds the bird could make (pecking, chick peeping) have no tagger support. The clip has edited overlays but no static-image issue.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2003,
+  "output_tokens": 646
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQuuWYK3mXPzFQxA"
+}

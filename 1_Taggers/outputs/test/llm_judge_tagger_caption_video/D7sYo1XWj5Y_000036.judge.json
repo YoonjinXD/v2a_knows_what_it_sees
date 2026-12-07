@@ -1,0 +1,95 @@
+{
+ "clip_id": "D7sYo1XWj5Y_000036",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D7sYo1XWj5Y_000036.events.json",
+  "video": "D7sYo1XWj5Y_000036.video_tags.json",
+  "caption": "D7sYo1XWj5Y_000036.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a man holding a volleyball is visible, but the video model reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over the whole clip (0.61) and the caption reports a man speaking with no voice-over. The visible man could be the speaker, but the video model says no one speaks on screen, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "basketball bouncing",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.35,
+     "end": 3.15
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "basketball bouncing",
+   "reason": "The caption describes bouncing and dribbling and BEATs hears both events (0.63 and 0.51), though PANNs barely hears the first one. The video shows a volleyball and court, with no basketball or bouncing visible, so the source is off screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 5.65,
+     "end": 8.95
+    },
+    {
+     "start": 9.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music (about 0.31 to 0.39 confidence) and the caption says it is a background score. No instrument or performer is visible, and the video has edited overlays, so the music is added in editing."
+  }
+ ],
+ "notes": "The caption's description of Indian instruments is not confirmed by the taggers or the video. The final music event is weak in PANNs (0.02) but is kept because the caption supports a continuous score. The speech verdict depends on whether the visible man is the speaker, which the video model does not settle.",
+ "remove": [
+  "basketball bouncing",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5FPoKjAG2i5QDLG"
+}

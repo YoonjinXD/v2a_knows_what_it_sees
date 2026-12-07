@@ -1,0 +1,99 @@
+{
+ "clip_id": "CSEqIdBIXAY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSEqIdBIXAY_000030.events.json",
+  "video": "CSEqIdBIXAY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.65
+    }
+   ],
+   "visible_source": "sewing machine in operation, shown in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "Both taggers hear a sewing machine (confidence 0.42), and the video shows a sewing machine in operation for the whole clip."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A very brief event (0.2 s) with confidence 0.28; PANNs gives 0.0 and only BEATs hears it, and no people are on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music (confidence 0.5) over 1.55-3.5 s, but no instrument or performer is visible, and the only visible source is a sewing machine."
+  },
+  {
+   "name": "microwave oven",
+   "audioset_labels": [
+    "Microwave oven"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 7.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "microwave oven",
+   "reason": "PANNs scores it at 0.07 and only BEATs (0.61) supports it; no microwave is visible in the scene."
+  }
+ ],
+ "notes": "The sewing machine is the only well-supported on-screen sound. The music is the only off-screen candidate, since no instrument or performer is shown. The speech and microwave detections are weak, single-model events and are kept, not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2147,
+  "output_tokens": 1048
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEzEF2j8ag2Q2Lpp"
+}

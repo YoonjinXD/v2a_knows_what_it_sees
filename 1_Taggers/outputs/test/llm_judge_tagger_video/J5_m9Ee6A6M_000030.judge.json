@@ -1,0 +1,86 @@
+{
+ "clip_id": "J5_m9Ee6A6M_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J5_m9Ee6A6M_000030.events.json",
+  "video": "J5_m9Ee6A6M_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 4.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events from both taggers at moderate confidence (about 0.6) cover most of the clip. The video reports one person holding a pen, and that person is not speaking on screen, so the voice is off-screen narration or speech from outside the frame."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 0.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors",
+   "reason": "One brief event of 0.4 seconds at confidence 0.31, heard only by BEATs (PANNs score 0.0). No scissors are visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "cutlery and dishes clatter",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clatter",
+   "reason": "Two overlapping events at very low confidence (0.16 and 0.17), with PANNs moderate and BEATs near zero, so the taggers disagree. No kitchenware is visible in the store scene, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The speech sound is the only strong audio event. Its source is judged off-screen because the single visible person is not speaking. The two weak events are kept rather than removed, since they are not on-screen sounds.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2201,
+  "output_tokens": 1022
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjWeFRZnTCjtAgc"
+}

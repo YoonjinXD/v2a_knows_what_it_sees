@@ -1,0 +1,119 @@
+{
+ "clip_id": "mXYRrNAJnlA_000254",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mXYRrNAJnlA_000254.events.json",
+  "video": "mXYRrNAJnlA_000254.video_tags.json",
+  "caption": "mXYRrNAJnlA_000254.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person eating noodles with chopsticks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing and biting are tagged together over 0.3-4.15 s, and the caption describes chewing. The video shows a person eating noodles, so the source is visible."
+  },
+  {
+   "name": "crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "possibly noodles or food being eaten",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "Only one tagger event with low confidence (0.15, PANNs 0.12, BEATs 0.17) and no caption support. Eating is visible, so it could be on-screen food sound, but the evidence is thin."
+  },
+  {
+   "name": "impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a series of impact sounds, but no tagger event supports them and they have no timing. They are never removed."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief, low-confidence animal events (0.06 to 0.15) from the taggers, inconsistent across models and in time. No animal is visible and the caption does not mention one."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Room-acoustics label with very low confidence (0.12) in two short windows. It is not supported by the caption and is probably a side effect of the eating sounds."
+  }
+ ],
+ "notes": "The caption is degenerate, repeating chewing sounds many times, so it is only weakly reliable. The main sound is chewing from a visible eating person. No speech or music is reported by the caption or the taggers. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3534,
+  "output_tokens": 1852
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPbVFFyMwTKxes7C"
+}

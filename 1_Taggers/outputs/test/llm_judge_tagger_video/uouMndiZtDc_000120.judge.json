@@ -1,0 +1,123 @@
+{
+ "clip_id": "uouMndiZtDc_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uouMndiZtDc_000120.events.json",
+  "video": "uouMndiZtDc_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 2.15
+    },
+    {
+     "start": 3.5,
+     "end": 4.9
+    },
+    {
+     "start": 5.6,
+     "end": 6.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Four speech events at low confidence (0.28-0.37), with BEATs fairly consistent (0.44-0.57) but PANNs weak (0.02-0.2). The frame is completely black with no people visible, so the sound is not shown, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "wailing or whimpering",
+   "audioset_labels": [
+    "Wail, moan",
+    "Whimper"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crying whimper",
+   "reason": "Brief events with very low confidence (0.07-0.09) and weak scores from both taggers, with no visible source in a black frame."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Low-confidence events (0.06-0.10) with PANNs and BEATs disagreeing (BEATs 0.02-0.05), and nothing visible on screen."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "One brief event (0.35 s) with low confidence (0.12) and weak scores from both taggers, and no visible source."
+  }
+ ],
+ "notes": "The video is a single completely black static frame with no people or objects, so no sound can be matched to a visible source. Most detections are low-confidence and weak, so only the speech group is kept as uncertain; nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1652
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmw9XmGRfNYXEodc"
+}

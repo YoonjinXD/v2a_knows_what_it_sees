@@ -1,0 +1,91 @@
+{
+ "clip_id": "c8j3tDbIeuk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c8j3tDbIeuk_000030.events.json",
+  "video": "c8j3tDbIeuk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cash register being used on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "A cash register is shown in use for the whole clip, so its sound has a visible source. The 0.3-0.65 s event is weak (confidence 0.08), but the sound is kept because the verdict is on_screen and it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "start": 7.8,
+     "end": 8.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only BEATs hears speech (PANNs scores 0.01 and 0.03), and no person is on screen to speak. The evidence is inconsistent and too weak to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief event of 0.3 s with low confidence (0.19) from both taggers, and no instrument or performer is visible. It is too weak to count as a real sound."
+  }
+ ],
+ "notes": "The clip is a static image with an overlay. The cash register is the only visible sound source. Speech and music detections are weak or inconsistent, so they are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2247,
+  "output_tokens": 1239
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZhxHd2FU7xaM2o"
+}

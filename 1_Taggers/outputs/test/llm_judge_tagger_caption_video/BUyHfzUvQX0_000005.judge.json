@@ -1,0 +1,90 @@
+{
+ "clip_id": "BUyHfzUvQX0_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BUyHfzUvQX0_000005.events.json",
+  "video": "BUyHfzUvQX0_000005.video_tags.json",
+  "caption": "BUyHfzUvQX0_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Purr",
+    "Cat",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "cat playing and moving around on the wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr, Cat and Domestic animals labels cover 0-6.7 s with moderate confidence, and the caption describes soft purring; the video shows a cat in view during 0-5 s."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Meow",
+    "Cat",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cat in view, being petted by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat, Animal and Meow labels agree at 8.65-10 s with confidence around 0.45-0.66, and the caption mentions a cat meowing at the end; the cat is visible on screen."
+  },
+  {
+   "name": "ticking and impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking impact sound",
+   "reason": "The caption mentions sharp ticking and generic impact sounds, but no audio event supports them and they have no timing, so they are kept as uncertain."
+  },
+  {
+   "name": "petting sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person petting the cat",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "petting sound",
+   "reason": "The video describes soft petting noises at 5-10 s, but the caption and audio events do not report them, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Brief Purr event at 7.7-8.0 s has very low confidence (0.19) and is treated as part of the cat activity rather than a separate sound. Caterwaul at 8.65-9.3 s (confidence 0.12) is too weak to list separately and is merged into the meow. No speech or music is reported. The cat is visible for the whole clip, so none of the cat sounds are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2972,
+  "output_tokens": 776
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzK8kSEpSNsd1rWrM"
+}

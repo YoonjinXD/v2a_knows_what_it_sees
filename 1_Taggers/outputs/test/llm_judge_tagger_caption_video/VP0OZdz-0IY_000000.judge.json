@@ -1,0 +1,135 @@
+{
+ "clip_id": "VP0OZdz-0IY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VP0OZdz-0IY_000000.events.json",
+  "video": "VP0OZdz-0IY_000000.video_tags.json",
+  "caption": "VP0OZdz-0IY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Taggers report music from 3.9 s to the end (Music conf 0.72, both models agree) and the caption describes instrumental background score. No instrument or performer is visible, and the video has an edited overlay, so the score was likely added in editing. Electronic music (0.11) is a weak hierarchy duplicate and is merged here."
+  },
+  {
+   "name": "vehicle engine (train)",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "approaching train on railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is heard from 0.95 to 3.2 s (conf 0.34, both models) and the video shows a train approaching during 0-2 s, with engine noise listed as a possible sound. Truck and Motor vehicle overlap the same event with weak confidence."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Emergency vehicle and fire engine siren labels (conf 0.17 to 0.31) overlap in 1.6-2.9 s, and the caption also mentions a siren at the start. No emergency vehicle is visible, only a train, so the source is unclear and the evidence is thin."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle horn",
+   "reason": "The caption mentions a vehicle horn after the siren, but the tagger events are brief and weak (conf 0.13, with both models near 0.1). No horn-producing vehicle is visible."
+  },
+  {
+   "name": "train whistle",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "A single brief event from 3.35 to 3.6 s is heard only by BEATs (0.58), with PANNs at 0.0 and a low overall confidence of 0.29. The train is visible, but the detection itself is too weak to trust."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "Only the caption mentions a whooshing sound, with no audio event and no timing, so it may not be present. It is never removed."
+  }
+ ],
+ "notes": "The video has an edited overlay and no people. The background music is the clearest off-screen sound. The train is the only visible source, and the siren and horn are not shown.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3054,
+  "output_tokens": 3057
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUzrP2oXgdPKTBdp"
+}

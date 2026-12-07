@@ -1,0 +1,98 @@
+{
+ "clip_id": "4AWUlyZP_CM_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4AWUlyZP_CM_000090.events.json",
+  "video": "4AWUlyZP_CM_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 5.45
+    },
+    {
+     "start": 6.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Both taggers hear laughter in three bursts, with moderate confidence (0.16 to 0.51). A baby is visible, which fits, but the video describes the baby as crying, so the evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 4.35
+    },
+    {
+     "start": 5.2,
+     "end": 5.55
+    },
+    {
+     "start": 7.15,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected mostly by BEATs (PANNs scores 0 to 0.23), and no one is shown speaking on screen. It could be off-screen voice or a tagger error, so it is left in place."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "One brief event at confidence 0.12, with both taggers weak (0.15 and 0.09). The audio evidence is too thin to believe."
+  }
+ ],
+ "notes": "Laughter and speech evidence is weak and conflicts with the video (baby shown crying, no speaker on screen). The clip has an edited overlay, so off-screen voice-over is possible, but nothing is removed because the evidence does not support a confident off-screen verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2745,
+  "output_tokens": 1510
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gngT75APTFtPZKyy"
+}

@@ -1,0 +1,46 @@
+{
+ "clip_id": "o0Aq9oY4JNk_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "o0Aq9oY4JNk_000006.events.json",
+  "video": "o0Aq9oY4JNk_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin music",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two violins being played in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin, fiddle and bowed string labels are strong across both taggers over the whole clip, and the video shows two people playing violins, so the source is visible."
+  }
+ ],
+ "notes": "The generic Music and Musical instrument labels are hierarchy duplicates of the violin sound and were merged into one sound. Speech and singing are not present on screen, and no off-screen music source is indicated since the instrument is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2154,
+  "output_tokens": 262
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gdkS7wCJSyMqsoHo"
+}

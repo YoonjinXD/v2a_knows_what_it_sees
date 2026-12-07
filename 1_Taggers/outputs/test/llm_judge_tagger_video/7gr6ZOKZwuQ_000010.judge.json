@@ -1,0 +1,63 @@
+{
+ "clip_id": "7gr6ZOKZwuQ_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7gr6ZOKZwuQ_000010.events.json",
+  "video": "7gr6ZOKZwuQ_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "parked university bus, stationary, with cars in the background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine idling",
+   "reason": "The Vehicle event covers the whole clip at 0.51 confidence, with both taggers agreeing. The Engine and Truck events are weaker but fall within it and overlap in the hierarchy. A bus is visible and could be idling, so the source is on screen."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "One brief event at 0.08 confidence, with PANNs at 0.14 and BEATs at 0.02, is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The clip has one continuous vehicle-related sound, most likely the visible bus idling. The Engine and Truck events are low-confidence, so they are merged into the vehicle sound rather than treated as separate sources. No off-screen sounds are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2250,
+  "output_tokens": 1176
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKBMyDDmuX1Qee3q"
+}

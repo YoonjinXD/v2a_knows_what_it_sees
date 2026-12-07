@@ -1,0 +1,117 @@
+{
+ "clip_id": "aEuT4gYoOzg_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aEuT4gYoOzg_000020.events.json",
+  "video": "aEuT4gYoOzg_000020.video_tags.json",
+  "caption": "aEuT4gYoOzg_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song and chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "woodpecker on a tree trunk in a dense forest; other birds are not shown",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Several bird events from both taggers (confidence 0.18 to 0.35) match the caption's birds chirping, and the forest environment with a visible woodpecker makes bird sounds plausible as on-screen ambience."
+  },
+  {
+   "name": "wind and outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "dense forest setting shown on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Weak but consistent tagger events (confidence 0.11 to 0.27) and the caption's wind description support an outdoor ambience produced by the visible forest environment."
+  },
+  {
+   "name": "woodpecker pecking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woodpecker pecking on a tree trunk",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woodpecker pecking",
+   "reason": "Only the caption mentions pecking and no tagger event supports it, though the video shows a woodpecker pecking, so the audio cannot be confirmed and it is never removed."
+  },
+  {
+   "name": "frog croaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Only the caption mentions a frog croaking, with no audio event and no frog visible, so the evidence is too thin to decide and it is never removed."
+  },
+  {
+   "name": "animal vocalization (brief)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at confidence 0.08 with weak scores from both taggers, and the caption does not mention an animal at that time."
+  }
+ ],
+ "notes": "The bird song and wind are judged on-screen because the forest environment and a visible woodpecker are shown. The woodpecker pecking and frog croaking are caption-only with no audio timing, so they are uncertain and not removed. No speech or music was reported, so no voice-over or background score is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2964,
+  "output_tokens": 2486
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVVcGmGYL9xzA8q5"
+}

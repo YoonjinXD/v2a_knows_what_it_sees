@@ -1,0 +1,83 @@
+{
+ "clip_id": "PaZ4aVEsPsE_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PaZ4aVEsPsE_000019.events.json",
+  "video": "PaZ4aVEsPsE_000019.video_tags.json",
+  "caption": "PaZ4aVEsPsE_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "violin music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "young girl playing a violin in a living room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Three tagger labels (Music, Musical instrument, Violin, fiddle) cover 0-10 s with high confidence (0.73-0.80), and the caption describes a violin melody. The video shows a violin being played throughout, so the source is visible."
+  },
+  {
+   "name": "piano, cello, guitar and flute (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The caption describes piano, cello, guitar and flute, but no audio event supports them and the video shows only a violin. Their presence is unconfirmed, so they are kept and not removed."
+  },
+  {
+   "name": "bowed string instrument (brief weak detections)",
+   "audioset_labels": [
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.6,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bowed string instrument",
+   "reason": "Three brief events with confidence 0.12-0.17, weak in both PANNs and BEATs. They are likely redundant with the violin, and the caption does not mention them."
+  }
+ ],
+ "notes": "The violin is the only clearly established sound and is visible. The caption's piano, cello, guitar and flute claims have no audio events and are kept as uncertain. No speech, voice-over or background score is reported, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2856,
+  "output_tokens": 1364
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwqK3UtJz33CNAKmU"
+}

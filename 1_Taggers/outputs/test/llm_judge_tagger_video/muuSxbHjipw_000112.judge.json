@@ -1,0 +1,102 @@
+{
+ "clip_id": "muuSxbHjipw_000112",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "muuSxbHjipw_000112.events.json",
+  "video": "muuSxbHjipw_000112.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "alarm",
+   "audioset_labels": [
+    "Alarm clock",
+    "Alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "robot on the wooden floor, which the video says may produce beeping",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "alarm beeping",
+   "reason": "Both taggers agree on a sustained alarm-like sound from 2.85 to 9.3 s (confidence 0.48). A robot is visible and could produce beeping, but the video only lists possible sounds and does not show the robot making any sound, so the source is not confirmed."
+  },
+  {
+   "name": "brief alarm clock blip",
+   "audioset_labels": [
+    "Alarm clock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.8,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "alarm clock",
+   "reason": "A 0.3 s event heard only by BEATs (0.57) with no PANNs support, confidence 0.28, so it is too weak to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 3.95
+    },
+    {
+     "start": 9.2,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief events of 0.2 to 0.3 s, each heard only by BEATs with PANNs at 0.0 and confidence 0.26 to 0.28. No person is on screen, so this is most likely not real speech."
+  },
+  {
+   "name": "squawk",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squawk",
+   "reason": "A 0.95 s event with confidence 0.08, heard weakly by PANNs (0.16) and not at all by BEATs (0.0). The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The alarm is the only sound with agreement from both taggers over a sustained period. It is left as uncertain because the visible robot could plausibly produce it. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2243,
+  "output_tokens": 1580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hbo1xESHXJXdQJn8"
+}

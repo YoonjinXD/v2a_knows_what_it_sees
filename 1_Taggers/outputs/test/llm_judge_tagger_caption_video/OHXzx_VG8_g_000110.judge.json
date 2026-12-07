@@ -1,0 +1,134 @@
+{
+ "clip_id": "OHXzx_VG8_g_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OHXzx_VG8_g_000110.events.json",
+  "video": "OHXzx_VG8_g_000110.video_tags.json",
+  "caption": "OHXzx_VG8_g_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "squeal",
+   "audioset_labels": [
+    "Squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeal",
+   "reason": "Brief 0.2 s event at confidence 0.3. Only BEATs hears it (0.59) while PANNs scores 0.0, and the caption does not mention it."
+  },
+  {
+   "name": "sanding or rubbing",
+   "audioset_labels": [
+    "Rub",
+    "Sanding",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sanding",
+   "reason": "Low-confidence rub, sanding and wood events (0.06 to 0.21). The taggers disagree (PANNs 0.42 vs BEATs 0.0 for sanding), and neither the caption nor the video shows woodwork."
+  },
+  {
+   "name": "sawing",
+   "audioset_labels": [
+    "Sawing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sawing",
+   "reason": "BEATs hears sawing at 0.73 but PANNs at 0.05. The caption and video do not mention a saw or woodwork, so the evidence conflicts."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech (0.52) and the caption reports a man speaking or yelling with no voice-over. The video reports no one speaking on screen, so the speaker is not visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Swing music",
+    "Ska"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music at confidence 0.63 and the caption reports a background pop score. No instruments or performers are visible. The swing and ska tags are weak genre labels for the same music."
+  },
+  {
+   "name": "horse snorting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse snorting",
+   "reason": "Only the caption mentions it at the start of the clip. No audio event gives timing, and no horse is visible, so it is kept."
+  }
+ ],
+ "notes": "The video shows children jumping on a trampoline, but no taggers detect jumping or landing sounds. The caption's man yelling is merged into the speech entry.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2952,
+  "output_tokens": 3098
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxn7K1qGoNeQhDu7A"
+}

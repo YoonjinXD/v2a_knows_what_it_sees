@@ -1,0 +1,48 @@
+{
+ "clip_id": "oU9hqerWWRw_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oU9hqerWWRw_000000.events.json",
+  "video": "oU9hqerWWRw_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine and tire squeal",
+   "audioset_labels": [
+    "Car",
+    "Race car, auto racing",
+    "Skidding",
+    "Tire squeal",
+    "Vehicle",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "red sports car accelerating on a coastal road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Six overlapping tagger labels cover the same 1.9-6.4 s vehicle sound, and the short 2.25-2.55 s road-vehicle event is merged into it. A red sports car is visible and the description says it is accelerating, so the source is shown, although the video is flagged as a static image with an overlay."
+  }
+ ],
+ "notes": "All events were merged into one vehicle sound. Confidences are low (0.08-0.41), but the visible car supports the verdict. The static-image flag conflicts with the described motion, so this verdict is less certain than the visible source suggests.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2277,
+  "output_tokens": 1120
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hLvCMivSUeVwDo2D"
+}

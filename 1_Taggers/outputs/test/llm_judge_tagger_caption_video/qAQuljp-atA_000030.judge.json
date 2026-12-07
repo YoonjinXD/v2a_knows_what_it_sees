@@ -1,0 +1,80 @@
+{
+ "clip_id": "qAQuljp-atA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAQuljp-atA_000030.events.json",
+  "video": "qAQuljp-atA_000030.video_tags.json",
+  "caption": "qAQuljp-atA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "a person on screen who is working on a motorcycle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by the taggers at moderate confidence (0.54) and the caption confirms a man speaking; the video shows one person on screen, and the caption reports no voice-over, so the speech is treated as on-screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "motorcycle being worked on in the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "A vehicle event is detected at low confidence (0.33) across most of the clip, and the caption describes an engine starting; a motorcycle is visible, so the source is plausibly on screen. The evidence is modest, but this is not a removal case either way."
+  },
+  {
+   "name": "propeller",
+   "audioset_labels": [
+    "Propeller, airscrew"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "propeller",
+   "reason": "A brief event of 0.65 seconds with very low confidence (0.11), heard weakly by both taggers, and no propeller is visible. The caption's mention of a propeller is likely an artifact of the engine sound, so this is treated as a false detection."
+  }
+ ],
+ "notes": "The video has edited overlays, but no evidence suggests a voice-over or background music. The caption's description of a propeller is not supported by the video, which shows a motorcycle.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2502,
+  "output_tokens": 618
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz1XaFXPffsW6xxv5"
+}

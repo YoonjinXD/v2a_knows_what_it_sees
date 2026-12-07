@@ -1,0 +1,98 @@
+{
+ "clip_id": "BKgwRJP-wDI_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BKgwRJP-wDI_000010.events.json",
+  "video": "BKgwRJP-wDI_000010.video_tags.json",
+  "caption": "BKgwRJP-wDI_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Single tagger event at very low confidence (0.07; PANNs 0.12, BEATs 0.02). The caption does not mention leaves and no leaves are visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind blowing, but the tagger event is brief and very weak (0.07; BEATs 0.03). Wind is not clearly shown on screen, so the evidence conflicts."
+  },
+  {
+   "name": "water pouring or trickling",
+   "audioset_labels": [
+    "Pour"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water in a swimming pool, with the capybara and rodent in the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water trickling and the tagger heard a pour at 9.3–10.01 s (0.13). The video shows water gurgling and splashing in the pool, so the source is visible."
+  },
+  {
+   "name": "animal",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "capybara and small rodent in the pool",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event at 6.1–6.4 s with low confidence (0.13; PANNs 0.12, BEATs 0.14). Animals are visible, but the vocalisation itself is not confirmed, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "All tagger events are low confidence (0.07–0.13). No speech or music is reported by the caption or the taggers, so no voice-over or background score is removed. The caption's water trickling is merged with the pour event. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2537,
+  "output_tokens": 1921
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzzonVz5JcouBjETT"
+}

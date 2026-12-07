@@ -1,0 +1,79 @@
+{
+ "clip_id": "2FxRgLF37kw_000215",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2FxRgLF37kw_000215.events.json",
+  "video": "2FxRgLF37kw_000215.video_tags.json",
+  "caption": "2FxRgLF37kw_000215.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Bass drum",
+    "Rimshot",
+    "Snare drum",
+    "Drum roll",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing electronic drum set",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Multiple drum and cymbal taggers and the caption's drum roll, cymbal, snare and bass drum hits match a man visibly playing an electronic drum set for the whole clip."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger (0.57) and caption both report music across the whole clip, but the caption describes piano and saxophone that are not visible, and it says the music is not a background score, so the source is unclear."
+  }
+ ],
+ "notes": "Speech is absent per the caption and no speech tagger fired. The caption's piano and saxophone are not shown on screen; the drums are the only visible sound source. The low-confidence drum-kit and percussion events were merged into the drum sound. Music is kept as uncertain rather than removed because the evidence conflicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3315,
+  "output_tokens": 1413
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5gvT7N2XyUPbzSe"
+}

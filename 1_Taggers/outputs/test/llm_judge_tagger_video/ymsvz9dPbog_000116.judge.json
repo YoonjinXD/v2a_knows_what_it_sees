@@ -1,0 +1,64 @@
+{
+ "clip_id": "ymsvz9dPbog_000116",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ymsvz9dPbog_000116.events.json",
+  "video": "ymsvz9dPbog_000116.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Rock music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drum set being played (0-5s) and guitar being strummed (5-10s), with a singer on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "band music",
+   "reason": "Music is tagged across the whole clip, and the video shows a drum set and a guitar being played, with a singer on screen. The Rock music and Musical instrument events are weak hierarchy duplicates of the same sound. Edited overlays could mean added music, but visible instruments cover the sound, so it is kept."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Both taggers hear a flute-like sound at moderate confidence (0.31 and 0.43), but no flute is among the visible instruments (drum set and guitar only). The evidence conflicts, so the sound is kept."
+  }
+ ],
+ "notes": "The Rock music and Musical instrument events are low-confidence hierarchy duplicates or weak events and were merged into the music sound. The flute is not shown on screen, so its verdict is uncertain rather than off_screen. Possible added music due to the edited overlay was considered but not decisive.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2317,
+  "output_tokens": 1266
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsurQKB4LoJnRrkM"
+}

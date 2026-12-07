@@ -1,0 +1,83 @@
+{
+ "clip_id": "bkgPeHxZs94_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkgPeHxZs94_000000.events.json",
+  "video": "bkgPeHxZs94_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brief beep",
+   "audioset_labels": [
+    "Beep, bleep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beep",
+   "reason": "A 0.3-second event with confidence 0.08, weak in both PANNs (0.11) and BEATs (0.04), and not supported by anything on screen."
+  },
+  {
+   "name": "guitar playing",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "person playing a guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "The video shows a person playing guitar, and both taggers hear guitar or strum sounds over the same window, so the source is visible. Confidences are modest (0.2 to 0.34), but the match with the visible action supports it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 6.4 to the end at confidence 0.56, and a guitar is visible, so it could be the guitar. It starts before the guitar events and the video is a static image with edited overlays, which suggests it may be added background music, so the evidence conflicts."
+  }
+ ],
+ "notes": "The clip is a static image with an overlay, so sounds not tied to the depicted guitar may be added in editing. The generic Music event is left uncertain and not removed because the guitar is visible and the evidence conflicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2336,
+  "output_tokens": 1195
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipibNP7L7AujTqzj"
+}

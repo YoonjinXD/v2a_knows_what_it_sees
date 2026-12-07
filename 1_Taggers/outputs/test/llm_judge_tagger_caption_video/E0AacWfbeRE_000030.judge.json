@@ -1,0 +1,47 @@
+{
+ "clip_id": "E0AacWfbeRE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E0AacWfbeRE_000030.events.json",
+  "video": "E0AacWfbeRE_000030.video_tags.json",
+  "caption": "E0AacWfbeRE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "frog croaking",
+   "reason": "Both taggers hear croaking over the same 5.1-6.7 s span (confidence about 0.56, both models above 0.47), and the caption describes croaks. The video shows only a gray cat and a tablet on books, with no frog or amphibian visible, and the cat's possible sound is a swatting noise, not croaking."
+  }
+ ],
+ "notes": "The caption describes croaking as a sequence of faint, loud, then softer sporadic croaks, but the taggers only place events at 5.1-6.7 s. The spans use the tagger timing only. No speech or music is reported by either the taggers or the caption.",
+ "remove": [
+  "frog croaking"
+ ],
+ "usage": {
+  "input_tokens": 2417,
+  "output_tokens": 589
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeUQwGnsbe6Hqjkd"
+}

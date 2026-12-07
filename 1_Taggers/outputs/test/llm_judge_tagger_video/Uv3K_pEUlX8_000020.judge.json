@@ -1,0 +1,83 @@
+{
+ "clip_id": "Uv3K_pEUlX8_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Uv3K_pEUlX8_000020.events.json",
+  "video": "Uv3K_pEUlX8_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "helicopter engine and rotor noise",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "yellow helicopter landing on the beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "helicopter engine",
+   "reason": "The aircraft-family labels are heard across the whole clip, and the video shows a helicopter landing, which is a visible source of engine and rotor sound. The Vehicle label is the broad parent of the same sound and is merged into it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One speech event at moderate confidence (0.41) with both taggers agreeing only weakly. A large crowd is in view, but the single person on screen is not speaking, so the source is unclear."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A brief event with very low confidence (0.06) and weak scores from both taggers. No train is depicted, and the sound is most likely a misdetection of the helicopter noise."
+  }
+ ],
+ "notes": "The helicopter's engine and rotor sound dominates the clip and is on screen, so nothing is removed. The speech event is left as uncertain because a crowd is visible but no speaker is identifiable.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2612,
+  "output_tokens": 1238
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iU8roXzaPfRUPyh4"
+}

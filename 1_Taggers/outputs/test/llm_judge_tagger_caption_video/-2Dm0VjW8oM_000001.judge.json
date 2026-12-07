@@ -1,0 +1,120 @@
+{
+ "clip_id": "-2Dm0VjW8oM_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-2Dm0VjW8oM_000001.events.json",
+  "video": "-2Dm0VjW8oM_000001.video_tags.json",
+  "caption": "-2Dm0VjW8oM_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization (pigeon cooing)",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.9
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "pigeon perched on a metal structure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "A pigeon is visible, and the caption describes cooing and chirping. The Bird tagger events fit this, with moderate confidence (about 0.15 to 0.16)."
+  },
+  {
+   "name": "owl hoot",
+   "audioset_labels": [
+    "Owl",
+    "Hoot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.85
+    },
+    {
+     "start": 4.95,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Owl and Hoot labels have moderate confidence (about 0.24 to 0.35), and BEATs is stronger than PANNs. No owl is visible and the visible bird is a pigeon, so the labels may be a misclassified pigeon coo. The caption does not mention owls, so the sound is left uncertain and not removed."
+  },
+  {
+   "name": "cat or pet animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat and Domestic animals labels are weak and brief (about 0.13 to 0.22 confidence) with low agreement between the two taggers. The caption does not mention it and no cat is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event at 0.29 confidence, with PANNs at 0.15 and BEATs at 0.43. The caption reports no speech and no people are on screen."
+  },
+  {
+   "name": "motor vehicle road sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Only the caption mentions a motor vehicle on the road at the start. No tagger event supports it, it has no timing, and no road or vehicle is visible, so it is not removed."
+  }
+ ],
+ "notes": "The caption's bird sounds match the visible pigeon. The owl and hoot tagger labels likely reflect misclassified pigeon coos, so they are kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3094,
+  "output_tokens": 2687
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxP3abXhaiL1o7gxF"
+}

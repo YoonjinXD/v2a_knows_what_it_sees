@@ -1,0 +1,92 @@
+{
+ "clip_id": "nNI2yUaXclM_000168",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nNI2yUaXclM_000168.events.json",
+  "video": "nNI2yUaXclM_000168.video_tags.json",
+  "caption": "nNI2yUaXclM_000168.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird song and calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird-related labels are low confidence (0.08 to 0.23), the two taggers disagree on the owl and chirp labels, and the caption does not mention birds. No bird is visible in the golf scene, so the sound is too weak to believe."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.3,
+     "end": 3.7
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched squeal",
+   "reason": "The caption describes two high-pitched squeals at about the same times, but BEATs alone scores the squawk (0.57 to 0.72) while PANNs gives it 0. The video shows a person falling and groaning, not an obvious squeal source, so the evidence conflicts."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Crow",
+    "Caw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.45,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Crow and caw are heard only by BEATs (about 0.6) with PANNs at 0, and the caption does not mention them. A brief event with inconsistent taggers is not reliable evidence of a real sound."
+  }
+ ],
+ "notes": "The clip is mostly quiet. The taggers' bird and crow labels are weak and inconsistent, and the caption describes only squeals. No speech or music is reported, and nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3002,
+  "output_tokens": 1759
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWnjare6ZFAec6N4"
+}

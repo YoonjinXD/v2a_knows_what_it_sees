@@ -1,0 +1,99 @@
+{
+ "clip_id": "__2MwJ2uHu0_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "__2MwJ2uHu0_000004.events.json",
+  "video": "__2MwJ2uHu0_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "erhu playing",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing an erhu (traditional Chinese stringed instrument)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "erhu",
+   "reason": "Video shows a person playing an erhu for the whole clip, and the Violin and Musical instrument tags (PANNs 0.71-0.8) match a bowed string instrument. The weaker Bowed string instrument fragments support the same sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music tag covers the full clip, including 0-1.9 s before the erhu is tagged, so it may be an added track. It may also be the erhu performance itself, and the evidence does not settle which."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "One brief event (0.25 s) at confidence 0.33, with PANNs at 0.0 and only BEATs hearing it. No harmonica is visible."
+  },
+  {
+   "name": "clarinet",
+   "audioset_labels": [
+    "Clarinet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "One brief event (0.65 s) at confidence 0.28, with PANNs at 0.0 and only BEATs hearing it. No clarinet is visible."
+  }
+ ],
+ "notes": "The erhu is visible and most of the sound is on screen. Music is the only ambiguous sound and is kept, not removed. Harmonica and clarinet are single-model false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2425,
+  "output_tokens": 1274
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iVsKTHDVMxpPK2UP"
+}

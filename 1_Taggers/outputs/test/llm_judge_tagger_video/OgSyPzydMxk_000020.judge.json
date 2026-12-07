@@ -1,0 +1,135 @@
+{
+ "clip_id": "OgSyPzydMxk_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OgSyPzydMxk_000020.events.json",
+  "video": "OgSyPzydMxk_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.2
+    },
+    {
+     "start": 4.85,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "person sitting indoors near a window, smiling and talking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Two strong speech events (0-2.2s and 4.85-7.05s, confidence about 0.7, both taggers agree) match the single visible person who is speaking on screen. The brief 8.3-8.6s event is weak and only BEATs hears it, but it is the same speech sound and does not change the verdict."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and dog labels at 1.3-2.55s have moderate confidence (about 0.37-0.41, both taggers agree on the Dog and Domestic animals labels). The video shows only a person by a window and no dog or other animal, so the source is off screen."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Brief event at 1.65-2.1s with PANNs confidence 0.01 and BEATs 0.72, so the two taggers are inconsistent. It is most likely a misclassification of the speech or dog sound and is not trusted as a real sound."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 6.8,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Cough and throat-clearing events are weak (confidence 0.09-0.27). The 2.9-3.85s event has similar low scores from both taggers, and the 6.8-7.05s event has PANNs at 0.01. Evidence is too thin to believe these sounds are present."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Single low-confidence environment label (0.11) at 5.1-6.4s from weak taggers. It is too thin to count as a real sound and is not removed."
+  }
+ ],
+ "notes": "Speech is the main on-screen sound. The dog barking is the only sound judged off screen and removed. Several weak events (hiccup, cough, room ambience) are treated as false detections and kept, since they are not removed.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2744,
+  "output_tokens": 2432
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hx8d5kvH8EKW8bmT"
+}

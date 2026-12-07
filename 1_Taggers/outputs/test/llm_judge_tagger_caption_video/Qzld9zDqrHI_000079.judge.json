@@ -1,0 +1,66 @@
+{
+ "clip_id": "Qzld9zDqrHI_000079",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qzld9zDqrHI_000079.events.json",
+  "video": "Qzld9zDqrHI_000079.video_tags.json",
+  "caption": "Qzld9zDqrHI_000079.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hammer hitting",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "blacksmith hammering red-hot metal on an anvil",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammer hitting metal",
+   "reason": "A single tagger event (Hammer, confidence 0.47, PANNs 0.31, BEATs 0.62) is supported by the caption's hammer hitting a surface and the video showing a blacksmith hammering on an anvil."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions bird chirping twice but no audio event supports it, and no birds are visible in the video, so it may not be present and is not removed."
+  },
+  {
+   "name": "spray can hiss",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "spray can hissing",
+   "reason": "The caption mentions a spray can being used but no audio event or visible spray can supports it, so it is too thin to decide and is not removed."
+  }
+ ],
+ "notes": "Only one tagger event exists and it is moderately weak, but it matches the visible hammering. The caption's bird and spray can sounds have no timing or tagger support and are kept as uncertain. No speech or music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2386,
+  "output_tokens": 523
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxdvmqe7u44QqUM5C"
+}

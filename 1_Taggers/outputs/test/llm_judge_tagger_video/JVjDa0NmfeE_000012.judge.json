@@ -1,0 +1,75 @@
+{
+ "clip_id": "JVjDa0NmfeE_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JVjDa0NmfeE_000012.events.json",
+  "video": "JVjDa0NmfeE_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Caterwaul",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.7
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "two cats walking on the tiled patio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cats are visible on screen and the taggers hear cat or meow sounds in several bursts, so the source is shown. Confidences are moderate and both taggers agree on the cat category."
+  },
+  {
+   "name": "bird or outdoor ambience",
+   "audioset_labels": [
+    "Bird",
+    "Outside, rural or natural",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "One brief event at 6.1-7.05 s has very low confidence (0.10-0.14) and both taggers weakly disagree on the label. No bird or rural scene is visible, so the evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The cat sounds are kept because the cats are visible. The weak bird/outdoor event is treated as a false detection and is not removed. No speech or music is detected, and the video has no people or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2800,
+  "output_tokens": 874
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hzrT8FbVfyiAgjea"
+}

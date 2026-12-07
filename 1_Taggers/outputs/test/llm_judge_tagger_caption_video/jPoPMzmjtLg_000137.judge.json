@@ -1,0 +1,144 @@
+{
+ "clip_id": "jPoPMzmjtLg_000137",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jPoPMzmjtLg_000137.events.json",
+  "video": "jPoPMzmjtLg_000137.video_tags.json",
+  "caption": "jPoPMzmjtLg_000137.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "child singing (speech-like sound)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.1
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 4.4,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Speech is tagged in three events, and the caption describes a child singing in the background. The caption's speech yes/no answer is false, and the video shows no people, so the evidence conflicts."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Door events are very low confidence (about 0.06 to 0.11, with one model weak on each), but the caption describes door sounds. The caption's timing does not match the tagger events, and the video shows a car door mechanism that may or may not be the source."
+  },
+  {
+   "name": "printer printing",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 6.85
+    },
+    {
+     "start": 7.05,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "printer printing",
+   "reason": "Printer is tagged with moderate confidence (0.33 and 0.45, both models hear the longer event) and the caption describes a printer printing. No printer is visible; the video shows only a car door mechanism being worked on."
+  },
+  {
+   "name": "power windows motor",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 7.15
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "car door mechanism being worked on (possible motor, not clearly visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric window motor",
+   "reason": "The first event has moderate confidence (0.37, heard by both models) and the second is weak (0.10). The caption does not mention it, and the visible car door mechanism could plausibly be the source."
+  },
+  {
+   "name": "car or vehicle sound",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle are tagged only at low confidence (about 0.06 to 0.11), with BEATS scoring near zero. The caption does not mention any vehicle, so the sound is not well supported."
+  }
+ ],
+ "notes": "The caption's speech answer (false) conflicts with its description of a child singing, so the singing is kept as uncertain. The printer is the clearest off-screen sound because the video shows no printer. Low-confidence door and vehicle events were not removed.",
+ "remove": [
+  "printer printing"
+ ],
+ "usage": {
+  "input_tokens": 3104,
+  "output_tokens": 3083
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgD4mtPAuadNtJ8Y"
+}

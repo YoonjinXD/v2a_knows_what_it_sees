@@ -1,0 +1,103 @@
+{
+ "clip_id": "JK1VapgXi_c_000062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JK1VapgXi_c_000062.events.json",
+  "video": "JK1VapgXi_c_000062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "BEATs scores it strongly (0.8) but PANNs scores it very low (0.07), and no keys are visible; the on-screen action is cutting and marking a bottle, which could make scissors or marker sounds instead."
+  },
+  {
+   "name": "vehicle or car",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both the Vehicle and Car events have very low confidence (0.06 to 0.13) and neither tagger scores them well; no vehicle is visible."
+  },
+  {
+   "name": "bird or pigeon call",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A brief 0.3 s event with confidence 0.07 that both taggers score weakly; no bird or pigeon is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief 0.2 s event where BEATs scores 0.52 but PANNs scores only 0.02; the taggers disagree and the one person on screen is not speaking."
+  }
+ ],
+ "notes": "Every detection is weak or inconsistent. Nothing is removed. The visible action (cutting scissors and marking a bottle) may produce sounds that the taggers did not list, and the keys event may be a mislabel of those sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2336,
+  "output_tokens": 1356
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hxNncqbsBKDZcVbM"
+}

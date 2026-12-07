@@ -1,0 +1,100 @@
+{
+ "clip_id": "ho7tm9n5iCw_000126",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ho7tm9n5iCw_000126.events.json",
+  "video": "ho7tm9n5iCw_000126.video_tags.json",
+  "caption": "ho7tm9n5iCw_000126.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 6.55,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.76 and 0.73 confidence, both models agree) match the caption's repeated man speaking. The video shows no people and no speaker on screen, only a bathroom, so the speech has no visible source."
+  },
+  {
+   "name": "smoke detector alarm",
+   "audioset_labels": [
+    "Smoke detector, smoke alarm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 5.35
+    },
+    {
+     "start": 5.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "smoke detector alarm",
+   "reason": "Three alarm events, and the caption describes a piercing smoke alarm in each segment. The video's listed objects (towel, mirror, light fixture) include no smoke detector, so the alarm source is not shown."
+  },
+  {
+   "name": "beep or buzzer",
+   "audioset_labels": [
+    "Beep, bleep",
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beep buzzer",
+   "reason": "Beep and buzzer events are very weak (confidence 0.13 to 0.17), with PANNs and BEATs disagreeing. The caption does not mention them, so they are likely false detections."
+  }
+ ],
+ "notes": "The video shows running water in a static bathroom image, but no water sound is tagged or captioned, so no water sound is listed. The speech and smoke alarm are judged off-screen because no speaker or smoke detector is visible. The alarm is removed on the basis of the visible scene; if a detector could be hidden outside the description, it would be worth a manual check.",
+ "remove": [
+  "man speaking",
+  "smoke detector alarm"
+ ],
+ "usage": {
+  "input_tokens": 3638,
+  "output_tokens": 1655
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux142zJVkjZE8TjYhV"
+}

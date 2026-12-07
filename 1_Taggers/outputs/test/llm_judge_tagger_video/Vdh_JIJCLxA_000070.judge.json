@@ -1,0 +1,85 @@
+{
+ "clip_id": "Vdh_JIJCLxA_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Vdh_JIJCLxA_000070.events.json",
+  "video": "Vdh_JIJCLxA_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "outdoor fjord environment with mountains and sky shown",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is a plausible ambient sound of the visible outdoor fjord scene, though both taggers give low confidence (0.16 combined)."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "fjord water surrounding the cruise ship",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Water is visible in the fjord, so wave sound is consistent with the shown environment; confidence is low (about 0.1) and the second span is brief."
+  },
+  {
+   "name": "boat engine or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "large cruise ship sailing through the fjord",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A cruise ship is visible, which would make this an on-screen source, but the tagger confidence is very low (0.1) and only one event supports it."
+  }
+ ],
+ "notes": "All audio events are weak (confidence 0.08 to 0.17). The video shows a cruise ship in a fjord with no people or instruments. Nothing is marked off_screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2419,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieoNwpYqmuKHQ9sj"
+}

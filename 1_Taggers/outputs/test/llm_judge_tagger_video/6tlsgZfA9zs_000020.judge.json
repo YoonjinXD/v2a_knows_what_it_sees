@@ -1,0 +1,78 @@
+{
+ "clip_id": "6tlsgZfA9zs_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6tlsgZfA9zs_000020.events.json",
+  "video": "6tlsgZfA9zs_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "A drum is visible and played by a seated man, but no stringed instrument or other musical performer is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence from both taggers (0.59). The only visible instrument is a drum, which does not match the string-instrument tags, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "plucked string instrument",
+   "audioset_labels": [
+    "Guitar",
+    "Acoustic guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Mandolin",
+    "Zither"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    },
+    {
+     "start": 1.85,
+     "end": 2.1
+    },
+    {
+     "start": 2.4,
+     "end": 5.1
+    },
+    {
+     "start": 8.85,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar or zither",
+   "reason": "Guitar, zither and mandolin tags are weak (mostly 0.06 to 0.33 confidence), and the zither events are heard by BEATs but barely by PANNs. No string instrument is visible, and these labels are not consistent enough to trust."
+  }
+ ],
+ "notes": "The clip is a static image, so an unseen musical source counts as off-screen. The drum is the only visible instrument and is not tagged. The music is kept as uncertain because the visible drum could be the source. No sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2593,
+  "output_tokens": 1316
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i3LdUH1YfzUVCfsh"
+}

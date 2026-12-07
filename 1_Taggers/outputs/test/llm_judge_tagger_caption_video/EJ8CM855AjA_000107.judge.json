@@ -1,0 +1,102 @@
+{
+ "clip_id": "EJ8CM855AjA_000107",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EJ8CM855AjA_000107.events.json",
+  "video": "EJ8CM855AjA_000107.video_tags.json",
+  "caption": "EJ8CM855AjA_000107.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "burp or fart",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burp",
+   "reason": "The caption describes a loud burp at the start, but the Fart tagger is very weak (confidence 0.07, BEATs 0.01). No visible source produces it; the crow at 0-1 is cawing, not burping. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree (confidence 0.68) and the caption reports a woman, then a man, then a group talking. The video reports zero people on screen, with only a crow and alligators shown, so no visible speaker produces the speech."
+  },
+  {
+   "name": "horse hoofbeats",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hoofbeats",
+   "reason": "A brief event (about 0.5 s) heard only by BEATs (0.66), with PANNs at 0.00 for the clip-clop and horse labels. The caption does not mention it and no horse is visible."
+  },
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A very brief event (about 0.25 s) heard only by BEATs (0.67), with PANNs at 0.00. The caption does not mention it and no owl is visible."
+  }
+ ],
+ "notes": "No music was reported by the caption or taggers. The video has edited overlays, but that does not change the verdicts. The crow cawing and alligator growling or snoring are visible-source possibilities with no matching audio event, so they were not listed. The horse and owl detections are likely false positives from BEATs.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2702,
+  "output_tokens": 1720
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfiT7qfF46USRAce"
+}

@@ -1,0 +1,132 @@
+{
+ "clip_id": "iNeJ1Olo1fo_000262",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iNeJ1Olo1fo_000262.events.json",
+  "video": "iNeJ1Olo1fo_000262.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 5.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers at moderate confidence (0.6 and 0.49), but the only person is a boy diving and the video says no one is speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "water splashing in the swimming pool as the boy dives",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "splash",
+   "reason": "The video shows splashing water at the pool when the boy dives, matching the splash events at 1.3-2.25 s and 8.0-8.95 s, although the tagger confidence is low (0.08 and 0.12)."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf labels are very weak (confidence 0.06-0.07, one tagger near zero) and the scene is a swimming pool, not the sea."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat labels are brief and very low confidence (0.06-0.07), and no boat is visible in the pool scene."
+  },
+  {
+   "name": "mechanical gears",
+   "audioset_labels": [
+    "Mechanisms",
+    "Gears"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Only BEATs hears these events (panns_conf near 0, beats_conf about 0.6), and no machine or gear is visible in the clip."
+  }
+ ],
+ "notes": "Speech is the only clearly strong sound, and it is removed as off-screen. Weak tagger events for ocean, boat and gears are judged as false detections. The splash is kept as on-screen because the pool dive is visible.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2701,
+  "output_tokens": 1801
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4L3xaMbbaCpzdZB"
+}

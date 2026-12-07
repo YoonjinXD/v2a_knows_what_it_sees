@@ -1,0 +1,48 @@
+{
+ "clip_id": "dTlAkkMLPDg_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dTlAkkMLPDg_000030.events.json",
+  "video": "dTlAkkMLPDg_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Dubstep",
+    "Techno"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music tag covers the whole clip at 0.72 confidence from both taggers. The electronic, dubstep and techno labels are weaker sub-genre descriptions of the same music and overlap its timing. The video is a static graphic with a tubular bells illustration, not a performer or a playing instrument, so nothing on screen produces the music."
+  }
+ ],
+ "notes": "The electronic and dubstep events are individually low-confidence (0.12 to 0.24) and were merged into the music sound rather than judged separately. The tubular bells are only a graphic in a static image and are not shown being played, so the music is treated as added audio.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2278,
+  "output_tokens": 854
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaaYDZLrDx2QFnrX"
+}

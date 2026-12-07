@@ -1,0 +1,120 @@
+{
+ "clip_id": "cN5WLE0XTsE_000185",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cN5WLE0XTsE_000185.events.json",
+  "video": "cN5WLE0XTsE_000185.video_tags.json",
+  "caption": "cN5WLE0XTsE_000185.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Latin percussive music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "percussive music",
+   "reason": "Music is tagged at low confidence (0.26-0.31) and the caption describes it as Latin percussive instrumental (cowbells, timbales, congas) with no background score. The only visible instrument is a resting drum set in a static image, so the source is unclear."
+  },
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Drum kit",
+    "Snare drum",
+    "Bass drum",
+    "Rimshot",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "drum set (resting, no player visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Several drum-family tags overlap (confidences 0.12-0.32), and the caption describes bangs and clanking. A drum set is visible, but it is described as resting with no one playing it, so the link between the sound and the visible source is unclear."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Cowbell is tagged at low confidence (0.10-0.15) in two events, and the caption names cowbells as a main instrument. Nothing visible produces cowbell sounds, and the evidence is weak."
+  },
+  {
+   "name": "cymbal",
+   "audioset_labels": [
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "A single brief event of 0.3 s, tagged at low confidence (0.10 and 0.13) by both models, and the caption does not mention cymbals."
+  }
+ ],
+ "notes": "The clip is a static image of a drum set in a room. All tagger confidences are low (mostly 0.1-0.3), and the caption describes percussive Latin music with cowbells and congas that are not shown. Nothing is clearly visible as the source, so the sounds are marked uncertain and none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3176,
+  "output_tokens": 2089
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfU3tNPt7jFVwbMZ"
+}

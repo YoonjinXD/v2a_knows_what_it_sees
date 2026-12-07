@@ -1,0 +1,108 @@
+{
+ "clip_id": "_fmX7Y7JxMA_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_fmX7Y7JxMA_000060.events.json",
+  "video": "_fmX7Y7JxMA_000060.video_tags.json",
+  "caption": "_fmX7Y7JxMA_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fart sounds",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.25
+    },
+    {
+     "start": 2.45,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "fart sound",
+   "reason": "Both taggers and the caption report fart sounds, but the child on screen is playing with toys and no visible source produces them. The video has edited overlays, so these are likely added sound effects."
+  },
+  {
+   "name": "electronic music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 4.0,
+     "end": 5.05
+    },
+    {
+     "start": 6.1,
+     "end": 9.99
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes an instrumental techno track and the strongest tagger event (6.1-9.99s, conf 0.61) agrees. No instrument or performer is visible, so the music is added in editing. The two short events at 4.0-4.3s and 4.75-5.05s have zero PANNs confidence and may be part of the same track or weak false hits."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Three overlapping siren labels were heard only at low confidence (0.16-0.24) and the caption does not mention a siren. Nothing on screen suggests a vehicle, so the detection is too weak to trust."
+  },
+  {
+   "name": "squeak sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeak sound",
+   "reason": "The caption mentions a squeak after the fart sounds, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The video reports a child who may be speaking, but the audio caption reports no speech and no speech event was tagged, so no speech sound is listed. The caption calls the music a video-game-style track; it is treated as off-screen because nothing visible produces it.",
+ "remove": [
+  "fart sound",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2913,
+  "output_tokens": 2111
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSmRBzwovjMqU1iD"
+}

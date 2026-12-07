@@ -1,0 +1,46 @@
+{
+ "clip_id": "wjLClGwjeIU_000114",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wjLClGwjeIU_000114.events.json",
+  "video": "wjLClGwjeIU_000114.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "airplane engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "commercial airplane taxiing on runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "A commercial airplane is visibly taxiing for the whole clip, and the aircraft and engine tags cover the full duration, matching the visible source. The brief early aircraft tags are weak but they belong to the same sound and do not change the verdict."
+  }
+ ],
+ "notes": "Vehicle, Aircraft, Aircraft engine and Fixed-wing tags are hierarchy duplicates of one engine sound. The short low-confidence events at 0.1 to 2.3 s were heard mainly by BEATs; they are merged into the sustained engine sound rather than treated as separate detections. Tyre screeching was suggested by the video model but not detected by the taggers, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2540,
+  "output_tokens": 371
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gw7QviHPsKs8Wnfs"
+}

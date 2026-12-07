@@ -1,0 +1,83 @@
+{
+ "clip_id": "K0EiS8UsJPg_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K0EiS8UsJPg_000030.events.json",
+  "video": "K0EiS8UsJPg_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tearing paper",
+   "audioset_labels": [
+    "Tearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tearing paper",
+   "reason": "Both taggers give Tearing low confidence (0.19 over 0-3.2s, 0.17 over 6.4-7.35s) and the static image shows a crumpled paper ball with no tearing action, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "crumpling paper",
+   "audioset_labels": [
+    "Crumpling, crinkling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crumpling paper",
+   "reason": "Confidence is only 0.15, with BEATs at 0.04, so only one tagger weakly hears it. The crumpled paper ball is visible, but the audio evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief event at 0.13 confidence with weak support from both taggers (0.15 and 0.11), and it is a room-acoustics label rather than a visible source."
+  }
+ ],
+ "notes": "Static image of a crumpled paper ball on a table with no people or instruments. All audio events are low confidence (at most 0.19), so none is confidently present. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2101,
+  "output_tokens": 1389
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h44ANPr35kzAZc91"
+}

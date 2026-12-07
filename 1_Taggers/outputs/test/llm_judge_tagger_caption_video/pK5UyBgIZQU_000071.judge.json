@@ -1,0 +1,88 @@
+{
+ "clip_id": "pK5UyBgIZQU_000071",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pK5UyBgIZQU_000071.events.json",
+  "video": "pK5UyBgIZQU_000071.video_tags.json",
+  "caption": "pK5UyBgIZQU_000071.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tambourine",
+   "audioset_labels": [
+    "Tambourine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "tambourine being held and rotated by the person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "The tagger hears tambourine across the whole clip (confidence 0.47, BEATs 0.69), the caption describes tambourine sounds, and the video shows a tambourine being played throughout."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both taggers report music over the whole clip (confidence 0.64), but the caption answers no music, and the only visible instrument is the tambourine, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "musical instrument (weak events)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Three brief events are heard only weakly by both taggers (confidence 0.13 to 0.15), and the caption does not mention them, so they are too weak to believe."
+  }
+ ],
+ "notes": "The tambourine is clearly visible and well supported. The whole-clip music conflicts with the caption's no-music answer and is left as uncertain, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2619,
+  "output_tokens": 998
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDvYK9PxvLSEgcrZ"
+}

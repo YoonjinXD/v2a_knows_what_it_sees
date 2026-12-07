@@ -1,0 +1,85 @@
+{
+ "clip_id": "FjCtruuJ09I_000031",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FjCtruuJ09I_000031.events.json",
+  "video": "FjCtruuJ09I_000031.video_tags.json",
+  "caption": "FjCtruuJ09I_000031.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cymbal / hi-hat",
+   "audioset_labels": [
+    "Cymbal",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Two overlapping BEATs-only events (confidence 0.29-0.35, PANNs score 0.0) with no support from the caption or the visible scene, so the sound is too weak to believe."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Single weak event (confidence 0.11, PANNs 0.17, BEATs 0.04) not mentioned by the caption and not matching anything visible."
+  },
+  {
+   "name": "car engine / motor vehicle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a motor vehicle and a car, but no audio event supports it and it has no timing; the video shows only a popcorn machine on a table."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "The caption mentions a jackhammer, but no audio event or visible source supports it, so it may not be present."
+  }
+ ],
+ "notes": "Caption-only sounds are kept as uncertain and never removed. The visible popcorn machine's possible popping sound has no audio event, so it is not listed. No speech or music is reported by either source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2571,
+  "output_tokens": 1378
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQqZ9NgdSsG3TUBL"
+}

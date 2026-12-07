@@ -1,0 +1,122 @@
+{
+ "clip_id": "0dC1f6bdyr4_000142",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0dC1f6bdyr4_000142.events.json",
+  "video": "0dC1f6bdyr4_000142.video_tags.json",
+  "caption": "0dC1f6bdyr4_000142.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "trombones are visible on stage, but no one is shown playing them",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tagger event is moderately confident (0.48, BEATs 0.66, PANNs 0.29). The caption reports no music, and the trombones are visible but not confirmed to be playing, so the source cannot be decided."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [
+    "Singing",
+    "Choir",
+    "Vocal music",
+    "Gospel music",
+    "Christian music",
+    "Chant"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "The caption says a choir is singing at the start, and several singing-related tags overlap at low confidence (0.08 to 0.27). The video reports no singing on screen, and the static image shows uniformed people on a stage, so the evidence conflicts."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech tagger event (0.27) and the caption's description of a man speaking both point to speech near the end. The caption's yes/no speech answer is negative, and the video shows no one speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd (0.11) and Cheering (0.12) are both weak, but the caption also describes a crowd cheering. The video does not show an audience, so the source is unclear."
+  },
+  {
+   "name": "brief music burst",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.45,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "This brief event is heard by BEATs only (0.53) with PANNs at 0.01, so the detection is inconsistent and likely false."
+  }
+ ],
+ "notes": "A short Singing event at 4.4-4.7s has BEATs 0.57 but PANNs 0.02, so it was not treated as a separate sound. The static image and the uniformed stage group leave the musical source unclear, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3051,
+  "output_tokens": 2826
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1UVxXQVayGd4KTg"
+}

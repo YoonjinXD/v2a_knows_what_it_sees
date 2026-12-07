@@ -1,0 +1,129 @@
+{
+ "clip_id": "IGaF7wK8hvM_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IGaF7wK8hvM_000098.events.json",
+  "video": "IGaF7wK8hvM_000098.video_tags.json",
+  "caption": "IGaF7wK8hvM_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Didgeridoo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing a large woodwind instrument",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly detected over the whole clip (0.69 confidence) and the caption confirms non-score instrumental music. A woodwind player is visible, but the caption names piano and double bass, which are not visible, so the source is unclear."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano is heard at 0.16 confidence and keyboard at 0.09, and the caption mentions piano. No piano is visible, so the evidence is thin and conflicts with the visible woodwind."
+  },
+  {
+   "name": "bowed string and classical music",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bowed string instrument",
+   "reason": "Two brief events at 0.13 to 0.14 confidence, heard weakly by both taggers, and the caption does not mention bowed strings."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Brief low-confidence events (0.11 and 0.12) with no caption or visual support."
+  },
+  {
+   "name": "speech (man and woman)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The caption describes a man and a woman speaking, but its yes/no speech answer is false and no speech tagger fired. Neither person speaks on screen."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption mentions a loud bang at the start and end, but no audio event supports it, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "Generic music is the main sound. The caption's piano and double bass conflict with the visible woodwind player, so the music is left uncertain. Nothing is removed because no sound has clear off-screen evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3006,
+  "output_tokens": 2595
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxD8hPgpPJuwhu2Ko"
+}

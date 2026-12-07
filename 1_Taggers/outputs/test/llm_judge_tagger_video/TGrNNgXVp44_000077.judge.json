@@ -1,0 +1,66 @@
+{
+ "clip_id": "TGrNNgXVp44_000077",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TGrNNgXVp44_000077.events.json",
+  "video": "TGrNNgXVp44_000077.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 1.9 to 5.1 s at 0.56 confidence, and both taggers agree on the speech-related labels. The video states the girl is not speaking or singing on screen, and no other visible person is speaking, so the voice comes from outside the frame, such as narration."
+  },
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "girl sitting indoors eating something",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing sounds",
+   "reason": "Chewing, biting and crunch events overlap at 5.45 to 7.35 s with low-to-moderate confidence (0.18 to 0.32), but the video shows a girl eating, which plausibly produces these sounds. Keeping it because removing a real on-screen sound is worse."
+  }
+ ],
+ "notes": "Speech is the only sound with a clear off-screen case. The eating sounds are weakly detected but match the visible action.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2190,
+  "output_tokens": 825
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1inErUKoNRspz73kv"
+}

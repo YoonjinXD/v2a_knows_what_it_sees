@@ -1,0 +1,99 @@
+{
+ "clip_id": "9ao6stS2toU_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ao6stS2toU_000003.events.json",
+  "video": "9ao6stS2toU_000003.video_tags.json",
+  "caption": "9ao6stS2toU_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.95,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "cat moving and looking around indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat and Meow events are strong in both taggers (about 0.4 to 0.7 confidence) over 0-3.5 s and 3.95-7.05 s, the caption describes cat meowing, and the video shows a cat in the clip."
+  },
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr is a brief event heard only by BEATs (PANNs 0.03), and the caption does not mention purring, though the video notes a cat that could purr."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 7.05
+    },
+    {
+     "start": 7.65,
+     "end": 7.9
+    },
+    {
+     "start": 8.7,
+     "end": 8.9
+    },
+    {
+     "start": 9.45,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four very brief Music events are heard only by BEATs (PANNs 0.01 to 0.03), and the caption reports no music and no instrument is visible."
+  }
+ ],
+ "notes": "A low-confidence Animal event at 8.95-9.6 s (0.08) and Caterwaul events (0.09 to 0.13) are too weak to count as separate sounds; caterwaul is treated as part of the cat meowing. No speech is reported by the caption or visible on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3357,
+  "output_tokens": 1480
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzrsgCS2EfMkhEvoN"
+}

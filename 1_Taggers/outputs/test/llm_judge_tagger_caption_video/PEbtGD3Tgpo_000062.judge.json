@@ -1,0 +1,101 @@
+{
+ "clip_id": "PEbtGD3Tgpo_000062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEbtGD3Tgpo_000062.events.json",
+  "video": "PEbtGD3Tgpo_000062.video_tags.json",
+  "caption": "PEbtGD3Tgpo_000062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.0-3.2 s by both taggers (confidence 0.6) and the caption reports a man speaking. No person is visible; the video is a static screenshot of an audio editing app, so the speech has no on-screen source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected from 1.65 s to the end (confidence 0.6, both taggers) and the caption describes an instrumental background score with keyboard and bass. No instrument or performer is visible, and the video is a static app screenshot, so the music is off-screen."
+  },
+  {
+   "name": "short musical instrument blip",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A single brief event at 5.45-6.7 s with low confidence (0.17), weakly heard by both taggers and not mentioned by the caption. It is likely part of the music bed."
+  },
+  {
+   "name": "brief music onset",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2 s event with confidence 0.27, where PANNs gives 0.0 and only BEATs responds (0.53). This is too weak and inconsistent to count as a real sound and is not in the caption."
+  }
+ ],
+ "notes": "The video is a static screenshot of an audio editing app with overlays and no visible sound sources or people, so all real sounds (speech and background music) are judged off-screen. The two weak short events are treated as false detections and kept, not removed.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2521,
+  "output_tokens": 749
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7B8CD9WGDzZVDjD"
+}

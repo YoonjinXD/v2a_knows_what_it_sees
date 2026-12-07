@@ -1,0 +1,65 @@
+{
+ "clip_id": "Wh_g-Eiw9Kc_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Wh_g-Eiw9Kc_000010.events.json",
+  "video": "Wh_g-Eiw9Kc_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence from both taggers (0.62), but no musical instrument or performer playing music is visible. The video also has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Singing",
+    "Female singing",
+    "Child singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "child on stage who is singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "The video shows a child who is singing on screen, which supports this sound. However, the singing detections are weak (confidence 0.07 to 0.19), and the 'Female singing' label conflicts with the visible child, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The Music and singing events are the only sounds with meaningful detections. The Child singing events are merged with the broader Singing event. Nothing is removed for the singing sound because the evidence is uncertain. Audience cheering was suggested as a possible sound but has no tagger support, so it is not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2184,
+  "output_tokens": 1089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTdtdRMmfHXjBnJw"
+}

@@ -1,0 +1,66 @@
+{
+ "clip_id": "CrbZHPkHeV4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CrbZHPkHeV4_000030.events.json",
+  "video": "CrbZHPkHeV4_000030.video_tags.json",
+  "caption": "CrbZHPkHeV4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music tagger at 0.61 confidence (both models agree) and the caption describes a hip hop track playing throughout. The video is a static black screen with white text, with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "man rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man rapping",
+   "reason": "The Rapping tagger is weak (0.14), but the caption explicitly reports a man rapping and answers yes to speech. No people are visible (count 0), and the video is a static text image, so the vocals have no on-screen source."
+  }
+ ],
+ "notes": "The two low-confidence Hip hop music events were merged into the main music sound. The video is a static black screen with white text and has an edited overlay, so no visible sound sources exist. Both sounds are judged off-screen and removed.",
+ "remove": [
+  "background music",
+  "man rapping"
+ ],
+ "usage": {
+  "input_tokens": 2523,
+  "output_tokens": 1048
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCSMsUBB98vYrbcY"
+}

@@ -1,0 +1,95 @@
+{
+ "clip_id": "Evh-bm79BgQ_000275",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Evh-bm79BgQ_000275.events.json",
+  "video": "Evh-bm79BgQ_000275.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two children eating noodles from bowls with chopsticks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing sounds",
+   "reason": "Chewing, biting and crunch events overlap across 2.7-8.65 s, and the video shows two children eating noodles, so the source is visible. Confidence is moderate (0.2-0.28) but the events agree in time."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 1.15
+    },
+    {
+     "start": 4.1,
+     "end": 5.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three short Speech events are heard only by BEATs (0.54-0.61), with PANNs at 0.0 each time. Nobody on screen is speaking, and the weak single-tagger evidence suggests the detections come from the chewing sounds."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The 1.3-3.2 s animal event has confidence 0.16-0.17, with PANNs about 0.27-0.30 and BEATs about 0.05. The 6.7-7.7 s event is weaker still (0.07). No dog or animal is visible, so the evidence is too weak to trust."
+  }
+ ],
+ "notes": "The clip has edited overlays, but no speaking or singing is shown. The Speech events are heard only by BEATs and the animal events are weak, so both are treated as false detections and not removed. The chewing sounds are on screen and kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2697,
+  "output_tokens": 1684
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hyNMH6zc9DiceuAi"
+}

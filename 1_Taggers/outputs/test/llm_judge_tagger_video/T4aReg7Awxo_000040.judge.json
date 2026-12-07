@@ -1,0 +1,81 @@
+{
+ "clip_id": "T4aReg7Awxo_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T4aReg7Awxo_000040.events.json",
+  "video": "T4aReg7Awxo_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet",
+   "audioset_labels": [
+    "Clarinet",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    },
+    {
+     "start": 1.15,
+     "end": 1.9
+    },
+    {
+     "start": 2.3,
+     "end": 3.4
+    },
+    {
+     "start": 7.2,
+     "end": 9.45
+    },
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "clarinet held by the man in the white suit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "A clarinet is visible and held by the only person on screen, and the beats tagger hears clarinet consistently (0.55-0.79), so the source is shown. The PANNs scores are very low, so the exact timing is uncertain, but the sound is not removed in any case."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Music of Bollywood",
+    "Folk music",
+    "Traditional music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at confidence 0.6, but the sub-genre labels are weak and inconsistent. The only visible source is the clarinet, which may be the music's source, but the static image could also mean added background music, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The clarinet and music sounds are kept because the clarinet is visible. The weak, short clarinet events are merged into the clarinet sound rather than discarded, since the instrument is on screen. Genre labels (Bollywood, folk, traditional) are treated as one music sound because they describe the same underlying music at low confidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2814,
+  "output_tokens": 1247
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJxgyFzyoEu34hkd"
+}

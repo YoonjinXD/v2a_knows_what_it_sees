@@ -1,0 +1,68 @@
+{
+ "clip_id": "dFGvNxBqYFI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dFGvNxBqYFI_000030.events.json",
+  "video": "dFGvNxBqYFI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    },
+    {
+     "start": 9.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "didgeridoo",
+   "reason": "The video lists no musical instruments visible, and the scene shows people walking through rocky terrain with a gazelle, so no visible source produces the didgeridoo. The 9.5-10.01 s event has PANNs confidence 0.0 and is weak, but the main 0-9.3 s event is strong in both taggers."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the full clip with confidence 0.76 from both taggers, but no instrument or performer is visible and no one is speaking or singing on screen, so it is likely added in editing."
+  }
+ ],
+ "notes": "The late short Didgeridoo event (9.5-10.01 s, PANNs 0.0, confidence 0.41) is weak and was folded into the didgeridoo sound rather than kept as a separate false detection. Both sounds are removed as off-screen, since no instrument is visible in the description.",
+ "remove": [
+  "didgeridoo",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2082,
+  "output_tokens": 1069
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTtLgnYpUbLo1Rpt"
+}

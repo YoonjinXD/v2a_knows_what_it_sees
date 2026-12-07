@@ -1,0 +1,48 @@
+{
+ "clip_id": "S1Q2jwEX11U_000260",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "S1Q2jwEX11U_000260.events.json",
+  "video": "S1Q2jwEX11U_000260.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "fireworks / firecracker bursts",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "Both taggers give very low confidence (0.06-0.10 mean; BEATs 0.01-0.03) for two brief events, and no fireworks or firecrackers are visible in the scene, which shows people on a dock with boats and trees. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Only weak firecracker and fireworks events were detected; no speech or water-related events were tagged, so the people speaking on screen and the visible water are not listed as sounds. The video has an edited overlay, but this does not change the verdict. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2149,
+  "output_tokens": 590
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijG6NJNSPycJq2rJ"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "6JFxZfN77nY_000250",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6JFxZfN77nY_000250.events.json",
+  "video": "6JFxZfN77nY_000250.video_tags.json",
+  "caption": "6JFxZfN77nY_000250.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Taggers give low confidence (Singing 0.24, Child singing 0.10). The caption describes a choir singing at the start, but its yes/no answers and the video description show no singing performer on screen, so the source is unclear."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Hands",
+    "Clapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "young women dancers in a group routine, whose hands are visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "Hands (BEATs 0.66 on 0.15-0.65 s, 0.25 on 0.9-8.0 s) and Clapping (5.75-8.95 s) are heard, and the caption mentions clapping. The video shows a group of dancers performing in view, which plausibly produces the clapping."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 8.2-10.01 s with moderate BEATs confidence (0.56) but weak PANNs confidence (0.20). The caption's yes/no answer says no speech, although its description mentions a woman speaking, and no one is shown speaking on screen."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions a crowd cheering at the end, with no audio event to time it. The video shows a dance performance in a room with no crowd in view, so it may not be present."
+  }
+ ],
+ "notes": "The video's possible_sounds includes music playing, but no music is tagged or described in the caption, so no music sound is listed. Singing and speech are both uncertain because the taggers are weak and the caption conflicts with itself.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2801,
+  "output_tokens": 1740
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy1W2NBA7PH3iw7tN"
+}

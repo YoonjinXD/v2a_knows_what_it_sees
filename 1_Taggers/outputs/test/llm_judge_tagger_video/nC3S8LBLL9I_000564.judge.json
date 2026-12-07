@@ -1,0 +1,111 @@
+{
+ "clip_id": "nC3S8LBLL9I_000564",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nC3S8LBLL9I_000564.events.json",
+  "video": "nC3S8LBLL9I_000564.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver or clippers buzzing",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.35
+    },
+    {
+     "start": 7.95,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "barber cutting a customer's hair with clippers in a barbershop",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "The video shows a barber cutting hair, and clippers are a plausible source of the buzzing. The tagger confidence is moderate (0.33 and 0.47) and both taggers agree on the events, so the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.15
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The video reports no one speaking on screen, and the frames show a barber and a customer with no clear speaker. The main speech event (6.4-10.02 s, confidence 0.58) is strong, and the video has an edited overlay, which suggests voice-over. The short 4.5-5.15 s event is weak (PANNs 0.13) and is merged here."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "Both events are brief and low confidence (0.13 and 0.2), and no toothbrush is visible. This is likely a confusion with the shaver sound."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event with very low confidence (0.09) from both taggers, so the audio evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The shaver sound is attributed to the visible barber's clippers. Speech is judged off-screen because no one speaks on screen and the video has an edited overlay. The toothbrush and room events are weak detections and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2344,
+  "output_tokens": 1627
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghE2i9QTH92PjpTZ"
+}

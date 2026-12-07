@@ -1,0 +1,44 @@
+{
+ "clip_id": "gbX-3uq95X0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gbX-3uq95X0_000030.events.json",
+  "video": "gbX-3uq95X0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "stationary red Chevrolet TrailBlazer SS displayed in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle tag covers the full clip at moderate confidence (0.39), and the two Car events are hierarchy duplicates with low scores that fall inside its span. A car is clearly depicted, so the vehicle sound has a visible source. The car is stationary and the image is static, so the evidence is not strong, but the sound is not removed either way."
+  }
+ ],
+ "notes": "The video is a static image of a parked car, so the vehicle sound is treated as on-screen because its source is depicted. The two low-confidence Car events (0.09 and 0.11) were merged into the Vehicle sound rather than listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2015,
+  "output_tokens": 914
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRuUwpS993RXvnad"
+}

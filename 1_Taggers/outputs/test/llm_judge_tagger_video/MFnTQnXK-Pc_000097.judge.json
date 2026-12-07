@@ -1,0 +1,76 @@
+{
+ "clip_id": "MFnTQnXK-Pc_000097",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MFnTQnXK-Pc_000097.events.json",
+  "video": "MFnTQnXK-Pc_000097.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two strong speech events (confidence 0.62 and 0.61, both taggers agree) cover most of the clip, but the only visible person is a hand pressing buttons on an air conditioning control panel, and the video reports no one speaking on screen. The voice is therefore narration or an off-screen speaker."
+  },
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle and Car events are brief and weak (confidence 0.08 to 0.19, with each model scoring them low), and no vehicle appears in the video. The evidence is too inconsistent to believe the sound is present."
+  }
+ ],
+ "notes": "The speech events are the only sound with substantial tagger support; the vehicle/car detections are low-confidence duplicates and are kept without removal. The video shows an air conditioning control panel being pressed, which may explain faint clicking or beeping, but no such sound was tagged.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2326,
+  "output_tokens": 943
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFxYLku2Pn8GJmhC"
+}

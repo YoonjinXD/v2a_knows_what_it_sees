@@ -1,0 +1,111 @@
+{
+ "clip_id": "qUnSjSA4kK0_000526",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qUnSjSA4kK0_000526.events.json",
+  "video": "qUnSjSA4kK0_000526.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.9,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person eating food at the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Both taggers hear chewing-like sounds, though at low confidence (0.12 to 0.33). The video shows a person eating at a table throughout the clip, so the source is visible."
+  },
+  {
+   "name": "crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person eating food at the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crunch",
+   "reason": "Two crunch events at low confidence (0.17 and 0.23) with both taggers weakly agreeing. Eating on screen makes a food crunch plausible, but the evidence is thin."
+  },
+  {
+   "name": "crumpling or tearing",
+   "audioset_labels": [
+    "Crumpling, crinkling",
+    "Tearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crumpling paper",
+   "reason": "Brief, very low-confidence events (0.06) heard weakly by one tagger, and the two labels disagree with each other. Too inconsistent to believe."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.09 that is a scene label rather than a sound source, with weak support from both taggers."
+  }
+ ],
+ "notes": "Clip shows a person eating at a table with no speech or music. The detected sounds are all low-confidence and are consistent with eating, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2455,
+  "output_tokens": 1183
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfVT5GdVLDkDDLBu"
+}

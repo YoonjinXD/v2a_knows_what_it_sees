@@ -1,0 +1,92 @@
+{
+ "clip_id": "ZydWsLOtJGU_000742",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZydWsLOtJGU_000742.events.json",
+  "video": "ZydWsLOtJGU_000742.video_tags.json",
+  "caption": "ZydWsLOtJGU_000742.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman, man, narration)",
+   "audioset_labels": [
+    "Female speech, woman speaking",
+    "Narration, monologue",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.65
+    },
+    {
+     "start": 4.6,
+     "end": 4.85
+    },
+    {
+     "start": 7.4,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is reported by both taggers (Speech conf 0.56) and the caption describes a woman, then a man, then a woman speaking. The video says no one is speaking on screen and the caption does not describe a voice-over, so the speakers are not shown."
+  },
+  {
+   "name": "ping (ball hitting table)",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "table tennis ball bouncing off the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ping sound of table tennis ball",
+   "reason": "Ping is heard by both taggers at moderate confidence (0.33, panns 0.39, beats 0.26). A table tennis ball bouncing off the table is visible, and the ping is one of its listed possible sounds."
+  },
+  {
+   "name": "thump (ball impact)",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "table tennis ball bouncing off the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "The tagger confidence is very weak (0.07, beats 0.04), but the caption mentions thumps and taps and a ball bouncing is visible. The evidence conflicts, so it is left undecided and kept."
+  }
+ ],
+ "notes": "The caption's taps and thumps are treated as the ball-impact sounds. Speech spans from the low-confidence narration and short Speech events are merged into one sound because they are the same speech stream. The caption has no speech-free voice-over and no music, so no music sound is listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2800,
+  "output_tokens": 1966
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ61aZS8hbeFK4hY"
+}

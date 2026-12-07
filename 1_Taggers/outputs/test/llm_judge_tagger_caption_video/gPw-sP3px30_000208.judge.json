@@ -1,0 +1,46 @@
+{
+ "clip_id": "gPw-sP3px30_000208",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gPw-sP3px30_000208.events.json",
+  "video": "gPw-sP3px30_000208.video_tags.json",
+  "caption": "gPw-sP3px30_000208.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bell ringing",
+   "audioset_labels": [
+    "Bell",
+    "Church bell",
+    "Change ringing (campanology)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bells hanging in a bell tower, with a person standing among them and possibly pulling them",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Bell-family tags from both taggers cover the whole clip with moderate confidence (Change ringing 0.44, BEATs 0.67), and the caption describes bell sounds. The video shows bells in a bell tower being rung, so the source is visible."
+  }
+ ],
+ "notes": "Individual bell events are short, low-confidence, and overlapping, so they were merged into one bell-ringing sound spanning the clip. Speech and music are absent per the caption, so no such sounds were listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2796,
+  "output_tokens": 301
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzsd3rjRHa9yhJBd8"
+}

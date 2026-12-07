@@ -1,0 +1,50 @@
+{
+ "clip_id": "q221aOp6MDo_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q221aOp6MDo_000022.events.json",
+  "video": "q221aOp6MDo_000022.video_tags.json",
+  "caption": "q221aOp6MDo_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "VTech phone on the desk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "The taggers report two ringing bursts at low confidence (about 0.2-0.3), and the caption independently describes a telephone bell ringing twice. The source is a visible phone on a desk, so the ringing is plausibly on screen. The video lacks an explicit visible-sound-source entry, so this is not certain, but nothing suggests it is off screen."
+  }
+ ],
+ "notes": "Six tagger events merge into two ringing bursts (about 2.25-4.5 s and 8.0-10.02 s), with low per-event confidence but support from the caption. The clip is a static image, so the on-screen call depends on the depicted phone being the source. No speech or music is reported by either the taggers or the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2628,
+  "output_tokens": 882
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzN7NJYNhcoTv2gZ1"
+}

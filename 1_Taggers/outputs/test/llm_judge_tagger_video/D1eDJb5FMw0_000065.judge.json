@@ -1,0 +1,94 @@
+{
+ "clip_id": "D1eDJb5FMw0_000065",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D1eDJb5FMw0_000065.events.json",
+  "video": "D1eDJb5FMw0_000065.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and vocalizing",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Growling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "white poodle standing on a plain white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and animal events are heard across both segments with moderate confidence (about 0.4), and the poodle is depicted in the frame, so the source is visible. The growling events are low-confidence but fit the same dog."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.6
+    },
+    {
+     "start": 4.05,
+     "end": 5.35
+    },
+    {
+     "start": 5.55,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected only by BEATs (PANNs gives 0.0) at low confidence (about 0.27 to 0.29), and no person is on screen. The evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "dog panting",
+   "audioset_labels": [
+    "Pant"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog panting",
+   "reason": "One brief event with very low confidence (0.12) from both taggers, too weak to count as a real sound."
+  }
+ ],
+ "notes": "The clip is a static image of a poodle. The dog sounds are on screen because the dog is depicted. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 1354
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gxbZNU9qKmpqRG7p"
+}

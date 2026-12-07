@@ -1,0 +1,137 @@
+{
+ "clip_id": "NV0P4YtItzc_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NV0P4YtItzc_000110.events.json",
+  "video": "NV0P4YtItzc_000110.video_tags.json",
+  "caption": "NV0P4YtItzc_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "adult speech (woman and man)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.75
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Tagger Speech events (conf 0.58 and 0.39) match the caption's woman and man speaking. The video reports two people but no one speaking on screen, and the man is not described, so the source cannot be confirmed."
+  },
+  {
+   "name": "baby hiccuping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "baby (making noises)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby hiccup",
+   "reason": "Only the caption mentions a baby hiccup, with no matching audio event, so it may not be present. The baby is visible, but the video lists only generic noises for it."
+  },
+  {
+   "name": "running water from tap",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet",
+    "Sink (filling or washing)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Water, tap and sink tagger events (conf 0.27 to 0.32) agree with the caption's water tap and sink sounds. The bathroom setting fits, but the video does not list a visible faucet, so the source is unclear."
+  },
+  {
+   "name": "bathtub filling",
+   "audioset_labels": [
+    "Bathtub (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bathtub filling",
+   "reason": "Two brief events with very low confidence (0.07 and 0.09), not mentioned by the caption, and not supported by the video."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "One brief event at confidence 0.09, heard weakly by both taggers and not reported by the caption."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room reverb",
+   "reason": "Brief ambience label at confidence 0.13, coinciding with the weak bathtub and child speech events and not supported by the caption."
+  }
+ ],
+ "notes": "The speech and baby sounds overlap the 6.1 to 6.7 second window, where the taggers are unreliable. The water sound is the strongest non-speech event, but its visible source is unconfirmed. Nothing is marked for removal because the evidence does not clearly show any off-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2932,
+  "output_tokens": 2988
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLZtF7JiPdxXQNct"
+}

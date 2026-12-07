@@ -1,0 +1,73 @@
+{
+ "clip_id": "uroWqWuW97s_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uroWqWuW97s_000011.events.json",
+  "video": "uroWqWuW97s_000011.video_tags.json",
+  "caption": "uroWqWuW97s_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and panting",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.5
+    },
+    {
+     "start": 7.7,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "white dog on the bed being petted by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Taggers hear dog-related sounds in two clusters, and the caption describes dog panting and barking. The video shows a dog on the bed, so the source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only BEATs hears speech (0.55 and 0.56) while PANNs gives near zero, and the caption's free description mentions a man speaking but its yes/no speech answer is false. The only visible person is not speaking, so the evidence conflicts."
+  }
+ ],
+ "notes": "The video describes soft petting noises, which are not in the audio events or caption, so they are not listed. The short Canidae event (confidence 0.08) and the brief Dog event at 8.3-8.65 are merged into the dog sound group.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2836,
+  "output_tokens": 1059
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfDVZtHZCXTs889w"
+}

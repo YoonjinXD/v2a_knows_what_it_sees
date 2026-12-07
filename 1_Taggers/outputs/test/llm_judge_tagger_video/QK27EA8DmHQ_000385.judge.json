@@ -1,0 +1,67 @@
+{
+ "clip_id": "QK27EA8DmHQ_000385",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QK27EA8DmHQ_000385.events.json",
+  "video": "QK27EA8DmHQ_000385.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "The video is a static image of a virtual DJ interface with no people on screen and no one speaking or singing. Speech is heard across the whole clip (confidence 0.54, PANNs 0.44, BEATs 0.64), so its source is off-screen narration or vocals."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "virtual turntables in a DJ interface graphic",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two Music events cover most of the clip with mean confidence 0.43 (PANNs only 0.23, BEATs 0.63). The only related visual is a virtual turntable graphic in a static image, which may or may not be the sound source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is the stronger detection and has no visible source. The music detection is weak on PANNs and its only visual link is a virtual turntable graphic, so it is left uncertain and kept.",
+ "remove": [
+  "speech voice"
+ ],
+ "usage": {
+  "input_tokens": 2035,
+  "output_tokens": 1134
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iUdT5wtr3Sj1fdf8"
+}

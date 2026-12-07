@@ -1,0 +1,115 @@
+{
+ "clip_id": "k5OqgeB7bvo_000207",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k5OqgeB7bvo_000207.events.json",
+  "video": "k5OqgeB7bvo_000207.video_tags.json",
+  "caption": "k5OqgeB7bvo_000207.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (men talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0-2.25s and 3.2-8.0s, confidence about 0.5 from both taggers) match the caption's two men speaking. The video shows no people, and speaking_on_screen is false, so the speech has no visible source."
+  },
+  {
+   "name": "motor vehicle / car passing",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vehicles driving on a nighttime highway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is detected across the whole clip (confidence 0.28) and Car at 0.3-0.65s (confidence 0.13). The caption describes a motor vehicle and a passing car, and the video shows vehicles driving on the highway."
+  },
+  {
+   "name": "boat, ocean waves and wind",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Ocean",
+    "Waves, surf",
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "All these events have confidence of 0.08 or less, are short, and are often weak in one tagger (BEATs near 0.01-0.05). The caption does not mention them and the scene is a highway, so the evidence is too weak to believe."
+  },
+  {
+   "name": "train / rail transport",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Brief events at 8.65-9.6s with confidence 0.09-0.11, weak in BEATs (0.07-0.10). The caption does not mention a train and no train is visible."
+  }
+ ],
+ "notes": "The video mentions a lightning crackle as a possible sound, but there is no audio event and the caption does not mention thunder, so it is not listed. The video has an edited overlay, but no music is reported by the caption or taggers, so no background score is listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3131,
+  "output_tokens": 1753
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGuAe5bviNh7YTBP"
+}

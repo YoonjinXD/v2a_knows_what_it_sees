@@ -1,0 +1,71 @@
+{
+ "clip_id": "g27CnmPRgdI_000031",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g27CnmPRgdI_000031.events.json",
+  "video": "g27CnmPRgdI_000031.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a woodpecker perched on a tree trunk, which is pecking rather than visibly calling",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird labels are weak (mostly 0.12 to 0.24 confidence, with the 1.3 to 2.55 s event at 0.06 from BEATs), though the 5.1 to 8.65 s event is more consistent across both taggers. A woodpecker is visible, but the video describes pecking, not a call, so the source is unclear."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 0.08 confidence, with both taggers weak (0.10 and 0.05), is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "Bird-related tagger events were merged into one sound. The woodpecker's pecking is visible but is not a labelled tagger sound, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2412,
+  "output_tokens": 1201
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFyqvyGeC1DY6ZbT"
+}

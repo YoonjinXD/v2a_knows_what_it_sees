@@ -1,0 +1,69 @@
+{
+ "clip_id": "hPUhu0HEkBU_000279",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hPUhu0HEkBU_000279.events.json",
+  "video": "hPUhu0HEkBU_000279.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "orchestra musicians playing trumpet, flute, clarinet, trombone, bassoon and tuba",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestra music",
+   "reason": "Music and Orchestra are tagged across the whole clip, and the video shows a band of about 15 musicians playing visible instruments, so the music has a visible source. Both taggers agree on the Music label (mean 0.63)."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trombone",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "trombone and other brass instruments being played by seated musicians",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass and trombone events appear in two bursts, and trombone and tuba are visible. The individual confidences are low (0.10 to 0.23), but the visible brass players make an on-screen source plausible, so the sound is kept."
+  }
+ ],
+ "notes": "The Music and Orchestra events are hierarchy duplicates and were merged. The brass events are weak but match visible instruments, so they are kept as on_screen. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1293
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBGpTQB9yUKZex8L"
+}

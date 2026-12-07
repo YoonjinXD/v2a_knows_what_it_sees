@@ -1,0 +1,102 @@
+{
+ "clip_id": "QeUxAl-USck_000230",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QeUxAl-USck_000230.events.json",
+  "video": "QeUxAl-USck_000230.video_tags.json",
+  "caption": "QeUxAl-USck_000230.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "man on screen speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 0 to 2.9 s by PANNs and BEATs (0.63), and the caption confirms speech with no voice-over. The video shows one man on screen who is speaking. The weak 'Male speech' event (0.08) is merged into this sound."
+  },
+  {
+   "name": "singing bowl ringing",
+   "audioset_labels": [
+    "Singing bowl",
+    "Tuning fork"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small bowl being handled by the man",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "Singing bowl (0.31) from 6.1 to 10.01 s is heard by both taggers, and the caption mentions a bell ringing. A small bowl is visible and the man is interacting with it. The tuning fork event (0.21, same time range) is merged as a likely overlapping bowl tone."
+  },
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "Chirp tone has low confidence (0.18) from both taggers over 3.6 s and is not mentioned by the caption. No visible source is clearly producing it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports instrumental background score with vibraphone and metronome across the clip. The Music tagger event is only 0.26 s and inconsistent (PANNs 0.01, BEATs 0.64). No instrument other than the bowl is visible, so the music is added in editing and not produced on screen."
+  }
+ ],
+ "notes": "The caption's vibraphone and metronome are not visible, and the bowl is the only visible instrument. The singing bowl and tuning fork are merged. The chirp tone is kept as uncertain and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2734,
+  "output_tokens": 2087
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyhfvxJnmdr1U8Rp3"
+}

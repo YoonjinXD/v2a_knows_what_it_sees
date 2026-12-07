@@ -1,0 +1,92 @@
+{
+ "clip_id": "ukUxhx6Rchc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ukUxhx6Rchc_000030.events.json",
+  "video": "ukUxhx6Rchc_000030.video_tags.json",
+  "caption": "ukUxhx6Rchc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music with sitar",
+   "audioset_labels": [
+    "Music",
+    "Sitar",
+    "Musical instrument",
+    "Carnatic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.8
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "wooden instruments are visible, but no sitar player is clearly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sitar music",
+   "reason": "Music and Sitar events (confidence 0.42 to 0.68) are supported by the caption's description of a sitar and piano fusion. The caption says it is not a background score, and the video shows wooden instruments but no clear player, so the source cannot be confirmed. The brief Carnatic and Musical instrument events at 8.65 to 9.3 s are hierarchy duplicates of this music."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [
+    "Singing",
+    "Female singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "a group of people standing and singing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "Singing and Female singing events are weak (confidence 0.09 to 0.12), but the caption reports female singing and the video shows people singing on screen, so the sound is likely on screen."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing at the start, with no audio event and no timing, so it may not be present."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Only the caption mentions a bell ringing, with no audio event and no timing, so it may not be present. A temple setting is shown, but no bell is visible."
+  }
+ ],
+ "notes": "The video has an edited overlay, so the music source may be added in editing. Nothing is marked off_screen because the music source is unclear and the other sounds are either on screen or lack audio evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2775,
+  "output_tokens": 2022
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztcGm7asYEBNxSPh"
+}

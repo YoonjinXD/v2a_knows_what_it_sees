@@ -1,0 +1,59 @@
+{
+ "clip_id": "2_RltCGlGOA_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2_RltCGlGOA_000010.events.json",
+  "video": "2_RltCGlGOA_000010.video_tags.json",
+  "caption": "2_RltCGlGOA_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Piano",
+    "Keyboard (musical)",
+    "Electric piano",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "person playing a keyboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Music (0.63) and piano (0.41) are heard across the clip, and the caption describes a piano melody. The video shows a keyboard being played, so the source is visible. The brief electric piano and keyboard events are hierarchy duplicates of the same sound."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woman holding a microphone",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "female singing voice",
+   "reason": "No vocal or singing event was tagged, so the singing comes only from the caption, which has no timing. The video reports singing on screen with a microphone, but the audio evidence is too thin to decide, so it is kept."
+  }
+ ],
+ "notes": "Speech is absent and the music is not a background score, so no voice-over or score is added. The piano and keyboard events are merged into one sound. The singing is caption-only and has no timing, so it is marked uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2874,
+  "output_tokens": 1282
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNJkG4PqLByUxGqq"
+}

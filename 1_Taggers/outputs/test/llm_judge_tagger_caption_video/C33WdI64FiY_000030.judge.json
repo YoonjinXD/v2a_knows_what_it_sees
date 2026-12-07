@@ -1,0 +1,146 @@
+{
+ "clip_id": "C33WdI64FiY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C33WdI64FiY_000030.events.json",
+  "video": "C33WdI64FiY_000030.video_tags.json",
+  "caption": "C33WdI64FiY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (BEATs 0.81, PANNs 0.29) and the caption confirms an instrumental electronic piece. The video is a static green graphic with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "man singing or speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man singing",
+   "reason": "Speech is detected at 4.15-5.5s (confidence 0.43, both taggers) and the caption describes a man singing. The video shows no people, so the vocal has no visible source."
+  },
+  {
+   "name": "brief speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event (0.2 s) with confidence 0.29 that PANNs does not hear (0.0) and only BEATs supports (0.58). The caption does not mention it, so it is likely spurious."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Confidence is 0.1 and both taggers score it weakly (PANNs 0.11, BEATs 0.08). The caption does not mention rapping, so the detection is too weak to believe."
+  },
+  {
+   "name": "drum machine",
+   "audioset_labels": [
+    "Drum machine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 5.85
+    },
+    {
+     "start": 6.15,
+     "end": 6.35
+    },
+    {
+     "start": 6.55,
+     "end": 8.05
+    },
+    {
+     "start": 8.25,
+     "end": 9.15
+    },
+    {
+     "start": 9.35,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum machine",
+   "reason": "Five short drum-machine events are heard by BEATs only (0.53-0.66) while PANNs is near zero (0.03-0.05). The caption does describe drums within the music, so the drums may be part of the background music, but the evidence conflicts."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption mentions a camera clicking, but no audio event supports it and it has no timing. It is never removed."
+  }
+ ],
+ "notes": "The video is a static graphic with edited overlays and no visible people or instruments, so all clearly present sounds without a visible source are off-screen. Removal is limited to the background music and the singing voice. Drum events are uncertain because only BEATs hears them.",
+ "remove": [
+  "background music",
+  "man singing"
+ ],
+ "usage": {
+  "input_tokens": 2844,
+  "output_tokens": 2106
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZGaGvmuJ6Wu7eYD"
+}

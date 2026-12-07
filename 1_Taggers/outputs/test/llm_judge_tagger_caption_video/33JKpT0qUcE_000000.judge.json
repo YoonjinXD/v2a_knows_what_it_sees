@@ -1,0 +1,99 @@
+{
+ "clip_id": "33JKpT0qUcE_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "33JKpT0qUcE_000000.events.json",
+  "video": "33JKpT0qUcE_000000.video_tags.json",
+  "caption": "33JKpT0qUcE_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.6,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Both taggers hear speech at 0.56 confidence, and the caption reports a woman speaking with no voice-over. The video shows no people (count 0, nobody speaking on screen), so the speaker is off-screen."
+  },
+  {
+   "name": "animal vocalization (growl or dog-like)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "white cat eating from a bowl on a kitchen counter (cat is visible but no vocalization is shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal growling",
+   "reason": "Tagger confidences are low (0.27 to 0.33). The 6.4-7.1 s 'Dog' event is heard only by BEATs (PANNs 0.0), and the caption mentions a growling sound. A visible cat is eating, but the cat's vocalization is not clearly shown, so the source is unresolved."
+  },
+  {
+   "name": "impact and tick sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the cat eating from the bowl",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Only the caption mentions generic impact sounds and a tick sound, with no matching audio event, so timing and presence are unverified. The cat eating from a bowl could explain them, but this is not confirmed."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at 0.12 confidence, weakly heard by both taggers, is too weak to trust as a real sound."
+  }
+ ],
+ "notes": "The only clearly off-screen sound is the woman's speech, since no people are visible. Animal and impact sounds stay uncertain and are not removed, because the cat is visible but its sounds are unconfirmed.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2721,
+  "output_tokens": 1805
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxL5Eqodxar6gWbyB"
+}

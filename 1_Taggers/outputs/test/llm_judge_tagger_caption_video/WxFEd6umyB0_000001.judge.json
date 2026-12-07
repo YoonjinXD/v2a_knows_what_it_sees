@@ -1,0 +1,85 @@
+{
+ "clip_id": "WxFEd6umyB0_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WxFEd6umyB0_000001.events.json",
+  "video": "WxFEd6umyB0_000001.video_tags.json",
+  "caption": "WxFEd6umyB0_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hissing",
+   "audioset_labels": [
+    "Hiss",
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "coiled snake on sandy ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hissing",
+   "reason": "Hiss is heard by both taggers at low confidence (0.2 mean) over 4.8-6.1 s, and the caption describes a hissing sound at the start. The visible snake is a plausible source, since the video lists hissing as a possible snake sound."
+  },
+  {
+   "name": "snake sound",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hiss",
+   "reason": "A brief event at 7.05-7.7 s with confidence 0.1, heard weakly by both taggers (0.14 and 0.06), and not mentioned by the caption."
+  },
+  {
+   "name": "rattle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rattle",
+   "reason": "The caption mentions a rattle but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking",
+   "reason": "The caption mentions ticking sounds but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "The clip has weak audio evidence overall. The only well-supported sound is the hiss, which is matched to the visible snake. The video has edited overlays, but no speech or music is reported. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2446,
+  "output_tokens": 1657
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9xftRSqKm9TcxNN"
+}

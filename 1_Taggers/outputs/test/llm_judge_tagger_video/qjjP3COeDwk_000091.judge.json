@@ -1,0 +1,89 @@
+{
+ "clip_id": "qjjP3COeDwk_000091",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qjjP3COeDwk_000091.events.json",
+  "video": "qjjP3COeDwk_000091.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car or vehicle sound",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "car tire crushing objects on concrete",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both taggers give low confidence (0.10 to 0.32) across three short events, and the only visible vehicle part is a tire crushing objects, which is not an obvious engine or traffic source. The evidence conflicts, so it is left in place."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.3 s with low confidence (0.19), heard mainly by BEATs (0.27) and weakly by PANNs (0.11). No instrument or performer is visible."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "Both labels describe the same event, but PANNs gives only about 0.17 to 0.18 while BEATs gives about 0.01 to 0.02. The taggers disagree strongly, and no keyboard is visible."
+  }
+ ],
+ "notes": "The clip shows a car tire crushing toy objects with no people and an edited overlay. The tagged sounds are all weak. The car/vehicle events are kept as uncertain because a tire is a visible vehicle part. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2442,
+  "output_tokens": 1163
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzLaYFgKEtiixZbU"
+}

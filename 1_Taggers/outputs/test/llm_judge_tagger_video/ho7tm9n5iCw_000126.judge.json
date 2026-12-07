@@ -1,0 +1,99 @@
+{
+ "clip_id": "ho7tm9n5iCw_000126",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ho7tm9n5iCw_000126.events.json",
+  "video": "ho7tm9n5iCw_000126.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 6.55,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events cover most of the clip with high confidence (0.76 and 0.73, both taggers agree), but the video reports no people on screen and no one speaking. The scene is a static image of a bathroom, so the voice is off-screen narration or voice-over."
+  },
+  {
+   "name": "smoke alarm beeping",
+   "audioset_labels": [
+    "Smoke detector, smoke alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 5.35
+    },
+    {
+     "start": 5.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "smoke alarm beeping",
+   "reason": "Smoke alarm events recur across the clip, with the strongest at 1.9-5.35 s and 5.9-9.6 s (confidence about 0.6, both taggers). No smoke detector or alarm is among the visible objects (only towel, mirror and light fixture), so the source is not shown. The first event at 0-1.3 s is weaker (0.44) and is kept under the same sound."
+  },
+  {
+   "name": "beep and buzzer",
+   "audioset_labels": [
+    "Beep, bleep",
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "beep",
+   "reason": "Brief, very low-confidence events (0.13 to 0.17) that are heard only weakly and inconsistently by the two taggers. They overlap the smoke alarm and speech, so they are likely false detections and are not removed."
+  }
+ ],
+ "notes": "The clip is a static bathroom image with running water visible, but no audio event matches flowing water, so the water sound is not listed. Speech and smoke alarm are the removal candidates; the weak beep and buzzer events are left in place.",
+ "remove": [
+  "speech",
+  "smoke alarm beeping"
+ ],
+ "usage": {
+  "input_tokens": 2401,
+  "output_tokens": 1559
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iUP2CYwPsqzDtu3z"
+}

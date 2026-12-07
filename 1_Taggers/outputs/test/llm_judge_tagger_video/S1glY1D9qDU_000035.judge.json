@@ -1,0 +1,73 @@
+{
+ "clip_id": "S1glY1D9qDU_000035",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "S1glY1D9qDU_000035.events.json",
+  "video": "S1glY1D9qDU_000035.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw / power tool whine",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Tools",
+    "Sawing",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 2.05
+    },
+    {
+     "start": 2.7,
+     "end": 3.6
+    },
+    {
+     "start": 4.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "power tool trimming a hedge, in view for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "power tool",
+   "reason": "Several chainsaw and power tool events overlap the period when the video shows a person operating a power tool on a hedge. BEATs hears it more strongly than PANNs, but the source is visible, so it is kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at confidence 0.08, with PANNs at 0.13 and BEATs at 0.02. No vehicle appears in the video, and the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The chainsaw and power-tool events, including the sawing and wood events, are treated as one sustained machine sound matching the visible hedge trimmer. The vehicle event is the only weak, brief detection left as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2555,
+  "output_tokens": 926
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYbbDgMTtTYkXwyt"
+}

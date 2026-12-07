@@ -1,0 +1,98 @@
+{
+ "clip_id": "U_mxX7h_I_4_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U_mxX7h_I_4_000000.events.json",
+  "video": "U_mxX7h_I_4_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "waves lapping against the pebble shore",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waves surf",
+   "reason": "Both taggers hear ocean and surf in the same spans, though weakly (about 0.16 confidence). Waves are clearly visible on the shore, so the sound is on screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Two brief, low-confidence events (about 0.08 to 0.09) with weak BEATs scores (0.04 to 0.05). Wind noise labels may be a microphone artifact, and no wind effect is shown."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a boat on the water in the background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat and vehicle events overlap in time, and a boat is visible in the background. Confidence is low, but the visible boat is a plausible source, so it should not be removed."
+  }
+ ],
+ "notes": "Only the ocean and boat sounds are clearly tied to visible sources. The wind events are weak and likely false detections. Confidences are low overall, so no sounds are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2734,
+  "output_tokens": 1667
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEkGwM9c62ndDxop"
+}

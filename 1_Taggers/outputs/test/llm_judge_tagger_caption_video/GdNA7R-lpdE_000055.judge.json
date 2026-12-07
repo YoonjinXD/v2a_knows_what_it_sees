@@ -1,0 +1,82 @@
+{
+ "clip_id": "GdNA7R-lpdE_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GdNA7R-lpdE_000055.events.json",
+  "video": "GdNA7R-lpdE_000055.video_tags.json",
+  "caption": "GdNA7R-lpdE_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events recur across four bursts (confidence about 0.4 to 0.6, both taggers), and the caption describes dog barking. The video shows only a fennec fox lying on a bed, with no dog visible and no barking-related action, so the source is not on screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "A Speech event (confidence 0.59, both taggers) at 5.05 to 7.4 s is confirmed by the caption, which reports speech with no voice-over. The video shows no people (count 0) and no one speaking on screen, so the speaker is off-screen."
+  }
+ ],
+ "notes": "The Bow-wow and Canidae events are weak (confidence 0.12 to 0.19) and are merged into the dog barking sound as hierarchy duplicates. The Animal event at 6.4 to 10.02 s is folded into dog barking. The fennec fox's possible sounds (whisker twitching, sniffing) are not barking, so the barking is judged off-screen.",
+ "remove": [
+  "dog barking",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3738,
+  "output_tokens": 1389
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz2mfJDyvsirDnYC4"
+}

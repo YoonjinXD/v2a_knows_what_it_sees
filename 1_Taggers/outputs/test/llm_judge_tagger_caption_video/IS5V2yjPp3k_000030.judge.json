@@ -1,0 +1,113 @@
+{
+ "clip_id": "IS5V2yjPp3k_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IS5V2yjPp3k_000030.events.json",
+  "video": "IS5V2yjPp3k_000030.video_tags.json",
+  "caption": "IS5V2yjPp3k_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 3.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two short Music events (conf 0.38 and 0.3, BEATs strong at 0.63 and 0.48 but PANNs weak at about 0.13). The caption answers no to music, and the video shows dancers on stage with no instrument visible and says music may be playing in the background, so the evidence conflicts."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [
+    "Choir",
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Choir (conf 0.11) and Singing (conf 0.12) are brief, very low-confidence events, weak in both taggers (PANNs about 0.1), and the caption and video do not mention singing or any singer on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are heard across the clip (strongest at 8.0-9.98s, conf 0.51), and the caption describes a man speaking over a loudspeaker and a woman speaking. The video shows five dancers, with no one speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "crowd chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "Chatter is a low-confidence event (0.22) with conflicting taggers (PANNs 0.3, BEATs 0.14). The caption mentions a crowd talking at the start, but no crowd is visible in the video, which shows only the five dancers."
+  }
+ ],
+ "notes": "Speech is judged off-screen because the video shows no speaker, and the caption's yes/no speech answer (false) conflicts with its free description. Music is left uncertain for the same kind of conflict. Nothing is removed unless it is clearly off-screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2789,
+  "output_tokens": 2584
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy7T6BrzDbk6hy6YL"
+}

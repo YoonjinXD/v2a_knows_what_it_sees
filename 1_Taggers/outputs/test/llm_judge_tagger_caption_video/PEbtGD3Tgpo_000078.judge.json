@@ -1,0 +1,84 @@
+{
+ "clip_id": "PEbtGD3Tgpo_000078",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEbtGD3Tgpo_000078.events.json",
+  "video": "PEbtGD3Tgpo_000078.video_tags.json",
+  "caption": "PEbtGD3Tgpo_000078.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (violin)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.35
+    },
+    {
+     "start": 6.8,
+     "end": 7.2
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "violin music",
+   "reason": "Three Music events (the 6.8-7.2 s one is weak, heard only by BEATs) are supported by the caption's description of instrumental violin music. The video is a static smartphone voice-recording screen with no instrument or performer visible, so the music's source is not on screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "A Speech event at 5.45-8.65 s (confidence 0.6) is confirmed by the caption, which reports a man speaking but no voice-over. The video shows no people and no speaking person, only a phone screen, so the voice has no visible source."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a ticking sound, but no audio tagger event supports it and it has no timing. Nothing visible in the static image produces a ticking sound, so it cannot be confirmed."
+  }
+ ],
+ "notes": "The clip is a static image of a smartphone voice-recording interface with overlays and no visible people or instruments. Both the music and the speech are therefore judged off-screen, and the caption-only ticking sound is left uncertain and not removed.",
+ "remove": [
+  "violin music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2525,
+  "output_tokens": 1268
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLZod4SwpD6wpJY4"
+}

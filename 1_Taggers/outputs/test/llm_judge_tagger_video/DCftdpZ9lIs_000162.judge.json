@@ -1,0 +1,83 @@
+{
+ "clip_id": "DCftdpZ9lIs_000162",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DCftdpZ9lIs_000162.events.json",
+  "video": "DCftdpZ9lIs_000162.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is heard by both taggers at moderate confidence (0.38), but the Car and revving labels are weak (0.2 and 0.09). No vehicle is visible; the only visible source is a dinosaur in a jungle, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "roar",
+   "audioset_labels": [
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 1.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "roar",
+   "reason": "A single brief event heard only by BEATs (0.53) with PANNs at 0.0. The dinosaur is visible and could roar, but the detection itself is too weak to believe."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard by both taggers (PANNs 0.25, BEATs 0.41) while no people or musical instruments are visible; the scene is a dinosaur walking through a jungle, so the music is likely added in editing."
+  }
+ ],
+ "notes": "Dinosaur footsteps are described by the video model but no footstep events were tagged, so they are not listed. The vehicle sound has no visible source and is left uncertain rather than removed because its confidence is low.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2205,
+  "output_tokens": 1335
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5nuPDVoCqH2BWXw"
+}

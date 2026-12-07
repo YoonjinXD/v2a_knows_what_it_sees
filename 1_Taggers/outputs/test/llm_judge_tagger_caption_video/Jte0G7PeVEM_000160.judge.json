@@ -1,0 +1,82 @@
+{
+ "clip_id": "Jte0G7PeVEM_000160",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Jte0G7PeVEM_000160.events.json",
+  "video": "Jte0G7PeVEM_000160.video_tags.json",
+  "caption": "Jte0G7PeVEM_000160.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a man speaking into a microphone on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the clip by the taggers, and the caption reports a man speaking with no voice-over. The video shows people on stage speaking into a microphone, so the speech has a visible source."
+  },
+  {
+   "name": "crowd laughter",
+   "audioset_labels": [
+    "Snicker"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd laughing",
+   "reason": "The caption describes a crowd laughing, but the only matching tagger event is a brief Snicker at low confidence (0.17). No audience is described as visible, so the source cannot be confirmed."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "A single brief event at low confidence (0.09), with weak scores from both taggers (PANNs 0.12, BEATs 0.06). The caption does not mention it and the video shows no basketball."
+  }
+ ],
+ "notes": "The clip is a CMA Awards stage scene with on-screen speakers and a microphone. The speech is on-screen, so nothing is removed. No music was detected by the taggers or reported by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2923,
+  "output_tokens": 1455
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6SG7a2bAEfF3aBA"
+}

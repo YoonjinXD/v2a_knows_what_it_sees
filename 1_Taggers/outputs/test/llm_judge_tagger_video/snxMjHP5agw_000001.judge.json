@@ -1,0 +1,80 @@
+{
+ "clip_id": "snxMjHP5agw_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "snxMjHP5agw_000001.events.json",
+  "video": "snxMjHP5agw_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a crowd of people in red shirts cheering and jumping at a nighttime sports event",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Both 'Cheering' (0-6.7 s and 8.0-10.01 s) and 'Crowd' (0-10.01 s) are merged into one sound. The video shows about five people cheering and jumping, so the source is visible even though each tagger confidence is low (about 0.22-0.24)."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "A single brief event of 0.35 s with confidence 0.2. PANNs scores it only 0.1, so the evidence is weak and not clearly separable from the crowd cheering."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.25 s event with confidence 0.29. BEATs scores it 0.52 but PANNs only 0.05, so the taggers disagree. No one is shown speaking, and the crowd noise near that time can explain the detection."
+  }
+ ],
+ "notes": "The clip is mostly crowd cheering, which is visible. The two brief events (children shouting and speech) are weak, single-tagger detections and are not removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 1228
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqf9RkY99UuaBBNX"
+}

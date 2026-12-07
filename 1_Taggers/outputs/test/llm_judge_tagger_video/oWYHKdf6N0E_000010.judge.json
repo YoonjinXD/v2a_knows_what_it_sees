@@ -1,0 +1,70 @@
+{
+ "clip_id": "oWYHKdf6N0E_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oWYHKdf6N0E_000010.events.json",
+  "video": "oWYHKdf6N0E_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Mosquito",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 5.1
+    },
+    {
+     "start": 8.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Mosquito, housefly and insect labels recur in both windows, with BEATs fairly confident (0.51-0.78) though PANNs is weak (0.18-0.23). No insects are visible; the only visible animals are two animated frogs and a bird."
+  },
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Frog",
+    "Croak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "two animated frogs sitting in sand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Frog and croak labels span most of the clip, with moderate confidence from both taggers (0.36-0.47 PANNs, 0.28-0.43 BEATs). The frogs are depicted on screen, although the static image makes their sound uncertain, and the croak events are short and weak."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. Insect buzzing is judged off-screen because no insect is depicted, but its tagger confidence is modest, so the removal is the least certain call. The bird is shown flying but no chirping was tagged.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 1386
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hohEcAUXA8SuFRMm"
+}

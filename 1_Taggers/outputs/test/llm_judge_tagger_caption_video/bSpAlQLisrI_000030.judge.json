@@ -1,0 +1,92 @@
+{
+ "clip_id": "bSpAlQLisrI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bSpAlQLisrI_000030.events.json",
+  "video": "bSpAlQLisrI_000030.video_tags.json",
+  "caption": "bSpAlQLisrI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pigeon cooing",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Coo",
+    "Pigeon, dove"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "pigeons perched in the pigeon coop",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Four tagger labels agree on bird/pigeon vocalizations across both segments, with the Bird and Pigeon labels at 0.5-0.7 confidence. The caption also describes a bird cooing, and the video shows pigeons perched and moving in view."
+  },
+  {
+   "name": "owl hoot",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "A 0.2 s event heard only by BEATs (PANNs scores 0.0). The caption does not mention an owl and no owl is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "motor vehicle on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption says the clip starts with a motor vehicle on the road, but no tagger event supports it and no road or vehicle is visible in the video (only grass, a fence and buildings). It has no timing, so it is not removed."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions a car horn honking, but no tagger event supports it and no vehicle is visible. The caption may be wrong, so it is not removed."
+  }
+ ],
+ "notes": "The caption's bird flapping wings is folded into the pigeon sound, since the video shows pigeons moving. The caption reports no speech or music, and the video shows no people or instruments. The vehicle and horn sounds are caption-only and have no timing, so they are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2977,
+  "output_tokens": 1259
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxu4Fa9E94ioq4zAs"
+}

@@ -1,0 +1,97 @@
+{
+ "clip_id": "1hwkxJOl1PY_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1hwkxJOl1PY_000020.events.json",
+  "video": "1hwkxJOl1PY_000020.video_tags.json",
+  "caption": "1hwkxJOl1PY_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at 1.95-4.35s (confidence 0.53) and the caption reports a man speaking, but the video shows no people and no speaking on screen, and the caption does not describe a voice-over."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers give a long vehicle event at 0.65-4.8s but with low confidence (0.21), and the caption does not mention a vehicle; the riverbank scene shows no vehicle, so the evidence is too thin to decide."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "outdoor riverbank environment at sunset with water and driftwood",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption describes hard wind at the start, and the taggers weakly detect an outdoor natural environment (confidence 0.08) during the clip. The shown outdoor riverside environment could produce this ambient sound, though the tagger confidence is very low."
+  },
+  {
+   "name": "woman gasping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman gasping",
+   "reason": "The caption reports a woman gasping, but no audio event supports it and it has no timing, and no woman is visible on screen."
+  }
+ ],
+ "notes": "The clip is a nature scene of lions and a crocodile at a riverbank. Only the speech is strongly supported by the taggers and is judged off-screen, since no people appear. The vehicle detection is low-confidence and uncertain. The wind is weakly tagged but described by the caption, and the visible environment could produce it.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 1925
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWVKCsNhXbtmjp5J"
+}

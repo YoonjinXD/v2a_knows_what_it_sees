@@ -1,0 +1,61 @@
+{
+ "clip_id": "kfl9X8KIMTg_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kfl9X8KIMTg_000000.events.json",
+  "video": "kfl9X8KIMTg_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background organ music",
+   "audioset_labels": [
+    "Music",
+    "Organ",
+    "Hammond organ",
+    "Keyboard (musical)",
+    "Musical instrument",
+    "Electronic organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "organ music",
+   "reason": "Organ and music labels cover the whole clip (confidence 0.39 to 0.54, with both taggers agreeing on the longer events). The video lists no musical instruments as visible, so the organ music is added in editing. The people shown are singing, but no singing or speech event was tagged, so that is not the source of this sound."
+  },
+  {
+   "name": "people singing",
+   "audioset_labels": [],
+   "evidence": "tagger",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "",
+   "reason": "The video reports people singing on screen, but no singing or speech event appears in the audio tagger output, so there is no audio evidence to judge."
+  }
+ ],
+ "notes": "The static image has an edited overlay, which supports off-screen editing. The low-confidence keyboard and electronic organ events were merged into the organ sound as hierarchy duplicates. The singing on screen was not kept as a separate sound because the taggers did not detect it.",
+ "remove": [
+  "organ music"
+ ],
+ "usage": {
+  "input_tokens": 2444,
+  "output_tokens": 1055
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3ZNz8ngJNwtAeCR"
+}

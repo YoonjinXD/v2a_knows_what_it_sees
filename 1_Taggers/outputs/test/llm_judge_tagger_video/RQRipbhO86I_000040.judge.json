@@ -1,0 +1,65 @@
+{
+ "clip_id": "RQRipbhO86I_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RQRipbhO86I_000040.events.json",
+  "video": "RQRipbhO86I_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "people playing volleyball in the field, but the video reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the whole clip with moderate confidence (0.61; PANNs 0.48, BEATs 0.73). Fifteen people are visible, but the description says none are speaking on screen, so the source is unclear (distant players or off-screen narration). Kept because removing a real on-screen sound is worse."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.15,
+     "end": 6.45
+    },
+    {
+     "start": 7.7,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "Two brief events with low confidence (0.32 and 0.30). PANNs scores are very low (0.05 and 0.08), so only BEATs hears them weakly. No basketball is visible; the scene shows volleyball."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial evidence. Its source is ambiguous because the people on screen are not described as speaking, so it is marked uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2094,
+  "output_tokens": 883
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iU8m9o6f6TEnaKRe"
+}

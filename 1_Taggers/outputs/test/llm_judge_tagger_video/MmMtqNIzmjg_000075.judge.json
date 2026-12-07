@@ -1,0 +1,89 @@
+{
+ "clip_id": "MmMtqNIzmjg_000075",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MmMtqNIzmjg_000075.events.json",
+  "video": "MmMtqNIzmjg_000075.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.75
+    },
+    {
+     "start": 6.3,
+     "end": 6.55
+    },
+    {
+     "start": 8.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events; BEATs is fairly confident (0.53-0.66) but PANNs is near zero (0.00-0.14), so the taggers conflict. The video shows one person eating with no speaking or singing on screen, so the speech could be off-screen, but the conflict keeps it uncertain."
+  },
+  {
+   "name": "water running from sink",
+   "audioset_labels": [
+    "Sink (filling or washing)",
+    "Water",
+    "Water tap, faucet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Brief 1.25 s event with low confidence (0.13-0.17). PANNs gives only 0.20-0.26 and BEATs 0.05-0.08, and no sink or tap is visible."
+  },
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Very weak event (confidence 0.07) with PANNs at 0.13 and BEATs at 0.01, and nothing in the video suggests snoring."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial tagger support, but the taggers disagree and no speaker is visible, so it is left as uncertain rather than removed. The water and snoring events are weak, single-tagger detections and are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2328,
+  "output_tokens": 1243
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3ZM5Z3NuKgATL2H"
+}

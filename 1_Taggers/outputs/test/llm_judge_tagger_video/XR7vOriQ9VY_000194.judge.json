@@ -1,0 +1,72 @@
+{
+ "clip_id": "XR7vOriQ9VY_000194",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XR7vOriQ9VY_000194.events.json",
+  "video": "XR7vOriQ9VY_000194.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "airplane engine noise",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane",
+    "Aircraft engine",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.5,
+     "end": 7.1
+    },
+    {
+     "start": 7.5,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "commercial airplane taxiing on the runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Multiple aircraft and engine events from both taggers match the visible taxiing airplane. The Vehicle label spanning the whole clip is a parent category of the same sound, so it is merged here."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at 9.3-10.01s with very low confidence (0.07) and weak scores from both taggers. No instrument or performer is visible."
+  }
+ ],
+ "notes": "The airplane sound is on screen and is kept. The brief music event is too weak to trust and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 963
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKD1xzdccVfa5Ndt"
+}

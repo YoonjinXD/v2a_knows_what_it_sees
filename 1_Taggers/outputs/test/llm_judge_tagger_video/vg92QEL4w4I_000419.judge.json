@@ -1,0 +1,63 @@
+{
+ "clip_id": "vg92QEL4w4I_000419",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vg92QEL4w4I_000419.events.json",
+  "video": "vg92QEL4w4I_000419.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man speaking into a microphone on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the whole clip with confidence 0.64 from both taggers, and the video shows one man speaking into a microphone. The short low-confidence male-speech and narration events are hierarchy duplicates of this speech and are merged into it."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "One brief event at 5.45-6.4 s with confidence 0.08 (PANNs 0.12, BEATs 0.04), and no woman is visible. The audio evidence is too weak to believe a second speaker is present."
+  }
+ ],
+ "notes": "The clip shows a single man speaking into a microphone, and the dominant speech is on screen. The only other event is a weak female-speech detection, which is treated as a likely false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2202,
+  "output_tokens": 753
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvdzQZAtL88f6iiC"
+}

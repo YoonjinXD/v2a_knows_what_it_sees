@@ -1,0 +1,55 @@
+{
+ "clip_id": "SCbqy_gry8c_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SCbqy_gry8c_000240.events.json",
+  "video": "SCbqy_gry8c_000240.video_tags.json",
+  "caption": "SCbqy_gry8c_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger reports speech over the whole clip at moderate confidence (0.55), and the caption describes several men speaking, but its yes/no speech answer is false. The video shows no people and only a static phone screen, so the speaker is not visible, but the conflicting evidence keeps this uncertain."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "Only the caption mentions a car alarm, with no matching audio event and no timing. No car is visible, but the sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The video is a static phone-screen image with overlays and no people. The phone's possible beeping or clicking is not in the audio events or the caption, so it is not listed. The speech evidence conflicts within the caption, so it is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2345,
+  "output_tokens": 972
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwwGF6yQvMgNXW2xi"
+}

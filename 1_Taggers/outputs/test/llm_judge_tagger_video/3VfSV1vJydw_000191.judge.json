@@ -1,0 +1,46 @@
+{
+ "clip_id": "3VfSV1vJydw_000191",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3VfSV1vJydw_000191.events.json",
+  "video": "3VfSV1vJydw_000191.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "mandolin music",
+   "audioset_labels": [
+    "Mandolin",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "mandolin being played by a person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "All four tagger labels cover the same mandolin sound over the full clip, with Mandolin the strongest (confidence 0.73). The video shows a person playing a mandolin for the whole clip, so the source is visible."
+  }
+ ],
+ "notes": "The Music, Musical instrument and Plucked string instrument labels are hierarchy duplicates of the mandolin sound and were merged into one entry. Nothing in the audio suggests a separate off-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2125,
+  "output_tokens": 283
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gsPm4fbRHKeTxQzN"
+}

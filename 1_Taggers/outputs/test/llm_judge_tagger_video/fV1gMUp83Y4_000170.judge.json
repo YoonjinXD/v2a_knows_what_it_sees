@@ -1,0 +1,81 @@
+{
+ "clip_id": "fV1gMUp83Y4_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fV1gMUp83Y4_000170.events.json",
+  "video": "fV1gMUp83Y4_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 2.55s to the end at moderate confidence (0.57, both taggers agree), but the video is a static image with no person speaking or singing on screen, and it has an edited overlay, which points to narration or voice-over."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief 0.45s event at low confidence (0.29) that only BEATs hears (PANNs scores 0.0), and no instrument is visible."
+  },
+  {
+   "name": "stream",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stream water",
+   "reason": "A brief event at very low confidence (0.18) with weak scores from both taggers, and no water source is visible in the courtyard scene."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The only substantial sound is speech with no visible speaker, so it is treated as off-screen voice-over. The music and stream events are weak, brief detections and are kept as false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2092,
+  "output_tokens": 803
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioUk2EJAVmBbteEo"
+}

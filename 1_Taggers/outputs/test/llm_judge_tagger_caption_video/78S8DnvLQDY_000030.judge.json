@@ -1,0 +1,145 @@
+{
+ "clip_id": "78S8DnvLQDY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "78S8DnvLQDY_000030.events.json",
+  "video": "78S8DnvLQDY_000030.video_tags.json",
+  "caption": "78S8DnvLQDY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.75
+    },
+    {
+     "start": 1.6,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "drum set and performer on stage, though the caption describes a turntable that is not visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is strongly tagged by BEATs and the caption confirms a hip hop beat, but the caption attributes it to a turntable while the video shows a singer and a drum set, so the source conflicts."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.3
+    },
+    {
+     "start": 4.85,
+     "end": 5.15
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "possibly the performer at the microphone, but beatboxing is not confirmed on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "The caption describes a beatboxing sound and BEATs tags three events at moderate confidence, but PANNs is near zero and the video only shows a singer, so the source cannot be confirmed."
+  },
+  {
+   "name": "crowd cheering and talking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "crowd in front of the stage, which the video scene mentions",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions a crowd cheering and people talking, with no audio event and no timing, so it may not be present and is never removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event with only BEATs at 0.51 and PANNs at 0.03, and the caption reports no speech, so the detection is too weak to trust."
+  },
+  {
+   "name": "rubbing or sanding",
+   "audioset_labels": [
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Rub and Sanding are both low confidence (0.14 and 0.09), with BEATs near zero, and the caption does not mention them."
+  },
+  {
+   "name": "drum hits",
+   "audioset_labels": [
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "drum set visible on stage",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Drum and Percussion events are weak (confidence 0.07 to 0.08, BEATs near zero) and the caption does not mention drums, although a drum set is visible."
+  }
+ ],
+ "notes": "The caption describes turntable scratching, but the video shows a singer with a drum set and microphone, so the musical source is unclear. No sound is removed because the evidence is either uncertain or weak, and the clip contains no clearly off-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3060,
+  "output_tokens": 2518
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAwsftz6fM4BeZE8"
+}

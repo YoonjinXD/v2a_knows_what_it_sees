@@ -1,0 +1,85 @@
+{
+ "clip_id": "arjTbCWjcYs_000106",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "arjTbCWjcYs_000106.events.json",
+  "video": "arjTbCWjcYs_000106.video_tags.json",
+  "caption": "arjTbCWjcYs_000106.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing",
+    "Vocal music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 2.8,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Beatboxing at 0.0-2.15 s (conf 0.51, BEATs 0.72) and 2.8-4.15 s (conf 0.41) is supported by the caption's opening man beatboxing, but the video shows only one person speaking into a microphone, so the vocal source may be that person or an unseen performer. Evidence is mixed, so it is not removed."
+  },
+  {
+   "name": "crowd cheering / applause",
+   "audioset_labels": [
+    "Applause"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "audience in conference room",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption describes a crowd cheering and the tagger reports applause at 5.45-6.7 s, but only at low confidence (0.16, BEATs 0.2). An audience is visible, so the source could be on screen, but the evidence is thin."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person speaking into microphone in front of audience",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 4.8-10.01 s (conf 0.52) is confirmed by the caption's man speaking and the video showing a person speaking on screen. Caption reports no voice-over."
+  }
+ ],
+ "notes": "The 'Vocal music' events at 0.0-0.95 s (conf 0.22) and 3.2-3.85 s (conf 0.15) and the 'Music' and 'Scratching' events at 1.6-2.25 s (conf 0.17 and 0.12) are weak and inconsistent, so they are merged into the beatboxing sound or left as likely false detections. No music is reported by the caption, and no instruments are visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2776,
+  "output_tokens": 748
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxF7mzB965yaUUUKQ"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "lAznHBBQkp4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lAznHBBQkp4_000030.events.json",
+  "video": "lAznHBBQkp4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the whole clip (PANNs 0.56, BEATs 0.66), but the only visible person is writing in a notebook and is not speaking or singing on screen, so the voice is likely narration or voice-over. The 0.61 mean confidence is moderate, so this is not a clear call."
+  }
+ ],
+ "notes": "Single sound. The writing hand is the only visible source and its likely sound is pen on paper, which the taggers did not report, so it is not listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1930,
+  "output_tokens": 511
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hExw7HSqEbtAYt7s"
+}

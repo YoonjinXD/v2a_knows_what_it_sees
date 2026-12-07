@@ -1,0 +1,112 @@
+{
+ "clip_id": "vhJeDYQVtdQ_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vhJeDYQVtdQ_000040.events.json",
+  "video": "vhJeDYQVtdQ_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Moderate-confidence rain (PANNs 0.55, BEATs 0.16) over 3.2-6.1 s, with related surface and raindrop tags. The video shows a forest fire with flames and smoke and no rain, so the rain source is not on screen."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "thunder",
+   "reason": "Thunder and thunderstorm tags overlap over 3.5-6.1 s at moderate confidence (about 0.32). No storm or lightning is visible; the scene shows fire and smoke, so the thunder is off-screen."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Brief event at 6.4-7.35 s with very low confidence (0.08 and 0.07), and each tagger scores it weakly. No water is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "brief rain fragments",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Three short rain events at confidence 0.09-0.13, with both taggers weak on each. These are too faint and inconsistent to count as real sound, so they are not removed."
+  }
+ ],
+ "notes": "The video is a forest fire with overlay edits and no people or instruments. The fire's crackling or roaring is not in the audio tags, so it is not listed. The main rain and thunder sounds are judged off-screen because no storm is depicted.",
+ "remove": [
+  "rain",
+  "thunder"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1485
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1bevVBSn8TUhV8x"
+}

@@ -1,0 +1,73 @@
+{
+ "clip_id": "5DW8WjxxCag_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5DW8WjxxCag_000030.events.json",
+  "video": "5DW8WjxxCag_000030.video_tags.json",
+  "caption": "5DW8WjxxCag_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief 0.65 s event with very low confidence (0.11, PANNs 0.12, BEATs 0.11) and the caption does not mention a vehicle sound, so the detection is too weak to trust. The green truck on screen would be an on-screen source if the sound were real."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.08
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.44) and the caption describes a man speaking, but its speech yes/no answer is false and no people are visible on screen. If the speech is real it is probably off-screen, but the conflicting evidence means it is not removed."
+  },
+  {
+   "name": "chainsaw cutting wood",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "The caption describes a chainsaw cutting wood at the start and again later, but no audio event supports it and no chainsaw is visible (only a truck, a construction site and buildings). The evidence is too thin to decide, so it is not removed."
+  }
+ ],
+ "notes": "The visible truck and construction site suggest possible machinery sounds, but none is confirmed by the taggers. The speech is the main candidate for off-screen audio, though the caption's yes/no answers conflict with its own description.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1296
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxie7ZDiPKfUuKNiN"
+}

@@ -1,0 +1,111 @@
+{
+ "clip_id": "CSEqIdBIXAY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSEqIdBIXAY_000030.events.json",
+  "video": "CSEqIdBIXAY_000030.video_tags.json",
+  "caption": "CSEqIdBIXAY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.65
+    }
+   ],
+   "visible_source": "sewing machine in operation, close-up of needle and presser foot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The tagger event is moderately confident (mean 0.42, both models above 0.37), and the caption describes a sewing machine at the start and end. The video shows a sewing machine in operation for the whole clip."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "pop music",
+   "reason": "Music is heard from 1.55 to 3.5 s with moderate confidence (0.5), and the caption describes a pop song with a guitar riff. No instrument or performer is visible in the video, so the music's source is not on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief 0.2 s event with low confidence (0.28), heard only by BEATs (PANNs 0.0). The caption reports no speech and no people speak on screen."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a ticking sound, but no audio event supports it and it has no timing. It is not removed because it may not be present."
+  },
+  {
+   "name": "microwave oven",
+   "audioset_labels": [
+    "Microwave oven"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 7.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "microwave oven beeping",
+   "reason": "A brief 0.65 s event where the models strongly disagree (BEATs 0.61, PANNs 0.07). No microwave is visible, and the caption does not mention it."
+  }
+ ],
+ "notes": "The clip is a close-up of a sewing machine. The only confidently supported off-screen sound is the music, which has no visible instrument or performer. The ticking is caption-only and has no timing, so it is left as uncertain.",
+ "remove": [
+  "pop music"
+ ],
+ "usage": {
+  "input_tokens": 2585,
+  "output_tokens": 1597
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPrBavNLj1NksKCN"
+}

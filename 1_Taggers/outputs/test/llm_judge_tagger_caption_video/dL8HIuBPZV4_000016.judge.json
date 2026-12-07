@@ -1,0 +1,145 @@
+{
+ "clip_id": "dL8HIuBPZV4_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dL8HIuBPZV4_000016.events.json",
+  "video": "dL8HIuBPZV4_000016.video_tags.json",
+  "caption": "dL8HIuBPZV4_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Sheep",
+    "Goat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two sheep in the pen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Bleat and Sheep events at 4.15-5.75s are well supported by both taggers (confidence about 0.31-0.43), the caption describes low-pitched bleating, and the video shows two sheep. The later Bleat and Sheep events at 7.35-8.3s are very weak and are included only as a possible continuation."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 4.65,
+     "end": 6.4
+    },
+    {
+     "start": 6.8,
+     "end": 7.6
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events are heard, with BEATs at about 0.5-0.6 but PANNs mostly below 0.2. The caption says the clip ends with a man speaking, yet its yes/no speech answer is false, and no people are on screen, so the evidence conflicts."
+  },
+  {
+   "name": "rooster or fowl sound",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Several bird and fowl labels fire only briefly between 0.65 and 1.8s with low confidence (about 0.09-0.17). BEATs scores are near zero for most of them, the caption does not mention them, and no chickens are visible."
+  },
+  {
+   "name": "generic animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "farm animal sound",
+   "reason": "Generic Animal and Livestock labels with low confidence (about 0.12-0.27) appear at scattered times. They could be the visible sheep, but the evidence is too thin to attribute them, and the caption does not mention them."
+  },
+  {
+   "name": "loud high-pitched scream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption describes a loud, high-pitched scream at the start of the clip, but no audio event supports it and it has no timing. No visible source is shown for it."
+  }
+ ],
+ "notes": "Taggers and caption conflict on speech: the caption says a man speaks at the end, but its speech answer is false and no people are visible. The sheep bleating is the best-supported sound and is on screen. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3660,
+  "output_tokens": 2641
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJHw3zgQjPKCg5P"
+}

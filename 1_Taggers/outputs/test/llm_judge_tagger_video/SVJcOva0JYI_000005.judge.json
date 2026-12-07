@@ -1,0 +1,51 @@
+{
+ "clip_id": "SVJcOva0JYI_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SVJcOva0JYI_000005.events.json",
+  "video": "SVJcOva0JYI_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Livestock, farm animals, working animals",
+    "Sheep"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "two white goats standing in a field of flowers",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "goat bleating",
+   "reason": "Both taggers hear animal bleating in two segments (0-5.45s and 7.7-9.6s) and the video shows two goats in view, so the source is depicted. Confidences are low, but the sound is consistent across both segments and both models, so it is kept."
+  }
+ ],
+ "notes": "Events are merged into one animal-vocalisation sound. The livestock event at 8.0-9.3s is a hierarchy duplicate. The clip is a static image, but the sound's source is depicted, so it is not off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQAVfLuUi9wUXbyN"
+}

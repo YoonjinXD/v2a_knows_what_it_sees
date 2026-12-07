@@ -1,0 +1,78 @@
+{
+ "clip_id": "hO7Y77gKIMo_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hO7Y77gKIMo_000150.events.json",
+  "video": "hO7Y77gKIMo_000150.video_tags.json",
+  "caption": "hO7Y77gKIMo_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Gush",
+    "Water tap, faucet",
+    "Sink (filling or washing)",
+    "Bathtub (filling or washing)",
+    "Trickle, dribble",
+    "Splash, splatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water flowing and splashing in a shallow pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Several taggers hear water sounds across the clip, though individually weak. The caption describes water running from a faucet, and the video shows water flowing and splashing in the pool, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events at moderate confidence (0.43 and 0.54) are supported by the caption, which reports a woman then a man speaking and no voice-over. The video shows one person, a child walking in a pool, who is not speaking on screen, so the speech source is not visible."
+  }
+ ],
+ "notes": "The water tagger events (faucet, sink, bathtub, gush, trickle, splash) were merged into one running-water sound supported by the caption and the visible water. The speech events were merged into one sound. The caption's woman-then-man description is treated as one speech sound. The speech was judged off-screen because the only visible person is a child who is not speaking. No music was reported by the audio or caption.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2989,
+  "output_tokens": 1330
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHtnuFVD7DtRFiK5"
+}

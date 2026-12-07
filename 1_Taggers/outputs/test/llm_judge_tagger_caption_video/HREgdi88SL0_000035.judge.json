@@ -1,0 +1,83 @@
+{
+ "clip_id": "HREgdi88SL0_000035",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HREgdi88SL0_000035.events.json",
+  "video": "HREgdi88SL0_000035.video_tags.json",
+  "caption": "HREgdi88SL0_000035.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.2-7.05s and 8.0-10.0s) are supported by the caption's man speaking. The video shows one person chopping tomatoes who is not speaking on screen, and the caption reports no voice-over, so the speech has no visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.05
+    },
+    {
+     "start": 7.9,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events, each at low confidence (0.26 and 0.31) and heard by only one tagger (BEATs; PANNs scored 0.0 and 0.07). The caption reports no music, so the detection is too weak to believe."
+  },
+  {
+   "name": "clanking metal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person chopping tomatoes with a knife on a metal tray",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knife chopping on metal tray",
+   "reason": "The caption describes clanking sounds, but no audio event supports them and they have no timing. The video shows a visible chopping action that could produce such a sound, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video has an edited overlay, which was not used in the verdicts. The caption's clanking has no matching tagger event, so it is kept as uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2530,
+  "output_tokens": 1379
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxL5SNiUCLT1S5yFB"
+}

@@ -1,0 +1,77 @@
+{
+ "clip_id": "9QIxNSbVBuc_000058",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9QIxNSbVBuc_000058.events.json",
+  "video": "9QIxNSbVBuc_000058.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and whimpering",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Yip",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Growling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small dog wearing a cone sits on a rug in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A dog is visible in the frame and the dog-related tags are consistent across the clip, with the strongest 'Dog' and 'Domestic animals' events spanning the full duration. The dog is on screen, so the sound is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 7.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person next to the dog who is interacting with it; the video notes the person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports one person on screen who is speaking, and the speech events have moderate-to-good BEATs confidence (0.48 to 0.70). The speech is likely from the visible person, so it is kept."
+  }
+ ],
+ "notes": "The dog-related tags are merged into one sound. Short low-confidence dog tags (e.g. 'Dog' at 8.65-8.95 with panns_conf 0.10) are folded into the main dog sound and do not stand as separate detections. The speech events are only moderately confident and PANNs is weaker on them, but a person is visibly speaking, so the verdict is on_screen rather than uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3522,
+  "output_tokens": 606
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hg1f1Mr3K3zuZLD4"
+}

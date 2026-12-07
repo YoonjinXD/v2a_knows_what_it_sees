@@ -1,0 +1,69 @@
+{
+ "clip_id": "yGeIkgt-Hr0_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGeIkgt-Hr0_000019.events.json",
+  "video": "yGeIkgt-Hr0_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing trumpet in the music store",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "A trumpet player is visible for the whole clip, and Trumpet and Brass instrument are detected across it. The Music label overlaps the same brass sound, and no separate score or voice-over is evident, so it is merged here."
+  },
+  {
+   "name": "brief horn or trombone blip",
+   "audioset_labels": [
+    "French horn",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "These are very short events with low confidence (about 0.09 to 0.11), and the taggers disagree on the instrument. The main trumpet sound already covers this span, so these are likely noise or overlap."
+  }
+ ],
+ "notes": "A single trumpet player is on screen for the whole clip, so the brass audio is treated as on-screen. The only off-screen candidate would be a background music track, and no evidence supports one beyond the Music label, which overlaps the trumpet.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2448,
+  "output_tokens": 1073
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goBAie6gPxREjNwg"
+}

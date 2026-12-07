@@ -1,0 +1,61 @@
+{
+ "clip_id": "EhhmtF1viOo_000076",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EhhmtF1viOo_000076.events.json",
+  "video": "EhhmtF1viOo_000076.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers detect speech at moderate confidence (0.41 mean, 0.58 BEATs, 0.25 PANNs) over 0 to 2.55 s. Two people are visible skiing but the video reports no one speaking on screen, and other skiers could be talking at a distance, so the source cannot be confirmed either way."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event at very low confidence (0.11 mean, 0.14 PANNs, 0.08 BEATs) with no vehicle visible in the scene description, so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Two tagger events, no merging needed. Speech is the only sound of substance and is left in place as uncertain because the people on screen could plausibly be the source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 781
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hoCSYJz9yDmJQuVM"
+}

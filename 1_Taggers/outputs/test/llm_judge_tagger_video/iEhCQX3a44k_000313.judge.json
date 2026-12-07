@@ -1,0 +1,96 @@
+{
+ "clip_id": "iEhCQX3a44k_000313",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iEhCQX3a44k_000313.events.json",
+  "video": "iEhCQX3a44k_000313.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.53 and 0.47, BEATs stronger), but no musical instrument or performer is visible; the only visual source is a slot machine, and the video has edited overlays, so the score is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 6.25
+    },
+    {
+     "start": 7.8,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.59 confidence over two segments, but the video shows zero people and no one speaking, so the voice is narration or voice-over not shown on screen."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Guitar labels are brief and very weak (confidence 0.07, BEATs 0.0 on both events), and no instrument is visible on screen."
+  }
+ ],
+ "notes": "The short low-confidence 'Inside, small room' event (5.75-6.1, confidence 0.12) is too weak to list as a separate sound and is ignored. The slot machine's possible clicking or whirring sounds have no matching audio events, so they are not listed. Music and speech are both removed as off-screen, while the guitar detection is kept as a false detection.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2638,
+  "output_tokens": 1494
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZjfz3Ce6SQL4sd"
+}

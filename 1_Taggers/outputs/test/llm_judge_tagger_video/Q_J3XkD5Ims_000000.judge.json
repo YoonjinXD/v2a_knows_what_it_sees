@@ -1,0 +1,89 @@
+{
+ "clip_id": "Q_J3XkD5Ims_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q_J3XkD5Ims_000000.events.json",
+  "video": "Q_J3XkD5Ims_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water lapping against the shore of the beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf labels recur across both segments, and the video shows the sea lapping the shore. The taggers' confidences are low (about 0.1 to 0.18), but the visible source matches the sound."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Both taggers weakly report wind in two short segments (confidence about 0.1). A breezy beach is plausible, but no wind source or effect is shown, so the evidence is too thin to decide."
+  },
+  {
+   "name": "boat engine or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A single brief event at confidence 0.07, with both taggers weak and no boat visible in the frames. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The ocean sound is on screen because the sea is depicted. No sounds were removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2528,
+  "output_tokens": 1083
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMSFvBXdoK7gKGnD"
+}

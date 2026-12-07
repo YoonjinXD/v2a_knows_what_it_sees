@@ -1,0 +1,90 @@
+{
+ "clip_id": "EeLaQWSb1t0_000113",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EeLaQWSb1t0_000113.events.json",
+  "video": "EeLaQWSb1t0_000113.video_tags.json",
+  "caption": "EeLaQWSb1t0_000113.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver buzz",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "hand holding a hair clipper",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric shaver buzzing",
+   "reason": "The caption describes an electric shaver at the start, and the video shows a hair clipper being held and moved. The first two events are heard by both taggers with moderate confidence (0.31). The final event at 8.3-10.02 s is weak (confidence 0.13, BEATs 0.07) and may be a false detection, but it does not change the verdict for the sound."
+  },
+  {
+   "name": "electrical mains hum",
+   "audioset_labels": [
+    "Hum",
+    "Mains hum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electrical hum",
+   "reason": "Both taggers report a low-confidence hum (about 0.29 to 0.39) in three segments. The caption does not mention it. It could be the clipper's motor or ambient electrical noise, and the visible source is unclear, so the verdict is uncertain."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the audio caption mentions a door opening, closing and opening again. No tagger event supports it, and the video shows only a hand and a clipper, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The video is an edited clip with overlays, but that does not affect the judgements. Nothing is removed. The hum is the main ambiguity, since the clipper could be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2883,
+  "output_tokens": 1488
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDBKCGGj1aw436pn"
+}

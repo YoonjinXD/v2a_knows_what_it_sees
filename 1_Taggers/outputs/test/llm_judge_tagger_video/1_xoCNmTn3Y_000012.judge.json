@@ -1,0 +1,112 @@
+{
+ "clip_id": "1_xoCNmTn3Y_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1_xoCNmTn3Y_000012.events.json",
+  "video": "1_xoCNmTn3Y_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking or howling",
+   "audioset_labels": [
+    "Animal",
+    "Canidae, dogs, wolves",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "coyote standing in a grassy field, which the video notes could bark or howl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers hear canine vocalizations in two bursts, and a coyote, a canid, is the only animal in view. Its possible sounds match the tagged howls and barks."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Police car (siren)",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren labels appear from both taggers, but confidences are low (about 0.15 to 0.17). No vehicle is visible, and only a coyote in a field is shown, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs gives speech 0.38 but PANNs only 0.16. The video shows no people, so a voice-over is possible, but the tagger evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Cat",
+    "Caterwaul",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Only PANNs hears cat sounds (0.37, with BEATs at 0.01 to 0.05), and the confidences are low. The video shows a coyote, not a cat, so the detection is inconsistent."
+  }
+ ],
+ "notes": "Dog and coyote vocalizations are the only clearly supported sound. The siren and speech are conflicting or weak, and the cat is a single-model detection, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3320,
+  "output_tokens": 2022
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTcYqVSkNhjN9HN4"
+}

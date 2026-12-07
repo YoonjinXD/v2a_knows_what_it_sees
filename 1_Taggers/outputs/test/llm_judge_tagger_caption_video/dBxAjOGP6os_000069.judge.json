@@ -1,0 +1,58 @@
+{
+ "clip_id": "dBxAjOGP6os_000069",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dBxAjOGP6os_000069.events.json",
+  "video": "dBxAjOGP6os_000069.video_tags.json",
+  "caption": "dBxAjOGP6os_000069.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Pigeon, dove",
+    "Coo",
+    "Bird flight, flapping wings"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a bird standing on a wooden cage in the room (held by a person)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes three bird chirps, and the taggers agree across all three time spans, with the strongest events at 6.7-10.02 s. A bird is visible on screen, so the vocalizations have a visible source. Tagger confidences are low, but the caption supports them."
+  }
+ ],
+ "notes": "Single merged sound from the bird events. Speech and music are absent per the caption and both yes/no answers. The video mentions possible feather rustling and squawking, but the audio taggers do not report them, so they are not listed. Confidences are low overall, but the caption corroborates the bird sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3045,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzBwXM8CaRrm4Kdeb"
+}

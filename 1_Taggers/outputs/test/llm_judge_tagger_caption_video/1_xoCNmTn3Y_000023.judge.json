@@ -1,0 +1,135 @@
+{
+ "clip_id": "1_xoCNmTn3Y_000023",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1_xoCNmTn3Y_000023.events.json",
+  "video": "1_xoCNmTn3Y_000023.video_tags.json",
+  "caption": "1_xoCNmTn3Y_000023.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "The caption reports a siren at the start and both taggers hear it, though weakly (confidence 0.2). No vehicle or siren source is visible; the video shows only a coyote in a field."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Animal",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Domestic animals, pets",
+    "Whimper (dog)",
+    "Yip",
+    "Bark"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "coyote (canid, in view but only shown howling)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption says a dog barks, and several canine labels overlap around 2.5-6.1 s, but the taggers are weak (confidence 0.1-0.35). The only visible animal is a coyote, which the video shows howling rather than barking, so the source is ambiguous."
+  },
+  {
+   "name": "coyote howl",
+   "audioset_labels": [
+    "Howl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "coyote howling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "howl",
+   "reason": "The caption says a howl follows the barking, and the video shows a coyote howling. The 0-0.25 s event is inconsistent across taggers (PANNs 0.03, BEATs 0.66), but the later howl at 2.9-4.15 s is consistent with the visible source."
+  },
+  {
+   "name": "cat",
+   "audioset_labels": [
+    "Cat",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Two brief, low-confidence events (0.06-0.10) heard only weakly by the taggers. The caption does not mention a cat and no cat is visible."
+  },
+  {
+   "name": "animal vocalization (late)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event with low confidence (0.12-0.15) from both taggers. The caption does not mention it, and it is unclear whether it is distinct from the canine sound."
+  }
+ ],
+ "notes": "The clip is dominated by weak tagger evidence (most confidences are below 0.4). The only confident visual source is the coyote, which is shown howling. The siren is removed as off-screen because the caption and both taggers report it with no visible source. The canine barking is left uncertain and is not removed.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 3266,
+  "output_tokens": 2516
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznfGbWvTjtjsL7Vo"
+}

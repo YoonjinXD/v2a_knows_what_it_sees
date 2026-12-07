@@ -1,0 +1,131 @@
+{
+ "clip_id": "vuYE5G1C9MQ_000025",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vuYE5G1C9MQ_000025.events.json",
+  "video": "vuYE5G1C9MQ_000025.video_tags.json",
+  "caption": "vuYE5G1C9MQ_000025.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "jazz music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Jazz"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a man playing a bassoon, which is the only instrument shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jazz music",
+   "reason": "Music is reported by both taggers (0.46) and the caption describes a live jazz recording, so it is well established. The only visible instrument is a bassoon, while the caption and taggers point to saxophone and brass, so the source match conflicts and the sound is not removed."
+  },
+  {
+   "name": "saxophone",
+   "audioset_labels": [
+    "Saxophone",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 2.55,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.75
+    },
+    {
+     "start": 7.35,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "The caption describes a saxophone soloist and the taggers hear saxophone in four overlapping bursts, but their confidences are low (0.18 to 0.29). The video shows a bassoon, not a saxophone, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass Instrument is heard at moderate confidence (0.2 to 0.28) and the trumpet and trombone tags are weak and brief. The caption does not mention brass and no brass player is visible, but the sound may be part of the jazz ensemble, so it is kept."
+  },
+  {
+   "name": "guitar or plucked string",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A brief first-second event with low confidence (0.17 to 0.18) and weak agreement between taggers (PANNs 0.29 to 0.30, BEATs 0.06). The caption does not mention guitar, so it is probably spurious."
+  },
+  {
+   "name": "impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a loud, sharp, sudden impact at the start, but no audio event supports it and it has no timing, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "Clarinet (3.85 to 4.5 s, conf 0.06), trumpet (8.95 to 10.02 s, conf 0.09) and jazz (9.3 to 10.02 s, conf 0.08) are too weak to list as separate sounds and are treated as part of the jazz and brass group. The video is a static image of a bassoon player, while the audio is saxophone-led jazz, so the visible source conflicts with the audio and no sound is removed. Speech is absent and the caption says the music is not a background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3442,
+  "output_tokens": 2890
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzFAZk4vs9Y6oo1db"
+}

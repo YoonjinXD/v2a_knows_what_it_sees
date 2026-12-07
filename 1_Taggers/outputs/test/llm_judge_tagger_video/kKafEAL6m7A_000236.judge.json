@@ -1,0 +1,70 @@
+{
+ "clip_id": "kKafEAL6m7A_000236",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kKafEAL6m7A_000236.events.json",
+  "video": "kKafEAL6m7A_000236.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "knife sharpening scrape",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 5.55
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person sharpening a knife with a sharpener on the desk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "knife sharpening scrape",
+   "reason": "Filing and Rub events cover the clip in overlapping bursts, matching the visible knife-sharpening action; both taggers agree on the first and last segments."
+  },
+  {
+   "name": "tools clatter",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clatter",
+   "reason": "One brief event with very low confidence (0.07) and near-zero BEATs score (0.02); the evidence is too weak to believe it is present."
+  }
+ ],
+ "notes": "The video has an edited overlay, but the audio sounds are consistent with the visible sharpening action. No speech or music was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2333,
+  "output_tokens": 700
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i55Mao1N1xhwNv1z"
+}

@@ -1,0 +1,94 @@
+{
+ "clip_id": "gXpT8TZjAnI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gXpT8TZjAnI_000030.events.json",
+  "video": "gXpT8TZjAnI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "A visible baby could produce laughter, but the video describes the baby as crying, which conflicts with the laughter tags. Confidence is moderate (0.22 to 0.44), so the evidence is too mixed to decide and the sound is kept."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.55,
+     "end": 9.05
+    },
+    {
+     "start": 9.7,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "baby in high chair, crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The video shows a baby crying in the high chair, which matches the cry tags. BEATs hears it strongly while PANNs barely does, but the visible source supports the detection."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.0,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event with 0.00 PANNs confidence and only 0.28 combined confidence, heard only by BEATs. No person is speaking on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The laughter tags and the crying tags conflict with each other. The video describes only crying, so the laughter events are left as uncertain rather than removed. Nothing was marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2717,
+  "output_tokens": 1298
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1behtwKuTaAE7Fi"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "Dr3vf42udLY_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Dr3vf42udLY_000080.events.json",
+  "video": "Dr3vf42udLY_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 6.55,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two short music events with no instrument or performer visible, but BEATs scores them moderately (0.58, 0.57) while PANNs scores them weakly (0.25, 0.05), so the evidence conflicts. Kept as uncertain rather than removed."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "red water tank truck driving past",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Vehicle events overlap in time with the visible water tank truck driving past, and the video lists engine revving as a possible sound. Car and truck labels are hierarchy duplicates and are merged here."
+  },
+  {
+   "name": "air brake",
+   "audioset_labels": [
+    "Air brake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "air brake hiss",
+   "reason": "One brief event at 0.34 confidence where PANNs scores it at 0.02 and BEATs at 0.66, so the taggers strongly disagree. Too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The video metadata says is_static_image is true, yet the description reports a truck driving past, which conflicts with a static image. The truck is depicted, so the vehicle sound is judged on_screen. The clip also has an edited overlay, which may account for the background music.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2317,
+  "output_tokens": 1592
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9G9Upn9WWVWdxPc"
+}

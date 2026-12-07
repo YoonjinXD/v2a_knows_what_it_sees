@@ -1,0 +1,67 @@
+{
+ "clip_id": "8d6SwUPTyOQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8d6SwUPTyOQ_000030.events.json",
+  "video": "8d6SwUPTyOQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train running on rails",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Subway, metro, underground",
+    "Clickety-clack",
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "subway train moving through a station",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train on rails",
+   "reason": "Several taggers agree on train or rail sounds from 0 to about 7.7 s, and the video shows a subway train moving through a station for the whole clip, so the source is visible. The squealing and clickety-clack labels are the same train sound and are merged into it."
+  },
+  {
+   "name": "train horn",
+   "audioset_labels": [
+    "Train horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "A single brief event at 8.0 to 8.95 s with low confidence (0.13) and only a weak PANNs score (0.2), with BEATs at 0.06, so the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The train sound is merged from overlapping hierarchy labels and split events. The short low-confidence subway and squealing events are folded into the train sound or dropped. Nothing is removed, since the only visible sound source is the train.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2852,
+  "output_tokens": 889
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5ZgXaTKQ8bXyMM5"
+}

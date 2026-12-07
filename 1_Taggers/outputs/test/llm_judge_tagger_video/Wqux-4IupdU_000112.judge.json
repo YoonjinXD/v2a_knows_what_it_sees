@@ -1,0 +1,51 @@
+{
+ "clip_id": "Wqux-4IupdU_000112",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Wqux-4IupdU_000112.events.json",
+  "video": "Wqux-4IupdU_000112.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Music",
+    "Percussion",
+    "Wood block",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "The video shows a man playing conga drums throughout the clip, and the tagged percussion and drum sounds match that visible source. The 'Music' label is low confidence (0.43 at best) and fits the drumming rather than a separate score, so there is no evidence of added music."
+  }
+ ],
+ "notes": "The overlay flag is set, but the only audio is consistent with the visible drumming. The brief 9.3-10.02 s events are weak, but they fall in the same drumming sound and are not removed. No speech is tagged or visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 975
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQAWw6Y1DNVXtbgX"
+}

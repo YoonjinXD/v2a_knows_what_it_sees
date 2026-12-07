@@ -1,0 +1,71 @@
+{
+ "clip_id": "WuQ9Oe0rlBM_000074",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WuQ9Oe0rlBM_000074.events.json",
+  "video": "WuQ9Oe0rlBM_000074.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion or volcanic eruption",
+   "audioset_labels": [
+    "Explosion",
+    "Eruption"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "erupting volcano over the coastal town",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "volcanic eruption",
+   "reason": "Both taggers hear explosive or eruption sounds, and the video shows a large volcanic eruption, so the source is visible. Confidences are low, but the visible source matches the sound and nothing argues for removal."
+  },
+  {
+   "name": "glass shatter or breaking",
+   "audioset_labels": [
+    "Shatter",
+    "Breaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 3.1,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glass breaking",
+   "reason": "Brief events with low confidence (about 0.19 to 0.30). The two taggers disagree strongly on Breaking (PANNs 0.01, BEATs 0.59), and no breakable object is described on screen. The evidence is too weak to trust."
+  }
+ ],
+ "notes": "The clip is dominated by an eruption sound that matches the visible volcano. The short shatter or breaking detections are weak and inconsistent between the two taggers, so they are treated as false detections and not removed. Overall confidence is low because all tagger scores are low.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2337,
+  "output_tokens": 1140
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9ndN7wdS7y6m5cs"
+}

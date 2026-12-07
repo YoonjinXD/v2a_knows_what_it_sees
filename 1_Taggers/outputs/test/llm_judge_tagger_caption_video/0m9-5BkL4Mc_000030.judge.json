@@ -1,0 +1,133 @@
+{
+ "clip_id": "0m9-5BkL4Mc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0m9-5BkL4Mc_000030.events.json",
+  "video": "0m9-5BkL4Mc_000030.video_tags.json",
+  "caption": "0m9-5BkL4Mc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "band playing instruments on stage, child playing accordion",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip with 0.78 confidence from both taggers, and the caption reports music without a background score. The video shows a band playing instruments on stage and a child playing accordion, so the music has a visible source."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "child on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Two short singing events are detected at low to moderate confidence (0.12 and 0.15), and the caption describes a child singing. The video reports a singer on screen, so the singing has a visible source."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "A single harmonica event at low confidence (0.23) is heard by both taggers, and the caption names a harmonica within the music description. No harmonica is visible, and the evidence is too thin to decide."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "band members on stage (no guitar confirmed visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "A brief guitar event at low confidence (0.23 to 0.25) is heard by both taggers, and the caption mentions an electric guitar. The video shows a band but does not confirm a guitar, so the evidence conflicts."
+  },
+  {
+   "name": "country or bluegrass music",
+   "audioset_labels": [
+    "Bluegrass",
+    "Country"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "country music",
+   "reason": "Two very brief genre events at confidence 0.06 and 0.10 are weak and inconsistent, with one tagger scoring near zero. The genre is better explained by the overall music track."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions the sound of breathing, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The main music and child singing are on screen. The harmonica, guitar and breathing are weak or caption-only and are kept to avoid removing on-screen sound. No off-screen sounds are identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2893,
+  "output_tokens": 1992
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNoXG26nZ7jBJckx"
+}

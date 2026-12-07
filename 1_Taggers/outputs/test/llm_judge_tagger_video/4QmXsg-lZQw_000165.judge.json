@@ -1,0 +1,81 @@
+{
+ "clip_id": "4QmXsg-lZQw_000165",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4QmXsg-lZQw_000165.events.json",
+  "video": "4QmXsg-lZQw_000165.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (about 0.55 to 0.58) across 0 to 0.65 s and 2.9 to 9.6 s. The video is a static image of a car dashboard with zero people on screen and no one speaking, so the voice is narration or an unseen source."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle, Car and urban-outdoor labels are all weak (confidence 0.07 to 0.23, with most events at 0.1 to 0.17) and are not consistently heard by both taggers. A dashboard is shown, but the audio evidence is too thin to believe a vehicle sound is really present."
+  }
+ ],
+ "notes": "Speech is the only sound with solid tagger support and no visible speaker, so it is removed. The weak vehicle/car/outdoor events are grouped as one likely false detection and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2357,
+  "output_tokens": 1262
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAFijC7YSoTnw3zg"
+}

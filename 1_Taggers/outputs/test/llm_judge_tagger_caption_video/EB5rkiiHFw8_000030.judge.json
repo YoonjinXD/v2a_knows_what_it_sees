@@ -1,0 +1,61 @@
+{
+ "clip_id": "EB5rkiiHFw8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EB5rkiiHFw8_000030.events.json",
+  "video": "EB5rkiiHFw8_000030.video_tags.json",
+  "caption": "EB5rkiiHFw8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "hair dryer",
+   "reason": "Both taggers and the caption report a hair dryer, and the first event is moderately confident (0.38). The video shows a person working on a bicycle frame in a garage with no hair dryer visible, so nothing on screen produces it. The second event (7.35-10 s) is weaker (beats 0.11) but the caption also reports a hair dryer at the end."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "Only the caption mentions a vacuum cleaner, between the two hair dryer segments, and no audio event covers that time. It may not be present, so it is left in place."
+  }
+ ],
+ "notes": "The two hair dryer events are merged into one sound. The gap from 7.05 to 7.35 s has no tagger event, and the caption's vacuum cleaner has no timing, so it is not removed. The second hair dryer span is the weakest evidence and is the most likely to be a false detection.",
+ "remove": [
+  "hair dryer"
+ ],
+ "usage": {
+  "input_tokens": 2440,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCC7NZN69QUzfWBk"
+}

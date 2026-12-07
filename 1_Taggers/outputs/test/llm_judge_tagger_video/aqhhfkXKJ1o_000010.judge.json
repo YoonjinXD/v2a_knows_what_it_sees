@@ -1,0 +1,70 @@
+{
+ "clip_id": "aqhhfkXKJ1o_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aqhhfkXKJ1o_000010.events.json",
+  "video": "aqhhfkXKJ1o_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "guitar playing",
+   "audioset_labels": [
+    "Music",
+    "Acoustic guitar",
+    "Guitar",
+    "Plucked string instrument",
+    "Musical instrument",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing an orange electric guitar, seated on a stool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "The guitar and music labels span the whole clip, with Music at 0.69 confidence from both taggers. The video shows a person playing guitar throughout, so the source is visible and should be kept."
+  },
+  {
+   "name": "zither",
+   "audioset_labels": [
+    "Zither"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 9.35,
+     "end": 9.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "zither",
+   "reason": "Two brief events at 0.34 and 0.32 confidence, with PANNs scoring 0.02 and 0.01 while BEATs scores 0.67 and 0.63. The taggers disagree strongly and no zither is visible, so the detection is not credible."
+  }
+ ],
+ "notes": "The guitar labels are hierarchy and split-event duplicates and are merged into one sound. The strum events are low-confidence and fall within the guitar span, so they are folded into it. No speech or singing is on screen or in the tagger output.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2528,
+  "output_tokens": 1100
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSQ3S7SyUAnDuvN9"
+}

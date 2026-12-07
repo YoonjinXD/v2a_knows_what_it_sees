@@ -1,0 +1,124 @@
+{
+ "clip_id": "arjTbCWjcYs_000106",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "arjTbCWjcYs_000106.events.json",
+  "video": "arjTbCWjcYs_000106.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 2.8,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Two Beatboxing events with moderate confidence (0.51 and 0.41), both heard by both taggers. The only visible person is speaking into a microphone, so a vocal source is on screen, but beatboxing is not clearly the performer's activity."
+  },
+  {
+   "name": "vocal music",
+   "audioset_labels": [
+    "Vocal music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vocal music",
+   "reason": "Weak, brief events (confidence 0.22 and 0.15) with low scores from both taggers. They overlap the beatboxing span and are probably the same vocal sound or noise."
+  },
+  {
+   "name": "music and scratching",
+   "audioset_labels": [
+    "Music",
+    "Scratching (performance technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event (0.6 s) with low confidence (0.17 and 0.12), and each label is backed by only one tagger at a weak score. No instrument or turntable is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person speaking into a microphone in front of an audience",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech covers the rest of the clip (confidence 0.52, both taggers agree). The video shows one person speaking on screen into a microphone for the whole clip."
+  },
+  {
+   "name": "applause",
+   "audioset_labels": [
+    "Applause"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "audience in the conference room",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "applause",
+   "reason": "A brief Applause event with low confidence (0.16; 0.12 and 0.2). An audience is visible, so applause is plausible, but the audio evidence is thin."
+  }
+ ],
+ "notes": "Beatboxing and speech are the main sounds. Speech is clearly on screen. The beatboxing source is ambiguous because the only visible performer is speaking, so it is kept as uncertain and not removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2380,
+  "output_tokens": 1865
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6Zd1ABdi4M3vgST"
+}

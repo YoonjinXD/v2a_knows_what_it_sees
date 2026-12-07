@@ -1,0 +1,90 @@
+{
+ "clip_id": "RazFieeXeZ4_000043",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RazFieeXeZ4_000043.events.json",
+  "video": "RazFieeXeZ4_000043.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip (confidence 0.5, BEATs 0.66, PANNs 0.33), and the only visible object is a microphone, so no instrument or performer is shown producing it. Electronic music is a hierarchy child of Music at 4.5-4.8s with very low confidence (0.08), so it is merged here."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.8
+    },
+    {
+     "start": 7.05,
+     "end": 8.35
+    },
+    {
+     "start": 8.5,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events are heard by BEATs (0.44-0.60) but PANNs is weak (0.06-0.17), and the video reports no one speaking on screen. If real, the speech would be off-screen, but the conflicting taggers make it too thin to decide, so it is kept."
+  },
+  {
+   "name": "maraca shaking",
+   "audioset_labels": [
+    "Maraca"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maraca",
+   "reason": "One brief event (1.3 s) at very low confidence (0.14, PANNs 0.15, BEATs 0.12), with no maraca or shaking instrument visible in the video."
+  }
+ ],
+ "notes": "The visible microphone is not an obvious sound source for the tagged events. Speech is the only ambiguous sound and is left unremoved. Background music is the main candidate for removal.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 1275
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfX4FPf3wqHh9Dr"
+}

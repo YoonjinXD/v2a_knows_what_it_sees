@@ -1,0 +1,64 @@
+{
+ "clip_id": "kO_VmIHmggc_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kO_VmIHmggc_000045.events.json",
+  "video": "kO_VmIHmggc_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a bird perched against the orange background, described as possibly vocalizing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The bird label covers the whole clip with moderate confidence (0.48), and the bird is the only visible subject. The chirp and squawk events overlap it in time and are the same sound, so they are merged here."
+  },
+  {
+   "name": "domestic animal sound",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.95,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event of 0.35 s, heard mainly by BEATs (0.53) and weakly by PANNs (0.08), with no pets visible. The evidence is inconsistent, so it is treated as a false detection."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay and a single bird. The bird sound is kept as on-screen. The brief domestic-animal event is judged a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2405,
+  "output_tokens": 758
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsAZFJqAUteitiWq"
+}

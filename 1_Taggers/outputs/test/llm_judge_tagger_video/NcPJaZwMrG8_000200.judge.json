@@ -1,0 +1,146 @@
+{
+ "clip_id": "NcPJaZwMrG8_000200",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NcPJaZwMrG8_000200.events.json",
+  "video": "NcPJaZwMrG8_000200.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both models (confidence 0.27 to 0.5) but the video reports zero people on screen and no one speaking, so the voice has no visible source."
+  },
+  {
+   "name": "bird and pigeon vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Coo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "a flock of pigeons pecking and moving on the ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Bird and pigeon/coo labels are consistent across both taggers (confidence 0.18 to 0.48) and a pigeon flock is clearly visible and active."
+  },
+  {
+   "name": "animal",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "pigeons could be the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Generic Animal label at low confidence (0.13 to 0.18); the visible pigeons could explain it, but the evidence is too thin to decide."
+  },
+  {
+   "name": "horse neigh",
+   "audioset_labels": [
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "One brief event at confidence 0.06 that both taggers barely register; no horse is visible."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "dirt ground and metal containers outdoors",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Brief rural-ambience events at very low confidence (about 0.1); the outdoor setting is visible but the sound is too weak to confirm."
+  }
+ ],
+ "notes": "Speech is the only sound with no visible source and is removed. Bird and pigeon labels are merged into one on-screen sound. Weak animal, horse and ambience events are kept as uncertain or false_detection and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3162,
+  "output_tokens": 1937
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8GWWKk3gedmTC7B"
+}

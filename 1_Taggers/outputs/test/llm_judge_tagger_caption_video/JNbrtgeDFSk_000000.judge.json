@@ -1,0 +1,103 @@
+{
+ "clip_id": "JNbrtgeDFSk_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JNbrtgeDFSk_000000.events.json",
+  "video": "JNbrtgeDFSk_000000.video_tags.json",
+  "caption": "JNbrtgeDFSk_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat vocalization (meowing, hissing)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat",
+    "Caterwaul"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 7.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cat being held by a person, visible on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Both taggers hear animal sounds at moderate confidence and the caption describes cat meowing and hissing, while the video shows a cat on screen. The weak Dog events are likely misattributed cat sounds since no dog is visible, so they are not counted as a separate sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.3,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at moderate confidence (about 0.5) over 2.55-4.15s by both taggers, but the caption answers no to speech and the sole person on screen is not speaking. The 5.3-5.75s event is heard only by BEATs, so the evidence conflicts."
+  },
+  {
+   "name": "car or vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle events are brief and weak (confidence 0.09 and 0.17), with low agreement between the two taggers, and the caption and video show no vehicle."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "The caption mentions a sneeze between meows, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The video suggests eating sounds, but no audio event or caption supports them, so they are not listed. The clip's audio is dominated by cat sounds, which are on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3106,
+  "output_tokens": 2168
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxmrsR9kCRw9sfcvT"
+}

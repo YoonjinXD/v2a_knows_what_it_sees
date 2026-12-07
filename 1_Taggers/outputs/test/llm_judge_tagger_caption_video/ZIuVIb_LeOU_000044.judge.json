@@ -1,0 +1,103 @@
+{
+ "clip_id": "ZIuVIb_LeOU_000044",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIuVIb_LeOU_000044.events.json",
+  "video": "ZIuVIb_LeOU_000044.video_tags.json",
+  "caption": "ZIuVIb_LeOU_000044.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.71) and the caption describes a pop ballad with piano, strings and drums, not a background score. Four people are on stage and singing, but no instrument is visible, so the source of the backing track cannot be confirmed."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performers on stage singing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Four short Singing events are merged here. Confidences are low (0.13 to 0.16), but the caption describes a woman singing and the video shows people singing on screen, so the source is visible."
+  },
+  {
+   "name": "christmas music",
+   "audioset_labels": [
+    "Christmas music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "christmas music",
+   "reason": "A single brief event of 0.65 seconds with low confidence (0.17), and the caption does not mention it. It is most likely a false detection and is not removed."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing between the singing sections, but no audio event supports it and it has no timing. It is left uncertain and not removed."
+  }
+ ],
+ "notes": "Singing is well supported by the taggers, the caption and the visible performers. The background music has no visible instrument, but performers are on stage, so it is left uncertain rather than removed. Stage light beeps and clicks come only from the video description and are not listed as audio sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2729,
+  "output_tokens": 1660
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxs4qzmLjyumwxY7n"
+}

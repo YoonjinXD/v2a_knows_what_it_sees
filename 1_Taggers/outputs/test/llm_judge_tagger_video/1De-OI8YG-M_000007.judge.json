@@ -1,0 +1,83 @@
+{
+ "clip_id": "1De-OI8YG-M_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1De-OI8YG-M_000007.events.json",
+  "video": "1De-OI8YG-M_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion",
+    "Burst, pop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Both labels are weak (combined confidence 0.17, BEATs 0.10 and 0.06) and no explosion or blast source is visible; the static image shows only lightning and an overlay, so the evidence is too thin to keep."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "lightning strikes in the sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "PANNs gives Thunder and Thunderstorm about 0.7 confidence over 4.15-7.7 s, and the vision description shows lightning strikes throughout the clip, which is the visible source of thunder. BEATs scores are very low, but the visual cue supports keeping it."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "PANNs rates Rain at 0.73, but BEATs gives 0.03 and no rain or wet surface is described on screen, so the taggers conflict and the source cannot be confirmed."
+  }
+ ],
+ "notes": "Static image with an edited overlay and a sound-wave visualization. The thunder/lightning link is the only visual support. Rain conflicts across taggers and is left in place as uncertain. The explosion detection is very weak and treated as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2330,
+  "output_tokens": 1664
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVMAegbRMwvGxrdh"
+}

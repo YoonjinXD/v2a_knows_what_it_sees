@@ -1,0 +1,81 @@
+{
+ "clip_id": "EPJp93NxFGM_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EPJp93NxFGM_000070.events.json",
+  "video": "EPJp93NxFGM_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or vehicle engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Overlapping boat and vehicle labels are all weak (confidence 0.19 to 0.27) and no boat or vehicle is visible; the scene is an underwater diver, so the evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "BEATs scores it at 0.58 but PANNs at only 0.2, so the taggers disagree. No whale is visible, though a whale could be present off-screen underwater."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.4,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief event where BEATs scores 0.61 but PANNs scores 0.0, so the taggers conflict. The video shows no one speaking, and the only person is an underwater diver."
+  }
+ ],
+ "notes": "The clip is an underwater scene with a diver and no visible boat, whale or speaker. All detected sounds are weak or inconsistent between the two taggers, so none is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2273,
+  "output_tokens": 1370
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5YbVzKVikZi4vh5"
+}

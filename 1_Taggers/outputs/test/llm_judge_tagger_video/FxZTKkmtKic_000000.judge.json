@@ -1,0 +1,140 @@
+{
+ "clip_id": "FxZTKkmtKic_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FxZTKkmtKic_000000.events.json",
+  "video": "FxZTKkmtKic_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.3
+    },
+    {
+     "start": 2.9,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "people in the living room, 7 people, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "people talking",
+   "reason": "Two Speech events (conf 0.62 and 0.45) cover most of the clip, and the video reports people speaking on screen. Both taggers agree on the first event and the second has strong BEATs support (0.67)."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Chuckle, chortle",
+    "Laughter",
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "people gathered in the room, interacting; laughter is listed as a possible sound of the visible people",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Three related laughter labels overlap in 3.2-7.05 s, though each has low confidence (about 0.10-0.13). Visible people could plausibly be laughing, so the source is on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music (conf 0.24) and Musical instrument (conf 0.09) are weak, brief, and overlap speech. No musical instruments are visible, and the Musical instrument score is very low for both models."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Single brief event with low confidence (0.13) and inconsistent taggers (PANNs 0.24, BEATs 0.02)."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.04
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Low confidence (0.10) and BEATs gives 0.0, so only PANNs weakly hears it (0.21). Not supported by the video."
+  },
+  {
+   "name": "cap gun",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun shot",
+   "reason": "Very brief (0.2 s) event where PANNs scores 0.0 and only BEATs (0.6) hears it. Nothing visible suggests a gun or cap gun, so the detection is inconsistent."
+  }
+ ],
+ "notes": "Clip shows people talking and laughing in a Christmas-decorated living room. Speech and laughter have visible sources. Weak, brief, or single-tagger events (music, hiccup, finger snapping, cap gun) are judged false detections. No sounds are marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2525,
+  "output_tokens": 1994
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1heXJUFHU2saWKXE9"
+}

@@ -1,0 +1,68 @@
+{
+ "clip_id": "usDISc3rmPI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "usDISc3rmPI_000030.events.json",
+  "video": "usDISc3rmPI_000030.video_tags.json",
+  "caption": "usDISc3rmPI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass music (French horn, trombone, trumpet)",
+   "audioset_labels": [
+    "Music",
+    "Brass instrument",
+    "Trombone",
+    "French horn",
+    "Trumpet",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a French horn in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument music",
+   "reason": "Brass and French horn tags are strong across the clip (Brass instrument 0.52, French horn up to 0.57 BEATs), and the caption describes a brass ensemble. The video shows a person playing a French horn for the whole clip, so the sound has a visible source. Trombone and trumpet are not visible but are likely part of the same brass sound."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "A single brief event of 0.3 s with low confidence (0.09 and 0.15). BEATs gives Accordion only 0.02, and the caption and video do not support an accordion."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, but the visible French horn player accounts for the brass music. The caption reports no speech and no background score, so no off-screen sound is removed. Brass events were merged into one sound because they overlap heavily.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3164,
+  "output_tokens": 1241
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVYoDoBDZqzrWL2Z"
+}

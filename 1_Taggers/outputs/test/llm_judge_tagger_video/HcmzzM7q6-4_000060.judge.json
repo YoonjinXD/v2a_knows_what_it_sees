@@ -1,0 +1,124 @@
+{
+ "clip_id": "HcmzzM7q6-4_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HcmzzM7q6-4_000060.events.json",
+  "video": "HcmzzM7q6-4_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (children talking)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "two children standing near a tree, talking (visible 0-4s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech is tagged over 0-2.25s, and the video shows two children talking on screen during 0-4s, which matches. The 6.1-8.0s span is less certain because the video only describes talking up to 4s, but speaking on screen is reported, so it is kept."
+  },
+  {
+   "name": "speech (late, weak)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.4s event at 9.6-10.01s with confidence 0.24 and PANNs 0.10 is weak and heard by only one tagger at low strength, so it is unreliable."
+  },
+  {
+   "name": "music (inconsistent)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.95
+    },
+    {
+     "start": 6.9,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music strongly (0.58) but PANNs scores it very low (0.06 and 0.03), and no instrument or performer is visible, so the evidence is inconsistent."
+  },
+  {
+   "name": "crack",
+   "audioset_labels": [
+    "Crack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "possibly a cookie tin or a branch, but no clear action is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cracking sound",
+   "reason": "Moderate confidence (0.35, BEATs 0.47, PANNs 0.23) for a crack at 2.55-3.85s. A cookie tin is visible, but nothing clearly shows a cracking action, so the source cannot be confirmed."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "Very low confidence (0.07) with weak scores from both taggers (0.12 and 0.03) for a brief event, so it is likely not real."
+  }
+ ],
+ "notes": "The video has edited overlays, but no audio event is tied to them. No sound was marked off_screen. The speech and crack verdicts depend on how closely the visible talking children match the audio timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2365,
+  "output_tokens": 1785
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGxBDPG8fCHgXANg"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "URXTbbVjq70_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "URXTbbVjq70_000040.events.json",
+  "video": "URXTbbVjq70_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or boat sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle or boat sound",
+   "reason": "Low-confidence events (0.09 to 0.17) from both taggers, with the boat and rowboat labels overlapping in time and nothing resembling a vehicle or boat in an indoor squash court. The evidence is too weak and inconsistent to believe the sound is there."
+  },
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [
+    "Bicycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 1.7,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Two brief events heard mainly by BEATs (0.61 and 0.51) while PANNs gives almost none (0.02 and 0.01). No bicycle is visible in the squash court."
+  },
+  {
+   "name": "ball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.7
+    }
+   ],
+   "visible_source": "squash ball being hit by racket and bouncing against the wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball bounce",
+   "reason": "Moderate confidence (0.25) from both taggers over 1.2 seconds. The label says basketball, but the video shows a squash ball being struck and bouncing in the court, which is a plausible visible source."
+  }
+ ],
+ "notes": "The clip is a squash rally indoors. The only plausible on-screen sound is the ball being hit. The vehicle, boat and bicycle detections are weak and unsupported by the visuals, so none is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2342,
+  "output_tokens": 1679
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDVwdxw8tbiAzbQ4"
+}

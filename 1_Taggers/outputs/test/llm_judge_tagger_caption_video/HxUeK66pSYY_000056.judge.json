@@ -1,0 +1,94 @@
+{
+ "clip_id": "HxUeK66pSYY_000056",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HxUeK66pSYY_000056.events.json",
+  "video": "HxUeK66pSYY_000056.video_tags.json",
+  "caption": "HxUeK66pSYY_000056.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man narrating)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech tagger covers the whole clip (confidence 0.56, both taggers agree) and the caption describes a man speaking about the Rex format. The video shows no people and no speaker, only a static image of a music production interface, so the narration has no visible source."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "synthesized speech",
+   "reason": "Three brief Speech synthesizer events have low confidence (0.06 to 0.17), and BEATs scores them very weakly. They fall inside the speech already covered by the Speech tagger and are not mentioned by the caption, so they are likely hierarchy duplicates or noise."
+  },
+  {
+   "name": "burp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "The caption mentions a loud burp, but no audio event supports it and it has no timing. The video shows no person, so it cannot be confirmed as on screen or off screen."
+  },
+  {
+   "name": "toilet flushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "The caption mentions a toilet flush, but no audio event supports it and it has no timing. Nothing in the video shows a toilet, so the sound is unverified."
+  }
+ ],
+ "notes": "The clip is a static image of a music production interface with an edited overlay. The main narration is judged off-screen and removed. The caption's burp and flush are unverified by the taggers and are kept as uncertain. No music is reported by the caption or taggers.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2559,
+  "output_tokens": 1359
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2iSyR59oKRBYa7q"
+}

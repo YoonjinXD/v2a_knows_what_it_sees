@@ -1,0 +1,116 @@
+{
+ "clip_id": "LEnZ2fTT1cE_000307",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LEnZ2fTT1cE_000307.events.json",
+  "video": "LEnZ2fTT1cE_000307.video_tags.json",
+  "caption": "LEnZ2fTT1cE_000307.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 2.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 8.65-10.02 s is strong in both taggers (conf 0.57) and the caption reports a man speaking. The video reports 5 people but none speaking on screen, so the speaker is not visible. The weak 2.5-2.9 s event (PANNs 0.02) is merged in as the same speech but adds little support."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle event is weak (conf 0.12, BEATs 0.07) but the caption describes a vehicle sound at the start. The video shows skiers and a ski lift, but no clearly moving vehicle or lift producing sound, so the source is unclear."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal (conf 0.14) and Dog (conf 0.07) are both very low confidence and short, and the caption does not mention an animal or dog. No dog is visible in the video."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience wind",
+   "reason": "A single brief event with low confidence (0.09, PANNs 0.12, BEATs 0.06) and no caption support. The snowy outdoor scene does not clearly establish an audible ambient source."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "The caption mentions a bicycle sound, but no audio event supports it and it has no timing. No bicycle is visible in the video, so it may not be present."
+  }
+ ],
+ "notes": "The video shows skiers and skis sliding on snow, but no audio event or caption describes a ski sound, so it is not listed. The speech verdict relies on the video reporting no on-screen speaker, even though the caption's voice-over answer is false.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2670,
+  "output_tokens": 2021
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFPUfAr1VcUrf3Y"
+}

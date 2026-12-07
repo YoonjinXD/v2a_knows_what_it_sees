@@ -1,0 +1,56 @@
+{
+ "clip_id": "ZBd00-iJodI_000027",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZBd00-iJodI_000027.events.json",
+  "video": "ZBd00-iJodI_000027.video_tags.json",
+  "caption": "ZBd00-iJodI_000027.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird and crow calls",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird calls",
+   "reason": "The caption clearly describes a faint bird chirp followed by three loud crow caws, and the taggers give weak animal-sound events at the same times (mislabeled as cat or pets). The video shows only an evergreen tree against a cloudy sky, with no birds or animals visible, so the source is off screen."
+  }
+ ],
+ "notes": "The tagger confidences are low (0.11 to 0.19) and the labels do not match the caption's birds, so the sound is judged from the caption's clear description plus the consistent timing. The tagger's cat and pet labels are likely misclassifications of bird calls. Speech and music are absent from both the taggers and the caption.",
+ "remove": [
+  "bird calls"
+ ],
+ "usage": {
+  "input_tokens": 2712,
+  "output_tokens": 1394
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKKxCT4NXgosUe2g"
+}

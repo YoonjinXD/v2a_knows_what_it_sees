@@ -1,0 +1,81 @@
+{
+ "clip_id": "uR0W234PpW4_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uR0W234PpW4_000017.events.json",
+  "video": "uR0W234PpW4_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.54
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the whole clip with moderate confidence from both taggers (0.67), but the video shows no people, and no one is speaking or singing on screen. The only visible source is an owl, so the speech must come from narration or an unseen speaker."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "A brief event at low confidence (0.29) where PANNs scores it at 0.02 and BEATs at 0.56, so the two taggers strongly disagree. Nothing on screen suggests a crowd."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A very brief event with weak confidence (0.12), and both taggers score it low (0.18 and 0.06). The owl is visible and could explain a hoot, but the audio evidence is too thin to confirm the sound is present."
+  }
+ ],
+ "notes": "The speech is the only sound with solid tagger support. Its source is not visible, since the speaker is off-screen or the speech is narration. The owl is the only visible source and could in principle produce the weak animal event, but that event is too faint to act on.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2061,
+  "output_tokens": 961
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hgFrVX7KnV4sHw5q"
+}

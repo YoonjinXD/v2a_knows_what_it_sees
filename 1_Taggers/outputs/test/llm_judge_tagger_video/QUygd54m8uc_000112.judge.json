@@ -1,0 +1,48 @@
+{
+ "clip_id": "QUygd54m8uc_000112",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QUygd54m8uc_000112.events.json",
+  "video": "QUygd54m8uc_000112.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trombone playing (brass instrument music)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Musical instrument",
+    "Trombone",
+    "Trumpet",
+    "French horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a man playing a trombone indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "Brass and music tags span the whole clip, and the video shows a man playing a trombone throughout. The trumpet and French horn tags are weak and overlap with the trombone, so they are merged into this sound rather than treated as separate sources."
+  }
+ ],
+ "notes": "Merged the hierarchy duplicates and the short, low-confidence French horn and Musical instrument events into one brass sound. The visible trombone accounts for them. No speech or other sounds were tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2497,
+  "output_tokens": 578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeL7RwMGSmeu3J7"
+}

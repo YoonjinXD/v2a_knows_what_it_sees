@@ -1,0 +1,74 @@
+{
+ "clip_id": "Q0mehqX4YGg_000035",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q0mehqX4YGg_000035.events.json",
+  "video": "Q0mehqX4YGg_000035.video_tags.json",
+  "caption": "Q0mehqX4YGg_000035.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bottle crushing and cracking",
+   "audioset_labels": [
+    "Crushing",
+    "Crack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "person's white sneaker stepping on a plastic bottle on the tiled floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "plastic bottle crushing",
+   "reason": "The caption describes a loud cracking sound at the end, and the Crack event (conf 0.36, BEATs 0.69) sits right after a weak Crushing event. The video shows a person stepping on a plastic bottle, so the source is visible. Crushing alone is very weak (conf 0.08), but it is merged with the stronger Crack event."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "Only the tagger reports it, with very low confidence (0.09). BEATs scores it 0.0, and the caption and video do not support a typewriter."
+  },
+  {
+   "name": "plastic crinkling and thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the plastic bottle being handled on the floor, but not confirmed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plastic crinkling",
+   "reason": "The caption describes crinkling sounds and a thud, but no audio event supports them. The video shows a plastic bottle that could explain them, so the evidence is too thin to decide and the sound is not removed."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The bottle-stepping action in the video is the likely source of the crushing and cracking sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2490,
+  "output_tokens": 1497
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYUFHcYiC96QcQ8w"
+}

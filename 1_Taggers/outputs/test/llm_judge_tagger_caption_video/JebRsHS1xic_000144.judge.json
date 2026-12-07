@@ -1,0 +1,80 @@
+{
+ "clip_id": "JebRsHS1xic_000144",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JebRsHS1xic_000144.events.json",
+  "video": "JebRsHS1xic_000144.video_tags.json",
+  "caption": "JebRsHS1xic_000144.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music (brass and woodwind instruments, jazz feel)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Brass instrument",
+    "Trombone",
+    "Trumpet",
+    "Saxophone",
+    "Jazz"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a person in a costume playing a large woodwind instrument (identified as bassoon)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is detected by both taggers across the whole clip and the caption confirms instrumental music without speech. A person playing a woodwind instrument is visible, but the caption and taggers describe brass (trombone, tuba, trumpet), which conflicts with the visible bassoon. The video is a static image with overlays, so the link between the sound and the visible player is unclear; not removed."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Two drum labels at 7.7-8.65 s have very low confidence (0.10-0.12) and neither model is confident, and the caption does not mention drums. Likely a false detection."
+  },
+  {
+   "name": "low rumbling and high sharp sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rumbling sound",
+   "reason": "The caption describes alternating low-pitched rumbling and high-pitched sharp sounds, but no tagger event supports them and they have no timing. They may be part of the music, so they are not removed."
+  }
+ ],
+ "notes": "Brass and woodwind tagger labels overlap heavily and were merged into the single music sound. The taggers' instrument labels conflict with the visible bassoon and with the caption's account of the music, which keeps the music verdict uncertain. The clip is a static image with an edited overlay, so the visible player cannot be confirmed as the source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3338,
+  "output_tokens": 1727
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy8wTCyBSmyWMF92v"
+}

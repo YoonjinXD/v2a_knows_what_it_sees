@@ -1,0 +1,99 @@
+{
+ "clip_id": "ymF7hj_J3Yw_000168",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ymF7hj_J3Yw_000168.events.json",
+  "video": "ymF7hj_J3Yw_000168.video_tags.json",
+  "caption": "ymF7hj_J3Yw_000168.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snare drum playing",
+   "audioset_labels": [
+    "Drum",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "drumsticks beating a snare drum in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snare drum",
+   "reason": "Several taggers and the caption agree on drum and snare drum sounds across the clip, and the video shows drumsticks striking a snare drum throughout. Individual tagger confidences are moderate, but the visible source matches."
+  },
+  {
+   "name": "instrumental drum music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "snare drum being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum music",
+   "reason": "The caption reports instrumental music without a background score, and the only music is the drum performance that is visible on screen. Music confidence is moderate (0.37)."
+  },
+  {
+   "name": "rubbing sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Only the caption mentions a sound of something being rubbed, with no matching audio event and no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "late drum hit",
+   "audioset_labels": [
+    "Drum",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Brief late events at 9.25-10.0 and 9.45-9.85 are heard only by BEATS (PANNs scores 0.01 and 0.02), so the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a close-up of a snare drum being played, with no people visible. The main drum and music sound is on screen. Edited overlays are present but do not affect the audio judgement. No speech is reported by the caption, and no background score was detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3448,
+  "output_tokens": 1828
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXXi42V3s46Jwkcn"
+}

@@ -1,0 +1,146 @@
+{
+ "clip_id": "IE4pLXxV7MQ_000036",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IE4pLXxV7MQ_000036.events.json",
+  "video": "IE4pLXxV7MQ_000036.video_tags.json",
+  "caption": "IE4pLXxV7MQ_000036.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "cow",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "A 0.3 s event heard only by BEATs (0.57) with PANNs at 0; the caption does not mention it. A cow is visible, but the event is too weak to confirm."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "start": 7.35,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking at the start and the Speech tagger fires at 7.35-10.02 (conf 0.47). The video shows zero people, so no visible speaker produces it. The early segment is weak in PANNs (0.08)."
+  },
+  {
+   "name": "wild animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Roar and roaring-cat labels are weak (0.12-0.32) and the 6.1-7.7 s event is only moderate. The only visible animal is a cow, which does not match a big-cat roar, and the caption calls the sound a howl rather than a roar."
+  },
+  {
+   "name": "dog howling",
+   "audioset_labels": [
+    "Animal",
+    "Howl",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Whimper (dog)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.45,
+     "end": 5.75
+    },
+    {
+     "start": 6.35,
+     "end": 6.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog howling",
+   "reason": "Tagger events at 3.45-5.75 s (Howl, Dog, Canidae, PANNs about 0.3-0.4) match the caption's loud howl. No dog or canine is visible, only a cow. The 6.35-6.55 s Dog event is brief and BEATs-only."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Only the caption mentions bird calls and no audio event supports them. The video shows no birds, and the timing is unknown, so it is not removed."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "Only the caption mentions laughter at the end, with no matching audio event. The video shows no people, but the evidence is too thin to decide, so it is not removed."
+  }
+ ],
+ "notes": "The clip has one visible animal, a cow, whose mooing is only weakly detected. The speech and dog howling are off-screen and marked for removal. The roar events are uncertain. Bird calls and laughter come only from the caption and are not removed.",
+ "remove": [
+  "man speaking",
+  "dog howling"
+ ],
+ "usage": {
+  "input_tokens": 3579,
+  "output_tokens": 3979
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxh9rVSfG2CvWKjeh"
+}

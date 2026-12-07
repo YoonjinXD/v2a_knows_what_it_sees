@@ -1,0 +1,48 @@
+{
+ "clip_id": "c-_S5Tt-gbw_000490",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c-_S5Tt-gbw_000490.events.json",
+  "video": "c-_S5Tt-gbw_000490.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter typing",
+   "audioset_labels": [
+    "Typewriter",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "typewriter being typed on by a pair of hands",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "typewriter typing",
+   "reason": "Typewriter events cover most of the clip and the video shows hands typing on a vintage typewriter, so the source is visible. The weak Typing event (conf 0.09) is a hierarchy duplicate of the same sound and is merged in; the modest tagger confidences do not change the on-screen verdict."
+  }
+ ],
+ "notes": "Single distinct sound. The 5.45-6.1s gap has no tagger event, so spans are kept separate. No speech, music, or other sounds were detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2068,
+  "output_tokens": 626
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYquPL2v3dc23pWJ"
+}

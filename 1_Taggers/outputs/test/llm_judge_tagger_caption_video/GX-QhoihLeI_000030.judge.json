@@ -1,0 +1,152 @@
+{
+ "clip_id": "GX-QhoihLeI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GX-QhoihLeI_000030.events.json",
+  "video": "GX-QhoihLeI_000030.video_tags.json",
+  "caption": "GX-QhoihLeI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (mean 0.53) and the caption describes an instrumental string score, but no instrument or musician is visible in the dark forest scene."
+  },
+  {
+   "name": "car engine / vehicle",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Two hierarchy-duplicate labels at low confidence (0.12 and 0.21) with the caption not mentioning vehicles; too weak to believe."
+  },
+  {
+   "name": "brief speech (weak)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two short speech events with low PANNs confidence (0.16 and 0.11) and the caption reports no speech, so the audio evidence is inconsistent."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "The caption explicitly says the audio starts with a chainsaw, but only BEATs hears it (PANNs 0.0) and no chainsaw is visible on screen, so the evidence is thin and conflicting."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "screaming",
+   "reason": "The caption describes a woman and then a man screaming, but only BEATs detects it (PANNs 0.02) and the one visible person is not shown screaming or speaking."
+  },
+  {
+   "name": "speech in overlap",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.41), but the caption reports no speech and the visible person is not speaking, so the evidence conflicts."
+  },
+  {
+   "name": "man grunting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man grunting",
+   "reason": "Only the caption mentions a man grunting, with no audio event and no timing, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "Music is the only well-supported sound and is judged off-screen since no instrument or performer is visible. Screams and chainsaw are caption-supported but rest on single-model tagger evidence and are left uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2828,
+  "output_tokens": 2954
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAhtWZpQQf469rhH"
+}

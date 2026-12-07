@@ -1,0 +1,140 @@
+{
+ "clip_id": "91oWey75sC8_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "91oWey75sC8_000120.events.json",
+  "video": "91oWey75sC8_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and Crow are heard by both taggers at about 0.65 confidence, but the video describes only a golf course with a golf ball, golf cart, cars and houses and no birds, so the source is not shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard by both taggers for about 4.8 seconds, but the video reports no people on screen and no one speaking, so it is likely narration or voice-over."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "golf cart, cars",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is a weak single-event detection at 0.17 confidence, but golf carts and cars are visible, so the source could be on screen."
+  },
+  {
+   "name": "bird or rural ambience (weak)",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Bird, Animal and Outside labels all have confidence at or below 0.2 and appear only briefly, so the detection is too weak to trust."
+  },
+  {
+   "name": "rural ambience (weak)",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single 0.3-second event at 0.08 confidence is too weak to count as a real sound."
+  },
+  {
+   "name": "animal (weak)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event at 0.14 confidence with no supporting label and no visible animal is too weak to believe."
+  }
+ ],
+ "notes": "The clip is a golf course with no visible people or birds. The crow caw and the speech are the only strong events and are removed as off-screen. The vehicle is left uncertain because golf carts and cars are visible but the detection is weak.",
+ "remove": [
+  "crow caw",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2500,
+  "output_tokens": 1674
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpArFetv6d7NXh11"
+}

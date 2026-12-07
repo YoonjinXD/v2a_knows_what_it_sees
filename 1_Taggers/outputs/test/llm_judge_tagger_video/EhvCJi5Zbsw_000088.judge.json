@@ -1,0 +1,47 @@
+{
+ "clip_id": "EhvCJi5Zbsw_000088",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EhvCJi5Zbsw_000088.events.json",
+  "video": "EhvCJi5Zbsw_000088.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Drum",
+    "Percussion",
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing red conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "A visible person is playing conga drums for the whole clip, matching the drum, percussion and wood block tags. The Music tag is strong (0.6 confidence) and no added score or off-screen music source is indicated, so the sound is treated as the visible drumming."
+  }
+ ],
+ "notes": "The individual percussion and drum events are weak (0.09 to 0.21 confidence), but they overlap the Music event and agree with the visible conga player, so they are merged into one sound. No speech or singing is on screen, and the video is not a static image or overlay.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2505,
+  "output_tokens": 819
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gXZGL8QLx4SVV7TX"
+}

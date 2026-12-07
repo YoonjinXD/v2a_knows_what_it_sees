@@ -1,0 +1,92 @@
+{
+ "clip_id": "_Y-r06UNOoc_000073",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_Y-r06UNOoc_000073.events.json",
+  "video": "_Y-r06UNOoc_000073.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rumble and wheels",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a train moving along the railway tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Several taggers hear rail and train sounds across the whole clip, and the video shows a train moving on the tracks. The source is visible."
+  },
+  {
+   "name": "train horn or whistle",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a train on the tracks, which the video describes as possibly whistling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Train horn is heard at moderate confidence from both taggers, and a visible train could produce it. Whistle events are weaker but fit the same source."
+  },
+  {
+   "name": "car horn or toot",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Both events have confidence around 0.1 to 0.17, with the Toot events weaker still. No car horn is visible, and the evidence is too thin to trust."
+  }
+ ],
+ "notes": "The clip shows a train on tracks, so the train-related sounds are on screen. The low-confidence car horn and toot detections are treated as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2902,
+  "output_tokens": 1311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikVpdHrxLRP1RF7h"
+}

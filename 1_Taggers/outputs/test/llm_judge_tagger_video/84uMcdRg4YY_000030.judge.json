@@ -1,0 +1,50 @@
+{
+ "clip_id": "84uMcdRg4YY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "84uMcdRg4YY_000030.events.json",
+  "video": "84uMcdRg4YY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipe music",
+   "audioset_labels": [
+    "Music",
+    "Bagpipes",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument",
+    "Folk music",
+    "Traditional music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipe and music labels cover the whole clip, with BEATs fairly confident (Bagpipes 0.69 and 0.54 at its peaks). The video shows three people in medieval attire under an archway and no musical instrument is visible, so the music has no visible source and is likely added or from off-screen."
+  }
+ ],
+ "notes": "The video describes three people who are speaking on screen, but no speech event appears in the audio taggers, so no speech sound is listed. Bagpipe-family labels were merged into one sound. The PANNs scores are weak on most events, but BEATs consistently hears bagpipes, so the sound is kept rather than marked as a false detection.",
+ "remove": [
+  "bagpipes"
+ ],
+ "usage": {
+  "input_tokens": 2771,
+  "output_tokens": 834
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gcWrnaEBKuRajg1r"
+}

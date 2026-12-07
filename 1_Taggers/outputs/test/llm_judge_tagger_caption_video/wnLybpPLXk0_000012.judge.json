@@ -1,0 +1,99 @@
+{
+ "clip_id": "wnLybpPLXk0_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wnLybpPLXk0_000012.events.json",
+  "video": "wnLybpPLXk0_000012.video_tags.json",
+  "caption": "wnLybpPLXk0_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "woodpecker pecking at a tree trunk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three Bird events are weak (confidence 0.16 to 0.21) but the caption also describes birds chirping, and a woodpecker, a bird, is visible on the tree trunk."
+  },
+  {
+   "name": "brief animal sound 2.9s",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single 0.3-second Animal event with confidence 0.08 from both taggers, and the caption does not mention it."
+  },
+  {
+   "name": "animal sound at 8.8s (possibly horse trotting)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.8,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse trotting",
+   "reason": "BEATs rates the Animal event at 0.56 but PANNs at 0.08, so the evidence conflicts. The caption mentions a horse trotting, but no horse is visible, so the source cannot be confirmed."
+  },
+  {
+   "name": "chopping wood",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chopping wood",
+   "reason": "Only the caption mentions a person chopping wood with an axe. No audio event supports it and no person is visible, so it may not be present and has no timing."
+  }
+ ],
+ "notes": "The video shows a woodpecker pecking a tree, so the pecking sound is plausibly on screen, but no audio event or caption supports it and it is not listed. The bird sounds are low-confidence but consistent with the visible woodpecker. No speech or music is reported by either the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2606,
+  "output_tokens": 1605
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzdjatA5y7ZWvmQsQ"
+}

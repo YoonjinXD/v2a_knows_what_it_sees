@@ -1,0 +1,79 @@
+{
+ "clip_id": "rU7WZkmqSGc_000072",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rU7WZkmqSGc_000072.events.json",
+  "video": "rU7WZkmqSGc_000072.video_tags.json",
+  "caption": "rU7WZkmqSGc_000072.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "birds feeding at feeders",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers hear bird calls across most of the clip, though confidences are low (about 0.15 to 0.19). The caption describes chirping and tweets, and the video shows birds feeding at feeders, so the source is visible."
+  },
+  {
+   "name": "hawk or eagle screech",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hawk screech",
+   "reason": "Only the caption mentions a loud sharp screech from a hawk or eagle. No audio event supports it and no raptor is visible, so it is not removed."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A single generic event at low confidence (about 0.18) with no caption or visual support, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The bird sounds are the only well-supported sound. Its confidences are low, but both taggers agree and the visible birds explain it. The caption-only hawk screech is uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2897,
+  "output_tokens": 1302
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzR5weovDJKt7Z76Y"
+}

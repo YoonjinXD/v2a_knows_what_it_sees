@@ -1,0 +1,87 @@
+{
+ "clip_id": "g3J2VYx8zYE_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g3J2VYx8zYE_000060.events.json",
+  "video": "g3J2VYx8zYE_000060.video_tags.json",
+  "caption": "g3J2VYx8zYE_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train noise",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Clickety-clack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "green train passing through rural area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train noise",
+   "reason": "Train, railroad car and rail transport are heard across the whole clip at moderate-to-high confidence (0.53 to 0.61), and the caption describes train movement and clickety-clack on tracks; the video shows a moving train, so the source is visible."
+  },
+  {
+   "name": "vehicle rumble",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is a generic hierarchy parent of the train sound with low confidence (0.26), and the caption does not mention a separate vehicle; it is likely redundant with the train."
+  },
+  {
+   "name": "subway rumble",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "Two brief events with very low confidence (0.07 and 0.08), each heard weakly by one or both taggers and not mentioned by the caption; too weak to believe."
+  }
+ ],
+ "notes": "Speech and music are absent per the caption's yes/no answers and no speech or music events were tagged, so nothing was added for them. The train sound is visible and kept. The clip contains no off-screen sounds to remove.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2747,
+  "output_tokens": 616
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux12JLDxc1K5CRb6Lo"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "IWYbTgMqixk_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IWYbTgMqixk_000012.events.json",
+  "video": "IWYbTgMqixk_000012.video_tags.json",
+  "caption": "IWYbTgMqixk_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "alarm clock ringing",
+   "audioset_labels": [
+    "Alarm",
+    "Alarm clock",
+    "Clock",
+    "Fire alarm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "alarm clock ringing in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "alarm clock",
+   "reason": "Alarm and Alarm clock taggers agree over 0-2.9s, the caption describes an alarm clock ringing at the start, and the video shows an alarm clock ringing 0-2s. The Clock and Fire alarm events are weak hierarchy variants of the same sound and are merged in."
+  },
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [
+    "Bicycle bell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle bell",
+   "reason": "The Bicycle bell event is brief and weak (confidence 0.08, both taggers below 0.12), but the caption describes a bicycle bell after the alarm. No bicycle is visible, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected over 1.3-10.01s (confidence 0.52) with a weaker 0.65-1.1s event, and the caption reports instrumental background score with guitar and xylophone. The video shows people sitting and no visible musical instruments or performers, so the music is added in editing."
+  }
+ ],
+ "notes": "The Fire alarm and Clock events were merged into the alarm clock sound because they are hierarchy variants of it. No speech is reported by the caption or taggers, and no voice-over is present.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2795,
+  "output_tokens": 1681
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxk8HGpA8gbfErTHV"
+}

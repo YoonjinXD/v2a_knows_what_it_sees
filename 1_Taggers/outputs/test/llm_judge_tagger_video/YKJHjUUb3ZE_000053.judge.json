@@ -1,0 +1,84 @@
+{
+ "clip_id": "YKJHjUUb3ZE_000053",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YKJHjUUb3ZE_000053.events.json",
+  "video": "YKJHjUUb3ZE_000053.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.9
+    },
+    {
+     "start": 7.95,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "the person's neck and shoulder area is shown, but no sound-producing action is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "Two brief events with mean confidence 0.35 and 0.28, driven mainly by BEATs (0.56 and 0.52) while PANNs is weak (0.13 and 0.05). The visible person could be the source, but the evidence is too thin to decide."
+  },
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Purr",
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr event (confidence 0.28, BEATs 0.39, PANNs 0.16) overlaps a weaker Cat event (0.15). No cat is visible, so if real it would be off-screen, but the evidence is weak and inconsistent."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event with confidence 0.09, below threshold for both taggers (PANNs 0.11, BEATs 0.06), and no animal is visible."
+  }
+ ],
+ "notes": "All detections are low-confidence. The 7.7-8.0 Animal event is merged into the cat/purr sound because it overlaps it. Nothing is removed because the evidence is too weak to confirm any off-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2193,
+  "output_tokens": 1439
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaLAhkJyAuqmA4jA"
+}

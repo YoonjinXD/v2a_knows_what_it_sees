@@ -1,0 +1,92 @@
+{
+ "clip_id": "ioTmuyoOeV8_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ioTmuyoOeV8_000018.events.json",
+  "video": "ioTmuyoOeV8_000018.video_tags.json",
+  "caption": "ioTmuyoOeV8_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music (brief, weak)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A 0.2-second event with confidence 0.27, heard mainly by BEATs (0.53) while PANNs gives 0.01. The caption reports no music and the video has no instruments or performers, so the detection is too weak to trust."
+  },
+  {
+   "name": "brief vehicle (weak)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A 0.35-second event with confidence 0.12 that both taggers score low, and the caption does not mention a vehicle at this time. It is too thin to believe."
+  },
+  {
+   "name": "motor vehicle / car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "car tire pressing down on objects on paved surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events cover 6.1 to 10.0 s with low-to-moderate confidence (0.21 to 0.28). The caption describes a motor vehicle and car sound, and the video shows a car tire, a visible vehicle part, so the source is on screen."
+  },
+  {
+   "name": "crushing, breaking, splash and tick impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "car tire pressing down on brick, broken glass, plastic bags and clay",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crushing impact",
+   "reason": "The caption describes crushing, breaking, splash and tick sounds, but no tagger event supports them and they have no timing. The video shows a tire pressing on objects that could make such sounds, so the evidence is too thin to decide and they are not removed."
+  }
+ ],
+ "notes": "Speech and music are absent per the caption, and the video shows no people or instruments. The vehicle sound is attributed to the visible car tire. Caption-only impact sounds are kept as uncertain because they have no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2668,
+  "output_tokens": 1792
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41Xq66duo4BY3xo"
+}

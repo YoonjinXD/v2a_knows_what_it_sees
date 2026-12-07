@@ -1,0 +1,65 @@
+{
+ "clip_id": "bciLCctZfjE_000200",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bciLCctZfjE_000200.events.json",
+  "video": "bciLCctZfjE_000200.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cap gun shot",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.5
+    },
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "person holding a red toy gun",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "The first event is heard mainly by BEATs (0.65 vs PANNs 0.06), and the second is very weak (confidence 0.07, both models low). A toy gun is visible, so the sound could be on-screen, but the audio evidence conflicts, so it is left unremoved."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.5,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief 0.3 s event heard only by BEATs (0.52) with PANNs at 0.0, and no instrument or performer is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Only two distinct sounds after merging. The cap gun events are split across two time spans but are the same sound. The clip shows a close-up of a wall, a door and a person holding a toy gun, with no speech visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2069,
+  "output_tokens": 1039
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQupvmAD32a3JKXN"
+}

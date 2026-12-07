@@ -1,0 +1,89 @@
+{
+ "clip_id": "QAewYfDZPJA_000067",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QAewYfDZPJA_000067.events.json",
+  "video": "QAewYfDZPJA_000067.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.1,
+     "end": 1.9
+    },
+    {
+     "start": 8.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three brief speech events have very low PANNs confidence (0.02 to 0.07) and only moderate BEATs scores (0.58 to 0.62), and no people are visible or speaking on screen, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "donkeys and horses in a barn (moving around)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Overlapping animal, roar and big-cat labels at the clip end have low confidence (0.24 to 0.40) and weak PANNs scores, and the big-cat labels conflict with the visible donkeys and horses, which could plausibly make grunts or brays, so the source cannot be decided."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single 0.6-second music event has confidence 0.13 with both taggers near 0.12 to 0.13, and no instrument or music source is visible, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The clip shows donkeys and horses in a barn with no people or instruments visible. All detections are low confidence, so nothing is marked for removal; the animal vocalization is the only event that could be a visible source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2319,
+  "output_tokens": 1611
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1igXjFmBkgNfR8jyf"
+}

@@ -1,0 +1,120 @@
+{
+ "clip_id": "C33WdI64FiY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C33WdI64FiY_000030.events.json",
+  "video": "C33WdI64FiY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip, but the video is a static animated graphic with no instrument or performer visible. Panns confidence is low (0.29), while beats is higher (0.81)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    },
+    {
+     "start": 4.15,
+     "end": 5.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 4.15-5.5s (conf 0.43) and weakly at 0.9-1.1s (panns 0.0). No person is on screen, and the only overlay is a speech bubble graphic, so the voice is narration not shown on screen."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Single brief event at 2.9-3.5s with very low confidence (0.1) and both taggers weak (panns 0.11, beats 0.08)."
+  },
+  {
+   "name": "drum machine",
+   "audioset_labels": [
+    "Drum machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 5.85
+    },
+    {
+     "start": 6.15,
+     "end": 6.35
+    },
+    {
+     "start": 6.55,
+     "end": 8.05
+    },
+    {
+     "start": 8.25,
+     "end": 9.15
+    },
+    {
+     "start": 9.35,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum machine",
+   "reason": "Repeated drum hits from 5.65-9.95s are heard mainly by beats (0.53-0.66) while panns is near zero (0.03-0.05). No drum or instrument is visible, so the evidence conflicts and it is left in place."
+  }
+ ],
+ "notes": "Static animated graphic with overlays and no visible sound sources or people. Music and speech are likely added audio. Only the speech and music are removed, and the drum events may be part of the same added track.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2388,
+  "output_tokens": 1765
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hyrvaeP8SvHSXgJk"
+}

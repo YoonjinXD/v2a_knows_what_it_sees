@@ -1,0 +1,109 @@
+{
+ "clip_id": "YwoYv1REVss_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YwoYv1REVss_000050.events.json",
+  "video": "YwoYv1REVss_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.9,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "crowd of about 50 people outside the church, but video reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.39), but no visible person is speaking, so it could be crowd chatter in view or narration added in editing."
+  },
+  {
+   "name": "church bell",
+   "audioset_labels": [
+    "Church bell",
+    "Bell",
+    "Change ringing (campanology)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.9
+    },
+    {
+     "start": 3.05,
+     "end": 3.6
+    },
+    {
+     "start": 5.15,
+     "end": 5.8
+    },
+    {
+     "start": 6.95,
+     "end": 8.05
+    },
+    {
+     "start": 8.75,
+     "end": 9.25
+    }
+   ],
+   "visible_source": "stone church building, but no bell or ringing visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "church bell",
+   "reason": "Church bell is detected repeatedly, with beats_conf around 0.5 but panns_conf near 0 on the short events; a church is shown but the bell itself is not, so the source cannot be confirmed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Long music span from 2.9s to 10s is weakly and inconsistently tagged (panns 0.42 vs beats 0.12), no instruments are visible, and the crowd description lists music only as a possibility; the 0-0.3s event is too weak to trust."
+  }
+ ],
+ "notes": "Crowd and church are visible but no speaker, bell, or musician is shown, so the sounds are ambiguous. Nothing is removed because every verdict is uncertain or on-screen-leaning, and removing a real sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2625,
+  "output_tokens": 1520
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikzaae9YqC3MzHkr"
+}

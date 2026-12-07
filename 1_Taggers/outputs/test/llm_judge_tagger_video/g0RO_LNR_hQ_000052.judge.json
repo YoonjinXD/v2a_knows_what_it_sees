@@ -1,0 +1,87 @@
+{
+ "clip_id": "g0RO_LNR_hQ_000052",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g0RO_LNR_hQ_000052.events.json",
+  "video": "g0RO_LNR_hQ_000052.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 0.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "Three stomach rumble events, the strongest (5.45-6.85s, confidence 0.51) heard by both taggers, but the weaker ones at 0.5-0.9s and 3.2-4.15s are low-confidence. The only visible person is underwater, so an internal body sound has no clearly visible source and the evidence is too thin to decide."
+  },
+  {
+   "name": "animal",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at 4.5-4.8s with confidence 0.08, weak from both PANNs (0.11) and BEATs (0.05); no animal is visible."
+  },
+  {
+   "name": "knock",
+   "audioset_labels": [
+    "Knock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "knock",
+   "reason": "A brief 0.2s event at 9.4-9.6s heard only by BEATs (0.63) with PANNs at 0.0, and no knocking source is visible."
+  }
+ ],
+ "notes": "The water bubbling visible in the frames has no matching tagger events, so it is not listed. Nothing is removed because the only plausible sound is a body sound with an ambiguous source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2192,
+  "output_tokens": 1093
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDzvt6vKiFq2aas3"
+}

@@ -1,0 +1,67 @@
+{
+ "clip_id": "b7_GgW8Za2I_000330",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b7_GgW8Za2I_000330.events.json",
+  "video": "b7_GgW8Za2I_000330.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech at 8.0-10.01 s with confidence 0.62. The video shows one person walking through a snowy forest and reports no one speaking or singing on screen, so the voice is narration or voice-over."
+  },
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching snow",
+   "reason": "Two brief events with very low confidence (0.08 and 0.07) and weak scores from both taggers (BEATs 0.03 and 0.02). The tag could reflect footsteps on snow, which is plausible for a walking person, but the audio evidence is too weak to confirm the sound is present."
+  }
+ ],
+ "notes": "The speech is the only confidently detected sound and is off-screen because no visible person is speaking. The crushing events are too weak to trust and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2083,
+  "output_tokens": 919
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4abknWqnsaY2WKk"
+}

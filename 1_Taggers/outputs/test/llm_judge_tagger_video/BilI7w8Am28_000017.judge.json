@@ -1,0 +1,79 @@
+{
+ "clip_id": "BilI7w8Am28_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BilI7w8Am28_000017.events.json",
+  "video": "BilI7w8Am28_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird song",
+   "reason": "Both taggers hear bird calls at low confidence (about 0.12 to 0.22) in two windows, but the video is a static image of misty rice terraces and a high-rise with no birds or animals depicted, so the source is not on screen. The low confidence leaves some doubt about whether the sound is real."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ambient outdoor noise",
+   "reason": "Generic environmental noise is tagged at low confidence (0.07 to 0.17), and the 3.85 to 4.15 s event is heard by only one tagger. The scene is rural and misty, so wind or ambience could be real, but nothing in a static image clearly produces it."
+  }
+ ],
+ "notes": "Static image with no visible people, animals or instruments. The bird-related events are all low confidence, so the off_screen removal rests on the absence of any depicted source rather than strong audio evidence.",
+ "remove": [
+  "bird song"
+ ],
+ "usage": {
+  "input_tokens": 2607,
+  "output_tokens": 1657
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gse3LEDMaXujW9aM"
+}

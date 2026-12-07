@@ -1,0 +1,51 @@
+{
+ "clip_id": "60pjQAHIQeU_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "60pjQAHIQeU_000034.events.json",
+  "video": "60pjQAHIQeU_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.05,
+     "end": 5.15
+    },
+    {
+     "start": 5.35,
+     "end": 6.4
+    },
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three low-confidence Speech events (overall 0.26-0.29) where PANNs is near zero (0.00-0.04) and only BEATs gives moderate scores (0.51-0.57). No people are on screen and the only visible subject is a horse sniffing, so the speech detection is weak and unsupported."
+  }
+ ],
+ "notes": "The clip shows a horse in a stable with no people or instruments visible. The only sound is a weak, likely spurious speech detection, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2066,
+  "output_tokens": 659
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gsdx4d2r5rifCJP3"
+}

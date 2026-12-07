@@ -1,0 +1,65 @@
+{
+ "clip_id": "qaKNCtImO9Q_000242",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qaKNCtImO9Q_000242.events.json",
+  "video": "qaKNCtImO9Q_000242.video_tags.json",
+  "caption": "qaKNCtImO9Q_000242.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 6.25
+    },
+    {
+     "start": 6.6,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in three events, and the caption describes a man speaking, but the video shows one person jumping rope with no one speaking on screen and no visible mouth or speaker. The speech has no visible source, so it is off-screen."
+  },
+  {
+   "name": "bouncing ball",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bouncing ball",
+   "reason": "The caption mentions a bouncing ball but no audio event supports it and it has no timing, so it is listed as uncertain and kept."
+  }
+ ],
+ "notes": "The third speech event (6.6 to 7.75 s) has weak PANNs confidence (0.10) and is merged with the other speech events because the caption describes repeated speech; the speech verdict relies on the caption and the absence of any speaker on screen. The jumping rope sound is visible but no tagger detected it, so it is not listed as a separate sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2507,
+  "output_tokens": 445
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDg9cqomiYWKjTqu"
+}

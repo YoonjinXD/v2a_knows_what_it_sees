@@ -1,0 +1,102 @@
+{
+ "clip_id": "IzPMbIll3LE_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IzPMbIll3LE_000080.events.json",
+  "video": "IzPMbIll3LE_000080.video_tags.json",
+  "caption": "IzPMbIll3LE_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief event at 0.26 confidence, heard only by BEATs (PANNs 0.0), and the caption reports no speech and no voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes instrumental background score with keyboard and bass, and BEATs hears music at 0.6 (PANNs 0.0). The static chest X-ray image shows no instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "coughing and throat clearing",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "coughing",
+   "reason": "Cough (0.36) and throat clearing (0.26) overlap, and the caption describes coughs and sneezes. The video is a static chest X-ray image with zero people visible, so the source is not on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief event at 0.27 confidence with PANNs at 0.01 and BEATs at 0.52, so the taggers disagree. The caption reports no speech and no people are visible."
+  }
+ ],
+ "notes": "Static chest X-ray image with no people or instruments, so every real sound is off-screen. The caption also mentions a sneeze that no tagger detected separately; it is folded into the cough/throat-clearing sound and not listed on its own.",
+ "remove": [
+  "background music",
+  "coughing"
+ ],
+ "usage": {
+  "input_tokens": 2562,
+  "output_tokens": 1676
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDspcguaUqukocpx"
+}

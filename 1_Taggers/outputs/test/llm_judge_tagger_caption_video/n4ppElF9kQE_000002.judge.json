@@ -1,0 +1,108 @@
+{
+ "clip_id": "n4ppElF9kQE_000002",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "n4ppElF9kQE_000002.events.json",
+  "video": "n4ppElF9kQE_000002.video_tags.json",
+  "caption": "n4ppElF9kQE_000002.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.3
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music at moderate confidence (about 0.57) across most of the clip, and the caption describes an electric guitar rock piece. No instrument or performer is visible, the video has an edited overlay, and the caption's background_score answer is no, so the music is most likely added in editing."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A single brief event at 0.3 to 1.3 s with low confidence (0.19; PANNs 0.11, BEATs 0.27). No instrument is visible and the caption does not mention one, so the detection is too weak to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief low-confidence speech event (0.23; PANNs 0.14, BEATs 0.32) at 6.4 to 7.05 s. The caption's speech answer is no, although the video reports people who may speak on screen, so the evidence is inconsistent."
+  },
+  {
+   "name": "scream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the people preparing to zipline",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption mentions a scream but no audio event supports it and it has no timing. People on screen could produce such a sound, so the source cannot be confirmed."
+  },
+  {
+   "name": "water sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water sound",
+   "reason": "The caption mentions a water sound but no audio event or visible water source is reported, so it may not be present."
+  }
+ ],
+ "notes": "Music is the main sound and is judged off-screen because no instrument is visible, though the video has an edited overlay. The speech and instrument detections are weak and treated as false detections. Caption-only sounds are kept as uncertain and never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2597,
+  "output_tokens": 1566
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzr8VuKL7mZ4AvjZ5"
+}

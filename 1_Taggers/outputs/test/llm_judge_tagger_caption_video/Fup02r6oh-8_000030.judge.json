@@ -1,0 +1,133 @@
+{
+ "clip_id": "Fup02r6oh-8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Fup02r6oh-8_000030.events.json",
+  "video": "Fup02r6oh-8_000030.video_tags.json",
+  "caption": "Fup02r6oh-8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected at 1.6-3.65 s by both taggers (conf 0.62) and the caption describes a woman speaking, but the video shows one person petting a cat with speaking_on_screen false, so the voice has no visible source."
+  },
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Purr"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 6.8
+    },
+    {
+     "start": 8.65,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "orange cat being petted in front of the camera",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr and cat events recur at 3.85-5.45, 6.4-6.8 and 8.65-9.96 s with confidences of about 0.5-0.6, and the caption describes soft purring; the cat is visible in the frames, so the source is on screen."
+  },
+  {
+   "name": "ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions occasional ticking but no audio event supports it and no timing is given, so it may not be present."
+  },
+  {
+   "name": "sharp impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a brief sharp impact but no audio event or timing supports it, so it is uncertain and not removed."
+  },
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "Only a single brief event at 1.3-1.6 s with confidence 0.08 (PANNs 0.14, BEATs 0.02), and the caption does not mention snoring."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A weak 1-second environment label at confidence 0.12 from both taggers, not mentioned by the caption, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The purring is attributed to the visible cat, so it is kept. The speech is the only sound removed. Caption-only sounds (ticking, impact) have no timing and are left as uncertain.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3157,
+  "output_tokens": 2093
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWJ9fD31gitNiAaK"
+}

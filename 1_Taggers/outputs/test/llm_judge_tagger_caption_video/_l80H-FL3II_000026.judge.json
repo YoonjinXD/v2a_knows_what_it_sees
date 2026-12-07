@@ -1,0 +1,148 @@
+{
+ "clip_id": "_l80H-FL3II_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_l80H-FL3II_000026.events.json",
+  "video": "_l80H-FL3II_000026.video_tags.json",
+  "caption": "_l80H-FL3II_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0-8 s with moderate confidence from both taggers, and the caption describes instrumental jazz fusion. No instrument or musician is visible, and the video shows a person cleaning a sink, so the music is added audio."
+  },
+  {
+   "name": "adult speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person cleaning a sink who is speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard in three spans, and the caption reports a woman speaking at the start. The video shows one person who is speaking on screen, so the speech has a visible source."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption mentions a child speaking, but the tagger event is brief and only BEATs hears it strongly (PANNs 0.04). No child is visible, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "string instrument (cello or double bass)",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Musical instrument",
+    "Pizzicato",
+    "Double bass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Several overlapping string labels appear at 5.75-7.35 s, but all have low confidence (0.14-0.23) and the caption does not mention strings. No instrument is visible, so the detection is probably spurious."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Animal",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A brief animal sound at 9.3-10.01 s has low confidence (0.14-0.18) from both taggers, and the caption does not mention an animal. The evidence is too weak to believe."
+  },
+  {
+   "name": "toilet flushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "The caption mentions a toilet flushing, but no audio event supports it and no timing is available. The video shows a sink and no toilet, so the sound may not be present and is not removed."
+  }
+ ],
+ "notes": "Running water from the faucet is visible in frames 0-2 s, but no audio event or caption mentions water sounds, so it is not listed. The adult speech is judged on-screen because the video reports a speaking person, though the caption's voice identity is not verified.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3309,
+  "output_tokens": 2500
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9ujb4CabGCBbUxr"
+}

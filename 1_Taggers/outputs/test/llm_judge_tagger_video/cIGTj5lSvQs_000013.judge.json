@@ -1,0 +1,83 @@
+{
+ "clip_id": "cIGTj5lSvQs_000013",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cIGTj5lSvQs_000013.events.json",
+  "video": "cIGTj5lSvQs_000013.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at moderate confidence (0.46, both taggers agree), but no people are on screen and the scene shows only a bird in a puddle, so the speech source is not visible."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Crow",
+    "Caw",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "small bird standing in a puddle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird calling",
+   "reason": "Crow and caw events overlap in time at low confidence (about 0.2), but a bird is visible on screen and could plausibly be the source, so the sound is kept."
+  },
+  {
+   "name": "animal sound (weak early event)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at very low confidence (0.14), with both taggers weak and no matching sound elsewhere in the clip, so it is likely not real."
+  }
+ ],
+ "notes": "Water ripples and possible dripping or splash are visible, but no matching audio events were tagged, so they are not listed. Bird visibility supports the later bird-call detection.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2213,
+  "output_tokens": 1187
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihXbiqYx7FzBWi9T"
+}

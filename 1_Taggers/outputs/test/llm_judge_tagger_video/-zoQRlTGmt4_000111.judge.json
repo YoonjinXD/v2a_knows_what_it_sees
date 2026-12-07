@@ -1,0 +1,72 @@
+{
+ "clip_id": "-zoQRlTGmt4_000111",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-zoQRlTGmt4_000111.events.json",
+  "video": "-zoQRlTGmt4_000111.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 7.35
+    },
+    {
+     "start": 8.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard for most of the clip (both taggers agree on the 1.05-7.35 and 8.05-10.02 events), but no instrument or performer is visible; the only visible scene is a bowling alley. The brief 0.3-0.55 s Music event has panns_conf 0.04 and is likely a false detection, so it is excluded from this sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 7.2,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 7.2-8.95 s with moderate confidence from both taggers, while the video reports no speaking or singing person on screen (one person bowling). The 1.9-3.5 s event is weaker (confidence 0.26), but it is grouped here as the same speech sound."
+  }
+ ],
+ "notes": "The bowling ball rolling and pin clattering are visible but are not tagged by the audio models, so no entries were created for them. The brief 0.3-0.55 s Music event is the weakest detection and may be a false detection; it was folded into the music sound but only has support from BEATs.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2209,
+  "output_tokens": 1127
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hLv9aDZsm4qNDSYp"
+}

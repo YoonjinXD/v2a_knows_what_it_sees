@@ -1,0 +1,139 @@
+{
+ "clip_id": "pBWBQYJVbYU_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pBWBQYJVbYU_000030.events.json",
+  "video": "pBWBQYJVbYU_000030.video_tags.json",
+  "caption": "pBWBQYJVbYU_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 8.0,
+     "end": 8.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 1.6-3.2 s (PANNs 0.19, BEATs 0.44) and a weaker event at 8.0-8.45 s (BEATs only). The caption reports a man speaking, but the video shows no people and no speaker, so the voice is off-screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "two wind turbines spinning in the open air",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind and wind noise are heard at 5.45-6.7 s with low confidence (about 0.1), but the caption describes wind blowing and the video shows an outdoor scene with spinning wind turbines, so the ambient wind has a visible source."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "One brief event at 1.3-1.9 s with very low confidence (0.08; PANNs 0.11, BEATs 0.04). The caption and video do not mention birds."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two overlapping events at 4.8-5.75 s, both with very low confidence (0.08). The caption does not mention waves or surf, and the video shows no sea."
+  },
+  {
+   "name": "vehicle passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle passing",
+   "reason": "The caption describes a vehicle passing by, but no audio event or timing supports it, and no vehicle is visible in the video."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "Only the caption mentions a door opening and closing. There is no audio event or timing, and no door is visible in the video."
+  },
+  {
+   "name": "thumps and thuds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud",
+   "reason": "Only the caption mentions a series of thumps and thuds. There is no audio event or timing, and no source is visible in the video."
+  }
+ ],
+ "notes": "The caption-only sounds (vehicle, door, thumps) have no timing and may not be present, so they are kept as uncertain and never removed. The only removal candidate is the speech, which is judged off-screen because the video shows no people.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2750,
+  "output_tokens": 2739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2EiqVrww9ByHTwYC"
+}

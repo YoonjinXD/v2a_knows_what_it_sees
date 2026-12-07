@@ -1,0 +1,63 @@
+{
+ "clip_id": "21Dc8a8X8qg_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "21Dc8a8X8qg_000007.events.json",
+  "video": "21Dc8a8X8qg_000007.video_tags.json",
+  "caption": "21Dc8a8X8qg_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two people on screen who are speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger hears speech across the whole clip at moderate confidence (0.52), and the caption reports a woman, a child and a man speaking. The video shows two people who speak on screen, but the caption names three speakers, so some speech may come from off-screen sources. The evidence conflicts, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief events around 7.05 to 8.0 s have very low confidence (0.06 and 0.07), and BEATs scores them about 0.01. The caption does not mention any vehicle or boat sound, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The video describes crackling flames and sizzling from the burning bus, but no audio event or caption mention supports fire sound, so it is not listed as a sound. The caption reports speech only, with no music, and the speech is treated as a single sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2489,
+  "output_tokens": 1190
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwpZoxzcHeLCQpqwh"
+}

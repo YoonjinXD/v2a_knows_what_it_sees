@@ -1,0 +1,87 @@
+{
+ "clip_id": "4GxRRVp3hD4_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4GxRRVp3hD4_000018.events.json",
+  "video": "4GxRRVp3hD4_000018.video_tags.json",
+  "caption": "4GxRRVp3hD4_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (people talking, laughing, crying)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.31
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers across the whole clip (conf 0.65) and the caption confirms speech with no voice-over. No person is visible or speaking on screen (people count 0), and the only visible animal is a dog, so the human voices come from off-screen."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two brief, low-confidence events (conf 0.18 and 0.14, with beats_conf 0.23 and 0.17) overlap at about 4 s. The caption does not mention any animal sound, so the detection is too weak to trust even though a dog is visible."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption describes a baby crying at the start and end, but no audio event supports it and it has no timing. No baby is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes a man and a woman laughing, but no audio event supports it and it has no timing. No people are visible, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound, and it is judged off-screen because no speaker is visible. The dog-related tagger events are too weak to keep, and the baby and laughter sounds appear only in the caption, so they are kept as uncertain and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2469,
+  "output_tokens": 1787
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxA9ygNTesMFkxbAV"
+}

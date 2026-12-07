@@ -1,0 +1,139 @@
+{
+ "clip_id": "mt2jS_qjpkk_000613",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mt2jS_qjpkk_000613.events.json",
+  "video": "mt2jS_qjpkk_000613.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in two spans with moderate, consistent confidence from both taggers (0.52 and 0.46), but the video shows no people, so the voice is likely narration or voice-over added in editing."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "trees and a stormy sky outdoors, with moving weather",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is tagged in two spans, but the confidence is low (about 0.08 to 0.13). The visible outdoor scene of trees under a stormy sky makes wind plausible as ambient sound of the shown environment."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf labels have low confidence (0.10 to 0.19) and BEATs scores are weak. No water is visible in the scene, so the detection is inconsistent with the video."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat is detected with very low confidence (0.07 to 0.08, BEATs 0.03 to 0.04) by a single weak tagger, and no boat is visible."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is tagged with very low confidence (about 0.11) in brief events, and no vehicle is visible in the scene."
+  }
+ ],
+ "notes": "The speech is the only sound with a plausible off-screen source, since the clip has no visible people and has edited overlays. The water and boat detections are weak and inconsistent with the visible scene. Wind is the only sound with a visible source, though its confidence is low.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2780,
+  "output_tokens": 2109
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqAAG1gwoHt88QXA"
+}

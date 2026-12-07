@@ -1,0 +1,105 @@
+{
+ "clip_id": "OHXzx_VG8_g_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OHXzx_VG8_g_000110.events.json",
+  "video": "OHXzx_VG8_g_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "Speech is detected from 2.15 to 6.4 s by both taggers (conf 0.52), but the video reports no one speaking or singing on screen; the children are jumping silently on a trampoline, so the voice is off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Swing music",
+    "Ska"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music from 5.95 to 10.0 s (conf 0.63) is heard, but no musical instruments or performers are visible. The swing and ska labels are weak genre duplicates of the same music and are merged here."
+  },
+  {
+   "name": "sanding or sawing wood",
+   "audioset_labels": [
+    "Rub",
+    "Sanding",
+    "Wood",
+    "Sawing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sanding wood",
+   "reason": "Woodworking-like labels are low confidence (about 0.2 or less for most), with only one model hearing sanding and sawing, and the taggers disagree. Nothing in the scene suggests woodworking, so the detection is too inconsistent to trust."
+  },
+  {
+   "name": "squeal",
+   "audioset_labels": [
+    "Squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeal",
+   "reason": "A single brief event of 0.2 s, heard only by BEATs (0.59) while PANNs scores it 0.0, so the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "Speech and music are clearly present on the audio side but have no visible source, so they are removed. The low-confidence woodworking cluster and the brief squeal are kept as false detections and not removed.",
+ "remove": [
+  "speech voice",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2507,
+  "output_tokens": 1893
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hijawkyeKMqADp2z"
+}

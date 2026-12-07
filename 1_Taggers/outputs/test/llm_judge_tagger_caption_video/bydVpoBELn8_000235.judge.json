@@ -1,0 +1,125 @@
+{
+ "clip_id": "bydVpoBELn8_000235",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bydVpoBELn8_000235.events.json",
+  "video": "bydVpoBELn8_000235.video_tags.json",
+  "caption": "bydVpoBELn8_000235.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background electronic music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 8.6
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0.45-8.6 s (conf 0.46, BEATs 0.57) and again at 9.3-9.6 s, and the caption confirms an instrumental electronic techno piece. No instrument or performer is visible; the video shows a game with combat and overlays, so the music is added in editing."
+  },
+  {
+   "name": "mechanical ratchet clicking",
+   "audioset_labels": [
+    "Mechanisms",
+    "Gears"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "Mechanisms and Gears are both very weak (conf 0.12 and 0.06, BEATs 0.02 and 0.00). The caption describes a ratchet and pawl sound at the start, but its later bicycle/tricycle repetitions look like a hallucinated loop, so the evidence is too thin to decide."
+  },
+  {
+   "name": "impact clink or shatter",
+   "audioset_labels": [
+    "Shatter",
+    "Chink, clink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clink impact",
+   "reason": "Shatter (conf 0.22) and Chink, clink (conf 0.27, but PANNs only 0.02) overlap at 2.55-3.5 s. The caption does not mention them. The combat scene may show a hit, but the evidence is inconsistent, so this is not decided."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is a brief 0.25 s event heard only by BEATs (0.52), with PANNs at 0.02. The caption reports no speech and the one person on screen is not speaking."
+  },
+  {
+   "name": "liquid splash or rowboat",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid splash",
+   "reason": "Rowboat (conf 0.08) and Liquid (conf 0.06) are weak, short events at 8.0-8.95 s. BEATs gives near-zero scores, the caption does not mention them, and nothing on screen suggests water or a boat."
+  }
+ ],
+ "notes": "The caption's repeated bicycle/tricycle phrases are a degenerate loop and were not used as evidence. The video is a Minecraft-like game with edited overlays. Only the music is well established, and it has no visible source.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3667,
+  "output_tokens": 2098
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzKsetwbVt1Pn21qg"
+}

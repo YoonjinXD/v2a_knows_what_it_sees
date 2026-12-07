@@ -1,0 +1,95 @@
+{
+ "clip_id": "KXO4lC4LjxI_000095",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KXO4lC4LjxI_000095.events.json",
+  "video": "KXO4lC4LjxI_000095.video_tags.json",
+  "caption": "KXO4lC4LjxI_000095.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is heard at low confidence (about 0.21 mean, roughly 0.2 from each tagger) and the caption does not mention it. No vehicle is visible; the workshop shows a lathe, so the detection is too weak to trust."
+  },
+  {
+   "name": "light engine whine",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "high frequency whine",
+   "reason": "Two brief events at very low confidence (0.06), with BEATs scoring 0.01 and 0.0. The caption does not mention this sound, so it is most likely a false detection."
+  },
+  {
+   "name": "hammer banging",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "tools on workbench, person working at lathe",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hammer banging",
+   "reason": "The caption describes clanking and banging with a loud bang near the end, which supports a metal impact at about 5.1 s. The tagger confidence is low (0.08, BEATs 0.02), and a hammer is not clearly shown in use, so the evidence is too thin to decide."
+  },
+  {
+   "name": "hissing sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "Only the caption reports a hissing sound at the start, with no audio event and no timing. It may be machine noise from the lathe, but nothing confirms it, so it is uncertain and is not removed."
+  }
+ ],
+ "notes": "The clip is a workshop scene with a person operating a metal lathe, and no speech or music is reported. Most tagger events are weak and only partly supported by the caption, so nothing is marked for removal. The hammer and hissing sounds are left uncertain because the caption and video only loosely match them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2550,
+  "output_tokens": 1652
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxdBpihqrrKS1XQUL"
+}

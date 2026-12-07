@@ -1,0 +1,95 @@
+{
+ "clip_id": "cgLHn7xt_GY_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cgLHn7xt_GY_000130.events.json",
+  "video": "cgLHn7xt_GY_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.54 and 0.56), but the video reports zero people on screen and no one speaking, and the only visible subjects are pigeons. The voice is therefore off-screen."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 1.75
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of pigeons pecking at the ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Bird and pigeon labels overlap and recur, mainly in 6.4-10.01 s, and pigeons are visible on the paved area. The brief 1.5-1.75 s event is weak in PANNs (0.02), but the visible source supports keeping the sound."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 2.25-3.2 s has low confidence (0.11) and both taggers score it weakly (0.13 and 0.09), so it is too weak to believe."
+  }
+ ],
+ "notes": "Speech is the only sound removed. Bird sounds are attributed to the visible pigeons. The weak outdoor-ambience event is kept as a false detection, not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2409,
+  "output_tokens": 1333
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ijWUNnfLNRPi9ztG"
+}

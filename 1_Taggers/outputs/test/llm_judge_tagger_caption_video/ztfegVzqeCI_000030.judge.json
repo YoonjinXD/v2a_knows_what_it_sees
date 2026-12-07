@@ -1,0 +1,126 @@
+{
+ "clip_id": "ztfegVzqeCI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ztfegVzqeCI_000030.events.json",
+  "video": "ztfegVzqeCI_000030.video_tags.json",
+  "caption": "ztfegVzqeCI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electronic music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.05
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performer in front of electronic music equipment with a visible MOOG pedal",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electronic music",
+   "reason": "Two Music events (confidence 0.52 and 0.61) are supported by the caption, which describes electronic instrumental music that is not a background score. The video shows a performer at electronic music equipment with a MOOG pedal, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at confidence 0.18, with PANNs at 0.13. The caption reports no speech, so the detection is too weak to believe."
+  },
+  {
+   "name": "scratching",
+   "audioset_labels": [
+    "Scratching (performance technique)",
+    "Scratch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scratching",
+   "reason": "Two overlapping low-confidence events (0.22 and 0.14) are not mentioned by the caption, and no turntable or DJ scratching is visible. The evidence is too weak."
+  },
+  {
+   "name": "theremin",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "The Theremin event is heard only by BEATs (0.64, PANNs 0.0) and is brief. The caption mentions a theremin at the end, but the video shows no theremin, only a MOOG pedal, so the evidence conflicts."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Only the caption reports singing, with no audio event and no timing. The video shows a singing person, but the caption-only rule keeps it uncertain."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing, with no audio event and no timing, so it may not be present."
+  }
+ ],
+ "notes": "Music is the main established sound, with its source visible in the electronic equipment. Weak tagger events for speech and scratching are false detections. Caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2827,
+  "output_tokens": 2076
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzJPgcMLRpyv7JMig"
+}

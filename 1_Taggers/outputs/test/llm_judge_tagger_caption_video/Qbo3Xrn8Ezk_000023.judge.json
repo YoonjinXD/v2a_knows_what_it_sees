@@ -1,0 +1,101 @@
+{
+ "clip_id": "Qbo3Xrn8Ezk_000023",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qbo3Xrn8Ezk_000023.events.json",
+  "video": "Qbo3Xrn8Ezk_000023.video_tags.json",
+  "caption": "Qbo3Xrn8Ezk_000023.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "man in sunglasses and red shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over 0-7.35s (conf 0.54), and the video shows one man speaking on screen for the whole clip. The caption's mention of a woman speaking is not visible on screen and is not separately supported by the taggers, so it is not listed as its own sound."
+  },
+  {
+   "name": "late speech at 8.4-9.45s",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.4,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Only BEATs hears this speech (0.55), while PANNs gives it 0.06, so the evidence conflicts. It may be a continuation of the man's speech, which is on screen, or a different voice, so it is left in place."
+  },
+  {
+   "name": "baby crying cluster",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Three crying and wailing labels cover 8.0-9.3s, but each has low confidence (0.08-0.2), and the caption and video show no baby or crying. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "animal sound at 9.2-9.55s",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.2,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A very brief event with confidence 0.29, where BEATs gives 0.57 but PANNs gives 0.01, so the two taggers strongly disagree. The caption and video show no animal."
+  }
+ ],
+ "notes": "The caption says a woman speaks, but only one man is visible and the taggers do not separate a second voice, so no off-screen voice is removed. Nothing is removed because the only confident sound is on-screen speech.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2745,
+  "output_tokens": 1954
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BghVDaCSX2iEYk"
+}

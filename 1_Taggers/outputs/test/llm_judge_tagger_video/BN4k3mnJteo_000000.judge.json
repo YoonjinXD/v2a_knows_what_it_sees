@@ -1,0 +1,67 @@
+{
+ "clip_id": "BN4k3mnJteo_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BN4k3mnJteo_000000.events.json",
+  "video": "BN4k3mnJteo_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip with moderate confidence (0.62, both taggers agree). The video is a static album-cover image with no instrument or performer visible, so the music must be added in editing and is not produced on screen."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Two brief flute events have very low confidence (0.22 and 0.20), and each tagger scores them only weakly. No flute or instrument is visible, so the evidence is too thin to believe a flute is present."
+  }
+ ],
+ "notes": "Only the Music event is strong enough to act on. The flute events are weak and brief and are treated as false detections. The static album-cover image with an edited overlay means any believed music is off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2028,
+  "output_tokens": 770
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyb5CqZNd2vfSH99"
+}

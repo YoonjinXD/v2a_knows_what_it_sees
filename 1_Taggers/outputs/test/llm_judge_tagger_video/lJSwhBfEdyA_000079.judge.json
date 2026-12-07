@@ -1,0 +1,67 @@
+{
+ "clip_id": "lJSwhBfEdyA_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lJSwhBfEdyA_000079.events.json",
+  "video": "lJSwhBfEdyA_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.15,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "cows in the muddy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Both taggers strongly detect mooing from 0.0 to 2.25 s, and cows are visible standing in the field. The later 3.15 to 4.1 s event is heard only by BEATs, but it is the same sound type from the same visible source, so it is merged here."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 0.08 confidence, with PANNs at 0.14 and BEATs at 0.02, and no vehicle visible in the scene."
+  }
+ ],
+ "notes": "The cattle sound is the only substantive sound. The vehicle detection is too weak to believe and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2354,
+  "output_tokens": 733
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsfYkzUby2UCZHyb"
+}

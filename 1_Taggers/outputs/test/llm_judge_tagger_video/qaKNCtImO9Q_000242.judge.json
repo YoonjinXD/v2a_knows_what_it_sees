@@ -1,0 +1,53 @@
+{
+ "clip_id": "qaKNCtImO9Q_000242",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qaKNCtImO9Q_000242.events.json",
+  "video": "qaKNCtImO9Q_000242.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 6.25
+    },
+    {
+     "start": 6.6,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events are merged into one sound. The first (0.61 confidence, both taggers) is fairly solid. The only visible source is a person jumping rope, who is not speaking on screen, so the speech is likely narration or voice-over. The third event is weak on PANNs (0.1), but the sound is kept as a single speech source."
+  }
+ ],
+ "notes": "Only one distinct sound was tagged. The jumping-rope sound is visible but was not tagged, so it is not listed. The weak third speech event is folded into the speech sound rather than judged separately.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2086,
+  "output_tokens": 730
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpRBMpYRRcukX1cf"
+}

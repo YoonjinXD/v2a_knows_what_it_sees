@@ -1,0 +1,70 @@
+{
+ "clip_id": "JQ_4fYOd-R0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JQ_4fYOd-R0_000030.events.json",
+  "video": "JQ_4fYOd-R0_000030.video_tags.json",
+  "caption": "JQ_4fYOd-R0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Psychedelic rock"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip with moderate confidence from both taggers, and the caption describes a pop song with guitars, drums and bass. The video shows a child and a toilet in a bathroom, with no instrument or performer visible, and the video has edited overlays, so the music is likely added in editing. The 'Psychedelic rock' label (conf 0.08) is a weak child of the same music event."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Liquid"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "toilet flushing (visible 0-3s, before this event)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "The Water and Liquid events are brief and weak (confidence 0.05 to 0.10, beats_conf 0.03), but the caption also describes water flowing and a tap. The only visible water source, the toilet flush, is shown at 0-3s, which is before this event, so the source cannot be confirmed on screen."
+  }
+ ],
+ "notes": "Speech is absent per the caption, and no voice-over is reported. Music is the only sound with strong evidence. The water event is kept uncertain and not removed because its timing does not match the visible flush.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2635,
+  "output_tokens": 1168
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hfUM7iXUzMtvHT"
+}

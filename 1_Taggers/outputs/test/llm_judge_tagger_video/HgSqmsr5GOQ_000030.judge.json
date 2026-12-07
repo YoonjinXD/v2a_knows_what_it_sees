@@ -1,0 +1,46 @@
+{
+ "clip_id": "HgSqmsr5GOQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HgSqmsr5GOQ_000030.events.json",
+  "video": "HgSqmsr5GOQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "red tractor driving through a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tractor engine",
+   "reason": "The broad Vehicle event covers the whole clip with moderate confidence (0.43), and the shorter Car, Engine and revving events fall within it, all consistent with the tractor shown driving. Individual sub-events are weak, but the visible source matches the engine-type sound, so it is kept."
+  }
+ ],
+ "notes": "Merged the overlapping Vehicle, Car, Engine and revving events into one engine sound. Sub-events are individually low-confidence (0.07 to 0.17) but consistent with the visible tractor, so none is marked as a false detection or removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2317,
+  "output_tokens": 609
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9HX9Lw5toyZXkUk"
+}

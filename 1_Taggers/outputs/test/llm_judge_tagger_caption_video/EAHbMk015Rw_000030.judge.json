@@ -1,0 +1,85 @@
+{
+ "clip_id": "EAHbMk015Rw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EAHbMk015Rw_000030.events.json",
+  "video": "EAHbMk015Rw_000030.video_tags.json",
+  "caption": "EAHbMk015Rw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "The caption describes rain falling and the taggers hear Rain at moderate confidence (about 0.22), but the static night-sky image shows lightning over clouds and a cityscape with no visible rain or wet surfaces. The Rain on surface and Raindrop events are brief and weak, so they are folded into this sound."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "lightning strikes over dark clouds above a cityscape",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "The caption describes a loud thunder rumble and the taggers hear Thunder and Thunderstorm over the same span. The video shows multiple lightning strikes, which is the visible source of the thunder."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Only the tagger reports it, with a low confidence of 0.13 and a weak BEATs score of 0.06. The caption does not mention it, so it is likely not real."
+  }
+ ],
+ "notes": "The clip is a static image, so sounds whose source is not depicted are off-screen. The rain verdict depends on rain not being visible; if the judge regards the storm as implied, it could be uncertain instead. Thunder is removed from consideration because lightning is visible.",
+ "remove": [
+  "rain"
+ ],
+ "usage": {
+  "input_tokens": 2786,
+  "output_tokens": 1376
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTKVNcrRBXrset8Q"
+}

@@ -1,0 +1,98 @@
+{
+ "clip_id": "aj8uvaCqH4U_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aj8uvaCqH4U_000000.events.json",
+  "video": "aj8uvaCqH4U_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "colorful bird perched on a branch",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A bird is visible, so its calls would be on-screen, but the tagger confidences are low (about 0.11 to 0.24) and the two bursts are brief, so the detection is not firmly established."
+  },
+  {
+   "name": "stream water",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water stream",
+   "reason": "No water is shown in the static image, which would make it off-screen if real, but confidences are low (0.13 and 0.24) and the taggers disagree, so it is not reliable enough to remove."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Generic scene labels with very low confidence (0.08 to 0.12) that only weakly register in either tagger, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. All audio events are low confidence (mostly 0.08 to 0.24), so no sound is removed. The bird is visible, so bird calls are treated as on-screen-capable; the stream is not depicted but its evidence is too weak to remove.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2537,
+  "output_tokens": 1537
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPSSqDYGXGvqmso"
+}

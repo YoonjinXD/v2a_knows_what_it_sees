@@ -1,0 +1,75 @@
+{
+ "clip_id": "MWWihdWE2FE_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MWWihdWE2FE_000060.events.json",
+  "video": "MWWihdWE2FE_000060.video_tags.json",
+  "caption": "MWWihdWE2FE_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking (voice-over)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (confidence 0.58) and the caption describes a woman speaking. The video is a static slide with no people or speakers on screen, so the speech source is not depicted and is off-screen."
+  },
+  {
+   "name": "clicking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "The caption mentions a clicking sound between speech segments, but no tagger event supports it and it has no timing. It is kept as uncertain and not removed."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "Brief event at the end of the clip with very low confidence (0.09), weak in both PANNs (0.11) and BEATs (0.08), and not mentioned by the caption. It is likely a false detection."
+  }
+ ],
+ "notes": "The video is a static title slide with no visible sound source, so the speech is judged off-screen. The caption's voice-over flag is false, but the static-image rule applies. The caption's clicking sound has no audio event and is left uncertain.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2366,
+  "output_tokens": 1003
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMp7cQH932B3gnkJ"
+}

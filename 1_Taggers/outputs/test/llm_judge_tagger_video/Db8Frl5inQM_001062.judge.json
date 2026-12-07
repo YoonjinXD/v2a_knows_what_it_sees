@@ -1,0 +1,123 @@
+{
+ "clip_id": "Db8Frl5inQM_001062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Db8Frl5inQM_001062.events.json",
+  "video": "Db8Frl5inQM_001062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "Heartbeat is the strongest event (confidence 0.71, heard by both taggers across the whole clip), but the video shows only a person in a purple sweatshirt holding a black cable, with no visible heart-related source, so it is likely an added sound effect."
+  },
+  {
+   "name": "throbbing",
+   "audioset_labels": [
+    "Throbbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.45
+    },
+    {
+     "start": 6.15,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throbbing",
+   "reason": "Throbbing has low confidence (0.31) and is heard mainly by BEATs (0.47 to 0.54) while PANNs scores it only 0.11 to 0.15, so the taggers disagree."
+  },
+  {
+   "name": "heart murmur",
+   "audioset_labels": [
+    "Heart murmur"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heart murmur",
+   "reason": "Heart murmur has very low confidence (0.13 to 0.17) with weak scores from both taggers, and it overlaps the heartbeat event as a likely hierarchy near-duplicate, so it is too weak to count as a separate sound."
+  },
+  {
+   "name": "hum",
+   "audioset_labels": [
+    "Hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "humming",
+   "reason": "Hum appears as three brief events with low confidence (0.21 to 0.23) and weak scores from both taggers, so the evidence is too thin to believe it is present."
+  }
+ ],
+ "notes": "Only the heartbeat event is strong enough to judge. Throbbing, heart murmur and hum are weak, inconsistent or brief, so they are marked as false detections and not removed. Heartbeat is removed as off-screen because no visible source matches it.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1738
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i8JKCvCDmvM45gNk"
+}

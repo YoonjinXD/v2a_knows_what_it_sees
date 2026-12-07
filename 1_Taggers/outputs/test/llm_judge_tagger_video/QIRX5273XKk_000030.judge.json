@@ -1,0 +1,104 @@
+{
+ "clip_id": "QIRX5273XKk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QIRX5273XKk_000030.events.json",
+  "video": "QIRX5273XKk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "performers on stage holding microphones, with people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across most of the clip, and the video shows 8 people speaking on stage with microphones. The Narration label is a hierarchy duplicate of speech, and its low confidence does not make it off-screen."
+  },
+  {
+   "name": "cheering and crowd",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "possibly an audience, but none is clearly in view; the stage performers are visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering (0.26) and Crowd (0.16) are weak, and the frames show a stage with performers but no clearly visible audience. The source is ambiguous, so the sound is kept."
+  },
+  {
+   "name": "laughter chuckle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckle",
+   "reason": "A single brief event with confidence 0.10, where BEATs scores it only 0.04, so it is too weak to believe."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "Low confidence (0.12) with weak scores from both taggers, and no children are visible on screen. The detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the main sound and is supported by on-screen speakers and singers. No musical instruments are visible and no music was tagged. The crowd sound is ambiguous because the audience is not clearly shown, so it is kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2399,
+  "output_tokens": 1396
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipU4gJg6SYAhSu2V"
+}

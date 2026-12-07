@@ -1,0 +1,91 @@
+{
+ "clip_id": "V0ptxvriHOo_000127",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V0ptxvriHOo_000127.events.json",
+  "video": "V0ptxvriHOo_000127.video_tags.json",
+  "caption": "V0ptxvriHOo_000127.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ambulance siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "ambulance marked 'SAMU de LYON' driving on the city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Three tagger labels cover one sustained siren over 0 to 9.75 s with moderate confidence (0.40 to 0.51), and the caption describes an ambulance siren. The video shows the ambulance driving, so the source is visible."
+  },
+  {
+   "name": "road vehicle and traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "cars and traffic on the visible city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle events cover 0 to 1.6 s and 3.85 to 10.02 s at low confidence (0.17 to 0.21), and the caption mentions a vehicle and a passing car. Cars and traffic are visible in the frames, so the source is on screen."
+  },
+  {
+   "name": "fire engine siren",
+   "audioset_labels": [
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 7.05,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fire engine siren",
+   "reason": "Two brief events with very low confidence (0.09 and 0.16) and no caption support. No fire engine is visible, and the siren is already explained by the ambulance."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The dominant siren is attributed to the visible ambulance. The fire engine detections are weak and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2842,
+  "output_tokens": 1346
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxieBnGS9DASbh1R6"
+}

@@ -1,0 +1,98 @@
+{
+ "clip_id": "VT-rnRYiNdo_000412",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VT-rnRYiNdo_000412.events.json",
+  "video": "VT-rnRYiNdo_000412.video_tags.json",
+  "caption": "VT-rnRYiNdo_000412.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "race car accelerating on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Taggers hear vehicle and car engine sounds over 0-2.9 s and 3.85-7.35 s, the caption describes a revving car engine, and the video shows race cars accelerating on the track."
+  },
+  {
+   "name": "wind rushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption mentions wind rushing by, with no audio event and no timing, so it is too thin to decide."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Both boat labels are very low confidence (0.07 and 0.08) and one tagger barely hears them, while the caption and video show no boat or water."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "A brief event at low confidence (0.15) heard weakly by both taggers, with no caption support and no explosion visible in the video, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video shows a crowd cheering from 5-10 s, but no audio event or caption supports crowd sound, so it is not listed as a separate sound. No speech or music is reported by the caption or taggers. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2887,
+  "output_tokens": 1518
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux31bzNfLk3Mxk73Gn"
+}

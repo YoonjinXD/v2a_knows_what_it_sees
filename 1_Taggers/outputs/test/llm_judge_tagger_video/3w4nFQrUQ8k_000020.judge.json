@@ -1,0 +1,77 @@
+{
+ "clip_id": "3w4nFQrUQ8k_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3w4nFQrUQ8k_000020.events.json",
+  "video": "3w4nFQrUQ8k_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.57; PANNs 0.48, BEATs 0.67), but the video shows only a fighter jet on a runway, with no people and no visible musical instruments, so the music is added in editing."
+  },
+  {
+   "name": "mallet percussion",
+   "audioset_labels": [
+    "Marimba, xylophone",
+    "Percussion",
+    "Mallet percussion",
+    "Glockenspiel",
+    "Tubular bells",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "xylophone marimba percussion",
+   "reason": "Many short percussion-family events have very low confidence (0.06 to 0.2) and were often heard by only one tagger, with no visible instrument to support them. They may be part of the background music, so they are treated as weak detections and not removed."
+  }
+ ],
+ "notes": "The jet's engine roar and wheel rolling are plausible visible sounds, but neither was tagged, so no event is listed for them. Only the music is removed; the percussion detections are too weak to act on.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2636,
+  "output_tokens": 960
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5ndGdygs7G9SkGw"
+}

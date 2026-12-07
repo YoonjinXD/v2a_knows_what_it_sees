@@ -1,0 +1,111 @@
+{
+ "clip_id": "EyAkVnhBJuU_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EyAkVnhBJuU_000030.events.json",
+  "video": "EyAkVnhBJuU_000030.video_tags.json",
+  "caption": "EyAkVnhBJuU_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hoof sounds",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "brown horse being led out of the stable",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "Three tagger labels overlap on one brief event at 0.1-0.35 s. BEATs hears it well (about 0.6) but PANNs is weak (0.02-0.04), so the detection is shaky. The video shows a horse being led, which makes hoof sounds plausible, so it is kept as on-screen and not removed."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Livestock, farm animals, working animals",
+    "Bird",
+    "Cluck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "The taggers agree on a rooster or fowl crow at 0.95-3.5 s (confidence about 0.4-0.46, PANNs 0.5-0.6), and the caption names a rooster crowing. The video shows only a horse, a stable door and a bucket, so no rooster is visible and the crow comes from off-screen."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The only tagger event is weak (about 0.13 from both models) at 7.05-8.0 s, but the caption describes a loud motor vehicle near the end. No vehicle is visible, and the weak tagger evidence conflicts with the caption's strong description, so the verdict is uncertain and it is not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind at the start and again later, but no audio event supports it and it has no timing. It is not removed."
+  },
+  {
+   "name": "generic impact sounds and tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sounds",
+   "reason": "The caption describes several short percussive impacts and a high-pitched tick, but no audio event supports them and they have no timing. They may not be present, so they are not removed."
+  }
+ ],
+ "notes": "Speech and music are absent in both the caption and the taggers, so no such sounds are listed. The rooster sound is the only one removed. The motor vehicle is uncertain because its tagger evidence is weak.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 3136,
+  "output_tokens": 2441
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2hFGqbHECN99Jm"
+}

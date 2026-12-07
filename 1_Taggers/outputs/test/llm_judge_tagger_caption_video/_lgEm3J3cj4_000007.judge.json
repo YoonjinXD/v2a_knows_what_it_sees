@@ -1,0 +1,95 @@
+{
+ "clip_id": "_lgEm3J3cj4_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_lgEm3J3cj4_000007.events.json",
+  "video": "_lgEm3J3cj4_000007.video_tags.json",
+  "caption": "_lgEm3J3cj4_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (violin and harpsichord)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers (mean 0.44, beats 0.5) and the caption describes classical violin and harpsichord. The video shows no instrument or performer, only a child holding a long white object, so the music has no visible source."
+  },
+  {
+   "name": "woman speaking (with crowd talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 1.15
+    },
+    {
+     "start": 3.2,
+     "end": 3.4
+    },
+    {
+     "start": 4.55,
+     "end": 5.3
+    },
+    {
+     "start": 5.75,
+     "end": 8.78
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is reported by the caption (a woman speaking, with a crowd talking) and by the taggers, with BEATS strongest on the main segments. The video shows a single child who is not speaking, and no crowd is in view, so the speech source is not on screen. The caption does not describe it as a voice-over, and the crowd is folded into this speech entry. The short 3.2–3.4 s and 4.55–5.3 s events are weak on PANNs but are kept as part of the speech."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing is a low-confidence event (0.13) with BEATS at only 0.06 and PANNs at 0.2, so the taggers disagree. The caption does not mention singing and no one is singing on screen."
+  }
+ ],
+ "notes": "The caption's crowd of people talking is merged into the speech entry because it is speech-like and has no separate audio event. Child's breathing and object movement appear only as possible sounds in the video description with no audio event, so they are not listed.",
+ "remove": [
+  "background music",
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2728,
+  "output_tokens": 1794
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxFcL8W1SYueqsfXP"
+}

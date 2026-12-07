@@ -1,0 +1,69 @@
+{
+ "clip_id": "8-DsEUYJMJo_000442",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8-DsEUYJMJo_000442.events.json",
+  "video": "8-DsEUYJMJo_000442.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 5.45,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "a group of baby birds in a nest, opening their beaks wide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Bird-call labels appear in two windows, and the video shows baby birds in a nest with beaks open, a plausible source. Confidences are modest, but the sound is not to be removed in any case."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (confidence 0.56), but no instrument or performer is visible; the scene shows only a nest with birds, so the music is likely added in editing."
+  }
+ ],
+ "notes": "The clip shows a nest of baby birds with no people or instruments on screen. The bird sounds are plausibly on-screen, while the continuous music has no visible source.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2343,
+  "output_tokens": 819
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEDf7Voj4anJSyev"
+}

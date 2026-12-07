@@ -1,0 +1,138 @@
+{
+ "clip_id": "HqHNS2jKgu8_000115",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HqHNS2jKgu8_000115.events.json",
+  "video": "HqHNS2jKgu8_000115.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.05
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the clip (strongest at 0-3.05s, confidence 0.48), but the only person on screen is grooming the cat and is not speaking, so the voice has no visible source."
+  },
+  {
+   "name": "cat vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Growling",
+    "Roaring cats (lions, tigers)",
+    "Wild animals",
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.05
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "cat being groomed on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A cat is visible on screen throughout, and the animal and growling events match a cat's vocalizations; the larger-cat labels are probably mislabels of the same cat sound."
+  },
+  {
+   "name": "brushing rub",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 1.75
+    }
+   ],
+   "visible_source": "person grooming the cat with a brush",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brushing sound",
+   "reason": "A brief, low-confidence Rub event (0.27) heard only by BEATs (panns 0.0), though a brush is visible."
+  },
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gargling",
+   "reason": "Brief event heard only by BEATs (0.67) with PANNs at 0.0, and it overlaps the speech event, so it is likely a misdetection."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very brief event with confidence 0.3, where PANNs gives 0.01 and BEATs 0.6, so the two taggers disagree and no instrument or music source is visible."
+  }
+ ],
+ "notes": "The grooming scene has a single visible cat and person. Cat vocalizations are kept as on-screen; speech is removed because the person does not speak on screen. Weak single-model events are marked as false detections and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2942,
+  "output_tokens": 1996
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrfx5KSbQv9XQ1ow"
+}

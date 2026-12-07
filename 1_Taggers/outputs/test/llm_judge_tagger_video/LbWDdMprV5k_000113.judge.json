@@ -1,0 +1,143 @@
+{
+ "clip_id": "LbWDdMprV5k_000113",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LbWDdMprV5k_000113.events.json",
+  "video": "LbWDdMprV5k_000113.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Animal",
+    "Chicken, rooster",
+    "Domestic animals, pets",
+    "Bird",
+    "Cluck",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "chickens gathered near a red coop, pecking and moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chickens are visible for the whole clip and the chicken/rooster and cluck labels recur with moderate to strong BEATs scores, so the sound has a visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 1.65,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged with panns_conf of only 0.0 and 0.24 against BEATs 0.41 and 0.53, and no people are on screen, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "BEATs scores it at 0.7 but PANNs at only 0.09, and no sniffing source is clearly visible, so the evidence conflicts."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Short events with confidences of 0.14 to 0.19 and weak scores from both taggers, and no insects are visible."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A single label at confidence 0.14 with weak PANNs and BEATs scores, and no cat is visible."
+  }
+ ],
+ "notes": "Chicken-related labels were merged into one on-screen sound. Speech and sniff are left as uncertain, and insect and cat events as false detections. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3585,
+  "output_tokens": 1993
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmBtDpgTmRZK898f"
+}

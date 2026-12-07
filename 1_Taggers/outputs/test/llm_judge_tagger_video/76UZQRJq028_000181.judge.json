@@ -1,0 +1,67 @@
+{
+ "clip_id": "76UZQRJq028_000181",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "76UZQRJq028_000181.events.json",
+  "video": "76UZQRJq028_000181.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip with moderate confidence (0.58, both taggers agree), but the video reports the only person is not speaking on screen, and the scene shows a tennis player with no visible speaker. The voice is likely narration or voice-over."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two brief events with very low confidence (0.07 and 0.08) and weak scores from both taggers. The audio evidence is too thin to believe these sounds are present."
+  }
+ ],
+ "notes": "The tennis ball hits seen in the video (possible thunk or bounce sounds) have no matching audio event, so they are not listed. The speech is the only substantive sound and is removed as off-screen narration.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2091,
+  "output_tokens": 617
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJw9Pr2V3VZQXg1H"
+}

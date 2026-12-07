@@ -1,0 +1,78 @@
+{
+ "clip_id": "AeBc20MLAic_000248",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AeBc20MLAic_000248.events.json",
+  "video": "AeBc20MLAic_000248.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.95
+    },
+    {
+     "start": 3.85,
+     "end": 5.7
+    },
+    {
+     "start": 5.85,
+     "end": 6.5
+    },
+    {
+     "start": 7.1,
+     "end": 7.45
+    },
+    {
+     "start": 7.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in red shirt and safety goggles, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events (merged hierarchy and split duplicates) are heard, with beats_conf up to 0.7 and the strongest event at 7.9-10.02 s also heard by PANNs at 0.58. The video reports a man on screen who is speaking, so the source is visible. The weak 7.1-7.45 s event is kept within this sound."
+  },
+  {
+   "name": "hammer impact knocks",
+   "audioset_labels": [
+    "Bouncing",
+    "Knock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hammering",
+   "reason": "Bouncing (0.08) and Knock (0.07) are both very low-confidence and only weakly heard, with beats_conf near 0. The video shows hammering, which would make an impact sound plausible, but the audio evidence itself is too weak to trust."
+  }
+ ],
+ "notes": "The on-screen man is hammering and speaking, so the speech is visible and kept. The impact-like events are too weak to count, and nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2343,
+  "output_tokens": 1103
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrBQ1XMW8PUWKSdg"
+}

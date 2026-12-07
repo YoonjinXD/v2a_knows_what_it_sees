@@ -1,0 +1,105 @@
+{
+ "clip_id": "lBkMCUiitNU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lBkMCUiitNU_000030.events.json",
+  "video": "lBkMCUiitNU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.1
+    },
+    {
+     "start": 5.2,
+     "end": 5.55
+    },
+    {
+     "start": 7.35,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "men on screen holding microphones, with speaking on screen reported",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are moderately confident, with BEATs strong (0.64 and 0.67) and PANNs weaker, and the video reports people speaking on screen. Speech is the most plausible on-screen sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing",
+    "Female singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing labels are all low confidence (0.09 to 0.22) and disagree on the type of singer. The video reports no singing on screen, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events are weak (0.21 to 0.26 confidence) and no instrument is visible. Performers with microphones are on screen, so it could be live singing or music added in editing."
+  }
+ ],
+ "notes": "Confidences are low across the board. Speech is the only sound with a reasonably strong, consistent detection. Nothing is removed because the remaining sounds are weak or ambiguous.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2605,
+  "output_tokens": 2169
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iCm5HurKLyyewsjT"
+}

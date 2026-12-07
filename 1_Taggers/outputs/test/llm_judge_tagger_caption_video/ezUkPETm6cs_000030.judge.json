@@ -1,0 +1,67 @@
+{
+ "clip_id": "ezUkPETm6cs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ezUkPETm6cs_000030.events.json",
+  "video": "ezUkPETm6cs_000030.video_tags.json",
+  "caption": "ezUkPETm6cs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine idling",
+   "audioset_labels": [
+    "Engine",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "stationary motorcycle engine and exhaust shown in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Engine and medium-engine events are weak individually (confidence about 0.08 to 0.10), but the caption describes an idling medium engine and the video shows a motorcycle engine, so the source is visible."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "motorcycle, stationary on paved surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle event spans the whole clip with confidence 0.32 from both taggers, the caption mentions a vehicle and a motorcycle, and the video shows a motorcycle."
+  }
+ ],
+ "notes": "The caption's later mention of a motorcycle sound is covered by the same visible motorcycle. No speech or music is reported by the caption or taggers. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2629,
+  "output_tokens": 849
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41EK6qYkkgYT1bq"
+}

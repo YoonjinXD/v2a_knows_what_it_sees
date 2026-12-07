@@ -1,0 +1,100 @@
+{
+ "clip_id": "g-FzdV9ZTJQ_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g-FzdV9ZTJQ_000018.events.json",
+  "video": "g-FzdV9ZTJQ_000018.video_tags.json",
+  "caption": "g-FzdV9ZTJQ_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.1,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "human speech",
+   "reason": "Two brief Speech events, each weak and heard mainly by one tagger (PANNs 0.11 and 0.02, BEATs 0.43 and 0.52). The caption reports no speech and no people are on screen, so the detection is inconsistent."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine revving, which fits the Vehicle and Car events at 4.5-5.1 s. But both taggers are very weak (confidence 0.08-0.11), and the video shows only kittens and blankets, so the evidence conflicts."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Only the caption mentions a sneeze at the start of the clip, with no matching audio event and no timing. Nothing visible clearly produces it."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "Only the caption mentions footsteps, with no audio event and no timing. No walking person or animal is visible, though the kittens are moving."
+  },
+  {
+   "name": "rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling",
+   "reason": "Only the caption mentions a rustling sound, with no audio event and no timing. The blankets could plausibly make it, but the evidence is thin."
+  }
+ ],
+ "notes": "The caption's sound list (sneeze, car, footsteps, rustling) is only weakly supported by the taggers. Speech is rejected because the caption denies it. No sound is marked for removal, since nothing is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2539,
+  "output_tokens": 1712
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDRjoSeSVT9gFLCF"
+}

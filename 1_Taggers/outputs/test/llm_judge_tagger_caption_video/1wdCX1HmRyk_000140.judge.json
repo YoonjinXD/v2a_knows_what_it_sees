@@ -1,0 +1,112 @@
+{
+ "clip_id": "1wdCX1HmRyk_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1wdCX1HmRyk_000140.events.json",
+  "video": "1wdCX1HmRyk_000140.video_tags.json",
+  "caption": "1wdCX1HmRyk_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers with moderate confidence (0.54) and the caption confirms a man speaking. The video shows one person interacting with a phone, with no one speaking on screen, and the caption says it is not a voice-over, so the speaker is off screen."
+  },
+  {
+   "name": "hammer strike",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hammer hitting",
+   "reason": "The caption describes a hammer hitting something at the start, but the tagger confidence is very low (0.06, BEATs 0.02). No hammer is visible, only other tools on the surface, so the evidence conflicts."
+  },
+  {
+   "name": "clinking cutlery or dishes",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clinking cutlery",
+   "reason": "Cutlery and dishes events overlap at 1.9 to 3.2 s with PANNs support (0.38 to 0.42) but BEATs is weak (0.04). The caption does not describe this sound, and no cutlery or dishes are visible on screen."
+  },
+  {
+   "name": "tapping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "The caption mentions a tap after the speech, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A brief event at 8.3 to 8.95 s with very low confidence (0.1) from both taggers, and the caption does not mention it. It is too weak to trust."
+  }
+ ],
+ "notes": "The video shows a hand with a smartphone and tools, with no visible speaker, so the speech is the main off-screen candidate. The hammer and cutlery sounds are ambiguous and are kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1698
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxfugzPfC5xbXaTmk"
+}

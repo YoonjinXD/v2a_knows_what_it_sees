@@ -1,0 +1,100 @@
+{
+ "clip_id": "guYWKdxrtIg_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "guYWKdxrtIg_000030.events.json",
+  "video": "guYWKdxrtIg_000030.video_tags.json",
+  "caption": "guYWKdxrtIg_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric guitar music",
+   "audioset_labels": [
+    "Guitar",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Bass guitar",
+    "Electric guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "electric guitar",
+   "reason": "Strong tagger support (Music 0.73 and 0.78 confidence, Guitar and Plucked string instrument on both models), and the caption describes an electric guitar melody and strumming with no speech. The video is a static image of an effects pedal on carpet with no person or guitar playing visible, so the music source is not shown."
+  },
+  {
+   "name": "effects unit / electronic tuner sounds",
+   "audioset_labels": [
+    "Electronic tuner",
+    "Effects unit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic effects",
+   "reason": "Brief, low-confidence events (0.16 to 0.27) with weak PANNs scores, and the caption does not mention them. They are too inconsistent to believe."
+  },
+  {
+   "name": "guitar tapping",
+   "audioset_labels": [
+    "Tapping (guitar technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar tapping",
+   "reason": "A single 0.3 s event at 0.08 confidence, heard weakly by both taggers and not in the caption, so it is too weak to count."
+  }
+ ],
+ "notes": "The caption's music description is consistent with the guitar tagger events, and nothing on screen produces sound: the only visible object is a pedal in a static image. Off-screen music is removed. The weak effects and tapping events are kept as false detections and not removed.",
+ "remove": [
+  "electric guitar"
+ ],
+ "usage": {
+  "input_tokens": 3504,
+  "output_tokens": 1529
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWJ1CKsNgZoEu9o1"
+}

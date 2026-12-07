@@ -1,0 +1,68 @@
+{
+ "clip_id": "Ax1rIOmzMWY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ax1rIOmzMWY_000000.events.json",
+  "video": "Ax1rIOmzMWY_000000.video_tags.json",
+  "caption": "Ax1rIOmzMWY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing (fly, bee)",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a fly resting in close-up, visible for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping insect labels over the full clip (confidence 0.66-0.73, both taggers agree) match the caption's fly and bee buzzing, and a fly is visible in close-up for the whole clip."
+  },
+  {
+   "name": "mosquito buzzing",
+   "audioset_labels": [
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mosquito buzzing",
+   "reason": "Two brief mosquito events with low confidence (0.16 and 0.25) and weak agreement between taggers; the caption does not mention a mosquito and no mosquito is visible."
+  }
+ ],
+ "notes": "The video is a static close-up image of a fly with a sound-effect icon and 'Efectos de sonido' text overlay, so the buzzing is probably a sound effect, but its source is depicted on screen and it is kept as on_screen. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2616,
+  "output_tokens": 933
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQqjeajoP4qrvuqW"
+}

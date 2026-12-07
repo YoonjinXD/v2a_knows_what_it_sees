@@ -1,0 +1,126 @@
+{
+ "clip_id": "19_c58yNYVw_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "19_c58yNYVw_000010.events.json",
+  "video": "19_c58yNYVw_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "thunder and rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunder and rain are tagged at moderate confidence (0.40 to 0.47) by both models over 0-1.7 s, but the description shows a desolate landscape with no visible storm or rain, so the source is not confirmed. A later thunder event at 2.55-3.5 s is weak (0.14-0.15) and is not counted here."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at low confidence (0.19 to 0.20) in two brief events, with PANNs and BEATs both weak. The person on screen is not speaking, so the detection is too thin to believe."
+  },
+  {
+   "name": "housefly or mosquito buzzing",
+   "audioset_labels": [
+    "Insect",
+    "Fly, housefly",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Only BEATs hears this event (0.56 to 0.60), and PANNs scores it at 0, so it is heard by one tagger only. No insect is visible."
+  },
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Bleat",
+    "Sheep",
+    "Animal",
+    "Goat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "sheep visible in the scene, grazing at 0-1 s",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Both models agree on bleating or sheep at moderate confidence (0.31 to 0.38) over 4.8-6.1 s. Sheep appear on screen but only in the 0-1 s grazing segment, so it is unclear whether they are the source of the later sound."
+  },
+  {
+   "name": "slosh",
+   "audioset_labels": [
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid sloshing",
+   "reason": "A single brief event at very low confidence (0.06), with BEATs at 0.0, so it is too weak to believe."
+  }
+ ],
+ "notes": "The video has an edited overlay and no visible storm, speaker, or insect. Only the sheep sound has a plausible visible source, and only at 0-1 s. Nothing is marked for removal because the thunder and sheep verdicts are uncertain and the remaining sounds are false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2813,
+  "output_tokens": 2129
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9m6P9CAiScoAQNw"
+}

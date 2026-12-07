@@ -1,0 +1,122 @@
+{
+ "clip_id": "rglibN33aks_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rglibN33aks_000012.events.json",
+  "video": "rglibN33aks_000012.video_tags.json",
+  "caption": "rglibN33aks_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "printer sound",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "printer",
+   "reason": "A single brief event at 0.3 s with very low confidence (0.09), heard weakly by PANNs (0.16) and barely by BEATs (0.02). The caption does not mention it and nothing in the video suggests a printer."
+  },
+  {
+   "name": "power windows motor, early cluster",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric motor",
+   "reason": "Two overlapping weak tagger events (power windows conf 0.14, vehicle conf 0.08) with low scores from both models. The caption does not mention them, so the evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "power windows motor, late event",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.15,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric window motor",
+   "reason": "Confidence is 0.33 but the two taggers disagree strongly (BEATs 0.63, PANNs 0.02), so the detection is inconsistent. The caption does not mention it."
+  },
+  {
+   "name": "door or drawer closing",
+   "audioset_labels": [
+    "Cupboard open or close",
+    "Drawer open or close"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cupboard door closing",
+   "reason": "The caption describes repeated sliding-door sounds that roughly match these events, but both taggers are weak (confidence 0.06 and 0.1). No cupboard or drawer is visible, only a key fob, a parked SUV and a garage, so the evidence conflicts."
+  },
+  {
+   "name": "ticking click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "key fob buttons being pressed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "key fob clicking",
+   "reason": "The caption describes repeated ticks, and the video shows a hand holding a key fob that could produce clicks. No tagger event supports it and it has no timing, so it is uncertain and not removed."
+  },
+  {
+   "name": "generic impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a generic impact sound, but no tagger event supports it and nothing visible clearly produces an impact. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Every tagger event is weak (confidence 0.33 or lower), and the caption gives no speech or music. The video shows a key fob and a parked SUV in a garage, with no visible door, drawer or printer, so nothing is confidently off-screen and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2748,
+  "output_tokens": 2379
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcPX8xoBsi7F2wF"
+}

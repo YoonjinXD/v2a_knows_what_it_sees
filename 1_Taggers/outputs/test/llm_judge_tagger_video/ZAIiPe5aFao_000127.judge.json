@@ -1,0 +1,44 @@
+{
+ "clip_id": "ZAIiPe5aFao_000127",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZAIiPe5aFao_000127.events.json",
+  "video": "ZAIiPe5aFao_000127.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound (possibly woodpecker pecking)",
+   "audioset_labels": [
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "woodpecker pecking at the tree trunk",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodpecker pecking",
+   "reason": "Both taggers fire only weakly (confidence 0.17 and 0.10) on a brief 1.6 s event. The clip shows a woodpecker, so any real sound would likely be on-screen, and the audio evidence is too thin to confirm a separate off-screen sound."
+  }
+ ],
+ "notes": "Only two low-confidence events, both in the 7.35-8.95 s window. Neither is strong enough to keep as an off-screen sound, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2041,
+  "output_tokens": 605
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i64rz6zLKz4x7sm9"
+}

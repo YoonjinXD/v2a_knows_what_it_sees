@@ -1,0 +1,66 @@
+{
+ "clip_id": "s2N0szde6QA_000095",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "s2N0szde6QA_000095.events.json",
+  "video": "s2N0szde6QA_000095.video_tags.json",
+  "caption": "s2N0szde6QA_000095.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected across the clip by the taggers (confidence 0.53, moderate) and the caption reports a woman speaking. The video shows one elderly man who is not speaking on screen, so the speaker's identity and visibility conflict and cannot be resolved."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "birds in cages, moving around",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no matching audio event, so its timing is unknown. Birds are visible in the cages, but the sound may not be present, so it is left uncertain and not removed."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Only the caption mentions a duck quacking, with no audio event and no duck visible in the video. The sound's presence and timing are unconfirmed, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "Speech is the only tagged sound. The caption's woman speaker does not match the single elderly man on screen, which keeps the speech verdict uncertain. The bird and duck sounds come only from the caption and have no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2348,
+  "output_tokens": 1233
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznAaRRbFhbknzuyi"
+}

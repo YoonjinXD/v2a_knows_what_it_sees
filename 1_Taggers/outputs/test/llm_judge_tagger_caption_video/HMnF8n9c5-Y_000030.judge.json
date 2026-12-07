@@ -1,0 +1,82 @@
+{
+ "clip_id": "HMnF8n9c5-Y_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HMnF8n9c5-Y_000030.events.json",
+  "video": "HMnF8n9c5-Y_000030.video_tags.json",
+  "caption": "HMnF8n9c5-Y_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "baby in swing crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers hear infant crying from 0.65 to 5.75 s at moderate confidence, the caption describes a baby crying, and the video shows a baby crying in a swing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 0.65
+    },
+    {
+     "start": 5.85,
+     "end": 6.35
+    },
+    {
+     "start": 7.1,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three brief Speech events at about 0.27 confidence are heard only by BEATs (PANNs scores about 0.01), and the caption reports no speech and the video shows no one speaking."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "The caption mentions a cough between the cries, but no audio event supports it and it has no timing, so it is kept as uncertain."
+  }
+ ],
+ "notes": "The baby cry is the only well-supported sound and is visible. Speech tagger hits are weak and likely spurious. The caption-only cough is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2586,
+  "output_tokens": 1082
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRptipyjsJ7xQddu"
+}

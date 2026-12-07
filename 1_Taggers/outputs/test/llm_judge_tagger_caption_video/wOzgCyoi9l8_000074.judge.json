@@ -1,0 +1,55 @@
+{
+ "clip_id": "wOzgCyoi9l8_000074",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wOzgCyoi9l8_000074.events.json",
+  "video": "wOzgCyoi9l8_000074.video_tags.json",
+  "caption": "wOzgCyoi9l8_000074.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gibbon calls",
+   "audioset_labels": [
+    "Bird",
+    "Owl",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "gibbon perched on a tree branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal call",
+   "reason": "The taggers give only weak, low-confidence animal, bird and owl labels, but the caption describes repeated high and low animal calls, and the video shows a gibbon, the only visible sound source. The bird and owl labels likely mislabel the gibbon's calls, so the calls are kept as on-screen."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The tagger confidences are all low (0.08 to 0.21), so the event labels are unreliable. The merged animal-call sound is judged on screen, and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2630,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDvoqrBhKZc3pfmb"
+}

@@ -1,0 +1,147 @@
+{
+ "clip_id": "fFSnuSjcrzw_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fFSnuSjcrzw_000039.events.json",
+  "video": "fFSnuSjcrzw_000039.video_tags.json",
+  "caption": "fFSnuSjcrzw_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and man)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    },
+    {
+     "start": 2.9,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by both taggers (strong in the 2.9-6.4 and 6.7-10.02 events, weaker at 0-0.55) and the caption describes a child and a man speaking. The video has no people on screen and shows only an alligator, so the speech is off-screen."
+  },
+  {
+   "name": "motorcycle or vehicle engine",
+   "audioset_labels": [
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The caption describes a motorcycle engine at the start, but the taggers are weak (Motorcycle 0.08, Vehicle 0.23 and 0.11). No vehicle is visible, so the evidence conflicts and the sound is left in place."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [
+    "Jackhammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    },
+    {
+     "start": 5.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "Only BEATs hears the two brief jackhammer events (BEATs 0.65 and 0.59, PANNs 0.0). The caption does not mention it, so the detection is too weak to trust."
+  },
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 4.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snoring",
+   "reason": "One brief event heard only by BEATs (0.56, PANNs 0.0), with no caption support and no visible sleeping animal or person."
+  },
+  {
+   "name": "cat",
+   "audioset_labels": [
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A brief, very low-confidence event (0.10 mean, both taggers weak) with no caption support and no cat visible."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "The caption mentions a cough, but no audio event supports it and it has no timing, so it may not be present and is never removed."
+  }
+ ],
+ "notes": "The alligator is visible and its mouth movements could make chomping or snapping sounds, but no audio event or caption supports those sounds, so none are listed. The Child speech event is merged into the speech sound. The video has an edited overlay, which does not change the verdicts.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2978,
+  "output_tokens": 2434
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2SKEv2JkZnG3ja"
+}

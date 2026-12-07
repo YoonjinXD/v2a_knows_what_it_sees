@@ -1,0 +1,112 @@
+{
+ "clip_id": "PMlDxwK0ZoI_000190",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PMlDxwK0ZoI_000190.events.json",
+  "video": "PMlDxwK0ZoI_000190.video_tags.json",
+  "caption": "PMlDxwK0ZoI_000190.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.85
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "woman seated in the room, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech in the first 6.85 s (conf 0.68) and a weaker burst at 8.65-9.6 s (conf 0.41). The caption confirms speech and the video shows one woman speaking on screen. The caption also mentions a man speaking, which may be off-screen, but the taggers do not separate the voices, so the speech is kept as on-screen."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "The room-acoustics label appears in two brief events, each at confidence 0.11-0.14, and neither tagger is confident. The caption does not mention it."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Animal, cat and pet labels all overlap in a single brief window at 6.4-7.35 s, with confidence 0.08-0.14 and weak agreement between taggers (cat beats_conf 0.03). The caption and video show no animal, so the detection is too weak to trust."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Only the caption mentions a baby crying, with no audio event to give timing. No baby is visible, so the sound may be off-screen, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "Only the caption mentions a man laughing, with no audio event to give timing. No laughing man is visible, but the evidence is too thin to decide and the sound is not removed."
+  }
+ ],
+ "notes": "The caption's sequence of speakers (man, woman) is not fully separated by the taggers, so the speech entry may mix an off-screen man's voice with the on-screen woman. The video suggests a typing sound from the laptop, but no audio event or caption supports it, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2718,
+  "output_tokens": 2184
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVzgru5dCWUxdrXg"
+}

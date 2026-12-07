@@ -1,0 +1,62 @@
+{
+ "clip_id": "XYcdPpBzgnI_000075",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XYcdPpBzgnI_000075.events.json",
+  "video": "XYcdPpBzgnI_000075.video_tags.json",
+  "caption": "XYcdPpBzgnI_000075.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wood chopping",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "person chopping wood in the muddy yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "The Chop event is weak (confidence 0.08) but the caption describes wood being chopped and the video shows a person chopping wood, so the source is visible and should be kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief Vehicle event at confidence 0.11 with weak PANNs (0.15) and BEATs (0.07) scores, not mentioned by the caption and no vehicle visible in the scene."
+  }
+ ],
+ "notes": "The caption also mentions a hammer hitting wood, which is plausibly part of the same chopping activity and has no separate audio event, so it was not listed as a separate sound. No speech or music is reported by either the caption or the video.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2450,
+  "output_tokens": 864
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7vLFmqpHMPCWLbK"
+}

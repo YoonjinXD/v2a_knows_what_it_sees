@@ -1,0 +1,63 @@
+{
+ "clip_id": "L-P2xqZMI8E_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L-P2xqZMI8E_000050.events.json",
+  "video": "L-P2xqZMI8E_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or boat sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat, rowboat and vehicle labels at 8.0-8.95 s all have confidence around 0.08, with BEATs scores of 0.00-0.03, so only the weak PANNs model hears them. The clip shows only an aquarium with no boat or vehicle."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 6.4-7.05 s with confidence 0.08 (PANNs 0.13, BEATs 0.02) is too weak to believe. Nothing on screen is a vehicle."
+  }
+ ],
+ "notes": "All audio events are low-confidence and mostly heard by one tagger only. The video shows an aquarium with no people or instruments, and the only visible source is water flow, which the taggers did not detect. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2155,
+  "output_tokens": 780
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gu8QR6Yrzz3AdeTX"
+}

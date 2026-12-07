@@ -1,0 +1,92 @@
+{
+ "clip_id": "5VYm2PFJ9iM_000376",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5VYm2PFJ9iM_000376.events.json",
+  "video": "5VYm2PFJ9iM_000376.video_tags.json",
+  "caption": "5VYm2PFJ9iM_000376.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (funk/jazz fusion instrumental)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "trumpet player is visible, but the drums, bass, keyboard and guitar heard in the caption are not shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at 0.66 confidence and the caption confirms instrumental music. A trumpet is visible, but the other instruments are not shown and the video is a static image with an overlay, so the source cannot be settled."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "person playing trumpet against a plain white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Brass and trumpet events are heard in two spans at low to moderate confidence (0.1 to 0.27), and the caption describes a trumpet solo. The trumpet player is visible, so the source is on screen."
+  },
+  {
+   "name": "funk and swing genre labels",
+   "audioset_labels": [
+    "Funk",
+    "Swing music",
+    "Jazz"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "funk music",
+   "reason": "Genre labels fire only briefly at confidence 0.07 to 0.08, with both taggers weak, and the caption does not name these genres as separate sounds. They are too weak to believe."
+  }
+ ],
+ "notes": "The caption also mentions drum set, bass guitar, keyboard and guitar. These are only part of the music description with no separate audio events, so they are not listed as separate sounds and are covered by the background music entry. The trumpet tagger timings (5.75 to 8.95 s) differ somewhat from the caption's description of the solo at the start.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2958,
+  "output_tokens": 1771
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx3xY9Ncuc8dEbgwy"
+}

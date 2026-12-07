@@ -1,0 +1,81 @@
+{
+ "clip_id": "jgDWimc8k7k_000232",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jgDWimc8k7k_000232.events.json",
+  "video": "jgDWimc8k7k_000232.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.57). The only person visible is a referee who is not speaking, and the video has an edited overlay, so the speech is likely commentary or voice-over rather than an on-screen source."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "A brief event at very low confidence (0.18; PANNs 0.10, BEATs 0.26). The scene is a hockey game with no basketball visible, so the detection is weak and inconsistent with the video."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A very short event at near-zero confidence (0.06; BEATs 0.01), heard weakly by PANNs alone. The audio evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Speech is the only sound with meaningful tagger support. The two short events are low-confidence detections that do not match the hockey scene and are treated as false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2076,
+  "output_tokens": 997
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfXCR2wvaTatVeb"
+}

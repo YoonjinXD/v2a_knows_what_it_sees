@@ -1,0 +1,114 @@
+{
+ "clip_id": "DV9DC4wwhfo_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DV9DC4wwhfo_000050.events.json",
+  "video": "DV9DC4wwhfo_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cooking utensil clatter (stirring, cutlery, pans)",
+   "audioset_labels": [
+    "Stir",
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a hand stirring food in a pan on a stove, with chopsticks and pan visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "utensil clatter",
+   "reason": "The person is visibly stirring food in a pan with chopsticks, which matches the stir, cutlery and pan sounds. The tagger confidences are low (0.09 to 0.23), but the source is shown on screen, so the sound is kept."
+  },
+  {
+   "name": "sizzling food",
+   "audioset_labels": [
+    "Frying (food)",
+    "Sizzle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "food in a pan on a stove",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sizzling food",
+   "reason": "Both labels are brief and very weak (confidence 0.06 to 0.07; BEATS scores 0.02 to 0.03), so the sizzle is probably not present even though food is in a pan."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The video shows one person stirring food and not speaking (speaking_on_screen is false), so the speech is narration or a voice from outside the frame. Both taggers hear it at moderate confidence (0.28 and 0.44)."
+  },
+  {
+   "name": "metal scraping or rasping",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scraping",
+   "reason": "This is a 0.3 second event heard only by BEATS (0.6) with PANNs at 0.0, so it is too weak and inconsistent to believe."
+  }
+ ],
+ "notes": "The 'Inside, small room' tag (2.9 to 3.2 s, confidence 0.09) is a weak room-acoustics label that falls within the speech span, so it was not listed as a separate sound. The kitchen sounds are merged into one group because they all come from the same visible stirring action.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 1817
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwP4kpJKgZ3BR57J"
+}

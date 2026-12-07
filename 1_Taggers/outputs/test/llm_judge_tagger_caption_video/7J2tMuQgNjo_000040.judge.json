@@ -1,0 +1,107 @@
+{
+ "clip_id": "7J2tMuQgNjo_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7J2tMuQgNjo_000040.events.json",
+  "video": "7J2tMuQgNjo_000040.video_tags.json",
+  "caption": "7J2tMuQgNjo_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "man sitting by a canal, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech tagged at 0.0-7.7s with moderate confidence (0.53, both taggers). The caption confirms a man speaking, the caption reports no voice-over, and the video shows one person speaking on screen."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief event at 0.3-1.3s with very low confidence (0.10; panns 0.11, beats 0.08). The caption does not mention an animal here and no animal is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water flowing in a canal (the video does not show surf or an ocean)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "waves crashing",
+   "reason": "Ocean and surf events at 5.45-6.1s and 7.7-10.01s have low confidence (0.07-0.16, beats often near 0). The caption reports waves crashing at the end, but the visible water is a canal, so the source is unclear."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no audio event and no timing. No dog is visible, so it may not be present and is not removed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no audio event and no timing. No bird is described in the video, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "Outdoor ambience (Outside, rural or natural, 0.65-1.3s, conf 0.08) was not listed as a separate sound because it is weak, overlaps the animal event, and is not supported by the caption. The video has an edited overlay, which does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2739,
+  "output_tokens": 2098
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUZR6jwjEG36iFDq"
+}

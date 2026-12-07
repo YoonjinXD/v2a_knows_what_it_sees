@@ -1,0 +1,157 @@
+{
+ "clip_id": "-S-TDT5oq0Q_000290",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-S-TDT5oq0Q_000290.events.json",
+  "video": "-S-TDT5oq0Q_000290.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 3.65,
+     "end": 4.15
+    },
+    {
+     "start": 4.3,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "herd of cattle moving and grazing in the open field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cattle mooing",
+   "reason": "Moo and cattle labels are strong (confidence about 0.56-0.58 in the first event, both taggers agree) and the herd of cattle is visible throughout the clip."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across most of the clip with moderate confidence (0.36-0.49) from both taggers, but the video reports no one speaking or singing on screen, and the visible sources are cattle and horses."
+  },
+  {
+   "name": "animal growl or wild cat call",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wild animal roar",
+   "reason": "Three overlapping labels are all weak (confidence 0.14-0.19) and the video shows no lions or tigers, so the evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "two people riding horses across the field",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Horse and Animal labels are very weak (confidence 0.12-0.15) and brief, although horses are visible, so the detection is unreliable."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "One brief event with low confidence (0.14) from both taggers, and no birds are mentioned in the video."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very low confidence (0.07) and very brief, with near-zero BEATs scores, and the open field shows no sea."
+  }
+ ],
+ "notes": "Cattle mooing is on screen and kept. Speech is the main candidate for removal because no one on screen is speaking. The remaining weak events are judged false detections and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3274,
+  "output_tokens": 1916
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEU2sNZfdQ6xa43W"
+}

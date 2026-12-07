@@ -1,0 +1,84 @@
+{
+ "clip_id": "V5a0OUeceeY_000042",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V5a0OUeceeY_000042.events.json",
+  "video": "V5a0OUeceeY_000042.video_tags.json",
+  "caption": "V5a0OUeceeY_000042.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sniffing",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "A 0.2 s Sniff event heard only by BEATs (0.62) with PANNs at 0.0 and a low mean confidence of 0.31; the caption does not mention it, so it is too weak to trust."
+  },
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.85,
+     "end": 5.4
+    }
+   ],
+   "visible_source": "snake coiled on the forest floor",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing snake",
+   "reason": "The caption describes a hissing sound and a snake is visible, which would make it on-screen, but the Snake event is brief and only BEATs hears it strongly (0.71 vs PANNs 0.01), so the evidence is thin."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "The caption mentions a series of clicking sounds, but no audio event or visible source supports it and it has no timing."
+  },
+  {
+   "name": "sizzling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sizzling sound",
+   "reason": "The caption mentions a sizzling sound, but no audio event or visible source supports it and it has no timing."
+  }
+ ],
+ "notes": "The clip is a silent-looking forest scene with a visible snake and no speech or music. Tagger confidences are low overall, and the caption's clicking and sizzling sounds have no matching events, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2408,
+  "output_tokens": 1748
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXnGCJKMF5PX5g8s"
+}

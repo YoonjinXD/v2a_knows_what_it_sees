@@ -1,0 +1,103 @@
+{
+ "clip_id": "ihuAByGN8HQ_000480",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ihuAByGN8HQ_000480.events.json",
+  "video": "ihuAByGN8HQ_000480.video_tags.json",
+  "caption": "ihuAByGN8HQ_000480.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The tagger reports Music across the whole clip (confidence 0.59) and the caption describes instrumental funk rock music. The video is a static image of toys with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Cymbal",
+    "Percussion",
+    "Rimshot",
+    "Hi-hat",
+    "Drum roll",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Several drum-related tagger labels cover 8.0 to 10.01 s with moderate confidence (Drum kit 0.45, Snare drum 0.39), and the caption mentions a syncopated drum beat. No drum kit or drummer is visible in the static toy image, so the drums are off-screen."
+  },
+  {
+   "name": "psychedelic rock",
+   "audioset_labels": [
+    "Psychedelic rock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "psychedelic rock",
+   "reason": "A single brief event with confidence 0.07, heard weakly by PANNs (0.13) and essentially not by BEATs (0.01). The caption does not mention it, so it is likely a false detection and is a genre label rather than a distinct sound."
+  },
+  {
+   "name": "tapping and ticking sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "The caption mentions a tap and a tick, but no audio event supports them and they have no timing. The evidence is too thin to decide, so the sound is kept."
+  }
+ ],
+ "notes": "The clip is a static image of toys with an edited overlay and no visible people or instruments. The music and the drum kit are the main sounds and are judged off-screen. The drum timing is taken from the tagger events (8.0 to 10.01 s) and the music spans the full clip.",
+ "remove": [
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 3066,
+  "output_tokens": 1844
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvMC38ebuwKKb9KZ"
+}

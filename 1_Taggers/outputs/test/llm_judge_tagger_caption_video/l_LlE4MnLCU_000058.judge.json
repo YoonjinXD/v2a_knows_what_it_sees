@@ -1,0 +1,86 @@
+{
+ "clip_id": "l_LlE4MnLCU_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l_LlE4MnLCU_000058.events.json",
+  "video": "l_LlE4MnLCU_000058.video_tags.json",
+  "caption": "l_LlE4MnLCU_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Bird",
+    "Fowl",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "The caption describes chicken clucking, and several overlapping tagger events cover the clip, but all tagger confidences are low (0.08 to 0.33) and the two taggers often disagree. The video shows only a ferret being petted in a basket, so no visible source produces the sound, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "motor running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor engine",
+   "reason": "Only the caption mentions a motor running at the start, with no matching audio event and no timing. Nothing in the video shows a motor, but the sound is unconfirmed, so it is not removed."
+  },
+  {
+   "name": "rodent squeak",
+   "audioset_labels": [
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 2.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rodent squeak",
+   "reason": "A single brief event at 2.4 to 2.7 s is heard by BEATs only (0.59) while PANNs scores it 0.0, and the caption does not mention it. The detection is too weak and inconsistent to believe."
+  }
+ ],
+ "notes": "The chicken-related tagger events were merged into one sound. The caption's motor sound has no audio event and is listed as uncertain. Nothing is marked for removal because the chicken evidence is weak and no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3680,
+  "output_tokens": 1614
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzV47AN29KCSwaSj6"
+}

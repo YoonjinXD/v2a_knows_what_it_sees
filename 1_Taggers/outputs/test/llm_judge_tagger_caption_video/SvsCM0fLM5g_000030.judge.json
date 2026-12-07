@@ -1,0 +1,65 @@
+{
+ "clip_id": "SvsCM0fLM5g_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SvsCM0fLM5g_000030.events.json",
+  "video": "SvsCM0fLM5g_000030.video_tags.json",
+  "caption": "SvsCM0fLM5g_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "steel guitar playing",
+   "audioset_labels": [
+    "Steel guitar, slide guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "person playing pedal steel guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steel guitar",
+   "reason": "The video shows a person playing a pedal steel guitar throughout, and the caption describes a melody played on steel guitar. The Guitar and Plucked string labels are the same instrument, and the brief low-confidence Guitar events (6.1-6.4 s, 7.7-9.98 s) and Plucked string event (8.3-8.95 s) are treated as parts of this continuous sound."
+  },
+  {
+   "name": "background music backing track",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.72), and the caption describes a backing track with acoustic guitar, drums and bass that are not visible. The caption says it is not a background score, so the backing could be part of the performance mix, and it is not removed."
+  }
+ ],
+ "notes": "The Guitar, Musical instrument and Plucked string labels were merged into the visible steel guitar sound. No speech is reported by either the tagger or the caption, and the video shows no speaker or singer. The caption's mention of drums, bass and acoustic guitar has no matching audio events, so it was not listed as separate sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2982,
+  "output_tokens": 1416
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8Am6E7MD1BUXMbh"
+}

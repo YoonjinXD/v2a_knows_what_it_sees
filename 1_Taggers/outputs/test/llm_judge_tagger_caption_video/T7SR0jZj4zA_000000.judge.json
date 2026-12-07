@@ -1,0 +1,90 @@
+{
+ "clip_id": "T7SR0jZj4zA_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T7SR0jZj4zA_000000.events.json",
+  "video": "T7SR0jZj4zA_000000.video_tags.json",
+  "caption": "T7SR0jZj4zA_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Ambient music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged over 0-7.15s by both taggers at moderate confidence (0.39), with brief weaker hits later, but the caption's yes/no answer says no music is present and no instrument or performer is visible; the conflict leaves it uncertain. Ambient music (2.25-3.5s, conf 0.16) is merged in as a hierarchy duplicate."
+  },
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.85
+    },
+    {
+     "start": 3.6,
+     "end": 4.05
+    },
+    {
+     "start": 6.7,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gong",
+   "reason": "Three gong events are tagged with moderate confidence (0.25-0.32), but PANNs is weak on them (0.02-0.17) and the caption does not mention a gong. No gong or percussion is visible, so the evidence is inconsistent and it is left undecided."
+  },
+  {
+   "name": "whoosh, low rumble and high-pitched whine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption describes a loud whoosh, a low rumble and a high-pitched whine, but no audio event supports them and they have no timing. The video shows aerial city views with no visible source, so the sound is left uncertain and not removed."
+  }
+ ],
+ "notes": "Video is aerial footage with an edited overlay and no visible sound sources or people. Speech is absent from both the tagger and caption outputs. The music and gong evidence is the only tagger support, and the caption contradicts the music.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2649,
+  "output_tokens": 1804
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFCFcidXeF2vGNJ"
+}

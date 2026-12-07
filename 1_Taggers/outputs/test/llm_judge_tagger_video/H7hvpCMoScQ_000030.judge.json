@@ -1,0 +1,80 @@
+{
+ "clip_id": "H7hvpCMoScQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H7hvpCMoScQ_000030.events.json",
+  "video": "H7hvpCMoScQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers hear dog or animal sounds across most of the clip (Dog mean confidence 0.4, PANNs 0.54), but the video shows only a wind turbine and a cloudy sky, with no dog or animal in view. The sound is therefore present with no visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events with low confidence (0.28 and 0.26). The second is heard only by BEATs (PANNs 0.0), and no people are on screen. The evidence is too weak to believe speech is present."
+  }
+ ],
+ "notes": "The visible wind turbine's whirring has no matching audio event, so it is not listed. The dog-like events are one sound with several spans, judged off-screen because no animal is shown. Their tagger confidences are modest, so this verdict relies on the absence of any visible source.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2921,
+  "output_tokens": 1197
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBF8D6mq6BnG2RPm"
+}

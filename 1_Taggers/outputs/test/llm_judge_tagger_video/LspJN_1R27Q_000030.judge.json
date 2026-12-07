@@ -1,0 +1,67 @@
+{
+ "clip_id": "LspJN_1R27Q_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LspJN_1R27Q_000030.events.json",
+  "video": "LspJN_1R27Q_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.53 PANNs, 0.58 BEATs), but no person is on screen speaking or singing and the only visible source is a dog, so the voice is likely narration or voice-over added in editing (the video also has an edited overlay)."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Both sneeze events are brief or low-confidence (0.07 and 0.19 overall), with BEATs scoring 0.01 and 0.09, so the audio evidence is too weak to believe a sneeze occurred."
+  }
+ ],
+ "notes": "The speech sound is judged off-screen because no speaker is visible and the dog is not a plausible source. The two sneeze events are merged into one weak detection and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2078,
+  "output_tokens": 700
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gz6AeV3JakbiDGuX"
+}

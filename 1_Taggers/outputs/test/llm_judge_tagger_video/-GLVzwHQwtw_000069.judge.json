@@ -1,0 +1,45 @@
+{
+ "clip_id": "-GLVzwHQwtw_000069",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-GLVzwHQwtw_000069.events.json",
+  "video": "-GLVzwHQwtw_000069.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (panns 0.43, beats 0.63), but the video shows no people (count 0, no one speaking on screen). The clip has an edited overlay, which suggests a voice-over or narration."
+  }
+ ],
+ "notes": "The only tagger event is a single full-length Speech event with moderate confidence. The video shows no speaker, so the speech is most likely narration added in editing. The verdict rests on the absence of any visible speaker and the edited overlay, and the moderate confidence leaves some doubt.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 1994,
+  "output_tokens": 536
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrfp8mXGQLTogz4L"
+}

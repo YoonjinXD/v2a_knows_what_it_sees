@@ -1,0 +1,78 @@
+{
+ "clip_id": "_XyxrZDZ36E_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_XyxrZDZ36E_000034.events.json",
+  "video": "_XyxrZDZ36E_000034.video_tags.json",
+  "caption": "_XyxrZDZ36E_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events have low confidence (0.21 and 0.30) and only weak support from each tagger. The caption's speech flag is false, yet its description mentions a man speaking. The video shows one worker who is not speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Animal and Bird events overlap at 8.65-10.0 s with low confidence (about 0.14-0.15) from both taggers. The caption mentions a bird chirping, but no bird is visible, only trees in the background, so the evidence is thin."
+  },
+  {
+   "name": "hammering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "construction worker working on the roof",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hammering",
+   "reason": "The caption describes hammer strikes at the start and end, but no tagger event supports them and the caption gives no timing. The video shows a construction worker who could make hammering sounds, so this is a caption-only sound and is never removed."
+  }
+ ],
+ "notes": "Speech and bird evidence is weak and low-confidence, so both are kept as uncertain rather than removed. Hammering is caption-only, so it has no timing and is not removed. Nothing is judged off-screen, so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2572,
+  "output_tokens": 1648
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxiPrFi5iEiZfDk7a"
+}

@@ -1,0 +1,117 @@
+{
+ "clip_id": "FTBa7HXdxqE_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FTBa7HXdxqE_000004.events.json",
+  "video": "FTBa7HXdxqE_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "smoke alarm beeping",
+   "audioset_labels": [
+    "Fire alarm",
+    "Smoke detector, smoke alarm",
+    "Alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 3.55
+    },
+    {
+     "start": 4.9,
+     "end": 6.7
+    },
+    {
+     "start": 8.5,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "smoke detector on top of its packaging (silent, not shown sounding)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "smoke alarm beeping",
+   "reason": "A smoke detector is visible, so an on-screen source is plausible, but the alarm events are low-confidence (about 0.2 to 0.36) and the PANNs and BEATs scores disagree strongly on the short events, so the evidence is inconsistent."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 5.75
+    },
+    {
+     "start": 8.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two strong speech events (confidence 0.67 to 0.71, both taggers agree), but the video reports no one speaking on screen and the only visible person is a hand pointing at a detector in a static image, so the voice is narration or off-screen."
+  },
+  {
+   "name": "telephone ring",
+   "audioset_labels": [
+    "Telephone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.15,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "telephone ring",
+   "reason": "One brief event (0.2 s) with confidence 0.29, where PANNs gives only 0.04 and BEATs 0.54, so the taggers disagree and the detection is weak."
+  },
+  {
+   "name": "room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A room-acoustics label with very low confidence (0.10) and weak agreement between taggers, so it is not a real sound source to act on."
+  }
+ ],
+ "notes": "The clip is a static image of a hand pointing at a smoke detector. The alarm-like events are weak and inconsistent, so they are kept as uncertain. The speech events are the only sound removed, as voice-over with no speaker on screen. The hand's clicking is visible but has no tagger event, so it is not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2581,
+  "output_tokens": 2043
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDEPLtXeY2WpAHz5"
+}

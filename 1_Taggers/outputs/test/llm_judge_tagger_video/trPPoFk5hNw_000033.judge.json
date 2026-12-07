@@ -1,0 +1,74 @@
+{
+ "clip_id": "trPPoFk5hNw_000033",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "trPPoFk5hNw_000033.events.json",
+  "video": "trPPoFk5hNw_000033.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "A person on screen talking (roughly 2-4 s per the video description).",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the full 10 s with moderate confidence (0.48; PANNs 0.59, BEATs 0.37). The video shows one person talking only around 2-4 s, and the edited overlay leaves open a voice-over for the rest, so the evidence conflicts."
+  },
+  {
+   "name": "water splash",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Splash and Water events are brief and low-confidence (0.08-0.24 mean), with BEATs scoring 0.0 on the splash events, so only one tagger weakly hears them. No water source is visible in the garden scene."
+  }
+ ],
+ "notes": "Footsteps from the video description have no matching audio tag, so they are not listed. Speech is left unremoved because the on-screen talker only covers part of the clip and an overlay could mean a voice-over. The water events are judged too weak to believe.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2286,
+  "output_tokens": 1127
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hS8DENNmmY43U2P6"
+}

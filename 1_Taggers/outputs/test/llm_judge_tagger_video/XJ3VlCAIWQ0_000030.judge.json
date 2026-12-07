@@ -1,0 +1,64 @@
+{
+ "clip_id": "XJ3VlCAIWQ0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XJ3VlCAIWQ0_000030.events.json",
+  "video": "XJ3VlCAIWQ0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip with mean confidence 0.62 from both taggers, but no instrument or performer is visible. The video is an edited, pixelated scene with overlays, so the music is likely added in editing. The 'Music for children' event is a hierarchy duplicate of this sound."
+  },
+  {
+   "name": "boing sound effect",
+   "audioset_labels": [
+    "Boing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boing sound effect",
+   "reason": "A single brief event of about 0.35 s with low confidence (0.18), weakly heard by both taggers (PANNs 0.10, BEATs 0.26). The evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "Speech from the characters is visible on screen but was not tagged as a speech event, so it is not listed. The only tagged sounds are the music bed and a weak boing detection.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2086,
+  "output_tokens": 725
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDWLVnEZtXYQJoH2"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "yrscqyUOIlI_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yrscqyUOIlI_000000.events.json",
+  "video": "yrscqyUOIlI_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ice cream truck jingle / music",
+   "audioset_labels": [
+    "Music",
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "blue delivery truck driving through the parking lot (not clearly an ice cream van)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "Both taggers agree on a moderately confident jingle-like sound (conf 0.56) from 0.9 to 7.05 s. A visible truck is driving, but it is a delivery truck, so it is unclear whether it is the source or the music is added in editing."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "blue delivery truck driving",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A visible truck drives throughout, which fits a vehicle sound, but both events are weak (conf 0.15 and 0.25) and the tagger spans are short and sparse."
+  },
+  {
+   "name": "late music / ice cream jingle",
+   "audioset_labels": [
+    "Music",
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Short late events are heard only by BEATs (0.67 and 0.57) while PANNs scores them near zero (0.02 and 0.1), so the evidence is inconsistent."
+  }
+ ],
+ "notes": "The clip has a visible blue delivery truck and no people or instruments. The main jingle is ambiguous between an on-screen truck and editing music, so it is marked uncertain and kept. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2273,
+  "output_tokens": 1839
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyLeoTfDusUtiXfv"
+}

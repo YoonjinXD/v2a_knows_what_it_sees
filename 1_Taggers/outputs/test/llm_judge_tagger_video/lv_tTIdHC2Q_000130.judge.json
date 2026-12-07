@@ -1,0 +1,67 @@
+{
+ "clip_id": "lv_tTIdHC2Q_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lv_tTIdHC2Q_000130.events.json",
+  "video": "lv_tTIdHC2Q_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Musical instrument",
+    "Bass drum",
+    "Drum kit",
+    "Snare drum",
+    "Rimshot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "The drum and percussion events span the whole clip, and the video shows one person playing conga drums throughout. The brief drum kit, bass drum and snare tags are low-confidence and likely loose labels for the same drumming, so they are merged in."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drumming music",
+   "reason": "Music is tagged across the full clip by both taggers (confidence 0.52). The only instrument visible is the conga drums being played, so the music is plausibly produced on screen, though no background score is seen."
+  }
+ ],
+ "notes": "The drum-kit and snare tags are weak and brief, and the visible instrument is conga drums, not a drum kit. Nothing is removed because all sounds are plausibly from the visible performer.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2714,
+  "output_tokens": 1107
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzLScMU8iXYEjk3B"
+}

@@ -1,0 +1,96 @@
+{
+ "clip_id": "XitlFBW2DW4_001535",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XitlFBW2DW4_001535.events.json",
+  "video": "XitlFBW2DW4_001535.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Waves, surf",
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "turquoise sea water in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "The sea is visible in the still image, so the surf sound has a depicted source. Confidence is low (about 0.06 to 0.13) and beats_conf is near zero, so the detection is weak but not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a palm tree leaning over the water, which hints at wind but does not confirm it",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is plausible given the leaning palm, but the sound is faint (confidence about 0.1), BEATs scores are near zero, and the 'microphone' label suggests a recording artifact rather than visible wind."
+  },
+  {
+   "name": "thunder and rain",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm",
+    "Rain",
+    "Rain on surface"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "none; the sky is bright blue with no storm or rain visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder and rain",
+   "reason": "PANNs scores are fairly high (0.57 to 0.61) but BEATs scores are very low (0.03 to 0.07), and the frame shows a clear sky, so the taggers conflict and the sound may be off-screen or a false detection."
+  }
+ ],
+ "notes": "The video is a static image of a beach with no people, instruments or visible sound sources. Thunder and rain conflict with the clear sky, and the taggers disagree strongly on them, so they are left as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2717,
+  "output_tokens": 1566
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikkByPRJD2FzNqLZ"
+}

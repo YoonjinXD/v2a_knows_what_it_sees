@@ -1,0 +1,106 @@
+{
+ "clip_id": "PAn5rVaD9G8_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PAn5rVaD9G8_000000.events.json",
+  "video": "PAn5rVaD9G8_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people, including children, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip with 0.72 confidence from both taggers, and the video shows five people with speaking on screen. The child speech event is a hierarchy duplicate of this sound."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.25,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "children playing and interacting",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Children playing is tagged in several events, strongest from 5.1 to 10.01 s at 0.45 confidence with both taggers agreeing. The video shows children playing in view, so the source is visible."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "A brief event at 0.09 confidence that the PANNs and BEATs taggers rate weakly (0.13 and 0.06). It is too weak to believe."
+  },
+  {
+   "name": "outside urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "street ambience",
+   "reason": "A brief event at 0.10 confidence with weak scores from both taggers (0.12 and 0.08). It is too weak and inconsistent to count."
+  }
+ ],
+ "notes": "Speech and children playing are both supported by visible people in a street market, so nothing is removed. The chatter and urban ambience events are low-confidence, brief, and weakly scored, so they are kept as false detections rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2339,
+  "output_tokens": 1343
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfEhgSYMnVWiH4Hs"
+}

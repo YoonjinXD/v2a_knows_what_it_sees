@@ -1,0 +1,87 @@
+{
+ "clip_id": "fFQmyJ39gQs_000530",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fFQmyJ39gQs_000530.events.json",
+  "video": "fFQmyJ39gQs_000530.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.3
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman on the couch, speaking on screen (video reports 2 people, speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both Speech events are strong (confidence 0.61 and 0.58, both taggers agree), and the video reports people speaking on screen, so the visible source plausibly produces the speech."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Single brief event with low confidence (0.38) where BEATs scores it only 0.17 against PANNs 0.58, so the taggers disagree and the evidence is weak; it overlaps the speech and nothing visible snaps fingers."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Environment label with very low confidence (0.09 and 0.12) in two brief events, both weak in both taggers, so the evidence is too thin to believe it is present."
+  }
+ ],
+ "notes": "Speech is the only reasonably supported sound and is judged on screen from the video description. The finger snapping and room labels are low-confidence, inconsistent detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2202,
+  "output_tokens": 1065
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iXcHjQyceM5b4Dju"
+}

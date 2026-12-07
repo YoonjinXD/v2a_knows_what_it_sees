@@ -1,0 +1,89 @@
+{
+ "clip_id": "Of8M-fPb4bA_000247",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Of8M-fPb4bA_000247.events.json",
+  "video": "Of8M-fPb4bA_000247.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "scraping or rubbing friction sound",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scraping sound",
+   "reason": "Two overlapping friction events (Rub at panns 0.37 and 0.30) are heard by both taggers but with low confidence (0.24 to 0.33), and sanding is very weak (0.09). The swallows in the nest show no scraping action, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "brief rubbing sound",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "A very brief event at 0.1 to 0.4 s with low confidence (0.36), heard mainly by BEATs (0.64) and weakly by PANNs (0.07), so the detection is inconsistent."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.55,
+     "end": 5.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two short music events with very low confidence (0.10 and 0.32). PANNs scores are 0.11 and 0.02, so each is heard by only one tagger and the evidence is inconsistent. No instrument or performer is visible."
+  }
+ ],
+ "notes": "The clip shows a nest with baby swallows and no people or instruments. The only audio events are weak and inconsistent, so the friction group is left uncertain and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2331,
+  "output_tokens": 1490
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJvpqJctz5EzZ4yr"
+}

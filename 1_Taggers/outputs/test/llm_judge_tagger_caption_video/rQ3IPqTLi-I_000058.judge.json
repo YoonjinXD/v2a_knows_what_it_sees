@@ -1,0 +1,101 @@
+{
+ "clip_id": "rQ3IPqTLi-I_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rQ3IPqTLi-I_000058.events.json",
+  "video": "rQ3IPqTLi-I_000058.video_tags.json",
+  "caption": "rQ3IPqTLi-I_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by the Speech tagger (0.55) and the Female speech event (BEATs 0.40), and the caption describes a woman speaking. The video shows one person dancing with no one speaking or singing on screen, so the voice is off-screen. The caption is a degenerate repetition, so its details are less reliable."
+  },
+  {
+   "name": "tap sound",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person dancing on a wooden floor in a dance studio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tap shoes on wooden floor",
+   "reason": "The Tap event runs 4.0 to 10.01 s (BEATs 0.81, PANNs 0.30) and the caption repeatedly describes a tap sound. The dancer on a wooden floor is a visible source, so the tapping is most likely the dancer's footwork."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music event is weak (confidence 0.24) and the taggers disagree (PANNs 0.35, BEATs 0.12). The caption answers no to music, and no instrument or musician is visible, so the evidence conflicts and the sound is left in place."
+  },
+  {
+   "name": "flamenco",
+   "audioset_labels": [
+    "Flamenco"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flamenco music",
+   "reason": "A brief event with very low confidence (0.06), with BEATs at 0.01 and PANNs at 0.11. The caption does not mention it, so it is most likely a false detection."
+  }
+ ],
+ "notes": "The caption is a degenerate repetition of the same tap and speech pattern, so it is weak evidence on its own. The video shows a single dancer on a wooden floor and no one speaking. The woman's speech is removed as off-screen, while the tap sound is kept as the dancer's footwork.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3237,
+  "output_tokens": 1701
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9DbmTBii9KqggSV"
+}

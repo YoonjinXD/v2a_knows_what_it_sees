@@ -1,0 +1,73 @@
+{
+ "clip_id": "NGvamh45l6k_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NGvamh45l6k_000039.events.json",
+  "video": "NGvamh45l6k_000039.video_tags.json",
+  "caption": "NGvamh45l6k_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Two Bird events and overlapping bird vocalization and chirp labels, but all confidences are low (0.09 to 0.26) and the caption does not mention birds. No birds are visible; the scene shows only otters, so the evidence is too thin to decide."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [
+    "Squeak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.1
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "otters huddled together on a concrete surface, possibly making mewing or cooing sounds",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal squeak",
+   "reason": "Two Squeak events, with the first strongly detected by PANNs (0.57) and the caption describing a series of high-pitched squeaks. The otters on screen are a plausible source; the second event is weak (0.14), but it is the same sound."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The clip is not a static image and has no overlays. The squeaks are the main sound, and their likely source is the visible otters.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2737,
+  "output_tokens": 1294
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMJuRWtnYEDjtcu3"
+}

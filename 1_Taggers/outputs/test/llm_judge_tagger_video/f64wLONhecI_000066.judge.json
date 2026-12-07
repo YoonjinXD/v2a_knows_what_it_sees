@@ -1,0 +1,66 @@
+{
+ "clip_id": "f64wLONhecI_000066",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f64wLONhecI_000066.events.json",
+  "video": "f64wLONhecI_000066.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "ocean waves crashing against rocks and sand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf labels from both taggers, with confidence around 0.09-0.13, match the video showing waves crashing on rocks and sand. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Only one tagger label with low confidence (0.11), where BEATs scores it at 0.03. Pink noise is not a visible source and the evidence is too weak to believe it is present, so it is treated as a false detection and not removed."
+  }
+ ],
+ "notes": "Ocean and surf events were merged into one sound. Its source is visible throughout the clip, so nothing is removed. Pink noise is weakly supported and is flagged as a likely false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2193,
+  "output_tokens": 669
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLCZNnPR1bSJ7uiC"
+}

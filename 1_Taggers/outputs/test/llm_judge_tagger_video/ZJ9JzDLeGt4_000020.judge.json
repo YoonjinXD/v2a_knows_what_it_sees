@@ -1,0 +1,105 @@
+{
+ "clip_id": "ZJ9JzDLeGt4_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZJ9JzDLeGt4_000020.events.json",
+  "video": "ZJ9JzDLeGt4_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "fart",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 3.75
+    },
+    {
+     "start": 7.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "fart sound",
+   "reason": "Two Fart events, merged as one sound. The 7.4-9.6s event has solid confidence (0.69, both taggers agree). The static image shows a dinosaur and a pig with no visible source for a fart, and the overlay suggests editing-added sound effects. The earlier 0.05-3.75s event is weaker (PANNs 0.07) but is kept within this sound."
+  },
+  {
+   "name": "pig grunt or oink",
+   "audioset_labels": [
+    "Grunt",
+    "Pig",
+    "Oink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "pink pig on the static image",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "A pig is visible, so the source could be on screen, but the taggers are weak and inconsistent (Grunt conf 0.33, Pig 0.11, Oink 0.08), and the image is static."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A very brief event with confidence 0.06, and BEATs gives it 0.0, so it is not reliably present."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "A brief event with confidence 0.06 from weak evidence in both taggers, with no visible scissors."
+  }
+ ],
+ "notes": "Static image with an edited overlay: no people and no speech. The dinosaur is shown with possible roaring or growling, but no such sound was detected. The pig is visible, but the pig-related sounds are weak, so they are left uncertain and not removed.",
+ "remove": [
+  "fart sound"
+ ],
+ "usage": {
+  "input_tokens": 2309,
+  "output_tokens": 1639
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDW8gfowbvWCM1F6"
+}

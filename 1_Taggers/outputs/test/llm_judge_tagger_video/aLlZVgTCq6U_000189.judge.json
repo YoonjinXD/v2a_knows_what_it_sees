@@ -1,0 +1,146 @@
+{
+ "clip_id": "aLlZVgTCq6U_000189",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aLlZVgTCq6U_000189.events.json",
+  "video": "aLlZVgTCq6U_000189.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.85
+    },
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Video describes four players with no one speaking or singing on screen, and the overlay edit suggests voice-over. The first speech event is fairly strong (conf 0.52, both taggers agree), so the sound is likely present but not produced by anything visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 2.7
+    },
+    {
+     "start": 3.8,
+     "end": 5.9
+    },
+    {
+     "start": 6.1,
+     "end": 6.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "No musical instrument or performer is visible, and the clip has an edited overlay, so the music is most likely a score added in editing. BEATs hears it consistently, though PANNs confidence is low."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ball bounce",
+   "reason": "Both events have very low confidence (0.09 and 0.19) and the scene shows badminton, not basketball. The shuttlecock hits are plausible but not a clear bounce match."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A single brief event with low confidence (0.11) from both taggers, with no matching visible action."
+  },
+  {
+   "name": "ding",
+   "audioset_labels": [
+    "Ding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ding",
+   "reason": "A single brief event with low confidence (0.19), weakly detected by PANNs (0.09) and only moderately by BEATs (0.28)."
+  }
+ ],
+ "notes": "Speech and background music are the only sounds with enough evidence to judge. The badminton shuttlecock is a possible source of the hit sounds, but the tagged bounce, slam and ding events are too weak to keep.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2631,
+  "output_tokens": 1796
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTPgjuvxgvzXz5C6"
+}

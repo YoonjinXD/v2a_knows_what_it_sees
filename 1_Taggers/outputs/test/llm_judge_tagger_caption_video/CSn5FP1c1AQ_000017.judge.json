@@ -1,0 +1,107 @@
+{
+ "clip_id": "CSn5FP1c1AQ_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSn5FP1c1AQ_000017.events.json",
+  "video": "CSn5FP1c1AQ_000017.video_tags.json",
+  "caption": "CSn5FP1c1AQ_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motor vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Mechanisms"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Caption reports a motor vehicle on the road at the start, and the taggers fire on Vehicle/Car at low confidence (0.12-0.19). The video shows an empty rural road with no vehicle visible, so the evidence conflicts and the sound is left in place."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Only the caption mentions rain on a surface, with no matching audio event, so it may not be present and has no timing."
+  },
+  {
+   "name": "impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Only the caption mentions a generic impact, with no audio event to confirm it or give timing."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption and the Speech event (0.44 confidence, BEATs 0.57) both support a man speaking at 6.7-7.85 s. The video shows zero people and no speaker, so the source is not on screen, although the caption's yes/no check says it is not a voice-over."
+  },
+  {
+   "name": "tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Only the caption mentions a tick, with no audio event and no visible clock or mechanism to match it."
+  }
+ ],
+ "notes": "The video describes a tornado forming, which could produce whirling or roaring wind, but no audio event or caption mentions such a sound, so no sound was added for it. The motor vehicle sound is kept because its tagger confidences are low and no vehicle is visible.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2837,
+  "output_tokens": 2044
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjC1SYZeMbepAYkf"
+}

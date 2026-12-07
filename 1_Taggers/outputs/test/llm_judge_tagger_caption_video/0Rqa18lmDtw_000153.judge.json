@@ -1,0 +1,45 @@
+{
+ "clip_id": "0Rqa18lmDtw_000153",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0Rqa18lmDtw_000153.events.json",
+  "video": "0Rqa18lmDtw_000153.video_tags.json",
+  "caption": "0Rqa18lmDtw_000153.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Motorcycle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "motorcycle being ridden through the parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The Vehicle (0.34) and Motorcycle (0.23) events overlap and are merged as one engine sound. The caption describes an idling and revving motorcycle engine, and the video shows a motorcyclist riding through the lot, so the source is visible."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers, and the video shows no speaker or instrument. Footsteps from the visible walking person are possible but no audio event or caption mention supports them, so no separate sound was listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2480,
+  "output_tokens": 515
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4wuieD6MUXxzMfx"
+}

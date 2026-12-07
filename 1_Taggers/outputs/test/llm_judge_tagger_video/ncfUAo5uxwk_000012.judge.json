@@ -1,0 +1,105 @@
+{
+ "clip_id": "ncfUAo5uxwk_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ncfUAo5uxwk_000012.events.json",
+  "video": "ncfUAo5uxwk_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.25
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people speaking in a crowded square (video reports people speaking on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech, though with low confidence (0.34 and 0.31). The video shows about 30 people in view and reports people speaking on screen, so the source is visible and the sound is not removed."
+  },
+  {
+   "name": "crowd",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a crowd of people in the square",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd",
+   "reason": "The crowd sound is weak (confidence 0.15 and 0.2) but consistent across both taggers. The video shows a large crowd in view, so the source is visible."
+  },
+  {
+   "name": "cheering",
+   "audioset_labels": [
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cheering",
+   "reason": "A single brief event of 0.35 seconds with very low confidence (0.08; panns 0.11, beats 0.06). It is likely a false detection and is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.9
+    }
+   ],
+   "visible_source": "no musical instrument or performer visible",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very brief 0.25-second event where the taggers disagree strongly (panns 0.10, beats 0.58). No instruments are visible, but the evidence is too thin to confirm music, so it is not removed."
+  }
+ ],
+ "notes": "Speech and crowd are on screen in a visible public gathering. The brief cheering and music events are weak, inconsistent detections and are not removed. Overall confidence in the audio events is low.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2253,
+  "output_tokens": 1383
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i45ZrJqvh13j6Ndf"
+}

@@ -1,0 +1,138 @@
+{
+ "clip_id": "iJEwzTBgIgY_000008",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iJEwzTBgIgY_000008.events.json",
+  "video": "iJEwzTBgIgY_000008.video_tags.json",
+  "caption": "iJEwzTBgIgY_000008.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.4
+    },
+    {
+     "start": 8.4,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three brief speech events are backed only by BEATs (0.52 to 0.6), with PANNs near zero (0.01 to 0.10). The caption reports no speech and no people are visible."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One long event with low confidence (0.19), PANNs 0.27 and BEATs 0.11. No vehicle is visible and the caption does not mention one."
+  },
+  {
+   "name": "brief animal sounds",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.4
+    },
+    {
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "start": 4.1,
+     "end": 4.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Three very short events heard only by BEATs (about 0.5 to 0.56), with PANNs at 0.00 to 0.01. The caption does not describe them."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "penguin on iceberg (possible, the penguin emerges from the water)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal call",
+   "reason": "The 6.9 to 8.0 s cluster has moderate confidence (0.46) and both taggers agree on animal sounds. The caption's low oinks fit an animal, and a penguin is visible, but the big-cat labels do not match a penguin, so the evidence conflicts."
+  },
+  {
+   "name": "low hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "The caption describes a low continuous hum at the start, but no audio event supports it and it has no timing, so it may not be there."
+  },
+  {
+   "name": "high-pitched beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched beeps",
+   "reason": "The caption describes beeps at the start and end, but no audio event supports them and they have no timing."
+  }
+ ],
+ "notes": "The clip is mostly quiet. The only moderately supported sound is the animal call at 6.9 to 8.0 s, which is never removed because the penguin is a possible visible source. Water ripples and bubbles are visible but are not among the audio events. No sound is judged off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2920,
+  "output_tokens": 2916
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5k5KrtuezkFKxiL"
+}

@@ -1,0 +1,109 @@
+{
+ "clip_id": "Ee0nZzMkNXk_000230",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ee0nZzMkNXk_000230.events.json",
+  "video": "Ee0nZzMkNXk_000230.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across most of the clip with moderate confidence (0.52), but the only visible person is a child handling a plastic bag who is not speaking, and the video reports no speaking on screen. The voice is therefore narration or voice-over, and an edited overlay is present."
+  },
+  {
+   "name": "urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.06 to 0.07) with weak scores from both taggers. The audio evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.65 seconds at low confidence (0.16), and PANNs scores it only at 0.11. No instrument or performer is visible, but the evidence is too weak to act on."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train",
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train horn",
+    "Train whistle",
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "train toy on the bench (toy, not a real train)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Several overlapping train and vehicle labels cover 8.3 to 9.6 seconds, but all are weak (0.09 to 0.19). A train toy is visible, which could be a sound effect added in editing or a misdetection, so the evidence conflicts."
+  }
+ ],
+ "notes": "Speech is the main off-screen candidate: the child is not speaking, so the voice is likely narration. The remaining events are weak and are kept, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2608,
+  "output_tokens": 1528
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2qjDPuYoQAucBhF"
+}

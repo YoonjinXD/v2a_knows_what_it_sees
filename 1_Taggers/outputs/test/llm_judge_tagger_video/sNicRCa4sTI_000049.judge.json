@@ -1,0 +1,70 @@
+{
+ "clip_id": "sNicRCa4sTI_000049",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "sNicRCa4sTI_000049.events.json",
+  "video": "sNicRCa4sTI_000049.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two sports cars (gray and yellow) on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is tagged across the whole clip, with revving and Car events overlapping it, and two sports cars are visible on the track. The 0-0.3 s Motorcycle tag is weak (0.10 confidence, both taggers low), so it is folded into the engine sound rather than kept as a separate source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events are tagged (0.52 and 0.31 confidence), but the video reports no one speaking on screen; the spectators are only watching. The overlay flag and the absence of a visible speaker suggest narration or commentary added in editing."
+  }
+ ],
+ "notes": "Speech confidence on the second event is modest, but the verdict rests on the absence of any visible speaker. The crowd is shown without cheering or clapping being tagged, so no crowd sound is listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2397,
+  "output_tokens": 1200
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hZ533ywdhUaU8LU6"
+}

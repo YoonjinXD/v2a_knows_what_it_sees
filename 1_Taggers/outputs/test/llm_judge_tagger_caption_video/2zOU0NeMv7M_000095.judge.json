@@ -1,0 +1,37 @@
+{
+ "clip_id": "2zOU0NeMv7M_000095",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2zOU0NeMv7M_000095.events.json",
+  "video": "2zOU0NeMv7M_000095.video_tags.json",
+  "caption": "2zOU0NeMv7M_000095.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "paper crinkling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woman on the bed handling papers",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "paper crinkling",
+   "reason": "Only the audio caption mentions paper crinkling, tearing and crumpling, and it does so in a degenerate repetition loop. No tagger event supports it, so it has no timing. A person handling papers is visible, but the sound is too thinly evidenced to call on_screen or off_screen."
+  }
+ ],
+ "notes": "Both taggers returned no audio events. The caption is a repetitive, unreliable loop of paper sounds, and the video shows a woman handling papers. Nothing is removed because the sound is caption-only with no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2980,
+  "output_tokens": 560
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxfRCtHGqhqNhMoJ2"
+}

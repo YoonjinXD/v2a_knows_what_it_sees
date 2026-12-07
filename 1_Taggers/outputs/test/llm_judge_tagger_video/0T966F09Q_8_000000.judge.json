@@ -1,0 +1,102 @@
+{
+ "clip_id": "0T966F09Q_8_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0T966F09Q_8_000000.events.json",
+  "video": "0T966F09Q_8_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing",
+   "audioset_labels": [
+    "Clarinet",
+    "Wind instrument, woodwind instrument",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "woman in a red dress playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The clarinet is visibly played for the whole clip, and the woodwind and music tags match it. Tagger confidences are modest (0.18 to 0.48), but the source is on screen, so nothing is removed."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 3.2
+    },
+    {
+     "start": 3.35,
+     "end": 4.35
+    },
+    {
+     "start": 8.4,
+     "end": 8.9
+    },
+    {
+     "start": 9.1,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "No flute is visible, and the PANNs scores are very low (0.05 to 0.09) while BEATs is moderate (0.58 to 0.72). The events may be a mislabel of the visible clarinet, so the verdict is uncertain and nothing is removed."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.35
+    },
+    {
+     "start": 7.3,
+     "end": 7.7
+    },
+    {
+     "start": 8.05,
+     "end": 8.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Three brief events are heard only by BEATs, with PANNs near zero (0.00 to 0.02). No trumpet is visible, so the detections are too weak to believe."
+  }
+ ],
+ "notes": "The clip shows a single clarinet player, and the woodwind and music tags mostly describe that performance. Overall tagger confidence is low, and the flute and trumpet tags likely reflect confusion with the clarinet or noise. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2782,
+  "output_tokens": 1994
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gw7TC4nCZaMXFgk8"
+}

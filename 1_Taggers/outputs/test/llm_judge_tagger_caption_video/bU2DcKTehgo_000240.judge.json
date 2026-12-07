@@ -1,0 +1,132 @@
+{
+ "clip_id": "bU2DcKTehgo_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bU2DcKTehgo_000240.events.json",
+  "video": "bU2DcKTehgo_000240.video_tags.json",
+  "caption": "bU2DcKTehgo_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is strongly detected by both taggers (0.6 mean confidence) and the caption reports adult and child speakers. The VLM sees four people on a ledge but reports no one speaking on screen, and there is no voice-over, so the speech source cannot be confirmed as on or off screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Only the caption mentions wind at the start, with no matching audio event, so its presence and timing are unconfirmed."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "The caption describes skateboard sounds throughout, but no tagger reports them. Skateboards are visible but nobody is shown riding one, so the sound is unconfirmed."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Four brief events with confidences of only 0.07 to 0.11, weak in both taggers and not mentioned by the caption, so the evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "One brief event at 0.14 confidence, with BEATs at 0.11 and the caption not mentioning it, so it is too weak to trust."
+  },
+  {
+   "name": "running",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "One brief event at 0.08 confidence, with BEATs at 0.02 and no caption support, so it is too weak to trust."
+  }
+ ],
+ "notes": "The VLM reports a person playing a guitar-shaped object (strumming) in frames 0-5s, but no strumming audio event or caption mention exists, so no strumming sound was listed. Speech is left uncertain because the VLM reports no one speaking on screen while four people are visible; a human check of whether the speakers are in frame would resolve it. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2798,
+  "output_tokens": 1945
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5h2SBCAwRtWuVZ1"
+}

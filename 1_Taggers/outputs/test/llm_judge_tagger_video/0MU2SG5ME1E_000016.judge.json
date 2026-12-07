@@ -1,0 +1,67 @@
+{
+ "clip_id": "0MU2SG5ME1E_000016",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0MU2SG5ME1E_000016.events.json",
+  "video": "0MU2SG5ME1E_000016.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "a fox in a static close-up image, though no vocalization is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "The fox is depicted, so a fox sound would be on screen, but the tagger confidence is low (0.23-0.26) and the label 'Domestic animals, pets' does not fit a fox. The 7.05-7.7 s event is heard by only one model, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A very brief event at 3.85-4.5 s with confidence of only 0.11-0.14 from both labels and both taggers, so it is too weak to believe it is there."
+  }
+ ],
+ "notes": "The video is a static image of a fox with no visible sound and no people. The fox is the only possible source of the animal events, so they are left uncertain and not removed rather than being labeled off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 1187
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBz8sN1iwS7VKYH8"
+}
