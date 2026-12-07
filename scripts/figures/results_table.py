@@ -95,7 +95,9 @@ y += ROW_H / 2 - 0.4
 rule(y, 1.2)
 ax.text(2.0, y - 3.4, "Val split (765 clips), mean of 2 seeds. mAP needs no threshold; F1$_{off}$ uses one threshold "
         "$t_O$ tuned on val.", size=7.2, color=MUTED, va="center")
-ax.text(2.0, y - 6.6, "Oracle (v1): with true A labels, F1$_{off}$ rises to 0.738; with true V labels, only to 0.483.",
+ax.text(2.0, y - 6.6, "v3 reads the mean answers of 4 cross-fit v1 models, hence its higher mAP$_A$ / mAP$_V$; the "
+        "product rule on those answers gives mAP$_{off}$ 0.432.", size=7.2, color=MUTED, va="center")
+ax.text(2.0, y - 9.8, "Oracle (v1): with true A labels, F1$_{off}$ rises to 0.738; with true V labels, only to 0.483.",
         size=7.2, color=MUTED, va="center")
 
 out = ROOT / "docs" / "figures" / "results_table"

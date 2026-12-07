@@ -1,6 +1,6 @@
 # v3: an off-screen decoder that reads the audio and video answers
 
-Status: code ready (2026-12-05), not trained yet. Figure: [figures/v3_pipeline.png](figures/v3_pipeline.png)
+Status: trained (2026-12-07). v3 (cross-fit, 2026-12-07): mAP off 0.515 / 0.505, F1 off 0.485 / 0.472 against `v1_r5_off_mixup`'s 0.446 / 0.438 and 0.457 / 0.464. Its val answers are the mean of the 4 fold models, which are better than one model's (mAP A 0.650 vs 0.610, V 0.704 vs 0.680; the product rule on them: mAP off 0.432); over that product rule v3 adds +0.083 / +0.073, like the in-sample control over its own (+0.075 / +0.057). It also beats averaging the v1 heads' logits (2 seeds 0.461, 4 runs 0.467). Val mAP off peaks between epochs 3 and 14 (0.50 ± 0.01) and falls to 0.40 by epoch 30 (val loss lowest at epochs 3–6), so the best-epoch pick flatters it by ~0.01. Figure: [figures/v3_pipeline.png](figures/v3_pipeline.png)
 (`scripts/figures/v3_pipeline.py`). How to run: [cluster/README.md](../cluster/README.md#v3-steps-9-and-10).
 
 ## Pipeline
