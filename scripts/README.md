@@ -21,5 +21,6 @@ Run from the repo root, with the package installed (`uv pip install -e ".[dev]"`
 | `answer_split.py --run <run> --split train [--check]` | A trained v1 run's raw logits on a whole split (never test) → `outputs/stage1/<run>/<split>_logits.npz` and `results/stage1/v3_check/insample_<run>_<split>.json` (v3's in-sample control) | cluster step 9 | ready |
 | `train_v3.py --name <run> [key=value ...] [--check]` | v3: train the off-screen decoder on the frozen v1 answers (query: class text + its own A, V; keys / values: all 618 answers), best epoch by val mAP off → `results/stage1/<run>/` (val logits with `z_off`, metrics). `answers.source=insample` for the control. `--check` only validates the config and step 9's answers | cluster step 10 | ready |
 | `evaluate.py [run ...]` | Re-score runs from their saved val logits (one global threshold on O, plain metrics) and write `results/stage1/summary.md`, one table of every run | laptop | ready |
+| `rescore_ap.py` | Every run's val logits → Pooled AP, Macro AP, Precision, Recall, F1 (off-screen; Pooled / Macro AP also for A and V) → `results/stage1/summary_ap.md`, `.csv`. Writes no run files | laptop | ready |
 | `build_test_mix.py` | Test-Mix clips (on-screen clip + added off-screen sound) | cluster | TODO (phase 5) |
 | `run_stage2.py` | Remove off-screen sounds found by Stage 1 | cluster | TODO (phase 5) |
