@@ -30,4 +30,7 @@ train:
 loss:
   kind: bce
 
+augment:
+  mixup: 0.0         # > 0: blend half of each batch with other clips (answers and targets), λ ~ Beta(mixup, mixup)
+
 select_metric: map_off   # val metric for picking the best epoch (off-screen mAP: needs no threshold)

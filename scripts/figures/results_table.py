@@ -1,108 +1,128 @@
-"""Paper-style results table for the talk (Stage 1, val).
+"""Paper-style results table for the talk (Stage 1, val): first the structures, then techniques added to v3.
 
     .venv/bin/python scripts/figures/results_table.py   ->  docs/figures/results_table.{pdf,png,svg}
 
-Every number is read from results/stage1/<run>/eval.json (written by scripts/evaluate.py) and averaged over the
-two seeds of each setting. "Predict nothing" (chance) comes from summary.md's reference row.
-Rows whose runs do not exist yet (v3) show a dash.
+Top block, structure only: every model reads the plain v1 decoders (BCE, no mixup, no learned head; v1_base_r2*).
+Bottom block, v3 with one technique added per row, cumulatively. Columns: off-screen Pooled AP, Macro AP,
+Precision, Recall, F1 (eval/report.py: ap_scores, the same as scripts/rescore_ap.py), the mean over the listed
+seeds, from each run's val_logits.npz. Δ is the Macro AP change against the row above. Rows whose runs do not
+exist yet show a dash and fill in after a git pull.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import matplotlib
+import yaml
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from v2a_offscreen.eval.report import AnswerKey, run_ap_scores  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "stage1"
-COLS = [("map_a", "mAP$_A$"), ("map_v", "mAP$_V$"), ("map_off", "mAP$_{off}$"), ("f1_off", "F1$_{off}$")]
-ROWS = [  # (label, detail, runs)
-    ("Chance", "predict nothing", None),
-    ("v0", "PE-AV zero-shot", ["v0/pe-av-large"]),
-    ("v1", "A + V decoders, product rule", ["v1_base_r2", "v1_base_r2_s1"]),
-    ("v1", "+ learned off-screen head + mixup", ["v1_r5_off_mixup", "v1_r5_off_mixup_s1"]),
-    ("v3", "off-screen decoder over A / V answers", ["v3", "v3_s1"]),
+COLS = [("pooled_ap_off", "Pooled AP"), ("macro_ap_off", "Macro AP"), ("precision_off", "Precision"),
+        ("recall_off", "Recall"), ("f1_off", "F1")]
+BLOCKS = [  # (block title, [(label, detail, runs)])
+    ("Structure (plain A / V decoders: BCE, no mixup)", [
+        ("v1", "A + V decoders, product rule", ["v1_base_r2", "v1_base_r2_s1"]),
+        ("v2", "v1 + sync decoder (1 seed)", ["v2_fusion"]),
+        ("v3", "off-screen decoder over the A / V answers", ["v3_plain", "v3_plain_s1"]),
+    ]),
+    ("Techniques added to v3 (one per row, cumulative)", [
+        ("v3", "structure (as above)", ["v3_plain", "v3_plain_s1"]),
+        ("", "+ mixup in the A / V decoders", ["v3_insample", "v3_insample_s1"]),
+        ("", "+ cross-fit answers", ["v3", "v3_s1"]),
+        ("", "+ mixup in v3", ["v3_mix", "v3_mix_s1"]),
+    ]),
 ]
 
-
-def load(run: str) -> dict | None:
-    f = RES / run / "eval.json"
-    return json.loads(f.read_text()) if f.exists() else None
-
-
-def chance() -> dict:
-    """The "(predict nothing)" row of results/stage1/summary.md (scripts/evaluate.py): per-class AP of a constant
-    score is the class's share of positives, averaged over classes, so it is not the pooled share."""
-    row = next(line for line in (RES / "summary.md").read_text().splitlines()
-               if line.startswith("| (predict nothing) |"))
-    map_a, map_v, map_off = (float(x) for x in row.strip("|").split("|")[1:4])
-    return {"map_a": map_a, "map_v": map_v, "map_off": map_off, "f1_off": 0.0}
+data_cfg = yaml.safe_load((ROOT / "configs/data/vggsound.yaml").read_text())
+for k in ("labels_dir", "split_dir", "exclude"):
+    data_cfg[k] = str(ROOT / data_cfg[k])
+key = AnswerKey(data_cfg)
+cache: dict[str, dict] = {}
 
 
-values = []
-for _, _, runs in ROWS:
-    if runs is None:
-        values.append(chance())
-        continue
-    evs = [e for e in map(load, runs) if e is not None]
-    values.append({k: sum(e[k] for e in evs) / len(evs) for k, _ in COLS} if evs else None)
-best = {k: max(v[k] for v in values[1:] if v) for k, _ in COLS}
+def mean_scores(runs: list[str]) -> dict | None:
+    got = []
+    for r in runs:
+        if (RES / r / "val_logits.npz").exists():
+            got.append(cache.setdefault(r, run_ap_scores(RES / r, key)))
+    return {k: sum(g[k] for g in got) / len(got) for k, _ in COLS} if got else None
 
-plt.rcParams.update({"font.family": "Arial", "mathtext.fontset": "custom", "mathtext.rm": "Arial",
-                     "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold", "pdf.fonttype": 42,
-                     "svg.fonttype": "none"})
-W, H = 128.0, 50.0                       # canvas units; 20 units = 1 inch
+
+values = [[mean_scores(runs) for _, _, runs in rows] for _, rows in BLOCKS]
+
+plt.rcParams.update({"font.family": "Arial", "pdf.fonttype": 42, "svg.fonttype": "none"})
+ROW_H = 5.2
+n_rows = sum(len(rows) for _, rows in BLOCKS)
+W, H = 140.0, 22.0 + n_rows * ROW_H + len(BLOCKS) * 6.0
 fig = plt.figure(figsize=(W / 20, H / 20))
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
 ax.set_ylim(0, H)
 ax.axis("off")
-INK, MUTED = "#222222", "#8a8a8a"
-X_LABEL, X_DETAIL = 3.0, 15.0
-X_COLS = [76.0, 89.0, 102.0, 117.0]
-ROW_H = 5.2
-y = H - 4.0
+INK, MUTED, UP, DOWN = "#222222", "#8a8a8a", "#2e7d5a", "#b03a2e"
+X_LABEL, X_DETAIL = 3.0, 12.0
+X_COLS = [72.0, 85.0, 98.0, 110.0, 121.0]
+X_DELTA = 132.0
 
 
 def rule(y, lw):
     ax.plot([2.0, W - 2.0], [y, y], color=INK, lw=lw, solid_capstyle="butt")
 
 
+y = H - 3.0
 rule(y, 1.2)
 y -= 3.6
 ax.text(X_LABEL, y, "Method", size=9, weight="bold", va="center", color=INK)
 for x, (_, name) in zip(X_COLS, COLS):
     ax.text(x, y, name, size=9, weight="bold", va="center", ha="center", color=INK)
+ax.text(X_DELTA, y, "Δ", size=9, weight="bold", va="center", ha="center", color=INK)
 y -= 3.4
 rule(y, 0.6)
-y -= ROW_H / 2 + 0.4
-for i, ((label, detail, _), v) in enumerate(zip(ROWS, values)):
-    missing = v is None
-    col = MUTED if (missing or i == 0) else INK
-    ax.text(X_LABEL, y, label, size=9, weight="bold" if i else "normal", va="center", color=col)
-    ax.text(X_DETAIL, y, detail, size=9, va="center", color=col)
-    for x, (k, _) in zip(X_COLS, COLS):
-        s = "–" if missing else f"{v[k]:.3f}"
-        top = not missing and i > 0 and abs(v[k] - best[k]) < 1e-9
-        ax.text(x, y, s, size=9, va="center", ha="center", color=col, weight="bold" if top else "normal")
-    if i == 0:                                   # separate the chance row from the models
-        rule(y - ROW_H / 2, 0.35)
-    y -= ROW_H
-y += ROW_H / 2 - 0.4
+for b, ((title, rows), vals) in enumerate(zip(BLOCKS, values)):
+    if b:
+        rule(y, 0.6)
+    y -= 3.4
+    ax.text(X_LABEL, y, title, size=8.2, style="italic", va="center", color=MUTED)
+    y -= 1.2
+    have = [v for v in vals if v]
+    best = {k: max(v[k] for v in have) for k, _ in COLS} if have else {}
+    prev = None
+    for (label, detail, _), v in zip(rows, vals):
+        y -= ROW_H / 2 + 0.6
+        col = MUTED if v is None else INK
+        ax.text(X_LABEL, y, label, size=9, weight="bold", va="center", color=col)
+        ax.text(X_DETAIL, y, detail, size=9, va="center", color=col)
+        for x, (k, _) in zip(X_COLS, COLS):
+            s = "–" if v is None else f"{v[k]:.3f}"
+            top = v is not None and len(have) > 1 and abs(v[k] - best[k]) < 1e-9
+            ax.text(x, y, s, size=9, va="center", ha="center", color=col, weight="bold" if top else "normal")
+        if b == 1 and v is not None and prev is not None:
+            d = v["macro_ap_off"] - prev["macro_ap_off"]
+            ax.text(X_DELTA, y, f"{d:+.3f}", size=8.5, va="center", ha="center", color=UP if d > 0 else DOWN)
+        prev = v
+        y -= ROW_H / 2 - 0.6
+y -= 1.0
 rule(y, 1.2)
-ax.text(2.0, y - 3.4, "Val split (765 clips), mean of 2 seeds. mAP needs no threshold; F1$_{off}$ uses one threshold "
-        "$t_O$ tuned on val.", size=7.2, color=MUTED, va="center")
-ax.text(2.0, y - 6.6, "v3 reads the mean answers of 4 cross-fit v1 models, hence its higher mAP$_A$ / mAP$_V$; the "
-        "product rule on those answers gives mAP$_{off}$ 0.432.", size=7.2, color=MUTED, va="center")
-ax.text(2.0, y - 9.8, "Oracle (v1): with true A labels, F1$_{off}$ rises to 0.738; with true V labels, only to 0.483.",
-        size=7.2, color=MUTED, va="center")
+notes = [
+    "Val split (765 clips), off-screen task, mean of 2 seeds (v2: 1). Pooled AP: all (clip, class) pairs at once; "
+    "Macro AP: mean of per-class AP.",
+    "Precision / Recall / F1 at one threshold t_O tuned on val. Δ: Macro AP change against the row above.",
+    "Cross-fit: training clips answered by v1 models that never trained on them; val answers are the mean of those "
+    "4 models.",
+]
+for i, n in enumerate(notes):
+    ax.text(2.0, y - 3.2 - 3.0 * i, n, size=6.8, color=MUTED, va="center")
 
 out = ROOT / "docs" / "figures" / "results_table"
 for ext in ("pdf", "svg"):
     fig.savefig(out.with_suffix(f".{ext}"), bbox_inches="tight", pad_inches=0.05)
 fig.savefig(out.with_suffix(".png"), dpi=300, bbox_inches="tight", pad_inches=0.05)
-for (label, detail, _), v in zip(ROWS, values):
-    print(f"{label:16s} {detail:40s}", "  ".join("   -  " if v is None else f"{v[k]:.3f}" for k, _ in COLS))
+for (title, rows), vals in zip(BLOCKS, values):
+    print(title)
+    for (label, detail, _), v in zip(rows, vals):
+        print(f"  {label:3s} {detail:44s}", "  ".join("   -  " if v is None else f"{v[k]:.3f}" for k, _ in COLS))

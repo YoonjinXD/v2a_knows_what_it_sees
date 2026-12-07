@@ -179,3 +179,30 @@ def test_answer_decoder_reads_other_classes():
     zv2[0, 1] = 8.0
     with torch.no_grad():
         assert not torch.allclose(model(za, zv)[0, 0], model(za, zv2)[0, 0])
+
+
+def test_v3_mixup_trains_and_mixes_answers_and_targets_alike(tmp_path, monkeypatch):
+    from v2a_offscreen.training.train_v3 import mix_answers
+
+    torch.manual_seed(0)
+    za, zv = torch.randn(8, C), torch.randn(8, C)
+    y = (torch.rand(8, C) < 0.1).float()
+    ma, mv, my = mix_answers(za, zv, y, 0.4, rate=1.0)
+    assert ma.shape == za.shape and my.shape == y.shape
+    assert not torch.equal(ma, za) and bool(((my >= 0) & (my <= 1)).all())   # mixed, targets stay in [0, 1]
+
+    emb, data_cfg = _write_fixture(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    runs = ["f0", "f1"]
+    _planted_answers(tmp_path, data_cfg, runs)
+    cfg = {
+        "version": "v3", "embeddings": str(emb), "template": "mean",
+        "answers": {"source": "crossfit", "crossfit_runs": runs, "insample_run": "-"},
+        "model": {"d_model": 32, "layers": 1, "heads": 2, "dropout": 0.0},
+        "train": {"epochs": 8, "batch_size": 16, "lr": 3e-3, "weight_decay": 0.0, "warmup_epochs": 1,
+                  "grad_clip": 1.0, "seed": 0},
+        "loss": {"kind": "bce"}, "augment": {"mixup": 0.4}, "select_metric": "map_off",
+    }
+    assert check_config(cfg) == [] and check_config({**cfg, "augment": {"time_mask": 2}})
+    best = train_v3(cfg, data_cfg, "v3_mix", log=lambda s: None)
+    assert best["map_off"] > 0.7, best["map_off"]

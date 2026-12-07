@@ -107,6 +107,32 @@ def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: lis
     return m
 
 
+def ap_scores(clips: list[str], z_a: np.ndarray, z_v: np.ndarray, key: AnswerKey, z_s: np.ndarray | None = None,
+              z_off: np.ndarray | None = None) -> dict[str, float]:
+    """Pooled AP (all (clip, class) pairs at once) and Macro AP (mean of per-class AP) for off-screen, A and V, and
+    off-screen precision / recall / F1 at the threshold t_O tuned on these clips (scripts/rescore_ap.py)."""
+    from sklearn.metrics import average_precision_score
+
+    t = key.targets(clips)
+    y = truths(t)
+    o = offscreen_score(z_a, z_v, z_s, z_off)
+    m = evaluate(z_a, z_v, t, z_s=z_s, z_off=z_off)
+    out = {"pooled_ap_off": float(average_precision_score(y["off"].ravel(), o.ravel())),
+           "macro_ap_off": float(np.nanmean(per_class_ap(y["off"], o))),
+           "precision_off": m["precision_off"], "recall_off": m["recall_off"], "f1_off": m["f1_off"], "t_o": m["t_o"]}
+    for h, z in (("a", z_a), ("v", z_v)):
+        out[f"pooled_ap_{h}"] = float(average_precision_score(y[h].ravel(), np.ravel(z)))
+        out[f"macro_ap_{h}"] = float(np.nanmean(per_class_ap(y[h], z)))
+    return out
+
+
+def run_ap_scores(run_dir: str | Path, key: AnswerKey) -> dict[str, float]:
+    """ap_scores of a run from its val_logits.npz (with v2's z_s or the learned head's / v3's z_off if present)."""
+    f = Path(run_dir) / "val_logits.npz"
+    clips, z_a, z_v = load_logits(f)
+    return ap_scores(clips, z_a, z_v, key, load_sync_logits(f), load_off_logits(f))
+
+
 def load_logits(path: str | Path) -> tuple[list[str], np.ndarray, np.ndarray]:
     with np.load(path, allow_pickle=False) as f:
         return [str(c) for c in f["clips"]], f["z_a"].astype(np.float64), f["z_v"].astype(np.float64)

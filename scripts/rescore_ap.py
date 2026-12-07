@@ -16,10 +16,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import yaml
-from sklearn.metrics import average_precision_score
-
-from v2a_offscreen.eval.metrics import evaluate, offscreen_score, per_class_ap, truths
-from v2a_offscreen.eval.report import AnswerKey, load_logits, load_off_logits, load_sync_logits, split_ids
+from v2a_offscreen.eval.metrics import truths
+from v2a_offscreen.eval.report import AnswerKey, load_logits, run_ap_scores, split_ids
 
 ROOT = Path("results/stage1")
 
@@ -32,20 +30,6 @@ def kind(name: str) -> str:
     return name.split("_")[0]
 
 
-def scores(clips: list[str], z_a, z_v, z_s, z_off, key: AnswerKey) -> dict[str, float]:
-    t = key.targets(clips)
-    y = truths(t)
-    o = offscreen_score(z_a, z_v, z_s, z_off)
-    m = evaluate(z_a, z_v, t, z_s=z_s, z_off=z_off)
-    out = {"pooled_ap_off": average_precision_score(y["off"].ravel(), o.ravel()),
-           "macro_ap_off": float(np.nanmean(per_class_ap(y["off"], o))),
-           "precision_off": m["precision_off"], "recall_off": m["recall_off"], "f1_off": m["f1_off"], "t_o": m["t_o"]}
-    for h, z in (("a", z_a), ("v", z_v)):
-        out[f"pooled_ap_{h}"] = average_precision_score(y[h].ravel(), np.ravel(z))
-        out[f"macro_ap_{h}"] = float(np.nanmean(per_class_ap(y[h], z)))
-    return out
-
-
 def main() -> None:
     cfg = yaml.safe_load(Path("configs/data/vggsound.yaml").read_text())
     key = AnswerKey(cfg)
@@ -53,10 +37,9 @@ def main() -> None:
     rows = {}
     for f in sorted(ROOT.glob("**/val_logits.npz")):
         d = f.parent
-        clips, z_a, z_v = load_logits(f)
-        if set(clips) != val:
+        if set(load_logits(f)[0]) != val:
             raise SystemExit(f"{d}: its logits are not the current val clips")
-        rows[str(d.relative_to(ROOT))] = scores(clips, z_a, z_v, load_sync_logits(f), load_off_logits(f), key)
+        rows[str(d.relative_to(ROOT))] = run_ap_scores(d, key)
     # reference: calls nothing; a constant score's AP is the share of positives (pooled) or per class (macro)
     clips = sorted(val)
     y = truths(key.targets(clips))

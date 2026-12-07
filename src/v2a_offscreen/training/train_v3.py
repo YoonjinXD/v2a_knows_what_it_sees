@@ -26,6 +26,7 @@ from v2a_offscreen.eval.metrics import bce, evaluate
 from v2a_offscreen.eval.report import AnswerKey, write_eval
 from v2a_offscreen.models.v3 import AnswerDecoder
 from v2a_offscreen.training.answers import check_answers, load_answers
+from v2a_offscreen.training.augment import MIXUP_RATE
 from v2a_offscreen.training.losses import LOSS_KINDS, binary_loss
 from v2a_offscreen.training.train import _plain, git_commit, pick_device, write_summary
 
@@ -37,7 +38,21 @@ def check_config(cfg: dict) -> list[str]:
         problems.append(f"no class text embeddings at {cfg['embeddings']}/text.npz (cluster step 4)")
     if (cfg.get("loss") or {}).get("kind", "bce") not in LOSS_KINDS:
         problems.append(f"loss.kind must be one of {LOSS_KINDS}")
+    if set(cfg.get("augment") or {}) - {"mixup"}:
+        problems.append("v3's augment takes only mixup")
     return problems
+
+
+def mix_answers(z_a: torch.Tensor, z_v: torch.Tensor, y: torch.Tensor, alpha: float, rate: float = MIXUP_RATE):
+    """Mixup on v3's inputs (augment.mixup = alpha): a random `rate` of the clips is blended with a random partner
+    from the batch, answers (logits) and off-screen targets with the same weight λ ~ Beta(alpha, alpha), λ >= 0.5,
+    as v1's mixup does with tokens (training/augment.py)."""
+    b = z_a.shape[0]
+    lam = torch.distributions.Beta(alpha, alpha).sample((b,)).to(z_a.device)
+    lam = torch.maximum(lam, 1 - lam)
+    lam = torch.where(torch.rand(b, device=z_a.device) < rate, lam, torch.ones_like(lam)).view(b, 1)
+    perm = torch.randperm(b, device=z_a.device)
+    return (lam * z_a + (1 - lam) * z_a[perm], lam * z_v + (1 - lam) * z_v[perm], lam * y + (1 - lam) * y[perm])
 
 
 def text_embeddings(cfg: dict) -> tuple[torch.Tensor, torch.Tensor]:
@@ -129,15 +144,18 @@ def train_v3(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) ->
     with open(res_dir / "metrics.jsonl", "w") as f:
         f.write(json.dumps(_plain(m0)) + "\n")
     sel = cfg["select_metric"]
+    alpha = float((cfg.get("augment") or {}).get("mixup") or 0.0)
     gen = torch.Generator().manual_seed(tc["seed"])
     step = 0
     for epoch in range(1, tc["epochs"] + 1):
         model.train()
         t0, losses, curve, window = time.time(), [], [], []
         for idx in torch.randperm(n_train, generator=gen).split(tc["batch_size"]):
-            y = off_train[idx].to(device)
+            za, zv, y = za_tr[idx].to(device), zv_tr[idx].to(device), off_train[idx].to(device)
+            if alpha > 0:
+                za, zv, y = mix_answers(za, zv, y, alpha)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-                logits = model(za_tr[idx].to(device), zv_tr[idx].to(device))
+                logits = model(za, zv)
             loss = binary_loss(logits.float(), y, cfg.get("loss")).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
