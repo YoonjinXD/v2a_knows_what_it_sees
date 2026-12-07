@@ -46,6 +46,19 @@ def test_crossfit_folds_keep_videos_together_and_cover():
         crossfit_folds(labels, 1)
 
 
+def test_crossfit_folds_agree_across_processes():
+    """The k fold runs are separate cluster jobs: the folds must not depend on Python's per-process hash seed (set
+    order). On 2026-12-07 they did, and the 4 runs' held-out folds overlapped by 3,855 clips."""
+    import subprocess
+
+    code = ("from v2a_offscreen.data.splits import crossfit_folds\n"
+            "labels = {f'{i:011d}_000000': {f'class {j}' for j in range(i % 7, i % 7 + 3)} for i in range(300)}\n"
+            "print(sorted(crossfit_folds(labels, 4, 0).items()))")
+    outs = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                           env={**__import__("os").environ, "PYTHONHASHSEED": str(s)}).stdout for s in (1, 2, 3)}
+    assert len(outs) == 1
+
+
 def test_crossfit_run_answers_its_heldout_fold(tmp_path, monkeypatch):
     emb, data_cfg = _write_fixture(tmp_path)
     monkeypatch.chdir(tmp_path)
