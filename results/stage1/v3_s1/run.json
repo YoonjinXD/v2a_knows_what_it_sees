@@ -1,0 +1,64 @@
+{
+ "name": "v3_s1",
+ "version": "v3",
+ "config": {
+  "version": "v3",
+  "embeddings": "data/embeddings/pe-av-large",
+  "template": "mean",
+  "answers": {
+   "source": "crossfit",
+   "crossfit_runs": [
+    "v1_r5_fold0",
+    "v1_r5_fold1",
+    "v1_r5_fold2",
+    "v1_r5_fold3"
+   ],
+   "insample_run": "v1_r5_off_mixup"
+  },
+  "model": {
+   "own_answers": true,
+   "d_model": 512,
+   "layers": 2,
+   "heads": 8,
+   "dropout": 0.1
+  },
+  "train": {
+   "epochs": 30,
+   "batch_size": 64,
+   "lr": 0.0005,
+   "weight_decay": 0.05,
+   "warmup_epochs": 1,
+   "grad_clip": 1.0,
+   "seed": 1
+  },
+  "loss": {
+   "kind": "bce"
+  },
+  "select_metric": "map_off"
+ },
+ "trainable_params": 11469109,
+ "params_by_module": {
+  "identity": 1053696,
+  "value": 264192,
+  "own": 265216,
+  "decoder": 9884981
+ },
+ "clips": {
+  "train": 12656,
+  "val": 765
+ },
+ "steps_per_epoch": 198,
+ "best_epoch": 6,
+ "select_metric": "map_off",
+ "device": "NVIDIA A100-SXM4-80GB",
+ "minutes_training": 3.15,
+ "minutes_total": 3.21,
+ "git": "a6ef117",
+ "answers": "crossfit",
+ "offscreen_rate": 0.003042930271476507,
+ "train_eval": {
+  "off": {
+   "bce": 0.009043025374769953
+  }
+ }
+}
