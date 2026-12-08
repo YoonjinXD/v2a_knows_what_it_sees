@@ -121,9 +121,31 @@ def tagger_strength(path: str) -> dict[str, float]:
     return out
 
 
+<<<<<<< Updated upstream
 # ---------- building the score table ----------
 
 def build(judge_dir, tagger_dir, classes, cmap, heard, clips, missing_strength):
+=======
+def tagger_floor_table(tagger_dir, classes, cmap, clips):
+    """(N, C) tagger score per cell: best tagger strength among the AudioSet labels the class map links to it."""
+    out = np.zeros((len(clips), len(classes)))
+    for i, clip in enumerate(clips):
+        path = os.path.join(tagger_dir, f"{clip}.events.json")
+        if not os.path.exists(path):
+            continue
+        strength = tagger_strength(path)
+        for j, vgg in enumerate(classes):
+            vals = [strength[a] for a in cmap.get(vgg, []) if a in strength]
+            if vals:
+                out[i, j] = max(vals)
+    return out
+
+
+# ---------- building the score table ----------
+
+def build(judge_dir, tagger_dir, classes, cmap, heard, clips, missing_strength, vgg_map=None):
+    """vgg_map: optional {clip: [[VGGSound classes of sound 0], ...]} from map_to_vggsound.py; replaces cmap."""
+>>>>>>> Stashed changes
     col = {c: j for j, c in enumerate(classes)}
     to_vgg: dict[str, list[int]] = defaultdict(list)
     for vgg, aset in cmap.items():
@@ -142,7 +164,11 @@ def build(judge_dir, tagger_dir, classes, cmap, heard, clips, missing_strength):
         judge = json.load(open(os.path.join(judge_dir, f"{clip}.judge.json")))
         tpath = os.path.join(tagger_dir, f"{clip}.events.json")
         strength = tagger_strength(tpath) if os.path.exists(tpath) else {}
+<<<<<<< Updated upstream
         for s in judge.get("sounds", []):
+=======
+        for k, s in enumerate(judge.get("sounds", [])):
+>>>>>>> Stashed changes
             verdict, labels = s.get("verdict"), s.get("audioset_labels") or []
             stats[f"sounds[{verdict}]"] += 1
             removes = bool(s.get("remove"))
@@ -151,7 +177,15 @@ def build(judge_dir, tagger_dir, classes, cmap, heard, clips, missing_strength):
             if removes and ("Speech" in labels or any(w in s.get("name", "").lower() for w in SPEECH_WORDS)):
                 speech_removed[i] = True
 
+<<<<<<< Updated upstream
             cols = sorted({j for a in labels for j in to_vgg.get(a, [])})
+=======
+            if vgg_map is None:
+                cols = sorted({j for a in labels for j in to_vgg.get(a, [])})
+            else:
+                mine = vgg_map[clip][k] if k < len(vgg_map[clip]) else []
+                cols = sorted({col[x] for x in mine if x in col})
+>>>>>>> Stashed changes
             if not cols:
                 stats[f"unmapped_sounds[{verdict}]"] += 1
                 continue
@@ -195,6 +229,13 @@ def main():
                     help="test split: do not report F1 at the best threshold found on these same clips")
     ap.add_argument("--missing-strength", type=float, default=0.5,
                     help="tagger strength for sounds the tagger never scored")
+<<<<<<< Updated upstream
+=======
+    ap.add_argument("--vgg-classes", default=None,
+                    help="_all.json from map_to_vggsound.py: place sounds in these classes instead of --class-map")
+    ap.add_argument("--tagger-floor", type=float, default=0.0,
+                    help="cells with judge score 0 get this x the tagger score (mAP only; 0 = off)")
+>>>>>>> Stashed changes
     ap.add_argument("--out", required=True, help="output path without extension")
     args = ap.parse_args()
 
@@ -206,16 +247,44 @@ def main():
     if lost:
         raise SystemExit(f"{len(lost)} clips have no judge output, e.g. {lost[:3]}")
 
+<<<<<<< Updated upstream
+=======
+    vgg = json.load(open(args.vgg_classes)) if args.vgg_classes else None
+    if vgg is not None and set(clips) - set(vgg):
+        raise SystemExit(f"{len(set(clips) - set(vgg))} clips have no VGGSound mapping in {args.vgg_classes}")
+>>>>>>> Stashed changes
     heard, off, flags, no_label = load_labels(args.labels, classes, clips)
     if no_label:
         raise SystemExit(f"{len(no_label)} clips have no labels in {args.labels}, e.g. {no_label[:3]}")
     score, decide, score_o, decide_o, music, speech, stats, best = build(
+<<<<<<< Updated upstream
         args.judge_dir, args.tagger_dir, classes, cmap, heard, clips, args.missing_strength)
+=======
+        args.judge_dir, args.tagger_dir, classes, cmap, heard, clips, args.missing_strength, vgg)
+
+    floor_stats = None
+    if args.tagger_floor > 0:
+        nonzero = score[score > 0]
+        if nonzero.size and args.tagger_floor > nonzero.min():
+            print(f"warning: floor {args.tagger_floor} can exceed the smallest judge score {nonzero.min():.4f}")
+        T = args.tagger_floor * tagger_floor_table(args.tagger_dir, classes, cmap, clips)
+        filled = (score == 0) & (T > 0)
+        floor_stats = {"epsilon": args.tagger_floor, "cells_filled": int(filled.sum()),
+                       "offscreen_pairs_filled": int((filled & off).sum()),
+                       "smallest_judge_score": float(nonzero.min()) if nonzero.size else None}
+        score = np.where(score == 0, T, score)
+        score_o = np.where(score_o == 0, T, score_o)
+>>>>>>> Stashed changes
 
     unmapped_cols = np.array([not cmap.get(c) for c in classes])
     res = {
         "clips": len(clips), "classes": len(classes), "offscreen_pairs": int(off.sum()),
         "unmapped_share": float(off[:, unmapped_cols].sum() / max(off.sum(), 1)),
+<<<<<<< Updated upstream
+=======
+        "mapping": f"LLM ({args.vgg_classes})" if vgg is not None else f"class map ({args.class_map})",
+        "tagger_floor": floor_stats,
+>>>>>>> Stashed changes
         "weights": WEIGHTS, "missing_strength": args.missing_strength,
         "plain": table_metrics(score, decide, off, args.threshold, not args.no_threshold_search),
         "mapping_oracle": table_metrics(score_o, decide_o, off, args.threshold, not args.no_threshold_search),
@@ -232,6 +301,11 @@ def main():
         if mask.any():
             res["f1_off[judge decision] by slice"][name] = binary_scores(decide[mask], off[mask])["f1"]
 
+<<<<<<< Updated upstream
+=======
+    if vgg is not None:  # the LLM can place sounds in any class
+        unmapped_cols = np.zeros_like(unmapped_cols)
+>>>>>>> Stashed changes
     # Where each true off-screen pair ends up: the strongest verdict among the sounds landing in its class.
     names = {4: "judge: off_screen (found)", 3: "judge: uncertain", 2: "judge: on_screen",
              1: "judge: false_detection", 0: "no judged sound lands in this class"}
@@ -257,7 +331,13 @@ def main():
     rule = "|---|---|---|---|---|" + ("---|" if search else "")
     lines = [f"# Off-screen evaluation: `{os.path.basename(os.path.normpath(args.judge_dir))}`", "",
              f"{len(clips)} clips, {len(classes)} classes, {int(off.sum())} off-screen pairs "
+<<<<<<< Updated upstream
              f"({res['unmapped_share']:.1%} in classes with no AudioSet match, never findable).", "",
+=======
+             f"({res['unmapped_share']:.1%} in classes with no AudioSet match"
+             + (", never findable)." if vgg is None else ").") + f" Sounds placed by {res['mapping']}."
+             + (f" Tagger floor {args.tagger_floor} on cells the judge left at 0 (mAP only)." if floor_stats else ""), "",
+>>>>>>> Stashed changes
              head, rule,
              row("plain mapping", res["plain"]), row("mapping oracle", res["mapping_oracle"]), ""]
     if args.threshold is not None:
