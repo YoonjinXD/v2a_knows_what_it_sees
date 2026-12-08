@@ -1,5 +1,5 @@
 # v1 baseline (phase 3): Audio and Video decoders only (A and V columns). No sync until phase 4.
-# Override any key from the command line: python scripts/method_b/train_v1.py --name x train.lr=1e-4 model.layers=4
+# Override any key from the command line: python method_b/scripts/train_v1.py --name x train.lr=1e-4 model.layers=4
 version: v1
 embeddings: data/embeddings/pe-av-large
 text_queries: null   # text.npz with the class queries; null: the one in `embeddings` (DAC-VAE + PE-Core has none)
@@ -33,7 +33,7 @@ loss:
   gamma_pos: 0.0     # asl only
   gamma_neg: 4.0
   clip: 0.05
-augment:             # training batches only (src/v2a_offscreen/training/augment.py)
+augment:             # training batches only (method_b/v2a_offscreen/training/augment.py)
   time_mask: 0       # spans hidden per token stream (0 = off)
   max_mask_frac: 0.1 # each span up to this share of the clip
   token_drop: 0.0    # share of tokens hidden at random

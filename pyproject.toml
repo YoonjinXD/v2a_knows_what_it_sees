@@ -26,16 +26,20 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["method_b"]
+include = ["v2a_offscreen*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+testpaths = ["method_b/tests"]
+pythonpath = ["method_b"]
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["method_a", "notebooks"]  # teammate code kept as written; notebooks keep their saved outputs
+extend-exclude = ["method_a", "method_b/notebooks"]  # teammate code kept as written; notebooks keep their saved outputs
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["B905"]  # zip() without strict=: the zipped sequences are built to the same length
+
+[tool.ruff.lint.isort]
+known-first-party = ["v2a_offscreen"]

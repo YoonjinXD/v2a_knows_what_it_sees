@@ -1,7 +1,7 @@
 # v3 (docs/v3_design.md): an off-screen decoder on top of the frozen v1 Audio / Video decoders.
 # For each class k (query: its text embedding) it reads all 618 answers (309 classes x {A, V}) and outputs O_k
 # directly, with no product rule. Only this decoder trains. Override any key from the command line:
-#   python scripts/method_b/train_v3.py --name x train.lr=1e-4 answers.source=insample
+#   python method_b/scripts/train_v3.py --name x train.lr=1e-4 answers.source=insample
 version: v3
 embeddings: data/embeddings/pe-av-large   # only text.npz is read (the class text embeddings)
 template: mean       # prompt template index into text.npz, or mean (as v1)
@@ -9,7 +9,7 @@ template: mean       # prompt template index into text.npz, or mean (as v1)
 answers:             # the A / V answers (training/answers.py); cluster step 9 makes them
   source: crossfit   # crossfit: every training clip is answered by a v1 run that never trained on it | insample: control
   crossfit_runs: [v1_r5_fold0, v1_r5_fold1, v1_r5_fold2, v1_r5_fold3]   # the v1_r5_off_mixup setting, 3 of 4 folds each
-  insample_run: v1_r5_off_mixup          # insample: this run answers its own training clips (scripts/method_b/answer_split.py)
+  insample_run: v1_r5_off_mixup          # insample: this run answers its own training clips (method_b/scripts/answer_split.py)
 
 model:
   own_answers: true  # class k's query = its text embedding + its own two answers; false = text only (stalled on planted answers)

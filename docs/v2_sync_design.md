@@ -1,6 +1,6 @@
 # v2 design: the Sync decoder (phase 4)
 
-Status: **implemented 2026-12-03** (code, tests, [cluster step 7](../cluster/README.md#v2-round-1-step-7)); no
+Status: **implemented 2026-12-03** (code, tests, [cluster step 7](../method_b/cluster/README.md#v2-round-1-step-7)); no
 cluster runs yet. The four open decisions were settled the same day with the recommended options (section 8).
 Section numbers refer to [project_overview.md](project_overview.md).
 
@@ -151,7 +151,7 @@ our splits, labeled without looking at model outputs. The team still has to deci
 
 ## 7. Implementation
 
-Done (2026-12-03; tests in `tests/test_pe_av.py`, `test_sync.py`, `test_v2_training.py`,
+Done (2026-12-03; tests in `method_b/tests/test_pe_av.py`, `test_sync.py`, `test_v2_training.py`,
 `test_metrics.py`):
 
 1. `encoders/pe_av.py`: `AVFusion` keeps only the fusion weights (0.27B parameters) and reproduces the full
@@ -161,16 +161,16 @@ Done (2026-12-03; tests in `tests/test_pe_av.py`, `test_sync.py`, `test_v2_train
 3. `models/v2.py`: `SyncModel` (the Sync decoder on PE-AV's fused tokens, or on the learned fusion) and
    `load_sync`.
 4. `eval/metrics.py`: `offscreen_score(z_a, z_v, z_s)`, `sync_scores` (AUC per kind), `sync_effect` (what S
-   changes on real val pairs); `report.py: write_eval` stores `z_s`; `scripts/method_b/evaluate.py` re-scores v2 runs.
-5. `training/train_v2.py`, `scripts/method_b/train_v2.py` (`--check`), `configs/model/v2_sync.yaml`,
-   `cluster/07_train_sync.sh`. A synthetic store with a planted timing signal is learned (shifted AUC 0.82–0.91
+   changes on real val pairs); `report.py: write_eval` stores `z_s`; `evaluation/evaluate.py` re-scores v2 runs.
+5. `training/train_v2.py`, `method_b/scripts/train_v2.py` (`--check`), `configs/model/v2_sync.yaml`,
+   `method_b/cluster/07_train_sync.sh`. A synthetic store with a planted timing signal is learned (shifted AUC 0.82–0.91
    with a tiny model), and a smoke run on the laptop with the real PE-AV weights on the cached clips runs end
    to end.
 
 Next:
 
 6. The round-1 runs on the cluster: frozen PE-AV fused tokens against the learned-fusion control
-   ([cluster/README.md](../cluster/README.md#v2-round-1-step-7)).
+   ([method_b/cluster/README.md](../method_b/cluster/README.md#v2-round-1-step-7)).
 7. `notebooks/04_v2_sync.ipynb`, the team notebook for v2, once there are results: S on a val clip (matching
    against shifted against swapped), the sync AUCs, v2 against v1 on val.
 

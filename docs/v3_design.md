@@ -1,7 +1,7 @@
 # v3: an off-screen decoder that reads the audio and video answers
 
 Status: trained (2026-12-07). v3 (cross-fit, 2026-12-07): mAP off 0.515 / 0.505, F1 off 0.485 / 0.472 against `v1_r5_off_mixup`'s 0.446 / 0.438 and 0.457 / 0.464. Its val answers are the mean of the 4 fold models, which are better than one model's (mAP A 0.650 vs 0.610, V 0.704 vs 0.680; the product rule on them: mAP off 0.432); over that product rule v3 adds +0.083 / +0.073, like the in-sample control over its own (+0.075 / +0.057). It also beats averaging the v1 heads' logits (2 seeds 0.461, 4 runs 0.467). Val mAP off peaks between epochs 3 and 14 (0.50 ± 0.01) and falls to 0.40 by epoch 30 (val loss lowest at epochs 3–6), so the best-epoch pick flatters it by ~0.01. Figure: [figures/v3_pipeline.png](figures/v3_pipeline.png)
-(`scripts/figures/v3_pipeline.py`). How to run: [cluster/README.md](../cluster/README.md#v3-steps-9-and-10).
+(`docs/figures/scripts/v3_pipeline.py`). How to run: [method_b/cluster/README.md](../method_b/cluster/README.md#v3-steps-9-and-10).
 
 ## Pipeline
 
@@ -25,7 +25,7 @@ check V of "man speaking".
 **Why the query carries the class's own answers.** With the text embedding alone, the decoder first has to find
 class k's two answers among the 618 tokens before it can learn anything: at the start its attention is spread
 evenly, so its own answers make up 2 of 618 inputs and the gradient that would teach it where to look is tiny. On
-planted answers (noisy copies of the true A / V labels, the fixture of `tests/test_v3.py`), the text-only query
+planted answers (noisy copies of the true A / V labels, the fixture of `method_b/tests/test_v3.py`), the text-only query
 never learned: off-screen mAP stayed at the class prior (0.09) for 40 epochs while the product rule on the same
 answers scored 1.0. With its own answers in the query it reached 1.0 within 4 epochs. The attention over all 618
 answers is unchanged, so the cross-class reading is still there. The text-only query remains an option
@@ -44,7 +44,7 @@ We could drop the A / V class outputs and let v3 read free latent slots. We don'
 ## Pre-check: are the frozen answers more confident on train? (done)
 
 v3 trains on A / V answers from decoders that were themselves trained on the same clips. Check: train vs val BCE
-of `v1_r5_off_mixup` at its best epoch ([results/stage1/v3_check/bce_gap.md](../results/stage1/v3_check/bce_gap.md),
+of `v1_r5_off_mixup` at its best epoch ([evaluation/results/v3_check/bce_gap.md](../evaluation/results/v3_check/bce_gap.md),
 [figures/v3_calibration_check.png](figures/v3_calibration_check.png)).
 
 | v1_r5_off_mixup | A val / train | V val / train |
@@ -83,13 +83,13 @@ product rule on the same answers (`map_off_product`, `f1_off_product`).
 
 | file | what |
 |---|---|
-| `src/v2a_offscreen/models/v3.py` | `AnswerDecoder` (answer tokens, query, decoder, readout), `load_v3` |
-| `src/v2a_offscreen/training/answers.py` | where the answers come from: cross-fit held-out files or in-sample (`answer_split`) |
-| `src/v2a_offscreen/training/train_v3.py` | v3 training; writes the files of a v1 run with the learned head, so `scripts/method_b/evaluate.py` and notebook 02's run table read v3 runs as they are |
-| `src/v2a_offscreen/training/train_v1.py` | `crossfit.*`: train on 3 of 4 folds, answer the 4th (`outputs/stage1/<run>/heldout_logits.npz`) |
-| `configs/model/v3.yaml`, `scripts/method_b/train_v3.py`, `scripts/method_b/answer_split.py` | config and entry points |
-| `cluster/09_v3_answers.sh`, `cluster/10_train_v3.sh` | the two cluster steps |
-| `tests/test_v3.py` | folds, held-out answers, v3 learning planted answers, checkpoint reload, re-scoring |
+| `method_b/v2a_offscreen/models/v3.py` | `AnswerDecoder` (answer tokens, query, decoder, readout), `load_v3` |
+| `method_b/v2a_offscreen/training/answers.py` | where the answers come from: cross-fit held-out files or in-sample (`answer_split`) |
+| `method_b/v2a_offscreen/training/train_v3.py` | v3 training; writes the files of a v1 run with the learned head, so `evaluation/evaluate.py` and notebook 02's run table read v3 runs as they are |
+| `method_b/v2a_offscreen/training/train_v1.py` | `crossfit.*`: train on 3 of 4 folds, answer the 4th (`outputs/stage1/<run>/heldout_logits.npz`) |
+| `configs/model/v3.yaml`, `method_b/scripts/train_v3.py`, `method_b/scripts/answer_split.py` | config and entry points |
+| `method_b/cluster/09_v3_answers.sh`, `method_b/cluster/10_train_v3.sh` | the two cluster steps |
+| `method_b/tests/test_v3.py` | folds, held-out answers, v3 learning planted answers, checkpoint reload, re-scoring |
 
 ## Order
 

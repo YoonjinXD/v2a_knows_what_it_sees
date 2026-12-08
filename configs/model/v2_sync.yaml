@@ -1,9 +1,9 @@
 # v2 (phase 4): the Sync decoder S on top of a frozen v1 run, which keeps A and V. docs/v2_sync_design.md.
-# Override any key from the command line: python scripts/method_b/train_v2.py --name x input=learned train.lr=1e-4
+# Override any key from the command line: python method_b/scripts/train_v2.py --name x input=learned train.lr=1e-4
 version: v2
 embeddings: data/embeddings/pe-av-large
 model_dir: data/models/pe-av-large   # PE-AV weights: the frozen AV fusion module re-runs on the cached tokens
-base_run: v1_base                    # v1 run whose A and V v2 keeps (results/stage1/<run>/val_logits.npz); switch to
+base_run: v1_base                    # v1 run whose A and V v2 keeps (evaluation/results/<run>/val_logits.npz); switch to
                                      # the round-3 winner once it is chosen
 input: pe_fusion                     # pe_fusion: PE-AV's frozen fused tokens | learned: the raw audio and video tokens
                                      # through a small fusion trained here (the control)

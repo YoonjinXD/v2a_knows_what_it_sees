@@ -8,7 +8,6 @@ __pycache__/
 
 # Data, embeddings, checkpoints, outputs (too large for git)
 data/raw/*
-data/processed/*
 data/embeddings/*
 data/models/
 data/cache/
@@ -25,12 +24,12 @@ wandb/
 *.npz
 *.h5
 # ...except the small per-run results the laptop re-scores and the team notebooks read: v0's val logits
-# (results/stage1/v0/<encoder>/, notebook 02), each training run's val logits and per-epoch tracked clips
-# (notebook 03), and each v2 run's val sync set (~2 MB each)
-!results/stage1/v0/*/val_logits.npz
-!results/stage1/*/val_logits.npz
-!results/stage1/*/tracked.npz
-!results/stage1/*/sync_val.npz
+# (evaluation/results/v0/<encoder>/, notebook 01), each training run's val logits and per-epoch tracked clips
+# (notebook 02), and each v2 run's val sync set (~2 MB each)
+!evaluation/results/v0/*/val_logits.npz
+!evaluation/results/*/val_logits.npz
+!evaluation/results/*/tracked.npz
+!evaluation/results/*/sync_val.npz
 
 # Keep folder placeholders
 !**/.gitkeep
@@ -42,7 +41,7 @@ wandb/
 .env
 
 # Cluster
-cluster/env.local.sh
+method_b/cluster/env.local.sh
 data/media_*.csv
 
 # editor
