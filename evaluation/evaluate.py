@@ -5,9 +5,9 @@
 
 For each run it tunes the global thresholds on val again and rewrites eval.json, per_class.csv and summary.md
 (eval/metrics.py has the definitions); for v2 runs also with S (z_s) and the sync AUCs from sync_val.npz, for v1 runs
-with the learned off-screen head with its z_off. Then it writes evaluation/results/summary.md, one table with every run,
-and summary_ap.md / .csv (Pooled AP, Macro AP, Precision, Recall, F1: the talk's table). Use it after changing a
-metric; the training and v0 pipeline steps write the same files themselves.
+with the learned off-screen head with its z_off. Then it writes evaluation/results/summary.md (and summary.csv):
+every run's Pooled AP, Macro AP, Precision, Recall, F1 (the talk's metrics), A / V scores and accuracy. Use it after
+changing a metric; the training and v0 pipeline steps write the same files themselves.
 """
 from __future__ import annotations
 
@@ -84,9 +84,9 @@ def kind(name: str) -> str:
     return name.split("_")[0]
 
 
-def write_ap_summary(key: AnswerKey, val: set[str]) -> None:
-    """evaluation/results/summary_ap.md and .csv: Pooled AP, Macro AP, Precision, Recall, F1 of every run (the talk's
-    table), from the saved val logits; writes no run files."""
+def ap_tables(key: AnswerKey, val: set[str]) -> list[str]:
+    """Pooled AP, Macro AP, Precision, Recall, F1 of every run (the talk's metrics) from the saved val logits, as
+    markdown tables; also writes evaluation/results/summary.csv. Writes no run files."""
     rows = {}
     for f in sorted(ROOT.glob("**/val_logits.npz")):
         d = f.parent
@@ -94,8 +94,7 @@ def write_ap_summary(key: AnswerKey, val: set[str]) -> None:
             raise SystemExit(f"{d}: its logits are not the current val clips")
         rows[str(d.relative_to(ROOT))] = run_ap_scores(d, key)
     # reference: calls nothing; a constant score's AP is the share of positives (pooled) or per class (macro)
-    clips = sorted(val)
-    y = truths(key.targets(clips))
+    y = truths(key.targets(sorted(val)))
     nothing = {"precision_off": 0.0, "recall_off": 0.0, "f1_off": 0.0, "t_o": np.inf}
     for h in ("off", "a", "v"):
         nothing[f"pooled_ap_{h}"] = float(y[h].mean())
@@ -105,7 +104,8 @@ def write_ap_summary(key: AnswerKey, val: set[str]) -> None:
     df = pd.DataFrame.from_dict(rows, orient="index")
     df.insert(0, "kind", [kind(n) if n != "(predict nothing)" else "reference" for n in df.index])
     df.index.name = "run"
-    df.round(4).to_csv(ROOT / "summary_ap.csv")
+    df.round(4).to_csv(ROOT / "summary.csv")
+    print(df[["kind", "pooled_ap_off", "macro_ap_off", "precision_off", "recall_off", "f1_off"]].round(3).to_string())
 
     def table(cols: list[str], names: list[str]) -> list[str]:
         lines = ["| run | kind | " + " | ".join(names) + " |", "|---|---|" + "---|" * len(cols)]
@@ -113,17 +113,12 @@ def write_ap_summary(key: AnswerKey, val: set[str]) -> None:
             lines.append(f"| {run} | {r['kind']} | " + " | ".join(f"{r[c]:.3f}" for c in cols) + " |")
         return lines
 
-    md = [
-        "# Stage 1 runs on val: Pooled AP, Macro AP, Precision, Recall, F1",
-        "",
-        ("`evaluation/evaluate.py`, from each run's saved val logits (765 clips × 309 classes). Off-screen "
-        "score O as in `summary.md` (product rule, with S for v2, σ(z_off) for runs with the learned head and for "
-        "v3). **Pooled AP**: AP over all (clip, class) pairs together, so frequent classes weigh more. **Macro AP**: "
-        "AP per class, mean over "
-        "classes with a positive (= mAP off of `summary.md`). **Precision / Recall / F1**: over all pairs at the one "
-        "threshold t_O tuned on val for best F1. The last row predicts nothing (its AP is the share of positives)."),
-        "",
+    return [
         "## Off-screen",
+        "",
+        ("**Pooled AP**: AP over all (clip, class) pairs together, so frequent classes weigh more. **Macro AP**: AP "
+         "per class, mean over the classes with a positive (= mAP off). **Precision / Recall / F1**: over all pairs at "
+         "the one threshold t_O tuned on val for best F1."),
         "",
         *table(["pooled_ap_off", "macro_ap_off", "precision_off", "recall_off", "f1_off"],
                ["Pooled AP", "Macro AP", "Precision", "Recall", "F1"]),
@@ -136,9 +131,6 @@ def write_ap_summary(key: AnswerKey, val: set[str]) -> None:
                ["Pooled AP A", "Macro AP A", "Pooled AP V", "Macro AP V"]),
         "",
     ]
-    (ROOT / "summary_ap.md").write_text("\n".join(md))
-    print(df[["kind", "pooled_ap_off", "macro_ap_off", "precision_off", "recall_off", "f1_off"]].round(3).to_string())
-    print(f"wrote {ROOT / 'summary_ap.md'} and {ROOT / 'summary_ap.csv'}")
 
 
 def main() -> None:
@@ -162,20 +154,18 @@ def main() -> None:
     t = key.targets(val)
     rows["(predict nothing)"] = stage1_metrics(np.zeros(t.shape[:2]), np.zeros(t.shape[:2]), t, np.inf, np.inf, np.inf)
     lines = [
-        "# Stage 1 runs on val",
+        "# Method B runs on val",
         "",
-        "Every run with saved val logits, scored the same way (`evaluation/evaluate.py`, definitions in "
-        "`method_b/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all "
-        "309 classes, tuned on val for best off-screen F1 (runs with the learned off-screen head, round 4: "
-        "O = σ(z_off)). F1 A / V use their own diagnostic thresholds t_A, t_V "
-        "(best A / V F1). mAP needs no threshold. The last row is a "
-        "reference that predicts nothing (its mAP is the share of positives, i.e. chance).",
+        ("Every run, scored the same way from its saved val logits (765 clips × 309 classes; `evaluation/evaluate.py`, "
+         "definitions in `method_b/v2a_offscreen/eval/metrics.py`). Off-screen score O = σ(z_A)·(1−σ(z_V)) "
+         "(with S for v2; σ(z_off) for runs with the learned off-screen head and for v3), one threshold t_O for all "
+         "309 classes. The last row is a reference that predicts nothing (its AP is the share of positives). Every "
+         "number is also in `summary.csv`."),
         "",
-        "## Ranking (no threshold)",
+        *ap_tables(key, val_ids),
+        "## A and V at their own thresholds, and per clip slice",
         "",
-        *metrics_table(rows, ["map_a", "map_v", "map_off"]),
-        "",
-        "## At the tuned thresholds",
+        "F1 A / V use diagnostic thresholds t_A, t_V (best A / V F1 on val).",
         "",
         *metrics_table(rows, [k for k in MAIN_KEYS if not k.startswith("map")] + ["t_o", "t_a", "t_v"]),
         "",
@@ -188,8 +178,7 @@ def main() -> None:
         "",
     ]
     (ROOT / "summary.md").write_text("\n".join(lines))
-    print(f"wrote {ROOT / 'summary.md'}")
-    write_ap_summary(key, val_ids)
+    print(f"wrote {ROOT / 'summary.md'} and {ROOT / 'summary.csv'}")
 
 
 if __name__ == "__main__":

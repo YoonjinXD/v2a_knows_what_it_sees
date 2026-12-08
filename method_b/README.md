@@ -30,8 +30,8 @@ checkpoints go to `outputs/stage1/<run>/` (git-ignored, created when a run train
 | Script | What it does |
 |---|---|
 | `features/extract_embeddings.py` | Frozen PE-AV over clips → `data/embeddings/<model>/` (audio 250×H, video 300×H tokens + pooled embeddings + class-prompt text embeddings); sharded, resumable |
-| `features/check_embeddings.py` | Counts, NaN check, lengths, speed → `data/reports/embeddings_<model>.md` |
-| `features/extract_ast.py` | Frozen AST (AudioSet tagger) over the clips' 16 kHz audio → `data/embeddings/ast-audioset/` (102×768 tokens: pooled clip token + 101 time steps, and 527 AudioSet logits per clip); resumable; report → `data/reports/embeddings_ast-audioset.md` |
+| `features/check_embeddings.py` | Counts, NaN check, lengths, speed → `data/reports/embeddings.md` |
+| `features/extract_ast.py` | Frozen AST (AudioSet tagger) over the clips' 16 kHz audio → `data/embeddings/ast-audioset/` (102×768 tokens: pooled clip token + 101 time steps, and 527 AudioSet logits per clip); resumable; report → `data/reports/embeddings.md` |
 | `features/extract_dacvae_pe_core.py --out <dir>` | Frozen DAC-VAE audio tokens + 8 PE-Core frames per clip (Yuehan's alternative encoders); no text.npz, so v1 trains on it with `text_queries=<PE-AV text.npz>` |
 | `run_v0.py` | v0 zero-shot: PE-AV's own audio-text / video-text match logits per class, one global threshold on the off-screen score O tuned on val, plain metrics → `evaluation/results/v0/<name>/` (incl. val logits for notebook 01) |
 | `train_v1.py --name <run> [key=value ...] [--check]` | v1: train the A / V class-query decoders (no sync) on train, best epoch by val mAP off → `evaluation/results/<run>/` (learning curve, tracked val clips, val logits, metrics; read by notebook 02). Round-4 options: `audio_extra=ast`, `offscreen_head=true`, `loss.kind=asl`, `augment.*`. `crossfit.folds=4 crossfit.index=<i>`: train on 3 of 4 train folds and answer the held-out one (v3 inputs). `--check` only validates the config and inputs |

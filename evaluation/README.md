@@ -12,10 +12,10 @@ or tuning, was scored on test: [method_a/outputs/test/eval/RESULTS.md](../method
 
 | Script | What it does |
 |---|---|
-| `evaluate.py [run ...]` | Re-score runs from their saved val logits (one global threshold on O) and rewrite their eval files; then write `evaluation/results/summary.md` (mAP, F1, accuracy) and `summary_ap.md` / `.csv` (Pooled AP, Macro AP, Precision, Recall, F1: the talk's table) |
+| `evaluate.py [run ...]` | Re-score runs from their saved val logits (one global threshold on O) and rewrite their eval files; then write `evaluation/results/summary.md` and `summary.csv` (Pooled AP, Macro AP, Precision, Recall, F1: the talk's table; A / V scores; accuracy) |
 | `results_table.py` | The talk's Method B table from each run's val logits → `docs/figures/results_table.{pdf,png,svg}` |
 
 `results/` holds one folder per Method B run (`run.json`, `metrics.jsonl`, `eval.json`, `per_class.csv`,
 `val_logits.npz`, `summary.md`), v0's zero-shot scores (`v0/`), the v3 checks (`v3_check/`), and two tables of every
-run: [summary.md](results/summary.md) (mAP, F1, accuracy) and [summary_ap.md](results/summary_ap.md) (the talk's
-Pooled AP, Macro AP, P, R, F1).
+run: [summary.md](results/summary.md) (the talk's Pooled AP, Macro AP, P, R, F1, then A / V scores and accuracy;
+the same numbers in `summary.csv`).

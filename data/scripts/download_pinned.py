@@ -1,5 +1,5 @@
-"""Download pinned files and check them against data/manifests/<what>.txt (standard library only; huggingface_hub
-is used for big files when it is installed, because it is several times faster).
+"""Download pinned files and check them against data/manifests/<what>.txt (standard library and this package;
+huggingface_hub is used for big files when it is installed, because it is several times faster).
 
     python data/scripts/download_pinned.py media          # VGGSound: 31 parquet shards, 31 GB
     python data/scripts/download_pinned.py pe-av-large    # facebook/pe-av-large, 8.9 GB
@@ -20,6 +20,8 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+
+from v2a_offscreen.data.reports import write_section
 
 SOURCES = {  # name -> (Hugging Face repo, repo type, pinned revision, folder in the repo, local folder)
     "media": ("11hu83/vggsound", "dataset", "dc7815aa65132c48f070686e0004180f03b5abcf", "data",
@@ -76,7 +78,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("what", choices=sorted(SOURCES))
     parser.add_argument("--out", default=None, help="default: the source's local folder (see above)")
-    parser.add_argument("--report", default=None, help="default: data/reports/download_<what>.md")
+    parser.add_argument("--report", default=None, help="default: data/reports/downloads.md (one section each)")
     args = parser.parse_args()
     repo, repo_type, rev, folder, default_out = SOURCES[args.what]
     out = Path(args.out or default_out)
@@ -99,11 +101,10 @@ def main() -> None:
             dest.unlink()
             raise SystemExit(f"checksum mismatch for {name}: expected {expected}, got {got}; run again")
         print(f"ok           {name}")
-    report = Path(args.report or f"data/reports/download_{args.what}.md")
-    report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text(f"# Download: {args.what}\n\n- {repo} at `{rev}`: {len(lines)} files verified against "
-                      f"`{manifest}`; {sum(int(x.split()[2]) for x in lines) / 1e9:.1f} GB in `{out}`; "
-                      f"took {(time.time() - t0) / 60:.0f} min\n")
+    report = Path(args.report or "data/reports/downloads.md")
+    write_section(report, "Downloads", args.what, [f"- {repo} at `{rev}`: {len(lines)} files verified against "
+                  f"`{manifest}`; {sum(int(x.split()[2]) for x in lines) / 1e9:.1f} GB in `{out}`; "
+                  f"took {(time.time() - t0) / 60:.0f} min"])
     print(f"{repo} at {rev} in {out}; report: {report}")
 
 

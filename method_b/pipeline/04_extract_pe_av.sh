@@ -26,7 +26,7 @@ case "$MODE" in
             --shard "$SHARD" --num_shards "$NSHARDS" --workers "$WORKERS" 2>&1 \
             | tee "data/embeddings/logs/extract_${SHARD}_of_${NSHARDS}.log"
         "$PYTHON" method_b/scripts/features/check_embeddings.py --embeddings data/embeddings/pe-av-large \
-            --logs data/embeddings/logs --out data/reports/embeddings_pe-av-large.md
+            --logs data/embeddings/logs --out data/reports/embeddings.md
         echo "Next: bash method_b/pipeline/05_v0.sh"
         ;;
     *) echo "usage: bash method_b/pipeline/04_extract_pe_av.sh smoke|full [num_shards shard]" >&2; exit 1 ;;

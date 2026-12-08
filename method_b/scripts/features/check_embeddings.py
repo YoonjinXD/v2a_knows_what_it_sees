@@ -1,7 +1,7 @@
 """Check an embedding store and summarize it (after pipeline step 4).
 
     python method_b/scripts/features/check_embeddings.py --embeddings data/embeddings/pe-av-large \
-        --out data/reports/embeddings_pe-av-large.md
+        --out data/reports/embeddings.md
 
 Counts per split, missing / failed clips, shapes, NaN/Inf on a sample, real lengths, extraction speed (from the
 extraction logs when given), disk use.
@@ -17,6 +17,7 @@ import numpy as np
 import yaml
 
 from v2a_offscreen.data.embeddings import POOLED, TOKENS, EmbeddingStore
+from v2a_offscreen.data.reports import write_section
 
 
 def main() -> None:
@@ -24,13 +25,13 @@ def main() -> None:
     parser.add_argument("--config", default="configs/data/vggsound.yaml")
     parser.add_argument("--embeddings", default="data/embeddings/pe-av-large")
     parser.add_argument("--logs", default=None, help="directory with the extraction logs (*.log)")
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--out", default="data/reports/embeddings.md", help="report; this store is one section")
     args = parser.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
     root = Path(args.embeddings)
     store = EmbeddingStore(root)
 
-    lines = [f"# Embeddings: {root.name}", "", f"Encoder `{store.meta['encoder']}`, created {store.meta['created']}, "
+    lines = [f"Encoder `{store.meta['encoder']}`, created {store.meta['created']}, "
              f"transformers {store.meta['transformers']}, torch {store.meta['torch']}.", ""]
     lines += ["| Split | Clips in split | Extracted | Missing |", "|---|---|---|---|"]
     for s in ("train", "val", "test"):
@@ -70,9 +71,7 @@ def main() -> None:
         if rates:
             lines.append(f"- Speed per shard (last report): {', '.join(f'{r:.2f}' for r in rates)} clips/s; "
                          f"GPUs: {', '.join(g[5:] for g in gpus)}")
-    lines.append("")
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text("\n".join(lines))
+    write_section(args.out, "Embedding checks", root.name, lines)
     print("\n".join(lines))
 
 

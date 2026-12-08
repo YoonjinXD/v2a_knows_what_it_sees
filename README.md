@@ -68,7 +68,7 @@ class names. Class-query transformer decoders (2 layers, d = 512) ask per class:
 | v3 + mixup in A / V | 0.437 | 0.476 | 0.479 | 0.475 | 0.474 |
 | v3 + mixup + cross-fit answers | **0.458** | **0.510** | **0.526** | 0.449 | **0.478** |
 
-Every run: [evaluation/results/summary_ap.md](evaluation/results/summary_ap.md) (`evaluation/evaluate.py`); table
+Every run: [evaluation/results/summary.md](evaluation/results/summary.md) (`evaluation/evaluate.py`); table
 figure: `evaluation/results_table.py`. How each row was found: [docs/development_log.md](docs/development_log.md).
 
 **Other encoders** (Yuehan Huang, [method_b/notebooks/dacvae/](method_b/notebooks/dacvae/README.md)):
@@ -121,7 +121,7 @@ a laptop (CPU or Apple silicon) is enough to look at the results, run the notebo
 ```bash
 bash method_b/pipeline/00_setup.sh          # .venv with PyTorch and this package
 .venv/bin/python -m pytest                   # unit tests, on synthetic data
-bash method_b/pipeline/11_evaluate.sh        # re-score every run -> evaluation/results/summary_ap.md
+bash method_b/pipeline/11_evaluate.sh        # re-score every run -> evaluation/results/summary.md
 ```
 
 **Run the model on clips.** Download the val clips (1.4 GB) and PE-AV (8.9 GB), then open the notebooks in

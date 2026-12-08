@@ -19,7 +19,7 @@ exists on this machine.
 | 8 | `08_extract_ast.sh` | AST tokens, only for v1 runs with `audio_extra=ast` | GPU | ~15–45 min |
 | 9 | `09_v3_answers.sh [folds\|insample [run]]` | The A / V answers v3 trains on: 4 cross-fit v1 runs, or a run's in-sample answers | GPU | ~4 × 20 min |
 | 10 | `10_train_v3.sh <name> [key=value ...]` | v3: the off-screen decoder over the answers | GPU | ~5–15 min |
-| 11 | `11_evaluate.sh` | Re-score every run → `evaluation/results/summary.md`, `summary_ap.md`, the results table figure | CPU | seconds |
+| 11 | `11_evaluate.sh` | Re-score every run → `evaluation/results/summary.md`, the results table figure | CPU | seconds |
 
 `reproduce.sh` runs them in order for every run of the talk's table. The `key=value` overrides change the model
 config (`configs/model/v1_av.yaml`, `v2_sync.yaml`, `v3.yaml`); each run writes `evaluation/results/<name>/` and its

@@ -8,7 +8,7 @@ is kept per clip: method_b/v2a_offscreen/encoders/ast.py. Layout: the EmbeddingS
 method_b/v2a_offscreen/data/embeddings.py,
 with ast_tokens.npy (N, 102, 768) float16, ast_logits.npy (N, 527) float32, lengths.npy (N, 1) int32, done.npy.
 Resumable: rows already marked done are skipped. Ends with a short report (clips written, failures, NaNs, and the
-top AudioSet labels of a few val clips to check by eye) in data/reports/embeddings_ast-audioset.md.
+top AudioSet labels of a few val clips to check by eye) in data/reports/embeddings.md.
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ from extract_embeddings import (
 from torch.utils.data import DataLoader, Dataset
 
 from v2a_offscreen.data.media import SECONDS, load_audio
+from v2a_offscreen.data.reports import write_section
 from v2a_offscreen.encoders.ast import (
     AST,
     REPO,
@@ -143,8 +144,6 @@ def extract(model: str, clips_dir: Path, ids: list[str], out: Path, shard: int =
           flush=True)
     if report is not None:
         lines = [
-            "# AST (AudioSet tagger) embeddings",
-            "",
             (f"- date: {datetime.datetime.now().isoformat(timespec='seconds')}; model: `{model}` ({REPO} at "
              f"`{REVISION[:7]}`); out: `{out}`"),
             (f"- shard {shard + 1} of {num_shards}: {summary['written']:,} / {len(ids):,} clips written; "
@@ -160,8 +159,7 @@ def extract(model: str, clips_dir: Path, ids: list[str], out: Path, shard: int =
             more = " ..." if len(failed) > 20 else ""
             lines += ["Failed clips: " + ", ".join(f"`{c}`" for c in failed[:20]) + more,
                       ""]
-        report.parent.mkdir(parents=True, exist_ok=True)
-        report.write_text("\n".join(lines))
+        write_section(report, "Embedding checks", "ast-audioset (AudioSet tagger)", lines)
     return summary
 
 
@@ -178,7 +176,7 @@ def main() -> None:
     parser.add_argument("--batch_size", type=int, default=32)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--report", default=None,
-                        help="default: data/reports/embeddings_ast-audioset.md, "
+                        help="default: data/reports/embeddings.md, "
                              "or <out>/report.md with --limit")
     args = parser.parse_args()
 
@@ -187,7 +185,7 @@ def main() -> None:
     if args.limit:
         ids = ids[: args.limit]
     out = Path(args.out or Path(cfg["embedding_dir"]) / "ast-audioset")
-    default_report = out / "report.md" if args.limit else "data/reports/embeddings_ast-audioset.md"
+    default_report = out / "report.md" if args.limit else "data/reports/embeddings.md"
     report = Path(args.report or default_report)
     if args.num_shards > 1:
         report = report.with_name(f"{report.stem}_shard_{args.shard:03d}.md")
