@@ -46,7 +46,7 @@ Reproduce from the saved judge outputs: `method_a/code/evaluate.py` (commands in
 [method_a/README.md](method_a/README.md#step-by-step)); full analysis in
 [method_a/outputs/test/eval/RESULTS.md](method_a/outputs/test/eval/RESULTS.md).
 
-## Method B: trained decoders on frozen encoders ([src/v2a_offscreen/](src/v2a_offscreen/), Yoonjin Chung)
+## Method B: trained decoders on frozen encoders ([src/v2a_offscreen/](src/v2a_offscreen/), Yoonjin Chung, Yuehan Huang)
 
 Frozen **PE-AV** encodes 10 s of video (300 frame tokens) and audio (250 tokens); its text encoder embeds the 309
 class names. Class-query transformer decoders (2 layers, d = 512) ask per class:
@@ -78,7 +78,7 @@ the same v1 recipe with the learned off-screen head on DAC-VAE audio + PE-Core v
 
 > Method A is scored on test and Method B on val, so the two tables are not a head-to-head comparison.
 
-## Stage 2: removal with SAM Audio
+## Stage 2: removal with SAM Audio (Yuehan Huang)
 
 SAM Audio takes the original audio and a text prompt (the off-screen class from Stage 1) and returns the target
 (the separated sound) and the residual (everything else), which is the cleaned soundtrack. Nothing is trained.
