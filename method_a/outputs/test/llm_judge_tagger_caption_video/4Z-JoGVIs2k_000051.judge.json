@@ -1,0 +1,103 @@
+{
+ "clip_id": "4Z-JoGVIs2k_000051",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Z-JoGVIs2k_000051.events.json",
+  "video": "4Z-JoGVIs2k_000051.video_tags.json",
+  "caption": "4Z-JoGVIs2k_000051.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 3.15,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three weak Speech events (mean confidence 0.26-0.39, PANNs 0.14-0.19, BEATs 0.39-0.6) are backed by the caption's description of a woman and a man speaking. The caption's yes/no speech answer is false, and the video shows no one speaking, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "One brief event with low confidence (0.13-0.29) across three overlapping labels, with no caption mention and no animals visible in the video. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "child screaming",
+   "reason": "Both taggers weakly detect screaming (confidence 0.18), and the caption describes a child screaming. The video shows only blurred city lights and silhouettes of adults, so the source is not visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption mentions wind blowing at the start, but no audio event supports it and it has no timing. The nighttime cityscape does not clearly show wind, so it is left in place."
+  }
+ ],
+ "notes": "Cars are visible and could produce horns or engine noise, but no audio event or caption supports those sounds, so they were not listed. The caption's speech answer (no speech) conflicts with its own description of a woman and a man speaking; the speech sound was therefore left as uncertain and not removed.",
+ "remove": [
+  "child screaming"
+ ],
+ "usage": {
+  "input_tokens": 2727,
+  "output_tokens": 1854
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxdS3Dv4RDgPRDpEn"
+}

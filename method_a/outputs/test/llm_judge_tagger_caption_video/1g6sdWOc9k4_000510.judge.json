@@ -1,0 +1,86 @@
+{
+ "clip_id": "1g6sdWOc9k4_000510",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1g6sdWOc9k4_000510.events.json",
+  "video": "1g6sdWOc9k4_000510.video_tags.json",
+  "caption": "1g6sdWOc9k4_000510.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "flowing water (stream, waterfall)",
+   "audioset_labels": [
+    "Stream",
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "river with flowing water and rocks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "flowing water",
+   "reason": "The caption describes a stream flowing and a waterfall, and the video shows a river with flowing water throughout. Tagger confidences are low (0.08 to 0.13), but the caption and the visible source support a water sound, so it is on screen."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Two brief Rain events at about 0.2 confidence, with BEATs stronger (0.32 to 0.34) than PANNs (0.11 to 0.12). No rain is visible and the caption does not mention it, so the evidence is too thin to decide; it is not removed."
+  },
+  {
+   "name": "boat engine or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "One brief event at 0.06 confidence, with both taggers weak (0.10 and 0.02). The caption and video show no boat, so the detection is not believable."
+  }
+ ],
+ "notes": "The video is marked as a static image with an edited overlay, but it shows a river that is the visible source of the water sound. Nothing is removed in this clip: the water sound is on screen, and the rain and boat detections are weak or unsupported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2684,
+  "output_tokens": 1691
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxx2Uw9Sh6vGQ6yCs"
+}

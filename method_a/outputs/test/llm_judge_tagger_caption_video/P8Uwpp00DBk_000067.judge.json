@@ -1,0 +1,78 @@
+{
+ "clip_id": "P8Uwpp00DBk_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "P8Uwpp00DBk_000067.events.json",
+  "video": "P8Uwpp00DBk_000067.video_tags.json",
+  "caption": "P8Uwpp00DBk_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "outdoor grassy area with dandelions and a tree stump, where wind is plausible as ambient sound",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers and the caption report wind, though at low confidence (about 0.17). The scene is an outdoor grassy area, so the wind is ambient sound of the shown environment. The two microphone-wind events overlap the broader wind event and are merged into it."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief events with low confidence (0.15 and 0.19) and no vehicle visible or mentioned by the caption. The evidence is too weak to believe a vehicle is present."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical fan",
+   "reason": "The caption describes a mechanical fan running, but no audio event supports it and it has no timing. No fan is visible in the video, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "The clip shows a pheasant walking outdoors, with no speech or music. The only plausibly real sound is wind, which is supported by both taggers and the caption. The vehicle events are weak and unsupported by the caption, and the fan appears only in the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2635,
+  "output_tokens": 1380
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwzV7iCdsAyfE5VzK"
+}

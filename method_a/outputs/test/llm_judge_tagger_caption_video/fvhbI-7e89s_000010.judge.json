@@ -1,0 +1,82 @@
+{
+ "clip_id": "fvhbI-7e89s_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fvhbI-7e89s_000010.events.json",
+  "video": "fvhbI-7e89s_000010.video_tags.json",
+  "caption": "fvhbI-7e89s_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger Music at 0.0-2.6 s (confidence 0.54, both taggers moderate) is confirmed by the caption as an instrumental guitar and bass tune. No musical instrument or performer is visible, and the video has edited overlays, so the music is most likely added in editing."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "cartoon character standing on the beach, but no burping action is described (only a hand gesture; possible sounds listed as laughing or talking)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Tagger Burping (confidence 0.67, both taggers agree) is strongly supported, and the caption describes two loud burps. The only visible sound source is the cartoon character, but the video does not show it burping, so the source is undetermined."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "Single brief tagger event at 8.3-9.6 s with low confidence (0.21), weak in both PANNs (0.2) and BEATs (0.23), and not mentioned by the caption. It likely overlaps the burping event."
+  }
+ ],
+ "notes": "The video's VLM reports the character as speaking on screen, but the audio caption reports no speech and no voice-over, so no speech sound was listed. The music is judged off-screen despite the caption saying it is not a background score, because no instrument or performer is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2557,
+  "output_tokens": 1573
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVoBVrNGjaw91afM"
+}

@@ -1,0 +1,73 @@
+{
+ "clip_id": "wnLybpPLXk0_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wnLybpPLXk0_000012.events.json",
+  "video": "wnLybpPLXk0_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "woodpecker pecking at a tree trunk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird sound",
+   "reason": "Both taggers flag bird sounds at low confidence (about 0.16 to 0.21), but a woodpecker is visible on the tree trunk for the whole clip, so the source is on screen. Not removed."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 8.8,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "The two Animal events disagree: the 2.9-3.2 s event has very low confidence (0.08, PANNs 0.11, BEATs 0.06), while the 8.8-9.1 s event is heard mainly by BEATs (0.56) and weakly by PANNs (0.08). No other animal is visible, so the evidence is too thin to decide, and it is not removed."
+  }
+ ],
+ "notes": "The only visible sound source is the woodpecker, so the bird detections are most likely its pecking or calls. Tagger confidences are low throughout, so the detections are weak overall.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2195,
+  "output_tokens": 1296
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1aH6U2cq66e7ezA"
+}

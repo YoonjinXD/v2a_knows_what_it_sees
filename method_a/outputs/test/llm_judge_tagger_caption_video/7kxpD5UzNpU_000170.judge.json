@@ -1,0 +1,77 @@
+{
+ "clip_id": "7kxpD5UzNpU_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7kxpD5UzNpU_000170.events.json",
+  "video": "7kxpD5UzNpU_000170.video_tags.json",
+  "caption": "7kxpD5UzNpU_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "a man demonstrating pool table maintenance, the only visible person, though the video model reports he is not speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (merged, confidence about 0.5-0.55 from both taggers) match the caption's man speaking and its no-voice-over answer. The man is visible, but the video model says he is not speaking on screen, so the source cannot be confirmed."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the man handling pool table components, which the video model lists as possible clicking or sliding sounds",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Only the caption mentions thumps between the speech segments, with no audio event and no timing, so it may not be present. It is kept and not removed."
+  },
+  {
+   "name": "drawer opening or closing",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer opening",
+   "reason": "One brief event at 8.65-8.95 s with very low confidence (0.07) from both taggers, and the caption does not mention a drawer."
+  }
+ ],
+ "notes": "The clip is a single man speaking while handling pool table components in a store. The speech is the only sound with solid tagger support, and the video model's speaking_on_screen=false leaves its source uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2520,
+  "output_tokens": 1215
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztrhEynmYnrzHgWp"
+}

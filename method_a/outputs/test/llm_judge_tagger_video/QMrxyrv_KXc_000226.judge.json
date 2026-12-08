@@ -1,0 +1,115 @@
+{
+ "clip_id": "QMrxyrv_KXc_000226",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QMrxyrv_KXc_000226.events.json",
+  "video": "QMrxyrv_KXc_000226.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 0.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Very brief event with strongly conflicting taggers (PANNs 0.01, BEATs 0.58) and low mean confidence 0.29; no instrument or performer is visible, so the detection is too inconsistent to trust."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Brief event heard weakly by both taggers (confidence 0.07, PANNs 0.12, BEATs 0.02), so it is likely not real."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "a volcano erupting, which could produce booming or rumbling sounds",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thunder rumble",
+   "reason": "Both taggers agree at a low level (0.12 and 0.14), and the visible volcanic eruption could plausibly produce this sound, so the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Low mean confidence (0.17, with BEATs at 0.11) and no vehicle is visible; the scene shows only a volcano, trees and mountains, so the detection is weak."
+  },
+  {
+   "name": "eruption",
+   "audioset_labels": [
+    "Eruption"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a volcano erupting with lava and ash",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "volcano eruption",
+   "reason": "The volcano's eruption is clearly visible over this interval, which matches the tagged eruption sound, though the tagger confidence is low (0.09)."
+  }
+ ],
+ "notes": "All tagger confidences are low (at most 0.29), so the decisions rely mainly on the visible content. The only clearly visible source is the erupting volcano, which is matched to the eruption event. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2202,
+  "output_tokens": 1562
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKTEc5hh1EzfD9o8"
+}

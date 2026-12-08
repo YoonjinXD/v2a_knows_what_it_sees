@@ -1,0 +1,75 @@
+{
+ "clip_id": "Tiye0BqxJS4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Tiye0BqxJS4_000030.events.json",
+  "video": "Tiye0BqxJS4_000030.video_tags.json",
+  "caption": "Tiye0BqxJS4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "harp playing",
+   "audioset_labels": [
+    "Harp",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a harp on a beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harp playing",
+   "reason": "Harp is detected by both taggers (about 0.55 confidence) and the caption describes a harp melody. The video shows a person playing a harp, and the Music tag is the parent of the same harp sound. The caption says there is no background score."
+  },
+  {
+   "name": "pizzicato strings",
+   "audioset_labels": [
+    "Pizzicato"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "possibly the visible harp being plucked",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pizzicato strings",
+   "reason": "Three brief pizzicato events have low confidence (about 0.15) from both taggers, but the caption mentions a pizzicato sound. It may be the visible harp's plucking, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "No speech is reported and the caption says the music is not a background score. The only audible sounds appear to come from the visible harp, so nothing is marked for removal. The video is a static image with an edited overlay, but the sound source is depicted.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2773,
+  "output_tokens": 1463
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxL5Jy3vrKEk2jHve"
+}

@@ -1,0 +1,105 @@
+{
+ "clip_id": "pldcfQAiPK0_000350",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pldcfQAiPK0_000350.events.json",
+  "video": "pldcfQAiPK0_000350.video_tags.json",
+  "caption": "pldcfQAiPK0_000350.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "man on the boat speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (conf 0.58 and 0.6, both taggers agree) match the caption's repeated man speaking, and the video shows one person speaking on screen."
+  },
+  {
+   "name": "water splash",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "water around the fishing boat",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Splash, splatter (conf 0.25, PANNs 0.45 but BEATs 0.05) with a weak overlapping Water event is supported by the caption's splash sounds, and water is visibly moving on screen, so the source is shown."
+  },
+  {
+   "name": "whoop",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoop",
+   "reason": "The caption repeatedly mentions a whoop, but no audio event supports it, so it has no timing and may not be present."
+  },
+  {
+   "name": "vehicle or urban ambience",
+   "audioset_labels": [
+    "Vehicle",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three brief Vehicle events have confidences of only 0.10 to 0.16 and the urban event is 0.07, with weak inconsistent taggers, and the caption does not mention any vehicle, so the detection is likely spurious."
+  }
+ ],
+ "notes": "Speech and splash are well supported. The caption's repeated whoop has no audio event and is left uncertain. Low-confidence vehicle events are treated as false detections; none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3432,
+  "output_tokens": 1623
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTZcnUFjuDaHnJfk"
+}

@@ -1,0 +1,104 @@
+{
+ "clip_id": "F5iBhMGDdwE_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F5iBhMGDdwE_000070.events.json",
+  "video": "F5iBhMGDdwE_000070.video_tags.json",
+  "caption": "F5iBhMGDdwE_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Latin percussion music (congas and cajon)",
+   "audioset_labels": [
+    "Music",
+    "Percussion",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two men playing conga drums and a cajon",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Music and percussion are reported by the taggers across the clip, and the caption describes music with percussion instruments. The video shows two men playing conga drums and a cajon, so the source is visible. No speech or background score is reported."
+  },
+  {
+   "name": "cowbell and wood block",
+   "audioset_labels": [
+    "Wood block",
+    "Cowbell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 5.1
+    },
+    {
+     "start": 5.4,
+     "end": 5.75
+    },
+    {
+     "start": 5.9,
+     "end": 6.6
+    },
+    {
+     "start": 6.85,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "The caption names cowbell and wood block, and the BEATs confidences are moderate. PANNs scores are very low, and the video shows only conga drums and a cajon, so it is unclear whether these sounds come from visible instruments. They are not removed."
+  },
+  {
+   "name": "salsa music",
+   "audioset_labels": [
+    "Salsa music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "salsa music",
+   "reason": "One brief event with low confidence (0.15). PANNs is 0.24 and BEATs is 0.05, so the two taggers disagree, and the caption does not mention it."
+  }
+ ],
+ "notes": "The clip is a live percussion performance with no speech and no reported background score. The cowbell and wood block sounds are left uncertain because they are not clearly tied to the visible congas and cajon.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3620,
+  "output_tokens": 1748
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux11JXQhBW2o1D5PbL"
+}

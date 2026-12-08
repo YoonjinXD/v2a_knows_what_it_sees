@@ -1,0 +1,95 @@
+{
+ "clip_id": "YbLR6dgY-K4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YbLR6dgY-K4_000030.events.json",
+  "video": "YbLR6dgY-K4_000030.video_tags.json",
+  "caption": "YbLR6dgY-K4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "banjo music",
+   "audioset_labels": [
+    "Banjo",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Bluegrass",
+    "Country"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "man playing banjo on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo",
+   "reason": "Taggers hear banjo and music over the whole clip, and the caption describes a banjo playing the main melody; the video shows a man playing a banjo, so the source is visible."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Guitar tags have low confidence (0.21 and 0.22) and the caption says the instrument is a banjo with a guitar and mandolin only in passing; no guitar is visible, so this is likely a misread of the banjo."
+  },
+  {
+   "name": "bluegrass or country genre",
+   "audioset_labels": [
+    "Bluegrass",
+    "Country"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 9.3
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bluegrass music",
+   "reason": "Genre labels are brief and weak (confidence 0.15 each, one event under 1 second) and are not supported by the caption, which describes folk music."
+  }
+ ],
+ "notes": "The banjo and background music are on screen, as the man is shown playing. The caption's mention of a mandolin has no audio event or visible source, so it was not listed. The music is both heard and visibly produced by the banjo, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2850,
+  "output_tokens": 640
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJb8e3K3jPMcEjs8"
+}

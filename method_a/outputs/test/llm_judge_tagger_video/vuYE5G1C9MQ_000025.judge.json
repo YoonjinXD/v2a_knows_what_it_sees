@@ -1,0 +1,90 @@
+{
+ "clip_id": "vuYE5G1C9MQ_000025",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vuYE5G1C9MQ_000025.events.json",
+  "video": "vuYE5G1C9MQ_000025.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bassoon playing (woodwind music)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Saxophone",
+    "Clarinet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing a bassoon",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bassoon",
+   "reason": "The video shows a man playing a bassoon for the whole clip, and the taggers' woodwind and instrument labels fit that source. The saxophone and clarinet labels are likely confusions within the same woodwind sound, so they are merged here and the sound is kept."
+  },
+  {
+   "name": "brass instrument (trumpet/trombone)",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass labels have low confidence (about 0.2 to 0.28), and the trumpet and trombone events are brief and weak. No brass instrument is visible, and the bassoon explains the sound, so this is likely a false detection and is not removed."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A single brief event at 0 to 0.95 seconds with confidence 0.18, where the BEATs score is only 0.06. No guitar is visible and the other taggers do not support it, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The woodwind-related tagger labels are merged into one bassoon sound that is visible on screen. The brass and guitar labels are low-confidence and unsupported by the video, so they are marked as false detections and not removed. The video is a static image, but the source of the main sound is depicted, so it is not off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2970,
+  "output_tokens": 1399
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsv7iTVEbcEzbWg5"
+}

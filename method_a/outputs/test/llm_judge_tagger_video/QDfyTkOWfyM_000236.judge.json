@@ -1,0 +1,91 @@
+{
+ "clip_id": "QDfyTkOWfyM_000236",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QDfyTkOWfyM_000236.events.json",
+  "video": "QDfyTkOWfyM_000236.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine / vehicle",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels cover 0-1.3 s and 1.9-2.9 s but are low confidence (0.07-0.3) and no vehicle is described on screen; the street setting makes a vehicle plausible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.45,
+     "end": 6.2
+    },
+    {
+     "start": 6.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers at moderate-to-high confidence (0.38 and 0.5), but no instrument or performer is visible; the scene shows a game-style overlay, so the music is most likely added in editing."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "A single brief event at 6.4-7.05 s with very low confidence (0.11) from both taggers; the audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a game-style capture with a dinosaur and a character, and overlays such as a health bar and gun icons. The vehicle sound is weak and unseen, so it is kept. The music is removed as an editing-added score. The dinosaur roar and footsteps were not detected by the taggers, so no sound is listed for them.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2380,
+  "output_tokens": 1356
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWcdKX2GvQGDdVp6"
+}

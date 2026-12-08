@@ -1,0 +1,73 @@
+{
+ "clip_id": "EhhmtF1viOo_000076",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EhhmtF1viOo_000076.events.json",
+  "video": "EhhmtF1viOo_000076.video_tags.json",
+  "caption": "EhhmtF1viOo_000076.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected at moderate confidence (0.41, BEATs 0.58, PANNs 0.25), and the caption describes a woman speaking, but the caption's yes/no speech answer is false. The video shows no one speaking on screen, though a second skier could be out of frame. The evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle event is brief and weak (confidence 0.11, PANNs 0.14, BEATs 0.08), but the caption also mentions a vehicle sound. No vehicle is visible in the snowy ski scene, so the evidence is too thin to decide."
+  },
+  {
+   "name": "bicycle or tricycle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle bell",
+   "reason": "Only the caption reports a bicycle or tricycle sound continuing through the clip, with no matching audio event and no timing. No bicycle is visible, and the video shows skiing, so the sound may not be there and is not removed."
+  }
+ ],
+ "notes": "The caption's yes/no speech answer contradicts its own description of a woman speaking. Skis scraping snow and wind are plausible for the skiing scene but were not reported by either tagger or the caption, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1486
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCgk8r7CJj1jLbYk"
+}

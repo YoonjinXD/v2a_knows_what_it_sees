@@ -1,0 +1,71 @@
+{
+ "clip_id": "JErx-AImWqk_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JErx-AImWqk_000000.events.json",
+  "video": "JErx-AImWqk_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Bark",
+    "Bow-wow",
+    "Yip",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 9.76
+    }
+   ],
+   "visible_source": "puppy sitting on a tiled floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events cover most of the clip and the video shows a puppy, the only visible sound source, which fits barking or whining. Animal and pet labels agree across both taggers."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event of 0.25 s, heard only by BEATs (0.55) with PANNs at 0.0, and no people are on screen. The audio evidence is too weak to believe speech is present."
+  }
+ ],
+ "notes": "The dog vocalizations are merged into one on-screen sound. The puppy is the only visible source and no people are shown. The brief speech detection is judged a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3113,
+  "output_tokens": 788
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJgoGVd1Tte2f9VZ"
+}

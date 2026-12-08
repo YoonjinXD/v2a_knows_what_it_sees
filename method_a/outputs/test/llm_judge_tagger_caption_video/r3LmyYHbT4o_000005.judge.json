@@ -1,0 +1,122 @@
+{
+ "clip_id": "r3LmyYHbT4o_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "r3LmyYHbT4o_000005.events.json",
+  "video": "r3LmyYHbT4o_000005.video_tags.json",
+  "caption": "r3LmyYHbT4o_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car or air horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Horn events are low confidence (about 0.07 to 0.19), and BEATs barely hears the air horn (0.01 to 0.02). The caption does not mention horns, and no vehicle is visible."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.55
+    },
+    {
+     "start": 4.35,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "man in red vest playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The caption describes a trumpet playing, and the video shows a man playing a trumpet. Both taggers hear trumpet, with BEATs confidence about 0.57."
+  },
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.85
+    },
+    {
+     "start": 3.35,
+     "end": 3.55
+    },
+    {
+     "start": 6.5,
+     "end": 6.95
+    },
+    {
+     "start": 9.6,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "The caption reports music that is a trumpet solo, not a background score. The visible trumpet player is the source, so the music is on screen. PANNs scores are near zero, so the evidence is mainly BEATs."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strong (confidence 0.53, and both taggers and the caption agree). The video reports no one speaking on screen, and the only visible person is playing trumpet, so the speech comes from outside the frame."
+  }
+ ],
+ "notes": "The caption places the speech at the start of the clip, but the taggers place it at 6.1 to 10.0 seconds, so the timing is inconsistent. The video has an edited overlay, which could also suggest added audio. The speech verdict rests on the video description of no visible speaker.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3138,
+  "output_tokens": 2727
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSpmWzs5FzmjjDru"
+}

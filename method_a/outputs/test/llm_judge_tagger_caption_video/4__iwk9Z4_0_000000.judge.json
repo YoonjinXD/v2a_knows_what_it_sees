@@ -1,0 +1,69 @@
+{
+ "clip_id": "4__iwk9Z4_0_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4__iwk9Z4_0_000000.events.json",
+  "video": "4__iwk9Z4_0_000000.video_tags.json",
+  "caption": "4__iwk9Z4_0_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing a grand piano",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "The tagger 'Music' event covers the whole clip at 0.52 confidence, and the caption reports instrumental keyboard music. The video shows a person playing a grand piano, so the music has a visible source."
+  },
+  {
+   "name": "piano playing",
+   "audioset_labels": [
+    "Musical instrument",
+    "Keyboard (musical)",
+    "Piano",
+    "Electric piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "grand piano being played by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Several overlapping piano and instrument events were merged, with confidences of about 0.2 to 0.33 from both taggers. The caption describes a keyboard playing, and the video shows a grand piano being played, so the sound has a visible source."
+  }
+ ],
+ "notes": "The clip has no speech, and the caption's speech answer is negative. The video has an edited overlay, but the piano sound is visible on screen. The caption's first sentence describes a high-pitched and metallic sound with no matching audio event, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2876,
+  "output_tokens": 1124
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7BH9uqsPVpsrsmi"
+}

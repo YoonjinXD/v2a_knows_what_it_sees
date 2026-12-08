@@ -1,0 +1,74 @@
+{
+ "clip_id": "6_WjTR_-4hQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6_WjTR_-4hQ_000030.events.json",
+  "video": "6_WjTR_-4hQ_000030.video_tags.json",
+  "caption": "6_WjTR_-4hQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument music",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Music",
+    "Trombone",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two men playing brass instruments (trombone and horn) seated in a church",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass instrument and French horn events cover the whole clip with moderate confidence from both taggers, and the caption describes a trombone and French horn being played; the video shows two men playing trombone and horn."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "start": 1.9,
+     "end": 8.95
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet events are low-confidence (0.23 to 0.32) and fragmented, the PANNs scores are weak, and no trumpet is visible or mentioned by the caption; the brass sound is better explained by the trombone and horn."
+  }
+ ],
+ "notes": "Only one sound is well supported. The caption names no speech or voice-over, and the speech flag is false. The classical music tag at 7.05-7.7 s is a single very low-confidence event (0.1) and is merged into the brass music sound rather than kept separate.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2828,
+  "output_tokens": 504
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxncHKNTYN1E8hM9n"
+}

@@ -1,0 +1,129 @@
+{
+ "clip_id": "BcDXW4fKExE_000086",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BcDXW4fKExE_000086.events.json",
+  "video": "BcDXW4fKExE_000086.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Bark",
+    "Yip",
+    "Whimper (dog)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of dogs running through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Multiple dog-related labels from both taggers cover the two dog-sound windows, and the video shows a group of dogs running in the clip, so the barking has a visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 2.9 to 7.7 s with moderate, consistent confidence from both taggers (0.45 and 0.48), but the video reports no people and no one speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "pig oinking",
+   "audioset_labels": [
+    "Pig",
+    "Oink",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig oink",
+   "reason": "Pig, Oink and Livestock labels are all weak (confidence 0.08 to 0.27) and short, and no pig is visible; the event most likely overlaps the dog barking and is not a real separate sound."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "A brief event with confidence 0.06, heard by PANNs only (BEATs scores 0.0), too weak to believe it is present."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A 0.3 s event with confidence 0.08 from PANNs only, with no boat visible; too weak and inconsistent to count."
+  }
+ ],
+ "notes": "Dog barking is on screen and kept. The speech detection is the only strong off-screen candidate since no people appear in the video. Weak pig, splash and boat events are judged false detections and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3065,
+  "output_tokens": 1556
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXpsGkwpu1xwMoND"
+}

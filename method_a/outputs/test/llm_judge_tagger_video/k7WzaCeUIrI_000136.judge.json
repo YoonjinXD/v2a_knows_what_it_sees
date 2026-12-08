@@ -1,0 +1,85 @@
+{
+ "clip_id": "k7WzaCeUIrI_000136",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k7WzaCeUIrI_000136.events.json",
+  "video": "k7WzaCeUIrI_000136.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "piano being played by a person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "The Music event covers the whole clip at 0.62 confidence from both taggers, and the video shows a person playing a piano throughout, so the music has a visible source."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Musical instrument",
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "person playing the piano",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Several overlapping instrument and piano labels are weak (about 0.1 to 0.2) but agree in time with the visible piano playing, so the piano sound is on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.35,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.2-second event where PANNs scores it at 0.01 and BEATs at 0.54, so the taggers disagree strongly. No one is speaking on screen, and the event is too brief and inconsistent to believe."
+  }
+ ],
+ "notes": "The two piano-related label groups were merged into one piano sound. The music bed is marked on_screen because the visible piano playing accounts for it, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2481,
+  "output_tokens": 1131
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaq8DZVDj6QRisv1"
+}

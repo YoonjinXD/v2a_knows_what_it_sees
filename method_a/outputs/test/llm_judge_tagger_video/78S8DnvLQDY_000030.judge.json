@@ -1,0 +1,133 @@
+{
+ "clip_id": "78S8DnvLQDY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "78S8DnvLQDY_000030.events.json",
+  "video": "78S8DnvLQDY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.75
+    },
+    {
+     "start": 1.6,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "A performer sings on stage with a drum set visible, but no instrument is clearly being played and the music may be a backing track.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected over most of the clip with moderate confidence (0.56, beats 0.72, panns 0.41), but the only visible source is a singer and an unplayed drum set, so the source cannot be confirmed as on screen or off screen."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.3
+    },
+    {
+     "start": 4.85,
+     "end": 5.15
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "The performer on stage, who is singing, could be producing vocal percussion.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Beatboxing is detected in three bursts, mainly by BEATs (0.62 to 0.78) while PANNs barely hears it (0.00 to 0.04), and the only vocalist on screen is the singer, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief, low-confidence event (0.27) heard by BEATs (0.51) but almost not by PANNs (0.03), and no one on screen is speaking."
+  },
+  {
+   "name": "drum percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "A drum set is visible on stage.",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Two short events with very low confidence (0.07 to 0.08) and BEATs nearly silent (0.01 to 0.03), so the drum sound is too weak to be believed even though a drum set is visible."
+  },
+  {
+   "name": "rubbing or sanding",
+   "audioset_labels": [
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing",
+   "reason": "Both labels are very low confidence (0.09 to 0.14), with BEATs almost silent (0.00 to 0.01), and nothing on screen suggests a rubbing or sanding action."
+  }
+ ],
+ "notes": "The clip shows a singer on stage with a drum set, and the taggers disagree strongly on the vocal and drum sounds. Nothing was removed because the on-screen source is ambiguous and the off-screen candidates are weak or uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2553,
+  "output_tokens": 2007
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iCkqKxwmjypmtJef"
+}

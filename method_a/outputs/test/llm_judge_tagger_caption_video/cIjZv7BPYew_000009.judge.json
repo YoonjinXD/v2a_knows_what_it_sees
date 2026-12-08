@@ -1,0 +1,132 @@
+{
+ "clip_id": "cIjZv7BPYew_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cIjZv7BPYew_000009.events.json",
+  "video": "cIjZv7BPYew_000009.video_tags.json",
+  "caption": "cIjZv7BPYew_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers agree on music from 4.5s to the end (conf 0.47), and the caption reports music with no background_score flag. No musical instrument or performer is visible; the snowboarder scene has an edited overlay, so the music was likely added in editing."
+  },
+  {
+   "name": "faint music and speech at 1.3-2.55s",
+   "audioset_labels": [
+    "Music",
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "faint music",
+   "reason": "Brief, weak tagger events (music conf 0.27, speech conf 0.22) with low PANNs scores. The caption reports no speech, and the music is not described there as present at this point."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "A 0.2 s event with conf 0.35 that PANNs does not hear (panns_conf 0.0). The caption and video do not mention fireworks, so the evidence is too weak."
+  },
+  {
+   "name": "car passing and horn",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car passing",
+   "reason": "The caption mentions a car passing and a vehicle horn, and a Vehicle tag appears at 2.9-4.15s, but the tagger confidence is low (0.16). The video shows only a snowboarder on a slope with no vehicle visible, so the source is unclear."
+  },
+  {
+   "name": "train or rail vehicle",
+   "audioset_labels": [
+    "Rail transport",
+    "Train",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train-related tags have very low confidence (0.08-0.09) and beats_conf near 0 or 0.03. The caption does not mention a train, and no train is visible."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption describes a motorboat at the start, but no audio event supports it and no timing is given. The video shows a snowy slope with no boat, so it may not be present."
+  }
+ ],
+ "notes": "The clip is a snowboarder with an edited overlay, and the caption reports music but no speech. The only confident sound is the music, which is treated as off-screen because no instrument or performer is visible. Weak tagger events and caption-only sounds are kept or marked uncertain, not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2919,
+  "output_tokens": 2631
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1629XjRrkLLTSP5X"
+}

@@ -1,0 +1,87 @@
+{
+ "clip_id": "SwRjY1-ojAU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SwRjY1-ojAU_000030.events.json",
+  "video": "SwRjY1-ojAU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 5.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip, but no instrument or singer is visible; the only visible person is a child who is not playing music. Both taggers detect it, with BEATs stronger (0.72 and 0.65 vs PANNs 0.25 and 0.30), so it is likely added music."
+  },
+  {
+   "name": "child speaking",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "child sitting on a blue chair, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech, child speech and babbling overlap in the same window, and the video shows one child who is speaking on screen. The child-speech label is weak (0.13), but the speech and babbling labels support a visible speaker."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief, low-confidence room-acoustics label (0.18; PANNs 0.15, BEATs 0.20) that overlaps the speech and is not a distinct sound source. It is too weak to act on."
+  }
+ ],
+ "notes": "Music is the main removal candidate. Speech is attributed to the visible child, who is shown speaking, so it is kept. The room-ambience label is weak and is not treated as a separate sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2383,
+  "output_tokens": 1291
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iZ6PQLp1B5UrPd9X"
+}

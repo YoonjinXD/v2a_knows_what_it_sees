@@ -1,0 +1,98 @@
+{
+ "clip_id": "Lryk9Xx53DM_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Lryk9Xx53DM_000060.events.json",
+  "video": "Lryk9Xx53DM_000060.video_tags.json",
+  "caption": "Lryk9Xx53DM_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (Music conf 0.62, with Orchestra and Classical music labels), and the caption confirms classical music. No musicians or instruments are visible; only a ballerina performing is on screen, so the music is added in editing."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "violin",
+   "reason": "Violin is heard from 1.6 s to the end (PANNs 0.5, BEATs 0.25), and the caption describes a violin melody. The video shows no violinist or visible instrument, so the source is off-screen."
+  },
+  {
+   "name": "cello",
+   "audioset_labels": [
+    "Cello"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "A brief cello event (2.9 to 4.15 s) has low confidence (0.18, with PANNs 0.12 and BEATs 0.24), and the caption mentions a cello bass line. No cellist is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The caption describes piano chords, but no tagger reports piano and the caption gives no timing. The sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Only music is confirmed by both sources. The video has no visible musicians or instruments, so the music and violin are likely added in editing, but the cello and piano evidence is weak. The video's possible applause is a visual inference and is not an audio event, so it is not listed.",
+ "remove": [
+  "background music",
+  "violin"
+ ],
+ "usage": {
+  "input_tokens": 3139,
+  "output_tokens": 1661
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9DNWD1MbrQw6Y9k"
+}

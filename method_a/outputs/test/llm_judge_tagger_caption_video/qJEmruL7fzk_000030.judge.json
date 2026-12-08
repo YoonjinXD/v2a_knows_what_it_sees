@@ -1,0 +1,73 @@
+{
+ "clip_id": "qJEmruL7fzk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qJEmruL7fzk_000030.events.json",
+  "video": "qJEmruL7fzk_000030.video_tags.json",
+  "caption": "qJEmruL7fzk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "a young girl seated indoors who is speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the whole clip (confidence 0.72) and the caption confirms it. The video shows one speaking girl, but the caption describes three different women speaking, so it is unclear whether all the speech comes from the visible person."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "One brief event of 0.65 s with low confidence (0.13) that both taggers rate equally weakly, and the caption does not mention it."
+  },
+  {
+   "name": "scream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption mentions a scream, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The visible girl is the only person on screen, while the caption hears several different women speaking. This conflict is why the speech is marked uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2409,
+  "output_tokens": 1020
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzJe42BGg7d9dHSbB"
+}

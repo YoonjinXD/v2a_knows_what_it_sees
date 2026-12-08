@@ -1,0 +1,124 @@
+{
+ "clip_id": "FHChU52nch0_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FHChU52nch0_000010.events.json",
+  "video": "FHChU52nch0_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both models at moderate confidence (0.39 and 0.58), but the video reports zero people on screen and no visible speaker, only pheasant and hen walking in a yard, so the voice has no visible source."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "pheasant walking on the grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and chirp events recur across the clip, and the video shows a pheasant that could be chirping. Confidence is low to moderate, but the visible source matches."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 2.3
+    },
+    {
+     "start": 3.45,
+     "end": 3.75
+    },
+    {
+     "start": 8.45,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "hen walking in the yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chicken, cluck and fowl events are heard in several places and a hen is visibly walking and could be clucking. The PANNs scores are near zero on some events, but the visible source matches and the sound is not removed."
+  },
+  {
+   "name": "outside ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at confidence 0.07, with PANNs at 0.12 and BEATs at 0.02, is too weak to believe."
+  }
+ ],
+ "notes": "Generic Animal tags (0.65-1.9, 3.85-4.8, 6.1-7.05, 8.65-8.95) were folded into the bird and chicken sounds because the visible pheasant and hen explain them. Speech is the only sound removed, since no person is on screen.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3117,
+  "output_tokens": 2010
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkhPCRmrmZADv67B"
+}

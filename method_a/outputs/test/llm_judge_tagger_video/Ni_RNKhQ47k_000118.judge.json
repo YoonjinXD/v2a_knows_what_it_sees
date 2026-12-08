@@ -1,0 +1,123 @@
+{
+ "clip_id": "Ni_RNKhQ47k_000118",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ni_RNKhQ47k_000118.events.json",
+  "video": "Ni_RNKhQ47k_000118.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking or animal vocalization",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Animal",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Very low confidence (0.09 to 0.12) from both taggers, and no dog is visible; the only animals on screen are birds."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.3,
+     "end": 2.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The taggers disagree strongly (PANNs 0.01, BEATs 0.61), and no people are on screen, so the evidence conflicts."
+  },
+  {
+   "name": "bee or insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Insect",
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "beehives nearby (bees not clearly shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Only BEATs hears it strongly (0.69 vs PANNs 0.0); beehives are visible, so bees could be the source but this is not confirmed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Domestic animals, pets",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "two birds perched near the buckets and beehives",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Birds are visible on screen for the whole clip, which fits the bird vocalization events, although the tagger confidences are low."
+  },
+  {
+   "name": "poultry or turkey gobble",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two birds that may be fowl",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "PANNs is moderately confident (about 0.4) but BEATs is weak (about 0.1); the birds on screen could plausibly be fowl, but the species is not confirmed."
+  }
+ ],
+ "notes": "No sounds are removed. Birds are visible on screen, but the dog, speech and insect events lack clear visible sources or have weak or conflicting tagger evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2715,
+  "output_tokens": 1852
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hhzWnV7caZGpzFA1"
+}

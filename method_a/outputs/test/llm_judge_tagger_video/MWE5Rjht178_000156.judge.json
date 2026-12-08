@@ -1,0 +1,111 @@
+{
+ "clip_id": "MWE5Rjht178_000156",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MWE5Rjht178_000156.events.json",
+  "video": "MWE5Rjht178_000156.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "start": 2.9,
+     "end": 7.45
+    },
+    {
+     "start": 7.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events cover most of the clip, with strong BEATs scores and moderate PANNs scores on the longer spans. The one person on screen is manipulating craft materials and is not speaking or singing, so the speech is narration or voice-over."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event with confidence 0.08, and BEATs gives it 0.0. The audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "room ambience (inside, small room)",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events with low confidence (0.13 and 0.11) and weak agreement between the taggers. The evidence is too thin to confirm this sound."
+  },
+  {
+   "name": "card shuffling",
+   "audioset_labels": [
+    "Shuffling cards"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shuffling cards",
+   "reason": "One brief event with confidence 0.10, weak in both PANNs (0.15) and BEATs (0.05). The video shows scissors and plastic, not cards, so the detection is unreliable."
+  }
+ ],
+ "notes": "Speech events were merged into one sound. The 0.0-0.7 s speech event is weaker for PANNs (0.09) but supported by BEATs (0.68), so it was kept under the same sound. No speaking person is on screen, so the speech is treated as off-screen and removed. The low-confidence events were judged false detections and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2345,
+  "output_tokens": 1255
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVMFVJDaeNN1BYVZ"
+}

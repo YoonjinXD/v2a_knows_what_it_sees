@@ -1,0 +1,93 @@
+{
+ "clip_id": "U7vFb50UjgY_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U7vFb50UjgY_000040.events.json",
+  "video": "U7vFb50UjgY_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers across most of the clip (confidence about 0.56 to 0.58 for the main segments), but the video reports three visitors who are not speaking on screen and no visible speaker. The voice is therefore off-screen."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking",
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speech",
+   "reason": "Child speech and children playing overlap the same brief 1.3 s window at low confidence (about 0.18 to 0.22), with weak agreement between the taggers. It is likely a false detection, and it overlaps the adult speech label."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Bow-wow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and dog labels are weak (confidence about 0.08 to 0.12), and the beats model scores the dog label at 0.02 while the panns model scores it at 0.21. The video shows a lion roaring, not a dog, so the detection is inconsistent and likely false."
+  }
+ ],
+ "notes": "The video shows a lion in a zoo enclosure, and the lion's roaring is not picked up by the taggers. Only the speech segments are strong. Nothing is marked on_screen, and speech is the only sound removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2452,
+  "output_tokens": 1536
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ig3EBz2nc6wauZvF"
+}

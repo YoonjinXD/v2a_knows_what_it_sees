@@ -1,0 +1,103 @@
+{
+ "clip_id": "FRoMl49q5gc_000160",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FRoMl49q5gc_000160.events.json",
+  "video": "FRoMl49q5gc_000160.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd",
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "audience raising hands at the concert",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and crowd tags cover the clip, and the video shows an audience cheering at a concert. The children shouting tag is weak (conf 0.15 to 0.17), so it is merged here rather than kept as a separate sound."
+  },
+  {
+   "name": "speech or singing",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "singers on stage at microphones",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Speech is tagged across the whole clip (conf 0.51, BEATs 0.61, PANNs 0.41). The video shows no one speaking but does show singers on stage, so the vocal source is plausibly on screen, but the speech/singing conflict leaves it uncertain."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A brief event with low confidence (0.17) and no outdoor or urban setting visible; the audio evidence is too weak to believe."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "Single brief event at low confidence (0.15), heard weakly by both taggers and not clearly supported by the video."
+  }
+ ],
+ "notes": "The crowd and cheering events were merged into one on-screen crowd sound. The weak children shouting tags were folded into it. The speech tag was marked uncertain because the video reports singing but not speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2448,
+  "output_tokens": 1457
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gvrtnQyXPWykC7qE"
+}

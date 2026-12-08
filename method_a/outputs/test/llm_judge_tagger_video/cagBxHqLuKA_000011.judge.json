@@ -1,0 +1,68 @@
+{
+ "clip_id": "cagBxHqLuKA_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cagBxHqLuKA_000011.events.json",
+  "video": "cagBxHqLuKA_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing trumpet outside a wooden structure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Many overlapping trumpet, brass and instrument events span nearly the whole clip, with beats_conf mostly high. The video shows a young woman playing a trumpet throughout, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 1.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music events have low PANNs scores (0.06 and 0.24) and moderate BEATs scores. The visible trumpet could account for the melodic content, but an added music track cannot be ruled out, so the sound is kept."
+  }
+ ],
+ "notes": "The trumpet is the only visible sound source and the taggers agree on it. The generic Music label may just be the trumpet melody, so it is left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2983,
+  "output_tokens": 1038
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQANiuv5Fndn3E8U"
+}

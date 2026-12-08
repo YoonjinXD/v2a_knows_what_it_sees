@@ -1,0 +1,52 @@
+{
+ "clip_id": "01Iho7loxL0_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "01Iho7loxL0_000015.events.json",
+  "video": "01Iho7loxL0_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird sounds",
+   "audioset_labels": [
+    "Bird",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a flock of birds flying over the construction site",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and Animal events are hierarchy duplicates and the video shows a flock of birds in flight throughout the clip. Tagger confidences are low (0.13 to 0.20), so the detection is weak, but a visible source makes an on-screen sound plausible and the sound is not removed."
+  }
+ ],
+ "notes": "Only one sound group after merging the Bird and Animal hierarchy duplicates. All four tagger events are low-confidence (0.13 to 0.20), so the audio evidence is thin, but the visible birds support keeping it as on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 835
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfVLyjmCuDkMYu1t"
+}

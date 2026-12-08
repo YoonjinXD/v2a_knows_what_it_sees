@@ -1,0 +1,108 @@
+{
+ "clip_id": "K5ChYCNCkvM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K5ChYCNCkvM_000030.events.json",
+  "video": "K5ChYCNCkvM_000030.video_tags.json",
+  "caption": "K5ChYCNCkvM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "organ music",
+   "audioset_labels": [
+    "Music",
+    "Keyboard (musical)",
+    "Organ",
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing organ, organ visible in frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "Music is tagged over the whole clip and the caption confirms music that is not a background score. The video shows a person playing an organ throughout, so the musical sound has a visible source."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man singing",
+   "reason": "Speech is tagged at 8.0-10.01 s with moderate confidence from both taggers, and the caption describes a man singing. The video reports one person who is not singing on screen, and the only visible source is the organ, so the vocal has no visible source."
+  },
+  {
+   "name": "mantra chanting",
+   "audioset_labels": [
+    "Mantra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chanting voice",
+   "reason": "A brief Mantra event at 5.1-6.4 s has low confidence (0.17, PANNs 0.13, BEATs 0.21) and the caption does not mention chanting, so it is too weak to trust."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a tick, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The caption's speech answer is no, which conflicts with the Speech tagger event and the caption's own singing description. The singing voice was judged off-screen because the single visible person is playing the organ and is not singing. The strings mentioned in the caption were not listed separately because they have no tagger event.",
+ "remove": [
+  "man singing"
+ ],
+ "usage": {
+  "input_tokens": 2776,
+  "output_tokens": 2066
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxn7FPUs8GnrJgif4"
+}

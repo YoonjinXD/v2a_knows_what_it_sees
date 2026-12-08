@@ -1,0 +1,73 @@
+{
+ "clip_id": "9ofZp-R3BlY_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ofZp-R3BlY_000021.events.json",
+  "video": "9ofZp-R3BlY_000021.video_tags.json",
+  "caption": "9ofZp-R3BlY_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.0,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief 0.3 s event heard only by BEATs (0.55) with PANNs at 0.0 and a low mean confidence of 0.27. The caption does not mention animals and no animal is visible."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "car tire rolling over colorful balls on the street",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Tagger confidence is very weak (0.12, PANNs 0.18, BEATs 0.05). The caption describes a bicycle or tricycle sound at the start and again later, which loosely matches a vehicle, and a car tire is visible rolling, so the evidence conflicts."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption mentions wind noise but no audio event supports it, and it has no timing, so it cannot be judged reliably and is not removed."
+  }
+ ],
+ "notes": "Only two weak tagger events exist, and the video shows a car tire rolling over balls on a street with no animals or people visible. Nothing here is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2430,
+  "output_tokens": 1308
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWHnDxSWwjzhMEPE"
+}

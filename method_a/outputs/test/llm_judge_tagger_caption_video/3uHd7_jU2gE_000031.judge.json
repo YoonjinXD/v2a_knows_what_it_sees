@@ -1,0 +1,132 @@
+{
+ "clip_id": "3uHd7_jU2gE_000031",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3uHd7_jU2gE_000031.events.json",
+  "video": "3uHd7_jU2gE_000031.video_tags.json",
+  "caption": "3uHd7_jU2gE_000031.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "outdoor environment: overcast coastal scene with open water and a sailboat",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind events are weak (0.12 to 0.23) but recur across the clip, and the caption describes wind throughout. The outdoor coastal setting shown on screen is consistent with ambient wind, so it is treated as environmental sound that is shown."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 4.3
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two speech events with moderate confidence (0.56 and 0.58) are backed by the caption, which describes a man speaking. The video shows zero people and no one speaking on screen, so the speaker is not visible; the caption reports it is not a voice-over, but no visible source explains it."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption mentions a motorboat, but both taggers are weak (0.11 and 0.14) and the visible vessel is a sailboat with no engine sound evident. The evidence conflicts, so it is left undecided."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "One brief event at 0.35 seconds with very low confidence (0.08), and the taggers disagree (0.10 PANNs, 0.05 BEATs). The caption does not mention it."
+  },
+  {
+   "name": "rural or natural outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "This is a scene-category label rather than a distinct sound, with low confidence (0.09) and a short span. The caption does not mention it."
+  }
+ ],
+ "notes": "Water rushing or waves against the hull is visible in the video, but no audio event or caption supports it, so it is not listed. The caption's motorboat sound conflicts with the visible sailboat and is treated as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3007,
+  "output_tokens": 2208
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGMQf2Uo2EDrDBTd"
+}

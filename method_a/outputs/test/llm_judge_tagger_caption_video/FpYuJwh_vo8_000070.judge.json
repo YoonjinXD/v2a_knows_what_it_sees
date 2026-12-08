@@ -1,0 +1,122 @@
+{
+ "clip_id": "FpYuJwh_vo8_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FpYuJwh_vo8_000070.events.json",
+  "video": "FpYuJwh_vo8_000070.video_tags.json",
+  "caption": "FpYuJwh_vo8_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing and chicken vocalizations",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two chickens fighting on a dirt ground with leaves",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Strong tagger events (Chicken/rooster, Crowing, Fowl at 0-1.6s and 8.65-10.01s, confidence about 0.6-0.7) match the caption's rooster and chicken crowing, and two chickens are visible fighting in the video."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event at 7.7-8.95s (confidence 0.41) is supported by the caption's speech yes/no answer and its description of a man speaking, but the caption reports no voice-over and the video shows no people, so the speaker is not visible."
+  },
+  {
+   "name": "rustling sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "The caption mentions rustling sounds but no audio tagger event supports them, so there is no timing; the chickens on leaves could plausibly make them, so the verdict is uncertain."
+  },
+  {
+   "name": "weak animal and livestock sound",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Three overlapping events at 5.75-7.7s have low confidence (0.10-0.18) and are inconsistent across labels, and the caption does not mention this sound, so it is probably not real."
+  },
+  {
+   "name": "brief crowing event",
+   "audioset_labels": [
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "A 0.25-second crowing event is heard only by BEATS (0.59), with PANNs at 0.0, and the caption does not report it, so it is too weak to trust."
+  }
+ ],
+ "notes": "The on-screen chickens account for most of the clip's animal sounds. The only off-screen sound to remove is the man speaking at 7.7-8.95s. The caption reports no music, so no background score is listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3590,
+  "output_tokens": 2660
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzyZxHSLKcoAnQLbs"
+}

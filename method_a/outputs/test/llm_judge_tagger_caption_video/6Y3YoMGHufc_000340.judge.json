@@ -1,0 +1,103 @@
+{
+ "clip_id": "6Y3YoMGHufc_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6Y3YoMGHufc_000340.events.json",
+  "video": "6Y3YoMGHufc_000340.video_tags.json",
+  "caption": "6Y3YoMGHufc_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man seated at table speaking into microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech over most of the clip (conf about 0.6), the caption describes a man speaking, and the video shows two people speaking on screen with an active microphone. Voice-over is explicitly false."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "laptop on the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "The caption reports typing and a laptop is visible, but both taggers are weak (conf about 0.16) and the video does not show anyone typing, so the source is not confirmed."
+  },
+  {
+   "name": "speech synthesizer blip",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech synthesizer",
+   "reason": "A brief event of 0.3 seconds at confidence 0.11, heard weakly and not mentioned by the caption, and it sits inside the speech span."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "Only one weak tagger event at confidence 0.12 (beats 0.08), not mentioned by the caption, overlapping the typing event."
+  }
+ ],
+ "notes": "A guitar is visible but no music is reported by the taggers or the caption, so no music sound is listed. The speech spans are on screen and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2692,
+  "output_tokens": 1337
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hNGDDtBC9qShLP"
+}

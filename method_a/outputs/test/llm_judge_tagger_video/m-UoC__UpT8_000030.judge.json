@@ -1,0 +1,112 @@
+{
+ "clip_id": "m-UoC__UpT8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m-UoC__UpT8_000030.events.json",
+  "video": "m-UoC__UpT8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip with moderate confidence from both taggers (0.35 PANNs, 0.43 BEATs). The video is a static image of a car back seat with zero people visible, so no visible source produces the voice."
+  },
+  {
+   "name": "insect or cricket chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "Insect and cricket events recur in three segments at low confidence (0.12 to 0.35), and the taggers disagree strongly on the late segment (BEATs 0.5 to 0.6 vs PANNs 0.01 to 0.12). No insects or animals are visible in the car interior, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 4.15,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.07 and 0.10), with BEATs scoring only 0.03 on both. The audio evidence is too weak to trust."
+  },
+  {
+   "name": "squeal",
+   "audioset_labels": [
+    "Squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeal",
+   "reason": "A single brief event at confidence 0.07, with both taggers weak (PANNs 0.12, BEATs 0.01). Nothing visible suggests it, and the detection is not credible."
+  }
+ ],
+ "notes": "The video is a static image of a car back seat with no people, instruments, or visible animals. The speech is the only sound with substantial tagger support, and it has no visible source, so it is removed. The insect and cricket sounds are left in place because the evidence conflicts.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2531,
+  "output_tokens": 1851
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEDuNPowzF8NroZ5"
+}

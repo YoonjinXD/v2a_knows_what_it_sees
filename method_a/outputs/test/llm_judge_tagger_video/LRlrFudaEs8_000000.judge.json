@@ -1,0 +1,128 @@
+{
+ "clip_id": "LRlrFudaEs8_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LRlrFudaEs8_000000.events.json",
+  "video": "LRlrFudaEs8_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 2.3,
+     "end": 2.85
+    },
+    {
+     "start": 4.1,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "swarm of bees flying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Several overlapping insect labels, with BEATs at moderate confidence, match a swarm of bees shown flying against a dark background for the whole clip. The PANNs scores are very low, but the visible source supports the sound."
+  },
+  {
+   "name": "frog croak",
+   "audioset_labels": [
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.7,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "A single brief event at low confidence, heard only by BEATs (0.53) with PANNs at 0.03. No frog or amphibian is visible, and the clip shows only bees."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.2,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs scores it at 0.58 but PANNs at 0.04, so the taggers strongly disagree. No people are on screen and the frame is a static image of bees, so the evidence is too inconsistent to trust."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "A very brief event heard only by BEATs (0.58), with PANNs at 0.0 and no visible source producing a plop."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0.61 by BEATs and 0.11 by PANNs, and no instrument or performer is visible. The video also has an edited overlay, which points to music added in editing."
+  }
+ ],
+ "notes": "The video is a static image of a bee swarm with an edited overlay. The insect buzzing is the only sound with a visible source. The frog, speech and plop events are weak or inconsistent across the two taggers, so they are marked false_detection and not removed. The late music has no visible source and is removed as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 1945
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwcW3x4P1n4F816"
+}

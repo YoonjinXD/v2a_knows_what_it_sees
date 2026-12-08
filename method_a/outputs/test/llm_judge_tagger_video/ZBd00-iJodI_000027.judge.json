@@ -1,0 +1,53 @@
+{
+ "clip_id": "ZBd00-iJodI_000027",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZBd00-iJodI_000027.events.json",
+  "video": "ZBd00-iJodI_000027.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization (possible cat or pet sounds)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "All seven tagger events are low confidence (0.09 to 0.19), and the Cat label is heard only weakly by BEATS (0.02). The video shows only an evergreen tree under a cloudy sky with no animals, so the sound is too weak to believe it is present."
+  }
+ ],
+ "notes": "Every audio event in this clip is weak (confidence at most 0.19), and no sound source is visible. The animal-related events are treated as one likely false detection cluster and left in place, since removing a real on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2261,
+  "output_tokens": 751
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNS1iMrECi1sDfJW"
+}

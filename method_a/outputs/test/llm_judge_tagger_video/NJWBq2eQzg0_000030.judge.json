@@ -1,0 +1,61 @@
+{
+ "clip_id": "NJWBq2eQzg0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NJWBq2eQzg0_000030.events.json",
+  "video": "NJWBq2eQzg0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people seated indoors, one talking and gesturing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the whole clip (confidence 0.61, both taggers agree moderately), and the video shows two people talking on screen, so the source is visible."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "A single brief event of 0.3 s with low confidence (0.21; PANNs 0.10, BEATs 0.31), and no clicking source is evident in the video, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the only substantial sound. The clicking event is weak and brief, so it is treated as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2012,
+  "output_tokens": 537
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hoTCfvAqbgAmCAwF"
+}

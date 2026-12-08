@@ -1,0 +1,81 @@
+{
+ "clip_id": "Jte0G7PeVEM_000160",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Jte0G7PeVEM_000160.events.json",
+  "video": "Jte0G7PeVEM_000160.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "people on stage speaking into a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event spans the whole clip with moderate confidence (0.67, both taggers agree), and the video shows seven people speaking on stage with a microphone in use. The narration label is a duplicate of the same speech, so it is not treated as voice-over."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "One brief event at 0.3 s with very low confidence (0.09), weak in both PANNs (0.12) and BEATs (0.06). No basketball or bouncing object is shown in the awards-stage scene."
+  },
+  {
+   "name": "snicker",
+   "audioset_labels": [
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snicker",
+   "reason": "A short event with low confidence (0.17) and weak scores from both taggers (0.14 and 0.2). The audio evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "All speech-related tagger events were merged into one speech sound because they are hierarchy duplicates. The video reports people speaking on screen and a microphone in use, so the speech is kept. The two weak non-speech events are false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2528,
+  "output_tokens": 1040
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghDmApdtSwvmUain"
+}

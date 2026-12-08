@@ -1,0 +1,156 @@
+{
+ "clip_id": "caYu_xoFeF4_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "caYu_xoFeF4_000040.events.json",
+  "video": "caYu_xoFeF4_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tabla drumming",
+   "audioset_labels": [
+    "Tabla"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 2.9
+    },
+    {
+     "start": 3.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "tabla",
+   "reason": "Two Tabla events cover most of the clip with strong BEATs scores (0.73-0.86), though PANNs is weak (0.04-0.16). The only visible performer is a woman singing at a keyboard, and no tabla or hand drumming is shown, so the source is off screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "keyboard (possibly played behind the singer)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A broad Music event spans the whole clip at moderate confidence (0.48). A keyboard is visible and a woman is singing, which could be the music source, but the keyboard is not clearly shown being played, so the evidence is thin."
+  },
+  {
+   "name": "Carnatic music",
+   "audioset_labels": [
+    "Carnatic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.2
+    },
+    {
+     "start": 1.35,
+     "end": 1.75
+    },
+    {
+     "start": 3.2,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "carnatic music",
+   "reason": "Three brief events at low confidence (about 0.28-0.33) with PANNs scores near zero (0.02-0.05). This is inconsistent and too weak to trust."
+  },
+  {
+   "name": "percussion or drum",
+   "audioset_labels": [
+    "Percussion",
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 9.98
+    },
+    {
+     "start": 6.95,
+     "end": 8.15
+    },
+    {
+     "start": 8.5,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Drum and Percussion events are heard mainly by BEATs (0.56-0.6) while PANNs is near zero (0.05-0.09). No drums are visible, so the evidence is too inconsistent to count as a real sound."
+  },
+  {
+   "name": "generic musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Very low confidence (0.19) with weak scores from both taggers (0.16 and 0.23). It is a generic label and does not add a distinct sound."
+  },
+  {
+   "name": "sitar",
+   "audioset_labels": [
+    "Sitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "A single brief event at very low confidence (0.12), with PANNs at 0.15 and BEATs at 0.08. Only a weak, inconsistent detection."
+  }
+ ],
+ "notes": "The singer is visible, but the tabla and percussion that dominate the tagger output have no visible source. Only the tabla is removed. Background music is left as uncertain because the keyboard is visible but not shown being played.",
+ "remove": [
+  "tabla"
+ ],
+ "usage": {
+  "input_tokens": 2559,
+  "output_tokens": 2143
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGjAKYN7W3M6VJgu"
+}

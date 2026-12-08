@@ -1,0 +1,169 @@
+{
+ "clip_id": "DPlDZTcVI7c_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DPlDZTcVI7c_000024.events.json",
+  "video": "DPlDZTcVI7c_000024.video_tags.json",
+  "caption": "DPlDZTcVI7c_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "object breaking impacts",
+   "audioset_labels": [
+    "Breaking",
+    "Chink, clink"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "car tire crushing objects on concrete, with broken pieces visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "breaking impact",
+   "reason": "Breaking is detected at 1.05-1.35s (BEATs 0.65), and the caption describes a series of impact sounds. The tire crushing objects and the broken pieces on screen produce these sounds, so the source is visible. The 1.6-1.9s repeat is weak but consistent with the same impacts."
+  },
+  {
+   "name": "shattering",
+   "audioset_labels": [
+    "Shatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 2.85
+    }
+   ],
+   "visible_source": "broken pieces of objects being crushed by the tire",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shattering glass",
+   "reason": "Shatter is heard at 2.65-2.85s (BEATs 0.59, PANNs 0.00), and the caption mentions impact sounds. Broken pieces and the crushing tire are visible on screen."
+  },
+  {
+   "name": "crack",
+   "audioset_labels": [
+    "Crack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "car tire crushing objects on concrete",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cracking sound",
+   "reason": "Crack is heard at 4.65-4.85s (BEATs 0.64), and the caption describes a loud crash among the impacts. The tire crushing objects on screen is a visible source."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle at 5.10-5.45s has low confidence (0.10), with PANNs 0.13 and BEATs 0.08. The caption does not mention it, so the evidence is too weak to believe."
+  },
+  {
+   "name": "splintering wood",
+   "audioset_labels": [
+    "Splinter",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wood splintering",
+   "reason": "Splinter and Wood at 8.95-9.60s are weak (confidence 0.10 and 0.07), and BEATs gives them 0.00 and 0.01. The caption does not mention them, so the evidence is inconsistent."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music at 0.00-0.65s has low confidence (0.09; PANNs 0.12, BEATs 0.06), is brief, and the caption reports no music."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0.95-1.30s is supported only by BEATs (0.57) while PANNs gives 0.05. The caption reports no speech and no person is on screen, so the evidence is inconsistent."
+  },
+  {
+   "name": "tone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tone",
+   "reason": "The caption mentions a brief tone at the start and end of the clip, but no audio event supports it and it has no timing. It is kept as uncertain."
+  }
+ ],
+ "notes": "The caption's loud crash is treated as matching the impact and crack events rather than as a separate sound. The video has edited overlays, but no visible source produces the tone, so it is left uncertain. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2908,
+  "output_tokens": 2838
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcgUP24aqFxvyEr"
+}

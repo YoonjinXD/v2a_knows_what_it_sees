@@ -1,0 +1,151 @@
+{
+ "clip_id": "OqUYjRzUis4_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OqUYjRzUis4_000120.events.json",
+  "video": "OqUYjRzUis4_000120.video_tags.json",
+  "caption": "OqUYjRzUis4_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "steam whistle",
+   "audioset_labels": [
+    "Steam whistle",
+    "Train whistle",
+    "Train horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steam locomotive labeled Texas State Railroad",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steam whistle",
+   "reason": "Steam whistle is the strongest tagged sound (confidence 0.45, both models agree), and the video shows a large steam locomotive, a plausible source. The caption also describes a steam whistle."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam",
+    "Hiss"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steam locomotive labeled Texas State Railroad",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "Hissing is tagged repeatedly (confidence up to 0.36) and the caption describes a hissing sound at the start. The visible steam locomotive is a plausible source."
+  },
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 4.8
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "steam locomotive on tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train on tracks",
+   "reason": "Train and railroad car labels recur across three segments at low to moderate confidence (0.07 to 0.19), consistent with the visible locomotive and tracks."
+  },
+  {
+   "name": "jet engine / aircraft",
+   "audioset_labels": [
+    "Jet engine",
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jet engine",
+   "reason": "Very low confidence (0.06 to 0.10), with beats_conf near 0.01 to 0.03 for these labels, and no aircraft is visible or described."
+  },
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.5
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Generic Vehicle label is weak (confidence 0.09 to 0.14) and not supported by the caption; it is inconsistent across segments."
+  }
+ ],
+ "notes": "Caption reports no speech or music, so no voice-over or background score is listed. Footsteps are only suggested by the video's possible_sounds and have no audio event, so they are not listed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3858,
+  "output_tokens": 2279
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVVxHDj1AMCRPKzn"
+}

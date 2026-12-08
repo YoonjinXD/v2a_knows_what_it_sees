@@ -1,0 +1,131 @@
+{
+ "clip_id": "3uHd7_jU2gE_000031",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3uHd7_jU2gE_000031.events.json",
+  "video": "3uHd7_jU2gE_000031.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 4.3
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events at confidence 0.56 to 0.58, with both taggers agreeing. The video shows no people (count 0, no one speaking on screen), so the voice is narration or voice-over."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "overcast coastal scene with water and mountains",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind events are weak (confidence 0.12 to 0.23) but consistent across both taggers. Outdoor wind is plausible for the scene, yet no visible element clearly shows it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "sailboat on water",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Brief, low-confidence events (0.11 and 0.14) from both taggers at the same time. A sailboat is visible, but the audio evidence is too weak to confirm an engine sound."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single scene-level label at confidence 0.09, with weak agreement between the two taggers. It is too weak to believe."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "One brief event at confidence 0.08, with the BEATs score at 0.05. Nothing on screen suggests an explosion, and the audio evidence is too weak."
+  }
+ ],
+ "notes": "Speech is the only sound with strong tagger support and no visible source, so it is the only removal. Wind is kept as uncertain because its evidence is weak but consistent. The remaining low-confidence events are marked false detections and are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2592,
+  "output_tokens": 1769
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gYnsXMSMYNZwJgWc"
+}

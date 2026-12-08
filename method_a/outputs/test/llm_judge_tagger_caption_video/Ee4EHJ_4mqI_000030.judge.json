@@ -1,0 +1,91 @@
+{
+ "clip_id": "Ee4EHJ_4mqI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ee4EHJ_4mqI_000030.events.json",
+  "video": "Ee4EHJ_4mqI_000030.video_tags.json",
+  "caption": "Ee4EHJ_4mqI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "Video reports one person speaking on screen, but the scene description shows only a wolf in a forest, so the source is unclear.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip from both taggers (confidence 0.54) and the caption says a man speaks, but the caption rules out a voice-over. The video's person claim conflicts with its scene description, so the source cannot be confirmed."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.35
+    },
+    {
+     "start": 6.25,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music (confidence 0.5) and the caption describes instrumental pop music that is a background score. No instrument or performer is visible, so the music was added in editing."
+  },
+  {
+   "name": "wolf howling",
+   "audioset_labels": [
+    "Howl",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "start": 0.75,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "wolf howling in snowy forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wolf howling",
+   "reason": "Two Howl events and an Animal event (confidence 0.26 to 0.32, Howl heard only by BEATs) overlap in time. The caption mentions howling and the video shows a wolf howling during 0-2 s, so the source is visible."
+  }
+ ],
+ "notes": "The speech verdict is uncertain because the video reports a person speaking on screen while its scene description shows only a wolf. The video also has an edited overlay, which is consistent with the added background score.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2712,
+  "output_tokens": 1531
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2pKjQ5tJZ7ExXt"
+}

@@ -1,0 +1,112 @@
+{
+ "clip_id": "UiqhcbbvAs8_000297",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UiqhcbbvAs8_000297.events.json",
+  "video": "UiqhcbbvAs8_000297.video_tags.json",
+  "caption": "UiqhcbbvAs8_000297.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person eating from a plate",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Low-confidence tagger events (0.09 to 0.15) agree across both taggers in two stretches, the caption describes chewing, and the video shows a person eating, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.05
+    },
+    {
+     "start": 4.95,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "person on screen who is reported as speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events are heard only by BEATs (0.54 to 0.58) while PANNs scores them 0.0, and the caption says there is no speech. The video shows a speaking person, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event at 0.08 confidence, with PANNs at 0.13 and BEATs at 0.03, and the caption and video do not support it."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing, with no matching audio event and no timing, so it may not be present."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "Only the caption mentions mechanisms, with no matching audio event and no visible machine, so it may not be present."
+  }
+ ],
+ "notes": "The clip is low-energy overall. The eating action is visible, so the chewing sounds are kept. Speech is disputed between the two taggers and the caption, and is left uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2855,
+  "output_tokens": 1617
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQHfjCVCKXbJQwPK"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "W_-t9sBGOg4_000072",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "W_-t9sBGOg4_000072.events.json",
+  "video": "W_-t9sBGOg4_000072.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "double bass / cello music",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Double bass",
+    "Pizzicato",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a man playing a double bass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "double bass",
+   "reason": "The video shows a man playing a double bass for the whole clip, and the bowed-string and pizzicato labels match that instrument; the tagger confidences are low, but the visible source supports the sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The 'Music' label is the umbrella term for the double bass playing shown on screen, so it is not a separate background score; it is kept as on-screen."
+  }
+ ],
+ "notes": "The 'Music' and instrument labels are hierarchy duplicates of the same performance; the edited overlay does not change the verdict since a visible instrument is producing the sound. Tagger confidences are low (0.17 to 0.42), but the visible source is consistent across the clip, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2329,
+  "output_tokens": 442
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGjKj8sCQAKEwfP7"
+}

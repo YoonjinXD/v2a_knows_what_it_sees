@@ -1,0 +1,48 @@
+{
+ "clip_id": "hsch-EsQFlU_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hsch-EsQFlU_000021.events.json",
+  "video": "hsch-EsQFlU_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal or bird vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Crow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "a large eagle in a still image, which could be the source of a bird call",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Both Animal events are low confidence (0.19 and 0.23), and the Crow label is very weak (0.08, beats 0.04). The video is a static image with an eagle depicted, so the source is plausibly on screen but the audio evidence is too thin to confirm."
+  }
+ ],
+ "notes": "The Crow event is a weak, single-tagger-dominant detection overlapping the second Animal event, so it is merged into the animal sound rather than kept as a separate sound. The clip is a static image with a text overlay and no audible speech or music evidence from the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2021,
+  "output_tokens": 938
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iX7KXDFii2w1WGiQ"
+}

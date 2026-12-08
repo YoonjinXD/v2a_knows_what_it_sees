@@ -1,0 +1,112 @@
+{
+ "clip_id": "Juex-zs5Luk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Juex-zs5Luk_000030.events.json",
+  "video": "Juex-zs5Luk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "horse ridden by a cowboy in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "A horse is clearly visible and the neigh is heard in two bouts at moderate confidence (0.5 and 0.6) from both taggers, so a visible source plausibly produces it."
+  },
+  {
+   "name": "horse hooves",
+   "audioset_labels": [
+    "Clip-clop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "galloping horse",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Hoof sounds fit the galloping horse on screen, but both events are short and weak (confidence 0.14 and 0.16), so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "These events are very low confidence (0.07 to 0.14) and scattered, with no clear animal vocalization in the video beyond the horse already covered, so they are likely spurious."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event at low confidence (0.27) where PANNs gives 0.01 and BEATs gives 0.54, so the taggers disagree and no speaker is on screen."
+  }
+ ],
+ "notes": "The horse neighing is the main on-screen sound. The low-confidence hoof and animal events are not removed, and nothing is marked off_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2729,
+  "output_tokens": 1782
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqAQHcHZksWdmfhc"
+}

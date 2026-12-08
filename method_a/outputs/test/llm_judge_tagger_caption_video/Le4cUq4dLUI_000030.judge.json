@@ -1,0 +1,45 @@
+{
+ "clip_id": "Le4cUq4dLUI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Le4cUq4dLUI_000030.events.json",
+  "video": "Le4cUq4dLUI_000030.video_tags.json",
+  "caption": "Le4cUq4dLUI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vehicle driving along a dirt path through jungle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (confidence 0.46) and Car (0.21) cover the whole clip, and the caption describes an idling, revving car engine. The video shows a vehicle moving forward on the path, so the engine sound has a visible source."
+  }
+ ],
+ "notes": "Vehicle and Car are hierarchy duplicates merged into one engine sound. Car has a weaker confidence (0.21) but is consistent with the Vehicle event and the caption, so it was kept. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 289
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJay9C19YidqNyDu"
+}

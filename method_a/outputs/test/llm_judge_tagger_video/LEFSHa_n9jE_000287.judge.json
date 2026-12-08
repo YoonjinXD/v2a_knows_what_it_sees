@@ -1,0 +1,99 @@
+{
+ "clip_id": "LEFSHa_n9jE_000287",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LEFSHa_n9jE_000287.events.json",
+  "video": "LEFSHa_n9jE_000287.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at moderate confidence (0.37 and 0.26, with BEATs stronger than PANNs), but no musical instrument is visible and the performers are only marching and waving flags, so the music has no visible source and is likely added or played from off-screen."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "large audience seated in bleachers",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd are tagged over most of the clip, and the description shows a large audience in bleachers, so the crowd sound has a visible source. Confidences are low, but the visual context supports it."
+  },
+  {
+   "name": "speech or children shouting",
+   "audioset_labels": [
+    "Speech",
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people shouting",
+   "reason": "Speech and Children shouting are weak overall (confidence 0.08 to 0.27), and the taggers disagree: BEATs rates Speech at about 0.34 to 0.40 while PANNs rates it at about 0.11 to 0.14. No one is speaking or singing on screen, but the audience may be the source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Cheering and Crowd are merged into one on-screen crowd sound. Music is the only off_screen sound, since no instrument is visible. Speech and children shouting remain uncertain and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2652,
+  "output_tokens": 1631
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gttA7Dhwp5NE2hcr"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "TINrhV9gacY_000046",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TINrhV9gacY_000046.events.json",
+  "video": "TINrhV9gacY_000046.video_tags.json",
+  "caption": "TINrhV9gacY_000046.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Only BEATs hears this brief event (beats_conf 0.53, panns_conf 0.05), and the caption reports no speech, so the evidence is inconsistent."
+  },
+  {
+   "name": "wheeze",
+   "audioset_labels": [
+    "Wheeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wheezing",
+   "reason": "Both taggers score this event low (confidence 0.13, panns_conf 0.19, beats_conf 0.06) and the caption does not describe a wheeze."
+  },
+  {
+   "name": "sneeze and sniffle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "a person sitting at a desk could plausibly make the sound, but no sneezing or sniffling is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "The caption describes a sneeze and a soft sniffle, but no audio event supports them and they have no timing, so they are not removed."
+  },
+  {
+   "name": "rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling",
+   "reason": "The caption mentions a faint rustling at the start, but no audio event or timing supports it."
+  }
+ ],
+ "notes": "The taggers detect only two weak, inconsistent events, so no sound is confirmed. The video shows a laptop being typed on, but typing is not in the audio events or the caption, so it is not listed as an audio sound. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2433,
+  "output_tokens": 1398
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxN4H6ZgAZdBJxjYi"
+}

@@ -1,0 +1,73 @@
+{
+ "clip_id": "pcGbob7fSgE_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pcGbob7fSgE_000040.events.json",
+  "video": "pcGbob7fSgE_000040.video_tags.json",
+  "caption": "pcGbob7fSgE_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "marching band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "marching band performing on a football field, with band members in uniform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "The tagger reports Music across the whole clip (confidence 0.5), and the caption confirms a marching band with brass and snare drums. The video shows a marching band performing on a field, so the source is visible; only the drum is clearly seen playing, so brass is not directly confirmed."
+  },
+  {
+   "name": "snare drum and percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Musical instrument",
+    "Wood block"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.2
+    },
+    {
+     "start": 4.65,
+     "end": 5.35
+    },
+    {
+     "start": 6.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "drum being played by a band member",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snare drum",
+   "reason": "Drum and Percussion events cover 0.3-3.2 s, 4.65-5.35 s and 6.1-9.6 s, with Musical instrument and Wood block sub-events inside those spans. The taggers are weak on the early events but the caption describes snare and bass drum hits, and the video shows a drum being played, so the drum sound is on-screen."
+  }
+ ],
+ "notes": "The drum and percussion events are individually weak (most confidences under 0.2), but the caption and the visible drum agree, so they are kept as on-screen and not removed. The caption describes brass playing, which is not directly visible; that part is treated as part of the on-screen marching band music.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3032,
+  "output_tokens": 1472
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9xdCgkuGVDR3gy1"
+}

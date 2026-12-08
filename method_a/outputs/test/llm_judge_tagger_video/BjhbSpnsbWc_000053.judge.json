@@ -1,0 +1,88 @@
+{
+ "clip_id": "BjhbSpnsbWc_000053",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BjhbSpnsbWc_000053.events.json",
+  "video": "BjhbSpnsbWc_000053.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "watercraft or boat sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Both taggers hear a watercraft-like sound across the whole clip, but only at low confidence (0.26 to 0.27). The video shows only an underwater whale shark and no boat, so the source is not visible, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three fragmented events with very low confidence (0.14 to 0.21) and weak agreement between the two taggers. No vehicle is visible in the underwater scene."
+  },
+  {
+   "name": "ocean or water ambience",
+   "audioset_labels": [
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "One brief event at very low confidence (0.09) from a single tagger, too weak to trust."
+  }
+ ],
+ "notes": "The boat-like sound is the only sound with any real tagger support, and no boat is shown. The vehicle and ocean events are weak fragments and are treated as false detections. Nothing is removed, since the only candidate for removal is uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2254,
+  "output_tokens": 1309
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hnxK6zzsss9TPhDV"
+}

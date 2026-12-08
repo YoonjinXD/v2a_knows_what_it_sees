@@ -1,0 +1,110 @@
+{
+ "clip_id": "lDpJ-RBGMQc_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lDpJ-RBGMQc_000180.events.json",
+  "video": "lDpJ-RBGMQc_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "person cleaning the fish tank with a siphon tool, so water flow is plausible on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Both taggers hear water over 0-5.45 s at modest confidence, and the video shows a person siphoning and cleaning a fish tank, which can produce this sound. Confidence is low, so this is not certain."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.4-4.5 s and 4.8-10.01 s, confidence 0.42 and 0.53, both taggers agree) form one speech stream. The video reports no one speaking on screen, and the only visible person is silently cleaning the tank, so the voice is narration or off-screen."
+  },
+  {
+   "name": "liquid, fill and sink filling",
+   "audioset_labels": [
+    "Liquid",
+    "Fill (with liquid)",
+    "Sink (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sink filling",
+   "reason": "These events are brief and very weak (confidence 0.09-0.10, with each model scoring around 0.07-0.11), so they are not reliable. They overlap the water sound already listed."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event at confidence 0.12 with weak, similar scores from both taggers. The audio evidence is too thin to believe it."
+  }
+ ],
+ "notes": "The water sound is plausibly on screen through the visible cleaning action. The speech is the only sound removed. Tagger confidences are generally low, so the weak liquid and room events are treated as false detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2416,
+  "output_tokens": 1580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hve2rEruDZvvK2m7"
+}

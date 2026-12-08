@@ -1,0 +1,134 @@
+{
+ "clip_id": "IpCLfHuI_VM_000172",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IpCLfHuI_VM_000172.events.json",
+  "video": "IpCLfHuI_VM_000172.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind chime or chime sound",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind chime",
+   "reason": "Both labels span the whole clip with moderate confidence (0.5), but BEATs is much stronger (0.74 to 0.76) than PANNs (0.24 to 0.31). No wind chime is visible; the only instrument shown is a stringed instrument, so the sound may be off-screen or a misdetection. Evidence conflicts, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two people, with speaking on screen reported by the video model",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events with moderate confidence (0.32 to 0.34) from both taggers. The video model reports two people with speech on screen, so the speech has a visible source."
+  },
+  {
+   "name": "glass sound",
+   "audioset_labels": [
+    "Glass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glass clink",
+   "reason": "A single brief event at very low confidence (0.09), with both taggers weak (0.12 and 0.07)."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three short music events at very low confidence (0.09 to 0.12), with both taggers weak. The evidence is too thin to believe music is present."
+  },
+  {
+   "name": "tuned percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "xylophone",
+   "reason": "One brief event at confidence 0.07, with three overlapping labels that are all hierarchy duplicates and both taggers weak (0.02 BEATs). No mallet instrument is visible."
+  }
+ ],
+ "notes": "Speech is the most reliable sound and is on screen. The wind chime label is the main open question: it spans the whole clip and BEATs supports it, but nothing visible produces it, so it is marked uncertain and not removed. The low-confidence music, glass and percussion events are likely false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2636,
+  "output_tokens": 1742
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2U5q2sYismFWyc"
+}

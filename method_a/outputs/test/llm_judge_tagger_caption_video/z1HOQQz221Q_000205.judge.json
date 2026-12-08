@@ -1,0 +1,105 @@
+{
+ "clip_id": "z1HOQQz221Q_000205",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "z1HOQQz221Q_000205.events.json",
+  "video": "z1HOQQz221Q_000205.video_tags.json",
+  "caption": "z1HOQQz221Q_000205.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Caption reports a man, then a woman, then a man speaking, and the taggers hear speech in the same windows (beats_conf 0.45-0.56). The video shows only a chimpanzee and no people, so no visible source produces the speech."
+  },
+  {
+   "name": "animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Domestic animals, pets",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "chimpanzee eating cake (possible source, but its vocalizations are not clearly shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sounds",
+   "reason": "Only the taggers report animal sounds, and their confidences are low (0.11-0.20). A chimpanzee is visible and could be the source, but the evidence is too thin to decide, and the caption does not mention animal sounds."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event (0.65 s) at low confidence (0.35), and the caption reports no music. No instrument or performer is visible."
+  }
+ ],
+ "notes": "Speech is the only sound with strong cross-model support. The overlay flag does not change the verdicts. Animal and music detections rest on tagger events alone, and the animal events may include chimpanzee vocalizations that the taggers hear only weakly.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3087,
+  "output_tokens": 1784
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2EUf9VNpWw3zg4TY"
+}

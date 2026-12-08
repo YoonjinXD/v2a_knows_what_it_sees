@@ -1,0 +1,99 @@
+{
+ "clip_id": "eJSpibgl0-c_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eJSpibgl0-c_000030.events.json",
+  "video": "eJSpibgl0-c_000030.video_tags.json",
+  "caption": "eJSpibgl0-c_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speedboat engine roar",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "red speedboat moving quickly across water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine roar",
+   "reason": "Several overlapping engine and vehicle tags over 0-8 s, with moderate confidence (mean 0.09-0.35), are supported by the caption's motorboat engine and by the video showing a speedboat. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "speedboat moving through water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Only the caption mentions water splashing, with no audio event and no timing. The visible boat moving through water could produce it, but the sound is not confirmed, so it is not removed."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Tire squeal",
+    "Skidding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Two brief, low-confidence events (confidence 0.07-0.11, BEATs 0.01-0.04) are not supported by the caption or by any visible tyres on a boat. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single tagger event at 8.3-10.01 s is heard weakly by PANNs (0.2) and barely by BEATs (0.03), and the caption reports no music. The evidence is too weak to keep."
+  }
+ ],
+ "notes": "The late Vehicle events at 9.1-9.3 s and 9.55-10.01 s are heard only by BEATs (0.52 and 0.65), with PANNs near zero, so they were not merged into the engine sound. Their timing is consistent with the continuing engine, but they are not listed separately as they are weak.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3070,
+  "output_tokens": 1688
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwza1nfscjSgsaYsNT"
+}

@@ -1,0 +1,168 @@
+{
+ "clip_id": "FpgEvLIh-jM_000052",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FpgEvLIh-jM_000052.events.json",
+  "video": "FpgEvLIh-jM_000052.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "one person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across most of the clip with moderate-to-good confidence (0.43 to 0.64) from both taggers, and the video reports one person speaking on screen."
+  },
+  {
+   "name": "waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water crashing against the sailboat in rough seas",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waves crashing",
+   "reason": "The ocean and surf labels are hierarchy duplicates with low-to-moderate confidence (about 0.19 to 0.20), and the video shows rough seas crashing against the boat."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "open sea and overcast outdoor environment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind labels are weak (about 0.10 to 0.15) but the scene is an exposed outdoor sea setting where wind is plausible, so the source is part of the shown environment."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "sailboat on the water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A sailboat is visible, but the vehicle and boat labels are low-confidence (about 0.07 to 0.16) and generic, so it is unclear whether a boat sound is actually present."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.35,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Only BEATs hears this brief event (0.63), while PANNs scores it 0.0, and nothing on screen suggests scissors."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A very brief, very low-confidence event (0.06) from one model, with no car visible in a sailboat scene."
+  }
+ ],
+ "notes": "Speech and waves are clearly supported. Wind is weak but plausible for the shown sea. The boat/vehicle labels are weak and left uncertain, which keeps them unremoved. Scissors and car are single-model or very weak detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3269,
+  "output_tokens": 2286
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h53fEaUBp255CUxv"
+}

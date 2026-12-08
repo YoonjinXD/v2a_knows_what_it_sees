@@ -1,0 +1,88 @@
+{
+ "clip_id": "UBzbRcWlsKI_000747",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UBzbRcWlsKI_000747.events.json",
+  "video": "UBzbRcWlsKI_000747.video_tags.json",
+  "caption": "UBzbRcWlsKI_000747.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic organ",
+    "Organ",
+    "Hammond organ"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the clip (Music conf 0.43 over 1.65-10.02s, organ labels overlapping), and the caption describes instrumental pop with keyboard and percussion. No instrument or performer is visible (only cows in a field), and the video has edited overlays, so the music is likely added in editing."
+  },
+  {
+   "name": "mandolin or ukulele plucking",
+   "audioset_labels": [
+    "Musical instrument",
+    "Mandolin",
+    "Plucked string instrument",
+    "Ukulele"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "Brief, low-confidence events (conf 0.06 to 0.13), with BEATs scores near zero for most labels, and the caption does not mention plucked strings. Overlaps the music, so it is likely a spurious tag."
+  },
+  {
+   "name": "jingle, chime and bell",
+   "audioset_labels": [
+    "Jingle, tinkle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption describes a jingle, a chime and a bell ringing at the start of the clip, but the only tagger event is weak (conf 0.11) and placed at 5.1-7.35s, so timing conflicts. No bell or chime source is visible, so it may be an off-screen effect, but the evidence is too thin to remove it."
+  }
+ ],
+ "notes": "Cows are visible and could make mooing or chewing sounds, but no audio events or caption mentions such sounds, so none are listed. Organ labels were merged into the music entry because the caption describes keyboard accompaniment within the same music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3243,
+  "output_tokens": 1780
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxfQvdVrAngALkrAF"
+}

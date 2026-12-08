@@ -1,0 +1,115 @@
+{
+ "clip_id": "A0dHhG6Y8C0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A0dHhG6Y8C0_000030.events.json",
+  "video": "A0dHhG6Y8C0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 3.75,
+     "end": 4.15
+    },
+    {
+     "start": 9.15,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two speech events at 0-0.95s and 1.9-3.5s are heard by both taggers at about 0.6 confidence. The video reports no one speaking on screen, so the voice has no visible source. The two brief later events (3.75-4.15s and 9.15-9.65s) have near-zero PANNs scores and are weaker."
+  },
+  {
+   "name": "electric shaver / clippers buzzing",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a person cutting another person's hair, possibly with clippers",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver buzzing",
+   "reason": "A buzzing appliance sound at 6.7-10.01s is heard by both taggers at about 0.59 confidence. A haircut is on screen and clippers are a plausible source, but the video lists only scissors as a visible object, so the source is not confirmed."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "The room-acoustics label is weak (confidence 0.1 and 0.25) and overlaps the other sounds. It is not a distinct sound source and is not supported by strong evidence."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "A single brief event at 7.05-7.35s has confidence 0.08 and is heard weakly by both taggers. It falls inside the shaver event and is likely a misclassification."
+  }
+ ],
+ "notes": "The shaver/clipper sound is the main uncertain case. Speech is judged off-screen because no one on screen is speaking. The weak speech events at 3.75s and 9.15s have low PANNs scores, so they may be false detections, but they are kept in the speech spans.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2394,
+  "output_tokens": 1984
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gw7ZcEA3WQmeFYmE"
+}

@@ -1,0 +1,78 @@
+{
+ "clip_id": "ArmIysvGUyk_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ArmIysvGUyk_000020.events.json",
+  "video": "ArmIysvGUyk_000020.video_tags.json",
+  "caption": "ArmIysvGUyk_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren or emergency vehicle",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Police car (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Two brief events at 0.0-0.3 s, confidence about 0.3, with PANNs scoring 0.0 on both labels, so only BEATs hears it. The caption does not mention a siren, so the detection is too weak to trust."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Vehicle",
+    "Car",
+    "Toot",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Taggers hear a horn-like sound at 1.3-3.85 s, with the car horn label at confidence 0.27, though PANNs is stronger than BEATs. The caption describes train horns, which conflicts with the scene. A parked truck and a background vehicle are visible, but nothing shows one honking, so the source is unclear."
+  },
+  {
+   "name": "subway train running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "subway train running",
+   "reason": "Only the caption mentions a subway train running, with no audio event and no timing. The video shows a street with a parked truck and no train, so the sound may not be present."
+  }
+ ],
+ "notes": "The video is a static image of a parked truck with trees and another vehicle. Its possible engine idling and exhaust sounds are not in the audio events, so they are not listed. The taggers and caption disagree on the horn type, so the horn is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2756,
+  "output_tokens": 1399
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJJiiZo2P3FWe8T"
+}

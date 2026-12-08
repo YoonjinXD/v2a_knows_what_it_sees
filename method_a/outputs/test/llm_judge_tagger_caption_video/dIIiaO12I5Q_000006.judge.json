@@ -1,0 +1,74 @@
+{
+ "clip_id": "dIIiaO12I5Q_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dIIiaO12I5Q_000006.events.json",
+  "video": "dIIiaO12I5Q_000006.video_tags.json",
+  "caption": "dIIiaO12I5Q_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "baby lying on a bed, crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers report crying over the whole clip at low-moderate confidence, and the caption describes a baby crying. The video shows a baby visibly crying on the bed, so the source is on screen."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "babbling",
+   "reason": "A single 0.2-second event with confidence 0.30, heard mainly by BEATs (0.58) while PANNs gives 0.02. The caption does not mention babbling, so the detection is too weak and inconsistent to trust."
+  },
+  {
+   "name": "adult sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person sound",
+   "reason": "The caption mentions a person making a sound, with no matching audio event and no timing. The one visible person is not described as speaking, so this is too thin to decide and is not removed."
+  }
+ ],
+ "notes": "The baby's crying is visible and is kept. The brief babbling event is a likely false detection. The caption's brief mention of a person's sound is uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2475,
+  "output_tokens": 545
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzxL2yf3FmoNSoBPf"
+}

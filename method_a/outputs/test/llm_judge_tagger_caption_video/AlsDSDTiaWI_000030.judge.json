@@ -1,0 +1,133 @@
+{
+ "clip_id": "AlsDSDTiaWI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlsDSDTiaWI_000030.events.json",
+  "video": "AlsDSDTiaWI_000030.video_tags.json",
+  "caption": "AlsDSDTiaWI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Race car, auto racing",
+    "Vehicle",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.45
+    },
+    {
+     "start": 8.6,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "car driving through a dusty road at night",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Several taggers hear vehicle or car sounds over the same spans, and the caption describes an engine revving and car driving away. The video shows a car being driven, so the engine sound has a visible source."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Tire squeal",
+    "Skidding"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "car wheels on the dusty road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "The caption explicitly mentions a car skidding, and the taggers hear skidding and tire squeal in overlapping spans. The visible car could produce wheel screeching, though the tagger confidences are modest."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man singing",
+   "reason": "The caption reports a man singing, and the taggers detect speech in three spans. The video shows zero people, and no one is singing on screen, so the vocal source is off-screen."
+  },
+  {
+   "name": "rock music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.5,
+     "end": 7.35
+    },
+    {
+     "start": 9.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rock music",
+   "reason": "The caption reports a fast rock song with guitars, drums and bass, and BEATs hears music in two spans. No musical instrument or performer is visible, and the video has edited overlays, so the music is likely added in editing."
+  }
+ ],
+ "notes": "The car engine and tire squeal are supported by both taggers and the caption, and a car is visible. The singing and music have no visible source, so they are removed. The Speech 4.15-6.1 event has low PANNs confidence, but the caption also reports singing, so I kept it as one merged sound.",
+ "remove": [
+  "man singing",
+  "rock music"
+ ],
+ "usage": {
+  "input_tokens": 3453,
+  "output_tokens": 1940
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1LQFcaSpFVnqPofP"
+}

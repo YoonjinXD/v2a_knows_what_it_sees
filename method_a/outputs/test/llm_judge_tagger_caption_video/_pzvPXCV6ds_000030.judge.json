@@ -1,0 +1,149 @@
+{
+ "clip_id": "_pzvPXCV6ds_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_pzvPXCV6ds_000030.events.json",
+  "video": "_pzvPXCV6ds_000030.video_tags.json",
+  "caption": "_pzvPXCV6ds_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "throat clearing",
+   "audioset_labels": [
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throat clearing",
+   "reason": "Single brief event at low confidence (0.24), with PANNs at only 0.10. The caption describes the clip as starting with a cough and does not mention throat clearing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Tagger confidence is low (0.27; PANNs 0.13, BEATs 0.41). The caption answers no to speech, and the video has no people and a static skeleton character, so the evidence conflicts."
+  },
+  {
+   "name": "brief speech bursts",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.15
+    },
+    {
+     "start": 4.9,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two short events heard only by BEATs (0.57); PANNs gives 0.01. The caption reports no speech, so the detection is inconsistent."
+  },
+  {
+   "name": "groan",
+   "audioset_labels": [
+    "Groan"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.9
+    }
+   ],
+   "visible_source": "skeleton character is depicted, but no visible action or mouth movement produces the sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "Both the tagger (0.24) and the caption (groan) support a groaning sound. The skeleton character is a depicted source, but nothing visibly produces the sound in a static image, so it is undecided."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "skeleton character is depicted, but no visible action produces the sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "The caption describes an opening cough, but the tagger confidence is low (0.16). The skeleton character is the only candidate source and no action is visible, so the verdict is uncertain."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Very low confidence (0.07) with PANNs at 0.11 and BEATs at 0.03. It overlaps the cough event and the caption does not mention a sneeze."
+  },
+  {
+   "name": "grunts",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "skeleton character is depicted, but no visible action produces the sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "The caption mentions a series of grunts, but no audio event supports them and it gives no timing. The sound may not be there, so it is not removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay and no people. A fireplace with crackling fire is visible, but no audio event or caption mentions crackling, so it is not listed as a sound. The clip's vocal sounds come from a skeleton character that is depicted but not shown acting. No sound is marked for removal because the evidence is weak or conflicting throughout.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 3174
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BcvLeUtEYx5h4i"
+}

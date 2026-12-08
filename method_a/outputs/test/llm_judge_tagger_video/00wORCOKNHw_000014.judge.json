@@ -1,0 +1,104 @@
+{
+ "clip_id": "00wORCOKNHw_000014",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "00wORCOKNHw_000014.events.json",
+  "video": "00wORCOKNHw_000014.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves clip-clop",
+   "audioset_labels": [
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "horse running across the grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Clip-clop and Horse events cover 0.65-7.35 s with moderate confidence (about 0.27-0.33), and the video shows a horse running across a field, so the hoof sound has a visible source."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.66
+    }
+   ],
+   "visible_source": "horse in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Neigh, whinny and Horse both fire at 8.0-8.66 s and a horse is visible, so the vocalization is plausibly produced on screen. Confidence is low, but the visible source supports it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 4.15-5.1 s, mainly from BEATs (0.44) with weak PANNs support (0.19). The two people on screen are not speaking, so the source is unclear."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Domestic animals, pets are both at very low confidence (0.10) over a brief 0.6 s span, and no dog is visible."
+  }
+ ],
+ "notes": "The generic Animal event (0.1-8.66, conf 0.37) is a parent label covering the horse sounds and is not listed separately. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2441,
+  "output_tokens": 1740
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9WLE7gxzjKk35Ch"
+}

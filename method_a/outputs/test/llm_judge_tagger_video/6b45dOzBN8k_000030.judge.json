@@ -1,0 +1,65 @@
+{
+ "clip_id": "6b45dOzBN8k_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6b45dOzBN8k_000030.events.json",
+  "video": "6b45dOzBN8k_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 6.9,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "seated person in the room, whose action is described as screaming",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events cover nearly the whole clip, and both taggers hear them with moderate confidence. The video shows one seated person, but it reports that person screaming rather than speaking, and marks speaking_on_screen as false, so the source is unclear."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 6.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal bleating",
+   "reason": "A single brief event of 0.3 s with confidence 0.3, heard only by BEATs (PANNs score 0.0). No animal is visible, and the event is too weak to trust."
+  }
+ ],
+ "notes": "The clip is a static image of a person at a table. The Speech events are kept as uncertain because the vision description conflicts with the tagger (screaming versus speaking). The brief Bleat event is a likely false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2057,
+  "output_tokens": 830
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gezbgbnS4TaziyJM"
+}

@@ -1,0 +1,137 @@
+{
+ "clip_id": "_uswoJHYy14_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_uswoJHYy14_000060.events.json",
+  "video": "_uswoJHYy14_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in two spans at moderate confidence (about 0.42 to 0.43) from both taggers, but the video reports zero people on screen and no one speaking, so the voice is narration or an unseen speaker."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 9.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "fire truck with flashing lights driving through an intersection",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren events recur across the clip, with the strongest beats_conf (about 0.66 to 0.71) in the final span, and a fire truck is visibly driving through the intersection. Panns scores are weak, but the visible source supports keeping it."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    },
+    {
+     "start": 4.5,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "fire truck and cars on a busy street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle events are low confidence (about 0.19 to 0.27), but several vehicles, including the fire truck, are visible in the intersection, so the engine or traffic sound is plausibly on screen."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "These events are brief and weak (confidence about 0.07 to 0.10), with beats_conf between 0.01 and 0.05 and panns_conf at most 0.15, so the horn is not reliably present."
+  },
+  {
+   "name": "speech babble",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech babble",
+   "reason": "A single brief event at confidence 0.08, heard weakly by both taggers (0.13 and 0.04), is too thin to believe."
+  }
+ ],
+ "notes": "The clip shows a fire truck driving through an intersection with no people on screen. Speech is the main off-screen candidate. Siren and vehicle sounds are supported by visible sources. Weak short events are marked as false detections and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2869,
+  "output_tokens": 1809
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBXASZdKvBQYb3rd"
+}

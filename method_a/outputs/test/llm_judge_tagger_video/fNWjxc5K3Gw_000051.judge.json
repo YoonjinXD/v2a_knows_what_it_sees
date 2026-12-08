@@ -1,0 +1,71 @@
+{
+ "clip_id": "fNWjxc5K3Gw_000051",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fNWjxc5K3Gw_000051.events.json",
+  "video": "fNWjxc5K3Gw_000051.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events from both taggers (mean confidence about 0.35 to 0.43) cover most of the clip, but the video reports no people on screen and no one speaking, so the voice is likely narration or an unseen speaker."
+  },
+  {
+   "name": "waterfall",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water spraying (possible match, not a waterfall)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "Waterfall events have very low confidence (0.09 and 0.12) and BEATs scores near zero (0.02 and 0.04), so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the only sound with consistent tagger support, and no visible speaker supports it, so it is removed. The waterfall detections are weak and not clearly tied to the visible spraying, so they are kept as false detections and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2136,
+  "output_tokens": 820
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ignF7kjtVpxKQSwe"
+}

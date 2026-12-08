@@ -1,0 +1,68 @@
+{
+ "clip_id": "vZPygZ5oN2s_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vZPygZ5oN2s_000170.events.json",
+  "video": "vZPygZ5oN2s_000170.video_tags.json",
+  "caption": "vZPygZ5oN2s_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "piano music",
+   "reason": "Music is reported by the Music tagger (0.68 confidence) and the caption, which describes a piano and strings ballad. The video is a static text image with no people or instruments visible, so the music is added in editing and off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear brief speech at moderate confidence (about 0.35) near the end of the clip, and the caption describes a man speaking. However, the caption's yes/no speech answer is negative, and no person is visible, so the evidence conflicts and the sound is left in place."
+  }
+ ],
+ "notes": "The piano-related tagger labels were merged into one music sound. Piano labels are weak individually, but the Music tag is strong. The caption's speech yes/no answer conflicts with its free description, which is why the speech is marked uncertain.",
+ "remove": [
+  "piano music"
+ ],
+ "usage": {
+  "input_tokens": 2760,
+  "output_tokens": 1113
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzNMckcbncLgp5jkZ"
+}

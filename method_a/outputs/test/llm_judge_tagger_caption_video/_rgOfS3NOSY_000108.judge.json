@@ -1,0 +1,119 @@
+{
+ "clip_id": "_rgOfS3NOSY_000108",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_rgOfS3NOSY_000108.events.json",
+  "video": "_rgOfS3NOSY_000108.video_tags.json",
+  "caption": "_rgOfS3NOSY_000108.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum and percussion music",
+   "audioset_labels": [
+    "Music",
+    "Drum",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people playing traditional drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum playing",
+   "reason": "Drum, Percussion and Music tags cover the whole clip, and the caption describes a percussive instrumental. The video shows two people playing drums, and the caption says the music is not a background score, so the source is visible."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.95
+    },
+    {
+     "start": 3.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "Two Wood block events are heard mostly by BEATs (0.50-0.53) with weak PANNs scores (0.11-0.14). The caption names wooden blocks as a main instrument, but the video shows only drums, so the source is unclear."
+  },
+  {
+   "name": "tabla",
+   "audioset_labels": [
+    "Tabla"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "A single brief event with confidence 0.14, heard weakly by PANNs (0.25) and barely by BEATs (0.03). The caption does not mention it and no tabla is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption mentions a man speaking, but its speech yes/no answer is false and no Speech event was tagged. The video shows no one speaking on screen, so the claim is unsupported and unconfirmed."
+  },
+  {
+   "name": "shout",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shout",
+   "reason": "The caption mentions a shout, but no audio event or visible source supports it, so it may not be there."
+  }
+ ],
+ "notes": "Drum and percussion sounds are on screen. Caption-only speech and shout are uncertain and never removed. The wood block is uncertain because the visible instrument is drums. The tabla is a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2752,
+  "output_tokens": 1406
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPJ3Sb7bgnabYKLQ"
+}

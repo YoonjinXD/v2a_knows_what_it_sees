@@ -1,0 +1,117 @@
+{
+ "clip_id": "tJJ8UdNSDqc_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tJJ8UdNSDqc_000021.events.json",
+  "video": "tJJ8UdNSDqc_000021.video_tags.json",
+  "caption": "tJJ8UdNSDqc_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.38 and 0.40, both models above 0.25), but the caption answers no to speech and the video shows one person who is not speaking, so the evidence conflicts and the source is unclear."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events with low confidence (0.14 and 0.11) and weak scores from both taggers; the caption does not mention this sound and the arena setting does not suggest it."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "One brief event at 0.25 s, with PANNs at 0.03 and BEATs at 0.61, so only one tagger hears it and the caption does not mention it."
+  },
+  {
+   "name": "crowd",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "spectators in the arena, shown cheering",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "A single brief event at 0.11 confidence, too weak to trust, although spectators are visible and the video describes them cheering throughout the clip."
+  },
+  {
+   "name": "sharp explosive impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sharp impact sound",
+   "reason": "The caption describes loud, sharp, explosive sounds, but no tagger reports them and the caption text is degenerate and repetitive, so there is no timing and the sound may not be there."
+  }
+ ],
+ "notes": "The audio caption is degenerate, repeating the same phrase for most of its length, so it is weak evidence. The caption answers no to speech and music, so the speech and music judgments rest on the taggers and the video. No music was reported, so no background score is listed. The video has an edited overlay, which may mean added commentary, but nothing supports that beyond the speech tagger.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3489,
+  "output_tokens": 1964
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztMsGA5yZn268iBw"
+}

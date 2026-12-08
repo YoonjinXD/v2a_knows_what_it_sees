@@ -1,0 +1,81 @@
+{
+ "clip_id": "fvhbI-7e89s_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fvhbI-7e89s_000010.events.json",
+  "video": "fvhbI-7e89s_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard in the first 2.6 s, with BEATs at 0.76 and PANNs at 0.32, but no instrument or performer is visible. The video also has an edited overlay, which suggests the music was added in editing."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "the cartoon character, which is on screen but is only shown gesturing with its hand",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Both taggers hear burping with confidence 0.67 across most of the clip. The only visible source is a cartoon character, which could plausibly burp, but the VLM lists only laughing or talking as its possible sounds, so the evidence conflicts."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "A brief event from 8.3 to 9.6 s with confidence 0.21, where both taggers are weak (PANNs 0.2, BEATs 0.23). The audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The clip has an edited overlay and a single cartoon character on a beach. Only the opening music is judged off-screen. The burping is left as uncertain because the character is visible, so it is not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2097,
+  "output_tokens": 1128
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHE6kQQPnQ5x5Fru"
+}

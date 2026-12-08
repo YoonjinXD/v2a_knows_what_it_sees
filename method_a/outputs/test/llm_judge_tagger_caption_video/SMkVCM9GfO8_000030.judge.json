@@ -1,0 +1,110 @@
+{
+ "clip_id": "SMkVCM9GfO8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SMkVCM9GfO8_000030.events.json",
+  "video": "SMkVCM9GfO8_000030.video_tags.json",
+  "caption": "SMkVCM9GfO8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "classical harpsichord music",
+   "audioset_labels": [
+    "Music",
+    "Harpsichord"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.5,
+     "end": 3.25
+    },
+    {
+     "start": 5.45,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "harpsichord music",
+   "reason": "The caption describes classical instrumental music with harpsichord and keyboard, and the Music and Harpsichord events support it. The video is a static image of an empty hall with no people, instruments or sound sources visible, so the music has no on-screen source."
+  },
+  {
+   "name": "zither/pizzicato plucking",
+   "audioset_labels": [
+    "Zither",
+    "Pizzicato"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "Brief event at low confidence (0.32 and 0.29) with PANNs nearly silent (0.04 and 0.02), so only BEATs hears it and the caption does not mention it."
+  },
+  {
+   "name": "sitar",
+   "audioset_labels": [
+    "Sitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "Very brief event with PANNs at 0.0 and BEATs alone at 0.59, and the caption does not mention a sitar."
+  },
+  {
+   "name": "change ringing bells",
+   "audioset_labels": [
+    "Change ringing (campanology)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "church bells ringing",
+   "reason": "Confidence of 0.07 with BEATs at 0.01 and PANNs at 0.13 is too weak, and nothing in the caption or video supports bells."
+  }
+ ],
+ "notes": "Keyboard (musical) and Musical instrument events (8.65-9.98, confidence 0.15 and 0.17) overlap the harpsichord music and were folded into it rather than listed separately. The caption's piano mention has no audio event of its own, so it was not listed as a separate sound.",
+ "remove": [
+  "harpsichord music"
+ ],
+ "usage": {
+  "input_tokens": 3034,
+  "output_tokens": 2170
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwwFtGQxKHFrww8zo"
+}

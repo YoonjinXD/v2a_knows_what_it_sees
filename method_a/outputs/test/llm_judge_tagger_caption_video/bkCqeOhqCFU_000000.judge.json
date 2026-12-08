@@ -1,0 +1,85 @@
+{
+ "clip_id": "bkCqeOhqCFU_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkCqeOhqCFU_000000.events.json",
+  "video": "bkCqeOhqCFU_000000.video_tags.json",
+  "caption": "bkCqeOhqCFU_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or fowl vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "a colorful pheasant standing in tall dry grass",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calling",
+   "reason": "Two clusters of bird/rooster-type events are tagged, but confidences are low (mostly 0.12 to 0.43) and the caption does not mention birds. A pheasant is visible and could vocalize, but the tagger labels (rooster, crowing) do not clearly match it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind at the start, but no audio event supports it, and timing is unknown. The static image shows grass, so the wind may be real, but it is not confirmed."
+  },
+  {
+   "name": "car passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a car passing, but no audio event or visible vehicle supports it, and timing is unknown."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions a car horn honking, but no audio event or visible vehicle supports it, and timing is unknown."
+  }
+ ],
+ "notes": "The video is a static image of a pheasant in grass, so no moving source is shown. The caption-only sounds have no timing and are never removed. The bird cluster is the only tagged sound and its evidence is weak.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2872,
+  "output_tokens": 1549
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFHWXtgzE6yKLUG"
+}

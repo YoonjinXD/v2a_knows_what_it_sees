@@ -1,0 +1,105 @@
+{
+ "clip_id": "miT69L7G9iA_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "miT69L7G9iA_000140.events.json",
+  "video": "miT69L7G9iA_000140.video_tags.json",
+  "caption": "miT69L7G9iA_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (pop song)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 3.85,
+     "end": 4.1
+    },
+    {
+     "start": 4.6,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "a drum is visible in the living room, but the piano and guitar named by the caption are not shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is well supported (Music tagged at 0.64 confidence, caption describes a pop song, background_score is false). The visible drum could be the source, but the other instruments are not shown and the music may come from a speaker, so the source is unclear."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "The caption reports a child singing, but both taggers are weak (confidence 0.15 to 0.17) and the video shows no singing on screen."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "two children are visible dancing and playing, but neither is seen speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech at 0.40 confidence over 5.45 to 9.15 s is supported by the caption, which reports a child speaking and no voice-over. The children are on screen, but the video does not show them speaking, so the source cannot be confirmed. The 3.5 to 4.15 s event is weak."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions a camera clicking, with no matching audio event and no timing, so it may not be present."
+  }
+ ],
+ "notes": "Two children dance in a living room with a visible drum. Music and speech are the main sounds, and the child singing evidence is weak. No sound has a clearly visible or clearly absent source, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2963,
+  "output_tokens": 2303
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzmB4racvvkfkqvGU"
+}

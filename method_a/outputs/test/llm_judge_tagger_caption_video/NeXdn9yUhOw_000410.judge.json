@@ -1,0 +1,117 @@
+{
+ "clip_id": "NeXdn9yUhOw_000410",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NeXdn9yUhOw_000410.events.json",
+  "video": "NeXdn9yUhOw_000410.video_tags.json",
+  "caption": "NeXdn9yUhOw_000410.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (jazz fusion instrumental)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "saxophone player and drummer on a stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.65). The caption confirms instrumental music that is not a background score, and the video shows a saxophone and drums being played on stage."
+  },
+  {
+   "name": "steelpan",
+   "audioset_labels": [
+    "Steelpan"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.4
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "steelpan",
+   "reason": "BEATs hears short steelpan events (0.47 to 0.54) but PANNs is very weak (0.01 to 0.12). The caption mentions steelpan, yet no steelpan is visible on screen, so the evidence conflicts."
+  },
+  {
+   "name": "salsa music",
+   "audioset_labels": [
+    "Salsa music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.75
+    },
+    {
+     "start": 2.15,
+     "end": 2.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "salsa music",
+   "reason": "Two brief events are heard only by BEATs (about 0.58); PANNs scores them at 0.01 to 0.07. The caption does not mention salsa, so the detection is too weak to believe."
+  },
+  {
+   "name": "musical instrument (early, unspecified)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A low-confidence event (0.17) with both taggers near that level, and the caption does not name a specific instrument at this time. It is too weak to count as a separate sound."
+  },
+  {
+   "name": "marimba and xylophone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "marimba",
+   "reason": "The caption describes a marimba and a xylophone, but no audio event or visible source supports them, and they have no timing. The sound is never removed."
+  }
+ ],
+ "notes": "Only the music is well established, and it is performed on screen. The steelpan and marimba/xylophone references in the caption do not match the visible saxophone and drums, so those are kept as uncertain. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2924,
+  "output_tokens": 2058
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaxFDV2P8iNjpqSD"
+}

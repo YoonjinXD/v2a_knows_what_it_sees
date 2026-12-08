@@ -1,0 +1,88 @@
+{
+ "clip_id": "HoczhM-CEY8_000222",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HoczhM-CEY8_000222.events.json",
+  "video": "HoczhM-CEY8_000222.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bongo drumming",
+   "audioset_labels": [
+    "Percussion",
+    "Wood block",
+    "Drum",
+    "Cowbell",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person playing bongo drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bongo drums",
+   "reason": "The video shows a person playing bongo drums for the whole clip, and the percussion events from 0 to 4.15 s match that instrument. Several overlapping percussion labels are merged into this one sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.65
+    },
+    {
+     "start": 3.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip, with confidence 0.63 for the later segment. The only visible instrument is the bongos, which were not tagged as percussion after 4.15 s, and the video has an edited overlay, so this could be added background music or bongo playing."
+  },
+  {
+   "name": "rapping and hip hop music",
+   "audioset_labels": [
+    "Hip hop music",
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Both labels are brief, very low confidence (0.07 and 0.08), and each is weak in one tagger (BEATS 0.01 for rapping, 0.04 for hip hop). No one is speaking or singing on screen, so the detection is not reliable."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The bongo sound is on screen. The music is uncertain because it may be an added score; it was left in place because removing an on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2506,
+  "output_tokens": 1319
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCEmT8JBj3bBWMVg"
+}

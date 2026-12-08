@@ -1,0 +1,134 @@
+{
+ "clip_id": "AAdciXShS1c_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AAdciXShS1c_000019.events.json",
+  "video": "AAdciXShS1c_000019.video_tags.json",
+  "caption": "AAdciXShS1c_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events at moderate confidence (about 0.4) are heard by both taggers, but the caption answers no to speech and no people are visible in a static image, so the evidence conflicts."
+  },
+  {
+   "name": "cat meowing (late)",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Both taggers hear animal, cat and meow sounds at 7.7-8.95 s (confidence about 0.4), but no cat is visible. The visible parrot could be the source, and the caption describes birds, not a cat."
+  },
+  {
+   "name": "cat meow (early)",
+   "audioset_labels": [
+    "Meow",
+    "Cat",
+    "Domestic animals, pets",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "These events are brief and low-confidence (0.15-0.29), and the meow events are heard only by BEATs (PANNs about 0.01), so the evidence is too weak to believe."
+  },
+  {
+   "name": "telephone",
+   "audioset_labels": [
+    "Telephone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "A single Telephone event with confidence 0.10, PANNs 0.19 and BEATs 0.0, and the caption does not mention a telephone."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "green parrot on a patterned surface",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird singing",
+   "reason": "The caption describes a crow cawing and a bird singing, but no audio event supports this and no timing is given. The visible parrot could plausibly produce such sounds."
+  },
+  {
+   "name": "ticking mechanism",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking",
+   "reason": "The caption mentions mechanisms and a tick, with no matching audio event and no timing, and no visible source is shown."
+  }
+ ],
+ "notes": "Static image with no people or visible sound sources. The caption denies speech, which conflicts with the moderate Speech tags, and it describes birds where the taggers suggest cats. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3046,
+  "output_tokens": 3470
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzKNyb4X7kCXq9EdM"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "4YAjFV2nEI0_000198",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4YAjFV2nEI0_000198.events.json",
+  "video": "4YAjFV2nEI0_000198.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.85,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at high confidence (0.55 and 0.42) across the clip, with child-speech events as hierarchy duplicates. The video shows no people, speaking or singing, and only a Minecraft character, chat window and text overlays, so the voice is likely narration or commentary."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected from 0 to 5.45 s (confidence 0.41, BEATs 0.58, PANNs 0.25). No musical instrument or performer is visible in the Minecraft gameplay, so the music is added in editing."
+  },
+  {
+   "name": "laughter or giggle",
+   "audioset_labels": [
+    "Laughter",
+    "Baby laughter",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Laughter and giggle events are very weak (confidence 0.07 to 0.11) and only partly agreed upon by the two taggers. No people are visible to produce them, so the detection is unreliable."
+  }
+ ],
+ "notes": "The late BEATs-only music events (7.3-8.45 s, PANNs 0.0, confidence 0.26 to 0.29) are treated as a weak false detection and folded out of the background music entry. The speech verdict rests on the absence of any visible speaker, not on the audio alone.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2701,
+  "output_tokens": 1716
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5HrnLrcLPcqFKVj"
+}

@@ -1,0 +1,66 @@
+{
+ "clip_id": "c-_S5Tt-gbw_000490",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c-_S5Tt-gbw_000490.events.json",
+  "video": "c-_S5Tt-gbw_000490.video_tags.json",
+  "caption": "c-_S5Tt-gbw_000490.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "hands typing on a vintage typewriter",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "typewriter typing",
+   "reason": "Two Typewriter events cover most of the clip, and the caption describes a typewriter sound throughout; the video shows hands typing on a typewriter, so the source is visible."
+  },
+  {
+   "name": "typing",
+   "audioset_labels": [
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typing keys",
+   "reason": "A brief event with very low confidence (0.09) heard by both taggers only weakly, and it overlaps the typewriter sound already accounted for."
+  }
+ ],
+ "notes": "The caption is highly repetitive and degenerate but consistently names only typewriter and mechanism sounds; it reports no speech or music. The 'mechanisms' sound it mentions has no separate audio event, so it is not listed as a separate sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3191,
+  "output_tokens": 414
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz1mqsRaStRPQr4Vk"
+}

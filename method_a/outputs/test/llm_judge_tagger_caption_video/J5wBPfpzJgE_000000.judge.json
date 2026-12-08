@@ -1,0 +1,68 @@
+{
+ "clip_id": "J5wBPfpzJgE_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J5wBPfpzJgE_000000.events.json",
+  "video": "J5wBPfpzJgE_000000.video_tags.json",
+  "caption": "J5wBPfpzJgE_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "mouse clicks and keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing",
+    "Clicking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "mouse click",
+   "reason": "The caption describes a series of mouse clicks across the whole clip, and the taggers agree on keyboard, typing and clicking sounds, although their confidences are low (0.12 to 0.26). The video is a static soundsnap logo on a white background with no visible sound source, so the clicks are off-screen."
+  },
+  {
+   "name": "gears or ratchet mechanism",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "Only BEATs hears this brief event (confidence 0.65 to 0.79), and PANNs scores it at 0. The caption does not mention gears or mechanical sounds, and the short click at the start may be the same mouse click already covered above."
+  }
+ ],
+ "notes": "The clip is a static soundsnap logo with no people or visible sound sources. The audio is a short cluster of weak click and typing detections, which the caption confirms as mouse clicks. No speech or music is reported by the caption or the taggers.",
+ "remove": [
+  "mouse click"
+ ],
+ "usage": {
+  "input_tokens": 2782,
+  "output_tokens": 1552
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNoWzRzyMXhTrvEq"
+}

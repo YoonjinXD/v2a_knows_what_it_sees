@@ -1,0 +1,99 @@
+{
+ "clip_id": "EvzXps-qqO8_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EvzXps-qqO8_000040.events.json",
+  "video": "EvzXps-qqO8_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip, but the video reports no one speaking or singing on screen. The edited overlay suggests added commentary or narration rather than a visible speaker."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "basketball game on court with players and referees",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "A basketball game is visible on the court, so a bouncing ball is a plausible on-screen source. BEATs is fairly confident (0.63) and PANNs is weaker (0.3)."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very brief event at the start with low confidence (0.3; PANNs 0.14, BEATs 0.47). No instrument or music source is visible, so it is probably a false detection."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A brief event with very low confidence (0.07; PANNs 0.12, BEATs 0.03) that both taggers barely support, so it is too weak to believe."
+  }
+ ],
+ "notes": "The crowd is visibly cheering, but no cheering or applause was tagged, so no sound is listed for it. The speech verdict rests on the video reporting no speaker on screen plus an edited overlay; if the speech is in fact crowd or arena audio, it would be reconsidered.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 1260
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hRsc1M4a9CbfpPT7"
+}

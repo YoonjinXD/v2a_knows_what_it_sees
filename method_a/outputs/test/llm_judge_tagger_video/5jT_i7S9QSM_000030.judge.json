@@ -1,0 +1,68 @@
+{
+ "clip_id": "5jT_i7S9QSM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5jT_i7S9QSM_000030.events.json",
+  "video": "5jT_i7S9QSM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (acoustic guitar)",
+   "audioset_labels": [
+    "Music",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Acoustic guitar",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and guitar sounds span the whole clip at moderate confidence (Music 0.63), but the video shows only a man in front of an MTV Movie Awards backdrop with no instrument visible and no one playing or singing. The video is a static image with an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event at low confidence (0.15), with weak scores from both taggers (PANNs 0.19, BEATs 0.11), and the man is not singing on screen. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The guitar and music events are merged into one background-music sound. The 0-2.9 s guitar cluster is low-confidence (about 0.2) but overlaps the stronger 3.85-9.98 s segment, so it is treated as part of the same sound. Only the music sound is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2596,
+  "output_tokens": 924
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwdTLYRrCuX9MZQR"
+}

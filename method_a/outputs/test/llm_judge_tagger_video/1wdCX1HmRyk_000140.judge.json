@@ -1,0 +1,100 @@
+{
+ "clip_id": "1wdCX1HmRyk_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1wdCX1HmRyk_000140.events.json",
+  "video": "1wdCX1HmRyk_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.54, PANNs 0.58, BEATs 0.50) over 2.55-8.95s, but the video reports the single person is not speaking or singing on screen and is only interacting with a phone, so the voice has no visible source."
+  },
+  {
+   "name": "clinking cutlery and dishes",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "possibly the scissors, utility knife and wrench on the white surface",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "Two overlapping labels describe the same metallic clatter over 1.9-3.2s, with PANNs fairly confident (0.38-0.42) but BEATs very weak (0.04). Metal tools are visible, but the video does not show them being struck, so the evidence is mixed."
+  },
+  {
+   "name": "hammer strike",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hammer hitting",
+   "reason": "A single brief event at 1.6-1.9s with very low confidence (0.06; PANNs 0.11, BEATs 0.02), and no hammer is visible, so it is too weak to believe."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room reverb",
+   "reason": "A brief room-acoustics label at 8.3-8.95s with low confidence (0.10; PANNs 0.12, BEATs 0.08), and it is not supported by any visible environment cue."
+  }
+ ],
+ "notes": "Speech is the dominant sound and is removed as off-screen because the only person on screen is not speaking. The clatter is left as uncertain because the taggers disagree strongly. The hammer and room labels are weak, single-tagger-level detections and are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2225,
+  "output_tokens": 1424
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDipMrbeFbviBsaZ"
+}

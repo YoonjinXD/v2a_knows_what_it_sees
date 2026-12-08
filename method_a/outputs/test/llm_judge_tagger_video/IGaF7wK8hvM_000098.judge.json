@@ -1,0 +1,106 @@
+{
+ "clip_id": "IGaF7wK8hvM_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IGaF7wK8hvM_000098.events.json",
+  "video": "IGaF7wK8hvM_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing a large woodwind instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip at 0.69 confidence by both taggers, and the video shows a man playing a large woodwind instrument for the whole clip, so the source is visible."
+  },
+  {
+   "name": "piano or keyboard",
+   "audioset_labels": [
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano and keyboard events are weak (0.16 and 0.09) and short, and no keyboard is among the visible objects, so the detection is not reliable."
+  },
+  {
+   "name": "string instrument plucks",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "These brief events all have confidence at or below 0.14 and are split across two unrelated time windows, and no guitar or bowed string instrument is visible."
+  },
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "man playing a large woodwind instrument",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "A single brief event at 0.17 confidence could be the visible woodwind instrument, but the evidence is too thin to confirm it."
+  }
+ ],
+ "notes": "The clip is mostly instrumental music with a visible performer, so the main music is kept. The low-confidence piano, string and didgeridoo events are weak and mostly brief, and none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2552,
+  "output_tokens": 1533
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h34P1JpgjkvfQvJu"
+}

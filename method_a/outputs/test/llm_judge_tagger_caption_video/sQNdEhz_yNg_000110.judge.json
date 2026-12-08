@@ -1,0 +1,87 @@
+{
+ "clip_id": "sQNdEhz_yNg_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "sQNdEhz_yNg_000110.events.json",
+  "video": "sQNdEhz_yNg_000110.video_tags.json",
+  "caption": "sQNdEhz_yNg_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Percussion",
+    "Drum roll",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum set being played by the single person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Many drum-family tagger events span the whole clip, though confidences are low (mostly 0.1 to 0.3), and the caption describes drum rolls, rimshots and snare hits. The video shows a person playing a drum set throughout, so the drum sounds have a visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "only the drum set is visible; no guitar, bass or singer is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The tagger reports Music at moderate confidence (0.45) across the clip, and the caption describes a pop rock track with bass, electric guitar and vocals, not a background score. Only drums are visible, so the other instruments are unaccounted for, which makes the source unclear."
+  },
+  {
+   "name": "male vocals",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "Only the caption's music description mentions male vocals, and its speech answer is negative; no tagger reports singing. The video shows no singer on screen, but the caption may be describing the recording rather than the clip's actual audio."
+  }
+ ],
+ "notes": "Drum-family tagger events are merged into one drum kit sound because they overlap in time and in the hierarchy. The only visible source is a drum set, and the caption's guitar and vocals are not visible, so the music is left uncertain rather than removed. No speech is detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3626,
+  "output_tokens": 1478
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6VAhFkC9wKUKWw1"
+}

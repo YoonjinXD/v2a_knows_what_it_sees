@@ -1,0 +1,71 @@
+{
+ "clip_id": "kKafEAL6m7A_000236",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kKafEAL6m7A_000236.events.json",
+  "video": "kKafEAL6m7A_000236.video_tags.json",
+  "caption": "kKafEAL6m7A_000236.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "knife sharpening scrape",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 5.55
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person sharpening a knife on a sharpener on the desk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "knife sharpening",
+   "reason": "Filing and Rub events cover the clip, and the caption describes knife sharpening and wiping. The video shows a person sharpening a knife on a visible sharpener, so the source is on screen."
+  },
+  {
+   "name": "tool sound",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tool clanking",
+   "reason": "A single brief event at confidence 0.07, with BEATs at 0.02 and PANNs at 0.12. The caption does not mention it, so the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The video has an edited overlay, but it does not change the verdict for the sharpening sound, which is visibly produced by the person.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 927
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzcjiiqaBWF2Yys1R"
+}

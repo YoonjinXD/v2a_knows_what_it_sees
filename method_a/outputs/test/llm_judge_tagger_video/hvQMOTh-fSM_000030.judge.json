@@ -1,0 +1,103 @@
+{
+ "clip_id": "hvQMOTh-fSM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hvQMOTh-fSM_000030.events.json",
+  "video": "hvQMOTh-fSM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization (pigeon, coo)",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Coo",
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Low confidence (0.05 to 0.12) and PANNs-only for most labels; BEATs scores near zero. No birds are visible in the miniature battle scene."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.25,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree at about 0.33 confidence, and the video reports no people on screen and no one speaking. The voice is likely narration or added audio."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [
+    "Jackhammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "A 0.2 second event heard only by BEATs (0.7) and not by PANNs (0.0), overlapping a stronger gunfire detection. Likely a misclassification."
+  },
+  {
+   "name": "gunfire",
+   "audioset_labels": [
+    "Gunshot, gunfire",
+    "Machine gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "miniature tanks and soldiers (gunfire is listed only as a possible sound of the tanks, with no firing visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunfire",
+   "reason": "Both taggers detect gunfire at moderate confidence (0.23 and 0.37). The scene shows tanks and soldiers, which could fire, but no firing action is described, so the source is unclear."
+  }
+ ],
+ "notes": "Speech and gunfire carry the most weight. Engine rumble was suggested by the video but no tagger detected it, so it is not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2402,
+  "output_tokens": 1534
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1igHeDHL7TMVTmCrV"
+}

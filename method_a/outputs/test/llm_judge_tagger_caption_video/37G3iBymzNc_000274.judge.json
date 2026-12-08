@@ -1,0 +1,95 @@
+{
+ "clip_id": "37G3iBymzNc_000274",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "37G3iBymzNc_000274.events.json",
+  "video": "37G3iBymzNc_000274.video_tags.json",
+  "caption": "37G3iBymzNc_000274.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "young girl speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at 0-1.3 s and 7.05-10 s and the video shows a girl speaking, but the caption describes a woman speaking first and a child second, and only one person is visible, so it is unclear whether some of the speech is off-screen."
+  },
+  {
+   "name": "sigh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sigh",
+   "reason": "Only the caption mentions a sigh, with no tagger event, so its timing and presence are unconfirmed."
+  },
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.45,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "A brief 0.35 s event with PANNs confidence 0.0 and BEATs 0.56, not mentioned by the caption, is too weak to believe."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A very brief event with confidence 0.08, heard weakly by both taggers and not mentioned by the caption, is not credible."
+  }
+ ],
+ "notes": "The two speech events are merged as one sound. The caption's woman and child voices are not clearly separated from the single visible girl, so speech is left uncertain rather than removed. No music or voice-over is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2519,
+  "output_tokens": 1298
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxpLeBr11yQwdGrsy"
+}

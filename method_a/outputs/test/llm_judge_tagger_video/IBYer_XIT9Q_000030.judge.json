@@ -1,0 +1,69 @@
+{
+ "clip_id": "IBYer_XIT9Q_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IBYer_XIT9Q_000030.events.json",
+  "video": "IBYer_XIT9Q_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (about 0.5) across nearly the whole clip, but the video reports no one speaking on screen. The only visible person is manipulating car seat components, which would produce clicks or rustling rather than speech, so the voice is narration or voice-over."
+  },
+  {
+   "name": "power window motor / vehicle sounds",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "Brief, low-confidence events (overall confidence 0.07 to 0.2) in two short bursts, with BEATs scoring 0.02 to 0.06 on every label. Only one tagger weakly hears them, so they are likely false detections."
+  }
+ ],
+ "notes": "Speech is merged across the 3.2 to 3.5 s gap into one sound. The speech is removed as off-screen because the only visible person is not speaking. The weak car and window labels are kept as a single false detection and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2374,
+  "output_tokens": 965
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqf7tQSEW2xHc8pE"
+}

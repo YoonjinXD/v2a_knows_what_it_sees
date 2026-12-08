@@ -1,0 +1,100 @@
+{
+ "clip_id": "XHlsNQZbZd8_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XHlsNQZbZd8_000270.events.json",
+  "video": "XHlsNQZbZd8_000270.video_tags.json",
+  "caption": "XHlsNQZbZd8_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "man speaking into a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by the caption (not voice-over) and the video shows a man speaking into a microphone. The tagger confidence is low (0.34 and 0.19), but the caption and video support it."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man speaking into a microphone (vocal beatbox performance by the on-screen man is plausible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Beatboxing is strongly detected by both taggers (0.66 overall, 0.88 BEATs), and the caption describes the music as a beatbox performance with no other instruments. The short Music events are hierarchy duplicates of the beatbox, and the source is a vocal performance by the man on screen, so it is not removed."
+  },
+  {
+   "name": "oink",
+   "audioset_labels": [
+    "Oink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig oink",
+   "reason": "A single brief event at confidence 0.1, weak in both taggers, with no animal visible and no caption support."
+  },
+  {
+   "name": "male singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "The caption mentions a male singing, but no audio event supports it and the video reports no singing on screen, so it may not be there and has no timing."
+  }
+ ],
+ "notes": "The Music events are merged into the beatboxing sound because the caption identifies the music as the beatbox performance. The video contains an inset frame and an outdoor scene, and the speaking man is the on-screen source for the speech and beatboxing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2938,
+  "output_tokens": 2118
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxuYm8YtzVsGdbpTx"
+}

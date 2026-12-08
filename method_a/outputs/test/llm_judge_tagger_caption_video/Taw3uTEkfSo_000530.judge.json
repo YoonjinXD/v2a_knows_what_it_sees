@@ -1,0 +1,108 @@
+{
+ "clip_id": "Taw3uTEkfSo_000530",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Taw3uTEkfSo_000530.events.json",
+  "video": "Taw3uTEkfSo_000530.video_tags.json",
+  "caption": "Taw3uTEkfSo_000530.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "water flowing",
+   "audioset_labels": [
+    "Water",
+    "Trickle, dribble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water flowing from a hose",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Taggers hear water at low confidence (about 0.1) across overlapping events, and the caption describes water trickling. The video shows water flowing from a hose, so the source is visible."
+  },
+  {
+   "name": "insect or cricket chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "A brief event at about 0.3 confidence, heard only by BEATs (PANNs gives 0.0), and the caption does not mention insects."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 0.22 confidence with a split between models (PANNs 0.12, BEATs 0.32). The caption reports no speech and the person on screen is not speaking."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a distant dog barking. No audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping. No audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The only well-supported sound is water flowing, which is visible from the hose. The cricket and speech events are weak, single-model or contradicted by the caption, so they are marked as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2728,
+  "output_tokens": 1535
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxBPtCYLsdkKqgkD4"
+}

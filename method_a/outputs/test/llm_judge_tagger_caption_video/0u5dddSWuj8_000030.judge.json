@@ -1,0 +1,81 @@
+{
+ "clip_id": "0u5dddSWuj8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0u5dddSWuj8_000030.events.json",
+  "video": "0u5dddSWuj8_000030.video_tags.json",
+  "caption": "0u5dddSWuj8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "person playing bagpipes against a plain wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes are tagged over the whole clip (0.75 confidence, both taggers agree strongly on BEATs), and the caption describes live bagpipe playing; the video shows a single performer playing bagpipes, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "person playing bagpipes against a plain wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipe music",
+   "reason": "The Music tag (0.42, weaker PANNs score) and the caption's music yes/no answer both support music present throughout, but the caption says it is a live performance without background score and the only instrument is the bagpipes, which are visible, so it is the same performance rather than added music."
+  },
+  {
+   "name": "brief musical instrument blip",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A 0.3 s event with very low confidence (0.13) that both taggers score weakly; it is merged into the bagpipe sound and is not believed as a separate event."
+  }
+ ],
+ "notes": "Single visible performer on bagpipes for the full clip; no speech and no background score reported, so nothing is removed. The 'music' and bagpipe events are the same performance and are kept as on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2795,
+  "output_tokens": 631
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUFsFSRZHu9CasAa"
+}

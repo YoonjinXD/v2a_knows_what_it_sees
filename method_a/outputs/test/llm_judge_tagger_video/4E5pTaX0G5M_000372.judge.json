@@ -1,0 +1,118 @@
+{
+ "clip_id": "4E5pTaX0G5M_000372",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4E5pTaX0G5M_000372.events.json",
+  "video": "4E5pTaX0G5M_000372.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across most of the clip (confidence 0.6, both taggers agree), but the only visible person is throwing darts and is not speaking or singing on screen, so the voice has no visible source."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Door and Slam are overlapping hierarchy-related events with very low confidence (0.13 and 0.07) and weak scores from both taggers, so the audio evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "chuckle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckle",
+   "reason": "A single brief event with very low confidence (0.09) and weak scores from both taggers."
+  },
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "Low confidence (0.1), BEATs scores it at 0.0, and nothing in the video suggests a cash register, so the detection is unreliable."
+  },
+  {
+   "name": "snake hiss",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hiss",
+   "reason": "Brief event with low confidence (0.14) and weak scores from both taggers, and no snake is visible."
+  }
+ ],
+ "notes": "Only speech is a credible sound (confidence 0.6, both taggers agree). The visible person throws darts, so the darts sounds are plausible but were not tagged; the speech is off-screen and is removed. The remaining low-confidence events are judged false detections and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2271,
+  "output_tokens": 1167
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkSnF8UWK7LThoGf"
+}

@@ -1,0 +1,81 @@
+{
+ "clip_id": "0-o0oZvSFOk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-o0oZvSFOk_000030.events.json",
+  "video": "0-o0oZvSFOk_000030.video_tags.json",
+  "caption": "0-o0oZvSFOk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sheep bleating",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals",
+    "Sheep",
+    "Bleat",
+    "Animal",
+    "Goat",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "sheep standing in the enclosure and outside the barn",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Sheep bleating is reported by the caption and tagged repeatedly across three windows. Sheep are visible on screen, though the tagger confidences are low (0.13 to 0.40), so the sound is kept rather than removed. Goat and Speech labels are weak or inconsistent and are not treated as separate sounds."
+  },
+  {
+   "name": "human speech (man then woman)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is strongly tagged (confidence 0.45 to 0.59, both taggers) and the caption describes a man then a woman speaking. The video shows zero people on screen, none speaking or singing, and only sheep and a barn, so the speakers are off-screen."
+  }
+ ],
+ "notes": "The two Livestock/Sheep/Bleat events at 5.75-6.4 and 8.3-8.95 were merged into the sheep bleating sound as hierarchy duplicates. The Speech events were merged into one sound across the clip. No music is reported by the caption or the taggers.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3242,
+  "output_tokens": 1233
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxobXxy4L8VLdviFJ"
+}

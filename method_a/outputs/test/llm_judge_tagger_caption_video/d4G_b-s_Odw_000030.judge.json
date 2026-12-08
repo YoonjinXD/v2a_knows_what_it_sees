@@ -1,0 +1,131 @@
+{
+ "clip_id": "d4G_b-s_Odw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d4G_b-s_Odw_000030.events.json",
+  "video": "d4G_b-s_Odw_000030.video_tags.json",
+  "caption": "d4G_b-s_Odw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "burp",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "seated person on the couch, who is drinking from a cup",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Both taggers hear the burp (confidence 0.70) and the caption describes a loud burp. The only human sound sources visible are the two seated people, so the burp is attributed to a person on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people on the couch, who are speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "people speaking",
+   "reason": "The tagger reports speech (confidence 0.61) and the caption confirms speech with no voice-over. The video shows two people talking on screen."
+  },
+  {
+   "name": "girl laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "Only the caption mentions a girl laughing, with no matching audio event and no timing. The video does not clearly show a laughing person, so the evidence is too thin to decide."
+  },
+  {
+   "name": "small room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "Two brief events with very low confidence (0.10 and 0.11), and both taggers score them near zero. The caption does not mention them."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [
+    "Breathing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "One brief event with low confidence (0.17). PANNs scores it 0.11 and BEATs 0.23, so the two models disagree and the caption does not mention it."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "A very brief, very low-confidence event (0.08) that both taggers score weakly, and the caption does not mention a sneeze."
+  }
+ ],
+ "notes": "The burp and speech are well supported by both the taggers and the caption. Laughter appears only in the caption and is kept as uncertain. Low-confidence short events are marked as false detections and are not removed. The caption's mention of a girl speaking is folded into the single speech sound, since the video shows two adult-looking people on the couch.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2683,
+  "output_tokens": 1863
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9DSwsAPR55nXan7"
+}

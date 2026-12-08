@@ -1,0 +1,81 @@
+{
+ "clip_id": "1WLMVX_Y2Pk_000213",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1WLMVX_Y2Pk_000213.events.json",
+  "video": "1WLMVX_Y2Pk_000213.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across almost the whole clip (confidence 0.6), but no person is on screen speaking or singing; the only subject is an elephant eating grass. The video has edited overlays, which suggests added narration or voice-over."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A brief event at very low confidence (0.07), with both taggers weak (0.12 and 0.02), so the evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "elephant (possible chewing or snorting, not clearly audible)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "elephant sounds",
+   "reason": "A brief 0.7-second event at low confidence (0.14) from both taggers. An elephant is visible, but the weak, short detection does not establish that the sound is present."
+  }
+ ],
+ "notes": "The main speech detection is likely narration added in editing, given the overlay flag and the absence of any speaking person. The other two events are weak and brief and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2079,
+  "output_tokens": 826
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyLmsxP1aoEL2gfw"
+}

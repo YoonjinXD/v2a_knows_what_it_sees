@@ -1,0 +1,82 @@
+{
+ "clip_id": "ipx_reb1Kfc_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ipx_reb1Kfc_000000.events.json",
+  "video": "ipx_reb1Kfc_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "waves crashing on the beach, shown in the frames",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers hear ocean/surf over 2.55-4.8s at low confidence (0.12-0.14), but the video shows crashing waves for the whole clip, so the source is visible. Kept because removing a real on-screen sound is worse."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech at 7.7-9.6s (conf 0.47), but the video shows no people, no one speaking, and no visible source. It is likely narration or voice-over added in editing."
+  },
+  {
+   "name": "ding",
+   "audioset_labels": [
+    "Ding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ding sound",
+   "reason": "A single brief event at 0.0-0.3s with very low confidence (0.1), with panns 0.13 and beats 0.07. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The ocean sound is supported by the depicted waves. The speech has no visible speaker and is treated as off-screen narration.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 1031
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSPpwB8kg2qbF721"
+}

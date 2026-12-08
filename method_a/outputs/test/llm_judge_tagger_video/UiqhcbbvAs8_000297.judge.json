@@ -1,0 +1,89 @@
+{
+ "clip_id": "UiqhcbbvAs8_000297",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UiqhcbbvAs8_000297.events.json",
+  "video": "UiqhcbbvAs8_000297.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "person eating black glossy spherical objects from a plate",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing and biting food",
+   "reason": "A person is visibly eating throughout the clip, which matches the chewing, biting and crunch events. Tagger confidences are low, but the source is clearly on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.05
+    },
+    {
+     "start": 4.95,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "single person shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows one person who is speaking on screen, matching the two speech events. BEATs hears them moderately, while PANNs gives them zero, so the evidence is thin, but the visible speaker supports the sound and it is not removed."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event with very low confidence (0.08), with BEATs at 0.03 and no animal visible in the frames. The audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "The chewing and biting events overlap and are merged. The speech events are weakly tagged, but a speaker is visible, so they are kept. The overlay flag does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2444,
+  "output_tokens": 1124
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJhz4WyL4BZ8xQYh"
+}

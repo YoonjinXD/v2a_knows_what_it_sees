@@ -1,0 +1,103 @@
+{
+ "clip_id": "1EuGaYmvlXM_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1EuGaYmvlXM_000170.events.json",
+  "video": "1EuGaYmvlXM_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "young man sitting indoors, talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A Speech event at 4.5-8.3 s with confidence 0.65 (PANNs 0.6, BEATs 0.7) matches a man who is visibly talking on screen."
+  },
+  {
+   "name": "goose honking",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "goose honking",
+   "reason": "Fowl, Goose and Honk are all detected at 0-4.65 s by both taggers (confidence about 0.5), but the only visible source is a seated man and no birds are shown, so the honking is off-screen."
+  },
+  {
+   "name": "faint goose honk at end",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "The Fowl, Goose and Honk events at 8.15-10.01 s have very low PANNs confidence (0.05-0.09) and are carried mainly by BEATs, so the audio evidence is too weak to trust."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.2 s Speech event at 0.15-0.35 s has PANNs confidence 0.01 and BEATs 0.64, so only one tagger hears it and it is too brief to believe."
+  }
+ ],
+ "notes": "The man speaking on screen is the only clearly visible sound source. The goose/honk sounds at the start are the main off-screen candidate; the end segment is weak and kept as a false detection.",
+ "remove": [
+  "goose honking"
+ ],
+ "usage": {
+  "input_tokens": 2383,
+  "output_tokens": 1518
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hNuPJhyHDMGHjj5z"
+}

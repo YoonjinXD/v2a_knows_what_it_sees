@@ -1,0 +1,61 @@
+{
+ "clip_id": "mrWO0Ib5HE4_000570",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mrWO0Ib5HE4_000570.events.json",
+  "video": "mrWO0Ib5HE4_000570.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "hairdryer blowing air onto the woman's hair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "A hairdryer is visibly in use for the whole first part of the clip, and both taggers detect the sound over the same span, though with low confidence (0.3)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Both taggers agree on speech (conf 0.47), and the video reports a person speaking on screen, so the visible source plausibly produces it."
+  }
+ ],
+ "notes": "The hair dryer and speech overlap briefly between 6.7 and 7.05 seconds. Nothing is marked for removal because both sounds have visible sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2024,
+  "output_tokens": 665
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gu8PRWxs792Ur5Zk"
+}

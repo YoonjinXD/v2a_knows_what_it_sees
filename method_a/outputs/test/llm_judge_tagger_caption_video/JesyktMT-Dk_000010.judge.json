@@ -1,0 +1,74 @@
+{
+ "clip_id": "JesyktMT-Dk_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JesyktMT-Dk_000010.events.json",
+  "video": "JesyktMT-Dk_000010.video_tags.json",
+  "caption": "JesyktMT-Dk_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (pop song with vocals)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at 0.47 by both taggers, and the caption describes a pop song with a female vocalist and says it is not a background score. The video shows a hallway and a person sitting at a table, with no instrument or singer on screen."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Percussion",
+    "Cymbal",
+    "Hi-hat",
+    "Drum roll",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "drum kit",
+   "reason": "Drum Kit, Drum and Bass drum are tagged at 0.43 to 0.51 and the caption describes a drum kit, rimshot and snare. The short cymbal, hi-hat and drum roll events are weak and are merged here. No drum kit or instrument is visible, so the drums are off-screen."
+  }
+ ],
+ "notes": "The video shows a seated person in a conference room, and its possible sounds (chair creaking, table clinking) have no audio events or caption support, so they are not listed. The second drum roll event (3.85-4.8s, confidence 0.10) is merged into the drum kit group. The caption's vocalist is part of the music and is not separately tagged as singing.",
+ "remove": [
+  "background music",
+  "drum kit"
+ ],
+ "usage": {
+  "input_tokens": 3077,
+  "output_tokens": 1446
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxG75T2vhLUiL4SWa"
+}

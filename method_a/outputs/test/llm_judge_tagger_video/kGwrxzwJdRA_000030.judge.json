@@ -1,0 +1,67 @@
+{
+ "clip_id": "kGwrxzwJdRA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kGwrxzwJdRA_000030.events.json",
+  "video": "kGwrxzwJdRA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "child or infant vocalization (singing/speech)",
+   "audioset_labels": [
+    "Child singing",
+    "Child speech, kid speaking",
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "baby in high chair reaching out, possibly babbling or cooing, though no singing or speaking is seen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby vocalization",
+   "reason": "A baby is visible and could plausibly babble, but the taggers label it as singing or speech with low confidence (mostly 0.16 to 0.38) and the video shows no singing or speaking, so the evidence conflicts."
+  },
+  {
+   "name": "hands",
+   "audioset_labels": [
+    "Hands"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hands clapping",
+   "reason": "One brief event at 0.09 confidence, heard weakly by PANNs (0.16) and barely by BEATs (0.03), with no matching visible action."
+  }
+ ],
+ "notes": "Tagger confidences are low throughout. The vocalization is treated as one merged sound and left in place as uncertain, since removing a possibly on-screen baby sound is the worse error.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 1019
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWMxg5MmxcNRwuGA"
+}

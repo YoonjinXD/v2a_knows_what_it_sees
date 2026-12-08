@@ -1,0 +1,64 @@
+{
+ "clip_id": "W-LNBuU1e-M_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "W-LNBuU1e-M_000170.events.json",
+  "video": "W-LNBuU1e-M_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "golden retriever and black Labrador in the kitchen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two dogs are visible on screen throughout the clip, so canine sounds have a visible source. The Dog events are heard by PANNs at 0.48 to 0.61, though BEATs scores them low, so the confidence is modest."
+  },
+  {
+   "name": "treat crunching",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 4.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "A single brief Crunch event lasting 0.25 s is heard only by BEATs (0.53) while PANNs gives 0.0, so the evidence is too weak to believe. Treat-crunching is plausible given the visible treat, but it is not confirmed."
+  }
+ ],
+ "notes": "The Canidae events are weak duplicates of the Dog events and are merged into the dog sound. The clip is a video of dogs in a kitchen, not a static image, with no speech or music detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2437,
+  "output_tokens": 1062
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLwW9vhz1qtFxTJX"
+}

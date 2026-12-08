@@ -1,0 +1,105 @@
+{
+ "clip_id": "xlDCxKFtteE_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xlDCxKFtteE_000090.events.json",
+  "video": "xlDCxKFtteE_000090.video_tags.json",
+  "caption": "xlDCxKFtteE_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.25,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Baby laughter and laughter are heard in the first half and again later, and the caption reports a baby laughing. The only visible person is the baby, so the source is on screen. Later events are weaker in PANNs but BEATs and the caption agree."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking after the baby laughs and says it is not a voice-over. The video shows only a baby and no speaking person, so the speech source is not visible. Only BEATs is strong on this event (PANNs 0.27), so the tagger evidence is moderate."
+  },
+  {
+   "name": "speech (late weak events)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.65,
+     "end": 7.05
+    },
+    {
+     "start": 8.25,
+     "end": 8.6
+    },
+    {
+     "start": 9.1,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "These brief Speech events have PANNs confidence of only 0.01 to 0.03 and are heard only by BEATs. The caption does not mention speech in these windows, so they are likely false detections."
+  }
+ ],
+ "notes": "The caption reports speech in general, but the taggers place its strong evidence only in the 2.2-4.1 s window. The video shows a baby crying, which differs from the laughter the taggers and caption describe, but this does not change the verdicts. No music or voice-over is reported.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3403,
+  "output_tokens": 1580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6VCMtTt9rpcvHCL"
+}

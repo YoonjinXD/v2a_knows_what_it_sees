@@ -1,0 +1,153 @@
+{
+ "clip_id": "r6jDIQQVXjc_000263",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "r6jDIQQVXjc_000263.events.json",
+  "video": "r6jDIQQVXjc_000263.video_tags.json",
+  "caption": "r6jDIQQVXjc_000263.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.4
+    },
+    {
+     "start": 3.2,
+     "end": 5.6
+    },
+    {
+     "start": 5.95,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers in three segments, and the caption confirms a man speaking twice. The video has no one speaking on screen (only a hand using a smartphone), and the caption reports no voice-over, so the speaker is off-screen."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn",
+    "Outside, urban or manmade",
+    "Toot",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption describes a loud horn, but the horn-related tagger events are weak (confidence 0.06 to 0.18). No vehicle is visible, and the video shows only a hand and a smartphone, so the evidence conflicts."
+  },
+  {
+   "name": "wind instrument or shofar",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.95,
+     "end": 5.25
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind instrument",
+   "reason": "Wind-instrument tags are low to moderate (0.09 to 0.26), and the caption does not mention this sound. The first event is heard mainly by one tagger, and no instrument is visible on screen."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "One brief event with very low confidence (0.08), and BEATS scores it at only 0.02. The video's hand interacting with a phone could explain a click, but the audio evidence is too weak to trust."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.10 that both taggers score weakly, and the caption does not mention it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Only BEATS hears this event (0.55 against 0.02 from PANNs), and the caption reports no music. The evidence is inconsistent, so it is likely a false detection."
+  }
+ ],
+ "notes": "The speech is the main off-screen content: the caption confirms it and the video shows no speaker. The horn and wind-instrument sounds are ambiguous because the taggers are weak and the caption is inconsistent, so they are left unremoved. The horn spans are based on the tagger events, but the caption says the horn occurs twice, which the taggers do not show clearly.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3181,
+  "output_tokens": 2602
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznuiM9rMnUUVYcpN"
+}

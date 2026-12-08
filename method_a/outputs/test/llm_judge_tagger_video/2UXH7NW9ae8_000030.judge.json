@@ -1,0 +1,84 @@
+{
+ "clip_id": "2UXH7NW9ae8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2UXH7NW9ae8_000030.events.json",
+  "video": "2UXH7NW9ae8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or watercraft",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Sailboat, sailing ship",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "sailboat gliding across the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine or watercraft",
+   "reason": "A sailboat is visible moving across the water for the whole clip, matching the boat and watercraft tags. Confidence is low (0.36 max), but the source is on screen, so the sound is kept."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "outdoor greenery, which may show wind but no clear sign of it",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers agree on wind at about 0.23 confidence in the final three seconds. The scene is outdoors, but the video does not clearly show wind, so the verdict is uncertain."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "water surface, described as calm",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water waves",
+   "reason": "Ocean and surf tags are weak (0.15 to 0.17) and only appear in the last few seconds. The water is calm and no surf is described, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The sound sources are the sailboat and the surrounding environment. The video describes flowing water, which may explain some water sounds. No people or instruments are visible, and no off-screen sounds were identified. All tagger confidences are low.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2611,
+  "output_tokens": 1237
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gvNERiM72dptXYHt"
+}

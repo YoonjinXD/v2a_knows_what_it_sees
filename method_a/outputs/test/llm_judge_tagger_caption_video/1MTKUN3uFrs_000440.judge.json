@@ -1,0 +1,68 @@
+{
+ "clip_id": "1MTKUN3uFrs_000440",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1MTKUN3uFrs_000440.events.json",
+  "video": "1MTKUN3uFrs_000440.video_tags.json",
+  "caption": "1MTKUN3uFrs_000440.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (men speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (conf 0.54) and the caption reports men speaking. The only person on screen is holding sparklers and is not speaking or singing, so the voices have no visible source."
+  },
+  {
+   "name": "hissing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "sparklers burning",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sparkler hissing",
+   "reason": "The caption mentions a hissing sound but no audio tagger event supports it, so there is no timing. Sparklers are visible and could make this sound, but the evidence is too thin to decide."
+  },
+  {
+   "name": "laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption describes a man laughing at the end, but no tagger event supports it and the person on screen is not shown laughing. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The speech event is the main sound and is well supported. The caption-only hissing and laughing have no timing, so they are kept as uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2343,
+  "output_tokens": 959
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMZRDrx5JNZwamhh"
+}

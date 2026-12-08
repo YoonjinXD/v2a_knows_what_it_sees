@@ -1,0 +1,92 @@
+{
+ "clip_id": "GZRZcKEtHzo_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GZRZcKEtHzo_000010.events.json",
+  "video": "GZRZcKEtHzo_000010.video_tags.json",
+  "caption": "GZRZcKEtHzo_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background harp music",
+   "audioset_labels": [
+    "Music",
+    "Harp",
+    "Musical instrument",
+    "Pizzicato",
+    "Plucked string instrument",
+    "Ukulele",
+    "Guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Taggers and caption agree on a harp-led music track, with the caption calling it a background score. The video is a static image of computer screens with no visible instrument or performer, so the music's source is not shown."
+  },
+  {
+   "name": "mechanism sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "Only the caption mentions mechanism sounds at the start, with no matching audio event. The screens may or may not produce it, so it is kept."
+  },
+  {
+   "name": "coin dropping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "Only the caption mentions a coin dropping, with no audio event and no visible coin in the static image. It may not be present, so it is kept."
+  },
+  {
+   "name": "small room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event with very low confidence (0.09) and weak scores from both taggers, and the caption does not mention it."
+  }
+ ],
+ "notes": "The many harp, ukulele, guitar and pizzicato tags are overlapping labels for one music track, so they are merged. The caption's speech answer is no, so no voice-over is listed. The mechanism and coin sounds are caption-only and kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3115,
+  "output_tokens": 1276
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAT81TB9RiAJCLHj"
+}

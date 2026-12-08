@@ -1,0 +1,93 @@
+{
+ "clip_id": "U2Ek06LbrYs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U2Ek06LbrYs_000030.events.json",
+  "video": "U2Ek06LbrYs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip (BEATs 0.77, PANNs 0.51), but the video shows no people and no one speaking; the only visible subject is a cat. The voice is therefore off-screen, such as narration or voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.85
+    },
+    {
+     "start": 1.2,
+     "end": 8.75
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The main music event (1.2-8.75 s, BEATs 0.71, PANNs 0.26) is heard, but no instrument or performer is visible. The brief 0.15-0.85 s and 9.35-10.01 s events are weak, with PANNs near 0, so they are merged here as the same music rather than treated as separate sounds."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crow cawing",
+   "reason": "Caw and Crow are both tagged at 5.75-7.1 s with confidence about 0.66 from both models. The Animal event at 6.1-7.05 s overlaps and is treated as the same sound. Only a cat is visible, and no bird is shown, so the caw is off-screen."
+  }
+ ],
+ "notes": "The video shows a cat and an edited date overlay, with no people or instruments visible. The cat's possible meowing or purring is not tagged by the audio models, so no cat sound is listed. The crow call is judged off-screen because no bird is depicted, though it is the least certain removal because a cat vocalisation may be mislabelled as a caw.",
+ "remove": [
+  "speech",
+  "background music",
+  "crow cawing"
+ ],
+ "usage": {
+  "input_tokens": 2305,
+  "output_tokens": 1876
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTe7HGpeLNQqyyaG"
+}

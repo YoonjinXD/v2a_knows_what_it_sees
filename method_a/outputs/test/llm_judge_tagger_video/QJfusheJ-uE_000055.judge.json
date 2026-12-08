@@ -1,0 +1,87 @@
+{
+ "clip_id": "QJfusheJ-uE_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QJfusheJ-uE_000055.events.json",
+  "video": "QJfusheJ-uE_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Snare drum",
+    "Rimshot",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in a pink shirt playing a drum set (snare and tom-tom visible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Many overlapping drum-family labels span the whole clip, and the video shows a man playing a visible drum set with snare, tom-tom and cymbal, so the source is on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at low confidence (0.39) across the whole clip. The edited overlay suggests added music, but the only visible performer is the drummer, so it could be the drums themselves."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Only BEATs hears this brief event (beats_conf 0.64, panns_conf 0.01), and no cowbell is visible, so the detection is likely spurious."
+  }
+ ],
+ "notes": "Drum-family labels from both taggers are merged into one drum kit sound. Music is left uncertain because the drummer is the only visible source and the overlay could mean either live or added music. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3199,
+  "output_tokens": 1255
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDkT8WyDm2ePzvAW"
+}

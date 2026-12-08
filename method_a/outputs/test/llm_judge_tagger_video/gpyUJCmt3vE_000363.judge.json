@@ -1,0 +1,87 @@
+{
+ "clip_id": "gpyUJCmt3vE_000363",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gpyUJCmt3vE_000363.events.json",
+  "video": "gpyUJCmt3vE_000363.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "Wind instrument, woodwind instrument",
+    "Shofar",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The video shows a man playing a trumpet, and the Trumpet tagger fires strongly (BEATs 0.9) across the clip. The Shofar and woodwind events overlap the same sound and are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.2,
+     "end": 4.15
+    },
+    {
+     "start": 4.55,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged by BEATs (about 0.6) but PANNs barely hears it (0.05 to 0.09). The trumpet may be the source, but the video has edited overlays, so it could be added background music."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "One brief event with very low confidence (0.07), BEATs score 0.0 and PANNs 0.14, and no vehicle is visible in the music store clip."
+  }
+ ],
+ "notes": "The trumpet tagger family is merged into one on-screen sound. The music events are the only ambiguous case; they are left in place because removing a real on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2405,
+  "output_tokens": 1216
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idoeuPCNyMScJTUn"
+}

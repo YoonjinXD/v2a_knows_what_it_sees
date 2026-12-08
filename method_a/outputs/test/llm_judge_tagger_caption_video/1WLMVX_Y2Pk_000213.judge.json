@@ -1,0 +1,80 @@
+{
+ "clip_id": "1WLMVX_Y2Pk_000213",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1WLMVX_Y2Pk_000213.events.json",
+  "video": "1WLMVX_Y2Pk_000213.video_tags.json",
+  "caption": "1WLMVX_Y2Pk_000213.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and man voices)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers detect speech over most of the clip (conf 0.6), and the caption describes a child's voice and a man's voice, but its yes/no speech answer is false. No people are visible (only an elephant), so the speech would be off-screen if it is real, but the conflicting evidence is too strong to decide."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A brief event at 0.07 confidence, with both taggers weak (0.12 and 0.02) and no support from the caption."
+  },
+  {
+   "name": "dog barking / animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers weakly detect an animal sound at the end (conf 0.14), and the caption mentions a dog barking. No dog is visible; the only animal is an elephant, whose possible sounds are chewing or snorting, so the source is unclear."
+  }
+ ],
+ "notes": "The video has an edited overlay, so narration could have been added in editing, but no speaker is visible and the caption's speech answer is negative. Only the speech and animal sounds are substantive; the speech verdict should be checked by a human if it matters.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2480,
+  "output_tokens": 1791
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxjP8SbFQ9n1NXv11"
+}

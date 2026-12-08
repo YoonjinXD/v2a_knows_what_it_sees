@@ -1,0 +1,65 @@
+{
+ "clip_id": "15aMq3FEyjQ_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "15aMq3FEyjQ_000026.events.json",
+  "video": "15aMq3FEyjQ_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Theme music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.55), and the 'Theme music' event is a hierarchy child of it, so I merged them. No instrument or performer is visible, and the video has an edited overlay, which suggests music added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech at 0-2.8 s (confidence 0.56, both taggers agree). The video shows no people, and no one is speaking on screen, so the voice is likely narration or voice-over."
+  }
+ ],
+ "notes": "The video describes a tank firing and exploding, but no gunshot or explosion event appears in the audio events, so no sound is listed for it. The merged music event is the only sound with its own weak supporting event; the separate 'Theme music' event was folded into it rather than judged on its own.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2072,
+  "output_tokens": 965
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8XB3DriKzWMBDcZ"
+}

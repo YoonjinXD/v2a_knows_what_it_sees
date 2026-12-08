@@ -1,0 +1,114 @@
+{
+ "clip_id": "fgbeeAqRWsc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fgbeeAqRWsc_000030.events.json",
+  "video": "fgbeeAqRWsc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing or biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Two taggers flag mastication or biting at moderate-to-low confidence (about 0.2 to 0.4) over two spans, but no person is eating on screen; the only visible source is a hand moving over a magazine, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 3.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event heard only by BEATs (0.52) with PANNs at 0.0; no one is speaking on screen."
+  },
+  {
+   "name": "crunch",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "Brief, very low-confidence events (about 0.09 to 0.12) with weak agreement between taggers; nothing visible produces a crunch."
+  },
+  {
+   "name": "indoor room reverberation",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Environmental tag at very low confidence (about 0.11 to 0.13) from both taggers, so it is too weak to count as a real sound."
+  }
+ ],
+ "notes": "The chewing or biting detections are the only moderately confident events, and they have no visible source; they are left uncertain and not removed. The clip has an edited overlay, but no narration or music tags appear.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1528
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEzQCJ8A7aNsQK2p"
+}

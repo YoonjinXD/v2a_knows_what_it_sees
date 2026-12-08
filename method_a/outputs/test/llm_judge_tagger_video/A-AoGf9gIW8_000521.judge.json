@@ -1,0 +1,117 @@
+{
+ "clip_id": "A-AoGf9gIW8_000521",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A-AoGf9gIW8_000521.events.json",
+  "video": "A-AoGf9gIW8_000521.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "Speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two people seated at a restaurant table, one talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech is detected across the whole clip at similar confidence from both taggers (0.63/0.64), and the video shows two people talking at the table."
+  },
+  {
+   "name": "Music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.65
+    },
+    {
+     "start": 2.4,
+     "end": 3.4
+    },
+    {
+     "start": 3.95,
+     "end": 4.35
+    },
+    {
+     "start": 9.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four brief music events have very low confidence (0.26-0.34) and PANNs scores near zero (0.00-0.06), so only BEATs hears them. No instrument or performer is visible, so even if real it would be off-screen, but the evidence is too weak to act on."
+  },
+  {
+   "name": "Chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "Chatter events have very low confidence (0.09-0.10) with weak scores from both taggers (PANNs about 0.15, BEATs 0.03-0.06). The speech already covers this, and no crowd is shown beyond the two people."
+  },
+  {
+   "name": "Chuckle, chortle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckle",
+   "reason": "A single brief event at very low confidence (0.06), with PANNs 0.11 and BEATs 0.02, which is too weak to believe."
+  }
+ ],
+ "notes": "The label 'Inside, public space' (8.3-9.3s, confidence 0.08) is a scene-type tag rather than a distinct sound and is too weak to keep, so it was not listed. Speech is the only sound with strong, consistent evidence, and it is on screen. The remaining low-confidence events were kept as false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2493,
+  "output_tokens": 1756
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gaXf1fqZUe5PBans"
+}

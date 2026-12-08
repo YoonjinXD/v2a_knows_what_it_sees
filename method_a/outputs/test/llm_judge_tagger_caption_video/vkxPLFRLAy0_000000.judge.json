@@ -1,0 +1,88 @@
+{
+ "clip_id": "vkxPLFRLAy0_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vkxPLFRLAy0_000000.events.json",
+  "video": "vkxPLFRLAy0_000000.video_tags.json",
+  "caption": "vkxPLFRLAy0_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "The caption describes a loud bird scream and chirps, but the tagger confidences are low (0.12 to 0.15) and no birds appear in the video, which shows only a fox. The conflict between the loud caption and the weak taggers leaves it undecided, so it is kept."
+  },
+  {
+   "name": "animal vocalization at clip start",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single Animal event at 0.18 confidence, with both taggers weak (0.16 and 0.20) and nothing else supporting it."
+  },
+  {
+   "name": "dog barking or yipping",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Several labels agree in a moderate-confidence cluster (Dog 0.39, Animal 0.40), but the caption does not mention it. A red fox is visible and could produce yip-like calls, so the source may be on screen, and it is kept."
+  }
+ ],
+ "notes": "Footsteps are listed as a possible sound of the visible fox, but no audio event or caption supports them, so no entry was made for them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3001,
+  "output_tokens": 1593
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzhwm4xgitDRC5H7P"
+}

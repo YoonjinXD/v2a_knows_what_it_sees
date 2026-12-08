@@ -1,0 +1,77 @@
+{
+ "clip_id": "Ytj9squ563E_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ytj9squ563E_000006.events.json",
+  "video": "Ytj9squ563E_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    },
+    {
+     "start": 4.8,
+     "end": 8.05
+    },
+    {
+     "start": 8.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "two cats near a table and scattered food",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Repeated cat vocalizations (Meow, Cat, Caterwaul) are heard in three bursts, and the video shows two cats on screen, so the source is visible. The brief Caterwaul at 2.1-2.65s is weak in PANNs but is part of the same cat sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    },
+    {
+     "start": 6.05,
+     "end": 6.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events have very low PANNs confidence (0.01 and 0.04) and overall confidence around 0.28. No people are on screen and the only sources are cats, so the speech is most likely a false detection."
+  }
+ ],
+ "notes": "The cat vocalizations are consistent across both taggers and match the visible cats. The short Speech events are weak, single-model detections with no speaker visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3000,
+  "output_tokens": 848
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHy8DCUY3nPABbXG"
+}

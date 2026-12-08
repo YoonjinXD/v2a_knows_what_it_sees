@@ -1,0 +1,117 @@
+{
+ "clip_id": "Lfz1_nGRL9c_000186",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Lfz1_nGRL9c_000186.events.json",
+  "video": "Lfz1_nGRL9c_000186.video_tags.json",
+  "caption": "Lfz1_nGRL9c_000186.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lawn mower engine",
+   "audioset_labels": [
+    "Lawn mower",
+    "Engine",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "yellow lawn mower running on grass",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lawn mower",
+   "reason": "Lawn mower is detected at 0.37 confidence and the caption names a lawn mower; the video shows a running lawn mower. Engine and Vehicle are brief, low-confidence events overlapping the same machine sound and are merged into it."
+  },
+  {
+   "name": "light engine hum",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "high frequency hum",
+   "reason": "Only a weak event at 0.12 confidence, with both taggers scoring it low and the caption not mentioning it."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.58 confidence from 4.45s to the end, and the caption confirms a man speaking with no voice-over flag. The video shows zero people and no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at 0.08 and 0.10 confidence, weakly scored by both taggers and not corroborated by the caption as a distinct sound."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "grassy area next to a wire fence, no wind source clearly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind blowing, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The lawn mower is on screen and the man speaking is off-screen, so only the speech is removed. Low-confidence events are treated as false detections and caption-only wind is kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2735,
+  "output_tokens": 1865
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMK7rh6s4hyGibGN"
+}

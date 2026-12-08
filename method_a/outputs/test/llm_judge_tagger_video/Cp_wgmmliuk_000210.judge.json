@@ -1,0 +1,85 @@
+{
+ "clip_id": "Cp_wgmmliuk_000210",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cp_wgmmliuk_000210.events.json",
+  "video": "Cp_wgmmliuk_000210.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the full clip at moderate confidence (0.54, both taggers agree), but the video is a static animated image with no instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "bowed string instruments",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Violin, fiddle",
+    "Musical instrument",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "string instruments",
+   "reason": "Cello and violin labels overlap across 2.9 to 10.01 s at low confidence (about 0.12 to 0.28), and no instrument is visible. They may be part of the background music track, so the evidence is too thin to decide."
+  },
+  {
+   "name": "hip hop music",
+   "audioset_labels": [
+    "Hip hop music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hip hop music",
+   "reason": "A single brief event at 0.95 s with very low confidence (0.08) and weak scores from both taggers, so it is likely not real and probably overlaps the main music detection."
+  }
+ ],
+ "notes": "Judged from tagger outputs and a static-image video description. The main music is treated as off-screen because no instrument or performer is visible, and the string labels are kept as uncertain rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2322,
+  "output_tokens": 1270
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqQcRQ8DpreVNP17"
+}

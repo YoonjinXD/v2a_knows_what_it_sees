@@ -1,0 +1,107 @@
+{
+ "clip_id": "Q_J3XkD5Ims_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q_J3XkD5Ims_000024.events.json",
+  "video": "Q_J3XkD5Ims_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "ocean water lapping against the shore of a beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers hear ocean/surf in overlapping events, though confidence is low (0.09-0.17). The video shows a beach and ocean, so the source is visible and the sound is not removed."
+  },
+  {
+   "name": "stream water",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stream water",
+   "reason": "A single brief event at confidence 0.15, heard weakly by both taggers. No stream or river is described, but water is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at confidence 0.12 with no vehicle mentioned in the video description. The audio evidence is too weak to trust."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two hierarchy-duplicate wind labels at low confidence (0.11), with weak scores from both models. Wind is not shown on screen, but the evidence is too weak to act on."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The ocean sound is removed from consideration because its source is depicted. All non-ocean sounds are weak detections and none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2517,
+  "output_tokens": 1548
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieYwrXZX67Hsyjoi"
+}

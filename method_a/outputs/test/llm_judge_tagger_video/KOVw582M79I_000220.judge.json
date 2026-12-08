@@ -1,0 +1,64 @@
+{
+ "clip_id": "KOVw582M79I_000220",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KOVw582M79I_000220.events.json",
+  "video": "KOVw582M79I_000220.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip with moderate confidence (0.57; PANNs 0.6, BEATs 0.54). The only visible person is adjusting an overhead compartment and is not speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle are both weak and brief (confidence 0.09 and 0.12; BEATs 0.06 and 0.09). The bus interior shows no vehicle exterior or engine, so the audio evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "Speech is the only sound with substantial tagger support. Its source is not on screen, so it is marked off_screen and removed. The vehicle events are hierarchy duplicates with very low confidence and are treated as a false detection and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2073,
+  "output_tokens": 831
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnBmAFULz5dLP87R"
+}

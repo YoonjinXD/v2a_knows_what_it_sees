@@ -1,0 +1,106 @@
+{
+ "clip_id": "a802qKb_itM_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a802qKb_itM_000024.events.json",
+  "video": "a802qKb_itM_000024.video_tags.json",
+  "caption": "a802qKb_itM_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person speaking on screen making hand gestures",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech (confidence 0.59 and 0.52), the caption reports speech with no voice-over, and the video shows one person speaking on screen. The caption's man/woman labels conflict with each other, but this does not change the on-screen source."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "The caption describes a beatboxing sound, but both tagger events are short and weak (confidence 0.25 and 0.22). The on-screen person is gesturing, which could produce it, but the evidence is too thin to decide."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.35 seconds with low confidence (0.21), heard weakly by both taggers, and the caption reports no music."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Very low confidence (0.09) event that both taggers weakly detect, overlapping the speech and not mentioned in the caption."
+  }
+ ],
+ "notes": "Speech is on screen and kept. Beatboxing is uncertain because the caption supports it but the tagger scores are low. The music and room events are weak false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2641,
+  "output_tokens": 1614
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1iv3Y1pkucwmdEm"
+}

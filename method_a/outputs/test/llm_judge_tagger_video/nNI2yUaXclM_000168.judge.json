@@ -1,0 +1,91 @@
+{
+ "clip_id": "nNI2yUaXclM_000168",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nNI2yUaXclM_000168.events.json",
+  "video": "nNI2yUaXclM_000168.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird-related labels are weak, with confidences of 0.08 to 0.23 and PANNs scores of 0.10 to 0.27, and the overlapping labels are largely the same sound. No birds are visible, though trees surround the field, so the evidence is too thin to trust."
+  },
+  {
+   "name": "squawk",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.3,
+     "end": 3.7
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squawk",
+   "reason": "Only BEATs detects these short events (0.57 to 0.72), while PANNs scores them at 0.00 to 0.03, so the detection is inconsistent across taggers. Nothing visible produces a squawk."
+  },
+  {
+   "name": "crow or caw",
+   "audioset_labels": [
+    "Crow",
+    "Caw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.45,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Two labels agree, but only BEATs hears the sound (0.58 to 0.62) and PANNs gives 0.00. No crow is visible, so it could be an off-screen bird, but the evidence conflicts and it is not removed."
+  }
+ ],
+ "notes": "The video shows a golfer falling after a swing among trees and grass. The audio events are weak bird-related detections and single-tagger squawk and crow events. No sound is removed, because the only candidates are false detections or uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2585,
+  "output_tokens": 1491
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hRdSnuVugmMXr3MA"
+}

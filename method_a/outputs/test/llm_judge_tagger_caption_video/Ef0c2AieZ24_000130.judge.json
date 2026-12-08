@@ -1,0 +1,106 @@
+{
+ "clip_id": "Ef0c2AieZ24_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ef0c2AieZ24_000130.events.json",
+  "video": "Ef0c2AieZ24_000130.video_tags.json",
+  "caption": "Ef0c2AieZ24_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers and the caption report speech at 0-3.2 s and 7.05-10.01 s (tagger confidence 0.53 each). The video shows no people, and nobody is speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "gunshot",
+   "audioset_labels": [
+    "Artillery fire",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "The caption describes a gunshot, but the taggers are very weak (confidence 0.12, BEATs 0.02 and 0.07). Visible fireworks could plausibly produce a bang, so the source is ambiguous and the sound is kept."
+  },
+  {
+   "name": "fireworks explosion",
+   "audioset_labels": [
+    "Firecracker",
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "fireworks exploding in the night sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "fireworks explosion",
+   "reason": "Two merged tagger events at 4.5-6.1 s have low confidence (0.12 to 0.18), but the video shows fireworks exploding throughout the clip, so the sound has a visible source. The caption does not mention it."
+  },
+  {
+   "name": "frog",
+   "audioset_labels": [
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "One brief event of 0.2 s, heard only by BEATs (0.59) and not by PANNs (0.0). No frog is visible or mentioned by the caption, so the detection is unreliable."
+  }
+ ],
+ "notes": "The clip shows nighttime fireworks with no people on screen. The speech is the main off-screen candidate. The gunshot evidence is weak, so it is marked uncertain and kept. Caption-only sounds: none beyond the speech and gunshot already covered.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2732,
+  "output_tokens": 1711
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux133UtbaHckKPCJ6A"
+}

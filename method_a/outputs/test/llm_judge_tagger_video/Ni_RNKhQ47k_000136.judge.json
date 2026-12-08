@@ -1,0 +1,53 @@
+{
+ "clip_id": "Ni_RNKhQ47k_000136",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ni_RNKhQ47k_000136.events.json",
+  "video": "Ni_RNKhQ47k_000136.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Domestic animals, pets",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "two birds perched near buckets and beekeeping equipment in the garden",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events are weak (confidence 0.12 to 0.27) but both taggers hear them across several spans. Two birds are visible on screen for the whole clip, so the source is shown and the sound is kept."
+  }
+ ],
+ "notes": "Only one distinct sound after merging the Bird, Domestic animals and Fowl events, all of which fit the visible birds. Tagger confidences are low overall, but nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2221,
+  "output_tokens": 728
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h6HjMvz63Epcg2io"
+}

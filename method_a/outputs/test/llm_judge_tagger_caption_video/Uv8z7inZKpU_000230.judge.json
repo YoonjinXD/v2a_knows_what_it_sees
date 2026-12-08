@@ -1,0 +1,102 @@
+{
+ "clip_id": "Uv8z7inZKpU_000230",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Uv8z7inZKpU_000230.events.json",
+  "video": "Uv8z7inZKpU_000230.video_tags.json",
+  "caption": "Uv8z7inZKpU_000230.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.5
+    }
+   ],
+   "visible_source": "man in the driver's seat, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech tagged at 0.59 by both taggers and the caption reports a man speaking; the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "car engine and vehicle sound",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Motor vehicle (road)",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "car being driven on a racetrack, engine revving and accelerating",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and vehicle events span the clip with moderate confidence (0.21 to 0.36), and the caption describes engine revving and a passing car; the visible car is the source."
+  },
+  {
+   "name": "tire skidding",
+   "audioset_labels": [
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "car turning on the racetrack, which can produce screeching tires",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Skidding (0.31) and tire squeal (0.17) overlap at 7.7 to 9.6 seconds, and the caption mentions a skidding car; the visible car is turning and can produce this sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief Music event at 0.2 confidence heard weakly by both taggers, and the caption reports no music."
+  }
+ ],
+ "notes": "The caption reports no music and no voice-over, so no caption-only sounds are added. The video shows a car on a racetrack with a man speaking inside the car, so the sounds are consistent with on-screen sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2878,
+  "output_tokens": 745
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVk4AWKVEeqoKumN"
+}

@@ -1,0 +1,78 @@
+{
+ "clip_id": "-0BIyqJj9ZU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-0BIyqJj9ZU_000030.events.json",
+  "video": "-0BIyqJj9ZU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Chuckle, chortle",
+    "Snicker",
+    "Baby laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man on the couch laughing, visible for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The video shows a person laughing throughout the clip, and the laughter tags cover the whole duration. The 'baby laughter' tags are likely mislabels of the adult's laugh, and the Skype overlay raises some doubt about an added laughter track, but a visible source exists, so the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 7.0,
+     "end": 7.45
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three brief speech events, each under 0.7 s and mostly low-confidence, with PANNs scores near zero for two of them. The man is not speaking on screen, so the detections are too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "Merged the many overlapping laughter-family tags into one laughter sound. The speech events are weak and brief, so they are marked as false detections and not removed. The Skype and laughter-chain overlay suggests the laughter may be a looped or added track, but the on-screen man laughing makes the source visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3205,
+  "output_tokens": 1115
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hX5d4ypBtYYY4sQn"
+}

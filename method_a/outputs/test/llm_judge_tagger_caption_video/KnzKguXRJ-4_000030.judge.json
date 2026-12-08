@@ -1,0 +1,78 @@
+{
+ "clip_id": "KnzKguXRJ-4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KnzKguXRJ-4_000030.events.json",
+  "video": "KnzKguXRJ-4_000030.video_tags.json",
+  "caption": "KnzKguXRJ-4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or water vehicle engine/motion",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Both taggers hear a boat-type sound across the whole clip, and the caption also describes a boat, but the confidences are low (0.25-0.26). The video shows only an underwater view with bubbles and no boat, so the source is not visible, but the weak evidence keeps this uncertain."
+  },
+  {
+   "name": "rowboat, canoe or kayak",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rowboat paddling",
+   "reason": "The caption names a rowboat, canoe or kayak and the tagger reports it for 0-4.5 s at confidence 0.22. The second event at 5.1-8.3 s is weak (confidence 0.14, BEATs 0.07) and only partly supported. No rowboat is visible, so the verdict is uncertain."
+  },
+  {
+   "name": "water sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water bubbling and moving in an underwater view",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Only the caption mentions water sounds at the start, with no tagger event for it. The video shows bubbling water, which may produce the sound, but the timing is unknown, so it stays uncertain."
+  }
+ ],
+ "notes": "The boat and rowboat evidence is low-confidence and no vessel is visible in the underwater scene, so these sounds may be off-screen. Nothing is removed because the evidence is too thin to decide.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2550,
+  "output_tokens": 1754
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hTjhAc5HmG8y4M"
+}

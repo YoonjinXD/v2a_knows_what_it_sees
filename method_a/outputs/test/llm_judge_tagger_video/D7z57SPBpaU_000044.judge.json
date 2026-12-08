@@ -1,0 +1,114 @@
+{
+ "clip_id": "D7z57SPBpaU_000044",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D7z57SPBpaU_000044.events.json",
+  "video": "D7z57SPBpaU_000044.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with moderate-to-high confidence by both taggers (0.57-0.70) across most of the clip. The video reports no one speaking or singing on screen, the people are only standing and watching, and the edited overlay suggests a voice-over."
+  },
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "start": 0.95,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "cars and motorcycles on the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car labels have low confidence (about 0.2-0.3), and the 0-0.5 s event conflicts between taggers (BEATs 0.55, PANNs 0.05). Cars and motorcycles are visible in the scene, so the vehicle sound has a plausible on-screen source and is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at 0.95-1.3 s with confidence 0.08, and both taggers are weak (0.10 and 0.05). No instrument or music source is visible."
+  },
+  {
+   "name": "crowd babble",
+   "audioset_labels": [
+    "Chatter",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "three people standing and watching",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd murmur",
+   "reason": "Two brief events with confidence 0.07 that are weak in both taggers (0.03-0.12). The murmur is too thin to believe, although a few people are visible."
+  }
+ ],
+ "notes": "Speech is treated as off-screen because no one on screen is speaking and the video has an edited overlay. Vehicle sounds are kept as on-screen because cars are visible, despite low tagger confidence. Weak events are marked as false detections and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2584,
+  "output_tokens": 1598
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghy6o4cDkfd9hCuX"
+}

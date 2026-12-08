@@ -1,0 +1,71 @@
+{
+ "clip_id": "wnQskk_yWkI_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wnQskk_yWkI_000011.events.json",
+  "video": "wnQskk_yWkI_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "owl hooting",
+   "reason": "Hoot and Owl are heard across most of the clip with moderate confidence from both taggers (about 0.55 to 0.61). The video shows only a bald eagle resting in a nest, with no owl visible, so the hooting has no on-screen source."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird",
+    "Coo",
+    "Bird vocalization, bird call, bird song",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Four weak, overlapping labels cover one brief window of under one second, with confidences of 0.10 to 0.24. The bird-type labels also conflict with the visible bald eagle, so the evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The owl hooting is merged from the Owl and Hoot events. The brief low-confidence bird-type events are merged into one likely false detection. The bald eagle is visible but was not tagged clearly, so no on-screen sound is listed.",
+ "remove": [
+  "owl hooting"
+ ],
+ "usage": {
+  "input_tokens": 2380,
+  "output_tokens": 801
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gwMpo4QUrjMWZ6E1"
+}

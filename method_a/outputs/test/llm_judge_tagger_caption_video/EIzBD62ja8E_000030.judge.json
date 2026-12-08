@@ -1,0 +1,67 @@
+{
+ "clip_id": "EIzBD62ja8E_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EIzBD62ja8E_000030.events.json",
+  "video": "EIzBD62ja8E_000030.video_tags.json",
+  "caption": "EIzBD62ja8E_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar playing",
+   "audioset_labels": [
+    "Music",
+    "Flamenco",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Acoustic guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "man playing a classical guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "The taggers agree on a guitar and instrumental music across the whole clip, and the caption describes a fingerstyle Spanish guitar melody with no background score. The video shows a man playing a classical guitar, so the sound has a visible source."
+  },
+  {
+   "name": "plucked string instrument (zither-like)",
+   "audioset_labels": [
+    "Zither"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.0,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "A single brief event at the end, with PANNs confidence of only 0.04 against BEATs at 0.54, and it is not mentioned by the caption. It is most likely part of the guitar playing."
+  }
+ ],
+ "notes": "The guitar is the only music source and it is visible, so nothing is removed. The video is flagged as a static image, but the guitarist is depicted, so the rule for off-screen sources in static images does not apply.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2871,
+  "output_tokens": 1045
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzvM4HWxX7Kr3n8BC"
+}

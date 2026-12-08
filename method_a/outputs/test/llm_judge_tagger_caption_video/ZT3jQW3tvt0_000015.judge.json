@@ -1,0 +1,72 @@
+{
+ "clip_id": "ZT3jQW3tvt0_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZT3jQW3tvt0_000015.events.json",
+  "video": "ZT3jQW3tvt0_000015.video_tags.json",
+  "caption": "ZT3jQW3tvt0_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "yellow bird inside a cage, moving its head and beak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and chirp events from both taggers over most of the clip, with the caption describing bird chirps and tweets. The video shows a bird in a cage moving its beak, so the source is visible."
+  },
+  {
+   "name": "whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistle",
+   "reason": "A single low-confidence event (0.17) that both taggers score weakly (PANNs 0.17, BEATs 0.18) and the caption does not mention. It overlaps the bird calls and is likely a misdetection of bird song."
+  }
+ ],
+ "notes": "The only visible sound source is the bird in the cage, and the caption and taggers agree on bird calls. No speech or music is reported by the caption or taggers. The overlay flag does not change the audio analysis.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2856,
+  "output_tokens": 840
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwtHSAH5pnLoX7kJW"
+}

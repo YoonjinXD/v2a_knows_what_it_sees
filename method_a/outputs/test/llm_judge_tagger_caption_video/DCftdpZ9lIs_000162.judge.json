@@ -1,0 +1,121 @@
+{
+ "clip_id": "DCftdpZ9lIs_000162",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DCftdpZ9lIs_000162.events.json",
+  "video": "DCftdpZ9lIs_000162.video_tags.json",
+  "caption": "DCftdpZ9lIs_000162.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car (0.2) and Vehicle (0.38) both fire over 0.3-3.85 s, but the caption does not mention a vehicle and no vehicle is visible; the only visible animal is a dinosaur, so the tagger may be mislabeling its roar or growl. Conflicting evidence, so it is kept."
+  },
+  {
+   "name": "roar",
+   "audioset_labels": [
+    "Roar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 1.95
+    }
+   ],
+   "visible_source": "dinosaur",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dinosaur roar",
+   "reason": "The caption describes a roar at the start and the video shows a dinosaur, which could produce it. The tagger hears it only through BEATs (0.53 vs PANNs 0.0), but the caption supports it."
+  },
+  {
+   "name": "revving engine",
+   "audioset_labels": [
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "engine revving",
+   "reason": "Confidence is very low (0.09), with 0.12 from PANNs and 0.05 from BEATs, and the caption does not mention revving."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0.33 by both taggers over 4.15-6.4 s, but the caption answers that there is no music and no instrument or performer is visible, so the evidence conflicts."
+  },
+  {
+   "name": "growl",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "dinosaur",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dinosaur growl",
+   "reason": "The caption describes a deep growl, but no audio event supports it and it has no timing. A dinosaur is visible, so it would be on-screen if present."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption mentions a whoosh, but no audio event supports it and it has no timing. No clear source is visible."
+  }
+ ],
+ "notes": "Visible dinosaur is a plausible source for the roar and growl. The vehicle and music tags conflict with the caption and the visuals, so they are left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2603,
+  "output_tokens": 2259
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxBPhcHXzXrdcgt18"
+}

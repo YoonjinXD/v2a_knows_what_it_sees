@@ -1,0 +1,104 @@
+{
+ "clip_id": "M2Xd3b0-rAI_000190",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "M2Xd3b0-rAI_000190.events.json",
+  "video": "M2Xd3b0-rAI_000190.video_tags.json",
+  "caption": "M2Xd3b0-rAI_000190.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.65
+    },
+    {
+     "start": 2.9,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.57 and 0.61) are confirmed by the caption's speech=true, but the video shows zero people and no one speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "printer",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.05
+    }
+   ],
+   "visible_source": "Canon printer on the desk, with a person moving it",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "printer",
+   "reason": "The caption describes printer sounds and the video shows a Canon printer being moved on a desk, so the visible printer is a plausible source. The tagger event is brief and PANNs is weak (0.05), but this is not enough to call it off-screen."
+  },
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "The caption mentions a cash register ringing, but the tagger confidence is low (0.26; PANNs 0.18, BEATs 0.34) and no cash register is visible on screen. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "drawer open or close",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer opening or closing",
+   "reason": "A single brief event with very low confidence (0.08; PANNs 0.12, BEATs 0.04) and the caption does not mention a drawer, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The two Speech events are merged into one speaker sound. The printer is visible on screen, and the caption's printer mentions are consistent with it. The cash register is uncertain because the caption mentions it but nothing visible produces it and the tagger confidence is low.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2598,
+  "output_tokens": 1735
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6SNpfmyAiFJS6yA"
+}

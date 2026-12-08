@@ -1,0 +1,86 @@
+{
+ "clip_id": "Qbo3Xrn8Ezk_000023",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qbo3Xrn8Ezk_000023.events.json",
+  "video": "Qbo3Xrn8Ezk_000023.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 8.4,
+     "end": 9.45
+    }
+   ],
+   "visible_source": "man in sunglasses and red shirt speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Strong speech detection (confidence 0.54, both taggers agree over 0-7.35 s) and the video shows one person speaking on screen throughout. The later 8.4-9.45 s speech event is weaker from PANNs but is consistent with the same speaker."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Low-confidence cry labels (about 0.08 to 0.2) with weak PANNs scores (0.10 to 0.15) and no infant or crying source visible. Brief and inconsistent across taggers, so likely not real."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.2,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Very brief event (0.35 s) with confidence 0.29, heard only by BEATs (0.57) while PANNs scores it at 0.01. No animal is visible, but the evidence is too weak to act on."
+  }
+ ],
+ "notes": "The clip shows one man speaking on camera, so the main speech is on screen and kept. The 8-9.5 s cry, wail and animal events are low-confidence and disagree between the taggers, so they are marked as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2351,
+  "output_tokens": 1293
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYMDYTeLe9UHv2wT"
+}

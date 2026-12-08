@@ -1,0 +1,84 @@
+{
+ "clip_id": "yGBSo4TDeTg_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGBSo4TDeTg_000029.events.json",
+  "video": "yGBSo4TDeTg_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at moderate confidence (0.54), but the video shows no people (count 0, no one speaking on screen), so the voice comes from outside the frame."
+  },
+  {
+   "name": "human cough or throat clearing",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Both labels are very weak (confidence 0.09) and one model scores them near zero (beats_conf 0.02 to 0.04), with no person visible to produce them."
+  },
+  {
+   "name": "turkey gobbling",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.03
+    }
+   ],
+   "visible_source": "wild turkey standing in the grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "turkey gobble",
+   "reason": "Three overlapping labels from both taggers (confidence about 0.5 to 0.56) match the wild turkey that is visible standing in the field for the whole clip."
+  }
+ ],
+ "notes": "The speech event has no visible speaker and is removed as off-screen. The cough and throat-clearing events are weak single-cluster detections and are kept as false detections, not removed. The turkey sounds are on-screen and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2264,
+  "output_tokens": 1011
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gwrbbnabfxh7JpEi"
+}

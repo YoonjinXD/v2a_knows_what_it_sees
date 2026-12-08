@@ -1,0 +1,104 @@
+{
+ "clip_id": "mzw5MWr-SZY_000300",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mzw5MWr-SZY_000300.events.json",
+  "video": "mzw5MWr-SZY_000300.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "cartoon frog sitting on a rock",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Croak and Frog events overlap from 1.9 to about 4.15 s, and PANNs gives the croak its strongest score (0.52). The frog is the only visible sound source and is described as sitting and looking around for the whole clip, so the croaking has a visible source."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Several short, low-confidence events (0.18 to 0.33) are heard almost only by BEATs, with PANNs scores near 0. No insect is visible, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event with confidence 0.15, weak in both PANNs (0.11) and BEATs (0.2). No instrument or performer is visible."
+  },
+  {
+   "name": "theremin-like tone",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "A 0.2 s event heard only by BEATs (0.54) with PANNs at 0.0. It overlaps the frog croak and no instrument is visible, so it is likely a false detection."
+  }
+ ],
+ "notes": "The frog is visible and matches the croaking sound, so it is kept. The insect, music and theremin detections are weak, single-tagger events and are marked false_detection rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2524,
+  "output_tokens": 1183
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1pXB3LjazJyJPBs"
+}

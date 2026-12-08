@@ -1,0 +1,66 @@
+{
+ "clip_id": "Tiye0BqxJS4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Tiye0BqxJS4_000030.events.json",
+  "video": "Tiye0BqxJS4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "harp playing",
+   "audioset_labels": [
+    "Harp",
+    "Pizzicato"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a harp on a beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "Both taggers hear harp across the clip, and the video shows a harp being played. The pizzicato events are brief, low-confidence plucks from the same instrument, so they are merged into the harp sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The generic Music label spans the whole clip but is weak in PANNs (0.17) and stronger in BEATs (0.64). The harp is the likely source, but the static image with an edited overlay leaves open whether a separate score was added, so it is not removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so the harp's on-screen status rests on the depicted instrument rather than visible motion. Removal is withheld because the music may simply be the harp.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2253,
+  "output_tokens": 1137
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPvNAUCfWegSECFC"
+}

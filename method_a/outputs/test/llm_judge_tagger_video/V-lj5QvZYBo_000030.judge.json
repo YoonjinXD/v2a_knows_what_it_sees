@@ -1,0 +1,45 @@
+{
+ "clip_id": "V-lj5QvZYBo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V-lj5QvZYBo_000030.events.json",
+  "video": "V-lj5QvZYBo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech across the full clip (panns 0.6, beats 0.62), but the video shows no people (count 0, no one speaking on screen). The clip has an edited overlay, so this is most likely narration or voice-over, not a visible source."
+  }
+ ],
+ "notes": "Only one tagger event. The tank is the only visible sound source and its possible sounds (explosion, gunfire) have no matching AudioSet event, so nothing else is listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1953,
+  "output_tokens": 428
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i8nvSjDEQe7MM9CH"
+}

@@ -1,0 +1,95 @@
+{
+ "clip_id": "FG9lLFEg__Y_000286",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FG9lLFEg__Y_000286.events.json",
+  "video": "FG9lLFEg__Y_000286.video_tags.json",
+  "caption": "FG9lLFEg__Y_000286.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "One brief event at 0.0-0.65 s with low confidence (0.2) and both taggers weak (PANNs 0.22, BEATs 0.18). The caption does not mention coins, and no coin is visible."
+  },
+  {
+   "name": "scissors snipping",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.15
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Two brief events with low confidence (0.29 and 0.11). The first is heard only by BEATs and the second is weak in both taggers. The caption does not mention scissors, though the child is handling small objects."
+  },
+  {
+   "name": "toothbrush",
+   "audioset_labels": [
+    "Toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toothbrush",
+   "reason": "One brief event at 5.95-6.2 s with confidence 0.27, heard only by BEATs (0.54), with PANNs at 0. The caption does not mention it and no toothbrush is shown."
+  },
+  {
+   "name": "knife cutting and fork eating",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knife cutting",
+   "reason": "The caption describes knife cutting and fork eating sounds, but no tagger event supports them and the caption gives no timing. The video shows a child manipulating small objects, which does not clearly match cutlery use."
+  }
+ ],
+ "notes": "Every tagger event is short and weak, and the caption's cutlery sounds have no audio event behind them, so nothing is removed. The child handling small objects may be the source of some clicking or rustling, but the taggers do not confirm that.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2559,
+  "output_tokens": 1660
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzX2u6Veq8axxBSJ5"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "d8bhrEHxJsA_000344",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d8bhrEHxJsA_000344.events.json",
+  "video": "d8bhrEHxJsA_000344.video_tags.json",
+  "caption": "d8bhrEHxJsA_000344.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "machine motor running",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Engine knocking",
+    "Car",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Vibration"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "metalworking lathe operating",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "machine motor running",
+   "reason": "Taggers hear engine or machine-like sound at low confidence (about 0.06 to 0.20) in two bursts, and the caption describes a running, vibrating machine motor. The video shows a metalworking lathe in operation, so the source is visible. The 'Car' and 'Vehicle' labels do not fit a lathe, but they describe the same machine noise."
+  },
+  {
+   "name": "spray release",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "spray release",
+   "reason": "Only the caption mentions a spray being released, with no matching audio event and no timing. No spray source is visible in the video, but the sound is not confirmed, so it is left in place."
+  }
+ ],
+ "notes": "The lathe is the only visible source and the machine sound is supported by both the taggers and the caption, so it stays on screen. The tagger confidences are low, but nothing points to an off-screen source. Spray timing is unknown and it is never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3032,
+  "output_tokens": 1111
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcfkKtMNimVFAfm"
+}

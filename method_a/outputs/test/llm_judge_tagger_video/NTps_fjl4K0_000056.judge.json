@@ -1,0 +1,75 @@
+{
+ "clip_id": "NTps_fjl4K0_000056",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NTps_fjl4K0_000056.events.json",
+  "video": "NTps_fjl4K0_000056.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "gargling",
+   "reason": "Both taggers hear gargling at moderate confidence (0.52 and 0.56) across most of the clip. The vision description shows two standing people with no visible mouth activity or gargling, and lists only footsteps and murmuring as possible sounds, so the source is not shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.15
+    },
+    {
+     "start": 1.65,
+     "end": 5.35
+    },
+    {
+     "start": 5.6,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three short Speech events are heard almost only by BEATs (0.56 to 0.62), while PANNs scores them at 0.01 to 0.09. Nobody on screen is speaking, so the detection is weak and inconsistent between taggers."
+  }
+ ],
+ "notes": "The overlay flag is true, so the added audio may be edited in. The gargling and speech labels overlap in the hierarchy but were kept separate because their evidence differs. The gargling verdict depends on the vision description being complete.",
+ "remove": [
+  "gargling"
+ ],
+ "usage": {
+  "input_tokens": 2195,
+  "output_tokens": 1244
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hve4u8dDUDvk6ZbW"
+}

@@ -1,0 +1,92 @@
+{
+ "clip_id": "g0RO_LNR_hQ_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g0RO_LNR_hQ_000039.events.json",
+  "video": "g0RO_LNR_hQ_000039.video_tags.json",
+  "caption": "g0RO_LNR_hQ_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gurgling and bubbling water",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.4
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "water bubbling around the submerged person in the pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water bubbling",
+   "reason": "The caption describes gurgling and bubbling, and the video shows a person submerged in a pool with bubbling water. The 'Stomach rumble' tags are a poor label, and their confidences are low (0.07 to 0.3), but the visible water makes the sound plausible and it is kept as on-screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only BEATs hears music (0.64), with PANNs at 0.01, and the caption reports no music. The event is brief and the evidence is inconsistent."
+  },
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.9,
+     "end": 5.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "A 0.35-second event heard strongly only by BEATs (0.63), with PANNs at 0.05. The caption does not mention it and no whale is visible, so it is more likely a misdetection of bubbling water."
+  }
+ ],
+ "notes": "The clip shows a person underwater in a pool, and the only audio the caption describes is gurgling and bubbling water, which matches the visible water. No speech or music is reported by the caption. Nothing is removed because the only sustained sound is tied to a visible source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2668,
+  "output_tokens": 1535
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXn3CZNur5ULERNN"
+}

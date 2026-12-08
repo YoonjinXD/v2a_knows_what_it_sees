@@ -1,0 +1,73 @@
+{
+ "clip_id": "zrrM6Qg2Dwg_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zrrM6Qg2Dwg_000030.events.json",
+  "video": "zrrM6Qg2Dwg_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "steel drum music",
+   "audioset_labels": [
+    "Music",
+    "Steelpan",
+    "Drum",
+    "Musical instrument",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing a steel drum (steel drum visible in frame)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steel drum",
+   "reason": "Music, Steelpan and the weaker Drum/Percussion/Musical instrument labels all cover the full clip, and the video shows a man playing a steel drum throughout. The source is visible, so this is on-screen."
+  },
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Drum kit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 8.95
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drums visible in the background but not clearly played",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Three brief Drum kit events have very low confidence (about 0.11 to 0.13) and both taggers weakly agree, so the evidence is too thin. They may be part of the steel drum performance, and they are not removed in any case."
+  }
+ ],
+ "notes": "The steel drum performance is the main sound and is on screen. The brief drum kit events are weak and may be false detections. Nothing here is off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2384,
+  "output_tokens": 878
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gstUgtZxiqVQArhe"
+}

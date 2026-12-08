@@ -1,0 +1,88 @@
+{
+ "clip_id": "Ey6ulciy5hs_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ey6ulciy5hs_000020.events.json",
+  "video": "Ey6ulciy5hs_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine or revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "A red sports car is parked with its hood open in a crowd at a car show, but no engine running or revving is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car tags span 0 to 6.4 s with revving tags at 1.3 to 2.9 s and 4.8 to 6.4 s, but confidences are low (0.13 to 0.35). The parked car could be the source, but a running engine is not visible, so the evidence conflicts."
+  },
+  {
+   "name": "vehicle sound (short events)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 7.25
+    },
+    {
+     "start": 9.7,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Two brief Vehicle events are heard by only one model each: BEATs reports 0.52 to 0.53 while PANNs reports 0.01 to 0.02, so the audio evidence is inconsistent."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers agree on Music at about 0.13 to 0.14 from 7.35 s to the end, but the video shows no instrument or performer and only a crowd at a car show, so any music is added from off screen."
+  }
+ ],
+ "notes": "The crowd's murmuring is a visible source, but no tagger detected it, so it is not listed. The engine sound is kept as uncertain because the parked car shows no running engine.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2454,
+  "output_tokens": 1290
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2qXWEcVBS6UEje1"
+}

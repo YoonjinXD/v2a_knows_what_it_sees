@@ -1,0 +1,77 @@
+{
+ "clip_id": "VRaLq9Gb9xI_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VRaLq9Gb9xI_000180.events.json",
+  "video": "VRaLq9Gb9xI_000180.video_tags.json",
+  "caption": "VRaLq9Gb9xI_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events with very low confidence (0.14 and 0.10) from both taggers, and the caption reports no music, so the detection is too weak to believe."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "sewing machine being operated by a woman on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The tagger event is weak (0.11), but the caption describes a running sewing machine and the video shows a sewing machine in operation for the whole clip."
+  },
+  {
+   "name": "zipper sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Only the caption describes zipper opening, closing and pulling sounds; there is no audio event and no zipper is visible, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only the sewing machine sound is well supported, and its tagger confidence is low. The music events are likely false detections, since the caption reports no music.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2494,
+  "output_tokens": 1054
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8uq7NECeoYqSWX9"
+}

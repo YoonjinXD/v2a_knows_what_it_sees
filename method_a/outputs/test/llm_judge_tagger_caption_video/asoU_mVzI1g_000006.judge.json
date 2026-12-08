@@ -1,0 +1,56 @@
+{
+ "clip_id": "asoU_mVzI1g_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "asoU_mVzI1g_000006.events.json",
+  "video": "asoU_mVzI1g_000006.video_tags.json",
+  "caption": "asoU_mVzI1g_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Both taggers detect a hoot across the full clip at moderate confidence (0.48 and 0.51), and the caption mentions a hoot. The only visible source is a perched bird whose listed possible sounds are chirping and cooing, not hooting, and no owl is identified, so the source is unclear."
+  },
+  {
+   "name": "cricket chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "Only the caption reports cricket chirping, with no matching audio event, so its presence and timing are unconfirmed. No insects are visible in the video description."
+  }
+ ],
+ "notes": "The hoot tagger events (Hoot and Owl) are hierarchy duplicates and were merged. The caption's cricket chirping has no audio event and was kept as uncertain, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2409,
+  "output_tokens": 818
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxo6j7RKK9Gvhhyka"
+}

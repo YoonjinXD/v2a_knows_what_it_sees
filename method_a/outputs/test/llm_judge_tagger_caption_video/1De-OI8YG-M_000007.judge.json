@@ -1,0 +1,84 @@
+{
+ "clip_id": "1De-OI8YG-M_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1De-OI8YG-M_000007.events.json",
+  "video": "1De-OI8YG-M_000007.video_tags.json",
+  "caption": "1De-OI8YG-M_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion or burst",
+   "audioset_labels": [
+    "Explosion",
+    "Burst, pop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Brief, low-confidence events (Explosion 0.17, Burst 0.11) with beats_conf of only 0.10 and 0.06, and the caption describes no explosion, so the detection is too weak to trust."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "The caption reports rain and PANNs is confident (0.73), but BEATs gives it only 0.03, and the video shows a sky with lightning but no rain falling, so the source is not clearly depicted."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "lightning strikes in the sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Both taggers' events are merged; PANNs confidence is about 0.7 and the caption mentions a thunderclap. The video shows lightning, which is the visible source of thunder, though the image is static and overlaid."
+  }
+ ],
+ "notes": "Timing of the thunder event (4.15 s onward) differs from the caption's order (thunderclap right after the opening rain), so the thunder timing is uncertain. The rain verdict is uncertain because the taggers disagree strongly and rain is not clearly shown. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2731,
+  "output_tokens": 1796
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxn7aUxUPafHsiWRP"
+}

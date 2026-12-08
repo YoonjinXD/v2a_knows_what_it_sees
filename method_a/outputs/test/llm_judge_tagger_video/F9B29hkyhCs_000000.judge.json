@@ -1,0 +1,86 @@
+{
+ "clip_id": "F9B29hkyhCs_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F9B29hkyhCs_000000.events.json",
+  "video": "F9B29hkyhCs_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "church bell",
+   "audioset_labels": [
+    "Church bell",
+    "Bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "church bell",
+   "reason": "Church bell (confidence 0.27; PANNs 0.24, BEATs 0.30) and Bell (0.13 from both models) are weak and only briefly present. No bell or church is visible, and the visible clock ticks rather than chimes, so the bell evidence is too thin to believe."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people in the principal's office, with speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 2.25 to 10.0 s with moderate confidence (0.53; PANNs 0.45, BEATs 0.61), and the video shows two people speaking on screen. Edited overlays are present, but the speech matches visible speakers."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.05
+    },
+    {
+     "start": 4.8,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected in two spans (confidence 0.32; PANNs 0.27-0.28, BEATs 0.36-0.38) while no musical instrument or performer is visible. The video also has edited overlays, which suggests a score added in editing."
+  }
+ ],
+ "notes": "The visible clock's tick-tock is not in the audio events, so it is not listed as a sound. The bell detection is weak and treated as a false detection.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2194,
+  "output_tokens": 1276
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqSGzujGgV9J527v"
+}

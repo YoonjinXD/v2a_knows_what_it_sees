@@ -1,0 +1,71 @@
+{
+ "clip_id": "HREgdi88SL0_000035",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HREgdi88SL0_000035.events.json",
+  "video": "HREgdi88SL0_000035.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across most of the clip, but the video reports no one speaking or singing on screen; the only visible person is chopping tomatoes silently. The clip also has an edited overlay, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.05
+    },
+    {
+     "start": 7.9,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events with low confidence (0.26 and 0.31). PANNs scores are near zero (0.0 and 0.07), so only BEATs weakly supports them, and no instrument is visible."
+  }
+ ],
+ "notes": "The video shows chopping tomatoes, which would produce a chopping sound, but no chopping event appears in the audio tags, so it is not listed. Speech events were merged into one sound with two spans.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2126,
+  "output_tokens": 897
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBmVLE2bwVJhkXB6"
+}

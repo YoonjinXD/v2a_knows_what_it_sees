@@ -1,0 +1,49 @@
+{
+ "clip_id": "l8huGsnYzus_000023",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l8huGsnYzus_000023.events.json",
+  "video": "l8huGsnYzus_000023.video_tags.json",
+  "caption": "l8huGsnYzus_000023.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind chime ringing",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "wind chime swaying indoors in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind chime",
+   "reason": "Chime and Wind chime events (merged, confidence 0.42-0.61, both taggers hear them) match the caption's wind chime and the video showing a wind chime swaying. The source is visible, so it stays."
+  }
+ ],
+ "notes": "The caption's 'bell' is likely the same chime sound from the second event, so it is not listed separately. Speech and music are absent from both the taggers and the caption. The 5.45-5.75s gap is short and is left as is.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2535,
+  "output_tokens": 286
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzkRo5EdApSXeiTfn"
+}

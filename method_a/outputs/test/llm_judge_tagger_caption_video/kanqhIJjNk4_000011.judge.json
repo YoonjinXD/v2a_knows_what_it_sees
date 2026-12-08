@@ -1,0 +1,94 @@
+{
+ "clip_id": "kanqhIJjNk4_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kanqhIJjNk4_000011.events.json",
+  "video": "kanqhIJjNk4_000011.video_tags.json",
+  "caption": "kanqhIJjNk4_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train sound",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Single brief event with very low confidence (0.08) from both taggers (PANNs 0.14, BEATs 0.02). The caption does not mention a train and the video shows a bowling alley."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech (confidence 0.39) and the caption reports a man speaking. The video shows one person bowling and not speaking on screen, so the speaker is not visible."
+  },
+  {
+   "name": "crowd applause",
+   "audioset_labels": [
+    "Applause"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "applause",
+   "reason": "Both taggers hear applause (confidence 0.27) and the caption describes a crowd applauding. The video shows a bowling alley with one visible person and no visible crowd, so the source is not shown."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang at the start, with no audio event timing. It could be the bowling ball or pins, which are visible, but the evidence is thin."
+  }
+ ],
+ "notes": "The speech and applause are judged off-screen because no speaker or crowd is visible, though the bowling action is on screen. The train event is a likely false detection.",
+ "remove": [
+  "man speaking",
+  "applause"
+ ],
+ "usage": {
+  "input_tokens": 2524,
+  "output_tokens": 1312
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTox8jHUPK9qcQC7"
+}

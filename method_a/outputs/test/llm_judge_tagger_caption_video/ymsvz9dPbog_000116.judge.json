@@ -1,0 +1,93 @@
+{
+ "clip_id": "ymsvz9dPbog_000116",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ymsvz9dPbog_000116.events.json",
+  "video": "ymsvz9dPbog_000116.video_tags.json",
+  "caption": "ymsvz9dPbog_000116.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drum set being played (0-5 s) and guitar being strummed (5-10 s), with musicians performing an outdoor jam session",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.62) and the caption confirms instrumental music that is not a background score. The video shows a drum set and a guitar being played, so the music has visible live sources."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Flute (0.37) and woodwind (0.29) are heard at 7.35-10.02 s by both taggers, and the caption describes a flute solo. The video description lists no flute among the visible instruments (drum set, guitar, washboard), so the source is unclear."
+  },
+  {
+   "name": "short musical instrument hits",
+   "audioset_labels": [
+    "Rock music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Rock music has confidence 0.10 (panns 0.13, beats 0.07). The two musical instrument events at 1.9-2.15 s and 2.35-2.65 s are brief, and only BEATs hears them (panns 0.06 and 0.07). The caption does not mention them, so the evidence is too weak."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "man singing on screen (singing_on_screen true)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption reports a man singing at the start and again at the end, but there is no audio event and the speech check is negative. The video shows a singer on screen, but the caption-only sound has no timing, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "Music is the main sound and it is supported by visible instruments. The flute is caption and tagger supported but not visible in the video description, so it is left uncertain. Brief instrument hits are weak and likely false. The singing is caption-only and has no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2772,
+  "output_tokens": 2007
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1KASwPVzA3DroWP6"
+}

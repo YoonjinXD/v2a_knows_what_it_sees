@@ -1,0 +1,130 @@
+{
+ "clip_id": "WMbdMQ7rdFs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WMbdMQ7rdFs_000030.events.json",
+  "video": "WMbdMQ7rdFs_000030.video_tags.json",
+  "caption": "WMbdMQ7rdFs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.05
+    },
+    {
+     "start": 3.5,
+     "end": 6.75
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events (confidences 0.49-0.59, both taggers agree) match the caption's man speaking, but the video shows no people and no one speaking on screen, so the voice comes from off-screen."
+  },
+  {
+   "name": "car door, alarm and vehicle sounds",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Door",
+    "Power windows, electric windows"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "car interior (car idle)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door closing",
+   "reason": "Vehicle and Car events are weak (0.07-0.26) and the Door event is brief, but the caption describes car door sounds, so the car is shown yet the door and alarm sources are not clearly visible; the evidence conflicts."
+  },
+  {
+   "name": "car alarm beeping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "Only the caption mentions a car alarm beeping, with no audio event to give timing, so it may not be present and is not removed."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jingling",
+   "reason": "A brief event with low confidence (0.28), heard strongly by only one tagger (BEATs 0.44, PANNs 0.12) and not mentioned by the caption."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very brief event with low confidence (0.21), weak in PANNs (0.12), and the caption reports no music."
+  }
+ ],
+ "notes": "Speech is the only sound clearly supported by both audio sources and the caption, and no one is visible speaking, so it is removed. Car-related sounds are ambiguous: the car is visible but the door and alarm sources are not, so they are kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3040,
+  "output_tokens": 2634
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxU1eBDcsXuNJkhwt"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "bpxK2ub-qCs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bpxK2ub-qCs_000030.events.json",
+  "video": "bpxK2ub-qCs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "motorboat speeding across water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Vehicle is tagged across the whole clip by both taggers, and the only moving vehicle on screen is a motorboat whose engine roar fits the revving label. Tagger confidences are low (0.11 to 0.28), but the sound is consistent across models and the source is visible, so it is kept."
+  }
+ ],
+ "notes": "All audio events are low confidence. The Car and revving labels are merged into the Vehicle sound because they overlap in time and describe the same engine noise. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2211,
+  "output_tokens": 740
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioj7gpFwheEYqFZG"
+}

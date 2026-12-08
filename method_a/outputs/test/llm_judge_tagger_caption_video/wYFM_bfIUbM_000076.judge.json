@@ -1,0 +1,83 @@
+{
+ "clip_id": "wYFM_bfIUbM_000076",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wYFM_bfIUbM_000076.events.json",
+  "video": "wYFM_bfIUbM_000076.video_tags.json",
+  "caption": "wYFM_bfIUbM_000076.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 4.5
+    },
+    {
+     "start": 5.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech (beats 0.77 and 0.84, panns 0.31 and 0.57) and the caption describes a man speaking throughout. The video is a static image with no people on screen, and the only visible objects are a parked police car, a building and a palm tree, so the speaker is not depicted."
+  },
+  {
+   "name": "radio",
+   "audioset_labels": [
+    "Radio"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "radio",
+   "reason": "The Radio events are long but weak in PANNs (0.16 and 0.13), with moderate BEATs support (0.63 and 0.65). The caption does not mention a radio, and it is unclear whether this label is a separate source or a description of the same speech."
+  },
+  {
+   "name": "sharp impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sharp impact sound",
+   "reason": "The caption describes a brief sharp sound at the start and a series of short sharp sounds, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "The video is a static image with overlays and shows no people, so the speech has no visible source and is judged off-screen. Only the speech is removed; the radio and sharp-sound entries are kept because their evidence is weak or conflicting.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2551,
+  "output_tokens": 1626
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCBt1Henr3rh3fR9"
+}

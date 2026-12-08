@@ -1,0 +1,118 @@
+{
+ "clip_id": "7OpYEh7weVM_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7OpYEh7weVM_000000.events.json",
+  "video": "7OpYEh7weVM_000000.video_tags.json",
+  "caption": "7OpYEh7weVM_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roar",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals",
+    "Roar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 7.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "lion lying in tall grass, yawning and looking around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roar",
+   "reason": "Several taggers agree on roaring big cats during two spans, and the caption describes roars from a large animal. The lion is visible on screen and is a plausible source, so the sound is kept."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.05,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking in a hushed tone, and the BEATs tagger hears speech at 0.56 confidence. The video shows no people and only a lion, so the speaker is not on screen."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.2-second speech event is heard only by BEATs (0.53), with PANNs at 0.04. The evidence is too inconsistent to believe it, and it falls inside the roar span."
+  },
+  {
+   "name": "animal sound (low confidence)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single tagger event at 0.15 confidence, with both models weak (PANNs 0.17, BEATs 0.13). The caption does not describe an animal sound at that time."
+  },
+  {
+   "name": "camera click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption says the audio starts with a camera clicking, but no tagger reports it and no timing is given. The video shows no camera, so the verdict is left uncertain."
+  }
+ ],
+ "notes": "The lion roars are on screen. The man's speech is off screen because no person is visible, and it is the only sound removed. The clip has edited overlays, but these do not affect the sound judgments.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2990,
+  "output_tokens": 2062
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzyZpsnGorP9vSA2K"
+}

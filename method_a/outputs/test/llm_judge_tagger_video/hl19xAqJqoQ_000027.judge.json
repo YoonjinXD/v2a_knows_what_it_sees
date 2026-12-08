@@ -1,0 +1,112 @@
+{
+ "clip_id": "hl19xAqJqoQ_000027",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hl19xAqJqoQ_000027.events.json",
+  "video": "hl19xAqJqoQ_000027.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "open outdoor scene over water under a clear sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers hear wind across the full clip at moderate confidence (about 0.22 to 0.28). The sailboat is shown on open, choppy water, so the environmental wind is plausibly visible."
+  },
+  {
+   "name": "boat or sailboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "sailboat gliding across the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sailboat engine or sailing",
+   "reason": "A sailboat is clearly visible for the whole clip, but tagger confidence is low (0.12 to 0.19), so the boat sound itself is weakly supported. The visible source means it is not removed either way."
+  },
+  {
+   "name": "waves or ocean",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "choppy water surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water waves",
+   "reason": "The video shows choppy water, which could produce wave sounds. The tagger confidence is low (about 0.14), but the visible source supports the sound."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 8.3,
+     "end": 9.27
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Four brief events at low confidence (0.12 to 0.17) with no road vehicle visible. They look like weak, inconsistent detections rather than a real sound."
+  }
+ ],
+ "notes": "The clip is a silent-looking sailboat scene with no people. Wind and water are plausibly visible, so nothing is removed. The vehicle events are treated as false detections given their brevity and low confidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2592,
+  "output_tokens": 1734
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1imzKe9sQqvKVNP4S"
+}

@@ -1,0 +1,79 @@
+{
+ "clip_id": "qEhHIQ4tRtM_000048",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qEhHIQ4tRtM_000048.events.json",
+  "video": "qEhHIQ4tRtM_000048.video_tags.json",
+  "caption": "qEhHIQ4tRtM_000048.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.8,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at 0.3-2.9s (conf 0.57) and the caption confirms a man speaking. The video shows no people, and the only visible objects are toys and a tire, so the speaker is not on screen. The 4.8-5.8s segment is weaker (PANNs 0.13) but is kept as part of the same speech sound."
+  },
+  {
+   "name": "crushing sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crushing sound",
+   "reason": "The caption describes crushing sounds, but no audio event supports them and they have no timing. The tire rolling over the toys is visible and could explain them, so the evidence is too thin to decide."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event at 8.2-8.4s with PANNs confidence 0.05 and BEATs 0.51. The caption does not mention speech there, so the detection is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The speech is supported by both taggers and the caption, but no speaker is visible and the caption's voice-over answer is no. The off-screen verdict rests on the absence of any visible speaker. The caption's crushing sounds have no audio event, so they are left uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2489,
+  "output_tokens": 1368
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzqPJaRK26MitPLEF"
+}

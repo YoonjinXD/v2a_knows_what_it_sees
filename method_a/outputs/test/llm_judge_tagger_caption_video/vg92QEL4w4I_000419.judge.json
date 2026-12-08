@@ -1,0 +1,64 @@
+{
+ "clip_id": "vg92QEL4w4I_000419",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vg92QEL4w4I_000419.events.json",
+  "video": "vg92QEL4w4I_000419.video_tags.json",
+  "caption": "vg92QEL4w4I_000419.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man speaking into a microphone on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip at 0.64 confidence with both taggers agreeing. The caption describes a man speaking, the video shows one speaking on screen, and the caption reports no voice-over. The short male-speech and narration events overlap this same speech."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "A single brief event at 0.08 confidence, heard weakly by both taggers (0.12 and 0.04). The caption mentions only a man speaking and only one person is visible, so this is likely a false detection."
+  }
+ ],
+ "notes": "The clip is one man speaking on camera. The short male-speech and narration events are duplicates of the main speech and were merged into it. The female-speech event is too weak to trust and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 775
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPr2bjvBNQLqgVvy"
+}

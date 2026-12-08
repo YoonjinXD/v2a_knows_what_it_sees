@@ -1,0 +1,102 @@
+{
+ "clip_id": "XCgEMeRpPls_000129",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XCgEMeRpPls_000129.events.json",
+  "video": "XCgEMeRpPls_000129.video_tags.json",
+  "caption": "XCgEMeRpPls_000129.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger hears speech at 0.3-1.9 s with moderate confidence (0.59), and the caption reports a man speaking at the start with no voice-over flag. The video shows zero people and no one speaking on screen, so the speaker is not visible."
+  },
+  {
+   "name": "synthesiser music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.3
+    },
+    {
+     "start": 3.65,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "synthesiser music",
+   "reason": "Two Music events (confidence 0.51 and 0.39) are supported by the caption's instrumental synthesiser music, which is not flagged as a background score. No musical instrument or performer is visible in the video, so the music is added without an on-screen source."
+  },
+  {
+   "name": "vehicle passing",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cars driving by on the city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle events are weak (confidence 0.16 and 0.18), but the caption describes a vehicle passing by and the video shows cars driving past the archway. The visible source supports the sound, so it is kept."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "The caption mentions a siren, but no audio event supports it and it has no timing. No emergency vehicle is visible, so it is not removed."
+  }
+ ],
+ "notes": "A late Speech event at 7.7-8.65 s is weak (confidence 0.25, both taggers below 0.3) and is not in the caption, so it was not listed as a separate sound. The short Music event at 8.15-8.4 s has PANNs confidence 0.0 and was left out of the music spans. The vehicle sounds are judged on screen, since the video shows cars driving past.",
+ "remove": [
+  "man speaking",
+  "synthesiser music"
+ ],
+ "usage": {
+  "input_tokens": 2784,
+  "output_tokens": 2168
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9fMQ9ftxKWBmEdi"
+}

@@ -1,0 +1,117 @@
+{
+ "clip_id": "XitlFBW2DW4_001535",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XitlFBW2DW4_001535.events.json",
+  "video": "XitlFBW2DW4_001535.video_tags.json",
+  "caption": "XitlFBW2DW4_001535.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Waves, surf",
+    "Ocean"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "Turquoise sea waters in view in the beach scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Waves and ocean tags recur across the clip, and the caption describes waves crashing. The beach scene shows the sea, so the source is visible. Tagger confidences are low, but the caption supports them."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "Palm tree leaning in the breeze, outdoor beach setting",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind tags are weak (confidence about 0.1), but the caption mentions wind blowing. The visible leaning palm tree and outdoor setting make wind an ambient sound of the shown environment."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "thunder",
+   "reason": "Thunder is tagged with moderate confidence (about 0.3, PANNs 0.6) and the caption reports thunder. The video is a static image of a bright blue sky with no storm, so the source is not depicted."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Rain is tagged at about 0.32 confidence (PANNs 0.61), with a weak extra 'Rain on surface' tag, and the caption mentions thunder in the same final segment. No rain or storm is visible in the bright blue sky of the static image, so the source is not shown."
+  }
+ ],
+ "notes": "Static beach image with no people or visible storm. Ocean and wind tags are low confidence but caption-supported and visually plausible. Thunder and rain overlap in time at the end and are judged off-screen because the sky is clear.",
+ "remove": [
+  "thunder",
+  "rain"
+ ],
+ "usage": {
+  "input_tokens": 3119,
+  "output_tokens": 1670
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYDvymrHTtWk6rcS"
+}

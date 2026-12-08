@@ -1,0 +1,95 @@
+{
+ "clip_id": "hGMrZZaTRSE_000450",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hGMrZZaTRSE_000450.events.json",
+  "video": "hGMrZZaTRSE_000450.video_tags.json",
+  "caption": "hGMrZZaTRSE_000450.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strong (0.6 from both taggers) and the caption confirms a man speaking, not a voice-over. The video shows one person, who is not speaking on screen, so the speaker is off-screen."
+  },
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vacuum cleaner",
+    "Hair dryer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vacuum cleaner in use on carpeted floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The caption describes a loud high-pitched vacuum cleaner sound, and the video shows a vacuum cleaner being used. The tagger events are weak (0.13 to 0.30) and overlap, and the hair dryer labels likely describe the same high-pitched motor noise."
+  },
+  {
+   "name": "blender or mechanical click",
+   "audioset_labels": [
+    "Blender",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical click",
+   "reason": "Blender (0.14) and Tools (0.07) are both low-confidence and weakly heard by each tagger. The caption does not mention a blender or tools, so the evidence is too weak to believe."
+  },
+  {
+   "name": "sharp impact or click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a clicking sound and a loud sharp impact, but no tagger detected them and the caption gives no timing. The evidence is too thin to decide."
+  }
+ ],
+ "notes": "The clip is a vacuum cleaner demo with a man speaking off-screen. The weak hair dryer and blender tags are probably the vacuum motor and clicks. Only the speech is removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2697,
+  "output_tokens": 2246
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzss8VbfesTv51zdA"
+}

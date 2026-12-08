@@ -1,0 +1,88 @@
+{
+ "clip_id": "A-QYRlK7cd8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A-QYRlK7cd8_000030.events.json",
+  "video": "A-QYRlK7cd8_000030.video_tags.json",
+  "caption": "A-QYRlK7cd8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "humpback whales swimming underwater",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Two brief events with very low confidence (0.13 and 0.07), and BEATs gives 0.0 for both. The caption does not mention whale sounds, so the tagger evidence is too weak to believe."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water sound",
+   "reason": "The caption describes a sound of water, but the only tagger event is very brief with low confidence (0.07, BEATs 0.03). The video shows underwater whales, which could be a water source, but the evidence is thin."
+  },
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption says the audio starts with a motorboat, but no audio event supports it and it has no timing. The video shows only whales underwater, with no boat visible."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Only the caption mentions a cow mooing, with no audio event and no timing. No cow or animal is visible in the video."
+  }
+ ],
+ "notes": "The video is a static image of underwater whales, with no people or overlays. All tagger events are weak, and the whale vocalization is a likely false detection. The caption's motorboat and cow sounds have no audio support, so they are kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2468,
+  "output_tokens": 1325
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzM7bW65miEbqYSRS"
+}

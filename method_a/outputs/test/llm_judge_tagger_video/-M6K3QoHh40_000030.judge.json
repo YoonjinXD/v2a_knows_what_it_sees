@@ -1,0 +1,91 @@
+{
+ "clip_id": "-M6K3QoHh40_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-M6K3QoHh40_000030.events.json",
+  "video": "-M6K3QoHh40_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.68, both taggers agree) while the video shows people dancing in a room with no visible speaker, instrument or sound system. The source is not on screen, so it is likely added or played off-screen."
+  },
+  {
+   "name": "vocals",
+   "audioset_labels": [
+    "Singing",
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing and Speech events have very low confidence (0.13 to 0.23) and are weak in both taggers. No one is shown singing or speaking on screen, so the vocal detection is too weak to trust."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "One brief event of 0.3 seconds with confidence 0.21, weakly heard by PANNs (0.12) and somewhat by BEATs (0.3). No instrument is visible in the video."
+  }
+ ],
+ "notes": "The clip shows a group dancing in a room with no visible instruments, speakers or singers. Only the music bed is consistent across both taggers, so it is the only sound removed. The vocal and instrument detections are too weak to act on and are kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2256,
+  "output_tokens": 1177
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hb3m93kKYch2hT8u"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "IMQtdwaG8I8_000101",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IMQtdwaG8I8_000101.events.json",
+  "video": "IMQtdwaG8I8_000101.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wood rubbing or sawing",
+   "audioset_labels": [
+    "Rub",
+    "Wood",
+    "Sawing",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sawing wood",
+   "reason": "Weak, inconsistent tags (confidences 0.14 to 0.33, Sawing at 0.14 from both taggers) with no matching visible sawing or rubbing action; the video shows a welding torch, which is not a clear match. Not removed."
+  },
+  {
+   "name": "hammering",
+   "audioset_labels": [
+    "Hammer",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "person hammering a heated metal block",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammering metal",
+   "reason": "The video shows a person hammering a heated metal block at 4-6 s, matching the timing of the hammer tag, though both taggers are weak (0.10 and 0.06 confidence)."
+  },
+  {
+   "name": "airplane or vehicle engine",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "BEATs hears it strongly (about 0.5 to 0.57) but PANNs barely does (0.02 to 0.12), and no aircraft or vehicle is visible in the metalworking scene, so the evidence conflicts. Not removed."
+  }
+ ],
+ "notes": "The clip shows a metalworking scene with a welding torch and hammering. The hammering is on screen. The low-confidence wood and rubbing tags and the late aircraft tags are unclear, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2699,
+  "output_tokens": 1573
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h15bhF6r9iaNFynK"
+}

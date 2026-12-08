@@ -1,0 +1,102 @@
+{
+ "clip_id": "CXfxDP-UyiE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CXfxDP-UyiE_000030.events.json",
+  "video": "CXfxDP-UyiE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "green parrot perched on the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird calling",
+   "reason": "A parrot is visible on the table, so a bird sound has a plausible on-screen source. Both taggers are weak (confidence 0.08 to 0.19), so the detection itself is shaky, but nothing here calls for removal."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "No people are on screen, but the visible parrot could be mimicking speech. BEATs scores it at 0.47 and PANNs at 0.19, so the evidence conflicts."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "possibly the green parrot",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistling is moderately confident (0.37, with PANNs at 0.43). No person is visible, but a parrot is, and parrots can whistle, so the source may be on screen or not."
+  },
+  {
+   "name": "domestic animal sound",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pet animal sound",
+   "reason": "A single brief event at 8.65 to 8.95 s with very low confidence (0.07, PANNs 0.10, BEATs 0.04). No animal other than the parrot is visible."
+  }
+ ],
+ "notes": "Bird and pigeon labels were merged into one bird sound. The parrot is the only visible sound source, and it is pecking at the table. No sound was marked for removal, since none of the sounds has a clear off-screen source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2256,
+  "output_tokens": 1537
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8WtcqLbnDfEKwuV"
+}

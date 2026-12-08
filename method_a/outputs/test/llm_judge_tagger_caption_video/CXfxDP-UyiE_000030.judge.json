@@ -1,0 +1,125 @@
+{
+ "clip_id": "CXfxDP-UyiE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CXfxDP-UyiE_000030.events.json",
+  "video": "CXfxDP-UyiE_000030.video_tags.json",
+  "caption": "CXfxDP-UyiE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "green parrot perched on the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Bird and pigeon events at 0.65-1.6 s and a Bird event at 3.5-4.8 s are merged; confidences are low, but the caption mentions bird vocalizations and a parrot is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 1.6-2.9 s has moderate confidence (BEATs 0.47), but the caption's yes/no answer says no speech and no people are visible, so the evidence conflicts."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "green parrot perched on the table, a bird that can whistle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistling at 3.85-6.4 s has moderate confidence from both taggers and the caption mentions whistling; the visible parrot is a plausible source."
+  },
+  {
+   "name": "domestic animal sound",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at 8.65-8.95 s with very low confidence (0.07) from both taggers, and no animal besides the parrot is visible."
+  },
+  {
+   "name": "television sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "television sound",
+   "reason": "The caption mentions a television sound, but no audio event supports it and no timing is given, so it may not be present."
+  },
+  {
+   "name": "impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions generic impact sounds at the start, but no audio event supports them and no timing is given."
+  }
+ ],
+ "notes": "Only the parrot is visible, and it is pecking at the table. Bird and whistling sounds are attributed to it, and the speech conflict is left uncertain. Nothing is removed because no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2670,
+  "output_tokens": 2140
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzBh3wQ7K6LJArvs6"
+}

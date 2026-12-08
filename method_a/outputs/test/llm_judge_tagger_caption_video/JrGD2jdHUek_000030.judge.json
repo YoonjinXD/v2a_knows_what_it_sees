@@ -1,0 +1,83 @@
+{
+ "clip_id": "JrGD2jdHUek_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JrGD2jdHUek_000030.events.json",
+  "video": "JrGD2jdHUek_000030.video_tags.json",
+  "caption": "JrGD2jdHUek_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet music",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Music",
+    "Musical instrument",
+    "French horn",
+    "Trombone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Taggers consistently report brass and trumpet sound across the clip, and the caption describes a trumpet solo; the video shows a man playing trumpet throughout, so the source is visible."
+  },
+  {
+   "name": "piano music",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing grand piano",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The caption describes a soft piano melody but no tagger reports piano; the video shows a woman playing a grand piano for the whole clip, so it is visible if present."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger is the same sound as the instrument music and is already covered by the trumpet and piano entries; the caption states the music is not a background score, so no separate off-screen music is established."
+  }
+ ],
+ "notes": "Brass and trumpet events are merged into one on-screen trumpet sound. The short Flute, Trombone and low-confidence Musical instrument events are weak and overlap the trumpet sound, so they are folded in rather than listed separately. No speech is reported. The piano is only caption-supported and is visible in the video, so it is kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3326,
+  "output_tokens": 609
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ5yK7iwqeE19fXF"
+}

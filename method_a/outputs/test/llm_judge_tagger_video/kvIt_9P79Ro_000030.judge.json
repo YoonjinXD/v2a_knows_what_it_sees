@@ -1,0 +1,67 @@
+{
+ "clip_id": "kvIt_9P79Ro_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kvIt_9P79Ro_000030.events.json",
+  "video": "kvIt_9P79Ro_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across nearly the whole clip (PANNs 0.67, BEATs 0.40), but the video shows only a pig farm with no instruments, no performers, and no people. The music has no visible source and is likely added in editing."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Two brief Singing events have very low confidence (0.07 and 0.11) and both taggers score them weakly. No people or singers are visible, so these are likely false detections and are not removed."
+  }
+ ],
+ "notes": "The pig sounds (grunting, snoring) are visible as possible sources but no pig sound event was tagged, so no pig sound is listed. The music is the only sound with a substantive tagger score and is judged off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2071,
+  "output_tokens": 627
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gek4EMnSSfevw6CW"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "XIYDWaFKK0g_000032",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XIYDWaFKK0g_000032.events.json",
+  "video": "XIYDWaFKK0g_000032.video_tags.json",
+  "caption": "XIYDWaFKK0g_000032.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0-1.6s is supported by both taggers (conf 0.56) and the caption reports a man speaking at the start and end. The video reports the only visible person is operating a machine and not speaking on screen, so the source is unclear. The 7.7-8.3s event is weaker (panns 0.11) but the caption's second speech supports it."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "The caption describes a door opening and then closing, but no audio event supports it and it has no timing. The video shows no door, so it may not be there and is kept."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Insect",
+    "Cricket",
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Several overlapping insect labels are all low confidence (0.06-0.15), and most are heard by only one tagger, and the caption does not mention insects. The video shows no insects, so these are likely false detections."
+  }
+ ],
+ "notes": "The video mentions wood cutting and machine motor sounds as possible sounds, but neither the audio events nor the caption support them, so they are not listed. The speech verdict is uncertain because the visible person is not speaking, which conflicts with the speech being detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2869,
+  "output_tokens": 1920
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1j3ktLAfs58byji"
+}

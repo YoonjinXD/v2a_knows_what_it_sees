@@ -1,0 +1,104 @@
+{
+ "clip_id": "8FB9Cb00yTs_000065",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8FB9Cb00yTs_000065.events.json",
+  "video": "8FB9Cb00yTs_000065.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on a green branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "The Bird event spans 2.9-10.0s with both taggers, and the bird/chirp events overlap at 4.8-6.4s with moderate confidence. The static image shows a bird on a branch, so the source is visible."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [
+    "Squeak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "Only PANNs hears it (0.46) while BEATs is weak (0.10), giving a low mean confidence of 0.28. No squeaking source is visible, so the detection is inconsistent."
+  },
+  {
+   "name": "bird chirp, brief",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirp",
+   "reason": "A very brief event heard only by BEATs (0.58), with PANNs at 0.0. The evidence is too weak to believe it is there."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both events have very low confidence (0.12-0.14) with weak scores from both taggers. No non-bird animal is visible, so these are likely spurious."
+  }
+ ],
+ "notes": "The clip is a static image of a bird, so the bird vocalization is treated as on-screen. Weak, inconsistent events are marked false_detection and not removed. Nothing is marked off_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2355,
+  "output_tokens": 1303
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i364tF6k2XtZzF5v"
+}

@@ -1,0 +1,59 @@
+{
+ "clip_id": "exFt4zkc75o_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "exFt4zkc75o_000012.events.json",
+  "video": "exFt4zkc75o_000012.video_tags.json",
+  "caption": "exFt4zkc75o_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "low continuous hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "Only the audio caption describes a low continuous hum; no tagger event supports it and it has no timing, so it may not be present. Nothing visible clearly produces a hum."
+  },
+  {
+   "name": "short sharp thuds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thudding",
+   "reason": "Only the audio caption mentions short sharp thuds with no tagger event. The chinchillas moving in the container could plausibly cause them, but the evidence is too thin to decide."
+  },
+  {
+   "name": "brief high-pitched squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "Only the audio caption mentions a brief high-pitched squeak with no tagger event. The chinchillas are visible and could make such a sound, but this is not confirmed by the audio evidence."
+  }
+ ],
+ "notes": "Neither tagger reported any audio event, and the caption reports no speech or music. The three caption-only sounds are listed as uncertain with no timing, so none is removed. The visible chinchillas are the only plausible source, and the video describes them as moving and interacting throughout the clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2306,
+  "output_tokens": 779
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz2mNfGVJPHjJKKtG"
+}

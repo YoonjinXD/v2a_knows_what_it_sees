@@ -1,0 +1,102 @@
+{
+ "clip_id": "Hg68OTpBIsg_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Hg68OTpBIsg_000070.events.json",
+  "video": "Hg68OTpBIsg_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a man playing bagpipes",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes are the dominant tagger label over the whole clip (beats_conf 0.78) and the video shows a man playing bagpipes throughout. The woodwind events are hierarchy duplicates of the same instrument."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 0.65 to 5.75 s with moderate confidence (0.43), but the description says no one is speaking on screen, and the video has an edited overlay, which suggests voice-over narration."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "possibly the bagpipes being played",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music overlaps the visible bagpipe performance, so it may be the bagpipes themselves, but the edited overlay could mean added background music. The evidence is too thin to decide, and confidence is low (0.35)."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Air horn, truck horn",
+    "Vehicle horn, car horn, honking",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "All three labels are brief, very low confidence (0.06 to 0.16), and beats_conf is near zero for the horn labels, so only weak, inconsistent evidence supports a horn. Parked cars are visible, but the sound is not reliably there."
+  }
+ ],
+ "notes": "Bagpipe-related woodwind events were merged into the bagpipes sound. The horn and vehicle events were grouped as one weak detection. The edited overlay makes the speech more likely to be voice-over.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 1748
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gx76yrr6zkEiQjdR"
+}

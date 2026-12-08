@@ -1,0 +1,104 @@
+{
+ "clip_id": "f5s9bD_3IY4_000002",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f5s9bD_3IY4_000002.events.json",
+  "video": "f5s9bD_3IY4_000002.video_tags.json",
+  "caption": "f5s9bD_3IY4_000002.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.15,
+     "end": 2.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Caption reports a man speaking at the start and speech present with no voice-over flag, and both taggers hear speech in 0-1.6 s. No person is on screen and the video shows only a cow in a barn. The 2.15-2.85 s event is weak in PANNs (0.08) and is merged here, so it is the least certain part of this span set."
+  },
+  {
+   "name": "country music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.95
+    },
+    {
+     "start": 5.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "country music",
+   "reason": "Caption describes a lively country tune with acoustic guitar and banjo, and both taggers hear music in both events. The video shows no musical instruments or performers, so the music has no visible source."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Caption says a woman sings near the end, but no tagger event supports it and no one is on screen to sing. Timing is unknown, so it is kept."
+  },
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "cow in a barn, shown in close-up and possibly mooing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Taggers agree on cattle and moo sounds from 2.9 to 5.45 s with confidence about 0.6 to 0.66, and the caption describes a cow mooing. The video shows a close-up of a cow, which is a visible source."
+  }
+ ],
+ "notes": "The man speaking and country music are removed as off-screen; the woman singing is caption-only and kept as uncertain. The cow mooing is on screen and kept.",
+ "remove": [
+  "man speaking",
+  "country music"
+ ],
+ "usage": {
+  "input_tokens": 2741,
+  "output_tokens": 1739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzb1F77ufjZXHPgJF"
+}

@@ -1,0 +1,91 @@
+{
+ "clip_id": "X07KIUzogxU_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X07KIUzogxU_000026.events.json",
+  "video": "X07KIUzogxU_000026.video_tags.json",
+  "caption": "X07KIUzogxU_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (0.63 confidence), and the caption reports a hip hop track. No instrument or singer is visible or speaking/singing on screen, and the video has an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "rapping and female vocals",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman rapping",
+   "reason": "Rapping is weakly tagged (about 0.06 to 0.16 per model) in two short spans, while the caption reports speech and a female rapper. No one on screen is speaking or singing, but the evidence is thin and the speaker is unclear, so the sound is left in place."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no audio event and no timing. No dog is shown in the video description, so it may not be present."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "audience cheering in the wrestling match",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption mentions crowd noises and the video shows an audience cheering, but no audio event supports it and it has no timing. It is never removed."
+  }
+ ],
+ "notes": "Tagger events are mostly weak apart from the music event. Vocals are kept as uncertain because the taggers are weak and the caption's speaker description is unclear. Removal is limited to the music, which has no visible source.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2611,
+  "output_tokens": 2185
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWF3BEw1jHjbRTuD"
+}

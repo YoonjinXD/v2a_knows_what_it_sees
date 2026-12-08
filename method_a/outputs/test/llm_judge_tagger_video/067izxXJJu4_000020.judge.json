@@ -1,0 +1,45 @@
+{
+ "clip_id": "067izxXJJu4_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "067izxXJJu4_000020.events.json",
+  "video": "067izxXJJu4_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at 7.85-9.6 s (PANNs 0.43, BEATs 0.65), so it is not a false detection. The video is a static image of electrical components with no people and no visible sound sources, so the speech has no on-screen source and is likely narration or voice-over."
+  }
+ ],
+ "notes": "Single tagger event. Confidence is moderate, so the off_screen verdict rests on the static image with no visible speaker.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1902,
+  "output_tokens": 561
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hycZELQwyDZiaYkf"
+}

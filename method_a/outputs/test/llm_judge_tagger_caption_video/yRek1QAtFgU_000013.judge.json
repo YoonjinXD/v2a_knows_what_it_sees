@@ -1,0 +1,71 @@
+{
+ "clip_id": "yRek1QAtFgU_000013",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yRek1QAtFgU_000013.events.json",
+  "video": "yRek1QAtFgU_000013.video_tags.json",
+  "caption": "yRek1QAtFgU_000013.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.75
+    },
+    {
+     "start": 7.65,
+     "end": 7.85
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a vehicle engine and a passing car, but the three Vehicle events are weak (confidence 0.29-0.34, PANNs 0.01-0.06, heard mainly by BEATs). The video shows an industrial room with no vehicle, so the evidence conflicts and the sound is left undecided."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain falling",
+   "reason": "The caption describes rain and both taggers report it, but only weakly (confidence 0.15-0.19). The static industrial image shows no rain, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Both taggers' events are low confidence and the video is a static image of an industrial room with no visible sound sources. The caption names a vehicle and rain, but the taggers only weakly support them. Nothing is removed. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2553,
+  "output_tokens": 1392
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYXGXxDrm6iBJ3y9"
+}

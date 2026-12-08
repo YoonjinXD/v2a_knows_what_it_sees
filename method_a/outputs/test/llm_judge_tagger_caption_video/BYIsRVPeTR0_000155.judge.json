@@ -1,0 +1,73 @@
+{
+ "clip_id": "BYIsRVPeTR0_000155",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BYIsRVPeTR0_000155.events.json",
+  "video": "BYIsRVPeTR0_000155.video_tags.json",
+  "caption": "BYIsRVPeTR0_000155.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged over the whole clip with moderate confidence (0.55; PANNs 0.47, BEATs 0.62), but the caption answers no to speech and the video shows one person cutting chicken who is not speaking, so the evidence conflicts."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event of 0.3 s with very low confidence (0.12) from both taggers, and the caption reports no music."
+  },
+  {
+   "name": "knife chopping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person cutting chicken with a knife on a wooden board",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knife chopping",
+   "reason": "The caption describes a chopping sound but no audio event supports it, so it has no timing. The video shows a knife cutting meat, which would make the sound on-screen if it is present."
+  }
+ ],
+ "notes": "The caption also mentions beeping and clanging, which no tagger reports and nothing visible explains. They are not listed because they have no audio event and the caption is unreliable here. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2416,
+  "output_tokens": 1263
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzb1DFBrJRMJfChkK"
+}

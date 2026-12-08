@@ -1,0 +1,113 @@
+{
+ "clip_id": "dxDbrvoKTD8_000331",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dxDbrvoKTD8_000331.events.json",
+  "video": "dxDbrvoKTD8_000331.video_tags.json",
+  "caption": "dxDbrvoKTD8_000331.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the clip by both taggers (Speech conf 0.68 and 0.47) and the caption confirms speech with no voice-over flag. The only visible person is mixing with a hand mixer and is not speaking, so the speech comes from an unseen source such as the television the caption mentions."
+  },
+  {
+   "name": "hair dryer",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "The caption describes a hair dryer at the start, but the tagger confidence is very low (0.08) and BEATs scores it 0.0. No hair dryer is visible; the video shows a hand mixer, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam",
+    "Hiss"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 2.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiss",
+   "reason": "Steam and hiss are brief overlapping events from 2.1 to 2.75 s, each heard only by BEATs (0.64 and 0.52) with PANNs near zero (0.01). The caption does not mention them, so the detection is too weak to trust."
+  },
+  {
+   "name": "chuckle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckle",
+   "reason": "A single low-confidence event (0.10, PANNs 0.13, BEATs 0.06) with no caption support and no visible person laughing."
+  },
+  {
+   "name": "television audio",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "television sound",
+   "reason": "The caption mentions a television playing, but no audio event supports it and it has no timing. It is not removed because the evidence is thin."
+  }
+ ],
+ "notes": "The speech is the dominant sound and is judged off-screen because the one visible person (using a hand mixer) is not speaking. The mixer and bubbling sounds are the visible sources the video suggests, but no tagger detected them, so they are not listed. The hair dryer conflicts between caption and tagger and is left uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2744,
+  "output_tokens": 2359
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVYq1xkHtS8SzJRn"
+}

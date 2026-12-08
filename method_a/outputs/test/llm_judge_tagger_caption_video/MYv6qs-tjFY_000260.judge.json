@@ -1,0 +1,116 @@
+{
+ "clip_id": "MYv6qs-tjFY_000260",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MYv6qs-tjFY_000260.events.json",
+  "video": "MYv6qs-tjFY_000260.video_tags.json",
+  "caption": "MYv6qs-tjFY_000260.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "man sitting and reading, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0-3.5s has 0.65 confidence from both taggers, the caption reports a man speaking first, and the video shows one man who is speaking on screen."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "the only visible person, the man reading",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Hiccup at 3.85-5.1s has 0.41 confidence from both taggers and the caption mentions a hiccup. The only person in the frame is the man, so the vocal sound plausibly comes from him."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 5.1
+    },
+    {
+     "start": 8.45,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The caption reports a woman speaking, but the only speech tags are weak BEATs-only events with 0 PANNs confidence, and no woman is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal, Dog, Domestic animals and Bark all have confidence of 0.12 or less, the caption does not mention a dog, and no animal is visible, so the detection is weak and likely spurious."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption says the clip ends with a man laughing, but no audio event supports it and it has no timing. It is never removed."
+  }
+ ],
+ "notes": "The late speech events are weak and only partly supported by the caption. The video shows only one man, so any off-screen speech is unconfirmed and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2776,
+  "output_tokens": 2249
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQHkDCog4rTyQYmR"
+}

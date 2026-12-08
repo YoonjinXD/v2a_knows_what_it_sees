@@ -1,0 +1,66 @@
+{
+ "clip_id": "AlqCbPTpKUg_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlqCbPTpKUg_000019.events.json",
+  "video": "AlqCbPTpKUg_000019.video_tags.json",
+  "caption": "AlqCbPTpKUg_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crumpling/crinkling",
+   "audioset_labels": [
+    "Crumpling, crinkling",
+    "Crunch",
+    "Tearing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crumpling paper",
+   "reason": "The caption describes crumpling and crinkling sounds throughout the clip, and the tagger events overlap that window, though with low confidence (0.08 to 0.19). The only visible source is a spatula spreading cream, which does not explain a crumpling or crinkling sound, so the sound is likely added or from an unseen source."
+  },
+  {
+   "name": "cracking",
+   "audioset_labels": [
+    "Crack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cracking sound",
+   "reason": "A single brief event of about one second with low confidence from both taggers (0.16 and 0.22). The caption does not mention a crack, and nothing visible would produce one."
+  }
+ ],
+ "notes": "All audio tagger confidences are low (0.08 to 0.24), so the detections are weak. The caption supports only the crumpling/crinkling sound. The visible spatula and cream may produce creaking or sliding sounds, but the taggers and caption do not report those, so no such sound is listed.",
+ "remove": [
+  "crumpling paper"
+ ],
+ "usage": {
+  "input_tokens": 2566,
+  "output_tokens": 1989
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSa5gwwohcCou2kF"
+}

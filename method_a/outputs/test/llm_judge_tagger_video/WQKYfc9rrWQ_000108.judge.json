@@ -1,0 +1,92 @@
+{
+ "clip_id": "WQKYfc9rrWQ_000108",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WQKYfc9rrWQ_000108.events.json",
+  "video": "WQKYfc9rrWQ_000108.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Both wind events have very low confidence (0.10 to 0.11) and both taggers score them weakly, so the sound is probably not there. The video shows an outdoor scene but no wind-driven element is described."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle events are weak (confidence 0.22, PANNs 0.11 to 0.17, BEATs 0.27 to 0.33). A street is visible but no vehicle is described on screen, so the evidence is too thin to decide."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 2.85
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "airplane",
+   "reason": "Aircraft and fixed-wing labels appear in two short bursts, mainly from BEATs (0.38 to 0.54), while PANNs is very weak (0.05 to 0.11). No aircraft is visible in the scene description, so the evidence conflicts and the sound is left in place."
+  }
+ ],
+ "notes": "All tagger confidences are low. The only clearly visible activity is water spraying from a fire hydrant, but no water-related audio event was tagged, so no water sound is listed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2348,
+  "output_tokens": 1746
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ifnaEWhgrUxuS96h"
+}

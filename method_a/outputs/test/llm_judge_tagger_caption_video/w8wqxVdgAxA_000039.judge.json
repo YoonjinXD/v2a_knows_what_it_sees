@@ -1,0 +1,69 @@
+{
+ "clip_id": "w8wqxVdgAxA_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "w8wqxVdgAxA_000039.events.json",
+  "video": "w8wqxVdgAxA_000039.video_tags.json",
+  "caption": "w8wqxVdgAxA_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or train rumble",
+   "audioset_labels": [
+    "Vehicle",
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "All tagger events are very weak (confidence 0.05 to 0.12), with BEATs near zero on the train labels. The caption does not mention a train or vehicle, and no vehicle or railway is visible, so the detection is not credible."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The caption reports a vacuum cleaner sound, but no audio event supports it and it has no timing. The video shows only a lathe, so the caption may be wrong."
+  },
+  {
+   "name": "power tool drilling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "metalworking lathe (possible match, not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power tool drilling",
+   "reason": "The caption describes a power tool drilling, which has no audio event behind it. A metalworking lathe is visible and could make a similar sound, but the caption's description is not confirmed by the taggers."
+  }
+ ],
+ "notes": "All tagger confidences are very low, so the only tagger sound is judged a false detection. The caption-only sounds are kept as uncertain and never removed. The visible lathe could explain machine noise, but no clear on-screen sound is confirmed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 1351
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzsNE8BzaNF1rapDZ"
+}

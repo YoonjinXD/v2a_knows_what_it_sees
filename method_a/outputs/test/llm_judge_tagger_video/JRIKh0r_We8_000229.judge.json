@@ -1,0 +1,64 @@
+{
+ "clip_id": "JRIKh0r_We8_000229",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JRIKh0r_We8_000229.events.json",
+  "video": "JRIKh0r_We8_000229.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drums",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "A man playing conga drums is visible for the whole clip, and the drum, percussion and wood block tags all match that instrument. The two weak 'Musical instrument' events are parent-label duplicates of the same drumming."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drumming music",
+   "reason": "Both taggers hear music across the full clip (confidence 0.58). The only visible performance is the conga playing, and no separate backing track or other instrument is shown, so the music is most likely the drumming itself."
+  }
+ ],
+ "notes": "Only one visible performer and instrument. No speech on screen and no overlays, so no off-screen sounds are apparent. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2253,
+  "output_tokens": 1095
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gZnYRVN1RCLpBfPm"
+}

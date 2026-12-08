@@ -1,0 +1,110 @@
+{
+ "clip_id": "2eWobSpugTw_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2eWobSpugTw_000017.events.json",
+  "video": "2eWobSpugTw_000017.video_tags.json",
+  "caption": "2eWobSpugTw_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.25,
+     "end": 4.05
+    },
+    {
+     "start": 4.45,
+     "end": 5.1
+    },
+    {
+     "start": 5.4,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events have low confidence (0.28-0.34) and PANNs is near zero for the later ones, while the caption describes a man speaking but its yes/no speech answer is no. The video is animated, the one character is not speaking on screen, and no speaker is visible, so the evidence conflicts and the sound is left uncertain."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption says the audio starts with a baby crying, but no tagger event supports it and it has no timing. The only visible character is an adult making a surprised expression, so the source is unclear and it is not removed."
+  },
+  {
+   "name": "pig oink",
+   "audioset_labels": [
+    "Oink",
+    "Pig"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "Oink and Pig events are brief and weak (confidence 0.11 and 0.09), with BEATs scoring 0.02 and 0.03 against PANNs at 0.2 and 0.14. The caption does not mention pigs, so the detection is too inconsistent to believe."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Fowl",
+    "Chicken, rooster",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Fowl, Chicken/rooster and Cluck events are low confidence (0.06-0.16), with BEATs at 0.01-0.04 and PANNs only moderate on Fowl. The caption does not mention fowl, so the evidence is too weak and inconsistent."
+  }
+ ],
+ "notes": "Tagger speech events are low confidence and conflict with the caption's speech answer, so the speech stays uncertain. The pig and chicken detections are weak, inconsistent across the two taggers, and unsupported by the caption, so they are false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2888,
+  "output_tokens": 1754
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxoqwKtg3Vjp8gebG"
+}

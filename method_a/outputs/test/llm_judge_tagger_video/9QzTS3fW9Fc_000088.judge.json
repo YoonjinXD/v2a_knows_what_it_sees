@@ -1,0 +1,63 @@
+{
+ "clip_id": "9QzTS3fW9Fc_000088",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9QzTS3fW9Fc_000088.events.json",
+  "video": "9QzTS3fW9Fc_000088.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person standing in front of the garage, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video reports one person who is speaking on screen for the whole clip, and the Speech event spans the full duration. Both taggers hear it (PANNs 0.31, BEATs 0.73), so the visible speaker is the likely source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music event spans the whole clip with moderate confidence (PANNs 0.36, BEATs 0.66). No musical instruments are visible, and the person is not singing, so the music's source is not on screen."
+  }
+ ],
+ "notes": "The Speech and Music events overlap in time and are both tagged over the full clip. The music verdict is the least certain call, since the tagger confidences are only moderate; the visible garage and tools do not explain it.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2008,
+  "output_tokens": 846
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h91v3AmAfgruyUpS"
+}

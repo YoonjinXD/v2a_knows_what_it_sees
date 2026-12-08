@@ -1,0 +1,74 @@
+{
+ "clip_id": "5gsfdVBThoI_000203",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5gsfdVBThoI_000203.events.json",
+  "video": "5gsfdVBThoI_000203.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Cymbal",
+    "Rimshot",
+    "Drum roll",
+    "Percussion",
+    "Musical instrument",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drummer's foot pressing a drum pedal and a drumstick hitting a bass drum",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum and percussion labels from both taggers cover the same drumming, and the video shows a drummer's foot on the pedal and a bass drum being struck. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "music (very brief, low confidence)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single 0.2 s event with confidence 0.28 and PANNs score 0.02, so the audio evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The drum labels are hierarchy duplicates and split events of one drumming performance, merged into one on-screen sound. The overlay flag does not change the verdicts. The Music label over 0.95-4.8 and 5.1-10.02 is treated as the drum performance because a drummer is visible, not as separate background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3680,
+  "output_tokens": 993
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrBLbiRCRWiU2Fam"
+}

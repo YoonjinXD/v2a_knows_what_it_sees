@@ -1,0 +1,83 @@
+{
+ "clip_id": "B-T-SjROHwQ_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B-T-SjROHwQ_000009.events.json",
+  "video": "B-T-SjROHwQ_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "five people on screen, video reports people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip with agreement from both taggers (conf 0.56), and the video reports people speaking on screen. The edited overlay leaves some chance of voice-over, but the visible speakers support on_screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events with low confidence (0.29 and 0.16), and the video shows no instrument or performer. The evidence is too weak to believe music is present."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor urban ambience",
+   "reason": "One very brief event at 8.65-8.95 s with confidence 0.07, heard weakly by both taggers. This is too weak to count as a real sound."
+  }
+ ],
+ "notes": "Speech is the only sound with solid tagger support. The overlay flag means the speech could partly be voice-over, but the on-screen speaking report keeps the verdict on_screen. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2133,
+  "output_tokens": 1023
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giiDJgpcgcCxFN3c"
+}

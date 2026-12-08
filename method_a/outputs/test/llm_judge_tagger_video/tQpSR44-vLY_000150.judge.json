@@ -1,0 +1,88 @@
+{
+ "clip_id": "tQpSR44-vLY_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tQpSR44-vLY_000150.events.json",
+  "video": "tQpSR44-vLY_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at moderate confidence by both taggers (0.43 PANNs, 0.53 BEATs), but the video reports no one speaking on screen. The only visible person is a worker at a CNC machine, so the voice is off-screen."
+  },
+  {
+   "name": "reversing beeps",
+   "audioset_labels": [
+    "Reversing beeps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "reversing beeps",
+   "reason": "Reversing beeps are heard by both taggers at the same confidence (0.37 PANNs, 0.36 BEATs). No vehicle is visible, and the CNC machine's listed sounds do not include beeps, so the source is off-screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle, car and truck labels are all weak (confidence 0.07 to 0.22), and BEATs scores are very low (0.01 to 0.16). No vehicle appears in the workshop scene, so the vehicle sound is more likely a false detection than a real off-screen source."
+  }
+ ],
+ "notes": "The CNC machine's possible sounds (whirring, clicking, metal cutting) are not picked up by the taggers, so they are not listed. The speech and reversing beeps are removed as off-screen. The vehicle group is not removed because its evidence is too weak to trust.",
+ "remove": [
+  "speech",
+  "reversing beeps"
+ ],
+ "usage": {
+  "input_tokens": 2392,
+  "output_tokens": 1720
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h44ErFGLv8Q8XKiG"
+}

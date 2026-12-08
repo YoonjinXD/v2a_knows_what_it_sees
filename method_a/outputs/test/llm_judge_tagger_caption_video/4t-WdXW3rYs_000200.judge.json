@@ -1,0 +1,104 @@
+{
+ "clip_id": "4t-WdXW3rYs_000200",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4t-WdXW3rYs_000200.events.json",
+  "video": "4t-WdXW3rYs_000200.video_tags.json",
+  "caption": "4t-WdXW3rYs_000200.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip and the caption confirms it, but the caption says there is no voice-over while the video reports the only person is not speaking on screen. The conflict leaves the speaker's location unresolved, so the sound is kept."
+  },
+  {
+   "name": "bird and duck calls",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk",
+    "Crow",
+    "Caw"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird calls",
+   "reason": "PANNs hears fowl, goose and honk at about 0.46 from 8.3 s, and BEATs hears crow and caw at the end of the clip. The caption mentions a bird chirping and a duck quacking. No bird or duck is visible in the frames, so the calls come from an unseen source."
+  },
+  {
+   "name": "bee or wasp buzz",
+   "audioset_labels": [
+    "Bee, wasp, etc."
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A 0.25 s event heard only by BEATs (0.65) with PANNs at 0.0. The caption does not mention insects, so the evidence is too weak to believe."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers give this event only 0.13 confidence, and the caption and video do not mention a vehicle."
+  }
+ ],
+ "notes": "The camera clicking and whirring suggested by the video are not in the audio events or the caption, so they are not listed. The bird-call group is removed on the basis of a PANNs-heavy detection supported by the caption, and the bee and vehicle events are weak single-model or low-confidence detections.",
+ "remove": [
+  "bird calls"
+ ],
+ "usage": {
+  "input_tokens": 2777,
+  "output_tokens": 2172
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQY1gJ5sZdGVh5fq"
+}

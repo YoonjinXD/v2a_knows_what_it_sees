@@ -1,0 +1,52 @@
+{
+ "clip_id": "BbLHZJoHXdU_000123",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BbLHZJoHXdU_000123.events.json",
+  "video": "BbLHZJoHXdU_000123.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine noise",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three brief events with very low confidence (0.06 to 0.17), and the Car event was heard only weakly by PANNs and not at all by BEATs. The only visible source is a hedge trimmer, which none of the tagger labels describe, so the detections are too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The clip shows a person using a hedge trimmer, but the tagger never labelled a hedge trimmer sound. All detections are weak and inconsistent, so none are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2090,
+  "output_tokens": 760
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmw9N5t2AuPJAv4q"
+}

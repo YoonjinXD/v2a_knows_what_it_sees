@@ -1,0 +1,135 @@
+{
+ "clip_id": "BIn8CogzivA_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BIn8CogzivA_000020.events.json",
+  "video": "BIn8CogzivA_000020.video_tags.json",
+  "caption": "BIn8CogzivA_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (solo violin)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music tagged across the whole clip at moderate confidence (0.5) and the caption confirms instrumental music, a solo violin. The video shows no instrument or performer, only a drone over rocks and water, so the music is added in editing."
+  },
+  {
+   "name": "brass instrument (French horn/trombone)",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Both taggers hear brass, but at low confidence (0.21 to 0.29), and the caption describes a violin, not brass. The evidence conflicts, so it is kept rather than removed."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "timpani",
+   "reason": "A brief 0.3 s event at very low confidence (0.15), with no support from the caption or the video."
+  },
+  {
+   "name": "orchestra",
+   "audioset_labels": [
+    "Orchestra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "orchestra",
+   "reason": "A single weak event at confidence 0.08, not supported by the caption or the video."
+  },
+  {
+   "name": "musical instrument (generic)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief event at confidence 0.09, with no support from the caption or the video."
+  },
+  {
+   "name": "train horn and whistle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The caption describes a train horn, train movement and a whistle, but no audio event supports it and the video shows only a drone over rocks and water. It has no timing and may not be present."
+  }
+ ],
+ "notes": "Only background music is strongly supported, and it is judged off-screen because no instrument is visible. The video shows water flowing, which is not an audible sound event here. The edited overlay supports the view that the music is added in post-production.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2883,
+  "output_tokens": 1810
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzczRGsU4nY1nA8DZ"
+}

@@ -1,0 +1,107 @@
+{
+ "clip_id": "ZqFhbOL1WPA_000230",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZqFhbOL1WPA_000230.events.json",
+  "video": "ZqFhbOL1WPA_000230.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing a bassoon indoors for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bassoon music",
+   "reason": "Music is heard across the full clip, both taggers agree (confidence 0.71), and a man is visibly playing a bassoon throughout, which plausibly produces it."
+  },
+  {
+   "name": "brass or orchestral tones at clip start",
+   "audioset_labels": [
+    "Brass instrument",
+    "Orchestra",
+    "Trombone",
+    "Trumpet",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brief events with low confidence (0.08 to 0.22) that only weakly register across the two taggers, and no brass player is visible."
+  },
+  {
+   "name": "jazz or orchestral tones",
+   "audioset_labels": [
+    "Jazz",
+    "Orchestra",
+    "Brass instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jazz music",
+   "reason": "Short, low-confidence events (0.08 to 0.17) with weak agreement between taggers, and no matching source is visible."
+  },
+  {
+   "name": "guitar-like plucked tones",
+   "audioset_labels": [
+    "Guitar",
+    "Rock and roll",
+    "Blues",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Low-confidence guitar labels (0.06 to 0.15) with inconsistent timing and no guitar or string player visible; the only instrument on screen is a bassoon."
+  }
+ ],
+ "notes": "The main music bed is supported by the visible bassoon and is kept. The weak brass, jazz and guitar labels are low-confidence and fragmented, so they are marked as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2831,
+  "output_tokens": 1462
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFykpnFHP7WivS2r"
+}

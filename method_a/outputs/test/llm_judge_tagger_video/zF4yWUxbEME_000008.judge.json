@@ -1,0 +1,65 @@
+{
+ "clip_id": "zF4yWUxbEME_000008",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zF4yWUxbEME_000008.events.json",
+  "video": "zF4yWUxbEME_000008.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Medium engine (mid frequency)",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "black Ferrari sports car shown revving its engine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Five overlapping vehicle and engine labels cover 2.55-10.02s, with the strongest Vehicle score at 0.43. The video shows a Ferrari whose description includes revving, so the sound has a visible source."
+  },
+  {
+   "name": "motorcycle",
+   "audioset_labels": [
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "A single brief event at 0.42s with low confidence from both taggers (0.10 each) and no motorcycle in the video. The evidence is too weak to trust."
+  }
+ ],
+ "notes": "The vehicle and engine labels are hierarchy duplicates of one sound. The video is a static image with an edited overlay, but the depicted car is the plausible source of the revving.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2295,
+  "output_tokens": 862
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXq2KZaEmDrCmBTT"
+}

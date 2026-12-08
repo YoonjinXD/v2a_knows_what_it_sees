@@ -1,0 +1,62 @@
+{
+ "clip_id": "q8s1yCYp4Go_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q8s1yCYp4Go_000015.events.json",
+  "video": "q8s1yCYp4Go_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music or cymbal (brief)",
+   "audioset_labels": [
+    "Cymbal",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Two overlapping labels over a 0.25 s window, both with panns_conf 0.0 and only beats_conf around 0.6 with mean confidence about 0.3. Only one tagger hears it weakly, so it is likely a false detection."
+  },
+  {
+   "name": "tools (welding)",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "welding torch working on metal pieces",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "welding torch",
+   "reason": "The video shows a welding torch actively welding metal, a plausible source for a tools sound at 5.1-6.35 s. PANNs confidence is low (0.1), but BEATs is 0.62 and the visible source fits, so it is kept."
+  }
+ ],
+ "notes": "The clip is a dark welding scene with no people, no instruments and an edited overlay. The brief 4.4-4.65 s cymbal/music event is weak and likely spurious. The tools event is supported by the visible welding torch and is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2075,
+  "output_tokens": 853
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpukuzNDyWoN671o"
+}

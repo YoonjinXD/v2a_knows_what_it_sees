@@ -1,0 +1,44 @@
+{
+ "clip_id": "oTfkeIJmkHw_000201",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oTfkeIJmkHw_000201.events.json",
+  "video": "oTfkeIJmkHw_000201.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or canoe sound",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "Both boat labels are very weak (confidence 0.11 and 0.08, BEATs scores 0.03 and 0.05) and overlap in time, so the evidence is too thin to believe a boat is present. The video shows only a forest with a person walking, with no water or boat in view."
+  }
+ ],
+ "notes": "Only one merged sound, and it is rejected as a likely false detection, so nothing is removed. Footsteps and rustling leaves were suggested by the video description but were not tagged, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2021,
+  "output_tokens": 459
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hNA1BpPGoLMiCCn5"
+}

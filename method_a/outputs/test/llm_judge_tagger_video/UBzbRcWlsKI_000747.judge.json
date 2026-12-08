@@ -1,0 +1,87 @@
+{
+ "clip_id": "UBzbRcWlsKI_000747",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UBzbRcWlsKI_000747.events.json",
+  "video": "UBzbRcWlsKI_000747.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic organ",
+    "Organ",
+    "Hammond organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and organ labels cover the whole clip, with the longest Music event at 1.65-10.02s (confidence 0.43, BEATs 0.66). The video shows only cows grazing in a field, with no instrument or performer visible, so the music is likely added in editing, and the edited overlay supports this."
+  },
+  {
+   "name": "plucked string instrument",
+   "audioset_labels": [
+    "Musical instrument",
+    "Mandolin",
+    "Plucked string instrument",
+    "Ukulele"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "Four overlapping labels over about 1.6s have very low confidence (0.06-0.13), and BEATs scores them at only 0.01-0.05. No instrument is visible, so the evidence is too weak to trust."
+  },
+  {
+   "name": "jingle",
+   "audioset_labels": [
+    "Jingle, tinkle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jingle bells",
+   "reason": "A single label at low confidence (0.11), with PANNs 0.15 and BEATs 0.08, and nothing visible produces a jingle. The detection is too weak to believe."
+  }
+ ],
+ "notes": "The video shows cows grazing with no people or instruments. Only the music is judged as likely off-screen, and it is removed. The weak plucked-string and jingle detections are kept as false detections and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2773,
+  "output_tokens": 1177
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ij1X2aztKMCXhY8i"
+}

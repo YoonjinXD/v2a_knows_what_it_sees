@@ -1,0 +1,49 @@
+{
+ "clip_id": "DKrhM5ESJzM_000045",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DKrhM5ESJzM_000045.events.json",
+  "video": "DKrhM5ESJzM_000045.video_tags.json",
+  "caption": "DKrhM5ESJzM_000045.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or boat engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two weak Vehicle events (confidence 0.23 and 0.15) with short Car events that only PANNs hears (BEATs 0.01), and the caption describes a motorboat or boat sound. The video shows a welder in a factory with no vehicle or boat visible, so the sound may be a caption hallucination or real off-screen audio; the evidence conflicts, so it is not removed."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The welder's visible sounds (welding hiss, sparks) have no audio events and are not listed. The caption's boat description conflicts with the factory scene, which lowers confidence in this sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2533,
+  "output_tokens": 1019
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZmB41eLW9543R4p"
+}

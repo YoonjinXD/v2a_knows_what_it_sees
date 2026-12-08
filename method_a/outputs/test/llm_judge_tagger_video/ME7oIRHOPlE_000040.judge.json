@@ -1,0 +1,43 @@
+{
+ "clip_id": "ME7oIRHOPlE_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ME7oIRHOPlE_000040.events.json",
+  "video": "ME7oIRHOPlE_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.95 s with low confidence (0.28; PANNs 0.27, BEATs 0.30), so the audio evidence is too weak to believe music is present. The static bathroom scene shows no instrument or performer, so it would be off-screen if real, but the detection itself is not credible."
+  }
+ ],
+ "notes": "Only one tagger event, weak and brief. Not removed because the detection is likely spurious and removing real on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1915,
+  "output_tokens": 479
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJBiBVjxhXnh5PSF"
+}

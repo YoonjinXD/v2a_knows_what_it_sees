@@ -1,0 +1,103 @@
+{
+ "clip_id": "NSLj9a8PXhI_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NSLj9a8PXhI_000080.events.json",
+  "video": "NSLj9a8PXhI_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "No people are on screen, only donkeys in a barn, so any speech would be off-screen. However, PANNs scores are very low (0.02 and 0.23), and the 0.0-0.65s event is heard only by BEATs, so the detection itself is thin. Not removed because the evidence conflicts."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "donkeys standing in the barn",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Confidence is very low (0.08-0.15) and both taggers score weakly. The 'Dog' label does not fit the donkeys on screen, so the audio evidence is too inconsistent to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief 0.2s event heard only by BEATs (0.66), with PANNs at 0.01. No instrument or performer is visible."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "donkeys (possible grunting)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "A brief 0.3s event heard only by BEATs (0.68), with PANNs at 0.01. Donkeys are visible and could grunt, but one weak tagger is not enough to confirm the sound."
+  }
+ ],
+ "notes": "The clip shows donkeys in a barn with no people on screen. Most audio events are brief and weak, and only BEATs picks up several of them. Nothing is removed, because the only candidate for removal (speech) has conflicting evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2394,
+  "output_tokens": 1734
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmgv3nhppq9R4eHk"
+}

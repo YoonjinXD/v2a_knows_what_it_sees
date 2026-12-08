@@ -1,0 +1,115 @@
+{
+ "clip_id": "62iu37ZuMnw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "62iu37ZuMnw_000030.events.json",
+  "video": "62iu37ZuMnw_000030.video_tags.json",
+  "caption": "62iu37ZuMnw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "impact or explosion",
+   "audioset_labels": [
+    "Explosion",
+    "Eruption",
+    "Boom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "mechanical device with moving parts (possible but unconfirmed source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Three overlapping tagger events at 2.25-3.85 s, all weak (conf 0.09-0.13), and the caption mentions a generic impact at a similar point. The visible mechanical device could produce it, but the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at 0.95-1.6 s with confidence 0.12, weak in both PANNs (0.11) and BEATs (0.14). The caption does not mention a vehicle and no vehicle is visible."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "One very brief event at 6.1-6.4 s with confidence 0.1, weak in both taggers and not supported by the caption."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard wheels",
+   "reason": "Only the caption mentions a skateboard rolling, with no tagger event. No skateboard is visible, and the caption may be inaccurate."
+  },
+  {
+   "name": "bicycle or tricycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only the caption mentions a bicycle or tricycle, with no tagger event and no visible bicycle."
+  },
+  {
+   "name": "video game sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "video game sound",
+   "reason": "Only the caption mentions a video game sound, with no tagger event and nothing visible that would produce it."
+  }
+ ],
+ "notes": "All tagger events are weak (confidence 0.09-0.15), and the caption's sounds (skateboard, video game, bicycle) are largely unsupported by the taggers. Nothing is marked for removal. The video shows a mechanical device, which could account for the impact-like sound, but its source is not confirmed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2631,
+  "output_tokens": 2107
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSGsGyF3UFs8Yj5s"
+}

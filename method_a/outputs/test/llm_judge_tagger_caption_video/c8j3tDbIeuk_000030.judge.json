@@ -1,0 +1,103 @@
+{
+ "clip_id": "c8j3tDbIeuk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c8j3tDbIeuk_000030.events.json",
+  "video": "c8j3tDbIeuk_000030.video_tags.json",
+  "caption": "c8j3tDbIeuk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cash register being used on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "The cash register is clearly visible and shown being used, and the caption also describes a cash register sound. The 8.3-10.01 s event is supported by both taggers (conf 0.42). The 0.3-0.65 s event (conf 0.08) and the 2.55-3.85 s event (conf 0.19, only PANNs fairly confident) are weak, but the source is visible either way, so nothing is removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "start": 7.8,
+     "end": 8.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption describes a man speaking, but its speech yes/no answer is false. Only BEATs detects the Speech events (conf 0.51 and 0.57; PANNs at 0.01 and 0.03), so the evidence conflicts. No person is visible or speaking on screen, so the sound may be off-screen, but it is kept as uncertain."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event (0.3 s) with low confidence (0.19), with PANNs at 0.12 and BEATs at 0.25. The caption reports no music and no background score."
+  },
+  {
+   "name": "beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "cash register, which could produce beeps",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep",
+   "reason": "The caption mentions a series of beeps, but no audio event supports it and it has no timing. The cash register on screen could produce such sounds, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, and no people are visible. The cash register is the only clearly visible sound source. Speech is inconsistent between the caption and the taggers, so it is left uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2656,
+  "output_tokens": 2057
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzACrdXq38Zfcp42M"
+}

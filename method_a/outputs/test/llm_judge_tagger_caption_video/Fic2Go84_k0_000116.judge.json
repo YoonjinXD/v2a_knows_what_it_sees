@@ -1,0 +1,80 @@
+{
+ "clip_id": "Fic2Go84_k0_000116",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Fic2Go84_k0_000116.events.json",
+  "video": "Fic2Go84_k0_000116.video_tags.json",
+  "caption": "Fic2Go84_k0_000116.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (BEATs 0.72, PANNs 0.33) and the caption describes an instrumental funk track. No instrument or musician is visible, only two people on a trampoline, so the music has no on-screen source."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in 0.0-5.6 s and 8.65-10.02 s, and the caption says a man speaks about the trampoline. The video reports no one speaking on screen, and the people shown are jumping, so the speech is off-screen."
+  },
+  {
+   "name": "car engine and vehicle driving away",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption mentions a car engine starting and a vehicle driving away, with no matching audio event. The video shows only a trampoline and trees, so the sound is unconfirmed and is not removed."
+  }
+ ],
+ "notes": "The video lists a possible trampoline bouncing sound, but no audio event or caption supports it, so it is not listed as a separate sound. The two speech events are merged into one sound with two spans.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2534,
+  "output_tokens": 1328
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8fkHP13Qen5UHkq"
+}

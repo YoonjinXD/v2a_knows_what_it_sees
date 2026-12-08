@@ -1,0 +1,65 @@
+{
+ "clip_id": "w4iq4qYdu2k_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "w4iq4qYdu2k_000015.events.json",
+  "video": "w4iq4qYdu2k_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cars driving through a busy intersection",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels cover the whole clip, and the video shows multiple cars driving through the intersection. The Vehicle event spans the full clip at 0.5 confidence, and the car events are consistent with the visible traffic."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "cars at the intersection, possibly braking or turning",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Skidding (0.5 confidence, stronger in BEATs at 0.69 than PANNs at 0.3) and a brief tire squeal overlap around 5.75-7.35s. Cars are visible, but no specific skidding vehicle is confirmed, so the evidence is mixed."
+  }
+ ],
+ "notes": "Car and vehicle labels are hierarchy duplicates of one traffic sound and were merged. No people speak or sing on screen, and no instruments or overlays are present. The tire squeal is kept as uncertain rather than removed, since removing a possibly on-screen sound is the worse error.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2471,
+  "output_tokens": 974
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hw8iKtqKSZ5aHWi7"
+}

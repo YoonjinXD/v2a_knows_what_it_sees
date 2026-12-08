@@ -1,0 +1,87 @@
+{
+ "clip_id": "G5jekk6z4tQ_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "G5jekk6z4tQ_000045.events.json",
+  "video": "G5jekk6z4tQ_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.48 and 0.46), but the video reports no one speaking or singing on screen, and the people shown are walking. The speech is likely narration or voice-over, or people out of frame."
+  },
+  {
+   "name": "door",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door sliding",
+   "reason": "Door (0.10) and Sliding door (0.06) are low-confidence, and BEATs scores are very weak (0.03 and 0.01). No door action is described, so the sound is too weakly supported to believe."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 8.0 to 10.01 s with moderate confidence (0.52). No musical instrument or performer is visible, and the video has an edited overlay, which suggests added background music."
+  }
+ ],
+ "notes": "Speech segments are merged across the gap because they share a label. The short door events are treated as one weak detection. The video has no visible speaker or instrument, so the speech and music are judged off-screen.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2191,
+  "output_tokens": 1048
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gxbr5nbK5gKBgPTD"
+}

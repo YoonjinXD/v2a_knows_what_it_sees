@@ -1,0 +1,68 @@
+{
+ "clip_id": "ePS2u0DXIMA_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ePS2u0DXIMA_000010.events.json",
+  "video": "ePS2u0DXIMA_000010.video_tags.json",
+  "caption": "ePS2u0DXIMA_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (Music conf 0.49, BEATs 0.67) and the caption confirms music is present. The video is a static image of a coastal town with no visible instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "zither / plucked string instrument",
+   "audioset_labels": [
+    "Zither",
+    "Plucked string instrument",
+    "Pizzicato",
+    "Mandolin"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "zither",
+   "reason": "The caption describes a zither playing a melody, and Zither is tagged across the clip at conf 0.3. Plucked string, pizzicato and mandolin labels are overlapping hierarchy variants of the same plucked sound, and the mandolin hits at 5.1-6.1 s are very weak (conf 0.11). No musical instrument is visible in the video, so the sound is off-screen."
+  }
+ ],
+ "notes": "The video shows waves crashing against rocks, but no audio event or caption mentions water sound, so no water sound is listed. The caption also mentions a sitar, which no tagger reports; it is part of the music description and not a separate sound. The 5.1-6.1 s mandolin event is weak and was merged into the zither sound rather than kept as a separate false detection.",
+ "remove": [
+  "background music",
+  "zither"
+ ],
+ "usage": {
+  "input_tokens": 2803,
+  "output_tokens": 1456
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAxH1B3MUMWtwfXs"
+}

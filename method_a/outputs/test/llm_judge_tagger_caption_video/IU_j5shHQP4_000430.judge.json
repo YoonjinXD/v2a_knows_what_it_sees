@@ -1,0 +1,84 @@
+{
+ "clip_id": "IU_j5shHQP4_000430",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IU_j5shHQP4_000430.events.json",
+  "video": "IU_j5shHQP4_000430.video_tags.json",
+  "caption": "IU_j5shHQP4_000430.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toilet flush",
+   "reason": "Single brief event at 0.08 confidence, heard only by PANNs (0.15) with BEATs at 0.0. The caption does not mention it and nothing on screen suggests a toilet."
+  },
+  {
+   "name": "Boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "Very brief event at 0.09 confidence, heard only by PANNs (0.17) with BEATs at 0.0. The caption does not describe a boom, though it mentions a crash at a similar point in the clip."
+  },
+  {
+   "name": "Car crash and debris breaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "car driving over a line of cans on wet snow (possible source of the crash and debris sounds)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car crash",
+   "reason": "The caption describes a car crash and debris breaking, but no audio event supports it and it has no timing. The video shows a car driving over cans, which could produce such sounds, so the evidence is too thin to decide."
+  },
+  {
+   "name": "Footsteps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption mentions footsteps walking away, but no audio event or visible person supports it. It has no timing and may not be present."
+  }
+ ],
+ "notes": "Both tagger events are very low confidence and each is heard by only one model, so they are likely false detections. The caption's crash and footsteps descriptions have no audio events, so they are kept as uncertain and not removed. No speech or music is reported. The video has edited overlay flags, which the judge did not weigh.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2441,
+  "output_tokens": 1365
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYmea8BdK59K1qpK"
+}

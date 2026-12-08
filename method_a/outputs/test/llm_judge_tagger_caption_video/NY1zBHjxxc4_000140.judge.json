@@ -1,0 +1,155 @@
+{
+ "clip_id": "NY1zBHjxxc4_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NY1zBHjxxc4_000140.events.json",
+  "video": "NY1zBHjxxc4_000140.video_tags.json",
+  "caption": "NY1zBHjxxc4_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Single brief event at 0.14 confidence, weak in both taggers, and the caption reports no music."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Environmental noise",
+    "Outside, rural or natural",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes distant birds chirping, and the taggers agree at low confidence (about 0.1 to 0.15), but no birds are visible in the barren landscape."
+  },
+  {
+   "name": "livestock vocalizations (sheep, goat, cow)",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals",
+    "Cattle, bovinae",
+    "Animal",
+    "Bleat",
+    "Goat",
+    "Moo",
+    "Sheep"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "two animals walking across the landscape",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Sheep, bleat and moo events are strong, with BEATs confident on the moo, and the caption describes a cow mooing. Two animals are visible, though their species is not confirmed."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "two animals walking across the landscape",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Two overlapping livestock and animal events at about 0.27 to 0.29 confidence, with visible animals on screen. The caption does not mention this sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.85
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The first event is heard only by BEATs at 0.55, and the second is weak in PANNs at 0.19. The caption reports no speech, so the detections are inconsistent."
+  },
+  {
+   "name": "man grunting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man grunting",
+   "reason": "The caption mentions a man grunting, but no audio event supports it and it has no timing. No person is visible on screen."
+  },
+  {
+   "name": "faint rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling",
+   "reason": "The caption mentions a faint rustling sound with no matching audio event. The video lists possible wind rustling and footsteps, which is too thin to decide."
+  }
+ ],
+ "notes": "The caption and the taggers agree on distant birds and on livestock vocalizations. The livestock calls are judged on-screen because animals are visible, though the species is not confirmed. The bird sound is the only removal candidate.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 3365,
+  "output_tokens": 2989
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxFN7AmRJetB8cg8v"
+}

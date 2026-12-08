@@ -1,0 +1,47 @@
+{
+ "clip_id": "JRIKh0r_We8_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JRIKh0r_We8_000098.events.json",
+  "video": "JRIKh0r_We8_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drum playing",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums in front of a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Percussion and drum labels span the whole clip, and the video shows a man playing conga drums throughout, so the visible instrument plausibly accounts for the sound. The Music and Wood block labels are weak but consistent with the same drumming, and the sound is not removed."
+  }
+ ],
+ "notes": "All tagger events are hierarchy duplicates or weak overlapping labels for one percussion performance. Confidences are low to moderate (0.19 to 0.54), but the visible source matches the audio, so no separate off-screen music is assumed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2370,
+  "output_tokens": 743
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDEJoM5dUT2SJMTH"
+}

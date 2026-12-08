@@ -1,0 +1,116 @@
+{
+ "clip_id": "2JpvRGz5Dq0_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2JpvRGz5Dq0_000001.events.json",
+  "video": "2JpvRGz5Dq0_000001.video_tags.json",
+  "caption": "2JpvRGz5Dq0_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ratchet and pawl mechanism",
+   "audioset_labels": [
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ratchet mechanism",
+   "reason": "The caption describes a ratchet and pawl sound at the start, which supports the tagger events, but both taggers are very weak (confidence 0.06 to 0.10) and the static snake image shows no mechanical source. The evidence conflicts, so it is left unremoved."
+  },
+  {
+   "name": "snake hiss-like sound",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    },
+    {
+     "start": 6.1,
+     "end": 6.65
+    },
+    {
+     "start": 7.4,
+     "end": 7.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "BEATs hears these events fairly strongly (0.35 to 0.72) but PANNs barely does (0.00 to 0.14), and the caption describes birds rather than a snake. A snake is visible on screen, so it may be the source, but the evidence is inconsistent."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [
+    "Bicycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only very weak tagger scores (0.06 to 0.08 confidence) support these events, the caption does not mention a bicycle, and no bicycle is visible."
+  },
+  {
+   "name": "bird song",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "The caption describes a bird vocalizing and singing, but no audio event supports this and no bird is visible in the snake scene, so it has no timing and is not removed."
+  }
+ ],
+ "notes": "The clip is a static image of a snake in grass. No speech or music is reported by the caption or the taggers. Every sound is either weakly supported or uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2940,
+  "output_tokens": 2185
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9ueoYj2h5zkJMDn"
+}

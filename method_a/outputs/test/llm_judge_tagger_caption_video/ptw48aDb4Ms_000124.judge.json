@@ -1,0 +1,86 @@
+{
+ "clip_id": "ptw48aDb4Ms_000124",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ptw48aDb4Ms_000124.events.json",
+  "video": "ptw48aDb4Ms_000124.video_tags.json",
+  "caption": "ptw48aDb4Ms_000124.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (jazz, instrumental)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip from both taggers (confidence 0.68) and the caption describes instrumental jazz with no background_score flag. No instrument or performer is visible, and the video has an edited overlay, so the music was likely added in editing."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The Piano event is brief (0.6 s) with very low confidence (0.13, PANNs 0.11, BEATs 0.16). The caption mentions piano only at the start of the clip, which does not match the event timing, so the detection is too weak to trust."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Only the caption mentions a guitar, with no matching audio event and no timing. No instrument is visible, so the caption may be wrong and the sound is never removed."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Only the caption mentions a violin, with no matching audio event and no timing. No instrument is visible, so the caption may be wrong and the sound is never removed."
+  }
+ ],
+ "notes": "The music is treated as one sound. The caption's list of instruments (piano, guitar, violin) is not confirmed by the tagger events. Cat mewing and purring appear only as possible sounds in the video description, not in the audio evidence, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2524,
+  "output_tokens": 1349
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbkUnY4EndmJk3Vi"
+}

@@ -1,0 +1,116 @@
+{
+ "clip_id": "BR_GZnsBJT4_000045",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BR_GZnsBJT4_000045.events.json",
+  "video": "BR_GZnsBJT4_000045.video_tags.json",
+  "caption": "BR_GZnsBJT4_000045.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "engine or motorcycle sound",
+   "audioset_labels": [
+    "Engine",
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "engine idling",
+   "reason": "The caption describes an engine idling at the start, and both taggers report engine, motorcycle and vehicle sounds at low-to-moderate confidence (0.13 to 0.37). The video shows only grazing cows, a fence and an open field, with no vehicle or motorcycle visible, so the source is off-screen."
+  },
+  {
+   "name": "animal vocalization (mooing)",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.6,
+     "end": 3.6
+    },
+    {
+     "start": 8.25,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "cows grazing in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "The caption mentions mooing and the BEATs tagger hears animal sounds at 0.6 or higher, though PANNs gives 0. The video shows cows grazing in view, so the source is on screen. The roaring-cat label is a mislabel of the same animal sound."
+  },
+  {
+   "name": "speech (brief weak detections)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events have confidence 0.16 and 0.2, and each is heard only weakly by both taggers. The caption reports no speech and no people are visible, so these are likely false detections."
+  },
+  {
+   "name": "speech (mid-clip)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The tagger gives moderate confidence (0.47; PANNs 0.34, BEATs 0.59), but the caption reports no speech and no people are visible. The evidence conflicts, so the sound is left unremoved."
+  }
+ ],
+ "notes": "Engine, motorcycle and vehicle events were merged into one low-confidence vehicle sound. The animal events were merged with the caption's mooing. The low-confidence speech events were split by confidence and caption agreement.",
+ "remove": [
+  "engine idling"
+ ],
+ "usage": {
+  "input_tokens": 3236,
+  "output_tokens": 2102
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8iaV5Px5TeVoVxD"
+}

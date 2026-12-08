@@ -1,0 +1,66 @@
+{
+ "clip_id": "fTGzxGJUcfw_000025",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fTGzxGJUcfw_000025.events.json",
+  "video": "fTGzxGJUcfw_000025.video_tags.json",
+  "caption": "fTGzxGJUcfw_000025.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at 3.5-4.15 s with very low confidence (0.08; PANNs 0.11, BEATs 0.05), and the caption does not describe a matching ambient sound at that time, so the detection is too weak to trust."
+  },
+  {
+   "name": "constant hissing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "The caption describes a constant hissing sound, but no audio event supports it and it has no timing, so it may not be real and is not removed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "chipmunk on a rock (could plausibly make chirping sounds, but no bird or chipmunk vocalisation is confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption reports a bird chirping, with no matching audio event, and the video shows only a chipmunk, so the source is unclear and the sound is not removed."
+  }
+ ],
+ "notes": "Only one tagger event exists, and it is weak and brief. The caption's hissing and chirping have no audio events, so they are listed as uncertain without timing. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2360,
+  "output_tokens": 1236
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgTWMpNoc55rrUhE"
+}

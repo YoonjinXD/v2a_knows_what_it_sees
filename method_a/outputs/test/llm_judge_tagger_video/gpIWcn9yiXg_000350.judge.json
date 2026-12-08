@@ -1,0 +1,75 @@
+{
+ "clip_id": "gpIWcn9yiXg_000350",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gpIWcn9yiXg_000350.events.json",
+  "video": "gpIWcn9yiXg_000350.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "harp music",
+   "audioset_labels": [
+    "Harp",
+    "Pizzicato",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "person playing a harp in front of a curtain",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "Harp and pizzicato events cover most of the clip, and the video shows a person playing a harp, so the source is visible. Brief musical instrument events overlap the same sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The generic Music label is weak (confidence 0.32) and may simply be the harp performance itself, which is visible; it is not clearly a separate added score."
+  }
+ ],
+ "notes": "The harp is visible and plays through the clip, so its events are kept as on-screen. The generic Music tag is likely a hierarchy duplicate of the harp, and it is left unremoved as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2307,
+  "output_tokens": 437
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iXMeaNa1J58Lg9pa"
+}

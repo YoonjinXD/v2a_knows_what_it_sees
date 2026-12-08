@@ -1,0 +1,73 @@
+{
+ "clip_id": "lDpJ-RBGMQc_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lDpJ-RBGMQc_000180.events.json",
+  "video": "lDpJ-RBGMQc_000180.video_tags.json",
+  "caption": "lDpJ-RBGMQc_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet",
+    "Liquid",
+    "Fill (with liquid)",
+    "Sink (filling or washing)",
+    "Inside, small room"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "person cleaning the fish tank with a siphon tool, which plausibly produces the water sound",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Water and water tap events from both taggers span 0 to 5.45 s, and the caption describes a tap running and water filling a container. The video shows a person cleaning a fish tank with a siphon, so the water source is on screen. The short Liquid, Fill and Sink events are merged into this sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events from both taggers cover most of the clip, and the caption reports a man speaking and answers yes to speech without voice-over. The video shows one person cleaning a tank who is not speaking on screen, so the voice has no visible source."
+  }
+ ],
+ "notes": "Water sound is well supported and its source is visible. Speech is the only sound removed; the speaker is not on screen. The possible vacuuming sound from the video description has no audio event or caption support, so it is not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2816,
+  "output_tokens": 1213
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzW3U4TByH8qXrsMY"
+}

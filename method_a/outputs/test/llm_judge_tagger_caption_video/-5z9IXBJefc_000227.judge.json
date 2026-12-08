@@ -1,0 +1,114 @@
+{
+ "clip_id": "-5z9IXBJefc_000227",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-5z9IXBJefc_000227.events.json",
+  "video": "-5z9IXBJefc_000227.video_tags.json",
+  "caption": "-5z9IXBJefc_000227.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two people seated playing traditional drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Drum and Percussion taggers fire across the whole clip (confidences 0.23 and 0.38), the caption describes a drum roll, and the video shows drums being played."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected across the whole clip (confidence 0.6, both taggers) and the caption reports music with tabla, sitar and electronic beats, but the caption says it is not a background score and the video shows only drums and a tambourine, so the source of the melodic and electronic parts is unclear."
+  },
+  {
+   "name": "tambourine jingle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "tambourine visible among instruments",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "Only the caption mentions a tambourine jingle and no tagger reports it; a tambourine is visible, but the caption has no timing and may be wrong."
+  },
+  {
+   "name": "tubular bells",
+   "audioset_labels": [
+    "Tubular bells"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bell chime",
+   "reason": "A brief 0.6 s event heard only by BEATs (PANNs 0.0, mean confidence 0.29), though the caption mentions a bell chime; the evidence is too weak to trust."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "Two low-confidence events (0.22 and 0.21) with weak PANNs scores, and the caption mentions a wood block struck near the end; no wood block is visible, but the drumming may explain the sound, so it stays uncertain."
+  }
+ ],
+ "notes": "The clip is a drumming performance by two seated people. Drumming is clearly on screen. Background music is present but its source is ambiguous. Nothing is removed because the only candidates are uncertain or on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2779,
+  "output_tokens": 906
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPo1aVrFMgM4MwnD"
+}

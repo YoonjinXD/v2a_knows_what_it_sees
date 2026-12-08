@@ -1,0 +1,59 @@
+{
+ "clip_id": "D8LW5sTsIlc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D8LW5sTsIlc_000030.events.json",
+  "video": "D8LW5sTsIlc_000030.video_tags.json",
+  "caption": "D8LW5sTsIlc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer-like sound (low-confidence tagger events)",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Both Hair dryer events have very low confidence (0.18 and 0.10); BEATs scores them at 0.02, so only PANNs weakly hears them. The caption does not mention a hair dryer, and no hair dryer is visible on screen."
+  },
+  {
+   "name": "power tool drilling and ratchet sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power tool drilling",
+   "reason": "The caption describes drilling at the start and end and a ratchet mechanism in between, but no audio event supports these and no timing is given. The video shows only a ZX Printer, which could make mechanical noise, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The only audio events are weak hair dryer detections that the caption does not support, and the visible source is a ZX Printer, which the video suggests may make clicking or whirring sounds that no tagger reports. The caption's drilling and ratchet sounds have no timing and are kept as uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2430,
+  "output_tokens": 1158
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzya2j6W8XMTuVUZt"
+}

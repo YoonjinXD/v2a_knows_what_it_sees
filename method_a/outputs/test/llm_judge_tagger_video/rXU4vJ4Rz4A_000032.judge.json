@@ -1,0 +1,43 @@
+{
+ "clip_id": "rXU4vJ4Rz4A_000032",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rXU4vJ4Rz4A_000032.events.json",
+  "video": "rXU4vJ4Rz4A_000032.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "footsteps on snow",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "a person walking on a snowy path",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "Only one brief event at low confidence (0.17; PANNs 0.13, BEATs 0.21), so the detection is too weak to trust, though a walking person is visible. Not removed since it is not off-screen."
+  }
+ ],
+ "notes": "Single weak footstep event. The visible walking person would match it if real, but the audio evidence is too thin to confirm the sound is present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1933,
+  "output_tokens": 239
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gcWkyBi6UDcsCiMb"
+}

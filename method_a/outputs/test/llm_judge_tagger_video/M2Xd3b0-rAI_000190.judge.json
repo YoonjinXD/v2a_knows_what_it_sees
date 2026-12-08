@@ -1,0 +1,103 @@
+{
+ "clip_id": "M2Xd3b0-rAI_000190",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "M2Xd3b0-rAI_000190.events.json",
+  "video": "M2Xd3b0-rAI_000190.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.65
+    },
+    {
+     "start": 2.9,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (confidence 0.57 and 0.61, both taggers moderately agree) span most of the clip, but the video reports zero people on screen and no one speaking, so the voice has no visible source."
+  },
+  {
+   "name": "printer",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.05
+    }
+   ],
+   "visible_source": "Canon printer on a desk",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "printer",
+   "reason": "A printer is visible, so the sound could be on screen, but the tagger confidence is low (0.31) and PANNs barely hears it (0.05), so the evidence is thin."
+  },
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "Brief, low-confidence event (0.26; PANNs 0.18) with no cash register visible in the scene."
+  },
+  {
+   "name": "drawer open or close",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer opening",
+   "reason": "Very low confidence (0.08) heard only weakly by BEATs (0.04 and PANNs 0.12) and no drawer is visible."
+  }
+ ],
+ "notes": "The speech events were merged into one sound. The printer may be on screen, but its evidence is weak and it is not removed. The clip's only visible action is a person moving the printer, which produces a sliding sound rather than a tagged event.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2190,
+  "output_tokens": 1293
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpC6UBmnyJQNXj2w"
+}

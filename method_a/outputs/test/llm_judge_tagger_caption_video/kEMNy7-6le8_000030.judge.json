@@ -1,0 +1,104 @@
+{
+ "clip_id": "kEMNy7-6le8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kEMNy7-6le8_000030.events.json",
+  "video": "kEMNy7-6le8_000030.video_tags.json",
+  "caption": "kEMNy7-6le8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (0.45 confidence), and the caption describes a folk tune with accordion. No instrument or performer is visible, the video has an edited overlay, and the caption says it is not a background score, so the source is most likely added or off-screen."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.9,
+     "end": 5.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Only BEATs hears a brief accordion event (0.53 vs PANNs 0.02). It is most likely part of the music bed rather than a separate sound, and no accordion is visible."
+  },
+  {
+   "name": "harpsichord",
+   "audioset_labels": [
+    "Harpsichord"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harpsichord",
+   "reason": "Both taggers give a weak, low-confidence event (0.17 average; 0.20 PANNs, 0.13 BEATs). The caption does not mention it, and no instrument is visible."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "people laughing at the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Only the caption reports laughter at the start, with no audio event and no timing. Laughing people are visible, so the sound may be on-screen, but the evidence is thin."
+  },
+  {
+   "name": "clock ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "Only the caption mentions a tick at the end, with no audio event and no timing. No visible source produces it, so it may not be there."
+  }
+ ],
+ "notes": "The caption reports no speech, but the video shows four people speaking, so speech is not listed as a separate sound. The music is judged off-screen because no musician is visible, though the caption's background_score=false answer conflicts with that. The accordion and harpsichord events are weak and probably belong to the music bed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2506,
+  "output_tokens": 1946
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzATMFNi83eWTzgdR"
+}

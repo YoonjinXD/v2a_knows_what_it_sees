@@ -1,0 +1,94 @@
+{
+ "clip_id": "EBEXWRdUZB8_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EBEXWRdUZB8_000024.events.json",
+  "video": "EBEXWRdUZB8_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cello playing",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Double bass",
+    "Musical instrument",
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing cello",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Cello and bowed-string labels cover the whole clip with moderate confidence from both taggers, and the video shows a person playing a cello. The double bass label is likely a hierarchy or confusion artifact of the same instrument."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged in two segments with moderate confidence from both taggers, but the video reports no one speaking on screen and the only visible person is playing the cello. This suggests narration or voice-over."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Guitar and plucked-string labels are brief and very low confidence (about 0.09 to 0.10), with weak scores from both taggers. No guitar is visible, so these are most likely false detections."
+  }
+ ],
+ "notes": "The cello is clearly visible and accounts for the sustained music, including the overlapping Music and Musical instrument labels. The speech is the only sound removed, since nobody on screen is speaking. The guitar events are too weak to trust and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2984,
+  "output_tokens": 1373
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpwX4xqQ8asg3q4o"
+}

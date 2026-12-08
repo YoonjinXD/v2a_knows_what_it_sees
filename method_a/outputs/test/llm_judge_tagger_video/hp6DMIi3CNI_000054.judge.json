@@ -1,0 +1,90 @@
+{
+ "clip_id": "hp6DMIi3CNI_000054",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hp6DMIi3CNI_000054.events.json",
+  "video": "hp6DMIi3CNI_000054.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers report animal and bark labels at moderate confidence (about 0.3) in two spans, but the video shows only a girl cleaning a blackboard and no dog or other animal."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 4.5 s to the end (confidence 0.48, BEATs 0.61), but the video reports no one speaking or singing on screen; the only visible person is a girl cleaning silently, so the voice is likely off-screen."
+  },
+  {
+   "name": "cupboard open or close",
+   "audioset_labels": [
+    "Cupboard open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cupboard door",
+   "reason": "A single brief event at 3.5 to 3.85 s with very low confidence (0.08), and BEATs scores only 0.02, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Dog barking and speech both have no visible source and are removed as off-screen. The girl's scrubbing may produce scratching sounds, but no tagger reports them, so they are not listed. Speech verdict is off_screen because no one on screen speaks, though the voice could be a classroom recording or narration.",
+ "remove": [
+  "dog barking",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2646,
+  "output_tokens": 1282
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGyY2LFEzVDRBK5Q"
+}

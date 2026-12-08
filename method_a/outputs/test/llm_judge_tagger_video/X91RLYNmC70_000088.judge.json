@@ -1,0 +1,55 @@
+{
+ "clip_id": "X91RLYNmC70_000088",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X91RLYNmC70_000088.events.json",
+  "video": "X91RLYNmC70_000088.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two cats standing on the tiled patio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Animal, Cat, Domestic animals and Meow events are heard across the clip with high confidence from both taggers, and two cats are visible on screen. The weak Caterwaul events are hierarchy overlaps of the same vocalization."
+  }
+ ],
+ "notes": "Single merged sound. The Caterwaul events are low confidence (0.14 to 0.36) and are treated as part of the cat vocalization rather than a separate sound. Gaps between spans (6.15 to 6.4 and 8.0 to 8.95) are left as they are.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3079,
+  "output_tokens": 614
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iX76zdgtLWK6AyqP"
+}

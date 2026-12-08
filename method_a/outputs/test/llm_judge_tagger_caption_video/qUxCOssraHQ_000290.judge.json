@@ -1,0 +1,130 @@
+{
+ "clip_id": "qUxCOssraHQ_000290",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qUxCOssraHQ_000290.events.json",
+  "video": "qUxCOssraHQ_000290.video_tags.json",
+  "caption": "qUxCOssraHQ_000290.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly tagged (conf 0.63, both models) and the caption reports speech with no voice-over, naming a child, a woman and a man. The video shows two people swimming and reports no one speaking on screen, so the speaker's source is unclear."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 4.6
+    },
+    {
+     "start": 5.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music in both segments (0.69 and 0.70) but PANNs is weak (0.08 and 0.30). The caption says there is no music, and no instrument or performer is visible, so the evidence conflicts."
+  },
+  {
+   "name": "speech babble and chatter",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble",
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 4.9,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech babble",
+   "reason": "Several short events have low confidence (0.09 to 0.31), and the stronger one is heard only by BEATs. The caption describes clear speech, so these tagger events look like weak overlaps of the main speech."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outside urban ambience",
+   "reason": "Two brief events at about 0.09 to 0.10 confidence, each heard weakly by one or both taggers. The caption does not mention them and the scene is a rocky shore with no urban setting."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water flowing and splashing around swimming children",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water splashing at the start, but no audio event supports it and the caption gives no timing. The water is visible, so the sound may be on screen."
+  }
+ ],
+ "notes": "Speech is the main sound and the video does not show anyone speaking, so its source is unresolved. Music is tagged by only one model and denied by the caption, so it is left uncertain. Nothing is removed in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2882,
+  "output_tokens": 2007
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1AUwUNnUbWpGFHph"
+}

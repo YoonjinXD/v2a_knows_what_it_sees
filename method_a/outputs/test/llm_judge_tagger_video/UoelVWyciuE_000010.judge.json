@@ -1,0 +1,52 @@
+{
+ "clip_id": "UoelVWyciuE_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UoelVWyciuE_000010.events.json",
+  "video": "UoelVWyciuE_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Purr",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cat purring",
+   "reason": "Taggers hear purring and cat labels at moderate confidence (about 0.4 to 0.6) in two segments, but the video shows only two dogs on a bed with no cat visible, and dogs do not purr. The source is not on screen, so it is off-screen."
+  }
+ ],
+ "notes": "Animal, Purr, Cat and Domestic animals events in both time windows were merged into one cat purring sound. The visible dogs are not a plausible source for purring, so the sound is judged off-screen rather than uncertain.",
+ "remove": [
+  "cat purring"
+ ],
+ "usage": {
+  "input_tokens": 2389,
+  "output_tokens": 733
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1irCdvPLD6MbhjH1r"
+}

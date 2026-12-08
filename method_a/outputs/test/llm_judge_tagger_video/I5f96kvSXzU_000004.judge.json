@@ -1,0 +1,71 @@
+{
+ "clip_id": "I5f96kvSXzU_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "I5f96kvSXzU_000004.events.json",
+  "video": "I5f96kvSXzU_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car horn honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The horn is tagged at moderate confidence (0.52, both taggers agree), but the video is a static close-up of an engine bay with no horn or person visibly producing it. The engine bay does depict a car, so the source is plausibly present but not shown, and the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "distant vehicle sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "These overlapping hierarchy labels are brief and low-confidence (mostly 0.07 to 0.3), with the weak Car and Outside labels barely above noise. No vehicle or urban scene is visible, so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Static image of a car engine bay with no people or sound sources visible. The horn event is the only moderately confident sound and is left undecided rather than removed, because the depicted car could plausibly be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2471,
+  "output_tokens": 1353
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h34bZwnXW65eu1Mp"
+}

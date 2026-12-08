@@ -1,0 +1,75 @@
+{
+ "clip_id": "ddeSMfFLYTI_000420",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ddeSMfFLYTI_000420.events.json",
+  "video": "ddeSMfFLYTI_000420.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Telephone bell ringing",
+    "Ringtone",
+    "Telephone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "Gigaset phone in the close-up, though its screen shows a static menu and no ringing is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Both taggers hear phone-like ringing in three bursts, but confidences are low to moderate (0.24 to 0.38, with several events under 0.2). A phone is visible, but the static image shows only a menu, so it is unclear whether the phone is the source."
+  },
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [
+    "Bicycle bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    },
+    {
+     "start": 6.15,
+     "end": 6.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle bell",
+   "reason": "Only BEATs hears a bicycle bell (PANNs scores 0.0 in both events), and no bicycle is visible. The sound is likely a misclassification of the phone ringing."
+  }
+ ],
+ "notes": "Static image with an edited overlay of a phone menu. The phone-ringing cluster is not removed because the source is only weakly supported and the phone itself is depicted; the bicycle bell is a weak, single-tagger detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2592,
+  "output_tokens": 1483
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iswPC8hfux7tiWBX"
+}

@@ -1,0 +1,119 @@
+{
+ "clip_id": "E9CrHaJJ8I8_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E9CrHaJJ8I8_000130.events.json",
+  "video": "E9CrHaJJ8I8_000130.video_tags.json",
+  "caption": "E9CrHaJJ8I8_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across most of the clip with moderate confidence (0.6), and the caption describes orchestral music with brass, timpani and choir. No instrument or performer is visible, and the video shows only a walking character in a desert ruin, so the music is added in editing."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani",
+    "Musical instrument",
+    "Percussion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "timpani",
+   "reason": "Timpani is heard from 1.9 to 5.3 s (confidence 0.55), with weaker overlapping instrument and percussion labels, and the caption names timpani. No musical instrument is visible in the frames, so the source is off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 5.3 to 6.7 s (confidence 0.5, beats 0.7) and the caption reports a man speaking, but it is not a voice-over. The video shows no one speaking on screen; the only person is a silent armored character walking."
+  },
+  {
+   "name": "scary music",
+   "audioset_labels": [
+    "Scary music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.55,
+     "end": 2.05
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scary music",
+   "reason": "Two brief events are tagged as scary music with low confidence (0.36 and 0.09). PANNs scores one as 0.0 and the other as 0.11, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh sound",
+   "reason": "The caption mentions a whoosh at the start and end of the clip, but no audio event supports it and it has no timing. It may not be present, so it is left in place."
+  }
+ ],
+ "notes": "Music and timpani are heard with no visible instrument, so both are removed as off-screen, along with the man speaking, who is not shown on screen. The weak scary-music events are treated as false detections. The whoosh is caption-only and is kept.",
+ "remove": [
+  "background music",
+  "timpani",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2767,
+  "output_tokens": 2038
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzACnH2f7EwvSYv1a"
+}

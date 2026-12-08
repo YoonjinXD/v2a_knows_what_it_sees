@@ -1,0 +1,105 @@
+{
+ "clip_id": "g1DRqWpcyrk_000079",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g1DRqWpcyrk_000079.events.json",
+  "video": "g1DRqWpcyrk_000079.video_tags.json",
+  "caption": "g1DRqWpcyrk_000079.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sewing machine mechanical clicking",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 0.6,
+     "end": 1.35
+    },
+    {
+     "start": 1.65,
+     "end": 2.05
+    },
+    {
+     "start": 2.45,
+     "end": 3.35
+    },
+    {
+     "start": 3.85,
+     "end": 5.65
+    },
+    {
+     "start": 6.1,
+     "end": 6.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "sewing machine",
+   "reason": "Repeated mechanical gear and ratchet sounds are tagged by both models (BEATs strong, PANNs near zero) and the caption describes a sewing machine. The video shows only a gas stove, a pot and glass jars, with no sewing machine in view, so the source is off-screen."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech over 6.1-10.0 s has moderate confidence (0.52) and the caption confirms a woman speaking with no voice-over flagged. The video shows no people, so the speaker is not on screen."
+  },
+  {
+   "name": "typewriter click",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event at 0.3 s with confidence 0.05, PANNs 0.1 and BEATs 0.01. The caption does not mention it and nothing visible suggests a typewriter, so it is likely a false detection."
+  }
+ ],
+ "notes": "Boiling water is visible on screen (pot on a gas stove) but no audio event or caption mentions it, so it is not listed as a sound. The mechanical sound is judged off-screen because the caption's sewing machine is not depicted; this rests on the caption and the tagger labels together.",
+ "remove": [
+  "sewing machine",
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3423,
+  "output_tokens": 1619
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwmqPPWWnZVwBLNks"
+}

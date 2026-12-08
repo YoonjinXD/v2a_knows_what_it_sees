@@ -1,0 +1,72 @@
+{
+ "clip_id": "q221aOp6MDo_000033",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q221aOp6MDo_000033.events.json",
+  "video": "q221aOp6MDo_000033.video_tags.json",
+  "caption": "q221aOp6MDo_000033.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cordless phone shown in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Three taggers' labels cover two windows of ringing (3.2-5.45 s and 8.95-10.0 s) with low-to-moderate confidence (0.21-0.37), and the caption independently describes telephone ringing. The cordless phone is the visible source, so the sound is on screen."
+  },
+  {
+   "name": "high-pitched buzzing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched buzzing",
+   "reason": "Only the caption mentions a high-pitched buzzing sound at the start; no tagger event supports it, so its timing and presence are unknown."
+  },
+  {
+   "name": "scraping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scraping",
+   "reason": "Only the caption mentions a scraping sound between the two ringings; no tagger event supports it, so it may not be present."
+  }
+ ],
+ "notes": "Static image of a cordless phone. The phone ringing is attributed to the visible phone and is kept. The buzzing and scraping come only from the caption, so they are uncertain and never removed. The ringing events are merged across overlapping taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2620,
+  "output_tokens": 992
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzN7PdR7W3QeckgDN"
+}

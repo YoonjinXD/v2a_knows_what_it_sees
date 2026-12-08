@@ -1,0 +1,49 @@
+{
+ "clip_id": "NZX4gl4kGRY_000504",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NZX4gl4kGRY_000504.events.json",
+  "video": "NZX4gl4kGRY_000504.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electric piano",
+    "Piano",
+    "Keyboard (musical)",
+    "New-age music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with 0.69 confidence, and both taggers agree on it. The piano and keyboard labels are weak (about 0.1 to 0.23) but fall within the same music bed. The video is a static image of a living room with no visible instrument or performer, and it has edited overlays, so the music is most likely added in editing."
+  }
+ ],
+ "notes": "The piano and keyboard events are low-confidence and sit inside the music span, so they are merged into one music sound rather than listed separately. No people or instruments are visible, so nothing on screen produces the sound.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2472,
+  "output_tokens": 618
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h9WUqpzPmZ6aYTbZ"
+}

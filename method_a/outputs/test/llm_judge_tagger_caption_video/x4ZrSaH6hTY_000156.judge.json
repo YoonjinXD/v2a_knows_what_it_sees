@@ -1,0 +1,83 @@
+{
+ "clip_id": "x4ZrSaH6hTY_000156",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "x4ZrSaH6hTY_000156.events.json",
+  "video": "x4ZrSaH6hTY_000156.video_tags.json",
+  "caption": "x4ZrSaH6hTY_000156.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Moo",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 3.65,
+     "end": 4.65
+    },
+    {
+     "start": 4.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "cows grazing and moving around in the grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Both taggers agree on cattle and moo events from 1.6 s to the end, the caption describes a cow mooing, and the video shows cows in close-up, so the source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking at the start and another man speaking later, and the strongest tagger event (0.67 confidence, 0.0-1.3 s) agrees. The video shows no people (count 0, none speaking), so the speech is off-screen. The two later Speech events are weak (0.23 and 0.19) and are included only as supporting spans."
+  }
+ ],
+ "notes": "The weak Animal event (0.95-1.6 s, confidence 0.2) is folded into the cow mooing sound rather than kept separately. The 3.85-5.45 and 6.7-8.95 Speech events are low-confidence and could be false detections, but the caption's second-speaker claim supports keeping them as spans of the speech sound. No chewing or grass rustling was tagged or captioned, so none is listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3119,
+  "output_tokens": 1383
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzT4uZmReSBo2kPPD"
+}

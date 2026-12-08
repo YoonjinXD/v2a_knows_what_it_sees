@@ -1,0 +1,119 @@
+{
+ "clip_id": "Sem8fMv0bKQ_000212",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Sem8fMv0bKQ_000212.events.json",
+  "video": "Sem8fMv0bKQ_000212.video_tags.json",
+  "caption": "Sem8fMv0bKQ_000212.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating a green gummy worm",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Strong tagger events for biting, chewing and crunch, the caption describes chewing and crunch, and the video shows a person eating, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.6,
+     "end": 4.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only BEATs hears this brief event (PANNs 0.0, BEATs 0.53), the caption reports no speech, and no one on screen speaks."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief, very low-confidence event (0.11) that both taggers weakly hear, with no support from the caption."
+  },
+  {
+   "name": "liquid sound",
+   "audioset_labels": [
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid",
+   "reason": "A very brief event with confidence 0.07 that BEATs barely hears (0.01), not mentioned in the caption."
+  },
+  {
+   "name": "mechanism sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions a sound of mechanisms, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The chewing and biting events are merged into one on-screen sound because the person eating is visible. The three weak tagger events are false detections, and the caption-only mechanism sound is uncertain with no timing, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2873,
+  "output_tokens": 1366
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxTG9LT48CVgPxSPe"
+}

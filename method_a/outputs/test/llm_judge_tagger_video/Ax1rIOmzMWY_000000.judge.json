@@ -1,0 +1,67 @@
+{
+ "clip_id": "Ax1rIOmzMWY_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ax1rIOmzMWY_000000.events.json",
+  "video": "Ax1rIOmzMWY_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a resting housefly in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping tagger labels (bee/wasp, housefly, insect) cover the whole clip at moderate confidence (0.67-0.73), and the video shows a fly at rest, which can produce the buzzing. The 'Efectos de sonido' overlay suggests the sound may be an added effect, but the visible source still supports on_screen."
+  },
+  {
+   "name": "mosquito buzzing",
+   "audioset_labels": [
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mosquito buzzing",
+   "reason": "Two brief events with low confidence (0.16 and 0.25), weakly heard by both taggers, and no mosquito is visible. This is likely a false detection of the insect buzzing."
+  }
+ ],
+ "notes": "Static image with an edited overlay and a visible fly. The main insect buzzing is attributed to the visible fly. The weak mosquito events are treated as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2205,
+  "output_tokens": 1035
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gu8JMjRApQvms2B5"
+}

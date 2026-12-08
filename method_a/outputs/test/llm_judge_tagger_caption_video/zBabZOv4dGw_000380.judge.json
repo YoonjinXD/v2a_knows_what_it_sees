@@ -1,0 +1,110 @@
+{
+ "clip_id": "zBabZOv4dGw_000380",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zBabZOv4dGw_000380.events.json",
+  "video": "zBabZOv4dGw_000380.video_tags.json",
+  "caption": "zBabZOv4dGw_000380.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bow-wow",
+    "Bark",
+    "Whimper (dog)",
+    "Yip",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bow-wow events with moderate confidence recur in three bursts, and the caption reports a dog barking, but the video shows only a person behind a fence and no dog, so the source is not on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person standing behind a fence, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events with moderate confidence cover most of the clip, and the caption reports speech; the video shows one person speaking on screen. The caption's speaker changes (woman, man, woman) are not fully consistent with a single visible speaker, but speech is not removed either way."
+  },
+  {
+   "name": "insect chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 2.6
+    },
+    {
+     "start": 2.8,
+     "end": 3.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "Insect and cricket events are heard only by BEATs (PANNs near 0) with low confidence, and the caption does not mention them, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The video has an edited overlay and no visible dog, so the barking is treated as off-screen. Speech is kept because a person is visible speaking, though the caption's changing speaker genders are noted. No music was reported by the caption or taggers.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 4153,
+  "output_tokens": 1798
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzpPqjaoKYCwv8ZQK"
+}

@@ -1,0 +1,109 @@
+{
+ "clip_id": "7Soo7mXCnq0_000063",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7Soo7mXCnq0_000063.events.json",
+  "video": "7Soo7mXCnq0_000063.video_tags.json",
+  "caption": "7Soo7mXCnq0_000063.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers (confidence about 0.6) and the caption report speech, and the caption says it is not a voice-over. No people are on screen, so the source is unclear."
+  },
+  {
+   "name": "vehicle sound (0-5.75 s)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "two small airplanes in the sky could be the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A moderate-confidence generic Vehicle event (0.42) matches the caption's vehicle sound. No ground vehicle is shown, but the airplanes overhead could produce it, so the evidence is inconclusive."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "The caption describes a motorboat at the start, but the tagger events are very weak (confidence 0.04 to 0.11) and no boat is visible. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "airplane engine",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two small airplanes flying in formation",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "The BEATs tagger hears aircraft at about 0.6 and the caption describes an aircraft flying overhead. Airplanes are visible flying throughout the clip, so the source is on screen."
+  }
+ ],
+ "notes": "The video has an edited overlay but no visible people or instruments, and no music is reported. The speech and motorboat sounds are uncertain and kept, since removing them would be riskier than leaving them in.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2864,
+  "output_tokens": 2742
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1in34jGsbRGy43n"
+}

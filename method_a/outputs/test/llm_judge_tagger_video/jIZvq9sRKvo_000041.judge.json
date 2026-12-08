@@ -1,0 +1,66 @@
+{
+ "clip_id": "jIZvq9sRKvo_000041",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jIZvq9sRKvo_000041.events.json",
+  "video": "jIZvq9sRKvo_000041.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 3.5-5.45 s with moderate confidence (0.54, both taggers agree), but the video shows no people (count 0, no one speaking on screen) and has an edited overlay, so it is likely narration or voice-over."
+  },
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "sailboat on choppy water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Several overlapping boat and vehicle events are heard, but all are weak (confidence 0.10-0.25) and the taggers disagree on the type. A sailboat is visible, so a water vehicle could be the source, but the sailboat shows no engine, so the evidence conflicts."
+  }
+ ],
+ "notes": "Only two distinct sounds were kept after merging the hierarchy duplicates. The speech is removed as off-screen since no one is visible. The boat group is left unremoved because the sailboat is visible but the tagger evidence is weak and conflicting.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2482,
+  "output_tokens": 1180
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iimFuawPbExwfCCG"
+}

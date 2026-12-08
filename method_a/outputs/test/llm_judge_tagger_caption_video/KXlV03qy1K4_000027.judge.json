@@ -1,0 +1,157 @@
+{
+ "clip_id": "KXlV03qy1K4_000027",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KXlV03qy1K4_000027.events.json",
+  "video": "KXlV03qy1K4_000027.video_tags.json",
+  "caption": "KXlV03qy1K4_000027.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train or subway rumble",
+   "audioset_labels": [
+    "Subway, metro, underground",
+    "Train",
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train rumble",
+   "reason": "Brief 0.65 s cluster with low confidence (0.06 to 0.19) and weak agreement between taggers (BEATs 0.01 to 0.23). The caption does not mention a train and no vehicle or rail is visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird cawing",
+   "reason": "Low confidence (0.08 to 0.09) and weak in both taggers (BEATs 0.04 to 0.05). The caption does not mention animal sounds. A crow is visible, but the detection is too weak to trust."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "person on screen speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Strong speech event (confidence 0.51, both taggers agree) from 2.55 to 5.45 s, plus a weaker overlapping event. The caption reports a woman speaking, the video shows a person speaking on screen, and voice-over is false."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 4.65,
+     "end": 4.95
+    },
+    {
+     "start": 7.7,
+     "end": 9.22
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across three spans (confidence 0.27 to 0.35) and the caption describes a pop song with vocals, guitar, bass and drums. No musical instruments or singing performer are visible, and the caption says the music is not a background score, so the source is off-screen. The 4.65 to 4.95 s event is weak in PANNs (0.02) but is merged into this sound."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Single brief event with low confidence (0.10) and weak scores (PANNs 0.14, BEATs 0.07). The caption does not mention vehicles and none are visible."
+  },
+  {
+   "name": "giggle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "giggling",
+   "reason": "The caption mentions a giggle, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "television sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "television audio",
+   "reason": "The caption describes the audio as starting with television sound, but no audio event supports it. A television is not visible, and this may be the same as the music."
+  }
+ ],
+ "notes": "The video shows a crow on a chair and a woman speaking. Feather rustling and cawing are suggested as possible sounds, but there are no matching audio events, so they are not listed. The music is judged off-screen because no performer or instrument is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3236,
+  "output_tokens": 2576
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCPGP55KK1paewR8"
+}

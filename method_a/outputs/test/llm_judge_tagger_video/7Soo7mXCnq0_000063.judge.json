@@ -1,0 +1,110 @@
+{
+ "clip_id": "7Soo7mXCnq0_000063",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7Soo7mXCnq0_000063.events.json",
+  "video": "7Soo7mXCnq0_000063.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.62 and 0.66), but the video shows no people (count 0, nobody speaking on screen) and the overlay suggests added narration. Only airplanes are visible."
+  },
+  {
+   "name": "airplane engine (0-5.75s)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "two small airplanes flying in formation",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "A vehicle sound at confidence 0.42 with both taggers agreeing; the airplanes are visible flying for the whole clip and their engine roar is a plausible source."
+  },
+  {
+   "name": "motorboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motorboat",
+   "reason": "Brief, very low-confidence events (0.07 to 0.10) with PANNs and BEATs scores near zero and disagreeing; no boat or water is visible."
+  },
+  {
+   "name": "airplane engine (9.4-10s)",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two small airplanes flying in formation",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Half-second event heard only by BEATs (about 0.6) while PANNs gives about 0.01 to 0.06; airplanes are visible, so the sound may be real and on-screen, but the evidence is thin."
+  }
+ ],
+ "notes": "Video has edited overlays and no people on screen, so the speech is likely narration and is removed. Airplane sounds are tied to visible aircraft and are kept. Boat detections are weak and unsupported by the scene.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2455,
+  "output_tokens": 2087
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTrnLGMVeDpioLXo"
+}

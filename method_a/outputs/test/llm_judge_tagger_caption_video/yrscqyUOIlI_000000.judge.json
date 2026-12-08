@@ -1,0 +1,108 @@
+{
+ "clip_id": "yrscqyUOIlI_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yrscqyUOIlI_000000.events.json",
+  "video": "yrscqyUOIlI_000000.video_tags.json",
+  "caption": "yrscqyUOIlI_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ice cream truck jingle music",
+   "audioset_labels": [
+    "Music",
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "blue delivery truck driving through a parking lot",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "Both taggers (confidence 0.56) and the caption agree on a keyboard jingle. A truck is visible, but the video describes it as a delivery truck, so whether it is the source is unclear."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind noise in the background, but no audio event supports it and no timing is given. Trees are visible outdoors, so it may be ambient."
+  },
+  {
+   "name": "ice cream scooping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scooping ice cream",
+   "reason": "The caption describes scooping sound effects, but no tagger event supports them and no scooping is visible. The evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "blue truck driving",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two weak Vehicle events (confidence 0.15 and 0.25) from both taggers. A truck is driving on screen, which would fit, but the audio is too faint to confirm."
+  },
+  {
+   "name": "late ice cream truck music",
+   "audioset_labels": [
+    "Music",
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "Brief late events where PANNs scores are near zero (Music 0.02, ice cream 0.10) but BEATs scores are higher (0.67, 0.57). The taggers disagree, so the sound is not reliably there."
+  }
+ ],
+ "notes": "The main jingle is the only well-supported sound. The caption-only wind and scooping have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 2868
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8xuBjNvJUHRksP2"
+}

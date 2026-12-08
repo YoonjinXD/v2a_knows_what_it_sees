@@ -1,0 +1,49 @@
+{
+ "clip_id": "4dGlrvX_EfI_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4dGlrvX_EfI_000020.events.json",
+  "video": "4dGlrvX_EfI_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "truck racing down a dirt track with black smoke behind it",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events cover the clip with moderate confidence (0.37 and 0.38 for the main Vehicle events), and the video shows a racing truck as the visible source. The Race car event is weak but consistent with the same sound, so it is merged here."
+  }
+ ],
+ "notes": "Single merged vehicle sound. The truck is visibly racing, so the sound is kept. Gaps between 6.4 and 7.35 s have no tagger events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2218,
+  "output_tokens": 593
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gwrYUFJHezr9LYYQ"
+}

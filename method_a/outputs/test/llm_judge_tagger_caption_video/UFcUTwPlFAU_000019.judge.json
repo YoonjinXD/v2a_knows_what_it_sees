@@ -1,0 +1,45 @@
+{
+ "clip_id": "UFcUTwPlFAU_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UFcUTwPlFAU_000019.events.json",
+  "video": "UFcUTwPlFAU_000019.video_tags.json",
+  "caption": "UFcUTwPlFAU_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.99
+    }
+   ],
+   "visible_source": "baby being held and comforted by a person, crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Two hierarchy-related tagger labels cover the whole clip, with moderate confidence (0.38 mean, 0.48 PANNs) and weaker BEATs support. The caption describes a baby crying throughout, and the video shows a crying baby on screen, so the source is visible."
+  }
+ ],
+ "notes": "The Crying, sobbing label is weak alone (0.18) but is merged with Baby cry, which is supported by the caption and video. No speech or music is reported by the caption or tagger.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2402,
+  "output_tokens": 424
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxD8fxAPdX3xYMUH1"
+}

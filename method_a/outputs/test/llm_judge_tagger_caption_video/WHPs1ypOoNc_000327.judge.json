@@ -1,0 +1,133 @@
+{
+ "clip_id": "WHPs1ypOoNc_000327",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WHPs1ypOoNc_000327.events.json",
+  "video": "WHPs1ypOoNc_000327.video_tags.json",
+  "caption": "WHPs1ypOoNc_000327.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (about 0.5), but the caption answers no to speech and the video shows one person who is not speaking, so the evidence conflicts."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 2.25
+    },
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "lacrosse players running on the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "Both taggers give weak scores for running in the first span, and the video shows players running on the field, so the source is visible; the brief second span is also weak."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Both spans have very low confidence (about 0.15) and the caption does not mention any ambience, so the detection is too weak to trust."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption describes loud crowd noise, which supports the weak Crowd and Cheering tagger events (about 0.1 confidence), but the video does not show a crowd in view, so the source is unclear."
+  },
+  {
+   "name": "shouting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "The caption describes repeated loud shouts, but no audio event supports them and they may be the speech events or crowd noise."
+  },
+  {
+   "name": "impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions one sharp impact sound, but no audio event supports it, so it may not be present."
+  }
+ ],
+ "notes": "The video's possible referee whistle is a visual inference only and has no matching audio event, so it is not listed. The clip has edited overlays, but no removals are proposed because the only removal candidates are uncertain or weak.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2933,
+  "output_tokens": 2441
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2xmm33XP9jUmDrP"
+}

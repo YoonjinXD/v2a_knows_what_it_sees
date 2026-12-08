@@ -1,0 +1,46 @@
+{
+ "clip_id": "irHVR7HFtn4_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "irHVR7HFtn4_000034.events.json",
+  "video": "irHVR7HFtn4_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat",
+    "Heart murmur"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "Both taggers hear a heartbeat-like sound across the full clip, with the heartbeat label at 0.59 confidence and the murmur label weaker at 0.31. The video is a static image with an edited overlay showing a resting person with closed eyes, and nothing visible produces a heart sound, so it is most likely an added sound effect."
+  }
+ ],
+ "notes": "The two heart-related tagger events are hierarchy duplicates and were merged into one sound. The verdict rests on the static image and overlay; the moderate confidence leaves some doubt, but the person's heartbeat is not visibly shown as a sound source.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2001,
+  "output_tokens": 732
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYquJvHSEBF4PzGo"
+}

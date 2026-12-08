@@ -1,0 +1,138 @@
+{
+ "clip_id": "LZetbWJ01Oc_000310",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LZetbWJ01Oc_000310.events.json",
+  "video": "LZetbWJ01Oc_000310.video_tags.json",
+  "caption": "LZetbWJ01Oc_000310.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech tagger events (conf 0.45-0.52) are supported by the caption, which describes a woman, a man, then a woman speaking. The video shows no people (count 0) and no one speaking on screen, so the speech is narration or off-screen."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "palm trees swaying in the wind",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and wind-noise events are weak (conf 0.15-0.16) but the caption describes wind throughout. The video shows palm trees swaying outdoors, so the wind is a visible environmental sound."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at conf 0.11 with weak scores from both taggers, and the caption does not mention a vehicle."
+  },
+  {
+   "name": "ocean waves and boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Ocean",
+    "Sailboat, sailing ship",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "distant ocean in the beach scene",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Four overlapping events all have very low confidence (about 0.08-0.10) and the caption does not mention water sounds. The ocean is visible in the distance, but the audio evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing, with no audio event and no timing, so it may not be present."
+  },
+  {
+   "name": "bicycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only the caption mentions a bicycle, with no audio event and no timing. No bicycle is visible in the video description."
+  }
+ ],
+ "notes": "The video has an edited overlay. Speech is the only sound with a clear off-screen source because no people are visible. Wind is treated as on-screen because palm trees are swaying, though its tagger confidences are low.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3111,
+  "output_tokens": 2122
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwyFE7RA65gBibux4"
+}

@@ -1,0 +1,51 @@
+{
+ "clip_id": "fdxlA8UoNB0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fdxlA8UoNB0_000030.events.json",
+  "video": "fdxlA8UoNB0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (bluegrass/country, banjo and guitar)",
+   "audioset_labels": [
+    "Music",
+    "Banjo",
+    "Bluegrass",
+    "Country",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with high confidence (0.77, BEATs 0.93), and the banjo, bluegrass and guitar labels are consistent with it. The video shows a static image of a wet road and hills with no people and no visible instruments, so the music has no visible source."
+  }
+ ],
+ "notes": "The guitar and plucked-string events are weak (confidence 0.08 to 0.12) and were merged into the music sound rather than kept as separate sounds. The video's visible flowing water is not tagged in the audio events, so no water sound is listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2568,
+  "output_tokens": 699
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioyRZPsKzpyCCWFP"
+}

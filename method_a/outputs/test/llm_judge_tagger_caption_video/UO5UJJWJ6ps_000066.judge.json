@@ -1,0 +1,59 @@
+{
+ "clip_id": "UO5UJJWJ6ps_000066",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UO5UJJWJ6ps_000066.events.json",
+  "video": "UO5UJJWJ6ps_000066.video_tags.json",
+  "caption": "UO5UJJWJ6ps_000066.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    },
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in orange shirt in workshop, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0-1.7s and 2.55-10.02s, both taggers moderately confident) match the caption's 'a man speaks ... and then more speech', and the video shows a man on screen who is speaking, with no voice-over flagged."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang, with no audio event and no timing, so it may not be present; it is not removed. The workshop tools could be a source, but that is not confirmed."
+  }
+ ],
+ "notes": "The speech is tagged in two events separated by a short gap, which I kept as two spans of one sound. No music is reported by the caption or taggers. The video shows sawing/hammering-type work, but no sound from it is tagged beyond speech.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2401,
+  "output_tokens": 729
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxT1qnLtWt8eFLDE7"
+}

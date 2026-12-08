@@ -1,0 +1,82 @@
+{
+ "clip_id": "5WW-N4kyFN8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5WW-N4kyFN8_000030.events.json",
+  "video": "5WW-N4kyFN8_000030.video_tags.json",
+  "caption": "5WW-N4kyFN8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band members playing drums and guitar on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.66) by both taggers, and the caption describes a pop song with piano, guitar and drums. Drums and guitar are visible and a band is playing on stage, so the music has a visible source."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Music of Asia",
+    "Pop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "female vocalist in the band; singing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Singing is weakly tagged (0.16) over 3.2-8.3 s, with Music of Asia and Pop music overlapping as hierarchy duplicates. The caption reports a woman singing and the video shows people singing on screen, so the vocals are plausibly from a visible performer."
+  },
+  {
+   "name": "shouting",
+   "audioset_labels": [
+    "Yell"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man shouting",
+   "reason": "A brief Yell event (0.14) is tagged, and the caption mentions a man shouting, but the event is weak and the video does not show a clear shouting source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The singing and shouting events are low-confidence; the main sound is the on-stage band music. No speech or voice-over is reported, and the video has no overlays or static image, so no off-screen sounds were identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 626
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMoykDAR7DSsaoEE"
+}

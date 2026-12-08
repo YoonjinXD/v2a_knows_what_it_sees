@@ -1,0 +1,109 @@
+{
+ "clip_id": "a6YqoTI8Rgg_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a6YqoTI8Rgg_000029.events.json",
+  "video": "a6YqoTI8Rgg_000029.video_tags.json",
+  "caption": "a6YqoTI8Rgg_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The Speech tagger fires over the whole clip at 0.5 confidence and the caption reports a woman and then a man speaking. No people are on screen, only a killer whale and water, so the speech has no visible source."
+  },
+  {
+   "name": "water splashing and surf",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf",
+    "Slosh",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "killer whale surfacing and swimming in water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption mentions water splashing at the start and the taggers give brief, low-confidence water events (0.06 to 0.14). A surfacing whale is visible, so the source may be on screen, but the timing evidence is thin."
+  },
+  {
+   "name": "boat or vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.75
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat and Vehicle events are short and weak (0.12 to 0.15 confidence, with BEATS giving Boat only 0.10). The caption does not mention any engine or vehicle, and no boat or vehicle is visible."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption describes a group of people cheering, with no matching audio event and no timing. No people are visible on screen, but the sound cannot be confirmed, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a killer whale video with an edited overlay. The speech tagger and caption agree on speech with no visible speaker, so it is treated as off-screen. The caption's cheering is caption-only and kept as uncertain.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2908,
+  "output_tokens": 1993
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxqaabxLQP2E9cKfi"
+}

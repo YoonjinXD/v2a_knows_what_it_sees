@@ -1,0 +1,111 @@
+{
+ "clip_id": "784FrdBASsk_000097",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "784FrdBASsk_000097.events.json",
+  "video": "784FrdBASsk_000097.video_tags.json",
+  "caption": "784FrdBASsk_000097.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "woman seated playing the Steinway grand piano and woman standing playing a wooden instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is reported by the tagger with confidence 0.74 and confirmed by the caption as live, non-score music. Both performers are visible playing instruments, so the source is on screen."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano",
+    "Keyboard (musical)",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "woman seated playing the Steinway & Sons grand piano",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano and keyboard events at moderate confidence (BEATs 0.5 for piano) overlap a generic musical instrument event in the first seconds. A piano is visibly being played, so the sound is on screen."
+  },
+  {
+   "name": "theremin-like melody",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "woman standing playing a wooden instrument (identity uncertain, no theremin visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "The caption describes a high melodic theremin-like line over this span, but the theremin tagger is weak in PANNs (0.07) and strong only in BEATs (0.74). The visible instrument is a wooden instrument, not clearly a theremin, so the evidence conflicts."
+  },
+  {
+   "name": "brief musical instrument blip",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A very brief generic instrument event at 6.1–6.4 s has low confidence (0.19) and only weak agreement from both taggers (PANNs 0.11, BEATs 0.27), so it is likely spurious."
+  },
+  {
+   "name": "low rumbling sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low rumbling sound",
+   "reason": "The caption mentions a low rumbling sound at the start and end, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Music is on screen from the live performers. The theremin is uncertain because PANNs and BEATs disagree and the visible wooden instrument is not clearly a theremin. The caption-only rumbling is kept as uncertain and never removed. Nothing was marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2839,
+  "output_tokens": 1990
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzJtERM3nV43F6T4v"
+}

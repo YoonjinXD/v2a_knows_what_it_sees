@@ -1,0 +1,108 @@
+{
+ "clip_id": "aOOqSWgmRJM_000033",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aOOqSWgmRJM_000033.events.json",
+  "video": "aOOqSWgmRJM_000033.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin playing",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Bowed string instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    },
+    {
+     "start": 7.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "girl playing the violin",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The video shows a girl playing a violin for the whole clip, and the tagger events for music, musical instrument and violin cover most of the duration, so the sound has a visible source."
+  },
+  {
+   "name": "plucked string instrument",
+   "audioset_labels": [
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "A brief event at 0.0 to 0.95 s with low confidence (0.15) from both taggers; it is not clearly separable from the violin and may be spurious."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Very low confidence (0.08), with BEATs at 0.0 and PANNs at 0.16, and no siren-like source is visible; the detection is not credible."
+  },
+  {
+   "name": "woodwind instrument",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "A brief event at 5.45 to 5.75 s with confidence 0.11 from both taggers, and no wind instrument is visible; the evidence is too weak."
+  }
+ ],
+ "notes": "The violin is the only visible instrument and it is played throughout, so the music-like events are merged into one on-screen sound. Weak, brief events are marked as false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2598,
+  "output_tokens": 1311
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipTxu8dCjtWUy1y5"
+}

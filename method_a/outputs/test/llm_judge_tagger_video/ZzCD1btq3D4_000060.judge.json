@@ -1,0 +1,148 @@
+{
+ "clip_id": "ZzCD1btq3D4_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZzCD1btq3D4_000060.events.json",
+  "video": "ZzCD1btq3D4_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at moderate confidence (0.41-0.42) across two long spans, but the video reports no one speaking on screen, so the voice is likely narration or off-screen dialogue."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    },
+    {
+     "start": 2.35,
+     "end": 7.2
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at 0.31-0.40 confidence across three spans, but no musical instrument or singer is visible; only a bowling alley with a single bowler is shown, so the music is likely added in editing. The 0.9-1.1 s event is weak, but the later spans are consistent."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event at 0.11 confidence, with both taggers weak (0.13 and 0.08), and no singer is visible."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A very brief event at 0.29 confidence; PANNs gives it 0.0, so only BEATs hears it, and no train is visible."
+  },
+  {
+   "name": "room reverberation",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A brief event at 0.06 confidence, with both taggers near zero, so the evidence is too weak to believe."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "bowling ball rolling down the lane",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "A moderate-confidence thump (0.33) with BEATs at 0.65 but PANNs at 0.02. A bowling ball hitting the lane or pins is a plausible visible source, but the taggers disagree, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The clip shows a bowler in an alley with no visible speaker, singer, or instrument. The speech and music are judged off-screen, and the weak events are kept as false detections. Only the thump is ambiguous and is left in place.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2471,
+  "output_tokens": 1708
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ih2UNNK1TvnQTtLR"
+}

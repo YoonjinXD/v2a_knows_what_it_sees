@@ -1,0 +1,96 @@
+{
+ "clip_id": "2CIWnYMxFCw_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2CIWnYMxFCw_000029.events.json",
+  "video": "2CIWnYMxFCw_000029.video_tags.json",
+  "caption": "2CIWnYMxFCw_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man on screen who is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 5.45s to the end at confidence 0.57, and the caption confirms speech with no voice-over. The video shows one man who is speaking on screen."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle event is weak at confidence 0.13, with both taggers low, and the caption does not mention a vehicle. No vehicle is visible on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief Animal event at confidence 0.1, with weak scores from both taggers, and no animal visible or mentioned in the caption."
+  },
+  {
+   "name": "fan and wind noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "air conditioning unit in view",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical fan noise",
+   "reason": "The caption describes a mechanical fan and wind noise, but no audio event supports them. The air conditioning unit is visible, so the source is plausible, but there is no timing and the sound may not be there."
+  }
+ ],
+ "notes": "The man sighing is not listed as a separate sound because the caption mentions it without any audio event or timing. The remote control is visible but no clicking or beeping is reported by the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2502,
+  "output_tokens": 685
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxx2gvaGxM9CNRVH7"
+}

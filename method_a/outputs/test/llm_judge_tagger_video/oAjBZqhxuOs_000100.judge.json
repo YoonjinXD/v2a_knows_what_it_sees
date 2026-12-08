@@ -1,0 +1,109 @@
+{
+ "clip_id": "oAjBZqhxuOs_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oAjBZqhxuOs_000100.events.json",
+  "video": "oAjBZqhxuOs_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "three people running through the forest, with speaking on screen reported",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at both ends of the clip with high agreement (confidence 0.54 and 0.46, both taggers agree), and the video reports people speaking on screen."
+  },
+  {
+   "name": "wild animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Wild animal and roar labels overlap over 2.55-4.5s, but confidences are low (0.15-0.27) and no animal is visible in the forest scene, so the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "domestic animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Pig",
+    "Dog",
+    "Growling",
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalizations",
+   "reason": "Animal, pet, dog, pig and growling labels cover 4.8-9.6s, but each individual event is weak (mostly 0.09-0.15 confidence) and no animal is visible, so the evidence conflicts and stays uncertain."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "A single brief event at 1.6-2.25s with very low confidence (0.11) and weak agreement from both taggers, so it is likely not real."
+  }
+ ],
+ "notes": "Speech is the main sound and is supported by the video. The animal-related events are low-confidence and no animal is shown, so they are left unremoved as uncertain. Nothing was removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 1906
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDhkQpN4b5Juxtd"
+}

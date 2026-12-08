@@ -1,0 +1,67 @@
+{
+ "clip_id": "5QI6qaX5DNg_000238",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5QI6qaX5DNg_000238.events.json",
+  "video": "5QI6qaX5DNg_000238.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 0.0-1.6s by both taggers at moderate confidence (0.46), but the video shows no one speaking or singing on screen; the only visible activity is a person chopping wood, so the voice is likely narration or off-screen."
+  },
+  {
+   "name": "chopping wood",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person chopping wood with an axe on a log",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chopping wood",
+   "reason": "Two Chop events (1.3-4.8s and 8.65-9.6s) are merged as one sound; the video shows a person chopping wood with an axe throughout the clip, so the source is visible. The second event is weak (panns 0.16), but it matches the visible action."
+  }
+ ],
+ "notes": "Speech is the only sound with no visible source and is removed. The chopping sound is kept because its source is on screen. Nothing was judged a false detection, though the second chop event is weak.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2067,
+  "output_tokens": 814
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfyzcFguVHYBvZ2s"
+}

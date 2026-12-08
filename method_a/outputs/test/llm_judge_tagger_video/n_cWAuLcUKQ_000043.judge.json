@@ -1,0 +1,89 @@
+{
+ "clip_id": "n_cWAuLcUKQ_000043",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "n_cWAuLcUKQ_000043.events.json",
+  "video": "n_cWAuLcUKQ_000043.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.85
+    },
+    {
+     "start": 7.1,
+     "end": 7.3
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in a dark jacket speaking to two women on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The main speech event (0-6.85s, confidence 0.5, both taggers agree) matches a person visibly speaking on screen. The brief 7.1-7.3s and late 8.6-10.01s events are weaker and inconsistent across models, but they carry the same label and fall within the speaking-person context, so they are merged here."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 6.65s to the end (confidence 0.57, both taggers moderately to strongly agree), but no musical instrument or performer is visible and the video has edited overlays, which suggests music added in editing."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "A brief 0.65s event with confidence 0.08, weakly detected by PANNs (0.15) and nearly absent in BEATs (0.01), so the audio evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "Speech and music are the two substantial sounds. The music is removed because no instrument or performer is visible, and the speech is kept because the man is visibly speaking. The hiccup detection is discarded as unreliable.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2193,
+  "output_tokens": 1165
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpAXT8RAwN83qfsN"
+}

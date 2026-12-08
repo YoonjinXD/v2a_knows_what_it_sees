@@ -1,0 +1,53 @@
+{
+ "clip_id": "RrlgSfQrqQc_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RrlgSfQrqQc_000020.events.json",
+  "video": "RrlgSfQrqQc_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train noise",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground",
+    "Train",
+    "Vehicle",
+    "Clickety-clack",
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.3
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "high-speed train departing from a station platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Several overlapping rail and train labels from both taggers cover the same train sound, and the video shows a train departing the platform for the whole clip. Individual wheel-squeal and clatter events are weak but fit the visible train, so they are merged here."
+  }
+ ],
+ "notes": "Only one distinct sound was found; the tagger events are hierarchy duplicates and sub-events of one train source. The overlay edit does not change the judgement, and no speech, music, or other sources are reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2836,
+  "output_tokens": 721
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQAm2TFc8M7ejCZE"
+}

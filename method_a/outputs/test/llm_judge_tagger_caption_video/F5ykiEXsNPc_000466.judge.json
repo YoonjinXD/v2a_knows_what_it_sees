@@ -1,0 +1,65 @@
+{
+ "clip_id": "F5ykiEXsNPc_000466",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F5ykiEXsNPc_000466.events.json",
+  "video": "F5ykiEXsNPc_000466.video_tags.json",
+  "caption": "F5ykiEXsNPc_000466.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Car",
+    "Engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "yellow school bus driving through the parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Tagger events for vehicle, car, engine and revving overlap across the clip at low confidence (about 0.4 for Vehicle), and the caption describes revving vehicle engines. The video shows a bus driving through the lot, so the engine sound has a visible source."
+  },
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Motorcycle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The caption describes a motorcycle engine revving and idling, but the only tagger event is a very brief, low-confidence Motorcycle detection (0.07). No motorcycle is visible in the video, so the source cannot be confirmed."
+  }
+ ],
+ "notes": "The vehicle sounds were merged into one engine sound. The bus is visible, but the caption's motorcycle references have no visible source and weak tagger support. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2773,
+  "output_tokens": 1036
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXHaeGeiHF3MmZVv"
+}

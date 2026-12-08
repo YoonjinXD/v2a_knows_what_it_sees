@@ -1,0 +1,51 @@
+{
+ "clip_id": "Ju7Kg_H2iZQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ju7Kg_H2iZQ_000030.events.json",
+  "video": "Ju7Kg_H2iZQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "race car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine",
+    "Idling",
+    "Vibration",
+    "Medium engine (mid frequency)",
+    "Truck",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "race car parked in a parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Multiple overlapping vehicle and engine labels from both taggers, though individually weak, match a race car that is visible in the scene. The engine sound is consistent with the visible vehicle, so it is kept."
+  }
+ ],
+ "notes": "The tagger events describe one engine sound (vehicle, engine, idling, car, revving) and are merged into a single entry. Speech and conversation are not tagged by the audio models, so no speech sound is listed even though people are visible and speaking. Individual event confidences are low (mostly 0.06 to 0.24), but the events are consistent with the visible car.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2592,
+  "output_tokens": 686
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGCdvB4p62PEUqct"
+}

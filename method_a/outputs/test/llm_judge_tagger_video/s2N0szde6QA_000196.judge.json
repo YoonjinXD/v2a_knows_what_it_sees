@@ -1,0 +1,159 @@
+{
+ "clip_id": "s2N0szde6QA_000196",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "s2N0szde6QA_000196.events.json",
+  "video": "s2N0szde6QA_000196.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip with moderate confidence from both taggers (0.34 PANNs, 0.51 BEATs). A man is visible, but the video reports he is not speaking on screen, so the source is unclear between on-screen and voice-over."
+  },
+  {
+   "name": "bird song",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "bird inside cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and chirp labels agree around 5.1-6.1 s, and a bird is visible in a cage throughout the clip. The later bird event at 6.7-8.0 s is weaker but fits the same visible source."
+  },
+  {
+   "name": "insect or cricket sound",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Two brief, low-confidence events (0.17 and 0.21) at the very start, with weak agreement between taggers and no insect visible."
+  },
+  {
+   "name": "sine or chirp tone",
+   "audioset_labels": [
+    "Sine wave",
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic tone",
+   "reason": "A brief event heard only by BEATs (0.58), with PANNs at 0.0, so the evidence is inconsistent."
+  },
+  {
+   "name": "animal sound at end",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Low-confidence event (0.15) with weak support from both taggers and no clearly visible animal source beyond the caged bird."
+  },
+  {
+   "name": "owl call",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Only BEATs hears it (0.53) while PANNs gives 0.01, and no owl is visible, so the detection is inconsistent."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Scene label with very low confidence (0.11) and weak agreement, and the visible setting is an indoor-style cage rather than a clear natural environment."
+  }
+ ],
+ "notes": "The bird in the cage is the clear visible source for the bird song. Speech is the main ambiguity because a man is visible but not reported as speaking, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2690,
+  "output_tokens": 2451
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hV6qBp7SWb2ufM5Z"
+}

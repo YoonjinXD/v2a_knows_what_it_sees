@@ -1,0 +1,83 @@
+{
+ "clip_id": "p1yLo4O1sK4_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p1yLo4O1sK4_000026.events.json",
+  "video": "p1yLo4O1sK4_000026.video_tags.json",
+  "caption": "p1yLo4O1sK4_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.9
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at 0.57 and 0.65 confidence across most of the clip, and the caption confirms a man speaking. The video shows no people (count 0, no one speaking on screen) and only pheasants in an enclosure, so the speaker is not visible."
+  },
+  {
+   "name": "animal vocalization (dog or other animal)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Brief, weak events at 0.15, 0.10 and 0.06 confidence, with BEATs scoring very low (0.06, 0.02, 0.01). The caption does not mention a dog, so the detection is too weak to trust."
+  },
+  {
+   "name": "bird chirping and rooster crowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "pheasants in the enclosure (possible source of chirping)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping and a rooster crowing, but no tagger event supports either and the caption gives no timing. Pheasants are visible and could make bird sounds, so the source is unclear."
+  }
+ ],
+ "notes": "Speech is the main sound and is the only one clearly supported by both taggers and the caption. Its source is not visible because no people appear on screen. The animal-like events are too weak to keep, and the caption-only bird and rooster sounds are left uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 1659
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzakoFdRBJnGshBSP"
+}

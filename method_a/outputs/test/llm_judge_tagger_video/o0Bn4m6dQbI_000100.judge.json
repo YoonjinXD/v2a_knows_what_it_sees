@@ -1,0 +1,128 @@
+{
+ "clip_id": "o0Bn4m6dQbI_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "o0Bn4m6dQbI_000100.events.json",
+  "video": "o0Bn4m6dQbI_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "accordion music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing accordion",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "accordion music",
+   "reason": "Music is tagged across the whole clip (confidence 0.53, both taggers moderate), and the video shows a person playing an accordion for the full duration, so the source is visible. The generic musical instrument events (confidence about 0.2) are hierarchy duplicates of the same sound."
+  },
+  {
+   "name": "organ-like tones",
+   "audioset_labels": [
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.3
+    },
+    {
+     "start": 6.75,
+     "end": 7.1
+    },
+    {
+     "start": 7.45,
+     "end": 7.9
+    }
+   ],
+   "visible_source": "accordion (possibly mistagged as organ)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "organ",
+   "reason": "BEATs gives moderate scores (0.48 to 0.56) but PANNs gives near-zero scores (0.01 to 0.12), so the evidence conflicts. The accordion on screen could produce these tones, so the sound is not clearly off-screen."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "String section"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Every violin and string event is weak (confidence 0.08 to 0.10) and short, and no violin or string instrument is visible; the only instrument on screen is an accordion."
+  },
+  {
+   "name": "orchestra ensemble",
+   "audioset_labels": [
+    "Orchestra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "orchestra",
+   "reason": "Orchestra events are weak (confidence 0.12 and 0.20) and brief, and only one person playing an accordion is visible, so an orchestra is not supported."
+  }
+ ],
+ "notes": "The clip shows a solo accordion player, and the music is treated as on-screen. Weak violin and orchestra detections are judged false, and the organ-like tones are left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2847,
+  "output_tokens": 1706
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghxwMwj7J7H53Yj2"
+}

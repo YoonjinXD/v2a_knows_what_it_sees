@@ -1,0 +1,131 @@
+{
+ "clip_id": "k5OqgeB7bvo_000207",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k5OqgeB7bvo_000207.events.json",
+  "video": "k5OqgeB7bvo_000207.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.2,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at moderate confidence by both taggers (0.55 and 0.51), but the video reports zero people on screen and no one speaking, and the frames show only a highway and lightning. The overlay flag suggests a voice-over or narration added in editing."
+  },
+  {
+   "name": "vehicle traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vehicles driving on a highway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The vehicle sound spans the whole clip (confidence 0.28, both taggers agree) and the video shows vehicles driving on a highway. The brief Car event is merged into this sound."
+  },
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Two brief events with very low confidence (0.08), each weak in one or both taggers. No boat or water is visible."
+  },
+  {
+   "name": "ocean waves and wind",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf",
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very short, low-confidence events (0.06 to 0.08) that the BEATs tagger barely hears. No ocean or wind source is shown, and the events overlap the boat event."
+  },
+  {
+   "name": "train or rail transport",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Brief, low-confidence events (0.09 to 0.11) that both taggers weakly report. No train or rail line is visible, and the events are likely noise."
+  }
+ ],
+ "notes": "The vehicle sound is on screen. The speech is the only sound that is removed, since no person is visible and the overlay suggests narration. Weak, brief events are marked as false detections and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2722,
+  "output_tokens": 1625
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1if3mDkT7ZwuJabN7"
+}

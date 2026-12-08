@@ -1,0 +1,110 @@
+{
+ "clip_id": "U8LzhDe8lzY_000273",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "U8LzhDe8lzY_000273.events.json",
+  "video": "U8LzhDe8lzY_000273.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Bass guitar",
+    "Electric guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a blue electric guitar in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "A person playing an electric guitar is visible for the whole clip, and the guitar, plucked string and musical instrument labels agree, most strongly from 7.7 to 10.01 s (confidence about 0.56). The 0 to 6.7 s guitar events are weaker but match the visible playing."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "electric guitar being played, which may be the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "The generic Music label (confidence 0.72) spans the whole clip and is probably the visible guitar playing, but no separate music source is shown. Because the evidence is ambiguous, it is kept and not removed."
+  },
+  {
+   "name": "rock music and heavy metal",
+   "audioset_labels": [
+    "Rock music",
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rock music",
+   "reason": "Both labels are brief and very low confidence (0.10 and 0.07), and the BEATS scores are weak, so the evidence is too thin to believe these sounds are present."
+  },
+  {
+   "name": "tapping (guitar technique)",
+   "audioset_labels": [
+    "Tapping (guitar technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar tapping",
+   "reason": "One brief event of 0.35 s, heard mainly by BEATS (0.38) with PANNs at 0.10, is too weak to trust."
+  }
+ ],
+ "notes": "The clip shows a guitarist playing an electric guitar throughout, so the guitar sounds are on screen. The generic Music label is left as uncertain rather than removed, since the visible guitar may account for it. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2711,
+  "output_tokens": 1521
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1inyyCecnctnQzQRm"
+}

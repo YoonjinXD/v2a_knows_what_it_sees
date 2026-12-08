@@ -1,0 +1,126 @@
+{
+ "clip_id": "Ex18Xwznj60_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ex18Xwznj60_000030.events.json",
+  "video": "Ex18Xwznj60_000030.video_tags.json",
+  "caption": "Ex18Xwznj60_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "live rock music",
+   "audioset_labels": [
+    "Music",
+    "Rock music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "guitarist, drummer and bassist playing on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rock music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.83), and the caption describes a live punk performance that is not background score. The guitar, drums and bass are visibly played on stage, so the music has a visible source."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [
+    "Singing",
+    "Shout"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "female singer on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "The caption reports a woman singing and the video reports a singer on screen. The singing tagger confidences are low (0.12 to 0.18), but the caption and video support the sound, so it is kept as on-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption mentions a man speaking, but its own speech answer is false, no speech tagger fires, and the video shows no speaker. The evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum kit",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.25,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "drummer playing drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "BEATs hears drums at about 0.6 confidence in a brief event, while PANNs gives very low scores. A drummer is visibly playing, so the sound is kept as on-screen."
+  },
+  {
+   "name": "large room ambience",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "large room ambience",
+   "reason": "A single brief event at 0.09 confidence, with weak scores from both taggers, is too weak to be believed. It is not a distinct sound source."
+  }
+ ],
+ "notes": "The clip is a live rock performance with the band visible. The caption's speech claim conflicts with its own yes/no answer and the taggers, so it stays uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3167,
+  "output_tokens": 2575
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRL72JmUyeoiosVK"
+}

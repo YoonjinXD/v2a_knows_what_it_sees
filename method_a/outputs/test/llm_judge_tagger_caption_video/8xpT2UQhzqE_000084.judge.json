@@ -1,0 +1,167 @@
+{
+ "clip_id": "8xpT2UQhzqE_000084",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8xpT2UQhzqE_000084.events.json",
+  "video": "8xpT2UQhzqE_000084.video_tags.json",
+  "caption": "8xpT2UQhzqE_000084.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sustained speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 6.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Moderate confidence (0.38; BEATs 0.54, PANNs 0.23) over 4.7 s, but the caption answers no to speech and the video reports no one speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "brief speech 0.5-0.85s",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 0.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event with PANNs at 0.03 and only BEATs (0.5) hearing it, and the caption reports no speech."
+  },
+  {
+   "name": "brief speech 8.0-8.4s",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief 0.4 s event with PANNs at 0.07 and only BEATs (0.57) hearing it; the caption reports no speech."
+  },
+  {
+   "name": "music 0-1.6s",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Low confidence (0.10; PANNs 0.14, BEATs 0.05) and the caption reports no music."
+  },
+  {
+   "name": "music 3.2-4.8s",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Weak confidence (0.16; BEATs 0.06) and the caption reports no music."
+  },
+  {
+   "name": "background music 5.1-10.0s",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "PANNs gives 0.43 but BEATs only 0.09; the caption answers no to music and no instrument is visible, so it could be off-screen music or a false detection."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Caption describes a siren at the start but no audio event supports it and no siren source is visible, so it is unverified."
+  },
+  {
+   "name": "basketball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Caption names basketball bouncing, but no audio event supports it; the video shows tennis, where a ball bounce is plausible, so the source is unclear."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Caption mentions a sharp tick but no audio event or visible source supports it."
+  }
+ ],
+ "notes": "Speech and music are mostly weak or inconsistent tagger hits that the caption does not corroborate. The only moderate-confidence events (sustained speech 1.45-6.15 s and music 5.1-10.0 s) conflict with the caption, so they are left uncertain and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2701,
+  "output_tokens": 2744
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz3WpUyJUyQ8tuVzB"
+}

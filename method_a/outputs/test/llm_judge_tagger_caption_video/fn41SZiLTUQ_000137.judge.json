@@ -1,0 +1,120 @@
+{
+ "clip_id": "fn41SZiLTUQ_000137",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fn41SZiLTUQ_000137.events.json",
+  "video": "fn41SZiLTUQ_000137.video_tags.json",
+  "caption": "fn41SZiLTUQ_000137.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.55
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0.48 and 0.61 confidence, both taggers) match the caption's man speaking, which is not a voice-over. The video shows no people, so the speaker is not on screen."
+  },
+  {
+   "name": "car engine and passing car",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing",
+    "Car passing by"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "car engine running in close-up",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle events at 5.45-8.95 have low-to-moderate confidence (0.2-0.24). The caption mentions a car passing by and engine revving, and the video shows a running engine, but it is unclear whether the heard sound is the visible engine or an off-screen passing car."
+  },
+  {
+   "name": "power window motor or early vehicle",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "Power windows (0.18), Vehicle (0.09) and Car (0.07) are weak, brief events, and the caption does not mention them. The caption describes a power tool at the start instead."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single 0.3-second event at 0.08 confidence, heard weakly by one tagger and not mentioned by the caption."
+  },
+  {
+   "name": "power tool drilling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power drill",
+   "reason": "The caption describes a power tool drilling at the start, but no tagger event supports it and it has no timing. The video shows an engine with no visible drill, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is the clearest off-screen sound and is removed. Engine sounds are shown on screen, but the passing-car sound is not clearly visible, so that group is left as uncertain. Low-confidence early and late events are marked as false detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2978,
+  "output_tokens": 2234
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDvmk18LsMSFbmsZ"
+}

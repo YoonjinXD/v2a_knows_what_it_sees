@@ -1,0 +1,112 @@
+{
+ "clip_id": "f29XHnPHKj8_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f29XHnPHKj8_000012.events.json",
+  "video": "f29XHnPHKj8_000012.video_tags.json",
+  "caption": "f29XHnPHKj8_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at 0.56 confidence and the caption reports a man speaking with no voice-over. The video shows only a cheetah and no people, so the speaker is not on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes a bird chirping early in the clip, but both bird events are weak (confidence 0.16 to 0.19). No birds are visible, and the cheetah scene does not explain the sound."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both Animal events are brief and low-confidence (0.11 and 0.16), and the caption does not mention animal calls. The only visible animal is a cheetah eating, which the taggers do not hear as vocalizing."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption mentions wind blowing at the start, but the taggers give the rural-ambience events very low confidence (0.08 to 0.10). The grassy outdoor field is visible, so the ambience could be on-screen, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption's wind mention has no matching tagger event with timing, so it is folded into the rural ambience entry rather than listed separately. The cheetah's possible chewing and swallowing are not in the audio events and are not judged here. The video reports an edited overlay, which does not change the speech verdict.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2714,
+  "output_tokens": 2278
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzmfTqxycc3y8pmmh"
+}

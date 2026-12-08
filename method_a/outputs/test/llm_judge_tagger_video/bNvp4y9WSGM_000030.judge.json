@@ -1,0 +1,45 @@
+{
+ "clip_id": "bNvp4y9WSGM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bNvp4y9WSGM_000030.events.json",
+  "video": "bNvp4y9WSGM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin music",
+   "audioset_labels": [
+    "Music",
+    "Violin, fiddle",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violinist playing a violin on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The Music event spans the whole clip at 0.71 confidence, and both taggers agree on it. The violin fiddle and musical instrument events overlap it and are weak, but the video shows a violinist playing a violin, so the music has a visible source."
+  }
+ ],
+ "notes": "The two Musical instrument events (0.23 and 0.21 confidence) and the Violin event (0.28) were merged into the violin music sound as hierarchy duplicates. The video also shows an audience clapping and cheering, but no audio event tags applause or cheering, so no sound was listed for it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2154,
+  "output_tokens": 770
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i7Z693wZGFEG7Cho"
+}

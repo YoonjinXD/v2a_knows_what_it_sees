@@ -1,0 +1,90 @@
+{
+ "clip_id": "Q_J3XkD5Ims_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q_J3XkD5Ims_000000.events.json",
+  "video": "Q_J3XkD5Ims_000000.video_tags.json",
+  "caption": "Q_J3XkD5Ims_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "ocean waves lapping against the beach shore",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Tagger events for ocean and surf are low confidence (about 0.1 to 0.18), but the caption describes waves crashing and the video shows waves on a beach, so the source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "outdoor beach environment under open sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is heard in the caption throughout the clip and tagged at low confidence (about 0.1). It is ambient wind in a visible outdoor beach setting, so it is treated as on screen and not removed."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "One brief event of about 0.65 seconds with very low confidence (0.07), weakly heard by both taggers (0.11 and 0.04). The caption does not mention it and no boat is visible."
+  }
+ ],
+ "notes": "Clip is a static image with an edited overlay showing a beach. No speech or music is reported by the caption or taggers. Audio is ambient wind and waves, both consistent with the visible beach scene. Tagger confidences are generally low, so the on-screen judgments rely on the caption and video agreement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2961,
+  "output_tokens": 1346
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhwkDVUejvQ2h8Mm"
+}

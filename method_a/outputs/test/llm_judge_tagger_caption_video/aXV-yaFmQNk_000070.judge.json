@@ -1,0 +1,97 @@
+{
+ "clip_id": "aXV-yaFmQNk_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aXV-yaFmQNk_000070.events.json",
+  "video": "aXV-yaFmQNk_000070.video_tags.json",
+  "caption": "aXV-yaFmQNk_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and woman)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.85
+    },
+    {
+     "start": 2.1,
+     "end": 2.3
+    },
+    {
+     "start": 3.35,
+     "end": 3.65
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Caption hears a child speaking and a woman speaking, and the speech events are merged across the clip, but taggers are weak (PANNs 0.02 to 0.13, BEATs 0.09 to 0.54). The video reports no one speaking on screen, although an adult holding the baby is visible, so the evidence conflicts."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Child singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Single weak event (confidence 0.12, PANNs 0.11, BEATs 0.13) with no caption support, and the video reports no singing on screen."
+  },
+  {
+   "name": "loud thump",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "Mentioned only by the caption with no matching audio event, so it has no timing and may not be present. No visible object clearly produces it."
+  },
+  {
+   "name": "baby cooing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "baby visible but not confirmed producing sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby cooing",
+   "reason": "Mentioned only by the caption with no audio event. The baby is visible and cooing is a plausible source, but there is no timing evidence, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. All tagger confidences are low, and the PANNs scores are especially weak. Nothing is removed because the speech source is ambiguous and the other sounds lack timing evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2707,
+  "output_tokens": 2342
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hTppHVzWZCXbJP"
+}

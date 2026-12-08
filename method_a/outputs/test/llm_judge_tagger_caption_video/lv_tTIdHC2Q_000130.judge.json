@@ -1,0 +1,87 @@
+{
+ "clip_id": "lv_tTIdHC2Q_000130",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lv_tTIdHC2Q_000130.events.json",
+  "video": "lv_tTIdHC2Q_000130.video_tags.json",
+  "caption": "lv_tTIdHC2Q_000130.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming music",
+   "audioset_labels": [
+    "Music",
+    "Drum",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Music is detected across the whole clip (Music 0.52, Drum 0.24, Percussion 0.25), and the caption describes instrumental percussion without a background score. The video shows one person playing conga drums for the full clip, so the source is visible."
+  },
+  {
+   "name": "drum kit hits",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum kit",
+    "Snare drum",
+    "Rimshot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Short drum-kit events are heard only weakly (confidences 0.07 to 0.14, often one tagger only). No drum kit is visible, and the conga performance is the likely source, so these are probably false detections."
+  },
+  {
+   "name": "shaker and tambourine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shaker",
+   "reason": "The caption mentions a shaker and a tambourine, but no audio event supports them and they have no timing. They are not visible in the video, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Clip is a single percussion performance with a visible conga player. Speech is absent and the caption reports no voice-over or background score, so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3210,
+  "output_tokens": 1729
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4W1yUJYn1K3bbT8"
+}

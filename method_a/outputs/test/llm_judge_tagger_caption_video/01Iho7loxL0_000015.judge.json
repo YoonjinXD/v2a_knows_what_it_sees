@@ -1,0 +1,78 @@
+{
+ "clip_id": "01Iho7loxL0_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "01Iho7loxL0_000015.events.json",
+  "video": "01Iho7loxL0_000015.video_tags.json",
+  "caption": "01Iho7loxL0_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird singing",
+   "audioset_labels": [
+    "Bird",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "flock of birds flying over the construction site",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird singing",
+   "reason": "Bird events at 2.25-3.2s and 5.75-7.05s are weak (confidence 0.15-0.2) but the caption describes birds singing and the video shows birds flying, so the source is visible. The overlapping Animal event at 2.55-2.9s is merged into this sound."
+  },
+  {
+   "name": "animal sound at end",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief Animal event at 8.95-10.01s has low confidence (0.14, with panns 0.12 and beats 0.17) and the caption does not mention it. The birds on screen could explain it, but it is too weak to believe."
+  },
+  {
+   "name": "tapping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "The caption mentions a tap, but no audio event supports it and it has no timing. No visible tapping source is described, so it is too thin to decide and is not removed."
+  }
+ ],
+ "notes": "All tagger events are low confidence (0.13-0.2). The clip is mainly birds on screen, and the only removable candidates are none. The caption reports no speech or music, and the video shows no people or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2534,
+  "output_tokens": 1359
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwpovQcVeNMfyZuem"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "hMsu6w5Ay44_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hMsu6w5Ay44_000030.events.json",
+  "video": "hMsu6w5Ay44_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves clip-clop",
+   "audioset_labels": [
+    "Clip-clop",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "horse galloping through the pasture",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Three overlapping tagger labels (Clip-clop, Animal, Horse) describe one hoofbeat sound spanning almost the whole clip. The video shows a horse galloping for the whole clip, so the source is visible. Both taggers hear it, though confidence is moderate."
+  }
+ ],
+ "notes": "All three tagger labels are hierarchy duplicates of one hoofbeat sound and were merged. The overlay flag does not change the verdict because the sound source is on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2081,
+  "output_tokens": 415
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJTwHWJKhhLrVC6h"
+}

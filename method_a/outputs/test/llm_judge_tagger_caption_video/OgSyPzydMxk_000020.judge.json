@@ -1,0 +1,148 @@
+{
+ "clip_id": "OgSyPzydMxk_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OgSyPzydMxk_000020.events.json",
+  "video": "OgSyPzydMxk_000020.video_tags.json",
+  "caption": "OgSyPzydMxk_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.2
+    },
+    {
+     "start": 4.85,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "person sitting indoors near a window, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Two strong Speech events (0.69 and 0.71 confidence, both taggers agree) and the caption describes women speaking; the video shows one person who is speaking on screen. The brief 8.3-8.6 s event is weaker but matches the caption's final speech."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "person sitting indoors near a window",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "The caption explicitly reports a hiccup between speech segments and BEATs gives it 0.72, though PANNs gives 0.01. The visible person is the only plausible source."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.8,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "person sitting indoors near a window",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "The caption reports a cough after the second speech and BEATs gives the 6.8-7.05 s event 0.54, though PANNs gives 0.01. The visible person is the likely source."
+  },
+  {
+   "name": "animal bark or dog",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Domestic animals show moderate confidence (about 0.37-0.41), but Bark and Bow-wow are weak, the caption does not mention a dog, and no animal is visible. The evidence conflicts, so it is not removed."
+  },
+  {
+   "name": "throat clearing",
+   "audioset_labels": [
+    "Throat clearing",
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throat clearing",
+   "reason": "Both labels are weak (0.11 and 0.09 confidence), are not mentioned by the caption, and the taggers give low PANNs and BEATs scores, so the sound is likely not there."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single low-confidence environment label (0.11) with no caption support and no clear audible event; it is too weak to believe."
+  }
+ ],
+ "notes": "The caption's speech and cough mentions match the taggers. The caption describes several women speaking, but the video shows only one person, who is on screen speaking, so speech is kept as on_screen. The dog-like animal event is the main ambiguous case and is kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3154,
+  "output_tokens": 2319
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4ChK3wrzkPXmmrs"
+}

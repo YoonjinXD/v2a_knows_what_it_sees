@@ -1,0 +1,99 @@
+{
+ "clip_id": "ph0-RkqW1vM_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ph0-RkqW1vM_000000.events.json",
+  "video": "ph0-RkqW1vM_000000.video_tags.json",
+  "caption": "ph0-RkqW1vM_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano/keyboard music",
+   "audioset_labels": [
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano",
+    "Musical instrument",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "keyboard being played by a person in a home studio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "Taggers consistently hear keyboard/piano sounds (Music 0.64 over the whole clip, piano events 0-7.35s), the caption describes piano as the main instrument with no background score, and the video shows a person playing a keyboard."
+  },
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heartbeat",
+   "reason": "One brief event at 9.4-9.65s with PANNs confidence 0.02 and BEATs 0.53; the taggers disagree strongly and the caption does not mention a heartbeat."
+  },
+  {
+   "name": "jingle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jingle",
+   "reason": "Caption says the audio starts with a jingle, but no tagger event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Caption mentions a bell ringing, but no audio event or visible bell supports it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "drum beat",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum beat",
+   "reason": "Caption mentions a drum beat, but no audio event or visible drum supports it, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The main sound is keyboard music that is visibly played, so nothing is removed. Caption-only sounds (jingle, bell, drum) are kept as uncertain since they lack audio events and timing. The heartbeat event is a likely false detection due to tagger disagreement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2961,
+  "output_tokens": 1590
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzJPRNf65bLmuAi5F"
+}

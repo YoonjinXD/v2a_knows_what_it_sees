@@ -1,0 +1,51 @@
+{
+ "clip_id": "fSbFFvSeYF4_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fSbFFvSeYF4_000029.events.json",
+  "video": "fSbFFvSeYF4_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird and chicken vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird or chicken clucking",
+   "reason": "Several overlapping bird and fowl labels appear in two bursts, with PANNs moderately confident (up to 0.57) but BEATs weak (max 0.18) and low overall confidence. The video shows only a close-up of fabric being handled, so no bird or animal is visible, but the audio evidence is too conflicted to call it off-screen."
+  }
+ ],
+ "notes": "Only one sound group. The fabric rustling noted by the video model was not tagged by the audio models, so it is not listed. The bird/fowl evidence conflicts between taggers and no animal is on screen, so it is marked uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2378,
+  "output_tokens": 909
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iAXiNqJnPVdxubcJ"
+}

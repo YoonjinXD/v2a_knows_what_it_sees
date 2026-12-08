@@ -1,0 +1,85 @@
+{
+ "clip_id": "JgxnHxZXzrI_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JgxnHxZXzrI_000011.events.json",
+  "video": "JgxnHxZXzrI_000011.video_tags.json",
+  "caption": "JgxnHxZXzrI_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion bang impact",
+   "audioset_labels": [
+    "Knock",
+    "Door"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "a cylindrical object exploding with a dust cloud",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "explosion bang",
+   "reason": "The caption describes a loud bang, a second bang and a thud, and the video shows an explosion of a cylindrical object. Tagger confidences are low (0.08-0.12), but the visible source matches the sound, so it is kept."
+  },
+  {
+   "name": "arrow sound",
+   "audioset_labels": [
+    "Arrow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "One brief event with very low confidence (0.07) and weak agreement between the taggers (PANNs 0.12, BEATs 0.01). The caption does not mention it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.05,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Brief event where the taggers disagree (BEATs 0.53, PANNs 0.01). The caption reports no speech and no people appear on screen."
+  }
+ ],
+ "notes": "The clip shows an explosion with a dust cloud, which accounts for the bang sounds the caption describes. The tagger confidences are all low, so nothing is removed. No music or voice-over is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2589,
+  "output_tokens": 1265
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxxmvuj5WGb5ypwUG"
+}

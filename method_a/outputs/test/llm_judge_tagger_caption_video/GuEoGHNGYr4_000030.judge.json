@@ -1,0 +1,102 @@
+{
+ "clip_id": "GuEoGHNGYr4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GuEoGHNGYr4_000030.events.json",
+  "video": "GuEoGHNGYr4_000030.video_tags.json",
+  "caption": "GuEoGHNGYr4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech is heard across the whole clip (conf 0.49, both taggers), and the caption describes a woman and a man speaking. The video shows two children at a desk with no one speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Two child speech events have low-to-moderate confidence (0.16 and 0.22), and the caption mentions a child speaking. The two visible children are not reported as speaking, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief event at 0.65 s with low confidence (0.16, both taggers weak) and the caption reports no music. The detection is too weak to believe."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "One brief event at very low confidence (0.08), heard only by PANNs (0.16) with BEATs at 0.01. The caption does not mention it, so it is likely a false detection."
+  }
+ ],
+ "notes": "Speech dominates the clip. The video shows no one speaking on screen, so speech attribution is ambiguous and is left uncertain rather than removed. No caption-only speech or music was reported (voice_over false, music absent).",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3325,
+  "output_tokens": 1906
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzr8agvH8qozh2Ff7"
+}

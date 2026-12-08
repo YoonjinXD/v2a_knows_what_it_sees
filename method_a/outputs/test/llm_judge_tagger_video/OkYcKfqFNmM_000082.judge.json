@@ -1,0 +1,89 @@
+{
+ "clip_id": "OkYcKfqFNmM_000082",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OkYcKfqFNmM_000082.events.json",
+  "video": "OkYcKfqFNmM_000082.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet and brass playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone",
+    "French horn",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.9,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "trumpets being played by uniformed musicians",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet playing",
+   "reason": "The video shows several musicians playing trumpets, and the brass labels from both taggers cover the main 2.9-9.8 s span. The brief trombone and French horn labels are low-confidence and merge into this brass sound."
+  },
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "orchestral music",
+   "reason": "Music is tagged across the whole clip, with beats_conf 0.66 and panns_conf 0.41, but the visible trumpets may be the source. The orchestra label is weak (0.2) and the overlay suggests possible added music, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "A single 0.2 s event with panns_conf 0.0 and beats_conf 0.6 is heard by only one tagger and no accordion is visible."
+  }
+ ],
+ "notes": "The on-screen trumpets account for the brass content. The generic music and orchestra labels are uncertain and kept. Two short low-confidence events were judged as false detections or merged into the brass sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2943,
+  "output_tokens": 1321
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAzzcw4fK5AW6N3L"
+}

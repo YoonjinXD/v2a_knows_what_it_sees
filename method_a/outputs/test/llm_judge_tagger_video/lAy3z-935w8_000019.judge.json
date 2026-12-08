@@ -1,0 +1,110 @@
+{
+ "clip_id": "lAy3z-935w8_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lAy3z-935w8_000019.events.json",
+  "video": "lAy3z-935w8_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.3
+    },
+    {
+     "start": 6.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Four Speech events (BEATs-heavy, moderate confidence 0.27-0.36) occur while the video reports no one speaking or singing on screen, and the clip has an edited overlay, which points to voice-over or commentary rather than an on-screen speaker."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A sustained Vehicle event (confidence 0.25, PANNs 0.36 but BEATs 0.15) is supported only by weak Truck and Car events (confidence 0.06-0.12); no vehicle is visible in the indoor sledge hockey rink, so the evidence conflicts."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering (0.09) and Crowd (0.13) are both brief and low-confidence, and the video shows only about eight players and no audience, so the audio evidence is too weak to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief Music event with confidence 0.12 and both taggers near 0.12 is too weak to believe, and no instrument or performer is visible."
+  }
+ ],
+ "notes": "The referee whistle mentioned in the video description does not appear in the audio events, so it is not listed. The Speech events are one sound merged across four events; the 6.9-7.15 s event is weak in PANNs (0.01) but is kept as part of the same speech sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2564,
+  "output_tokens": 1882
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hycmNoRVFbfGrjDk"
+}

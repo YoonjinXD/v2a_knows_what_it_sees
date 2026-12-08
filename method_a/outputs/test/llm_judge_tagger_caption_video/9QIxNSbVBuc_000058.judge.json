@@ -1,0 +1,86 @@
+{
+ "clip_id": "9QIxNSbVBuc_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9QIxNSbVBuc_000058.events.json",
+  "video": "9QIxNSbVBuc_000058.video_tags.json",
+  "caption": "9QIxNSbVBuc_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Yip",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Growling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small dog wearing a cone sitting on a rug",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark events from both taggers (Dog 0-8.0s at 0.58 confidence) match the caption's dog barking and the visible dog. The weak whimper, growl and yip labels overlap the same dog and are merged into this sound."
+  },
+  {
+   "name": "speech (woman)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 7.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person in frame interacting with the dog, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech events from both taggers (0.59 confidence on 5.45-7.05s) match the caption's woman speaking. The video shows a person who is speaking on screen, and the caption says there is no voice-over."
+  }
+ ],
+ "notes": "Dog vocalization labels (whimper, growl, yip, canidae) are low-confidence (about 0.09-0.13) and overlap the dog barking, so they are merged into it rather than judged separately. No music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3916,
+  "output_tokens": 1405
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux13Y6diFThJQRYxnS"
+}

@@ -1,0 +1,113 @@
+{
+ "clip_id": "td_zqOBT6ac_000079",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "td_zqOBT6ac_000079.events.json",
+  "video": "td_zqOBT6ac_000079.video_tags.json",
+  "caption": "td_zqOBT6ac_000079.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Caption reports a dog barking at the start and both taggers hear an animal event at 0-0.9s (BEATs 0.49, PANNs 0.09). The video is a static image of zebras, and no dog is depicted, so the bark is off-screen."
+  },
+  {
+   "name": "animal vocalization (later events)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.95,
+     "end": 4.4
+    },
+    {
+     "start": 5.4,
+     "end": 5.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Only BEATs hears these animal events (0.59 and 0.66; PANNs about 0.01-0.03), and the caption does not mention them. Zebras are visible and could plausibly make the sound, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both speech events are weak (confidence 0.15 and 0.13, PANNs 0.20 and 0.11, BEATs 0.11 and 0.15) and the caption reports no speech. No people are on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes bird chirping, but no audio event supports it and it has no timing. It may not be present, so it is never removed."
+  },
+  {
+   "name": "frog croaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "The caption describes a frog croaking, but no audio event supports it and it has no timing. No frog is visible, but the sound may not be present, so it is never removed."
+  }
+ ],
+ "notes": "The clip is a static image of zebras. The caption's dog, bird and frog sounds do not match the visible subjects. Only the early dog-like event is well supported; the later animal events are uncertain, and the speech detections are judged false.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2644,
+  "output_tokens": 2176
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaWWY8rVhw4XvEvU"
+}

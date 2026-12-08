@@ -1,0 +1,137 @@
+{
+ "clip_id": "jPoPMzmjtLg_000137",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jPoPMzmjtLg_000137.events.json",
+  "video": "jPoPMzmjtLg_000137.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.1
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 4.4,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The first Speech event is moderate (beats 0.56, panns 0.11), and the two short later events are weak. No person is on screen speaking, so this could be off-screen narration, but the evidence is too thin to decide."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Both door labels have very low confidence (0.06 to 0.11) and beats scores near zero, so the audio evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "power window motor",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 7.15
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person working on car door mechanism",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "The first event is moderately confident (conf 0.37, panns 0.32, beats 0.41), and a car door mechanism is being worked on, which could produce a motor-like sound. The second event is weak (conf 0.1), so the source is not clearly visible."
+  },
+  {
+   "name": "car vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle events are low confidence (0.1 to 0.11) with beats scores near zero, and no vehicle is visible, so the detection is not credible."
+  },
+  {
+   "name": "printer-like mechanical sound",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "person working on car door mechanism",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "The Printer label is strong in beats (0.6 to 0.63) and the stronger event has conf 0.45, but no printer is shown. The worked-on car door mechanism could make mechanical clicks, so the source is ambiguous."
+  }
+ ],
+ "notes": "The clip is a close-up of a car door mechanism with no visible people speaking. Most non-mechanical events are weak, and the stronger events are ambiguous, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2678,
+  "output_tokens": 2170
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBmTNVHcYfVnCe1j"
+}

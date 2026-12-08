@@ -1,0 +1,153 @@
+{
+ "clip_id": "HqHNS2jKgu8_000115",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HqHNS2jKgu8_000115.events.json",
+  "video": "HqHNS2jKgu8_000115.video_tags.json",
+  "caption": "HqHNS2jKgu8_000115.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.05
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by both taggers (confidence 0.33 to 0.48) and by the caption, which says a man speaks and gives no voice-over. The only visible person is grooming the cat and is not speaking on screen, so the speaker is not shown."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals",
+    "Growling",
+    "Roar",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "cat",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "The caption names cat meowing and the video shows a cat being groomed in frame. The tagger labels for the animal and growl events are in the same time range, though the labels vary, and the sound is consistent with the visible cat."
+  },
+  {
+   "name": "brushing or rubbing",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 1.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brushing sound",
+   "reason": "A brief Rub event at 1.45 to 1.75 s is heard only by BEATs (0.54) with PANNs at 0.0, and the caption does not mention it. It is too weak to trust, although a brush is visible."
+  },
+  {
+   "name": "animal sound at start",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief Animal event at 0.65 to 1.05 s has BEATs at 0.59 but PANNs at 0.03, and the caption does not mention an animal there. The detection is inconsistent across the two taggers."
+  },
+  {
+   "name": "background music at start",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A very short Music event at 0.0 to 0.2 s has overall confidence 0.3, with PANNs at 0.01 and BEATs at 0.6. The caption reports no music, so the detection is not reliable."
+  },
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gargling sound",
+   "reason": "Gargling at 8.85 to 9.6 s is heard only by BEATs (0.67) with PANNs at 0.0, and the caption does not mention it. It overlaps the final speech and is likely a misattribution."
+  }
+ ],
+ "notes": "The caption mentions the cat and the man's speech. The video shows one person grooming a cat and not speaking on screen, so the speech is judged off-screen and removed. Weak single-tagger events are marked false_detection and kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3356,
+  "output_tokens": 2600
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7BK1j9mP9mTTWbT"
+}

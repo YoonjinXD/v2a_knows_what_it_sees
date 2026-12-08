@@ -1,0 +1,105 @@
+{
+ "clip_id": "Ftap_CMYlfc_000327",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ftap_CMYlfc_000327.events.json",
+  "video": "Ftap_CMYlfc_000327.video_tags.json",
+  "caption": "Ftap_CMYlfc_000327.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.15
+    },
+    {
+     "start": 8.45,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 0-1.15s (both taggers, conf 0.61) and the caption reports a man speaking, but the video reports no one speaking on screen and the caption says it is not a voice-over. The second speech event at 8.45-9.95s is weaker (PANNs 0.11), so it is merged here, and the source is not visible."
+  },
+  {
+   "name": "clarinet music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Clarinet",
+    "Flute"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two men playing clarinets in a dance studio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet melody",
+   "reason": "Music is heard from 3.5s to the end (conf 0.51), and the caption describes a clarinet melody with no background score. The video shows clarinets being played, so the source is visible; the woodwind and flute labels are the same clarinet sound."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Two violin events (conf 0.23 and 0.17) are heard by PANNs only (0.42 and 0.29), while BEATs scores them 0.05 and 0.04. The caption and video mention only clarinet, so the evidence is too weak and inconsistent."
+  },
+  {
+   "name": "ambient background noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ambient background noise",
+   "reason": "The caption mentions a subtle ambient noise background, but no audio event supports it and it has no timing, so it is kept as uncertain."
+  }
+ ],
+ "notes": "Speech is judged off-screen because nobody is shown speaking, but the caption's man-speaks claim conflicts with the video, so this verdict is the least certain. The clarinet music is treated as one sound, and the violin events are likely false detections because BEATs barely hears them.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2963,
+  "output_tokens": 2414
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzq8pzes1Uiu8coX8"
+}

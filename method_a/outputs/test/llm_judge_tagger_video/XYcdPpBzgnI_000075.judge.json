@@ -1,0 +1,61 @@
+{
+ "clip_id": "XYcdPpBzgnI_000075",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XYcdPpBzgnI_000075.events.json",
+  "video": "XYcdPpBzgnI_000075.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wood chopping",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "person chopping wood with an axe in the yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "The tagger's Chop event at 7.05-7.7s matches the visible chopping action, but its confidence is very low (0.08; PANNs 0.12, BEATs 0.04), so the detection is weak."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 8.65-9.6s with very low confidence (0.11; PANNs 0.15, BEATs 0.07) and no vehicle is visible; the only visible sources are a person chopping wood and the surrounding objects."
+  }
+ ],
+ "notes": "Both tagger events are low-confidence. The chop event is consistent with the visible wood chopping, and the vehicle event is likely spurious. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2022,
+  "output_tokens": 824
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeQnHGz7NakboaJ"
+}

@@ -1,0 +1,82 @@
+{
+ "clip_id": "iW8es1xXsG4_000533",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iW8es1xXsG4_000533.events.json",
+  "video": "iW8es1xXsG4_000533.video_tags.json",
+  "caption": "iW8es1xXsG4_000533.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "marching band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "marching band members walking and playing instruments, tuba visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "The Music event spans the whole clip and the caption reports instrumental music. The video shows a marching band playing instruments, so the source is visible."
+  },
+  {
+   "name": "drumline percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Timpani",
+    "Drum kit",
+    "Bass drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "marching band percussion, individual drummers not clearly identified",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Drum and percussion events are weak (confidence about 0.2 to 0.4), and the timpani labels are mostly beats-only. The caption describes a drumline and the video shows a band, but the drummers are not specifically visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "train horn and whistle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Only the caption mentions a train horn, moving train and whistle. No audio event supports it and the video shows a marching band, so it may be a hallucination and is not removed."
+  }
+ ],
+ "notes": "The video has an edited overlay. The caption's train description conflicts with the tagger and video evidence and is likely inaccurate. Drum events are merged into one percussion sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3341,
+  "output_tokens": 1558
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUJjtEFGL1byeaCW"
+}

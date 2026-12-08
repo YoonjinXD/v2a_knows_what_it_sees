@@ -1,0 +1,81 @@
+{
+ "clip_id": "v8BrCMdc5zg_000049",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "v8BrCMdc5zg_000049.events.json",
+  "video": "v8BrCMdc5zg_000049.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a person speaking into a walkie-talkie in front of a police vehicle",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech spans the whole clip with good agreement from both taggers (PANNs 0.58, BEATs 0.68), and the video reports people speaking on screen. The edited overlay leaves open the possibility of narration or voice-over, so the source is not settled."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music from 1.95 to 6.7 s has moderate BEATs support (0.65) but weak PANNs support (0.2). No musical instrument or performer is visible, and the edited overlay suggests music added in editing."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2 s event with confidence 0.25, heard only by BEATs (0.51) and not by PANNs (0.0). It is too brief and weak to trust."
+  }
+ ],
+ "notes": "Speech is the dominant sound, and the video says people are speaking on screen, but the edited overlay makes voice-over possible. The mid-clip music has no visible source and is removed as likely edited-in music, though its PANNs support is weak.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2152,
+  "output_tokens": 1175
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsfV7xPYqRj4Ytm3"
+}

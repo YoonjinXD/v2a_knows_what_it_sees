@@ -1,0 +1,44 @@
+{
+ "clip_id": "HO_dmqI-nmw_000152",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HO_dmqI-nmw_000152.events.json",
+  "video": "HO_dmqI-nmw_000152.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "biting/crunching",
+   "audioset_labels": [
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "Two overlapping events (Biting and Crunch) with very low confidence (0.08 and 0.09) and weak scores from both taggers (PANNs 0.13/0.14, BEATs 0.02/0.05), so the sound is probably not really there. The on-screen person manipulating a squishy substance could plausibly make such a sound, but the audio evidence itself is too weak to keep it."
+  }
+ ],
+ "notes": "Only one merged sound, and both taggers weakly detect it, so it is marked false_detection and not removed. No other audio events were reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2053,
+  "output_tokens": 468
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1a76ts399X11M9o"
+}

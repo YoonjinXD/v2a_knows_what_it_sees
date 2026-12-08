@@ -1,0 +1,109 @@
+{
+ "clip_id": "89t0486uIfo_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "89t0486uIfo_000090.events.json",
+  "video": "89t0486uIfo_000090.video_tags.json",
+  "caption": "89t0486uIfo_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Both taggers hear baby laughter in the first two bursts (confidence about 0.4 to 0.5), and the caption describes a baby laughing. A baby is visible in the high chair, so the source is on screen. The third burst at 8.0 to 9.3 s is weaker (about 0.16 to 0.19) but consistent with the same sound. The video describes the baby as crying, which conflicts slightly with the laughter, but a baby is the visible source either way."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 4.1
+    },
+    {
+     "start": 5.25,
+     "end": 5.65
+    },
+    {
+     "start": 6.3,
+     "end": 6.8
+    },
+    {
+     "start": 7.35,
+     "end": 8.05
+    },
+    {
+     "start": 8.9,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech with voice_over false and describes a man speaking, and BEATs flags several speech events at 0.5 confidence. PANNs is near zero on most of them, so detection is only moderate. The only visible person is a baby, who is not speaking, so the speech source is not on screen."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.1, with BEATs at 0.08 and PANNs at 0.12. The caption does not mention it, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The baby laughter events are merged across the three bursts. The taggers' speech events are inconsistent: BEATs hears them at about 0.5 while PANNs is near zero, so the man-speaking removal rests on the caption plus BEATs. The video's description of the baby as crying conflicts with the caption's laughing.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3210,
+  "output_tokens": 1833
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznQaKdYNyLwiZpB7"
+}

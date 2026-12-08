@@ -1,0 +1,81 @@
+{
+ "clip_id": "kEMNy7-6le8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kEMNy7-6le8_000030.events.json",
+  "video": "kEMNy7-6le8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence from both taggers (0.36 PANNs, 0.54 BEATs), but no musical instrument or performer is visible; the video shows people eating and talking at a restaurant and has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "harpsichord",
+   "audioset_labels": [
+    "Harpsichord"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harpsichord",
+   "reason": "Low confidence (0.17) with weak agreement between taggers (0.2 PANNs, 0.13 BEATs), and no instrument is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.9,
+     "end": 5.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Very brief event (0.35 s) with confidence 0.28 driven almost entirely by BEATs (0.53 vs 0.02 PANNs), and no accordion is visible, so the taggers are inconsistent and the detection is unreliable."
+  }
+ ],
+ "notes": "Speech and laughter from the four people on screen are visible but no speech or laughter events were tagged, so they are not listed. The music is judged off-screen because no instrument or performer is visible, though its moderate confidence leaves some room for doubt.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2078,
+  "output_tokens": 1032
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipTxKxgtaiHSQfkz"
+}

@@ -1,0 +1,104 @@
+{
+ "clip_id": "z1HOQQz221Q_000205",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "z1HOQQz221Q_000205.events.json",
+  "video": "z1HOQQz221Q_000205.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "A brief music event (0.00-0.65 s) is heard by both taggers at moderate confidence (0.26 PANNs, 0.43 BEATs), but no instrument or performer is visible and the video has edited overlays, so it is likely music added in editing."
+  },
+  {
+   "name": "animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Domestic animals, pets",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "chimpanzee eating cake on the ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chimpanzee sounds",
+   "reason": "Repeated animal events across the clip are consistent with the visible chimpanzee eating, which the video lists as producing chewing or munching sounds. Individual confidences are low, but the pattern is coherent, so the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged in three events, but no people are on screen and the taggers disagree strongly (PANNs 0.02 vs BEATs 0.54 on the first event). It could be off-screen narration or a misclassified chimpanzee vocalization, so it is left in place."
+  }
+ ],
+ "notes": "The only visible source is the chimpanzee, which fits the low-confidence animal events. The speech events have no visible speaker and conflicting tagger scores, so they are marked uncertain rather than removed. The brief opening music is judged off-screen because no instrument is visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2685,
+  "output_tokens": 1789
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDHnFxZ7p24fPCP"
+}

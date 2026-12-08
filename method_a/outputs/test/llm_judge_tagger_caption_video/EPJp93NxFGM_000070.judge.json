@@ -1,0 +1,93 @@
+{
+ "clip_id": "EPJp93NxFGM_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EPJp93NxFGM_000070.events.json",
+  "video": "EPJp93NxFGM_000070.video_tags.json",
+  "caption": "EPJp93NxFGM_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or rowboat sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "Three overlapping taggers hear a boat at low confidence (about 0.19 to 0.27), and the caption describes a boat moving through water. The video shows only an underwater diver with no boat, so the evidence conflicts."
+  },
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Only the tagger reports it, with mean confidence 0.39 but a split between models (PANNs 0.20, BEATs 0.58). The caption does not mention it and no whale is visible, so the detection is inconsistent."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.4,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.4 s event heard only by BEATs (0.61), with PANNs at 0.0. The caption reports no speech and the diver does not speak on screen."
+  },
+  {
+   "name": "water gurgling and splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water flowing around the diver",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water gurgling and splashing, but no audio event supports it and it has no timing. The video shows flowing water, so the sound may be on screen, but it cannot be confirmed."
+  }
+ ],
+ "notes": "The clip shows an underwater diver with no visible boat or whale. Only weak boat and whale detections and one brief speech event were found, and none of them is strong enough to remove. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2683,
+  "output_tokens": 1750
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjBctU9DnLfwe3gX"
+}

@@ -1,0 +1,103 @@
+{
+ "clip_id": "i52hyDAEsgE_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "i52hyDAEsgE_000240.events.json",
+  "video": "i52hyDAEsgE_000240.video_tags.json",
+  "caption": "i52hyDAEsgE_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected at 0.0-3.2 s with moderate confidence (0.59, both taggers agree), and the caption describes a woman speaking. The video shows no people on screen (count 0, not speaking), only a close-up of a lawn mower engine, and the caption reports no voice-over, so the speaker is off-screen."
+  },
+  {
+   "name": "engine noise (truck or mower)",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "lawn mower engine, running (close-up)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine sound",
+   "reason": "Vehicle is detected at 0.95-9.3 s with low confidence (0.35), and Truck is weaker (0.09) within the same span. The caption describes a truck engine idling and revving, but the video shows a running lawn mower engine, which could produce this sound, so the source identity conflicts and the sound is kept."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Railroad car, train wagon",
+    "Train",
+    "Rail transport"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Three overlapping train labels appear at 5.1-6.1 s, but all have very low confidence (about 0.06-0.07), and the caption does not mention a train. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "high-frequency engine whine",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "high frequency engine",
+   "reason": "A single label at 7.35-10.01 s has low confidence (0.10), with BEATs scoring only 0.05, and the caption does not mention it. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The caption's truck engine and the visible lawn mower conflict, so the engine sound is left uncertain and not removed. Only the speech is removed, because no visible person produces it. The train and high-frequency engine detections are weak, single-model-or-low-confidence events that the caption does not support.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2734,
+  "output_tokens": 1627
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYGqxPpCeF69TXk5"
+}

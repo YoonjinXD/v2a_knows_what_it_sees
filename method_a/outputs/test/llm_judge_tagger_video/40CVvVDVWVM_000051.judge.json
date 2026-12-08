@@ -1,0 +1,83 @@
+{
+ "clip_id": "40CVvVDVWVM_000051",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "40CVvVDVWVM_000051.events.json",
+  "video": "40CVvVDVWVM_000051.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "light patter",
+   "audioset_labels": [
+    "Patter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "patter",
+   "reason": "Single brief event at confidence 0.06 (PANNs 0.11, BEATs 0.01) that only weakly registers with one tagger, with no matching visible source."
+  },
+  {
+   "name": "animal vocalization (goat or livestock)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Goat",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "ferret walking on wooden floor (possibly making small sounds; no goat or livestock visible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Moderate-to-low confidence (Animal 0.23, Goat 0.12) with a goat label that does not match the visible ferret; the ferret could produce small sounds on screen, so the evidence is too thin to decide."
+  },
+  {
+   "name": "bird or pigeon call",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Low confidence (Bird 0.18, Pigeon 0.11) with BEATs nearly silent (0.07 and 0.02) and no bird visible in the frames."
+  }
+ ],
+ "notes": "All tagger confidences are low. No speech, music or instruments are present in either the events or the video. Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2332,
+  "output_tokens": 1260
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gdzrwkbeZsdUJgTg"
+}

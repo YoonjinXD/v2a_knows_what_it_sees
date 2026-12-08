@@ -1,0 +1,87 @@
+{
+ "clip_id": "GSSWxAo_oyo_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GSSWxAo_oyo_000011.events.json",
+  "video": "GSSWxAo_oyo_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.6
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is strongly tagged by both models across most of the clip (Speech conf 0.58 and 0.65), but the only visible person is a girl who is not speaking on screen, so the voice is likely narration or someone off-frame. The child and female labels are the same speech at lower confidence."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A single brief event with very low confidence (0.11), and BEATs scores it only 0.05. Nothing in the scene suggests a typewriter."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A very short event with confidence 0.1 from both taggers, too weak to believe. No vehicle is visible in the backyard scene."
+  }
+ ],
+ "notes": "The trampoline is a possible sound source in the video, but no audio event matches it, so it is not listed. The speech verdict rests on the video description saying the girl is not speaking on screen; if her lip movement was missed, the verdict could be revisited.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2262,
+  "output_tokens": 1102
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBVmWPLkG38uXkKZ"
+}

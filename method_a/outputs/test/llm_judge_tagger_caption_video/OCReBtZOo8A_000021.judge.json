@@ -1,0 +1,52 @@
+{
+ "clip_id": "OCReBtZOo8A_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OCReBtZOo8A_000021.events.json",
+  "video": "OCReBtZOo8A_000021.video_tags.json",
+  "caption": "OCReBtZOo8A_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cow mooing",
+   "reason": "Both taggers hear cattle moo at 0.0-1.9s and 6.4-8.95s with solid confidence, and the caption describes cow mooing. The video is a static image of a cow on a green background with an edited overlay, and the vision description lists no visible sound source, so the cow is depicted but not shown making the sound."
+  }
+ ],
+ "notes": "The video is a static image with an overlay, so the cow is depicted but not shown as the active source. Treated as off-screen because the mooing is real but nothing in the frames is shown producing it. No speech or music was reported by the caption or the taggers.",
+ "remove": [
+  "cow mooing"
+ ],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 331
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMp3VJCndgR76rkw"
+}

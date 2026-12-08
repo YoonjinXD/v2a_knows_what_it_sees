@@ -1,0 +1,47 @@
+{
+ "clip_id": "2Wk4Y3_dMuc_000440",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Wk4Y3_dMuc_000440.events.json",
+  "video": "2Wk4Y3_dMuc_000440.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.8
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events (about 1 s each) with low mean confidence (0.36 and 0.31); PANNs scores are weak (0.22 and 0.13) and no musical instrument or performer is visible, so the evidence is too thin to confirm music is present."
+  }
+ ],
+ "notes": "Only two low-confidence Music events were tagged. The visible action is drawer opening and closing in a workshop, which the tagger did not report. No speech is on screen. The music detection is not removed because the evidence is too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2014,
+  "output_tokens": 587
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hgFy55jR5Q8hY3KR"
+}

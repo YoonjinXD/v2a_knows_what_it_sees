@@ -1,0 +1,71 @@
+{
+ "clip_id": "6qX8ykNoVls_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6qX8ykNoVls_000022.events.json",
+  "video": "6qX8ykNoVls_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drums and percussion",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing bongo drums and a metal instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bongo drums",
+   "reason": "Drum and percussion events overlap the clip's visible performer playing bongo drums, and the video lists bongos and a metal instrument as visible sources. Drum events are heard by both taggers in the main span, so the sound is on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.55
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tag is moderate (0.45 overall) but PANNs is weak (0.23) while BEATs is stronger (0.67). The visible drumming could explain it, but the edited overlay and the headphones and microphone stand do not settle whether a separate music track is added, so it is left unremoved."
+  }
+ ],
+ "notes": "Tagger-only evidence with no speech or singing on screen. The percussion and drum events are merged into one drumming sound. The brief Musical instrument event at 5.75-6.7 and the low-confidence overlapping events are folded into the drumming sound rather than listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2664,
+  "output_tokens": 1142
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hS7vUm8DZteGjRgg"
+}

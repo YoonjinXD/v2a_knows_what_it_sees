@@ -1,0 +1,109 @@
+{
+ "clip_id": "RG-Tky7XSqw_000460",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RG-Tky7XSqw_000460.events.json",
+  "video": "RG-Tky7XSqw_000460.video_tags.json",
+  "caption": "RG-Tky7XSqw_000460.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers (confidence 0.49) and the caption describes instrumental flute, keyboard, bass and drums. No musical instrument or performer is visible, the video has an edited overlay, and the caption does not report a visible source, so the music is most likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.75,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs hears speech strongly (0.59) but PANNs barely does (0.05), and the event is brief. The caption confirms speech is present but is not a voice-over, and the people on screen are not speaking, so the source is unclear."
+  },
+  {
+   "name": "cat meow or animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Only PANNs gives moderate scores (about 0.3 to 0.38) and BEATs nearly rejects the cluster (0.01 to 0.03). The caption does not mention an animal, and no cat is visible. The overlapping window more likely holds the child scream the caption describes."
+  },
+  {
+   "name": "child screaming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child screaming",
+   "reason": "The caption says the clip ends with a child screaming, but no tagger event supports it and no timing is given. The two people on screen are not shown as children, so the source cannot be confirmed."
+  },
+  {
+   "name": "waves crashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "waves crashing",
+   "reason": "The caption mentions waves crashing, but no tagger event supports it and no timing is given. The video shows an open field with a tank, trucks and a platform, with no water visible."
+  }
+ ],
+ "notes": "Music is the main removal candidate. The cat cluster is likely a false detection because BEATs rejects it. The caption-only sounds (scream, waves) have no timing and are kept as uncertain. The on-screen jumping person has no matching audio event.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 2150
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxFrnN5CeCDd2AT7R"
+}

@@ -1,0 +1,63 @@
+{
+ "clip_id": "QXnJ2manIdI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QXnJ2manIdI_000030.events.json",
+  "video": "QXnJ2manIdI_000030.video_tags.json",
+  "caption": "QXnJ2manIdI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "seven people in a room having a group discussion, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The Speech event covers the whole clip at 0.68 confidence, heard by both taggers. The caption describes alternating women and men speaking, and the video shows seven people in conversation. The two short female-speech events are weak (0.08 to 0.12) but fall inside the speech span, so they are merged into it."
+  },
+  {
+   "name": "inside, small room (room acoustics)",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverberation",
+   "reason": "A single brief event at 0.09 confidence, weak in both taggers, and the caption does not mention it. It is more likely a room-acoustics label than a separate sound source."
+  }
+ ],
+ "notes": "The only substantial sound is group speech, and the visible people account for it. No voice-over or background music is reported by the caption, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2562,
+  "output_tokens": 839
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAeVFf3EvjqNUrbY"
+}

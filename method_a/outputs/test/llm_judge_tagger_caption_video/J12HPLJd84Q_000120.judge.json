@@ -1,0 +1,87 @@
+{
+ "clip_id": "J12HPLJd84Q_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J12HPLJd84Q_000120.events.json",
+  "video": "J12HPLJd84Q_000120.video_tags.json",
+  "caption": "J12HPLJd84Q_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (Music conf 0.52, BEATs 0.67, PANNs 0.37), and the caption describes a Latin American folk piece with guitar and singer. No instrument is visible and the video shows no singer, only a woman chopping vegetables, so the music source is off screen."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman in kitchen speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected from 0.3 s to the end (Speech conf 0.54), and the caption confirms speech with no voice-over. The video shows one woman speaking on screen. The weak female-speech event at 7.7-9.6 s (conf 0.13) is merged as a hierarchy duplicate of the same speech."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing in the background, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "tapping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "The caption mentions a tap sound, with no audio event to confirm it. Chopping on the cutting board is visible, which could explain a knocking sound, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption is degenerate, repeating the woman-speaking line many times, so it is weighted lightly. The speech and music verdicts rest mainly on the taggers and the video description.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3246,
+  "output_tokens": 1340
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxnrhtSLH6v8BSerC"
+}

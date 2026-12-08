@@ -1,0 +1,71 @@
+{
+ "clip_id": "NeXdn9yUhOw_000410",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NeXdn9yUhOw_000410.events.json",
+  "video": "NeXdn9yUhOw_000410.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Salsa music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a saxophone player (0-5s) and a drummer (5-10s) performing on a stage with microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "saxophone and drums",
+   "reason": "Music spans the whole clip, and the video shows a saxophonist and then a drummer playing, with instruments visible. The Music label is strong (confidence 0.65, BEATs 0.74), and the brief Salsa music and Musical instrument events are hierarchy overlaps of the same music."
+  },
+  {
+   "name": "steelpan",
+   "audioset_labels": [
+    "Steelpan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.4
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    },
+    {
+     "start": 9.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steelpan",
+   "reason": "Three brief, low-confidence steelpan events are heard mainly by BEATs (0.47-0.54) while PANNs is near zero (0.01-0.12). No steelpan is visible; the drums are the only percussion shown, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The music is on-screen and kept. The steelpan detections are weak and inconsistent between taggers, so they are marked as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2426,
+  "output_tokens": 1041
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gu8VYi47WtpuEjWt"
+}

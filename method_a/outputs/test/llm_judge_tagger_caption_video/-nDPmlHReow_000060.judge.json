@@ -1,0 +1,126 @@
+{
+ "clip_id": "-nDPmlHReow_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-nDPmlHReow_000060.events.json",
+  "video": "-nDPmlHReow_000060.video_tags.json",
+  "caption": "-nDPmlHReow_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd events (confidence about 0.28) are supported by the caption's chaotic crowd noise. The video shows dancers on stage but no audience in view, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "shouting",
+   "audioset_labels": [
+    "Children shouting",
+    "Shout"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    },
+    {
+     "start": 8.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "Children shouting and Shout events (confidence 0.19 to 0.27) match the caption's shouts, but no children or shouting people are visible; the dancers are not shown shouting. Evidence is thin and conflicting, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    },
+    {
+     "start": 6.7,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events have low confidence (0.23 to 0.28), with PANNs scores of 0.10 to 0.16. The caption reports no speech and no voice-over, and no one is seen speaking on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.65
+    },
+    {
+     "start": 7.05,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes a lively pop song with guitar, and the taggers hear Music with a confidence of 0.57 (BEATs 0.76). No instrument or singer is visible, and the dancers are not making the sound, so the music comes from an unseen source."
+  }
+ ],
+ "notes": "The audio is mostly crowd and shouting ambience with a pop music track. Only the music is removed. Crowd and shouting are kept as uncertain because the audience is not visible, and the speech detections are judged false.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3086,
+  "output_tokens": 2024
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJajZSMh4TBh2ZiA"
+}

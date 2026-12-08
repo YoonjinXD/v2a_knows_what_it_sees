@@ -1,0 +1,97 @@
+{
+ "clip_id": "Dv7T_V-7ERg_000038",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Dv7T_V-7ERg_000038.events.json",
+  "video": "Dv7T_V-7ERg_000038.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (children)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "six children playing badminton in a gymnasium, though none is shown speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Moderate confidence (0.41, both taggers agree at roughly 0.3 to 0.5). The video reports no one speaking on screen, but shouting by the visible children is plausible, so the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "possibly the shuttlecock or a ball impact from the visible children",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "Low confidence (0.28), with PANNs at 0.38 and BEATs at 0.18. The label does not match the badminton scene, though a bouncing or impact sound from the players could be what is heard."
+  },
+  {
+   "name": "speech (brief)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief 0.5 s event where PANNs gives 0.04 and BEATs gives 0.55, so the taggers strongly disagree and the detection is not reliable."
+  },
+  {
+   "name": "ping",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ping sound",
+   "reason": "Very low confidence (0.06), with PANNs at 0.10 and BEATs at 0.02, so the event is too weak to believe."
+  }
+ ],
+ "notes": "The clip shows a badminton session in a gym with no speaking or singing people on screen and no instruments. The speech and basketball-bounce detections are kept as uncertain, and nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2154,
+  "output_tokens": 1588
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hA1KstQNEUrAe4N2"
+}

@@ -1,0 +1,86 @@
+{
+ "clip_id": "ZS7bf3avohU_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZS7bf3avohU_000001.events.json",
+  "video": "ZS7bf3avohU_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or animal call",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Brief event at 2.25-3.2 s with low confidence (0.10-0.13) and both taggers weak; no birds or animals are visible in the static image."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Both taggers agree on a siren at 5.9-8.95 s with moderate confidence (about 0.4), but the scene shows only a tall structure, grass, sky and mountains, with no vehicle or siren source depicted in a static image."
+  },
+  {
+   "name": "saxophone or music",
+   "audioset_labels": [
+    "Music",
+    "Saxophone",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music and instrument labels appear only in BEATs with PANNs scoring 0.0 on all of them, and confidence is low (about 0.3); no musical instrument or performer is visible, so the evidence is inconsistent."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The siren is the only sound with moderate agreement between both taggers, and its source is not depicted, so it is removed. The bird and music detections are weak and single-model, so they are kept as false detections.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2424,
+  "output_tokens": 1151
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i26Vocjg75hKPx47"
+}

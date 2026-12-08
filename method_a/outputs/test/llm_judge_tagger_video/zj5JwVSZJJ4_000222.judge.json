@@ -1,0 +1,87 @@
+{
+ "clip_id": "zj5JwVSZJJ4_000222",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zj5JwVSZJJ4_000222.events.json",
+  "video": "zj5JwVSZJJ4_000222.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two speech events with moderate confidence (0.45) from both taggers, but the video reports no people on screen and only a hailstorm over a residential area, so the speech has no visible source and is likely narration or voice-over."
+  },
+  {
+   "name": "train sound",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A brief 0.3-second event heard only by BEATs (0.6+) while PANNs scores it near zero (0.01-0.03), and no train or rail line is visible."
+  },
+  {
+   "name": "tap",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "A very brief 0.2-second, low-confidence (0.27) event heard only by BEATs, with PANNs at 0.01; the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The hailstorm (thudding/crashing hail) is visible but no tagger detected it. The speech has no visible speaker and is removed as off-screen; the train and tap detections are weak single-tagger events and are kept.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2260,
+  "output_tokens": 892
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBF5MmoXMcUqiku8"
+}

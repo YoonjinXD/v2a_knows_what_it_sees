@@ -1,0 +1,88 @@
+{
+ "clip_id": "eOwKvuuMl74_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOwKvuuMl74_000070.events.json",
+  "video": "eOwKvuuMl74_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at moderate confidence (0.38), with BEATs (0.54) much stronger than PANNs (0.23). The video shows a large outdoor crowd but reports no one speaking on screen, so the source could be narration or distant crowd voices and the evidence is too thin to decide."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a large crowd of people waving flags and raising their hands outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd and cheering labels overlap across both taggers at low but consistent confidence (about 0.11 to 0.18). The video shows a crowd of about 500 people waving flags and raising their hands, which matches cheering and clapping."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "One brief event at 5.45 to 6.7 s with very low confidence (0.10), and only BEATs (0.08) and PANNs (0.12) weakly agree. No children are described in the video, so the detection is likely spurious."
+  }
+ ],
+ "notes": "Speech is the only sound that could be off-screen narration, but its evidence is mixed and the crowd on screen could explain it, so it is marked uncertain and kept. Cheering and crowd are merged into one on-screen sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2387,
+  "output_tokens": 1254
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLSshC337Fs7dFhm"
+}

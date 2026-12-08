@@ -1,0 +1,102 @@
+{
+ "clip_id": "GSSWxAo_oyo_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GSSWxAo_oyo_000011.events.json",
+  "video": "GSSWxAo_oyo_000011.video_tags.json",
+  "caption": "GSSWxAo_oyo_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "a young girl standing in the backyard, though the video model reports she is not speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Speech at 0.0-3.6s is strong (confidence 0.58, both taggers) and the caption says a child speaks first. The visible girl could be the speaker, but the video model reports no on-screen speaking, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "woman speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech at 5.75-10.01s is strong (confidence 0.65, both taggers), and the caption describes a woman speaking. The only visible person is a girl who is not speaking on screen, so no visible source produces this speech."
+  },
+  {
+   "name": "typewriter-like clicking",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter clicking",
+   "reason": "The typewriter tag is weak (confidence 0.11; PANNs 0.16, BEATs 0.05). The caption's vague mention of clicking sounds loosely supports it, but the tagger evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief vehicle event at 9.3-9.6s has very low confidence (0.10) and both taggers agree only weakly. The caption does not mention it and no vehicle is visible."
+  }
+ ],
+ "notes": "Child speech and the 0.3-1.3s child-speech tag were merged into the speech segment at the start. Female speech was merged into the later speech segment. The only removal candidate is the woman's voice, which has no visible speaker. The child segment stays because the visible girl may be the speaker.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2659,
+  "output_tokens": 2008
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEvP35pZnUhjRSdF"
+}

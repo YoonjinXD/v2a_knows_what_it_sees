@@ -1,0 +1,65 @@
+{
+ "clip_id": "D7BhU7lUtiE_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D7BhU7lUtiE_000140.events.json",
+  "video": "D7BhU7lUtiE_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "plucked stringed instrument music",
+   "audioset_labels": [
+    "Music",
+    "Pizzicato",
+    "Zither",
+    "Musical instrument",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "child in traditional attire playing a stringed instrument on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "stringed instrument playing",
+   "reason": "Zither and pizzicato labels run the whole clip and match the visible stringed instrument being played. The generic Music label is consistent with that instrument, though the edited overlay leaves some chance of added background score. Low-confidence musical instrument events are merged here, so this is not removed."
+  },
+  {
+   "name": "harp",
+   "audioset_labels": [
+    "Harp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "A single 0.2 s event, with PANNs at 0.04 and BEATs at 0.58, is inconsistent between the two taggers and too brief to believe. No harp is visible."
+  }
+ ],
+ "notes": "The main sound is a plucked stringed instrument played by a visible child, so it is kept. Editing overlays are noted but no clear off-screen sound is identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2402,
+  "output_tokens": 1079
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvtbXRQceiKfY7sh"
+}

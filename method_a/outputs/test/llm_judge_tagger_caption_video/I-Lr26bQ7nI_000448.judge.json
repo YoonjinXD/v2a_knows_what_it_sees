@@ -1,0 +1,120 @@
+{
+ "clip_id": "I-Lr26bQ7nI_000448",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "I-Lr26bQ7nI_000448.events.json",
+  "video": "I-Lr26bQ7nI_000448.video_tags.json",
+  "caption": "I-Lr26bQ7nI_000448.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger Music event covers the whole clip (panns 0.42, beats 0.61) and the caption describes an instrumental electronic piece. No instrument or performer is visible, and the video shows only toy vehicles, trees and a building, so the music is added in editing."
+  },
+  {
+   "name": "child speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "child speaking",
+   "reason": "Speech event at 5.1-6.7 s is heard by both taggers (panns 0.51, beats 0.45) and the caption reports a child speaking. The video has no people on screen and no one speaking, so the voice is off-screen."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.5
+    },
+    {
+     "start": 4.55,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief Vehicle events at low confidence (0.27) are heard only by beats (0.54), with panns near zero. The caption does not mention vehicles. Toy vehicles are on screen, but the audio evidence is too weak to confirm a sound."
+  },
+  {
+   "name": "insect sound",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.0
+    },
+    {
+     "start": 6.0,
+     "end": 6.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Two short Insect events at low confidence (0.27) are picked up only by beats (0.55-0.56), with panns at 0.0. No insects are visible and the caption does not mention them, so the detection is unreliable."
+  },
+  {
+   "name": "sound effect",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sound effect",
+   "reason": "The caption says the clip starts and ends with a sound effect, but no tagger event supports it and it has no timing. It may not be there, so it is not removed."
+  }
+ ],
+ "notes": "Music and speech are both moderately supported by the taggers and caption, and no visible source produces them, so they are removed. The toy vehicles are on screen, but their tagger evidence is weak, so those events are marked false_detection and kept. The two insect events are merged into one sound.",
+ "remove": [
+  "background music",
+  "child speaking"
+ ],
+ "usage": {
+  "input_tokens": 2727,
+  "output_tokens": 1797
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUkQA5GndSAEYdC9"
+}

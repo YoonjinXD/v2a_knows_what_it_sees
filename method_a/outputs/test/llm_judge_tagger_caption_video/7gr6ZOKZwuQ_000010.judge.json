@@ -1,0 +1,72 @@
+{
+ "clip_id": "7gr6ZOKZwuQ_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7gr6ZOKZwuQ_000010.events.json",
+  "video": "7gr6ZOKZwuQ_000010.video_tags.json",
+  "caption": "7gr6ZOKZwuQ_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bus engine idling",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "parked university bus, stationary, engine idling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bus engine idling",
+   "reason": "The Vehicle event covers the whole clip at 0.51 confidence, with Engine events at 0.21 confidence that both taggers support. The caption describes a bus engine idling, and the video shows a stationary bus, so the source is visible."
+  },
+  {
+   "name": "brief vehicle pass-by (car/truck)",
+   "audioset_labels": [
+    "Car",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 5.0,
+     "end": 5.4
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "truck passing",
+   "reason": "The Car (0.08) and Truck (0.31 and 0.19) events are short and low-confidence, and the taggers disagree (PANNs 0.08 on one Truck event). The caption does not mention a car or truck pass-by, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The Vehicle and Engine events are one idling-bus sound, merged here. The caption's later 'sound of a bus' is treated as the same engine sound. No speech or music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2654,
+  "output_tokens": 1187
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzxKxTXqbsD1GvJD1"
+}

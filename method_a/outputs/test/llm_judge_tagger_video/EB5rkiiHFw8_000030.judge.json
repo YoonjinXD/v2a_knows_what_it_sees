@@ -1,0 +1,47 @@
+{
+ "clip_id": "EB5rkiiHFw8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EB5rkiiHFw8_000030.events.json",
+  "video": "EB5rkiiHFw8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer-like sound",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Both events carry the same label and are weak (mean confidence 0.38 and 0.22; the second is heard by only one tagger at 0.11 BEATs). No hair dryer is visible, and the scene is a garage with a person working on a bicycle frame, so the tagger likely misread workshop noise. Not removed because the evidence is too weak to act on."
+  }
+ ],
+ "notes": "Only one distinct tagger label. The video shows bicycle assembly with possible clicking or squeaking, which the tagger did not report. No speech or music is detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2027,
+  "output_tokens": 704
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2Zp2Z5PKyVge7d"
+}

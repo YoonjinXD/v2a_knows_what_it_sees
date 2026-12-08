@@ -1,0 +1,54 @@
+{
+ "clip_id": "4Kc6fjIEV3s_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Kc6fjIEV3s_000022.events.json",
+  "video": "4Kc6fjIEV3s_000022.video_tags.json",
+  "caption": "4Kc6fjIEV3s_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing (bees)",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Insect",
+    "Fly, housefly"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 2.1,
+     "end": 7.65
+    },
+    {
+     "start": 8.15,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "bees on a honeycomb in the close-up frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bee buzzing",
+   "reason": "Bee/wasp and insect events are strongly detected by BEATs (up to 0.84) and the caption describes buzzing insects; the video shows bees on a honeycomb, so the buzzing has a visible source. The housefly events are weak (confidence about 0.3, PANNs near 0) and are merged here as the same buzzing rather than a separate sound."
+  }
+ ],
+ "notes": "Single merged sound. The fly labels are low-confidence and likely part of the same buzz, so they are not treated as a separate source. The video is a static image, but the depicted bees match the sound, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2797,
+  "output_tokens": 1022
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxjPJvDFZKk2N7FEX"
+}

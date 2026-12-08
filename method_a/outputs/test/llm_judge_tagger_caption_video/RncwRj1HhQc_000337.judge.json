@@ -1,0 +1,87 @@
+{
+ "clip_id": "RncwRj1HhQc_000337",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RncwRj1HhQc_000337.events.json",
+  "video": "RncwRj1HhQc_000337.video_tags.json",
+  "caption": "RncwRj1HhQc_000337.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "person eating spaghetti with a fork",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing and biting are tagged over 0.65-4.5 s with moderate confidence, the caption describes chewing, and the video shows a person eating spaghetti. The brief crunch event is weak and is folded in as part of the eating sound."
+  },
+  {
+   "name": "glass clinking and cutlery",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "cup and fork on the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glass clinking",
+   "reason": "The caption mentions a glass clinking, which fits the tagged cutlery and dishes event at 5.75-7.05 s. However, both taggers give it low confidence (0.11 and 0.13), so the evidence is thin. A cup and fork are visible, so it may be on screen."
+  },
+  {
+   "name": "drinking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person drinking from a cup",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drinking",
+   "reason": "The caption describes a person drinking, but no audio event supports it and it has no timing. The video shows drinking from a cup, but the sound is not confirmed by the taggers."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "The caption mentions a person breathing, but no audio event or timing supports it. The video does not clearly show a breathing source."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, and no speech or music events are tagged. The clip has an edited overlay, but no overlay-based sound is identified. Only the chewing sound is confidently established, and it is on screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2633,
+  "output_tokens": 1634
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7gAvZEDobayny1j"
+}

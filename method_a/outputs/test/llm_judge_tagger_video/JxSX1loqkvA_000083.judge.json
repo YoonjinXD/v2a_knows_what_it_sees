@@ -1,0 +1,62 @@
+{
+ "clip_id": "JxSX1loqkvA_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JxSX1loqkvA_000083.events.json",
+  "video": "JxSX1loqkvA_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "two dogs wrestling on dry grass",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two dogs are visible, so an animal sound would be on-screen, but the tagger confidence is low (0.15, with PANNs 0.16 and BEATs 0.14) and the event is brief, so it is unclear whether the sound is really present."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Eruption",
+    "Explosion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Both labels are weak (confidence 0.08 and 0.06), BEATs scores near zero for Eruption (0.0) and Explosion (0.01), and only PANNs hears it, with no explosive source visible on screen."
+  }
+ ],
+ "notes": "The clip shows dogs wrestling on grass with no people and no music tagged. The animal event is weak but matches the visible dogs, so it is left in place. The explosion/eruption pair is a hierarchy duplicate of one weak, single-tagger event and is judged a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2064,
+  "output_tokens": 940
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrBE1wM6Z4TcKJ6b"
+}

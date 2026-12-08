@@ -1,0 +1,111 @@
+{
+ "clip_id": "8-viBoPGFCA_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8-viBoPGFCA_000003.events.json",
+  "video": "8-viBoPGFCA_000003.video_tags.json",
+  "caption": "8-viBoPGFCA_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing (melody)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Clarinet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "woman playing a clarinet indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The caption describes a clarinet melody and the video shows a woman playing a clarinet, so the music has a visible source. The Music tag spans the whole clip with confidence 0.41, and the woodwind tags agree. No background score is reported."
+  },
+  {
+   "name": "brass and reed instrument false detections (harmonica, shofar, trumpet, saxophone)",
+   "audioset_labels": [
+    "Harmonica",
+    "Shofar",
+    "Trumpet",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.9
+    },
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 3.4,
+     "end": 3.8
+    },
+    {
+     "start": 3.9,
+     "end": 4.65
+    },
+    {
+     "start": 5.45,
+     "end": 5.65
+    },
+    {
+     "start": 6.7,
+     "end": 8.05
+    },
+    {
+     "start": 6.9,
+     "end": 7.15
+    },
+    {
+     "start": 8.45,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "These brief events have very low PANNs confidence (0.00 to 0.13) and are not supported by the caption or video, which show only a clarinet. They are most likely misclassifications of the clarinet sound."
+  },
+  {
+   "name": "soft breathing sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions a soft breathing sound at the start, but no audio event supports it and it has no timing. It may be the clarinet player's breath, which would be on screen, so it is left in place."
+  }
+ ],
+ "notes": "The clarinet is the only visible sound source and the music is on screen. The brass and reed tags conflict with the caption and video and have low PANNs scores, so they are treated as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3266,
+  "output_tokens": 1701
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzdjX37HLeVEGZ9F9"
+}

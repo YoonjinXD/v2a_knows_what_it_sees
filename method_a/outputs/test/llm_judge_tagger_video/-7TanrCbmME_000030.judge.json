@@ -1,0 +1,113 @@
+{
+ "clip_id": "-7TanrCbmME_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-7TanrCbmME_000030.events.json",
+  "video": "-7TanrCbmME_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.79, both taggers agree), but the video shows only a boy reading outdoors and no instrument or performer is visible."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Strum",
+    "Plucked string instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Guitar-family labels over 0 to 2.9 s are all weak (confidence 0.12 to 0.28) and split between the two taggers, and no instrument is visible; the audio evidence is too thin to believe."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.55,
+     "end": 6.05
+    }
+   ],
+   "visible_source": "person reading, speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief speech event is heard by BEATs (0.64) but almost not by PANNs (0.01), and the video reports a speaking person on screen, so the evidence conflicts."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Female singing",
+    "Child singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing labels appear in several short, low-confidence events (mostly 0.13 to 0.21, child singing 0.39), and the video reports no singing on screen, though the visible boy might be heard speaking or reading aloud; the evidence is too mixed to decide."
+  }
+ ],
+ "notes": "Pages turning and breathing are only suggested by the video description and have no matching audio events, so they are not listed. The off-screen music removal rests on the strong Music tag and the absence of any visible instrument.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2608,
+  "output_tokens": 1625
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3JnHgKLaNSuiV6p"
+}

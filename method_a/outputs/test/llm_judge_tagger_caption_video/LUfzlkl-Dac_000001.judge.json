@@ -1,0 +1,94 @@
+{
+ "clip_id": "LUfzlkl-Dac_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LUfzlkl-Dac_000001.events.json",
+  "video": "LUfzlkl-Dac_000001.video_tags.json",
+  "caption": "LUfzlkl-Dac_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing",
+    "Wail, moan"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.85
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    },
+    {
+     "start": 7.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "baby crying, shown close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Baby cry events from both taggers, though individually low-confidence (0.25 to 0.33), line up with the caption's description of loud infant cries and the video shows the baby crying on screen. Wail/moan events fall in the gaps of the same cry sequence."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "One brief event at low confidence (0.15) that the caption does not mention and the video does not show a cough; the weak tagger scores are too thin to believe it."
+  },
+  {
+   "name": "soft rhythmic breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption describes soft rhythmic breathing at the start, with no matching audio event; it may be the visible baby but cannot be confirmed."
+  },
+  {
+   "name": "sharp high-pitched tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Only the caption mentions a sharp tick, with no audio event and no visible source; it may not be present."
+  }
+ ],
+ "notes": "The baby cry events have low tagger confidence but are supported by both the caption and the visible crying baby, so they are kept as on-screen. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2876,
+  "output_tokens": 1450
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxEsAFoLVRMZujBdQ"
+}

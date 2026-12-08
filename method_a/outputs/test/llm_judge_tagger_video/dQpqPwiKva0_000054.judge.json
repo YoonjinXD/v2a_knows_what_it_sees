@@ -1,0 +1,86 @@
+{
+ "clip_id": "dQpqPwiKva0_000054",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dQpqPwiKva0_000054.events.json",
+  "video": "dQpqPwiKva0_000054.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at moderate confidence (0.47 and 0.33, with BEATs stronger than PANNs), but no musical instrument is visible and the video shows two people conversing under a tree, so the music has no visible source."
+  },
+  {
+   "name": "chant and singing vocals",
+   "audioset_labels": [
+    "Singing",
+    "Chant",
+    "Mantra",
+    "Male singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.55,
+     "end": 5.1
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Vocal tags are low to moderate confidence and inconsistent (chant, mantra, singing, male singing), and the video reports no one singing on screen, though two people are speaking on screen, which could explain some of the vocal energy. The evidence is too conflicting to decide, so it is kept."
+  }
+ ],
+ "notes": "Music and vocal events overlap in the 0-2.55 s range and are split into two sounds. The 8.65-8.95 s male singing event (confidence 0.06) is too weak to stand alone and is folded into the vocal group.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2424,
+  "output_tokens": 1227
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iV8L45A9w8JuWyTX"
+}

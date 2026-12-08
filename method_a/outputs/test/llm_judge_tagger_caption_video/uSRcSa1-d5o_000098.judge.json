@@ -1,0 +1,103 @@
+{
+ "clip_id": "uSRcSa1-d5o_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uSRcSa1-d5o_000098.events.json",
+  "video": "uSRcSa1-d5o_000098.video_tags.json",
+  "caption": "uSRcSa1-d5o_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech, early brief events",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.55
+    },
+    {
+     "start": 4.2,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief Speech events with very low PANNs confidence (0.01 and 0.07) against moderate BEATs confidence (0.53 and 0.55); the taggers disagree and the caption reports no speech."
+  },
+  {
+   "name": "speech, 7-8.5s",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech event with BEATs confidence 0.52 but PANNs only 0.14, and the caption reports no speech. The visible parrot could be the source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "parrot perched on a stand, moving its head",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird squawking",
+   "reason": "Two weak animal-related tagger events (confidences 0.22 and 0.18) overlap the speech event near 7.5-8.3s. A parrot is visible and could produce the sound, but the taggers are weak and the caption does not mention animal sounds."
+  },
+  {
+   "name": "cutlery, silverware",
+   "audioset_labels": [
+    "Cutlery, silverware"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "A single brief event with confidence 0.1, weak in both PANNs (0.13) and BEATs (0.07), and no cutlery is visible or mentioned by the caption."
+  }
+ ],
+ "notes": "The caption describes only sharp sounds and reports no speech or music. The tagger confidences are low throughout, so nothing is removed. The parrot is the only visible sound source and could explain the animal-related events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2694,
+  "output_tokens": 1647
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyx4HRHGjwAwghmsf"
+}

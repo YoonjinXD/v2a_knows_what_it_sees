@@ -1,0 +1,86 @@
+{
+ "clip_id": "BUyHfzUvQX0_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BUyHfzUvQX0_000005.events.json",
+  "video": "BUyHfzUvQX0_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Purr",
+    "Cat",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "cat on the wooden floor, playing and moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "A cat is visible in the scene for the whole first part, and the purr event is strongly detected by both taggers (confidence 0.63). The purr is consistent with the visible cat."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Meow",
+    "Cat",
+    "Animal",
+    "Domestic animals, pets",
+    "Caterwaul"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cat visible with person petting it",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A cat is visible in the clip and the meow-type event is heard by both taggers from 8.65 to 10.0s, though the Meow confidence is moderate (0.45). The source is visible, so it stays."
+  },
+  {
+   "name": "purr at end",
+   "audioset_labels": [
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "A brief Purr event at 7.7 to 8.0s has very low confidence (0.19) and is weak in both taggers, so it is likely a false detection. It overlaps the stronger purr region and is not removed."
+  }
+ ],
+ "notes": "The cat purring and meowing are both sourced from the visible cat, so nothing is removed. The petting sounds described by the video model are not listed because no tagger event matches them. The Caterwaul event at 8.65-9.3s is very low confidence (0.12) and was merged into the meowing sound rather than listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2545,
+  "output_tokens": 663
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gcGQDcnntdjChrxJ"
+}

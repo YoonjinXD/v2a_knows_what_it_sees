@@ -1,0 +1,129 @@
+{
+ "clip_id": "DXWEVucEPvU_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DXWEVucEPvU_000006.events.json",
+  "video": "DXWEVucEPvU_000006.video_tags.json",
+  "caption": "DXWEVucEPvU_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman and child speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 0.62 confidence by both models and the caption reports a woman and a child speaking. No people are on screen and the video is a static image of an alarm clock, so the speakers are off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.8
+    },
+    {
+     "start": 2.75,
+     "end": 4.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two Music events have weak PANNs scores (0.10 and 0.05) but moderate BEATs scores (0.65 and 0.55), and the caption reports no music. A cartoon cat drums on the clock face in a static image, so the source is unclear."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.45 s speech event at 0.26 confidence with PANNs at 0.01 is heard only by BEATs, and the caption does not mention speech at that point."
+  },
+  {
+   "name": "child laughter",
+   "audioset_labels": [
+    "Giggle",
+    "Laughter",
+    "Baby laughter",
+    "Belly laugh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby laughter",
+   "reason": "Four overlapping laughter labels all have confidence between 0.08 and 0.12 with weak PANNs scores. The caption mentions a cheerful child speaking but not laughing."
+  },
+  {
+   "name": "clock ticking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "alarm clock visibly tick-tocking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "The caption describes a mechanical sound and a sharp tick, but no audio event matches it. The alarm clock is visibly ticking, yet the caption-only rule keeps the verdict uncertain."
+  },
+  {
+   "name": "television sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "television sound",
+   "reason": "The caption reports a high-pitched, tinny television sound with no matching audio event. No television is visible in the video."
+  }
+ ],
+ "notes": "Static image with an edited overlay. Speech is the main removable sound. The music events are weakly supported by PANNs and contradicted by the caption, so they are left uncertain. The clock-related sounds are caption-only and have no timing.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2866,
+  "output_tokens": 3695
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQb6u3kjUAfmU4qC"
+}

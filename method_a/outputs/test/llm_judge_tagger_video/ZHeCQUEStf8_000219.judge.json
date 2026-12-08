@@ -1,0 +1,86 @@
+{
+ "clip_id": "ZHeCQUEStf8_000219",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZHeCQUEStf8_000219.events.json",
+  "video": "ZHeCQUEStf8_000219.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "small bird moving and flapping on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three overlapping bird labels from both taggers at low-to-moderate confidence (0.18-0.24), and a bird is visibly present and moving in the clip, so the source is on screen."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "A single label at confidence 0.2, with PANNs at 0.24 and BEATs at 0.16. No visible source for a clicking sound is described, so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "bird (only animal visible; possible source of the call)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Generic animal labels, with the stronger event at 7.35-8.65 (confidence 0.33) and the weaker one at 5.1-6.4 (confidence 0.16). The only visible animal is the bird, which may be the source, but the generic labels do not confirm it, so the verdict is uncertain."
+  }
+ ],
+ "notes": "The bird is the only visible animal and may be the source of the animal-labelled events. Wing fluttering was described by the video model but was not tagged, so it is not listed. No speech or music was tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2344,
+  "output_tokens": 1499
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iXrVXDQGHLRbVwdY"
+}

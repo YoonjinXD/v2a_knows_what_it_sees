@@ -1,0 +1,70 @@
+{
+ "clip_id": "mnSP_ONVS7k_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mnSP_ONVS7k_000050.events.json",
+  "video": "mnSP_ONVS7k_000050.video_tags.json",
+  "caption": "mnSP_ONVS7k_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Hip hop instrumental music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "hip hop instrumental music",
+   "reason": "Music is reported by both taggers (Music conf 0.62, panns 0.71, beats 0.53) and the caption describes a hip-hop instrumental with bass, drums and piano. The static image shows only a vinyl record label with no instruments or performers, so the music has no visible source."
+  },
+  {
+   "name": "Rapping vocals",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rapping voice",
+   "reason": "Rapping is weakly detected by both taggers (conf about 0.14 to 0.17) and the caption describes male and female rapping, with speech present but not a voice-over. The video has no people on screen and is a static image, so the vocals have no visible source."
+  }
+ ],
+ "notes": "The video is a static image of a vinyl record label with an edited overlay and no visible people or instruments. Both sounds are supported by taggers and caption, so they are judged off-screen. The Hip hop music and Rapping tagger events were merged into the music and vocals sounds respectively, and the caption's background_score answer was false, but the lack of any visible source still makes the music off-screen.",
+ "remove": [
+  "hip hop instrumental music",
+  "rapping voice"
+ ],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1307
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMMxVTxqFRey2kLS"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "4Au6hL7urlY_000368",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Au6hL7urlY_000368.events.json",
+  "video": "4Au6hL7urlY_000368.video_tags.json",
+  "caption": "4Au6hL7urlY_000368.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman then man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the whole clip (confidence 0.64; PANNs 0.54, BEATs 0.75), and the caption confirms a woman then a man speaking. The video is a static abstract image with no people, no visible speakers and no visible sound sources, so the speech has no on-screen source."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.75,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech synthesizer",
+   "reason": "The caption describes a speech synthesizer between the two speakers, but the tagger confidence is low (0.39; PANNs 0.28, BEATs 0.51). Nothing visible could produce it, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only two tagger events, both speech-related. The speech is judged off-screen because the image is static and shows no speakers. The synthesizer event is kept as uncertain and not removed. No music is reported by the caption or the taggers.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2375,
+  "output_tokens": 1032
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXjLcHqJNGZc9UBq"
+}

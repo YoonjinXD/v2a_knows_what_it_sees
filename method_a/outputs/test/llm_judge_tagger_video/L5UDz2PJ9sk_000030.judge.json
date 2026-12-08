@@ -1,0 +1,45 @@
+{
+ "clip_id": "L5UDz2PJ9sk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L5UDz2PJ9sk_000030.events.json",
+  "video": "L5UDz2PJ9sk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "man playing a didgeridoo at a table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "The didgeridoo is tagged across the whole clip (confidence 0.51, with both taggers agreeing on the broader Music label at 0.63) and a man is visibly playing a didgeridoo. The two short Musical instrument events (1.9-3.2s and 7.7-9.98s) are weak, at 0.17 and 0.19, and are merged here as the same instrument rather than kept as separate sounds."
+  }
+ ],
+ "notes": "Only one distinct sound. The generic Music tag is treated as the didgeridoo itself, since no separate background score is indicated and the instrument is visible. The video reports singing on screen, but no separate vocal event was tagged, so no voice sound is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2151,
+  "output_tokens": 718
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gbXHia1rvxGQps4u"
+}

@@ -1,0 +1,92 @@
+{
+ "clip_id": "gZ7snULupqE_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gZ7snULupqE_000000.events.json",
+  "video": "gZ7snULupqE_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Electronic music",
+    "Music",
+    "Dubstep",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.75
+    },
+    {
+     "start": 4.15,
+     "end": 6.05
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip (confidence 0.56-0.64 for the main Music events), but the video is a static-image logo animation with no instrument or performer visible, so the music is added in editing. The weak Dubstep and Musical instrument events are hierarchy-related or very low confidence and fall within the same music passage."
+  },
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "A brief 0.2 s event with PANNs confidence 0.0 but BEATs 0.63; the taggers disagree strongly, and no instrument is visible."
+  },
+  {
+   "name": "sonar ping",
+   "audioset_labels": [
+    "Sonar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sonar ping",
+   "reason": "PANNs confidence 0.01 versus BEATs 0.67 means the taggers disagree, and no sonar-like source is shown; the event is too inconsistent to trust."
+  }
+ ],
+ "notes": "The video is a static logo animation with edited overlays and no visible sound sources or people. The main music is judged off-screen and removed. The short didgeridoo and sonar events are inconsistent across taggers and are kept, not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2351,
+  "output_tokens": 1302
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1imzNHa2E8Z69gsGx"
+}

@@ -1,0 +1,117 @@
+{
+ "clip_id": "_uswoJHYy14_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_uswoJHYy14_000060.events.json",
+  "video": "_uswoJHYy14_000060.video_tags.json",
+  "caption": "_uswoJHYy14_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fire truck siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 9.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "fire truck with flashing lights driving through an intersection",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Several tagger events (strongest BEATS-heard at 9.0-10.01 s, weaker PANNs-heard at 6.1-7.7 s) match the caption's fire truck siren and the video shows a fire truck with flashing lights, so the source is visible."
+  },
+  {
+   "name": "speech (woman and man)",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is confidently tagged at 0.2-5.1 s and 7.7-10.01 s and the caption reports a woman then a man speaking, but the video shows no people and no one speaking on screen, so the speech is narration or off-screen."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions a truck horn honking, but the tagger confidences are low (about 0.08-0.10, with BEATS nearly silent on Toot) and the video does not show a horn-producing source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "generic vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    },
+    {
+     "start": 4.5,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "fire truck and cars driving through a busy urban intersection",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is tagged at 0.15-0.4 s and 4.5-9.65 s with low-to-moderate confidence, and the video shows a driving fire truck and other cars, so a visible vehicle plausibly makes this sound."
+  }
+ ],
+ "notes": "The speech is the main off-screen candidate: no one on screen speaks, and the caption describes a voice-over-like sequence. The horn is weakly supported and kept as uncertain. Hubbub was merged into speech as a hierarchy relative with very low confidence.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3278,
+  "output_tokens": 1896
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxBPrBAGPXNG6GPYi"
+}

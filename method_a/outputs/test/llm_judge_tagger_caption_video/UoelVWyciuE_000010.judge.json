@@ -1,0 +1,75 @@
+{
+ "clip_id": "UoelVWyciuE_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UoelVWyciuE_000010.events.json",
+  "video": "UoelVWyciuE_000010.video_tags.json",
+  "caption": "UoelVWyciuE_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Purr",
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cat purring",
+   "reason": "Purr and cat events from both taggers (moderate confidence, PANNs purr 0.61) in two segments, and the caption describes a soft continuous purring. The video shows two dogs on a bed and no cat, so nothing on screen produces a purr."
+  },
+  {
+   "name": "sharp impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Only the caption mentions a series of short sharp impacts; no audio event supports it, so it has no timing and is not removed."
+  },
+  {
+   "name": "high-pitched tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Only the caption mentions a brief high-pitched tick at the end; no audio event supports it, so it is not removed."
+  }
+ ],
+ "notes": "The dogs on screen are sniffing and nuzzling, and the video mentions possible barking, but no barking is detected by the taggers or caption. The purring is attributed to a cat by the taggers while the visible animals are dogs, so the source identity is uncertain, though the sound itself is supported by both sources.",
+ "remove": [
+  "cat purring"
+ ],
+ "usage": {
+  "input_tokens": 2805,
+  "output_tokens": 1395
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNoYzMvxb7zjXmRW"
+}

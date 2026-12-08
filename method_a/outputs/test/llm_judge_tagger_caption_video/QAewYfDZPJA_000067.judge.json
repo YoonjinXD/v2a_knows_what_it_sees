@@ -1,0 +1,101 @@
+{
+ "clip_id": "QAewYfDZPJA_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QAewYfDZPJA_000067.events.json",
+  "video": "QAewYfDZPJA_000067.video_tags.json",
+  "caption": "QAewYfDZPJA_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (weak tagger detections)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.1,
+     "end": 1.9
+    },
+    {
+     "start": 8.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three brief speech events have low mean confidence (0.30-0.34), and PANNs scores are very low (0.02-0.07) while only BEATs scores them moderately. The caption reports no speech and the video shows no people."
+  },
+  {
+   "name": "background music (weak)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief music event at 2.9-3.5 s has confidence 0.13, with both taggers near 0.12-0.13. The caption reports no music and nothing visible produces music."
+  },
+  {
+   "name": "animal vocalization (roar)",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "donkeys (possibly grunting or snorting)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "The roar and big-cat labels fit poorly with the donkeys and horses on screen, since no lions or tigers are visible. The caption's closing guttural sound supports an animal vocalization, but confidences are moderate (0.24-0.40), so the source is unclear."
+  },
+  {
+   "name": "high-pitched whining sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whining sound",
+   "reason": "The caption describes a high-pitched whining sound in the middle of the clip, but no audio event has timing for it. It may be a donkey or horse vocalization, which is visible, so the source is unclear."
+  }
+ ],
+ "notes": "The clip is a barn scene with donkeys and horses. Speech and music are weak and inconsistent across the taggers and the caption, so they are marked false_detection and not removed. The animal roar is uncertain because the cat-type labels conflict with the visible donkeys. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2733,
+  "output_tokens": 2067
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyod8dDAUBHKSxPUy"
+}

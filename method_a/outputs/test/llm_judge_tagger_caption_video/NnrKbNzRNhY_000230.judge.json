@@ -1,0 +1,188 @@
+{
+ "clip_id": "NnrKbNzRNhY_000230",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NnrKbNzRNhY_000230.events.json",
+  "video": "NnrKbNzRNhY_000230.video_tags.json",
+  "caption": "NnrKbNzRNhY_000230.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wild animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals",
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Both taggers give moderate-to-low confidence (about 0.2 to 0.4) to animal and big-cat roars across most of the clip. The video shows animals in a grassy field through a scope, so a roaring source may be visible, but the species is not identified and the caption does not mention roars."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip",
+    "Bark"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog tagger events (confidence 0.33 to 0.40, both models) and the caption both report barking from about 7.7 s to the end. The video describes wild animals and a sniper scope, not a dog, so the source is unclear."
+  },
+  {
+   "name": "pig oinking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "Only the caption mentions pig oinks, and it repeats them in a loop with no tagger support. No pig is visible, so the report is unconfirmed."
+  },
+  {
+   "name": "camera shutter clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions camera shutter clicks, repeatedly and without timing. The video lists scope clicking as a possible sound, which is a weak link, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.55,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event of 0.45 s. PANNs gives 0.01 and BEATs 0.63, so the models disagree, and the caption reports no speech."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief 0.65 s event with low confidence (PANNs 0.15, BEATs 0.31). The caption reports no music and no instrument is visible."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "A very brief event heard only by BEATs (0.57), with PANNs at 0.0. The caption does not mention it."
+  },
+  {
+   "name": "horse neigh",
+   "audioset_labels": [
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neigh",
+   "reason": "Weak, inconsistent tagger evidence (confidence 0.06 and 0.12), and no horse is described in the video or caption."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A very weak tagger event (confidence 0.08). The caption mentions bird chirping early on, but no bird is visible in the video."
+  }
+ ],
+ "notes": "The caption is a repetitive, looping description (pig, dog, camera shutter) that does not match the sniper-scope video, so it is weighted low. No speech or music is visible, and nothing is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 4354,
+  "output_tokens": 3341
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPYWf91TAeFDZqqD"
+}

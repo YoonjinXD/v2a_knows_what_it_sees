@@ -1,0 +1,70 @@
+{
+ "clip_id": "nstNNjnev5k_000827",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nstNNjnev5k_000827.events.json",
+  "video": "nstNNjnev5k_000827.video_tags.json",
+  "caption": "nstNNjnev5k_000827.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum set and bass guitar being played by people on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tagger fires across the whole clip (confidence 0.64, both models agree), and the caption reports music with drums, bass and electric guitar. The video shows a drum set and bass guitar being played, so the source is visible. The caption says it is not a background score."
+  },
+  {
+   "name": "grunge (music genre tag)",
+   "audioset_labels": [
+    "Grunge"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "distorted electric guitar",
+   "reason": "Three brief Grunge events have very low confidence (0.06 to 0.09), and the BEATS score is near zero. The caption does not mention a distinct sound here. The tagger hits are most likely a genre label echoing the Music event, not a separate sound."
+  }
+ ],
+ "notes": "The Grunge events are a genre label under the same music track, so they are treated as a weak duplicate rather than a separate sound. No speech or voice-over is reported, so no off-screen sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2647,
+  "output_tokens": 834
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux13nWsU5jZit6b12a"
+}

@@ -1,0 +1,80 @@
+{
+ "clip_id": "P47dXlN_htA_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "P47dXlN_htA_000170.events.json",
+  "video": "P47dXlN_htA_000170.video_tags.json",
+  "caption": "P47dXlN_htA_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background classical music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "classical music",
+   "reason": "Tagger Music covers the whole clip at confidence 0.57 from both models, and the audio caption confirms music is present. The video is a static image of a tree and flowers with no musical instruments or performers visible, so the music's source is not on screen."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [
+    "Choir",
+    "Singing",
+    "Opera",
+    "Christian music",
+    "Gospel music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "choir singing",
+   "reason": "Choir and Singing tags are weak (confidence 0.19 to 0.29), but the Choir event at 4.8-9.6 s is backed by PANNs at 0.43 and the caption describes a choir singing. The video shows no one singing, and the two people visible are taking a photo, so the voices are not depicted on screen."
+  },
+  {
+   "name": "harp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "Only the caption's music description mentions a harp accompaniment, with no matching audio event. No harp is visible in the frames, but the mention is too thin to decide, so it is left in place."
+  }
+ ],
+ "notes": "The camera-shutter sound from the person taking a photo is not reported by either tagger or the caption, so it is not listed. The choir and music detections are both off-screen because the static image shows no performers or instruments.",
+ "remove": [
+  "classical music",
+  "choir singing"
+ ],
+ "usage": {
+  "input_tokens": 2917,
+  "output_tokens": 1717
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGbufaV9PqbTvA7w"
+}

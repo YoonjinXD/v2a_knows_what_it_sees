@@ -1,0 +1,115 @@
+{
+ "clip_id": "g0RO_LNR_hQ_000052",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g0RO_LNR_hQ_000052.events.json",
+  "video": "g0RO_LNR_hQ_000052.video_tags.json",
+  "caption": "g0RO_LNR_hQ_000052.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble / gurgling",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 0.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "water around a submerged person's face, bubbling and moving",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water gurgling",
+   "reason": "The caption describes water gurgling at the start and again later, and the video shows a person's face partly underwater with bubbling water, so the gurgling has a visible source. The 'stomach rumble' tags are the tagger's best match for it; the 0.5-0.9 s event is weak (confidence 0.32), so it is grouped here rather than treated as a separate sound."
+  },
+  {
+   "name": "burp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burp",
+   "reason": "The caption mentions a loud burp, but no audio event supports it and the video does not show a person's mouth or body clearly enough to confirm it. It has no timing, so it is left in place."
+  },
+  {
+   "name": "bubble popping / water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water, bubbling and moving",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bubble popping",
+   "reason": "The video lists bubble popping and splashing as possible sounds from the visible water, but neither the audio events nor the caption confirm them separately, so they are not treated as distinct sounds."
+  },
+  {
+   "name": "animal",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event at 4.5-4.8 s with very low confidence (0.08) and weak scores from both taggers, and the caption does not mention an animal."
+  },
+  {
+   "name": "knock",
+   "audioset_labels": [
+    "Knock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "knocking",
+   "reason": "A 0.2 s event heard only by BEATs (0.63) with PANNs at 0.0, and the caption does not mention knocking, so it is too weak to trust."
+  }
+ ],
+ "notes": "The clip is a person submerged underwater with gurgling water. The gurgling is visible and is kept. The caption's burp is uncertain and not removed. Short low-confidence tagger events were marked as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2593,
+  "output_tokens": 932
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9TpXLQQDnFtzM82"
+}

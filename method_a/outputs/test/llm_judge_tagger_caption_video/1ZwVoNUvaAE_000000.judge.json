@@ -1,0 +1,70 @@
+{
+ "clip_id": "1ZwVoNUvaAE_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1ZwVoNUvaAE_000000.events.json",
+  "video": "1ZwVoNUvaAE_000000.video_tags.json",
+  "caption": "1ZwVoNUvaAE_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit performance",
+   "audioset_labels": [
+    "Drum",
+    "Music",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Percussion",
+    "Snare drum",
+    "Rimshot",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummers in red uniforms playing drums and snare drum in a dark studio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Several taggers agree on drums and percussion from 3.85 s to the end, and the caption describes snare rolls and a drum solo. The video shows drummers playing snare and drums, and the caption reports no background score, so the sound is on screen."
+  },
+  {
+   "name": "wood block hit",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "A brief 0.2 s event with PANNs at 0.0 and BEATs at 0.54, and the caption does not mention a wood block. Its evidence is too weak to trust."
+  }
+ ],
+ "notes": "No speech is reported, and the caption's music answer is covered by the drum kit entry. The second wood block event at 5.45-6.4 s (confidence 0.11) is also too weak, so it is folded into the drum performance and not listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3288,
+  "output_tokens": 917
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8forBdAy9EBZRPw"
+}

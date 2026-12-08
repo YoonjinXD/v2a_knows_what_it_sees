@@ -1,0 +1,127 @@
+{
+ "clip_id": "NV0P4YtItzc_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NV0P4YtItzc_000110.events.json",
+  "video": "NV0P4YtItzc_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.75
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (conf 0.58 and 0.39) are heard, but the video reports no one speaking on screen. The baby's sounds are crying, cooing or babbling, not speech, so the speech is likely from an unseen speaker or voice-over."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet",
+    "Sink (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Water, tap and sink events overlap at 7.35-10.01s with moderate confidence (0.27-0.32). A bathroom setting fits, but no sink or tap is listed among the visible objects, so the source cannot be confirmed."
+  },
+  {
+   "name": "bathtub filling",
+   "audioset_labels": [
+    "Bathtub (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bathtub filling",
+   "reason": "Two brief events with very low confidence (0.07 and 0.09) and weak agreement between taggers. The evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speech",
+   "reason": "One brief event at 6.1-6.4s with very low confidence (0.09). The baby is visible, but the event is too weak to trust."
+  },
+  {
+   "name": "room tone",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "A single brief event at 6.1-6.7s with low confidence (0.13). It is an acoustic-scene label rather than a sound source, and the evidence is weak."
+  }
+ ],
+ "notes": "Speech is the only sound that is removed. The water sounds are left as uncertain because the visible bathroom does not clearly show a running tap. The bathtub, child speech and room events are low-confidence and are treated as false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2465,
+  "output_tokens": 2050
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsRFGXGqeKHBmPLj"
+}

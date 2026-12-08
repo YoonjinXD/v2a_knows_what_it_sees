@@ -1,0 +1,83 @@
+{
+ "clip_id": "lsH-2aCFzP0_000071",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lsH-2aCFzP0_000071.events.json",
+  "video": "lsH-2aCFzP0_000071.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train engine and rolling noise",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "freight train moving along the tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "A Norfolk Southern freight train is visibly moving through the frame for the whole clip, and the train, railroad car and vehicle labels all agree across both taggers over 0 to 7.05 s."
+  },
+  {
+   "name": "train horn or whistle",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "freight train",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The train horn label covers the full clip at moderate confidence, and the shorter train whistle events fall inside that window. The visible train is a plausible source, so it is not removed."
+  },
+  {
+   "name": "clickety-clack",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "train wheels on railroad tracks",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wheels on tracks",
+   "reason": "A single brief event at about 0.13 confidence, with both taggers weak, is too thin to trust, though wheels on tracks would be visible if present."
+  }
+ ],
+ "notes": "The train is the only visible source and the clip has no people, speech or music. The weak train whistle and clickety-clack events were merged or kept as low-confidence, and no sound was marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2412,
+  "output_tokens": 1136
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqepQvyhpKYrB6Es"
+}

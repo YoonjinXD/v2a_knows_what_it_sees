@@ -1,0 +1,46 @@
+{
+ "clip_id": "7W1XzijtwyM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7W1XzijtwyM_000030.events.json",
+  "video": "7W1XzijtwyM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes",
+    "Music",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bagpipers in kilts playing bagpipes in a church, with bagpipes listed as a visible instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes is the strongest tagger label (confidence 0.69, both models engaged) and the video shows bagpipers playing throughout the clip. The generic Music and wind-instrument labels are hierarchy duplicates of the same sound, and the brief low-confidence Musical instrument event falls within it."
+  }
+ ],
+ "notes": "Single merged sound from the bagpipes. The generic Music label is treated as the bagpipes themselves since the instrument is visible; no off-screen music is indicated.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2234,
+  "output_tokens": 585
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2a9KvyzqBvYxxb"
+}

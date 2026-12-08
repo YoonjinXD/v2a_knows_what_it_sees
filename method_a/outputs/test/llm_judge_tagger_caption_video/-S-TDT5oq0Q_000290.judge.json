@@ -1,0 +1,158 @@
+{
+ "clip_id": "-S-TDT5oq0Q_000290",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-S-TDT5oq0Q_000290.events.json",
+  "video": "-S-TDT5oq0Q_000290.video_tags.json",
+  "caption": "-S-TDT5oq0Q_000290.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.36 to 0.49) and the caption reports a man speaking, with no voice-over flag. The video reports that no one is speaking on screen, so the voice likely comes from outside the frame."
+  },
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 3.65,
+     "end": 4.15
+    },
+    {
+     "start": 4.3,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "herd of cattle in an open field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Moo and cattle events are strong (confidence about 0.57, with BEATs at 0.6 to 0.76). The caption describes a cow mooing, and the video shows a herd of cattle."
+  },
+  {
+   "name": "wild animal roar",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal growl",
+   "reason": "Three overlapping labels with confidence of only 0.14 to 0.19. The caption does not mention them, and no wild cats are visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A single brief event with confidence 0.14, heard weakly by both taggers. The caption does not mention birds."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Weak events with confidence of 0.12 to 0.15. Horses are visible, but the audio evidence is too thin to confirm a neigh."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very low confidence (0.07), with BEATs near 0.01. No water is visible, and the caption does not mention waves."
+  }
+ ],
+ "notes": "Speech is judged off-screen because the video reports no one speaking on screen, although riders are visible. The caption's whistling mention has no matching audio event, so it is not listed separately. Cattle mooing is the only well-established on-screen sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3675,
+  "output_tokens": 2240
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwzETnpeebfvAFaNB"
+}

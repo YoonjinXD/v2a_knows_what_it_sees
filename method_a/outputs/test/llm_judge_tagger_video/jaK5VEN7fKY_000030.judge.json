@@ -1,0 +1,66 @@
+{
+ "clip_id": "jaK5VEN7fKY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jaK5VEN7fKY_000030.events.json",
+  "video": "jaK5VEN7fKY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter typing",
+   "audioset_labels": [
+    "Typing",
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "typewriter typing out the word 'Hello,'",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "typewriter typing",
+   "reason": "Typing and Typewriter are hierarchy duplicates of one sound. The typewriter is the clearly visible source, and the video describes it typing throughout. Tagger confidence is low (0.11 to 0.2), but the visible source supports the sound, so it is kept."
+  },
+  {
+   "name": "gears",
+   "audioset_labels": [
+    "Gears"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gears",
+   "reason": "A brief 0.2 s event with confidence 0.29, heard only by BEATs (0.58) while PANNs scored it 0.0. The taggers disagree, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "Only the typewriter sound is supported. Its low tagger confidence is noted, but nothing is removed because the source is visible on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2069,
+  "output_tokens": 753
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZhpz1h4p2qKnBf"
+}

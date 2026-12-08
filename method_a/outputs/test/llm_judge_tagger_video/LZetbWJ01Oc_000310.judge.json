@@ -1,0 +1,136 @@
+{
+ "clip_id": "LZetbWJ01Oc_000310",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LZetbWJ01Oc_000310.events.json",
+  "video": "LZetbWJ01Oc_000310.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events with moderate confidence (about 0.45 to 0.52) from both taggers. The video reports no people on screen and no one speaking, and the scene is a path, palms and ocean with an edited overlay, so the voice has no visible source."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "palm trees swaying",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and wind-noise events are weak (confidence about 0.15, BEATs as low as 0.07 to 0.10). Swaying palm trees make wind plausible on screen, but the evidence is too thin to confirm it, so the sound is kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One brief event at confidence 0.11, with BEATs at 0.08. No vehicle is visible in the description."
+  },
+  {
+   "name": "boat or sailing ship",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.65
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Low-confidence events (about 0.09 to 0.10) from the taggers, and no boat or sailing ship is described on screen. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "distant ocean",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "The ocean is visible in the distance, but both events are weak (about 0.08 to 0.09), and BEATs scores only 0.02, so the detection is not reliable enough to keep."
+  }
+ ],
+ "notes": "Speech is the only sound I would remove, since no speaker is visible. Wind is kept as uncertain because the palm trees support it but the taggers are weak. The other low-confidence events are flagged as false detections and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2683,
+  "output_tokens": 1880
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpAqTnRVNx7JnM2M"
+}

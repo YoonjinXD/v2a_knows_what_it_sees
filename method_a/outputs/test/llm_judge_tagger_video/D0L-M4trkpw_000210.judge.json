@@ -1,0 +1,88 @@
+{
+ "clip_id": "D0L-M4trkpw_000210",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D0L-M4trkpw_000210.events.json",
+  "video": "D0L-M4trkpw_000210.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "live band performing with guitarist, violinist and drummer in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip with high confidence (0.83), and the video shows a band performing with guitar, violin and drums visible."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Electric guitar",
+    "Strum",
+    "Steel guitar, slide guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "guitarist playing an acoustic guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Several guitar-family labels overlap over roughly the first 9 seconds. Their confidence is low (about 0.13 to 0.38), but a guitarist is visibly playing, so the sound is kept."
+  },
+  {
+   "name": "blues",
+   "audioset_labels": [
+    "Blues"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blues music",
+   "reason": "Blues is a genre label rather than a distinct sound, with very low confidence (0.16 and 0.22) from both taggers. It duplicates the music and guitar evidence."
+  }
+ ],
+ "notes": "The video shows a violinist and drummer, but no separate fiddle or drum-beat events were tagged, so no sounds were listed for them. The guitar and band music are both visible and kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2705,
+  "output_tokens": 1254
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2Mo7EgnyfoBwir"
+}

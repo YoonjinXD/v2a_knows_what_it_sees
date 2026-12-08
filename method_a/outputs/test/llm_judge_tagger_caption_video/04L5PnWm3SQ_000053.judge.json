@@ -1,0 +1,106 @@
+{
+ "clip_id": "04L5PnWm3SQ_000053",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "04L5PnWm3SQ_000053.events.json",
+  "video": "04L5PnWm3SQ_000053.video_tags.json",
+  "caption": "04L5PnWm3SQ_000053.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.1,
+     "end": 4.6
+    },
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is reported by both taggers and the caption (a woman speaks, then a man speaks), but the video has no people on screen, only a dog, so the speech comes from off-screen."
+  },
+  {
+   "name": "dog sounds",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "dog drinking from a bowl and standing on the floor",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog sound",
+   "reason": "A dog is visible, but the animal events are low confidence (0.06 to 0.16) and the caption does not mention them, so it is unclear whether the dog is actually audible."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at 0.11 confidence, weak in both taggers and not mentioned by the caption."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "The caption mentions a door opening and closing, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Speech is the main off-screen sound and is the only removal target. The dog sounds are low confidence and stay uncertain. The video has an edited overlay, but that does not change the verdicts.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2782,
+  "output_tokens": 1894
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxtoiAiUJ5s7MqGbj"
+}

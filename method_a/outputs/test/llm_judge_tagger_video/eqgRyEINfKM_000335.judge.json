@@ -1,0 +1,63 @@
+{
+ "clip_id": "eqgRyEINfKM_000335",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eqgRyEINfKM_000335.events.json",
+  "video": "eqgRyEINfKM_000335.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two taggers agree on moderate-confidence speech (PANNs 0.43, BEATs 0.51) over 3.5-8.0s, but the video shows four tennis players, none speaking or singing on screen, and the clip has edited overlays, so the speech is likely narration or commentary added in editing."
+  },
+  {
+   "name": "speech (brief weak detection)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.65s event heard strongly by BEATs (0.57) but very weakly by PANNs (0.11), so the two taggers are inconsistent; too thin to trust, and it is not removed."
+  }
+ ],
+ "notes": "The first speech event is a real, moderately confident detection with no visible speaker, so it is treated as off-screen. The brief second event is kept only as a false detection and is not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2020,
+  "output_tokens": 1159
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaarBJVUz3APfb4h"
+}

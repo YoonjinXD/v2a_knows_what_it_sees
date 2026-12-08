@@ -1,0 +1,95 @@
+{
+ "clip_id": "jxaMR0I4YSY_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jxaMR0I4YSY_000016.events.json",
+  "video": "jxaMR0I4YSY_000016.video_tags.json",
+  "caption": "jxaMR0I4YSY_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine and tires",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Motor vehicle (road)",
+    "Race car, auto racing",
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cars parked or moving in the parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Several vehicle tags from both taggers cover 0-4.8 s, and the caption describes a car and a motor vehicle on the road. The 6.4-9.6 s Vehicle event is weaker (confidence 0.13) but is heard by both taggers. Cars are visible in the parking lot, so the vehicle sounds have a visible source."
+  },
+  {
+   "name": "thunder and rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Brief one-second events at 5.1-6.1 s with low confidence (0.07-0.12), and BEATs scores only 0.01-0.02. The caption does not mention thunder or rain, and the video shows no storm."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption mentions wind noise, but no tagger event supports it and it has no timing. It is not removed."
+  },
+  {
+   "name": "motorcycle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The caption mentions a motorcycle, but no tagger event supports it and no motorcycle is visible in the video. It is not removed."
+  }
+ ],
+ "notes": "The clip is a parking lot with visible cars, so the vehicle sounds are most likely on screen. The thunder and rain events are weak, single-model-dominant detections and are treated as false detections. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2951,
+  "output_tokens": 1832
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1By6m2HnLFGgtN1p"
+}

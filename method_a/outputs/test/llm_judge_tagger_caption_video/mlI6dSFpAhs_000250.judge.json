@@ -1,0 +1,136 @@
+{
+ "clip_id": "mlI6dSFpAhs_000250",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mlI6dSFpAhs_000250.events.json",
+  "video": "mlI6dSFpAhs_000250.video_tags.json",
+  "caption": "mlI6dSFpAhs_000250.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "saxophone jazz music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Saxophone",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers and the caption support smooth jazz music (Music 0.47 over 0-9s, saxophone heard 0-3.2s). No musical instrument or performer is visible; the video shows only a person receiving cupping therapy, so the music is added in editing."
+  },
+  {
+   "name": "harmonica or clarinet tones (early)",
+   "audioset_labels": [
+    "Harmonica",
+    "Clarinet",
+    "Brass instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "Brief events at low confidence (0.07 to 0.28). The harmonica event is heard by BEATs only (PANNs 0.01), and the clarinet and brass events are weak in both taggers. The caption does not mention them."
+  },
+  {
+   "name": "harmonica or woodwind (mid)",
+   "audioset_labels": [
+    "Harmonica",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "Low-confidence tagger events (0.15 to 0.2) that the caption does not mention. Their timing overlaps the saxophone music, so they are most likely part of that music rather than separate sounds."
+  },
+  {
+   "name": "guitar (brief)",
+   "audioset_labels": [
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "One 0.3 s event with confidence 0.06, heard weakly by PANNs (0.11) and barely by BEATs (0.02). The caption does not mention a guitar."
+  },
+  {
+   "name": "woodwind (brief, late)",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "Brief event at confidence 0.15 with only moderate agreement between taggers, and no caption support."
+  },
+  {
+   "name": "mechanical clicking and tapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping sound",
+   "reason": "The caption describes mechanisms, a tap and a tick, but no audio event supports them and they have no timing. The video shows cupping cups and a person, which could make suction or sliding sounds, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "No speech is reported by the caption or the taggers, so there is no voice-over. The music is the only well-supported sound. A late Music event (9.3-9.96s) has BEATs at 0.65 but PANNs at only 0.03, so it was not listed as a separate sound; it may be a continuation of the background music. The caption says background_score is false, but the music has no visible source, so it is judged off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3242,
+  "output_tokens": 2970
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyxoRS5zp4YKcSWaf"
+}

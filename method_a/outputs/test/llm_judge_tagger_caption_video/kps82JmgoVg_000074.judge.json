@@ -1,0 +1,87 @@
+{
+ "clip_id": "kps82JmgoVg_000074",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kps82JmgoVg_000074.events.json",
+  "video": "kps82JmgoVg_000074.video_tags.json",
+  "caption": "kps82JmgoVg_000074.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "motorcycle moving down the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The tagger Vehicle event (0-3.5 s, conf 0.25) is supported by the caption's heavy engine sound and the video's visible motorcycle, which is the likely source. The caption's truck is merged here as part of the vehicle sound."
+  },
+  {
+   "name": "boat motor",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Propeller, airscrew",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat motor",
+   "reason": "Three brief, very low-confidence events (0.06-0.07) that overlap each other and are weak in one or both taggers. The caption and video show no boat or water, so the detection is unreliable."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Rock music",
+    "Drum kit",
+    "Heavy metal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music event (conf 0.67) runs for most of the clip, and the caption describes a rock track with electric guitar and drums as background score. The video shows no instrument or performer, only a rider on a motorcycle, so the music is added in editing."
+  }
+ ],
+ "notes": "The caption's truck is folded into the vehicle sound rather than listed separately. The boat-related events are weak and inconsistent, so they are marked false_detection and not removed. Speech is absent per the caption.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2882,
+  "output_tokens": 1307
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzurHPWxDkQfPSxUA"
+}

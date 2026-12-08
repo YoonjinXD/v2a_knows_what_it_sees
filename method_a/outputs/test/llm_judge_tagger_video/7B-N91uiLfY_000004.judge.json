@@ -1,0 +1,84 @@
+{
+ "clip_id": "7B-N91uiLfY_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7B-N91uiLfY_000004.events.json",
+  "video": "7B-N91uiLfY_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "a fly resting in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Fly, Insect and Mosquito labels overlap across 0 to 6.4 s, with the Fly and Insect labels at about 0.75 to 0.78 confidence from both taggers. A fly is visible in the frame, so the buzzing has a plausible on-screen source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 7.05 to 10.0 s at 0.5 confidence, with both taggers agreeing. No people are on screen, the video is a static image with an edited overlay, and the only visible subject is a fly, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A single brief event of 0.65 s at 0.16 confidence, with weak scores from both taggers (0.11 and 0.2). The evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The clip is a static close-up image of a fly with an edited overlay. The overlapping insect labels were merged into one buzzing sound. The mosquito gaps (3.5 to 4.5 s) were filled by the merged span.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2306,
+  "output_tokens": 1249
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6ope2NcMCRcxSnq"
+}

@@ -1,0 +1,85 @@
+{
+ "clip_id": "EiOtCVfF83c_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EiOtCVfF83c_000001.events.json",
+  "video": "EiOtCVfF83c_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft or helicopter sound",
+   "audioset_labels": [
+    "Helicopter",
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "helicopter engine",
+   "reason": "Two brief events (under 0.7 s each) with low confidence (0.31 and 0.32), and PANNs scores 0.00 and 0.02, so only BEATs hears them. Nothing in the video shows an aircraft."
+  },
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers hear a vehicle across the whole clip, but only weakly (confidence 0.30, PANNs 0.25, BEATs 0.34). The video shows a person using a blowtorch in a dark scene with no vehicle, so the evidence conflicts and is too thin to decide."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "A brief event (1.6 s) with very low confidence (0.07), and BEATs scores 0.0 for both labels. No water or beach is visible, so the detection is not believable."
+  }
+ ],
+ "notes": "The clip shows a person operating a blowtorch in a dark setting. The only plausible on-screen sound is the flame, which the taggers did not report. No sound is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2202,
+  "output_tokens": 1188
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h72XiyiQHwrHChQn"
+}

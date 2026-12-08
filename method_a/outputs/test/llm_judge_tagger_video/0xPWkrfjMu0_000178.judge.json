@@ -1,0 +1,66 @@
+{
+ "clip_id": "0xPWkrfjMu0_000178",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0xPWkrfjMu0_000178.events.json",
+  "video": "0xPWkrfjMu0_000178.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (whispered)",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person indoors speaking on screen (video reports speaking_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech and Whispering events cover most of the clip with moderate-to-good confidence from both taggers, and the video shows one person who is speaking on screen, so the source is visible. Gap at 6.15-7.05s is a short pause in the same voice and is not treated as a separate sound."
+  },
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Single brief event of 0.95 s with low confidence (0.33); PANNs score is only 0.22 and no eating or chewing is shown in the video, so the detection is weak and likely spurious."
+  }
+ ],
+ "notes": "The two Speech/Whispering groups are merged into one speech sound. The speaker is visible, so nothing is removed. The chewing event is weak and unsupported by the visuals, and it is kept (not removed) as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2245,
+  "output_tokens": 990
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjhraxzG8CxKBLCz"
+}

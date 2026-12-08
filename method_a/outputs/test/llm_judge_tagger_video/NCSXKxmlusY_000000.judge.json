@@ -1,0 +1,45 @@
+{
+ "clip_id": "NCSXKxmlusY_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NCSXKxmlusY_000000.events.json",
+  "video": "NCSXKxmlusY_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crow cawing",
+   "audioset_labels": [
+    "Animal",
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "a crow perched on a metal post",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crow cawing",
+   "reason": "Caw and Crow labels agree (confidence 0.68 and 0.62, both taggers agree) over 1.6-4.15s, and the video shows a crow perched on a post for the whole clip. The low-confidence Animal label is a hierarchy duplicate of the same sound."
+  }
+ ],
+ "notes": "The video is a static image, but the sound source (the crow) is depicted, so the sound is kept as on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2053,
+  "output_tokens": 370
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8mK3bPx91k3YExa"
+}

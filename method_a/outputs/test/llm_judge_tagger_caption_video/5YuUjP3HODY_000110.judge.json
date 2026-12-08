@@ -1,0 +1,132 @@
+{
+ "clip_id": "5YuUjP3HODY_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5YuUjP3HODY_000110.events.json",
+  "video": "5YuUjP3HODY_000110.video_tags.json",
+  "caption": "5YuUjP3HODY_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.05
+    },
+    {
+     "start": 6.1,
+     "end": 8.1
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person talking at the drive-thru kiosk (video reports a speaking person on screen at 0-1 s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is in the tagger events (confidence 0.37-0.58, both taggers agree on the first and middle segments) and the caption reports two men speaking. The video shows a person talking on screen at the drive-thru, so the speech has a visible source."
+  },
+  {
+   "name": "horn honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 7.35,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn honking",
+   "reason": "Two horn events are heard by both taggers (confidence 0.26-0.38) and the caption describes loud horn honking twice. The video shows a car interior but no horn-producing vehicle is clearly identified as the source, so the evidence is inconclusive."
+  },
+  {
+   "name": "vehicle engine or road noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 6.85
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    },
+    {
+     "start": 9.6,
+     "end": 9.8
+    }
+   ],
+   "visible_source": "car interior is visible, but no engine or vehicle motion is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels appear with low to moderate confidence (0.17-0.34), and the caption does not mention them. The 9.6-9.8 s event is heard only by BEATs and may be spurious, while the car interior suggests a nearby vehicle but does not confirm its sound."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban outdoor ambience",
+   "reason": "Confidence is very low (0.09-0.14) and the BEATs score is only 0.06-0.08 on every event. The caption does not mention ambient sound, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the most reliable sound and is on screen. The horn events are well supported by both taggers and the caption but have no clearly visible source, so they are left uncertain and not removed. Nothing was marked off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3311,
+  "output_tokens": 2226
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9uisnCXhU5NpTdC"
+}

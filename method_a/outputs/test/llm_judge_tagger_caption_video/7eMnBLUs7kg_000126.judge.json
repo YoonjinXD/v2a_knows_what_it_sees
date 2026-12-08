@@ -1,0 +1,129 @@
+{
+ "clip_id": "7eMnBLUs7kg_000126",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7eMnBLUs7kg_000126.events.json",
+  "video": "7eMnBLUs7kg_000126.video_tags.json",
+  "caption": "7eMnBLUs7kg_000126.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    },
+    {
+     "start": 8.8,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers (confidence 0.41-0.53 on the main events) and the caption confirms speech from a woman and then a man, with no voice-over. The video shows no people, and its description says no one is speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song",
+    "Squawk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events are moderate in confidence (0.33 for the main 4.5-10.02 s event, with chirps and bird calls around 0.3) and the caption reports a bird chirping. The video describes only water, reeds and trees with no birds visible, so the bird source is not shown."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "The rural/natural label is weak (confidence 0.09-0.13, with BEATs at 0.05-0.10) and the caption does not mention it. The scene is outdoors, so it is not clearly false, but the evidence is too thin to count as real."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal labels are very weak (confidence 0.06-0.12) and the rodent label is weaker still, with BEATs at 0.01. The caption does not mention animals, and no animal is visible, so these detections are not believed."
+  }
+ ],
+ "notes": "Speech is treated as one sound, though the caption describes a woman and then a man. The video shows water rippling, which has no matching audio event and is not listed. Bird and chirp events are merged into one bird sound because they overlap in time.",
+ "remove": [
+  "speech",
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 3423,
+  "output_tokens": 2093
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzL8JCuSgv8Jbmwiv"
+}

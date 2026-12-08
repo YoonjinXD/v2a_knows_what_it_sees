@@ -1,0 +1,49 @@
+{
+ "clip_id": "B5u3PG7PWDE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B5u3PG7PWDE_000030.events.json",
+  "video": "B5u3PG7PWDE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events, both taggers agree on the first (0.38 PANNs, 0.40 BEATs) but confidence is low overall (0.39 and 0.28). The video shows only a toilet in a bathroom stall with no people, and no one speaking on screen, so the speech has no visible source."
+  }
+ ],
+ "notes": "The running water visible in the clip produced no audio event, so it is not listed. The speech detections are weak, so the off_screen verdict rests on the absence of any speaker rather than on strong tagger confidence.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 1996,
+  "output_tokens": 909
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hoT5zKkPY3nE5HfB"
+}

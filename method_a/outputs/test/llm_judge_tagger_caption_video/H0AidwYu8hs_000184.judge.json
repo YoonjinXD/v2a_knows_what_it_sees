@@ -1,0 +1,110 @@
+{
+ "clip_id": "H0AidwYu8hs_000184",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H0AidwYu8hs_000184.events.json",
+  "video": "H0AidwYu8hs_000184.video_tags.json",
+  "caption": "H0AidwYu8hs_000184.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gargling",
+   "reason": "Both taggers agree strongly (confidence 0.84 and 0.79) and the caption describes gargling first. Two people are seated on screen and one is speaking, but the video does not show anyone gargling, so the source is not confirmed."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "Only the caption mentions breathing and no audio event supports it. It has no timing and may not be present, so it is kept."
+  },
+  {
+   "name": "tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "Only the caption mentions a tick and no audio event supports it. It has no timing and may not be present, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 7.9,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both Speech events are weak: PANNs scores are 0.02 and 0.11, with only BEATs above 0.67. The caption reports no speech and no voice-over, so the speech detection is unreliable."
+  },
+  {
+   "name": "burp",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A single brief event of 0.25 seconds with confidence 0.28, where PANNs scores it at 0.06 and only BEATs is moderately confident. The caption does not mention a burp."
+  }
+ ],
+ "notes": "The clip is a seated two-person video with a Santa figure and wreath. The gargling is strongly detected but cannot be tied to a visible source, so it is left as uncertain rather than removed. No speech or music is reported by the caption, so no off-screen voice-over or score is listed. The caption-only breathing and tick are kept as uncertain because they have no audio timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 1653
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSpazaXWC55Zr2Rv"
+}

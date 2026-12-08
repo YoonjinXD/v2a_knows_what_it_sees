@@ -1,0 +1,107 @@
+{
+ "clip_id": "hEWlxtiO6Sw_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hEWlxtiO6Sw_000150.events.json",
+  "video": "hEWlxtiO6Sw_000150.video_tags.json",
+  "caption": "hEWlxtiO6Sw_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "outdoor arena with trees and cloudy sky, ambient wind in the environment shown",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both wind taggers fire briefly at 2.9-3.5 s and the caption describes wind blowing at the start. The outdoor setting with trees and sky shows the environment, so the wind is ambient and on screen, though the tagger confidence is low."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single tagger label at confidence 0.14 (PANNs 0.17, BEATs 0.11), with no vehicle in the video and no support from the caption. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Two brief events at confidence 0.06, with BEATs at only 0.01 and 0.02, and no caption or visual support. The detection is too weak and inconsistent to trust."
+  },
+  {
+   "name": "horse walking and breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "horses running and walking in the arena",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse breathing",
+   "reason": "The caption describes horse walking and heavy breathing, and horses are visible, but no audio event supports these sounds and they have no timing. The evidence is too thin to decide, so the sound is kept."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption mentions a bell ringing, but no audio event or visible bell supports it and it has no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The clip is mostly quiet. Only wind has some support from both sources, and it is on screen as ambient sound. The other tagger events are weak and are judged false detections. Caption-only sounds are uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2643,
+  "output_tokens": 1760
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzkg77UbHnmyPk3VS"
+}

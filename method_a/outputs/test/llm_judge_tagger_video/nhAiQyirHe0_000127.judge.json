@@ -1,0 +1,45 @@
+{
+ "clip_id": "nhAiQyirHe0_000127",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nhAiQyirHe0_000127.events.json",
+  "video": "nhAiQyirHe0_000127.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a black bird perched on thin tree branches",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Three overlapping bird labels are heard by both taggers across the full clip (confidence about 0.5 each). The video shows a black bird on branches, which is a plausible source, so the sound is kept even though the visible_sound_sources list is empty."
+  }
+ ],
+ "notes": "Single merged sound. The clip is a static image, but the bird that could make the sound is depicted, so it is not treated as off-screen. Confidence is moderate, not weak enough to call a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 486
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6ZEsQRWr4gzDTkg"
+}

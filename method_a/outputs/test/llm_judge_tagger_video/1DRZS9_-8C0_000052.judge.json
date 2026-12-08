@@ -1,0 +1,102 @@
+{
+ "clip_id": "1DRZS9_-8C0_000052",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1DRZS9_-8C0_000052.events.json",
+  "video": "1DRZS9_-8C0_000052.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Both taggers fire only weakly (confidence about 0.19 to 0.21) and no boat or vehicle is visible in the underwater reef scene."
+  },
+  {
+   "name": "hiss or steam whistle",
+   "audioset_labels": [
+    "Hiss",
+    "Steam whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 4.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiss",
+   "reason": "A brief event where PANNs scores it 0.0 and BEATs 0.53, so the two taggers are inconsistent, and no steam or whistling source is shown."
+  },
+  {
+   "name": "water or liquid",
+   "audioset_labels": [
+    "Liquid",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Low confidence (about 0.08 to 0.09) with weak agreement between taggers; fish swimming is visible but no clear water source is evident."
+  },
+  {
+   "name": "boat or water vehicle (late)",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Very low confidence (about 0.07) and no boat is visible in the underwater scene."
+  }
+ ],
+ "notes": "The clip is an underwater reef with only fish visible. All detections are low confidence, and none has a visible source, so none is removed. The early boat-like event is the strongest candidate but still falls within false_detection given the weak scores.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2483,
+  "output_tokens": 1278
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h4Z15ATWtGntEmGd"
+}

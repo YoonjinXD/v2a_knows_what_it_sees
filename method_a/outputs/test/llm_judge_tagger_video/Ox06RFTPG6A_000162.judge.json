@@ -1,0 +1,87 @@
+{
+ "clip_id": "Ox06RFTPG6A_000162",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ox06RFTPG6A_000162.events.json",
+  "video": "Ox06RFTPG6A_000162.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ball thump",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "squash ball being hit back and forth between two players",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "squash ball hit",
+   "reason": "Two thump events match the visible squash ball being struck in rallies. Tagger confidence is low (0.14 to 0.16), but a visible source explains the sound, so it is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 4.6
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events are weak and inconsistent: one has BEATs 0.56 but PANNs 0.06, the other is about 0.15 from both taggers. No instrument or performer is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief speech event at confidence 0.24, with PANNs at 0.12 and BEATs at 0.36. No one is speaking on screen, and the evidence is too thin to confirm the sound."
+  }
+ ],
+ "notes": "Only the squash ball thumps are well grounded by the visible action. Music and speech are weak, brief and inconsistent across taggers, so they are marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2197,
+  "output_tokens": 1086
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAFpinqDfoPzTHLJ"
+}

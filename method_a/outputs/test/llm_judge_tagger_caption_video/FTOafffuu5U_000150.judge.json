@@ -1,0 +1,111 @@
+{
+ "clip_id": "FTOafffuu5U_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FTOafffuu5U_000150.events.json",
+  "video": "FTOafffuu5U_000150.video_tags.json",
+  "caption": "FTOafffuu5U_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and man)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.75
+    },
+    {
+     "start": 4.15,
+     "end": 8.65
+    },
+    {
+     "start": 9.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers and the caption report child and man speech, but the video says the people on screen (a child and a baby) are not speaking and no adult man is shown. Which speaker is which is unresolved, so the sound is left in place."
+  },
+  {
+   "name": "wail, moan",
+   "audioset_labels": [
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wailing",
+   "reason": "Only a brief event with low confidence (0.17, panns 0.14, beats 0.19) and no caption support."
+  },
+  {
+   "name": "domestic animals, pets",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pet animal sound",
+   "reason": "A very short event with very low confidence (0.09 from both models) and no caption or visual support."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Room-acoustics tags with very low confidence (0.10 and 0.13) and no caption support; the evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "Toy vehicle sounds (beep-beep, vroom-vroom) were suggested by the video model only and have no audio events or caption support, so they are not listed. The speech verdict is uncertain because the video says no one on screen is speaking, yet the adult male voice has no visible source. A stronger split of child and man speech would need better speaker timing than the taggers provide.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2886,
+  "output_tokens": 1951
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz9i3MZywMRgE1grx"
+}

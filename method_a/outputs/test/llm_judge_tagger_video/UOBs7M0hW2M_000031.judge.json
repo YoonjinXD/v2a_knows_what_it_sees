@@ -1,0 +1,79 @@
+{
+ "clip_id": "UOBs7M0hW2M_000031",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UOBs7M0hW2M_000031.events.json",
+  "video": "UOBs7M0hW2M_000031.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 2.55,
+     "end": 6.4
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "All vehicle and aircraft events are weak (confidence 0.10 to 0.39). The 0-0.35 s event is heard mainly by BEATs (0.73) and barely by PANNs (0.05), and no vehicle or aircraft is visible on a snowy slope with lifts."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf events have confidence of about 0.08 to 0.13, with BEATs scores of 0.01 to 0.05. The clip shows a snowy mountain slope with no sea or water visible, so the detection is implausible and weak."
+  }
+ ],
+ "notes": "Every tagger event is low confidence and the taggers disagree. The only visible sound source is a skier, for whom no skiing-noise event was detected. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2473,
+  "output_tokens": 1536
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikkLYLw36bhPMLLL"
+}

@@ -1,0 +1,114 @@
+{
+ "clip_id": "y7BjYF0OAv0_000237",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y7BjYF0OAv0_000237.events.json",
+  "video": "y7BjYF0OAv0_000237.video_tags.json",
+  "caption": "y7BjYF0OAv0_000237.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "airplane engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "commercial airplane flying low over the desert",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Several overlapping aircraft and jet engine events from both taggers (mean confidence up to 0.43) match the caption's airplane sound and the visible airplane."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion",
+    "Boom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption describes a loud explosion, but both taggers weakly detect it (confidence 0.10 to 0.12) and no explosion source is visible, so the evidence conflicts."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event heard only by BEATs (PANNs score 0.0, mean confidence 0.26); the caption reports no music."
+  },
+  {
+   "name": "eruption",
+   "audioset_labels": [
+    "Eruption"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "eruption",
+   "reason": "A very brief event with confidence 0.07, weak in both taggers, and not mentioned by the caption."
+  },
+  {
+   "name": "train passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Only the caption mentions a train passing by; no audio event supports it and no train is visible, so it is not removed."
+  }
+ ],
+ "notes": "The airplane sound is well supported and on screen. The explosion conflicts between a weak tagger signal and a caption mention, so it is left in. The video has edited overlays, but no removal is warranted here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2980,
+  "output_tokens": 1585
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzK8pka4FjgPQgn3s"
+}

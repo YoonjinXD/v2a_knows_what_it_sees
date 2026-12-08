@@ -1,0 +1,105 @@
+{
+ "clip_id": "4gtBg3U6sos_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4gtBg3U6sos_000020.events.json",
+  "video": "4gtBg3U6sos_000020.video_tags.json",
+  "caption": "4gtBg3U6sos_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers over most of the clip (confidence 0.55, BEATs 0.72), and the caption describes a classical orchestral score it labels as background. No instrument or performer is visible, and the video has edited overlays, so the score was likely added in editing."
+  },
+  {
+   "name": "string instrument (violin/cello)",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "A single brief event at 1.3-1.9 s has low confidence (0.06-0.09), and BEATs scores it near zero (0.01-0.02). The caption does not mention it and no instrument is visible."
+  },
+  {
+   "name": "organ",
+   "audioset_labels": [
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "One low-confidence event (0.10) that the taggers only weakly agree on. The caption does not mention an organ, and no instrument is visible."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "horse (visible only in 0-1 s of the video description, running through a field)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Both taggers and the caption report a horse whinny from 7.05-9.3 s (confidence 0.53). The video shows a horse only at 0-1 s, so it is unclear whether the source is on screen during the neigh. Left in place because removing a real on-screen sound is worse."
+  }
+ ],
+ "notes": "The music is likely a background score added in editing. The string-instrument and organ events are weak tagger hits. The horse neigh is the only well-supported non-music sound, but its visible source timing conflicts with the audio timing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2863,
+  "output_tokens": 1675
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxffc5QTrTvbLMQoX"
+}

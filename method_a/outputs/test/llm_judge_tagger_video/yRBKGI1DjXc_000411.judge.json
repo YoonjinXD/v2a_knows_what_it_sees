@@ -1,0 +1,115 @@
+{
+ "clip_id": "yRBKGI1DjXc_000411",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yRBKGI1DjXc_000411.events.json",
+  "video": "yRBKGI1DjXc_000411.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers give low confidence (0.08-0.12) with BEATs near zero (0.01-0.02), and the clip is a dark, empty static image with no outdoor scene showing wind. Evidence is too weak to believe it is present."
+  },
+  {
+   "name": "boat or sailboat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.5,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Confidences are low (0.06-0.14) and BEATs scores are near zero (0.00-0.04) across all events. The video shows no water or vessel, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three brief events with confidence 0.07-0.09 and BEATs at 0.04-0.05. The video shows no vehicle, and the evidence is too thin to trust."
+  },
+  {
+   "name": "ocean",
+   "audioset_labels": [
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "A single 0.3-second event with confidence 0.06, PANNs 0.10 and BEATs 0.01. Too brief and weak to believe."
+  }
+ ],
+ "notes": "Every audio event has confidence at or below 0.14 and most BEATs scores are near zero, so the whole set looks like low-level noise or artifacts. The video is a dark, empty static image with an edited overlay and no visible sound sources, so none of these sounds can be tied to an on-screen source. Nothing is removed because weak detections are not treated as off-screen sound. The overlay could mean added sound effects, but the audio evidence does not support that.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2662,
+  "output_tokens": 1761
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjCsst81WDcdo7aM"
+}

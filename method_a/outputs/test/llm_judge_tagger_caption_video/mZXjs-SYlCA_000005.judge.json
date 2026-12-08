@@ -1,0 +1,144 @@
+{
+ "clip_id": "mZXjs-SYlCA_000005",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mZXjs-SYlCA_000005.events.json",
+  "video": "mZXjs-SYlCA_000005.video_tags.json",
+  "caption": "mZXjs-SYlCA_000005.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "baby on the carpeted floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter events from both taggers (panns about 0.1 to 0.41) line up with the caption's baby laughing and with a baby visible interacting with the man."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 2.65
+    },
+    {
+     "start": 3.95,
+     "end": 4.65
+    },
+    {
+     "start": 6.7,
+     "end": 6.9
+    },
+    {
+     "start": 7.35,
+     "end": 7.95
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "man talking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are heard almost only by BEATs (panns about 0.01 to 0.13, confidences 0.22 to 0.30), and the caption answers no to speech, but the video shows a man talking, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "A single low-confidence event (0.12) with inconsistent model scores (panns 0.19, beats 0.05) and no caption mention."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 4.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Brief event heard only by BEATs (0.53 to 0.61) with panns at 0.0; the caption and video do not mention an animal."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Very brief, very low confidence event (0.06) with panns 0.12 and beats 0.01, and no support from the caption."
+  }
+ ],
+ "notes": "The caption reports no speech or music, which conflicts with the Speech tagger events and the visible talking man; the speech events were left uncertain and not removed. No music is reported by the caption or tagged, so no background score is listed. Caption's silly noise by a person is not separately listed because it has no distinct audio event.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3393,
+  "output_tokens": 1798
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzoA5r3hzHzR3fnT4"
+}

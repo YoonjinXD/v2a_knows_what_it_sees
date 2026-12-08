@@ -1,0 +1,85 @@
+{
+ "clip_id": "Taw3uTEkfSo_000530",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Taw3uTEkfSo_000530.events.json",
+  "video": "Taw3uTEkfSo_000530.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect chirping",
+   "audioset_labels": [
+    "Insect",
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect chirping",
+   "reason": "Insect and Cricket are both short, and PANNs scores them 0.0; only BEATs hears them (about 0.56 to 0.6), so the detection is too weak and inconsistent to trust."
+  },
+  {
+   "name": "water flowing",
+   "audioset_labels": [
+    "Water",
+    "Trickle, dribble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water flowing from a hose",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "The video shows water flowing from a hose for the whole clip, which matches the water and trickle events. Both taggers give these events low confidence (about 0.1), so the evidence is weak but consistent with the visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs gives speech 0.32 but PANNs only 0.12, and the single person on screen is not speaking or singing. The voice could be off-screen, but the evidence conflicts, so it is not removed."
+  }
+ ],
+ "notes": "Clip shows a person cleaning a metal tray with a hose outdoors. Most tagger confidences are low, so the water and speech decisions rest on thin evidence. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2320,
+  "output_tokens": 1448
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1injX6yktT9oBiUgY"
+}

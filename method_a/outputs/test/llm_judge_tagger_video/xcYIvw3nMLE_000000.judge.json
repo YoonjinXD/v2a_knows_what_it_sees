@@ -1,0 +1,80 @@
+{
+ "clip_id": "xcYIvw3nMLE_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xcYIvw3nMLE_000000.events.json",
+  "video": "xcYIvw3nMLE_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "excavator digging and moving dirt at a construction site",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A broad Vehicle event covers the whole clip at moderate confidence (0.36), with brief Truck events overlapping it. An excavator is visibly working throughout, so the engine sound has a visible source and should be kept."
+  },
+  {
+   "name": "lawn mower",
+   "audioset_labels": [
+    "Lawn mower"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "lawn mower",
+   "reason": "One brief event heard mainly by BEATs (0.6) while PANNs scores it at 0.04, and no lawn mower is visible. The detection is inconsistent and too weak to trust."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A very brief event with low confidence (0.09) from both taggers, which is too weak to count as a real sound."
+  }
+ ],
+ "notes": "The Truck events were merged into the vehicle engine sound because they are low-confidence hierarchy duplicates overlapping the broad Vehicle event. The excavator is the visible source, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2269,
+  "output_tokens": 987
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEDjkuhBCXwbAbEY"
+}

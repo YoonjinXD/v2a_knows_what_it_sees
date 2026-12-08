@@ -1,0 +1,107 @@
+{
+ "clip_id": "gZX50sNGgwE_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gZX50sNGgwE_000010.events.json",
+  "video": "gZX50sNGgwE_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine or vehicle hum",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "Two docked ships, which could plausibly produce an engine hum, though they are anchored and no engine activity is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine hum",
+   "reason": "Vehicle and Engine labels from both taggers at moderate confidence (max 0.30) over several spans. The visible ships are stationary and no vehicle is clearly running, so the source is ambiguous and the sound is kept."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [
+    "Sewing machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "Two brief events at very low confidence (about 0.09 to 0.13). Nothing on screen suggests sewing, so the detection is probably spurious."
+  },
+  {
+   "name": "car, truck or idling traffic",
+   "audioset_labels": [
+    "Car",
+    "Outside, urban or manmade",
+    "Idling",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine idling",
+   "reason": "Short, weak events (confidence 0.06 to 0.09), and BEATS scores as low as 0.01 for Truck. No car, truck or urban street is visible on screen, so these are likely false detections."
+  }
+ ],
+ "notes": "Static image of docked ships with an edited overlay. Only the vehicle/engine hum has a plausible on-screen source, and it is marked uncertain rather than removed. No speech or music is tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2634,
+  "output_tokens": 1621
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iS9pKc5TsRWH8ptj"
+}

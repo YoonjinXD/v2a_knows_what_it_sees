@@ -1,0 +1,64 @@
+{
+ "clip_id": "0-jDld11jhw_000093",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-jDld11jhw_000093.events.json",
+  "video": "0-jDld11jhw_000093.video_tags.json",
+  "caption": "0-jDld11jhw_000093.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man in suit playing trumpet on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet and brass tags span the whole clip with moderate confidence, and the caption describes a trumpet solo; the video shows a man playing a trumpet throughout."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "orchestra music",
+   "reason": "The Music tag spans the clip at moderate confidence and the caption describes an orchestra accompanying the trumpet. The visible performer is only a trumpeter, so the orchestral accompaniment may be off-screen, but the evidence is mixed and the orchestra is not clearly a separate background score."
+  }
+ ],
+ "notes": "Brief French horn and Musical instrument events are low-confidence, single-model or weakly supported detections; treated as false_detection-level noise and merged into the brass/instrument sound rather than listed separately. Trombone tag is weak (0.38) but overlaps the brass section described in the caption, so it is merged with the brass sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3112,
+  "output_tokens": 486
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwyVb9rkvhqqeRnMK"
+}

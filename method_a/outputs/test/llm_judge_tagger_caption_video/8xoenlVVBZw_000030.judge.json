@@ -1,0 +1,128 @@
+{
+ "clip_id": "8xoenlVVBZw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8xoenlVVBZw_000030.events.json",
+  "video": "8xoenlVVBZw_000030.video_tags.json",
+  "caption": "8xoenlVVBZw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "black and white cat sitting against a wall, looking up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Both taggers hear cat meows at 0.0-3.5 s and 3.85-5.1 s with moderate confidence (about 0.4-0.6), the caption describes a cat meowing, and the cat is visible on screen. The brief Caterwaul at 1.6-1.9 s (conf 0.12) is treated as part of this cat sound."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Animal",
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and Crow are heard for about 4 s with moderate confidence (0.5-0.58), mainly from BEATs (0.64-0.74). No bird or crow is visible; the only visible animal is the cat, and the caption does not mention birds."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected only by BEATs (0.81), with PANNs at 0.02. The caption says the audio contains a man speaking, but its yes/no answer says no speech is present, so the evidence conflicts. No person is on screen."
+  },
+  {
+   "name": "cat or pet sound (brief)",
+   "audioset_labels": [
+    "Cat",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Both labels at 6.7-7.7 s have very low confidence (0.09-0.10), and PANNs and BEATs disagree on the event. The caption does not mention it."
+  },
+  {
+   "name": "bird (brief)",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A single very brief event at 8.3-8.65 s with confidence 0.09, supported by neither model strongly. The caption does not mention birds."
+  }
+ ],
+ "notes": "The cat meows at the start and middle are well supported by the audio, the caption and the video. The crow caw in the last 4 s has no visible source and is removed as off-screen. The speech conflict between the caption's yes/no answer and its own description, plus the BEATs-only speech tag, leaves speech uncertain and not removed. The Caterwaul event at 1.6-1.9 s is weak and was merged into the cat meowing sound.",
+ "remove": [
+  "crow caw"
+ ],
+ "usage": {
+  "input_tokens": 3304,
+  "output_tokens": 2125
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzATD92gFeh5QycTj"
+}

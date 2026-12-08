@@ -1,0 +1,94 @@
+{
+ "clip_id": "5gsfdVBThoI_000111",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5gsfdVBThoI_000111.events.json",
+  "video": "5gsfdVBThoI_000111.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit / bass drum playing",
+   "audioset_labels": [
+    "Drum",
+    "Bass drum",
+    "Drum kit",
+    "Percussion",
+    "Snare drum",
+    "Drum roll",
+    "Rimshot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing the bass drum and drum kit on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-family labels are heard in the same windows where the video shows a person playing the bass drum. The drum sounds have a visible source and are not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.15
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music label is moderate (0.52 and 0.48) and overlaps the drumming, but no melodic instrument or performer is visible beyond the drum kit. The video has an edited overlay, so the music could be an added score, and the evidence is not conclusive."
+  },
+  {
+   "name": "cymbal",
+   "audioset_labels": [
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "A single brief event at very low confidence (0.08) with weak scores from both taggers, and no cymbal is visible in the description."
+  }
+ ],
+ "notes": "Drum-family labels were merged into one on-screen sound. The Music label is the main ambiguity because the edited overlay could mean added background music. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2952,
+  "output_tokens": 1184
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghUGyEMVXwnS54sy"
+}

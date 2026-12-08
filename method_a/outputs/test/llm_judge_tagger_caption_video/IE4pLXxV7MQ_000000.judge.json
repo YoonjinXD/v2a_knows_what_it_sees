@@ -1,0 +1,152 @@
+{
+ "clip_id": "IE4pLXxV7MQ_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IE4pLXxV7MQ_000000.events.json",
+  "video": "IE4pLXxV7MQ_000000.video_tags.json",
+  "caption": "IE4pLXxV7MQ_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "cow standing in muddy area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "The caption describes a cow mooing and the video shows a cow standing on screen. The Animal tagger events are weak (0.14 to 0.18) but match the caption and the visible source."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.7,
+     "end": 6.7
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers and the caption report a man speaking (not a voice-over), but the video shows zero people and no one speaking on screen."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "The caption places a bird call at the start, but the tagger places a weak Bird event (0.17) at 7.35 to 8.3 s. No bird is visible, and the timing conflicts."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "muddy field with grass and dirt",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events with very low confidence (0.12 and 0.08) and the caption does not mention ambient sound. The evidence is too weak to believe it is there."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Only BEATs hears music strongly (0.6). PANNs scores it at 0.16, and the caption says there is no music."
+  },
+  {
+   "name": "ringtone",
+   "audioset_labels": [
+    "Ringtone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ringtone",
+   "reason": "A very brief event at the end, heard by BEATs (0.67) but almost not by PANNs (0.06). The caption does not mention it."
+  }
+ ],
+ "notes": "The caption places the bird call at the start, but the tagger places the bird event at 7.35 to 8.3 s, so the timing conflicts. The cow is the only visible source, and the speech is off-screen because no people are shown.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2902,
+  "output_tokens": 2550
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxkNfZVfv1HwckoeL"
+}

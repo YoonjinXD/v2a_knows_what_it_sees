@@ -1,0 +1,113 @@
+{
+ "clip_id": "3gCD4JFbxuo_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3gCD4JFbxuo_000090.events.json",
+  "video": "3gCD4JFbxuo_000090.video_tags.json",
+  "caption": "3gCD4JFbxuo_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 7.3
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Baby laughter and laughter are detected repeatedly by both taggers, and the caption says a baby laughs. The baby is visible in the high chair, so the source is on screen. The belly laugh and giggle events are hierarchy duplicates with low confidence and are merged here."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 4.1
+    },
+    {
+     "start": 6.65,
+     "end": 7.05
+    },
+    {
+     "start": 7.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.15,
+     "end": 8.6
+    },
+    {
+     "start": 8.95,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech with a man speaking, and BEATs detects speech throughout. The only visible person is a baby who is not speaking, so the speaker is not on screen. PANNs confidence on the later short events is very low, but the caption supports the speech."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event with confidence 0.10, heard weakly by both taggers and not mentioned in the caption. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Video has edited overlays, but no visible speaker or music source. No music is reported by the caption or taggers. The speech judgement rests on the caption and the BEATs tagger, since PANNs is weak on most speech events.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3401,
+  "output_tokens": 1862
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLpGNyC86fmQGxUU"
+}

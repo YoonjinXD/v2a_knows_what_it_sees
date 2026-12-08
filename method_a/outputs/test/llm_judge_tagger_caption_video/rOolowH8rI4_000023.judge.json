@@ -1,0 +1,110 @@
+{
+ "clip_id": "rOolowH8rI4_000023",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rOolowH8rI4_000023.events.json",
+  "video": "rOolowH8rI4_000023.video_tags.json",
+  "caption": "rOolowH8rI4_000023.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalizations (low-confidence animal/pet/bird events)",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal and pet labels at 0.95-2.9 s have confidence about 0.1 to 0.14 with weak agreement between taggers, and the caption does not mention them."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events have confidence 0.07 to 0.12, each heard weakly or by one tagger, and the caption does not mention birds."
+  },
+  {
+   "name": "squeak / high-pitched squeaking",
+   "audioset_labels": [
+    "Squeak"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 4.85
+    }
+   ],
+   "visible_source": "chimpanzee moving through foliage (possible vocalizations)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "The caption describes high-pitched squeaking at the start, which matches the brief Squeak event, but the tagger confidence is low (0.3, with PANNs at 0.01), and a chimpanzee is visible, so the source could be on screen."
+  },
+  {
+   "name": "cat/animal vocalization near clip end",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat and pet events at 8.3-10.02 s reach confidence 0.22 to 0.34, with BEATs stronger than PANNs, but no cat is visible and the only visible animal is a chimpanzee, so the identity is unclear."
+  }
+ ],
+ "notes": "The caption reports no speech or music. Nearly all tagger events are low confidence. The visible chimpanzee makes the animal vocalizations plausibly on-screen, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2911,
+  "output_tokens": 833
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQ6EMw8ioVjJccDQ"
+}

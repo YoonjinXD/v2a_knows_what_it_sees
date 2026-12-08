@@ -1,0 +1,83 @@
+{
+ "clip_id": "C8KVATdHjzA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C8KVATdHjzA_000030.events.json",
+  "video": "C8KVATdHjzA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.9
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The 4.8-7.7 s speech is strong in both taggers (conf 0.53), and the video reports no one speaking or singing on screen; the two skateboarders are not talking, so the voice is off-screen narration or a voice from outside the frame. The 0.65-0.9 s event is weak and inconsistent (PANNs 0.03 vs BEATs 0.54) and the 2.55-3.85 s event is moderate, so their presence is less certain, but the sound type is still not visibly produced."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Vehicle",
+    "Toot",
+    "Train",
+    "Rail transport",
+    "Train horn",
+    "Air horn, truck horn",
+    "Outside, urban or manmade",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Two horn-like events (1.3-3.2 s and 7.35-8.95 s) are heard with low confidence (about 0.1-0.3) and the taggers disagree on the type (car horn, train horn, air horn, rail transport). The street shows parked cars and a road, but no vehicle is seen honking or moving, so the source is plausibly off-screen but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Skateboard wheel and footstep sounds are visible but were not tagged, so they are not listed. Only the speech and horn-like events were judged.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2916,
+  "output_tokens": 1648
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hTrmJNdm47zGxjxq"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "K0EiS8UsJPg_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K0EiS8UsJPg_000030.events.json",
+  "video": "K0EiS8UsJPg_000030.video_tags.json",
+  "caption": "K0EiS8UsJPg_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "paper crumpling",
+   "audioset_labels": [
+    "Crumpling, crinkling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "crumpled white paper ball on the wooden table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "paper crumpling",
+   "reason": "The tagger's crumpling event (0-3.5 s) is weak (conf 0.15, BEATs 0.04), but the caption independently describes crumpling and crinkling at the start. The crumpled paper ball is visible, so a visible source plausibly produces it."
+  },
+  {
+   "name": "paper tearing",
+   "audioset_labels": [
+    "Tearing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "paper tearing",
+   "reason": "Both taggers agree on tearing in two events (conf 0.17-0.19), and the caption mentions tearing. No tearing action is visible, though the paper ball could be the source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A single brief, low-confidence event (conf 0.13, weak in both taggers) that the caption does not mention. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Static image of a crumpled paper ball on a table. Crumpling and tearing are the only plausible sounds, and the source is a visible object. The tagger confidences are all low, so verdicts lean toward keeping sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2498,
+  "output_tokens": 1320
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxjdVXzq6oib9bpfw"
+}

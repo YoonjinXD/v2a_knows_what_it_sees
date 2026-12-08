@@ -1,0 +1,116 @@
+{
+ "clip_id": "C607Hi51zxg_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C607Hi51zxg_000000.events.json",
+  "video": "C607Hi51zxg_000000.video_tags.json",
+  "caption": "C607Hi51zxg_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train passing",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Clickety-clack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "train approaching along the railroad crossing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Several taggers agree on a train from 0 to 7.7 s, and the caption describes a train moving. The video shows a train approaching the crossing, so the source is visible."
+  },
+  {
+   "name": "train whistle and horn",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle",
+    "Steam whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "approaching train",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "Overlapping horn and whistle events are reported by the taggers and the caption names a steam whistle and a train horn. The video shows a train that could sound them, but the tagger confidences are low."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam",
+    "Hiss"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "Weak tagger events (0.15 to 0.22) that the caption does not mention. The hiss could come from the visible train, but the evidence is too thin to decide."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption says a bell rings at the start, but no audio event supports it and it has no timing. It may not be present."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "A brief event at 9.7 to 10.0 s heard only by BEATs (0.55, PANNs 0.0), with no caption or visual support."
+  }
+ ],
+ "notes": "A very weak steam whistle event at 9.3 to 9.6 s (confidence 0.05) was left out as a likely false detection. The train whistle and horn events are merged into one sound. Bell ringing has no timing, so it is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3419,
+  "output_tokens": 2342
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41APpBjK9txjKvv"
+}

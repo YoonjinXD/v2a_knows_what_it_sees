@@ -1,0 +1,116 @@
+{
+ "clip_id": "igTZmll9MN8_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "igTZmll9MN8_000021.events.json",
+  "video": "igTZmll9MN8_000021.video_tags.json",
+  "caption": "igTZmll9MN8_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.22
+    }
+   ],
+   "visible_source": "soldiers on screen, one or more of whom is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Tagger Speech event covers the clip at conf 0.47 and the caption reports a man speaking; the video shows 8 people with speaking on screen, so the speech plausibly comes from visible soldiers. Not voice-over per the caption."
+  },
+  {
+   "name": "artillery fire",
+   "audioset_labels": [
+    "Artillery fire",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.6
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "artillery piece operated by soldiers in an open field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "artillery fire",
+   "reason": "Artillery and gunfire events at moderate-to-low confidence (0.19 to 0.34) are supported by the caption's artillery fire and the visible artillery piece with soldiers working around it. Source is visible, so keep."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.22
+    }
+   ],
+   "visible_source": "open field and mountains in the background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Caption describes wind blowing throughout the clip, and the outdoor open field is shown; ambient environmental sound of a visible setting is on screen. No tagger event supports it, so confidence is limited."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "Fireworks events have very low confidence (0.07 and 0.11), are brief, and the caption does not mention them; not supported by the caption or video."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "soldiers moving and interacting with the artillery equipment",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Caption mentions several generic impact sounds with no matching audio event and no timing; it may not be present, so it is never removed."
+  }
+ ],
+ "notes": "Speech and artillery are the main sounds; both have visible sources (soldiers, artillery piece). Fireworks are treated as false detections given very low confidence from both taggers. Wind is caption-only but plausible in the visible outdoor setting.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2781,
+  "output_tokens": 949
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzrdC7hsYnqq1FiQH"
+}

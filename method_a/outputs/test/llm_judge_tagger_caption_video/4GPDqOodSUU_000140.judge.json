@@ -1,0 +1,75 @@
+{
+ "clip_id": "4GPDqOodSUU_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4GPDqOodSUU_000140.events.json",
+  "video": "4GPDqOodSUU_000140.video_tags.json",
+  "caption": "4GPDqOodSUU_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "adult speech (man and woman, narration)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "adult speech",
+   "reason": "The general Speech event spans the clip at 0.56 confidence and both taggers hear it, and the caption names a man and a woman speaking. The male speech and narration events are weak (0.12 to 0.15), and the video shows only a child who is not speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "child in Spider-Man costume (VLM reports the child is not speaking on screen)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "Both taggers hear child speech from 6.7 to 10.01 s at 0.32 confidence and the caption says a child speaks. A child is visible, but the video model reports no on-screen speaking, so the evidence conflicts."
+  },
+  {
+   "name": "child crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "child in Spider-Man costume (possible source, not confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child crying",
+   "reason": "Only the caption mentions a child crying, with no audio event and no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "Visible child's breathing and movements are possible sounds from the video model but have no audio evidence, so they are not listed. The adult and child speech are not removed because the child is visible and the evidence conflicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2626,
+  "output_tokens": 2061
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9QxhjroqZAkwFC1"
+}

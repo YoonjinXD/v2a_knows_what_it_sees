@@ -1,0 +1,61 @@
+{
+ "clip_id": "qFFBUVhICB4_000134",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qFFBUVhICB4_000134.events.json",
+  "video": "qFFBUVhICB4_000134.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Low confidence (0.14) with PANNs at 0.28 and BEATs at 0.01, so BEATs essentially does not hear it. Nothing on screen suggests a person sneezing, and the golf practice scene has no visible person sneezing."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very brief 0.3 s event with low confidence (0.25; PANNs 0.16, BEATs 0.35). No musical instrument or music source is visible, and the evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "Both events are weak, brief and only partly corroborated by the two taggers. The visible golf swing could produce a clack, but no such sound is tagged, so nothing is removed. Neither sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2010,
+  "output_tokens": 688
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gtdeAov7crx3sv4H"
+}

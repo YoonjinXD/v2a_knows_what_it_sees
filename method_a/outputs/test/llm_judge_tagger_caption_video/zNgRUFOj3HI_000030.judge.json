@@ -1,0 +1,90 @@
+{
+ "clip_id": "zNgRUFOj3HI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zNgRUFOj3HI_000030.events.json",
+  "video": "zNgRUFOj3HI_000030.video_tags.json",
+  "caption": "zNgRUFOj3HI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hip hop music / beat",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "person DJing on turntables (turntables visible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers (Music conf 0.86, with Electronic music as a hierarchy duplicate) and the caption describes a hip hop beat with no background score. The DJ is visibly playing turntables, so the music has a visible source."
+  },
+  {
+   "name": "record scratching",
+   "audioset_labels": [
+    "Scratching (performance technique)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.1
+    },
+    {
+     "start": 8.35,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "DJ manipulating turntables",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "scratching turntable",
+   "reason": "Scratching is detected in two overlapping events (conf 0.53 and 0.45, BEATs strong), the caption explicitly describes a DJ scratching, and the video shows a person manipulating turntables."
+  },
+  {
+   "name": "didgeridoo / short instrument blips",
+   "audioset_labels": [
+    "Didgeridoo",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "Two brief, low-confidence events (Didgeridoo conf 0.24, Musical instrument conf 0.16 and 0.13) are weak and not mentioned by the caption, and no didgeridoo is visible; likely spurious."
+  }
+ ],
+ "notes": "Electronic music events at low confidence were merged into the Music sound as hierarchy duplicates. No speech or voice-over reported, and no background score. All visible sounds come from the turntables the DJ is handling.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2975,
+  "output_tokens": 1358
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzsNXZYHu66xbSMwx"
+}

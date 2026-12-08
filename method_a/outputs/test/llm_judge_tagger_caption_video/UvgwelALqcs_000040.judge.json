@@ -1,0 +1,78 @@
+{
+ "clip_id": "UvgwelALqcs_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UvgwelALqcs_000040.events.json",
+  "video": "UvgwelALqcs_000040.video_tags.json",
+  "caption": "UvgwelALqcs_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (weak tagger detections)",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both Music events have low confidence (0.10 to 0.18) and the electronic music event is heard by only PANNs at 0.11 with BEATs at 0.0. The audio caption answers no to music, and no instrument or performer is visible."
+  },
+  {
+   "name": "cricket-like chirp",
+   "audioset_labels": [
+    "Cricket"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.95,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "BEATs hears a brief event at 0.57 but PANNs gives 0.0, so the taggers conflict. No insect is visible, only a bird at a nest, so the source cannot be confirmed on screen or off."
+  },
+  {
+   "name": "whirring and clicking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whirring clicks",
+   "reason": "Only the audio caption describes a high-pitched whirring sound with rapid clicks, with no matching audio event and no timing. The clicks could be the bird pecking, but that is not confirmed by the audio."
+  }
+ ],
+ "notes": "Tagger confidences are low overall and the caption reports no speech or music. The video has an edited overlay, but no people or instruments are visible. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2571,
+  "output_tokens": 1774
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAQX1Uakyir4QeTC"
+}

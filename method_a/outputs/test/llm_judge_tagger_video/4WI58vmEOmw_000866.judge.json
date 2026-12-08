@@ -1,0 +1,65 @@
+{
+ "clip_id": "4WI58vmEOmw_000866",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4WI58vmEOmw_000866.events.json",
+  "video": "4WI58vmEOmw_000866.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "spectators and players in the sports hall, but no one is shown speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The video says no one on screen is speaking, but spectators are in view and could be the source. The 0-1.3 s event is weak (confidence 0.21, PANNs 0.12), while the 2.55-10.02 s event is moderate (confidence 0.37), so the evidence conflicts."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "futsal players moving and playing with a ball on the court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "A futsal game with players actively playing is visible throughout the clip, so a ball-bounce sound is plausibly produced on screen. Both taggers hear it at moderate confidence (0.43 and 0.5). The label says basketball, but the sport is futsal."
+  }
+ ],
+ "notes": "The speech and ball-bounce labels overlap in time with the visible futsal game. The speech entry is left as uncertain and not removed, since removing a real on-screen sound is worse than keeping an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2082,
+  "output_tokens": 1357
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htQqUrqcfC93srrN"
+}

@@ -1,0 +1,114 @@
+{
+ "clip_id": "nxklbthehL0_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nxklbthehL0_000100.events.json",
+  "video": "nxklbthehL0_000100.video_tags.json",
+  "caption": "nxklbthehL0_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 1.6
+    },
+    {
+     "start": 1.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across most of the clip (confidence 0.32 and 0.47), and the caption confirms an instrumental electronic track with synthesizers and drums. No instrument or performer is visible, and the video shows only a cricket match with a crowd, so the music is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Speech",
+    "Speech",
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Four speech events are weak (confidence 0.24 to 0.37, PANNs 0.12 to 0.17), and the caption reports no speech. No people are on screen and none are speaking, so the detections are probably crowd noise mistaken for voices."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "crowd in the stands cheering and clapping",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd are both weakly tagged over the same window (confidence 0.14 to 0.17), and the caption describes crowd noise. The video shows a stadium crowd cheering and clapping, so the source is visible."
+  },
+  {
+   "name": "whistle and whoop",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistle",
+   "reason": "The caption describes a sharp high-pitched whistle and a loud whoop, but no tagger event supports them and the caption gives no timing. It is uncertain whether they are present, so it is not removed."
+  }
+ ],
+ "notes": "The caption describes loud crowd noise at the start and end of the clip, but the taggers find no event there, so that crowd sound is not separately listed. The crowd is visible, so it is kept as on-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2875,
+  "output_tokens": 2425
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41Sp9mmZsT6Xvcz"
+}

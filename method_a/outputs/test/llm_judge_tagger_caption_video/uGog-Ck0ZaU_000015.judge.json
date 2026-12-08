@@ -1,0 +1,96 @@
+{
+ "clip_id": "uGog-Ck0ZaU_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uGog-Ck0ZaU_000015.events.json",
+  "video": "uGog-Ck0ZaU_000015.video_tags.json",
+  "caption": "uGog-Ck0ZaU_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine / traffic vehicles",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Motor vehicle (road)",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cars driving through a busy intersection and along a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car events from both taggers recur across the clip, the caption describes a car driving, and the video shows cars driving through the intersection. The confidences are modest but the source is visible."
+  },
+  {
+   "name": "car horn honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "cars on the visible street could produce horns, but no horn is confirmed on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption reports car horn honking and the video lists traffic horns as a possible sound, but both taggers give low confidence (about 0.14 to 0.21). The horn cannot be tied to a specific visible vehicle, so the verdict is uncertain and it is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "BEATs scores this event at 0.55 but PANNs scores it at only 0.13, and the caption answers no to music. No instrument or performer is visible. The evidence conflicts, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "Low-confidence overlapping events were merged into the car and horn groups. The 'Outside, urban or manmade' event was merged into the vehicle ambience. The caption's car horn claim is not clearly supported by the taggers, so the horn verdict stays uncertain. The video has an edited overlay, but this does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3138,
+  "output_tokens": 1516
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwopQ3Cysq8h6BJ44"
+}

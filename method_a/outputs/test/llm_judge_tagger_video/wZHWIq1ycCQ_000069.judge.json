@@ -1,0 +1,98 @@
+{
+ "clip_id": "wZHWIq1ycCQ_000069",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wZHWIq1ycCQ_000069.events.json",
+  "video": "wZHWIq1ycCQ_000069.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "person playing flute (shown at 0-1s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is heard over 0-2.1s with moderate confidence (0.55) from both taggers, and a flute is visible, which could be the source. The electronic music and scratching tags, plus the edited overlay, suggest added background music instead, so the evidence conflicts."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "flute",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "A single brief event (0.3s) with low confidence (0.27), heard only by BEATs (0.54) and not by PANNs (0.0). A flute is visible, but the audio evidence is too weak to confirm the sound."
+  },
+  {
+   "name": "scratching",
+   "audioset_labels": [
+    "Scratching (performance technique)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scratching",
+   "reason": "Low confidence (0.13) with weak PANNs (0.21) and BEATs (0.05) scores, and no visible DJ or turntable source. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.3s event with low confidence (0.23), and PANNs scores it weakly (0.12). No one on screen is speaking, so this is too thin to count as a real sound."
+  }
+ ],
+ "notes": "The flute is visible, but its tagger event is weak and brief. The music sound is ambiguous between a live flute and added background music, so it is kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2184,
+  "output_tokens": 1528
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwkgf6JfbjwJczC"
+}

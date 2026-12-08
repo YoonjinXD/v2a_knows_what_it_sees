@@ -1,0 +1,72 @@
+{
+ "clip_id": "QnUf5DDKp8s_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QnUf5DDKp8s_000050.events.json",
+  "video": "QnUf5DDKp8s_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.34 and 0.35, both taggers moderately agree) occur while the only person is standing silently and speaking_on_screen is false; the video also has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "vehicle or car",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events are brief and very weak (confidence 0.28 at most, 0.06 to 0.08 for the 1.6-2.25 s events, with PANNs at 0.0 for the first); no vehicle is visible, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "The speech events are treated as a single sound with two spans. The vehicle events are weak and inconsistent, so they are kept rather than removed. The footsteps and breathing listed by the video model are not tagged, so they are not included.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 1069
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHDraq7gcCYkHSAE"
+}

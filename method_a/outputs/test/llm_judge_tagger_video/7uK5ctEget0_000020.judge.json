@@ -1,0 +1,96 @@
+{
+ "clip_id": "7uK5ctEget0_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7uK5ctEget0_000020.events.json",
+  "video": "7uK5ctEget0_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 3.75,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 6.3,
+     "end": 6.55
+    },
+    {
+     "start": 6.7,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "a baby is visible on screen, but the video model reports no person speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across most of the clip, but the only visible person is a baby and the video model says no one is speaking on screen. The two short 5.75-6.55s events are weak on PANNs (0.01-0.03), so they may be false detections, but the evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "baby babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "baby",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "A single brief event at 0.65-1.3s with low confidence (0.12) from both taggers. A baby is visible, but the evidence is too thin to confirm the sound."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room reverberation",
+   "reason": "A brief room-acoustic event at 0.65-1.3s with very low confidence (0.11), overlapping the weak babbling event. It is too weak to be a reliable detection."
+  }
+ ],
+ "notes": "The speech sound is uncertain because a baby is visible but the video model reports no speaking on screen; nothing is removed. The two low-confidence babbling and room events are judged false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2448,
+  "output_tokens": 1465
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEiKdjuYG2yNzc9R"
+}

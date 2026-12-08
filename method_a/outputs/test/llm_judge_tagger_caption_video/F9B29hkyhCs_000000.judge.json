@@ -1,0 +1,87 @@
+{
+ "clip_id": "F9B29hkyhCs_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F9B29hkyhCs_000000.events.json",
+  "video": "F9B29hkyhCs_000000.video_tags.json",
+  "caption": "F9B29hkyhCs_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "church bell",
+   "audioset_labels": [
+    "Church bell",
+    "Bell"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "church bell",
+   "reason": "Church bell is tagged at 0.0-2.25 s (confidence 0.27, with a weaker overlapping Bell event at 0.13) and the caption describes a church bell ringing. No bell or church is shown; the only visible sound source is a clock with tick-tock."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people in the principal's office, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 2.25-10.0 s (confidence 0.53) and the caption confirms speech with no voice-over. The video shows two people, and the vision model reports them speaking on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.05
+    },
+    {
+     "start": 4.8,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two Music events are tagged (confidence 0.32 each, both models agree at a moderate level), but the caption answers no to music and no instrument is visible. The tagger and caption conflict, so the sound is kept."
+  }
+ ],
+ "notes": "The clock with tick-tock is visible, but no matching audio event or caption mention exists, so it is not listed as a separate sound. The 'Bell' event is merged into the church bell sound as a hierarchy duplicate.",
+ "remove": [
+  "church bell"
+ ],
+ "usage": {
+  "input_tokens": 2601,
+  "output_tokens": 1486
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQbDZCwUmLnZ91WC"
+}

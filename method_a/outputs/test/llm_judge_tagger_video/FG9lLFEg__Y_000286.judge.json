@@ -1,0 +1,83 @@
+{
+ "clip_id": "FG9lLFEg__Y_000286",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FG9lLFEg__Y_000286.events.json",
+  "video": "FG9lLFEg__Y_000286.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "A single brief event at 0.0-0.65 s with confidence 0.2, and both taggers score it weakly (PANNs 0.22, BEATs 0.18). The child's small-object handling could make a clink-like sound, but the audio evidence is too thin to believe it is there."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.15
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Two separate events, neither strongly supported: 1.9-2.15 s is heard only by BEATs (0.57, PANNs 0.0), and 7.35-8.00 s is weak in both taggers (confidence 0.11). The child's hand manipulation is consistent with cutting, but the detections are inconsistent and not reliable."
+  },
+  {
+   "name": "toothbrush",
+   "audioset_labels": [
+    "Toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.95,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toothbrush",
+   "reason": "A brief 0.25 s event heard only by BEATs (0.54, PANNs 0.0) with overall confidence 0.27. Nothing on screen suggests a toothbrush, so the detection is probably spurious."
+  }
+ ],
+ "notes": "All four tagger events are brief and low-confidence, and most are heard by only one tagger. The video shows a child manipulating small objects, which could explain faint handling sounds, but no sound is strong enough to justify removal. Nothing is removed. The two scissors events are merged into one sound because they share a label.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2147,
+  "output_tokens": 1123
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giiRwsJV6ETyDDwb"
+}

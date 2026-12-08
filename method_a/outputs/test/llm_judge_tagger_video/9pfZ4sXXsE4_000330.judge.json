@@ -1,0 +1,98 @@
+{
+ "clip_id": "9pfZ4sXXsE4_000330",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9pfZ4sXXsE4_000330.events.json",
+  "video": "9pfZ4sXXsE4_000330.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.95,
+     "end": 7.15
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged over 0-5.45s and again at 9.6-10.01s, with a weak 6.95-7.15s event heard only by BEATs. The video is a static cartoon image with an edited overlay, and no instrument or performer is visible, so the music was added in editing."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "rooster that appears on the blackboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Crowing and rooster labels are strong from both taggers over 5.1-9.6s, and the video shows a rooster appearing. The source is depicted, though its appearance is noted at the start while the sound begins at 5.1s, so the timing does not fully match."
+  },
+  {
+   "name": "bird sounds",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events are low confidence (0.14 and 0.12) and both taggers score them weakly, with no bird visible in the frames."
+  }
+ ],
+ "notes": "Music and rooster sounds were merged from their hierarchy duplicates. The rooster sound is kept because the rooster is depicted, though its timing should be checked against the appearance at the start of the clip.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2641,
+  "output_tokens": 1675
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goRjGQk2ZoMUnTAV"
+}

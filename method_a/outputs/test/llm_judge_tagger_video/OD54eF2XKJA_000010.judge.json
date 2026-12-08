@@ -1,0 +1,45 @@
+{
+ "clip_id": "OD54eF2XKJA_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OD54eF2XKJA_000010.events.json",
+  "video": "OD54eF2XKJA_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the whole clip, detected by both taggers at moderate confidence (0.51 PANNs, 0.63 BEATs). The video shows one player dribbling and no one speaking or singing on screen, and the clip has edited overlays, so the speech is likely narration or commentary added in editing."
+  }
+ ],
+ "notes": "Only one tagger event, so no merging was needed. The overlay flag supports an added voice-over, but the speech could also be a source outside the frame, so this verdict is somewhat uncertain.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1942,
+  "output_tokens": 490
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3obvLFUrSudQeC3"
+}

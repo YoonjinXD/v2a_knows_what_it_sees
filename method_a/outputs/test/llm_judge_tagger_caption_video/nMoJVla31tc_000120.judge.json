@@ -1,0 +1,162 @@
+{
+ "clip_id": "nMoJVla31tc_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nMoJVla31tc_000120.events.json",
+  "video": "nMoJVla31tc_000120.video_tags.json",
+  "caption": "nMoJVla31tc_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Speech (child and man speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected from 1.6s to the end by both taggers (Speech conf 0.53, BEATs 0.68) and the caption reports a child and a man speaking. The only person on screen is a swimmer who is not speaking, so the speech is off-screen."
+  },
+  {
+   "name": "Water splashing",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.3
+    },
+    {
+     "start": 6.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "swimmer splashing in the pool during the butterfly stroke",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Splash events recur with moderate confidence (0.26 to 0.36, BEATs up to 0.58) and the video shows a swimmer splashing in a pool throughout the clip."
+  },
+  {
+   "name": "Ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "The caption describes waves crashing at the start, but the taggers are weak (Ocean conf 0.10 to 0.12, Water conf 0.08 to 0.13). The scene is a pool with no ocean visible, so the evidence conflicts."
+  },
+  {
+   "name": "Boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Both events are weak (confidence 0.18 and 0.19, with PANNs at 0.13) and the caption does not mention a boat. No boat is visible in the pool."
+  },
+  {
+   "name": "Vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 2.35
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The 1.7 to 2.35s event is heard only by BEATs (PANNs 0.05), and the 7.35 to 8.0s event is low (0.17). Neither is supported by the caption or the video."
+  },
+  {
+   "name": "Children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "A single brief event at 0.34 confidence, heard by BEATs only (PANNs 0.01). It is too weak to believe."
+  }
+ ],
+ "notes": "Speech is the only sound judged off-screen. The splashing is on-screen from the swimmer. The ocean sound is uncertain because the caption and tagger evidence conflict with the pool setting. Boat, vehicle and children-playing detections are weak, brief or single-model, so they are marked as false detections and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3243,
+  "output_tokens": 3048
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTKZAd2rXeWzsJLT"
+}

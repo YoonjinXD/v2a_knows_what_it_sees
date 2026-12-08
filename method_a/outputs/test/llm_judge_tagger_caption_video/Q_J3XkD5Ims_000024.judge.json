@@ -1,0 +1,108 @@
+{
+ "clip_id": "Q_J3XkD5Ims_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q_J3XkD5Ims_000024.events.json",
+  "video": "Q_J3XkD5Ims_000024.video_tags.json",
+  "caption": "Q_J3XkD5Ims_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "waves lapping against the shore on a beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers and the caption describe crashing waves, and the video shows a beach with waves at the shore. Tagger confidences are low (0.09-0.17), but the caption and the visible source agree."
+  },
+  {
+   "name": "stream",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "stream water",
+   "reason": "A 1.25 s event at about 0.15 confidence from both taggers, not mentioned by the caption, and no stream is visible. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 0.12 confidence, not mentioned by the caption, with no vehicle visible. The evidence is too weak to believe it is there."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two overlapping wind labels from both taggers, but at about 0.11 confidence and not mentioned by the caption. The evidence is too weak to be sure of it."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, and the depicted beach and waves match the caption's wave sounds. No speech or music was reported by the caption or the taggers. Nothing was removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2922,
+  "output_tokens": 1506
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYimX4YKG4Kyb7SG"
+}

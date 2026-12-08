@@ -1,0 +1,135 @@
+{
+ "clip_id": "NGvamh45l6k_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NGvamh45l6k_000022.events.json",
+  "video": "NGvamh45l6k_000022.video_tags.json",
+  "caption": "NGvamh45l6k_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and chirp events recur across the clip at confidences around 0.2, from both taggers, and the caption describes birds chirping. The video shows only four baby otters on sand and no birds, so the source is not visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption says wind blows throughout the clip, but no audio tagger reports it. The video shows an outdoor sandy setting that could contain wind, but no wind source is described, so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "four baby otters on sand, possibly cooing or mewing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal events are weak (confidence 0.10 to 0.17) and split across models. The visible otters could plausibly make cooing or mewing sounds, but the taggers do not identify them, so the source is ambiguous."
+  },
+  {
+   "name": "insect or cricket buzz",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "One brief event of about 0.65 seconds with confidence around 0.13 from both taggers. The caption does not mention insects and no insect is visible, so the detection is too weak to believe."
+  },
+  {
+   "name": "mouse squeak",
+   "audioset_labels": [
+    "Mouse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mouse squeak",
+   "reason": "A single brief event with very low confidence (0.08) and weak agreement from BEATs. The caption does not mention it and no mouse is visible."
+  }
+ ],
+ "notes": "The clip has no speech or music. Bird sounds are the main off-screen candidate and are removed. Wind and the animal sounds are kept because the otters may be the source. Insect and mouse detections are weak and judged false.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 3115,
+  "output_tokens": 2000
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5h1x2etp11YoB8G"
+}

@@ -1,0 +1,109 @@
+{
+ "clip_id": "1z16oAB1nMk_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1z16oAB1nMk_000140.events.json",
+  "video": "1z16oAB1nMk_000140.video_tags.json",
+  "caption": "1z16oAB1nMk_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Ambulance (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "yellow ambulance driving through the city street for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Several overlapping siren events from both taggers (emergency vehicle conf 0.53, siren 0.46, ambulance siren 0.40) and the caption describes a siren. The video shows an ambulance driving the whole clip, so the source is visible."
+  },
+  {
+   "name": "vehicle engine and road traffic",
+   "audioset_labels": [
+    "Vehicle",
+    "Motor vehicle (road)",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.1
+    },
+    {
+     "start": 6.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "ambulance and other vehicles on the city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle events from both taggers (conf 0.29 and 0.34, with weaker truck and road-vehicle events) are supported by the caption's car passing by. Other vehicles are visible on the street in the video."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot",
+    "Air horn, truck horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Brief horn events around 0.95 to 1.6 s have low confidence (about 0.14 to 0.16) and are not mentioned by the caption. The taggers only weakly agree, so the detection is unreliable."
+  },
+  {
+   "name": "outside urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A single very brief event at confidence 0.08, heard weakly by only one model and not mentioned by the caption."
+  }
+ ],
+ "notes": "The siren and vehicle sounds are both tied to the visible ambulance and street traffic, so none are removed. The video has an edited overlay, but no speech or music is reported by either the taggers or the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3402,
+  "output_tokens": 1738
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxL5LshT13fK1pT8N"
+}

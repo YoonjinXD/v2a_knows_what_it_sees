@@ -1,0 +1,102 @@
+{
+ "clip_id": "oHg0VLFSvJ8_000390",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oHg0VLFSvJ8_000390.events.json",
+  "video": "oHg0VLFSvJ8_000390.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 7.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in suit and turban seated, speaking and gesturing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the clip, and the video shows one man who is speaking on screen. The narration label is a duplicate of the same speech, so the sound is treated as on-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 1.7,
+     "end": 3.4
+    },
+    {
+     "start": 3.9,
+     "end": 6.3
+    },
+    {
+     "start": 6.65,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events recur across the clip, but no instrument or performer is visible. PANNs confidence is very low (0.02 to 0.23) while BEATs is moderate, so the evidence conflicts and the sound is left in place."
+  },
+  {
+   "name": "singing bowl",
+   "audioset_labels": [
+    "Tuning fork",
+    "Singing bowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "One brief event at 7.05 to 7.7 s with confidence of about 0.07 and 0.06. BEATs scores the tuning fork at 0.0 and the singing bowl at 0.03, and no such object is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech is on-screen because the man is shown speaking. Music is kept as uncertain because it has no visible source but the taggers disagree strongly. The brief tuning fork and singing bowl event is a weak false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2700,
+  "output_tokens": 1425
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDW8poRPvNuGhhJy"
+}

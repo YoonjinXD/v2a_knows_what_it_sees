@@ -1,0 +1,162 @@
+{
+ "clip_id": "2FrXzcm4YMc_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2FrXzcm4YMc_000070.events.json",
+  "video": "2FrXzcm4YMc_000070.video_tags.json",
+  "caption": "2FrXzcm4YMc_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    },
+    {
+     "start": 3.6,
+     "end": 3.9
+    },
+    {
+     "start": 4.3,
+     "end": 7.7
+    },
+    {
+     "start": 8.7,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers (BEATs strong, mean confidence up to 0.53) and by the caption, which describes sitar, tabla and synthesizer but not as a background score. The video is a static geometric image with no visible instruments or performers, so the music has no on-screen source."
+  },
+  {
+   "name": "chanting",
+   "audioset_labels": [
+    "Mantra",
+    "Chant"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "start": 2.4,
+     "end": 3.1
+    },
+    {
+     "start": 4.95,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "chanting voice",
+   "reason": "The caption explicitly describes a mantra being chanted, and the Mantra tagger fires in three spans, the strongest at 4.95-7.7 (confidence 0.43). No people are visible and the static image shows no one speaking or singing, so the chant is off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 1.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.2 s Speech event with confidence 0.29, heard by BEATs only (PANNs 0.01). The caption answers no to speech, so the detection is too weak to trust."
+  },
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gong",
+   "reason": "Only BEATs hears a gong (0.55) and PANNs barely does (0.07), so the mean confidence is 0.31. The caption does not mention a gong, so the evidence is too inconsistent to believe it."
+  },
+  {
+   "name": "didgeridoo",
+   "audioset_labels": [
+    "Didgeridoo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.75,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "didgeridoo",
+   "reason": "A 0.3 s event where PANNs gives 0.0 and BEATs 0.6. The caption does not mention a didgeridoo, and it is too brief and single-model to trust."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a ticking sound, but no audio event supports it and it has no timing. It is not removed."
+  },
+  {
+   "name": "roar",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "roar",
+   "reason": "The caption mentions a roar at the end, but no audio event supports it and it has no timing. It is not removed."
+  }
+ ],
+ "notes": "The video is a static Sri Yantra image with no visible sound sources or people, so the chanting and music are judged off-screen. The caption also names a ticking sound and a roar that no tagger detected; these are kept as uncertain and not removed. Gong and didgeridoo rest on single-model evidence and are marked false_detection.",
+ "remove": [
+  "background music",
+  "chanting voice"
+ ],
+ "usage": {
+  "input_tokens": 2944,
+  "output_tokens": 2641
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyCAd9vzkBQtXtvtd"
+}

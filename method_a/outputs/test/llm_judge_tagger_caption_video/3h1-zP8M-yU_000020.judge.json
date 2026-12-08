@@ -1,0 +1,143 @@
+{
+ "clip_id": "3h1-zP8M-yU_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3h1-zP8M-yU_000020.events.json",
+  "video": "3h1-zP8M-yU_000020.video_tags.json",
+  "caption": "3h1-zP8M-yU_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar blowing",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Shofar",
+    "Trumpet",
+    "Brass instrument",
+    "French horn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man blowing a shofar against a brick wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "The video shows a man blowing a shofar throughout the clip, and the taggers hear a horn sound from 0.0 to 2.9 s with moderate confidence (shofar 0.54, woodwind 0.52). The caption calls it a trumpet, but the only visible instrument is the shofar, so the trumpet label is merged into this sound. Later horn events are weaker and are included only where the woodwind tagger is moderately confident (8.65 to 10.0 s)."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "The caption describes a woman singing and the Singing tagger fires at 5.1 to 6.7 s, but its confidence is low (0.16). The video reports singing on screen yet shows only a man with a shofar, so the source conflicts and is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 7.1,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption confirms music with a female vocal and trumpet, and says it is not a background score. The tagger evidence is mixed: the PANNs scores are very low (0.01 to 0.18) while BEATs is moderate, and the visible shofar only partly accounts for the music, so it stays uncertain."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The only speech event is 2.9 to 3.85 s, with PANNs at 0.15 and BEATs at 0.56, and the caption explicitly reports no speech. The evidence is inconsistent, so it is treated as a false detection."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "The caption mentions a ticking clock at the end, but no tagger event supports it and no clock is visible in the video. It has no timing, so it is not removed."
+  },
+  {
+   "name": "brief trumpet blip",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "A 0.2 s Trumpet event at 2.9 to 3.1 s is heard only by BEATs (0.58, PANNs 0.01) with low confidence (0.29), and no trumpet is visible, so it is likely a false detection."
+  }
+ ],
+ "notes": "The caption's trumpet is likely the visible shofar. Several weak late horn and music events (for example, the shofar at 7.35 to 7.7 s at 0.05 confidence) were folded into the main sounds or left out. Nothing is marked for removal because the only off-screen candidates are unresolved.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3488,
+  "output_tokens": 3391
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxiPnVC7G1Qkvr6CT"
+}

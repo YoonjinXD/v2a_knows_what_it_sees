@@ -1,0 +1,133 @@
+{
+ "clip_id": "LbWDdMprV5k_000113",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LbWDdMprV5k_000113.events.json",
+  "video": "LbWDdMprV5k_000113.video_tags.json",
+  "caption": "LbWDdMprV5k_000113.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Bird",
+    "Animal",
+    "Domestic animals, pets",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "chickens pecking and moving around near a red coop",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chicken and rooster tags are strong in the 4.15-5.45 and 8.45-10.0 windows, the caption describes clucking throughout, and chickens are visible in the frames. The weaker animal tags at 6.4-8.3 are folded in as the same chicken sound; the cat tag at 6.7-8.3 is left out because it conflicts with the visible chickens."
+  },
+  {
+   "name": "sniffing",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "possibly chickens pecking, which the video describes but does not tie to this sound",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "BEATs tags Sniff at 0.7 but PANNs gives only 0.09, and the caption does not mention it. The source is not clearly visible, so the verdict is uncertain and it is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech tags are weak and inconsistent (PANNs 0.24 and 0.0 for the other), and the caption reports no speech. No people are on screen."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "All insect tags have confidences of 0.14 to 0.19, the caption does not mention insects, and the video shows no insects."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions generic impact sounds and a tick sound, but no audio event supports them and they have no timing. They may not be present, so they are not removed."
+  }
+ ],
+ "notes": "Chicken clucking is the main sound and is visible on screen. No speech, music, or voice-over is reported by the caption, and no people are on screen. The cat tag at 6.7-8.3 was left out because it conflicts with the visible chickens. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 4025,
+  "output_tokens": 2526
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxahv8jmuoVt33DeP"
+}

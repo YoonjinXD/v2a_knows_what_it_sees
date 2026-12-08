@@ -1,0 +1,105 @@
+{
+ "clip_id": "a802qKb_itM_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a802qKb_itM_000024.events.json",
+  "video": "a802qKb_itM_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.2,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers agree on speech (confidence 0.52 to 0.59) in two spans, and the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "possibly the visible person's mouth, which is not confirmed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Two brief events with low confidence (0.25 and 0.22), with PANNs weak on both, so the detection is thin. The visible person could be the source, but the evidence does not settle it, so it is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One very brief event (0.35 s) with low confidence (0.21), and PANNs gives it only 0.11, so it is likely not real."
+  },
+  {
+   "name": "inside small room",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A brief event with very low confidence (0.09) that both taggers score weakly; it is a room-acoustic label rather than a sound source, so it is not believed."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound and it is on screen. Beatboxing is uncertain and kept. The music and room labels are weak and treated as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2245,
+  "output_tokens": 1249
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieo8JhVeiZtP1CfJ"
+}

@@ -1,0 +1,135 @@
+{
+ "clip_id": "T6mrHDa7GcE_000065",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T6mrHDa7GcE_000065.events.json",
+  "video": "T6mrHDa7GcE_000065.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 2.1,
+     "end": 3.1
+    },
+    {
+     "start": 4.05,
+     "end": 4.85
+    },
+    {
+     "start": 6.1,
+     "end": 7.55
+    },
+    {
+     "start": 9.3,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are strong in BEATs (0.57 to 0.69 on the main event) but weak in PANNs (0.05 to 0.45). The video reports no one speaking or singing on screen, and it has an edited overlay, so this is likely a voice-over or narration."
+  },
+  {
+   "name": "baby and child laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Belly laugh",
+    "Baby laughter",
+    "Giggle",
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby girl and woman in the living room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter is detected in both windows with moderate confidence (Laughter 0.4 and 0.34), and a baby girl is visible in the scene, so the laughter plausibly comes from her."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Animal",
+    "Domestic animals, pets",
+    "Bow-wow",
+    "Bark",
+    "Whimper (dog)",
+    "Yip",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "black Labrador Retriever playing with a toy",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and animal events are clear in the 6.1 to 8.0 window (Dog 0.44, Animal 0.5), and a black Labrador is visible and playing. The weaker 5.1 to 5.75 events fall within the same sound."
+  },
+  {
+   "name": "baby cry",
+   "audioset_labels": [
+    "Baby cry, infant cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "A single brief event (0.3 s) with low confidence (0.19) and weak agreement between taggers (PANNs 0.13, BEATs 0.25). It is too weak to trust."
+  }
+ ],
+ "notes": "Speech is judged off-screen because the video reports no speaking people on screen and the clip has an edited overlay, but the verdict is borderline. Laughter and dog sounds are on screen given the visible baby and Labrador.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3545,
+  "output_tokens": 2055
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFEi43iL6VBnj5La"
+}

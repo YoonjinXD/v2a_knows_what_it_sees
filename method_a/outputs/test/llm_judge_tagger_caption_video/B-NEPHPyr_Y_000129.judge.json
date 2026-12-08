@@ -1,0 +1,106 @@
+{
+ "clip_id": "B-NEPHPyr_Y_000129",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B-NEPHPyr_Y_000129.events.json",
+  "video": "B-NEPHPyr_Y_000129.video_tags.json",
+  "caption": "B-NEPHPyr_Y_000129.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird and duck vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Duck",
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "penguins gathered around a chick on snow",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes bird chirping and duck quacking, and the video shows penguins, a bird-like animal that the video describes as possibly chirping or quacking. Tagger confidences are low (0.08 to 0.28), so the sound is plausible but weak; it is kept because it is not removed on weak evidence."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.55 to 0.58 confidence and the caption confirms a man speaking, with voice_over false. The video shows no people and no one speaking, only penguins, so the speech source is not on screen."
+  },
+  {
+   "name": "animal vocalization (brief)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 5.45,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Four brief Animal events have confidences of only 0.10 to 0.13, and the caption does not mention them. They are too weak and inconsistent to believe."
+  }
+ ],
+ "notes": "The bird/duck cluster is merged into one sound and judged on-screen because penguins are visible. The speech is the only sound judged for removal. The video is not a static image, and its edited overlay does not change any verdict.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3242,
+  "output_tokens": 1772
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5FDc6Z4f2YPRv34"
+}

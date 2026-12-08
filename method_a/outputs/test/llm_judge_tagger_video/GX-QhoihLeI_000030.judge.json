@@ -1,0 +1,127 @@
+{
+ "clip_id": "GX-QhoihLeI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GX-QhoihLeI_000030.events.json",
+  "video": "GX-QhoihLeI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip (confidence 0.53, BEATs 0.71, PANNs 0.35), but no musical instrument or performer is visible, so the score is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in three segments by both taggers (mean confidence about 0.32), but the video reports no one speaking or singing on screen; the only person is silent while emerging from darkness, so the voice is off-screen."
+  },
+  {
+   "name": "car or vehicle",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "One brief event at 0.3-0.95 s with very low confidence (0.12 and 0.21) and weak agreement between taggers; no vehicle is visible in the forest scene."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Heard only by BEATs (0.55) with PANNs at 0.0; no chainsaw or machine is visible, so the detection is inconsistent and likely spurious."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "screaming",
+   "reason": "Heard only by BEATs (0.54) with PANNs at 0.02, and the figure on screen is not shown screaming; the evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "The video shows a silent figure emerging from a dark forest with no visible instrument or speaker. Music and speech are the only sounds with sustained support from both taggers, and both are judged off-screen. The brief single-tagger events are marked false_detection and not removed.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2369,
+  "output_tokens": 1537
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmSFdcExD5RoyNNp"
+}

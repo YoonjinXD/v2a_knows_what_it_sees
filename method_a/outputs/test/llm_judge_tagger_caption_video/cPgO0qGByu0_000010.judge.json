@@ -1,0 +1,121 @@
+{
+ "clip_id": "cPgO0qGByu0_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cPgO0qGByu0_000010.events.json",
+  "video": "cPgO0qGByu0_000010.video_tags.json",
+  "caption": "cPgO0qGByu0_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "young man in white t-shirt indoors, moving his head and hand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "The caption describes two sneezes, matching the two Sneeze events. The only visible person is the likely source, and the first event is weak (PANNs 0.22, BEATs 0.18), but the second is moderate (PANNs 0.41)."
+  },
+  {
+   "name": "gasp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "young man in white t-shirt, possibly breathing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gasp",
+   "reason": "The caption mentions gasps but no audio event supports them, and they have no timing, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.5
+    },
+    {
+     "start": 3.7,
+     "end": 3.9
+    },
+    {
+     "start": 4.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "young man on screen, who the video says is speaking",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only BEATs hears speech (PANNs 0.0, confidence about 0.3), and the caption reports no speech, so the events are likely breaths or sneezes mislabelled as speech. Not removed in any case."
+  },
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "young man on screen, possibly sniffing",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniff",
+   "reason": "A brief event heard by only BEATs (0.58) with PANNs at 0.03, and the caption does not mention a sniff."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A brief event with low confidence (0.11) from both taggers, not mentioned by the caption."
+  }
+ ],
+ "notes": "The clip is a single person indoors with no music or narration reported. The sneezes are the best-supported sounds and are on screen. Speech is contradicted by the caption, and no sound is judged off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2714,
+  "output_tokens": 2005
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYGzedB4KNQzMjeh"
+}

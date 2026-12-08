@@ -1,0 +1,91 @@
+{
+ "clip_id": "5VYm2PFJ9iM_000376",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5VYm2PFJ9iM_000376.events.json",
+  "video": "5VYm2PFJ9iM_000376.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence from both taggers. A trumpet player is visible, but the audio is continuous while the brass events are brief, so this may be an edited score rather than the trumpet."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "person playing trumpet",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "A person playing a trumpet is visible, which supports on-screen. The brass and trumpet events are weak (max confidence 0.27, PANNs around 0.12), so the audio evidence is thin."
+  },
+  {
+   "name": "jazz or funk or swing music",
+   "audioset_labels": [
+    "Funk",
+    "Swing music",
+    "Jazz"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jazz music",
+   "reason": "Brief genre labels at confidence 0.07 to 0.08, weak in both taggers, with no consistent evidence in the audio."
+  }
+ ],
+ "notes": "Static image with an edited text overlay. The trumpet is depicted, so trumpet sounds are not treated as off-screen. The continuous music bed could be a score added in editing, but it is left uncertain because the trumpet is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2438,
+  "output_tokens": 1708
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmCFNtmiW5oxQsfV"
+}

@@ -1,0 +1,82 @@
+{
+ "clip_id": "iPuIoRYYBfk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iPuIoRYYBfk_000030.events.json",
+  "video": "iPuIoRYYBfk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in black shirt talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with moderate confidence (0.62) by both taggers, and the video shows one person talking throughout the clip."
+  },
+  {
+   "name": "boat or vehicle sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A brief event at 1.6-2.55s has low confidence (0.11-0.16), with BEATs scoring it at only 0.02-0.07, and no boat or vehicle is visible."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistle",
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "A brief event at 4.8-5.75s has low confidence (about 0.15), with BEATs at only 0.08-0.09, and the video shows no whistling source."
+  }
+ ],
+ "notes": "Only speech is a credible sound; the boat/vehicle and whistling events are weak, brief, and poorly supported by BEATs, so they are marked as false detections and not removed. The video has edited caption overlays, but these do not affect the audio verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2249,
+  "output_tokens": 887
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iU8gB98SneGVc7sJ"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "lsH-2aCFzP0_000071",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lsH-2aCFzP0_000071.events.json",
+  "video": "lsH-2aCFzP0_000071.video_tags.json",
+  "caption": "lsH-2aCFzP0_000071.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train horn",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "Norfolk Southern freight train moving along tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Train horn is tagged over 0.0-7.05s with moderate confidence, and the caption describes a train horn at the start; a freight train is visible travelling through the scene, so the horn has a visible source."
+  },
+  {
+   "name": "train passing",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "freight train moving along railroad tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "Train and rail transport labels are tagged at moderate confidence over 0.0-7.05s, the caption describes a passing train, and the video shows a freight train on tracks."
+  },
+  {
+   "name": "wheel clatter",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "train wheels on railroad tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clickety-clack train wheels",
+   "reason": "Clickety-clack is a brief, low-confidence event (0.13) that the caption does not mention; it is consistent with the visible train on tracks, so it is kept."
+  }
+ ],
+ "notes": "Train whistle events are weak and partly overlap the train horn; they were merged into the horn sound. The train is visible throughout, so all sounds are on screen and none are removed. No speech or music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2820,
+  "output_tokens": 611
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzakezRGgFXptyJCv"
+}

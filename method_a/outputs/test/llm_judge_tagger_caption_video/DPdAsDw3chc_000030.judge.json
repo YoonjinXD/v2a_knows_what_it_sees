@@ -1,0 +1,81 @@
+{
+ "clip_id": "DPdAsDw3chc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DPdAsDw3chc_000030.events.json",
+  "video": "DPdAsDw3chc_000030.video_tags.json",
+  "caption": "DPdAsDw3chc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren (fire engine)",
+   "audioset_labels": [
+    "Siren",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Vehicle",
+    "Truck",
+    "Civil defense siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "red fire truck with flashing lights driving through a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren is the strongest tagger event (0.42 over the full clip), supported by the fire engine and emergency vehicle labels, and the caption describes a fire engine siren. The video shows a fire truck driving, so the source is visible. Civil defense siren (0.19) is a weak, overlapping duplicate and was merged."
+  },
+  {
+   "name": "man speaking over loudspeaker",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech present with voice_over false, but no tagger detected speech. The video shows no people, so the source is not visible, but it may be a loudspeaker on the fire truck. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "Only the caption mentions laughter and no tagger detects it, so it may not be present. No person is visible on screen, but the evidence is too thin to judge, so it is kept."
+  }
+ ],
+ "notes": "The video has edited overlays and no visible people. The caption's speech and laughter claims are unconfirmed by the taggers, so they stay uncertain and are never removed. The siren is the only well-established sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3002,
+  "output_tokens": 1345
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzyaBsvCmBtFydU3k"
+}

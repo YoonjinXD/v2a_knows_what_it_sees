@@ -1,0 +1,90 @@
+{
+ "clip_id": "1WLMVX_Y2Pk_000018",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1WLMVX_Y2Pk_000018.events.json",
+  "video": "1WLMVX_Y2Pk_000018.video_tags.json",
+  "caption": "1WLMVX_Y2Pk_000018.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (crowd talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.56 and 0.74), and the caption confirms speech with no voice-over. No people are visible; the only visible subject is an elephant, so the speech source is not on screen."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "Two brief events with very low confidence (0.09 and 0.06), with BEATs scoring 0.0 on one and 0.01 on the other. The caption does not mention it and no ball or court is visible."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "elephant (eating leaves, possible snorting)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "The tagger's animal event is weak (0.22, PANNs 0.12). The caption describes a horse neighing, but no horse is visible, while a visible elephant could plausibly make the sound. The evidence conflicts, so it is left in place."
+  }
+ ],
+ "notes": "The video has an edited overlay, which may explain the mismatch between the caption's crowd and horse sounds and the on-screen elephant. Speech is the only sound removed, since no people are visible. The caption's horse sound is treated as the same event as the tagger's animal event, but its timing is not confirmed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2637,
+  "output_tokens": 1252
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BrtqsHDpZ8LSrU"
+}

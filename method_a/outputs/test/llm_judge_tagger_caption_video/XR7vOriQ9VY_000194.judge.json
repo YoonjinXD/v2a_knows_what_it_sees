@@ -1,0 +1,90 @@
+{
+ "clip_id": "XR7vOriQ9VY_000194",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XR7vOriQ9VY_000194.events.json",
+  "video": "XR7vOriQ9VY_000194.video_tags.json",
+  "caption": "XR7vOriQ9VY_000194.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft engine",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane",
+    "Aircraft engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.5,
+     "end": 7.1
+    },
+    {
+     "start": 7.5,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "commercial airplane taxiing on a runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Several aircraft and airplane events from both taggers, and the caption describes an aircraft engine and airplane. The video shows an airplane taxiing, so the source is visible."
+  },
+  {
+   "name": "vehicle noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "commercial airplane taxiing on a runway (the visible vehicle)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A moderate-confidence vehicle event spans the whole clip in both taggers, and the caption mentions a vehicle sound. The only visible vehicle is the taxiing airplane, which is the likely source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief event at 9.3-10.01 s with very low confidence (0.07), weak in both taggers. The caption reports no music and the video shows no musical source."
+  }
+ ],
+ "notes": "The aircraft and vehicle sounds are both explained by the visible taxiing airplane. The caption and video report no speech and no visible performers, so no off-screen sounds were found.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2961,
+  "output_tokens": 1172
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9Qmzt68C2kjSnEH"
+}

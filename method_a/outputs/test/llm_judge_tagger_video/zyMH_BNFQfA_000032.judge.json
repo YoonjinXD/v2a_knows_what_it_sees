@@ -1,0 +1,100 @@
+{
+ "clip_id": "zyMH_BNFQfA_000032",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zyMH_BNFQfA_000032.events.json",
+  "video": "zyMH_BNFQfA_000032.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or fowl calls",
+   "audioset_labels": [
+    "Bird",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Bird and Fowl events are both low confidence (0.21 and 0.13), with both taggers weak, and no birds are described in the video."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "cheetah near gazelle, possibly growling or whimpering",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A brief Animal event with low confidence (0.15) from both taggers, while a cheetah and gazelle are visible and could plausibly vocalize, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low confidence (0.09), with the beats tagger at only 0.05, so the detection is too weak to trust even though a savanna is shown."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 9.3-10.01 s with moderate confidence (0.48, BEATs 0.61), but the video shows no people and no one speaking on screen, so it is likely narration or voice-over."
+  }
+ ],
+ "notes": "The clip is a wildlife scene with no visible people. The only fairly confident sound is speech near the end, which is removed as off-screen. The remaining detections are weak and not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2234,
+  "output_tokens": 1438
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gd1NoV9YbPBuuYWz"
+}

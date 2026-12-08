@@ -1,0 +1,44 @@
+{
+ "clip_id": "CSn5FP1c1AQ_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSn5FP1c1AQ_000055.events.json",
+  "video": "CSn5FP1c1AQ_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (0.33) and Car (0.21) are hierarchy-related and both weak, with PANNs and BEATs both scoring low. The video shows a tornado over a rural road with no vehicle visible, but the tornado's roar or wind may be what was mislabeled, so the evidence is too thin to decide and the sound is kept."
+  }
+ ],
+ "notes": "Only two tagger events, both merged into one low-confidence sound. The video describes a tornado, roaring wind and a visible road, but no vehicle. The overlay flag is set, so any music or effects are not assessed here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2023,
+  "output_tokens": 725
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKhhzBt3yrfZhcZ2"
+}

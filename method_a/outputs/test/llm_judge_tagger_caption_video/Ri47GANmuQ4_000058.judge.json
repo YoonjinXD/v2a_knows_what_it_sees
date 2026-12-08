@@ -1,0 +1,118 @@
+{
+ "clip_id": "Ri47GANmuQ4_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ri47GANmuQ4_000058.events.json",
+  "video": "Ri47GANmuQ4_000058.video_tags.json",
+  "caption": "Ri47GANmuQ4_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (0.58) and the caption reports a man speaking, but the video shows no people and no one speaking on screen. The speaker is not visible, so the speech is off-screen."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption mentions wind, but both wind taggers are weak (about 0.11 to 0.13) and the video describes no visible wind source. The evidence is too thin to decide."
+  },
+  {
+   "name": "water sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water flowing and splashing around an elephant",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water sound at the start and the video shows water splashing, but no tagger event supports it and it has no timing. It is never removed."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief vehicle events have very low confidence (0.12 and 0.16), the caption does not mention vehicles, and no vehicle is visible."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "The boat labels are hierarchy duplicates with low confidence (about 0.21 at most) and only a brief window. The caption does not mention a boat, and none is visible in the video."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound. It is removed as off-screen because the video shows no speaker. The water source is visible but has no audio event, so it is left as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2792,
+  "output_tokens": 2075
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwxFieSQooKN2QF3P"
+}

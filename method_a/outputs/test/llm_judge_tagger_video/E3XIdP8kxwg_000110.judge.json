@@ -1,0 +1,107 @@
+{
+ "clip_id": "E3XIdP8kxwg_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E3XIdP8kxwg_000110.events.json",
+  "video": "E3XIdP8kxwg_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    },
+    {
+     "start": 5.25,
+     "end": 5.7
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events, with the strongest (1.6-4.15s, 6.7-9.3s) at moderate confidence and beats_conf around 0.5. The only person on screen is a skateboarder who is not speaking, so the voice is narration or a voice-over, not a visible source. The 5.25-5.7s event is weak on PANNs (0.03) but is included as part of the same speech sound."
+  },
+  {
+   "name": "skateboard",
+   "audioset_labels": [
+    "Skateboard"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.35,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "skateboard sliding and jumping, with wheels grinding",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "skateboard",
+   "reason": "Skateboard event at 4.35-7.05s is heard by both taggers (PANNs 0.24, BEATs 0.29), and a skateboarder performing tricks is visible throughout the clip."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "Brief Slam event at confidence 0.13, with both PANNs (0.17) and BEATs (0.10) weak, so the audio evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "fireworks",
+   "audioset_labels": [
+    "Fireworks"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fireworks",
+   "reason": "Very brief Fireworks event at confidence 0.08, with both taggers weak (PANNs 0.11, BEATs 0.05) and no fireworks visible in the scene."
+  }
+ ],
+ "notes": "The video has an edited overlay, but no music tagger event appears, so no background score is listed. The speech verdict rests on the non-speaking on-screen person and could be revisited if the overlay is a visible text or caption source.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2276,
+  "output_tokens": 1350
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5YB3mvHXawPU6ku"
+}

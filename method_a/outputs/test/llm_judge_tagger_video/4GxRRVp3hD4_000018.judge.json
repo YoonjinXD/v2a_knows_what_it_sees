@@ -1,0 +1,64 @@
+{
+ "clip_id": "4GxRRVp3hD4_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4GxRRVp3hD4_000018.events.json",
+  "video": "4GxRRVp3hD4_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.31
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip (confidence 0.65, both taggers agree), but no person is on screen speaking or singing. The only visible subject is a dog, and the video has an edited overlay, so this is likely narration or voice-over added in editing."
+  },
+  {
+   "name": "dog vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two overlapping animal labels cover one brief window around 4 seconds, with low confidence (0.18 and 0.14) and weak support from both taggers. A dog is visible, but the audio evidence is too thin to confirm a bark, so it is not removed."
+  }
+ ],
+ "notes": "The speech event is the main decision. The dog is visible but the animal events are too weak to trust.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2067,
+  "output_tokens": 652
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmSLLr1y5vvPTUsU"
+}

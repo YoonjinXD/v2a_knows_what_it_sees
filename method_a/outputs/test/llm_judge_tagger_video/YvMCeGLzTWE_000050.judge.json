@@ -1,0 +1,90 @@
+{
+ "clip_id": "YvMCeGLzTWE_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YvMCeGLzTWE_000050.events.json",
+  "video": "YvMCeGLzTWE_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music at moderate confidence (0.49, both taggers agree) over 0-5.75 s, but the video is a static PlayStation/Silent Hill cover image with no instrument or performer visible, so the music is added in editing."
+  },
+  {
+   "name": "speech or narration",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 3.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at confidence 0.48-0.53 from both taggers across two spans, but no people are on screen and the video is a static image, so the voice is narration or voice-over."
+  },
+  {
+   "name": "organ",
+   "audioset_labels": [
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 3.6
+    },
+    {
+     "start": 4.1,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "Organ events are low-confidence (0.30-0.38) and inconsistent between taggers: PANNs scores 0.15 and 0.0 while BEATs scores about 0.6, with no instrument visible. It may be part of the background music, so it is treated as a weak detection rather than a separate sound."
+  }
+ ],
+ "notes": "Static image with overlays and no visible people or instruments, so all audible content lacks an on-screen source. Speech and music are judged off-screen and removed. The organ detection is too inconsistent to trust and is kept rather than removed.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2161,
+  "output_tokens": 1090
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idZBUQVaKYSADiss"
+}

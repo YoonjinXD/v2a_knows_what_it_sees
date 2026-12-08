@@ -1,0 +1,78 @@
+{
+ "clip_id": "0xPWkrfjMu0_000178",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0xPWkrfjMu0_000178.events.json",
+  "video": "0xPWkrfjMu0_000178.video_tags.json",
+  "caption": "0xPWkrfjMu0_000178.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whispering or speech of a woman",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.15
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person's face and head in close-up, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "whispering woman",
+   "reason": "Speech and Whispering events cover most of the clip and the caption reports a woman whispering. The video shows one person indoors who is speaking on screen, so the source is visible. The weak 0.00-0.35s Whispering event is merged here because the Speech and later Whispering events support it."
+  },
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "possibly the person's mouth, which is only partly visible in the close-up",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "A single brief event with low confidence (0.33; PANNs 0.22) is supported only by the caption's mention of chewing. The close-up person could be the source, but the evidence is too thin to decide."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person (video lists breathing as a possible sound of the visible person)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing, with no audio event and no timing. The video lists breathing as a possible sound of the visible person, but it may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The tagger speech and whisper events were merged into one sound. Chewing and breathing are weak or caption-only and are kept as uncertain. Nothing is removed because no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2676,
+  "output_tokens": 1253
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxm7hdkimmAHeNDhW"
+}

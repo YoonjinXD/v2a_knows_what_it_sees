@@ -1,0 +1,86 @@
+{
+ "clip_id": "bd4H-XjFNiM_000213",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bd4H-XjFNiM_000213.events.json",
+  "video": "bd4H-XjFNiM_000213.video_tags.json",
+  "caption": "bd4H-XjFNiM_000213.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip with moderate confidence from both taggers, and the caption describes instrumental violin and cello. No instrument or performer is visible, and the video shows a dancing woman with no musician, so the music is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event at 2.9-4.15 s has low confidence (0.26) and is only weakly heard by both taggers. The caption reports no speech and the woman is not speaking on screen."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "Only the caption mentions door sounds, with no audio event to give timing. No door is shown in the video, so the sound may not be present."
+  },
+  {
+   "name": "tap running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water tap",
+   "reason": "Only the caption mentions a tap sound, with no audio event to confirm it. No tap or sink is visible in the video, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video shows a jumping rope, which could make a rope sound, but no audio event or caption mentions one, so it was not listed as a separate sound. The music is the only well-supported sound and is removed as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2460,
+  "output_tokens": 1284
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxdvtgBinxzgdSHhQ"
+}

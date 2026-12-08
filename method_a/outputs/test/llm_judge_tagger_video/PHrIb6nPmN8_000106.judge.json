@@ -1,0 +1,45 @@
+{
+ "clip_id": "PHrIb6nPmN8_000106",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PHrIb6nPmN8_000106.events.json",
+  "video": "PHrIb6nPmN8_000106.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech for 4.8 s at moderate confidence (PANNs 0.54, BEATs 0.58). The only visible person is a man playing pool, and the video reports he is not speaking on screen, so the voice has no visible source."
+  }
+ ],
+ "notes": "Single tagger event, so no merging was needed. The speech verdict rests on the video description (no visible speaker) and the agreement of both taggers; the confidence is moderate, not high.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 1978,
+  "output_tokens": 642
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDToyc1gJiFneZm"
+}

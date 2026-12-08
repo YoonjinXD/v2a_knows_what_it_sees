@@ -1,0 +1,46 @@
+{
+ "clip_id": "4GPDqOodSUU_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4GPDqOodSUU_000140.events.json",
+  "video": "4GPDqOodSUU_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Narration, monologue",
+    "Male speech, man speaking",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "child in Spider-Man costume, visible but not speaking according to the video description",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The speech tagger hears speech across the whole clip (confidence 0.56, both taggers). A child is visible, but the video model reports no speaking on screen, so it conflicts with the child speech tag (0.32). The male speech and narration tags are weak (0.12 to 0.17) and no adult man is shown, so they may be off-screen narration, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Merged the Speech parent label with the narration, male speech and child speech tags as one speech sound. The only visible person is a child who is not reported as speaking, and the child's movements are not a tagged sound. Left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2226,
+  "output_tokens": 1604
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGTFChe11uTc4Qpy"
+}

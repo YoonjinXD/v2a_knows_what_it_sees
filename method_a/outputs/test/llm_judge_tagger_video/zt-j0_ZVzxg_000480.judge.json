@@ -1,0 +1,122 @@
+{
+ "clip_id": "zt-j0_ZVzxg_000480",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zt-j0_ZVzxg_000480.events.json",
+  "video": "zt-j0_ZVzxg_000480.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 5.2,
+     "end": 5.85
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.41, 0.28, 0.45) but no instrument or performer is visible. The static image shows a flip phone with a ringtone list, which could be the playback source, so the source is unclear."
+  },
+  {
+   "name": "ringtone",
+   "audioset_labels": [
+    "Ringtone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "flip phone displaying ringtone list",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "phone ringtone",
+   "reason": "A flip phone is visible on a ringtone screen, which could produce ringtone sounds. The tagger evidence is weak (confidence 0.3, PANNs near 0 on the last event) and the events are fragmented, so it is too thin to decide."
+  },
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes are heard mainly by BEATs (0.76 on the first event) while PANNs scores are very low (0.04 and 0.17), and the second event has only 0.09 confidence. The evidence is inconsistent and no instrument is visible."
+  },
+  {
+   "name": "alarm",
+   "audioset_labels": [
+    "Alarm",
+    "Fire alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "alarm sound",
+   "reason": "Alarm and Fire alarm labels are low-confidence (0.06 to 0.22) with conflicting per-model scores, and the events are brief. No alarm source is visible in the static phone image."
+  }
+ ],
+ "notes": "Static image of a flip phone showing a ringtone list. No visible instruments, speakers, or people speaking. Most detections are weak or inconsistent, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2510,
+  "output_tokens": 2089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goBJoV4a64pkg85d"
+}

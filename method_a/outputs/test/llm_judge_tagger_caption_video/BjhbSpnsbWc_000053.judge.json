@@ -1,0 +1,88 @@
+{
+ "clip_id": "BjhbSpnsbWc_000053",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BjhbSpnsbWc_000053.events.json",
+  "video": "BjhbSpnsbWc_000053.video_tags.json",
+  "caption": "BjhbSpnsbWc_000053.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat moving through water",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "boat",
+   "reason": "Both taggers report a boat or canoe sound across the whole clip at moderate confidence (about 0.26 and 0.27), and the caption describes a boat moving through water. The video shows only a whale shark underwater, with no boat or person visible, so the source is off-screen. The brief low-confidence Vehicle events are merged into this sound as its hierarchy parents."
+  },
+  {
+   "name": "ocean or water ambience",
+   "audioset_labels": [
+    "Ocean"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "A single brief event at 0.3 to 0.95 s with very low confidence (0.09) from both taggers, and the caption does not mention ocean sounds."
+  },
+  {
+   "name": "water flowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Only the caption mentions water flowing, and no audio event supports it. The video shows a whale shark swimming near the surface, which could make water sounds, so the evidence is too thin to decide."
+  },
+  {
+   "name": "person breathing heavily",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "heavy breathing",
+   "reason": "Only the caption describes a person breathing heavily, with no audio event for it. No people are visible in the video, so the sound may be off-screen, but there is no timing and it may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The boat sound is the only well-supported sound, and it is removed as off-screen because the only visible subject is a whale shark. The caption-only sounds have no timing and are kept.",
+ "remove": [
+  "boat"
+ ],
+ "usage": {
+  "input_tokens": 2663,
+  "output_tokens": 1972
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeULJZ194mEFEYJh"
+}

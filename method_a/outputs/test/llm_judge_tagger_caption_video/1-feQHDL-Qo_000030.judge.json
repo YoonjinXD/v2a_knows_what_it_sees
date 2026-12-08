@@ -1,0 +1,95 @@
+{
+ "clip_id": "1-feQHDL-Qo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1-feQHDL-Qo_000030.events.json",
+  "video": "1-feQHDL-Qo_000030.video_tags.json",
+  "caption": "1-feQHDL-Qo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.6) and the caption reports a man speaking, but the video shows eight people on a raft with none speaking on screen. The visible people could be the source, so the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "Only the caption mentions a woman laughing, with no audio event and no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "rushing water",
+   "audioset_labels": [
+    "Waterfall",
+    "Ocean",
+    "Waves, surf",
+    "Pink noise"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "flowing water and a waterfall on a river, with splashing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes a loud, continuous hissing sound, which fits the water-related tags (Waterfall, Ocean, Waves, and pink noise at 4.8 to 10.01 s). The video shows flowing, splashing water and a waterfall, so the source is visible, although the tagger confidences are low (about 0.1)."
+  },
+  {
+   "name": "hubbub / slosh",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble",
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech babble",
+   "reason": "Two brief events at 0.65 to 0.95 s, each with confidence of 0.1 or less and weak scores from both taggers. The caption does not mention them, so they are too weak to believe."
+  }
+ ],
+ "notes": "The speech is uncertain because people are visible on the raft but the video model reports no one speaking on screen. The water sounds are visible and are not removed. The caption-only laughter has no timing and is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2815,
+  "output_tokens": 1916
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxvYD6WuvgKD5oAyn"
+}

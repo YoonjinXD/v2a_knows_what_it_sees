@@ -1,0 +1,88 @@
+{
+ "clip_id": "2aOS7PDaGWM_000092",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2aOS7PDaGWM_000092.events.json",
+  "video": "2aOS7PDaGWM_000092.video_tags.json",
+  "caption": "2aOS7PDaGWM_000092.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected from 4.5 to 10.01 s (confidence 0.63) and the caption reports a man speaking with no voice-over flag. The only person on screen is playing pool and is not speaking, so the speech has no visible source. The brief 2.55-2.9 s event is weak and is merged into this sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 7.4
+    },
+    {
+     "start": 9.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption says the music is a background score, a fast rock song with electric guitar, drums and bass. The tagger support is weak (PANNs 0.04 and 0.15, BEATs 0.6), but no instrument or performer is visible in the video, so the music is added in editing."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "Only the caption mentions skateboarding, with no audio event and no matching visible source (the video shows pool). The caption's repeated speech-then-skateboard pattern looks like a degenerate hallucination, so the sound may not be there and it is not removed."
+  }
+ ],
+ "notes": "The audio caption is a degenerate repetition loop, so only its speech and music yes/no answers are trusted. Pool sounds such as cue clacks and ball collisions are plausible from the video but no tagger detected them, so they are not listed. Speech and music are judged off-screen because the video shows a silent, non-performing pool player and no instrument.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3377,
+  "output_tokens": 1863
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLKUgUfmNg4nXekZ"
+}

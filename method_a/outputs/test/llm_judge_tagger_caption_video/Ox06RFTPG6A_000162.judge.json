@@ -1,0 +1,88 @@
+{
+ "clip_id": "Ox06RFTPG6A_000162",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ox06RFTPG6A_000162.events.json",
+  "video": "Ox06RFTPG6A_000162.video_tags.json",
+  "caption": "Ox06RFTPG6A_000162.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ball impact thumps",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "squash ball being hit back and forth between two players on an indoor court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "squash ball hit",
+   "reason": "Both thump events are low confidence (0.14 to 0.16), but the caption describes a repetitive banging, and the video shows the squash ball being hit throughout the clip, so the impacts have a visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 4.6
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events are heard mainly by BEATs (0.56 on one, 0.15 on the other) with weak PANNs scores, and the caption reports no music, so the detection is unreliable."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger gives speech only 0.24 confidence (BEATs 0.36, PANNs 0.12), and the caption's description mentions a man speaking in the background while its yes/no speech answer is no. No one on screen is speaking, so the source is unclear and the sound is kept."
+  }
+ ],
+ "notes": "The clip shows two people playing squash. The visible ball impacts are the main sound. The music and speech detections are weak and conflict with the caption's yes/no answers, so neither is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2591,
+  "output_tokens": 1237
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxwXiuEs77DqPmEp7"
+}

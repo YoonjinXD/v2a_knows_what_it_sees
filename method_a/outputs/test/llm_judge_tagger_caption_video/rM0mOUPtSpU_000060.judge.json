@@ -1,0 +1,75 @@
+{
+ "clip_id": "rM0mOUPtSpU_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rM0mOUPtSpU_000060.events.json",
+  "video": "rM0mOUPtSpU_000060.video_tags.json",
+  "caption": "rM0mOUPtSpU_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sneezing",
+   "audioset_labels": [
+    "Sneeze",
+    "Hiccup"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "child sitting in the back seat, the only person in view",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "The caption describes a series of sneezes, but the taggers are very weak (Sneeze confidence 0.08, BEATs 0.03; Hiccup 0.06) and cover only about 0.65 s. A child is visible, so the source could be on screen, but the sneezing is not confirmed."
+  },
+  {
+   "name": "train sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Only the caption mentions a train moving at the start and end, with no audio event. The visible vehicle is a car, and no train is shown, so the sound may not be there."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both labels have very low confidence (0.11 and 0.10), and BEATs scores only 0.03 to 0.05. The caption does not mention animals and no animal is visible, so the detection is likely spurious."
+  }
+ ],
+ "notes": "The visible car may produce engine or wind noise, but neither the taggers nor the caption report it, so no sound entry was created for it. All tagger confidences are very low, so the verdicts rely mainly on weak evidence. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 1451
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzS5HFVgjEBzKaCry"
+}

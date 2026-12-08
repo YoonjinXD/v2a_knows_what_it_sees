@@ -1,0 +1,64 @@
+{
+ "clip_id": "82ai4ABAaRQ_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "82ai4ABAaRQ_000150.events.json",
+  "video": "82ai4ABAaRQ_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tractor engine noise",
+   "audioset_labels": [
+    "Engine",
+    "Lawn mower",
+    "Vehicle",
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "green lawn tractor moving forward through the yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine",
+   "reason": "Overlapping engine, lawn mower, vehicle and high-frequency engine events cover the whole clip, and the video shows a lawn tractor moving forward, which plausibly produces this sound. Tagger confidences are low, but the visible source supports it and removing it would be the costlier error."
+  },
+  {
+   "name": "jackhammer",
+   "audioset_labels": [
+    "Jackhammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jackhammer",
+   "reason": "A single 0.16-second event at the clip's end, with PANNs confidence 0.01 against BEATs 0.64, is inconsistent between the two taggers. Nothing on screen suggests a jackhammer, so it is most likely a false detection."
+  }
+ ],
+ "notes": "The four engine-type labels are merged into one tractor engine sound because they overlap heavily in time and the video shows a lawn tractor. Leaves rustling was suggested by the video but no tagger event supports it, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2472,
+  "output_tokens": 817
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hSNj4vXxMinK2eLj"
+}

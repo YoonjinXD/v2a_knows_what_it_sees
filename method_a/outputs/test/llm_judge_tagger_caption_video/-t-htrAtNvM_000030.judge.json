@@ -1,0 +1,92 @@
+{
+ "clip_id": "-t-htrAtNvM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-t-htrAtNvM_000030.events.json",
+  "video": "-t-htrAtNvM_000030.video_tags.json",
+  "caption": "-t-htrAtNvM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "truck engine rumble",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "parked truck on snowy street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Vehicle is heard across the whole clip at 0.45 confidence, with weaker Truck events that overlap it; the caption describes a heavy engine rumble, and the video shows a truck that is visible throughout."
+  },
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0.59 confidence from both taggers and the caption says a man speaks, with no voice-over. A worker is visible nearby, but the video reports no one speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "reversing beeps",
+   "audioset_labels": [
+    "Reversing beeps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "reversing beeps",
+   "reason": "Only BEATs hears this brief event (0.75 vs PANNs 0.03), so the detection is inconsistent and the caption does not mention beeps."
+  },
+  {
+   "name": "air brake and metallic impacts",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "air brake hiss",
+   "reason": "The caption mentions metallic impacts, a high-pitched squeal and a final air brake sound, but no audio event supports them and they have no timing. A parked truck could explain them, so the verdict is uncertain."
+  }
+ ],
+ "notes": "Truck events are merged into the single vehicle engine sound. The caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2687,
+  "output_tokens": 1642
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyJ7njnxhhv7GhgP7"
+}

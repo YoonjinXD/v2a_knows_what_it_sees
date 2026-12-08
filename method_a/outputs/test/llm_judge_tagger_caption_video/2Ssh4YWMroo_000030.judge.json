@@ -1,0 +1,132 @@
+{
+ "clip_id": "2Ssh4YWMroo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Ssh4YWMroo_000030.events.json",
+  "video": "2Ssh4YWMroo_000030.video_tags.json",
+  "caption": "2Ssh4YWMroo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog panting",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Pant"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.1
+    },
+    {
+     "start": 0.3,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog panting",
+   "reason": "Pant (0.3-3.1s, conf 0.54) and Dog (0.3-5.45s, conf 0.42) are heard by both taggers, and the caption describes a dog panting. The only visible animal is a black cat walking on gravel, so the dog is not on screen."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Cat",
+    "Caterwaul",
+    "Purr"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.6,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "black cat walking on gravel near a brick wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat events at 3.5-4.8s, 6.1-7.7s and 8.6-8.9s, with overlapping Caterwaul and Purr labels, match the caption's cat meowing. A cat is visible on screen, so its vocalisations are plausibly on screen. Individual confidences are low, so the sound is not fully certain."
+  },
+  {
+   "name": "dog growling",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog growling",
+   "reason": "The caption mentions a dog growling, and a brief Dog event at 8.3-8.95s is heard weakly by both taggers (conf 0.21). No dog is visible, but the evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, and no audio event supports it. No bird is visible, and it has no timing, so it is never removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 1.2
+    },
+    {
+     "start": 2.85,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events have low confidence (0.31 and 0.36), with PANNs scores of 0.0 and 0.07. The caption reports no speech and no voice-over, so the detection is likely false."
+  }
+ ],
+ "notes": "The video shows only a black cat walking, with no dog or bird visible. The dog panting is removed as off-screen. The cat meowing is kept as on-screen. The weak dog growl and the caption-only bird chirping are kept as uncertain.",
+ "remove": [
+  "dog panting"
+ ],
+ "usage": {
+  "input_tokens": 3080,
+  "output_tokens": 2582
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxffejihjXWSmFWTC"
+}

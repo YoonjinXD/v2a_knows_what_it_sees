@@ -1,0 +1,109 @@
+{
+ "clip_id": "e8l9BGprwb0_000016",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "e8l9BGprwb0_000016.events.json",
+  "video": "e8l9BGprwb0_000016.video_tags.json",
+  "caption": "e8l9BGprwb0_000016.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "big cat roar",
+   "audioset_labels": [
+    "Roar",
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 4.7,
+     "end": 5.15
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "animal roar",
+   "reason": "The caption describes an opening roar and the taggers agree across three segments, though at low confidence (about 0.3 to 0.39). The only visible subject is a bird behind a fence, which does not produce a lion or tiger roar, so no visible source explains it."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.25,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and speech is present, with no voice-over flagged. The video shows no people, so the speaker is off-screen. The 8.25 to 8.6 event is weak in PANNs (0.02) but the caption supports speech there too."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption mentions a dog barking, but no audio event supports it and it has no timing. No dog is visible, so it may not be present and is kept."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A single brief event at 9.6 to 10.01 s with very low confidence (0.1) and weak scores from both taggers (0.14 PANNs, 0.06 BEATs). The caption does not mention it."
+  }
+ ],
+ "notes": "The bird's chirping or rustling is a possible sound source, but no audio event or caption supports it, so it is not listed. The roar and speech have no visible source and are removed as off-screen, though the roar tagging confidence is low.",
+ "remove": [
+  "animal roar",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3112,
+  "output_tokens": 1847
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyvKY1RqiKTXkdkqX"
+}

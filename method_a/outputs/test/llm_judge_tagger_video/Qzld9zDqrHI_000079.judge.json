@@ -1,0 +1,43 @@
+{
+ "clip_id": "Qzld9zDqrHI_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qzld9zDqrHI_000079.events.json",
+  "video": "Qzld9zDqrHI_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hammer strikes",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "blacksmith hammering red-hot metal on an anvil",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "A single Hammer event at 1.6-2.55 s is heard by both taggers (PANNs 0.31, BEATs 0.62), and the video shows a blacksmith hammering metal on an anvil, so the visible source matches the sound."
+  }
+ ],
+ "notes": "Only one audio event was detected. Its confidence is moderate and PANNs is weak, but both taggers agree and the visible action fits, so it is kept as on-screen rather than marked false_detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1961,
+  "output_tokens": 389
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBGoqFWsJtdJLM7c"
+}

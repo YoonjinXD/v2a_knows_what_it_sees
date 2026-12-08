@@ -1,0 +1,82 @@
+{
+ "clip_id": "JBCFIEjHh2o_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JBCFIEjHh2o_000005.events.json",
+  "video": "JBCFIEjHh2o_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "writing",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "writing",
+   "reason": "A single brief event at 2.7-2.9 s with low confidence (0.27). PANNs scores it 0.0, so only BEATs hears it, and nothing on screen writes."
+  },
+  {
+   "name": "tick-tock",
+   "audioset_labels": [
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "A brief event at 4.5-5.1 s with very low confidence (0.06). PANNs 0.12 and BEATs 0.01 barely agree, and no clock is visible."
+  },
+  {
+   "name": "food processor motor noise",
+   "audioset_labels": [
+    "Blender",
+    "Tools",
+    "Chainsaw",
+    "Power tool"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "Qoono food processor on the kitchen counter, which could make motor noise",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "blender motor",
+   "reason": "The Blender label fits the visible food processor, but all four labels are weak (confidence 0.06-0.16) and inconsistent (chainsaw, power tool). The video only lists the person's action at 0-5 s, not the processor running at 8.95-10 s, so the evidence conflicts."
+  }
+ ],
+ "notes": "Only the 8.95-10 s machine-like cluster has a plausible visible source. The writing and tick-tock events are weak single-model or near-zero detections. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2283,
+  "output_tokens": 1196
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkED2Lm7uCyHH4p6"
+}

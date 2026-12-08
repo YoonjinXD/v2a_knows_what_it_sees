@@ -1,0 +1,80 @@
+{
+ "clip_id": "PHrIb6nPmN8_000223",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PHrIb6nPmN8_000223.events.json",
+  "video": "PHrIb6nPmN8_000223.video_tags.json",
+  "caption": "PHrIb6nPmN8_000223.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0-4.15s conf 0.48, 6.7-9.55s conf 0.54) are supported by the caption, which reports a man speaking and no voice-over. The video shows one person playing pool who is not speaking on screen, so no visible source produces the speech."
+  },
+  {
+   "name": "rubbing or sanding",
+   "audioset_labels": [
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Rub (conf 0.14) and Sanding (conf 0.08) are brief, weak, overlapping events. Only PANNs and BEATs weakly agree on Rub, and the caption does not mention rubbing or sanding."
+  },
+  {
+   "name": "tapping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tap sound",
+   "reason": "The caption repeatedly describes a sound of a tap, but no audio event supports it and it has no timing. The video shows a pool player, and pool cue or ball clacks are possible sources, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption is a repetitive loop of 'man speaking' and 'sound of a tap' and is likely degenerate in parts. Speech is judged off-screen because the only visible person is not speaking on screen. This could be wrong if the vision model missed lip movement.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3226,
+  "output_tokens": 1333
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxU1MTkGtWdys7zh3"
+}

@@ -1,0 +1,151 @@
+{
+ "clip_id": "IE4pLXxV7MQ_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IE4pLXxV7MQ_000000.events.json",
+  "video": "IE4pLXxV7MQ_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cow vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "cow standing in the muddy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "The video shows a cow and lists mooing as a possible sound, so the Animal events are plausibly its vocalizations. Tagger confidence is low (0.14-0.18), so this is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.7,
+     "end": 6.7
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "No people are on screen and no one is speaking; the scene shows only a cow. The Speech events are strong in both taggers (0.38-0.40), so this is narration or voice-over."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A brief Bird event at confidence 0.17, with both taggers weak (0.14 and 0.21). No bird is visible, so it may be off-screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "rural outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "This is a scene-type label rather than a clear sound, and confidence is very low (0.08-0.12), with PANNs and BEATs both weak."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Only BEATs hears it strongly (0.60); PANNs scores it at 0.16. No instrument or performer is visible, and the event is brief at the clip end."
+  },
+  {
+   "name": "ringtone",
+   "audioset_labels": [
+    "Ringtone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ringtone",
+   "reason": "Only BEATs detects it (0.67); PANNs scores it at 0.06. It lasts about 0.36 s at the clip end and nothing on screen would produce a ringtone."
+  }
+ ],
+ "notes": "The video shows only a cow in a muddy field, with no people or instruments. Speech is the main off-screen sound and is removed. Animal sounds are kept as on-screen because the cow is visible. Weak or single-tagger events are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2501,
+  "output_tokens": 2447
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gstK3Q5H1Yoe5WH2"
+}

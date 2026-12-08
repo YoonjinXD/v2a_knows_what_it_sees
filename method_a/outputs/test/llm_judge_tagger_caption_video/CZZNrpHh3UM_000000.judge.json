@@ -1,0 +1,193 @@
+{
+ "clip_id": "CZZNrpHh3UM_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CZZNrpHh3UM_000000.events.json",
+  "video": "CZZNrpHh3UM_000000.video_tags.json",
+  "caption": "CZZNrpHh3UM_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 0.9
+    },
+    {
+     "start": 1.15,
+     "end": 1.4
+    },
+    {
+     "start": 1.95,
+     "end": 2.2
+    },
+    {
+     "start": 3.95,
+     "end": 4.4
+    },
+    {
+     "start": 4.85,
+     "end": 5.05
+    },
+    {
+     "start": 5.45,
+     "end": 5.7
+    },
+    {
+     "start": 6.1,
+     "end": 7.25
+    },
+    {
+     "start": 8.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Eight brief Speech events have confidences of only 0.27 to 0.33, with BEATs alone scoring them (PANNs about 0 to 0.06). The caption answers no to speech and no speech is visible, so the sound is likely not there."
+  },
+  {
+   "name": "wheeze",
+   "audioset_labels": [
+    "Wheeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wheezing",
+   "reason": "A single event with confidence 0.07, and both taggers are weak (PANNs 0.11, BEATs 0.02). The caption does not mention it."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 2.05
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 8.05,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "The caption describes a sneeze at the start and both taggers report sneezes at 0.37 to 0.44 confidence. The video shows five walking people but no sneezing action, so the source cannot be confirmed as on or off screen."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 7.05,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "coughing",
+   "reason": "The caption reports a cough and the taggers report coughs at 0.16 to 0.2 confidence. People are in view but none is shown coughing, so the source is unclear."
+  },
+  {
+   "name": "throat clearing",
+   "audioset_labels": [
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throat clearing",
+   "reason": "Two low-confidence events (0.11 and 0.12) with both taggers weak. The caption does not mention it."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.95
+    },
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Two brief events of about 0.2 to 0.4 seconds at 0.31 to 0.32 confidence, with PANNs at 0. The caption does not mention it."
+  },
+  {
+   "name": "sniffle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sniffling",
+   "reason": "Only the caption mentions a sniffle, with no matching audio event and no timing. It may not be present, so it is never removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, and the only visible sound sources are walking people. Speech and throat clearing are weak, tagger-only detections that the caption does not support. Sneezes and coughs are supported by both the caption and the taggers, but no sneezing or coughing is seen, so they are left uncertain and not removed. No music was reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3388,
+  "output_tokens": 2645
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzERPUTiDmvnGxRic"
+}

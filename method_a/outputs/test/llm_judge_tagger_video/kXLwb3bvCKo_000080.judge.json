@@ -1,0 +1,79 @@
+{
+ "clip_id": "kXLwb3bvCKo_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kXLwb3bvCKo_000080.events.json",
+  "video": "kXLwb3bvCKo_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "two birds interacting near a cage in the yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird-call labels from both taggers over 0-4.15 s and 6.1-7.7 s (confidence 0.43-0.52), and the video shows two birds moving and interacting near the cage, which matches chirping."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Whistling events are short and weak (confidence 0.10-0.34); only the 5.1-6.4 s event is at 0.25 from both taggers. No person is visible, but the birds on screen could make whistle-like calls, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Bird calls are merged into one on-screen sound. Whistling is kept as uncertain and not removed, since the visible birds could be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2477,
+  "output_tokens": 1031
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2M4zJhHbWGSTYMB"
+}

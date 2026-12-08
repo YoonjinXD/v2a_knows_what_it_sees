@@ -1,0 +1,59 @@
+{
+ "clip_id": "h_hwxcgSr3g_000065",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h_hwxcgSr3g_000065.events.json",
+  "video": "h_hwxcgSr3g_000065.video_tags.json",
+  "caption": "h_hwxcgSr3g_000065.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind blowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption mentions wind, with no audio event to give timing. The grassy field is visible, but the caption's claim is unconfirmed by the taggers, so it is left uncertain and not removed."
+  },
+  {
+   "name": "vehicle passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Only the caption describes a vehicle passing by. No audio event supports it and no vehicle is visible, so it is uncertain and not removed."
+  },
+  {
+   "name": "bicycle or tricycle passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "Only the caption describes a bicycle or tricycle passing. No audio event supports it and no bicycle is visible, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "The audio taggers returned no events. All sounds come from the caption alone, so none is confirmed and none is removed. The video shows wild ass in a field with no visible vehicle or bicycle. The video has an edited overlay (a website URL), which does not affect the audio judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2333,
+  "output_tokens": 814
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzG9zn9Kq2qZWamnC"
+}

@@ -1,0 +1,132 @@
+{
+ "clip_id": "hHceJPFc1Iw_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hHceJPFc1Iw_000140.events.json",
+  "video": "hHceJPFc1Iw_000140.video_tags.json",
+  "caption": "hHceJPFc1Iw_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 5.45-7.05s (conf 0.40, both taggers) and the caption reports a man speaking, not a voice-over. The video shows no people and a snake only, so nothing on screen produces the speech."
+  },
+  {
+   "name": "insect or bird chirping",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Animal and bird events are tagged at low confidence (about 0.11-0.20) and the caption mentions insects chirping. The only visible animal is a snake, which does not chirp, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption describes wind at the start and end, but no tagger reports wind. Leaves are visible outdoors, so wind could be ambient, but the evidence is thin."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing, but no audio event supports it and no timing is given. No person is visible, so it may be absent."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a tick, but no audio event supports it and no timing is given. No visible source is identified."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A single brief event at 7.05-8.3s with low confidence (0.15) and no caption support. It is too weak to believe it is there."
+  }
+ ],
+ "notes": "The speech is the only clearly established sound and is off-screen, since no person is visible. The remaining low-confidence animal and bird events are kept as uncertain because the snake is the only visible animal and caption-only sounds lack timing.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2973,
+  "output_tokens": 2572
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbFgiZxhwNewq7ST"
+}

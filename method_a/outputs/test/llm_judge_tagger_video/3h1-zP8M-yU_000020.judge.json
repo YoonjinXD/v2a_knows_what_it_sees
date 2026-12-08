@@ -1,0 +1,133 @@
+{
+ "clip_id": "3h1-zP8M-yU_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3h1-zP8M-yU_000020.events.json",
+  "video": "3h1-zP8M-yU_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar blowing",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man blowing a shofar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "The video shows a man blowing a shofar, and the wind/shofar tagger events cover the clip's main sustained tone (0-2.9 s, with strong panns and beats scores). The weaker later events match the same instrument and are kept as the same sound."
+  },
+  {
+   "name": "brass or trumpet tones",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "French horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.85
+    },
+    {
+     "start": 2.9,
+     "end": 3.1
+    },
+    {
+     "start": 7.45,
+     "end": 7.8
+    },
+    {
+     "start": 9.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "These brass labels are short and brief, and most have panns_conf of 0.03 or lower, with only the BEATs model scoring them moderately. No trumpet or French horn is visible, and the shofar tone already explains the sound."
+  },
+  {
+   "name": "man singing or speaking",
+   "audioset_labels": [
+    "Speech",
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "man in white attire, shown singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The video reports a singing man on screen but no speaking, which fits the Singing label, yet the taggers are weak (confidences 0.16 and 0.36, with the Singing event scoring 0.14-0.18). The evidence is too thin to confirm the on-screen source, so the sound is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 7.1,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged at several points, but the strength is mixed: BEATs scores it 0.35-0.59 while PANNs scores it at most 0.18. The only visible instrument is the shofar, so this could be the shofar's tone or added music, and the evidence does not settle it."
+  }
+ ],
+ "notes": "The shofar is the only visible instrument and accounts for the clip's main tone. Brass and trumpet labels are mostly weak and inconsistent with the visible source. Nothing was marked for removal because the only off-screen candidate (music) is ambiguous.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3027,
+  "output_tokens": 2108
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gwMx36CbrCC2jvnJ"
+}

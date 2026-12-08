@@ -1,0 +1,61 @@
+{
+ "clip_id": "qJEmruL7fzk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qJEmruL7fzk_000030.events.json",
+  "video": "qJEmruL7fzk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.05
+    }
+   ],
+   "visible_source": "young girl sitting indoors, described as speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "girl speaking",
+   "reason": "Speech is detected across the full clip with confidence 0.72, with both taggers agreeing (PANNs 0.64, BEATs 0.79). The video describes one person on screen who is speaking, so the source is visible."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A single brief event of 0.65 s has confidence 0.13, with both taggers weak (PANNs 0.13, BEATs 0.13). The evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The girl is shown eating at 0-2 s, which may explain the chewing or swallowing sounds, but no such sounds were tagged. The only other tagged event is the weak room-acoustic detection, so no sounds are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2005,
+  "output_tokens": 670
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggyZsCLd6vavY4qF"
+}

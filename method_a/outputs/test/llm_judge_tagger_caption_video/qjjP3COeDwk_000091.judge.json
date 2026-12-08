@@ -1,0 +1,101 @@
+{
+ "clip_id": "qjjP3COeDwk_000091",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qjjP3COeDwk_000091.events.json",
+  "video": "qjjP3COeDwk_000091.video_tags.json",
+  "caption": "qjjP3COeDwk_000091.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or car sound",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.25
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "a car tire crushing objects on concrete; no driving car is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both taggers give weak, low-confidence vehicle events at three times, and the caption describes a motor vehicle passing by. The only visible vehicle part is a tire crushing objects, so whether the sound comes from the screen is unclear."
+  },
+  {
+   "name": "braking or crunching sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "car tire crushing objects, which could make crunching sounds",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crunching sound",
+   "reason": "The caption mentions a sound of breaking, and the video's possible sounds include crunching and breaking, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "A brief event at the end of the clip with low confidence (0.09 to 0.10), heard weakly by PANNs and almost not at all by BEATs (0.01 to 0.02). The caption does not mention it."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single 0.3-second event with low confidence (0.19, PANNs 0.11), and the caption reports no music."
+  }
+ ],
+ "notes": "Most detections are weak, low-confidence tagger events. The caption describes vehicle sounds, but the video shows only a tire crushing toy objects, so no sound was removed. The clip has edited overlays, and the toy cars may be the source of some vehicle sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2858,
+  "output_tokens": 1698
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz22EPaEqpVQnWow2"
+}

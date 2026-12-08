@@ -1,0 +1,139 @@
+{
+ "clip_id": "ECP7EJka6N8_000590",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ECP7EJka6N8_000590.events.json",
+  "video": "ECP7EJka6N8_000590.video_tags.json",
+  "caption": "ECP7EJka6N8_000590.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "classical music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "harpsichord and double bass being played on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "Music is tagged across the whole clip (confidence 0.61), and the caption confirms classical music without a background score. Both instruments are visibly played by two performers on stage, so the music has a visible source."
+  },
+  {
+   "name": "harpsichord",
+   "audioset_labels": [
+    "Harpsichord",
+    "Keyboard (musical)",
+    "Piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "harpsichord being played on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harpsichord",
+   "reason": "Harpsichord is tagged twice (confidence 0.39 and 0.47, beats_conf about 0.65), with keyboard and piano labels as hierarchy overlaps. The caption names a harpsichord and the video shows one being played."
+  },
+  {
+   "name": "cello or bowed string instrument",
+   "audioset_labels": [
+    "Cello",
+    "Bowed string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 3.8,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 9.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "double bass (visible on stage; a bowed string instrument, but not a cello)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Cello and bowed string events are weak (confidence 0.28 to 0.34) and PANNs barely hears them, while the caption names a cello. The visible bowed instrument is a double bass, which may be the true source, so the source cannot be settled."
+  },
+  {
+   "name": "string ensemble or violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "String section",
+    "Classical music",
+    "Double bass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "These brief events have low confidence (0.11 to 0.19) and are not mentioned by the caption. They overlap the cello and music events, so they are most likely duplicates or noise."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A single brief event at confidence 0.12, with both taggers weak, and no guitar is visible or mentioned by the caption."
+  }
+ ],
+ "notes": "Speech is absent (caption and video both agree). The music is not a background score because visible performers play the instruments. The taggers hear a double bass-like bowed sound but label it cello, so the cello verdict is left uncertain. Removal is false for every sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3770,
+  "output_tokens": 1926
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfTv83XnkZ964sav"
+}

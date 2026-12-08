@@ -1,0 +1,98 @@
+{
+ "clip_id": "Pz8w3ZDCD3w_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Pz8w3ZDCD3w_000030.events.json",
+  "video": "Pz8w3ZDCD3w_000030.video_tags.json",
+  "caption": "Pz8w3ZDCD3w_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers across most of the clip and the caption confirms a man speaking with no voice-over flag. The video shows no people, so the speaker is off-screen."
+  },
+  {
+   "name": "turkey gobbling",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 3.2
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "turkey gobbling",
+   "reason": "Fowl, Gobble and Turkey tags overlap at 2.1-3.2 s and 5.45-6.4 s, and the caption describes turkey gobbling. The video shows only sheep and a herding stick, so no turkey is visible and the sound is off-screen; the second burst is weaker."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 9.0
+    },
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports a background classical score with violin and piano, and BEATs gives the Music events moderate confidence although PANNs is near zero. No instrument or performer is visible, so the score is added in editing and off-screen."
+  }
+ ],
+ "notes": "Sheep sounds were suggested by the video description as possible sounds but no audio events or caption mention support them, so they are not listed. The PANNs score for the music events is very low, so that detection is the least certain.",
+ "remove": [
+  "man speaking",
+  "turkey gobbling",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2934,
+  "output_tokens": 1519
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJamaBMYnc6YCmnj"
+}

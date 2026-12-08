@@ -1,0 +1,118 @@
+{
+ "clip_id": "hPUhu0HEkBU_000269",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hPUhu0HEkBU_000269.events.json",
+  "video": "hPUhu0HEkBU_000269.video_tags.json",
+  "caption": "hPUhu0HEkBU_000269.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Orchestra",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "trombones, clarinets, drum set and the ensemble of musicians in the hall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestral music",
+   "reason": "Music is detected by both taggers across the whole clip and the caption confirms classical music with no background score. The video shows a band performing with trombones, clarinets, a drum set and an ensemble, so the music has visible sources."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "drum set played by a musician (visible at 2-4s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "timpani",
+   "reason": "Timpani is heard at 0.65-4.65s with a stronger BEATs score (0.82) and the caption names timpani as a main instrument. The video shows a percussionist in that window, though it lists a drum set rather than timpani, so the source is probably on screen."
+  },
+  {
+   "name": "string instruments (cello, violin)",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Bowed string labels are weak (confidence 0.10-0.16) in a short window, but the caption mentions a string section. No string player is listed among the visible instruments, so the evidence conflicts."
+  },
+  {
+   "name": "classical music (brief events)",
+   "audioset_labels": [
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "Two brief events at 6.4-7.05s and 8.95-9.3s have confidence around 0.1 from both taggers. This is too weak to trust, and the music is already covered by the main orchestral music entry."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption describes a low rumble, a loud bang and a whoosh at the start, but no tagger event supports them and they have no timing. They may not be present, so they are not removed."
+  }
+ ],
+ "notes": "The taggers and video agree the music is on screen, with the visible band as the source. The main uncertainty is the string section, which the caption mentions but no visible player supports. The timpani label does not match the visible drum set, but the percussionist in that window makes an on-screen source likely.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3154,
+  "output_tokens": 2381
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhTHeYsaQ9c4shGo"
+}

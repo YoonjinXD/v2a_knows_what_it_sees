@@ -1,0 +1,73 @@
+{
+ "clip_id": "Ju7Kg_H2iZQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ju7Kg_H2iZQ_000030.events.json",
+  "video": "Ju7Kg_H2iZQ_000030.video_tags.json",
+  "caption": "Ju7Kg_H2iZQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine and revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine",
+    "Idling",
+    "Vibration",
+    "Medium engine (mid frequency)",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "race car in a parking lot being prepared for a race",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle (0.41) and Car (0.24) cover the whole clip, with engine idling and revving events. The caption describes an idling engine that accelerates and drives away, and the video shows a race car in the scene, so the source is visible."
+  },
+  {
+   "name": "truck passing",
+   "audioset_labels": [
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Two brief Truck events with low confidence (0.06 and 0.08), and BEATs barely hears them (0.01 and 0.03). No truck is visible and the caption does not mention one."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, and no speech events are tagged, so the on-screen people's possible conversation is not listed as a sound. The video shows four people speaking, but that is not evidence of audible speech in this audio. The car sound is judged on screen because a race car is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3002,
+  "output_tokens": 1215
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxD8Kj5WDM5m1p8fW"
+}

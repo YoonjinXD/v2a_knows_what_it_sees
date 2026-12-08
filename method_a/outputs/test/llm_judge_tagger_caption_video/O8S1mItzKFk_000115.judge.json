@@ -1,0 +1,69 @@
+{
+ "clip_id": "O8S1mItzKFk_000115",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "O8S1mItzKFk_000115.events.json",
+  "video": "O8S1mItzKFk_000115.video_tags.json",
+  "caption": "O8S1mItzKFk_000115.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (disco track)",
+   "audioset_labels": [
+    "Music",
+    "Disco"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.71, both taggers agree, BEATs 0.85) and the caption describes an upbeat disco track. The video is a static image of a vinyl record label with no visible instruments or performers, so the music has no visible source. The Disco events are short, weak, and mostly PANNs-silent, so they are folded into this music sound rather than treated as separate sounds."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "The caption describes a high-pitched squeak, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "chirp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chirp",
+   "reason": "The caption describes a short high-pitched chirp at the end, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "Speech is absent (caption and yes/no answer agree). The static image with an edited overlay suggests the music was added in editing, which supports the off-screen verdict. The Disco tagger events were merged into the music sound because they are genre labels under the same music track.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2589,
+  "output_tokens": 1168
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCdYayNQbqeGKDqm"
+}

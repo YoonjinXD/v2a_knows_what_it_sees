@@ -1,0 +1,147 @@
+{
+ "clip_id": "CZZNrpHh3UM_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CZZNrpHh3UM_000000.events.json",
+  "video": "CZZNrpHh3UM_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 0.9
+    },
+    {
+     "start": 1.15,
+     "end": 1.4
+    },
+    {
+     "start": 1.95,
+     "end": 2.2
+    },
+    {
+     "start": 3.95,
+     "end": 4.4
+    },
+    {
+     "start": 4.85,
+     "end": 5.05
+    },
+    {
+     "start": 5.45,
+     "end": 5.7
+    },
+    {
+     "start": 6.1,
+     "end": 7.25
+    },
+    {
+     "start": 8.6,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Eight short Speech events are heard by BEATs with moderate confidence (0.53-0.64) but PANNs scores are near zero (0.00-0.06). The video shows five people walking, none speaking on screen, and the frame is a static image, so the source is unclear."
+  },
+  {
+   "name": "coughing",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 7.05,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Two long Cough events have low confidence (0.16 and 0.20), with both taggers weak (PANNs 0.15-0.23, BEATs 0.17-0.18). The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 2.05
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 8.05,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "BEATs hears Sneeze events with fairly high scores (0.51-0.78), but PANNs scores are low (0.03-0.23). No sneezing person is visible, and the source is not shown in the static image, so the evidence conflicts."
+  },
+  {
+   "name": "throat clearing, hiccup and wheeze",
+   "audioset_labels": [
+    "Throat clearing",
+    "Hiccup",
+    "Wheeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 3.85
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throat clearing",
+   "reason": "These brief vocal-burst events have very low confidence (0.07-0.32). PANNs barely registers them (0.00-0.15), and BEATs alone scores the hiccup, so they are too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. Nothing on screen produces vocal sounds: people are walking, not speaking or coughing. Most events are weak, and the taggers largely disagree, so the main question is whether the speech is real. Nothing is removed, since the uncertain and false_detection verdicts are kept by the rules.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2998,
+  "output_tokens": 2395
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hxsgkGSk8G76i2qf"
+}

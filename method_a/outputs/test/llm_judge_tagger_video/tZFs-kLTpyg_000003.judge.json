@@ -1,0 +1,170 @@
+{
+ "clip_id": "tZFs-kLTpyg_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tZFs-kLTpyg_000003.events.json",
+  "video": "tZFs-kLTpyg_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rumble and clatter",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "silver train moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The train is clearly visible and moving for the whole clip, and both taggers agree on rail and train sounds over 0 to 3.5 s."
+  },
+  {
+   "name": "train horn",
+   "audioset_labels": [
+    "Train horn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "train on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "A visible train can produce horns, and the video lists horns as a possible sound. Both taggers hear it at moderate confidence."
+  },
+  {
+   "name": "train whistle",
+   "audioset_labels": [
+    "Train whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "train",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "One brief event at very low confidence (0.12), overlapping the train horn, so it is likely a duplicate or noise."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "the visible train could be the vehicle",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "The label is weak (confidence 0.16 to 0.25) and may simply be the visible train, so the evidence is too thin to decide."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Very low confidence (0.07 to 0.12), with BEATs scoring about 0.01. The scene is a railway with trees and no sea is shown."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Brief, very low confidence (0.07), and it falls in the same window as the weak ocean detection."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over 1.3 s, but the video shows no people speaking, and the clip has an edited overlay, which suggests voice-over added in editing."
+  }
+ ],
+ "notes": "The train sounds are on screen. The ocean and wind detections conflict with a railway scene and are weak, so they are treated as false detections. The speech is the only sound removed, and its confidence is low (0.17 to 0.22), so this removal is less certain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2889,
+  "output_tokens": 2459
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hmxyCRi5T1KADLxw"
+}

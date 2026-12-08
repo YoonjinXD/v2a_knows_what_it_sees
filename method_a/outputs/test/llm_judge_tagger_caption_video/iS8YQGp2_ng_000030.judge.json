@@ -1,0 +1,93 @@
+{
+ "clip_id": "iS8YQGp2_ng_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iS8YQGp2_ng_000030.events.json",
+  "video": "iS8YQGp2_ng_000030.video_tags.json",
+  "caption": "iS8YQGp2_ng_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (Music conf 0.58, hip hop child events also detected by both taggers), and the caption describes electronic instrumental music. The video shows a man chopping food in a kitchen with no instrument or performer visible, and the overlay suggests editing, so the music is added in post."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rapping vocals",
+   "reason": "The caption mentions rapping, but the Rapping events are brief and weak (confidence 0.08 to 0.12 from both taggers). The only person on screen is speaking, so it is unclear whether these vocals are real or belong to the music."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in kitchen speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech present with no voice-over, and the video shows one person who is speaking on screen. No speech tagger event was found, so the timing is taken as the whole clip."
+  }
+ ],
+ "notes": "The chopping sound seen in the video (Slap Chop, 0-5 s) has no audio event and is not mentioned in the caption, so it is not listed. Music is judged off-screen because no instrument or performer is visible, and the overlay suggests it was added in editing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2890,
+  "output_tokens": 1628
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaWWPyHTn7eDZHAU"
+}

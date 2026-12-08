@@ -1,0 +1,84 @@
+{
+ "clip_id": "Uv3K_pEUlX8_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Uv3K_pEUlX8_000020.events.json",
+  "video": "Uv3K_pEUlX8_000020.video_tags.json",
+  "caption": "Uv3K_pEUlX8_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "helicopter engine and rotor noise",
+   "audioset_labels": [
+    "Aircraft",
+    "Vehicle",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "yellow helicopter landing on the beach",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "helicopter engine",
+   "reason": "Taggers report aircraft and engine sounds across most of the clip, with both models agreeing on the longer events, and the caption describes jet engine and aircraft sounds. The video shows a helicopter landing, so the aircraft sound has a visible source. The Vehicle label is treated as the same sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One moderate-confidence speech event (0.41) is heard by both taggers, and the caption confirms speech without voice-over. The clip shows one person who is not speaking on screen, although a crowd is visible, so the speech source cannot be confirmed."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "A single brief event at confidence 0.06, with PANNs at 0.11 and BEATs at 0.01. The caption does not mention a train and no train is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Tagger events for aircraft, vehicle and jet engine were merged into one helicopter sound because they overlap heavily and the video shows a helicopter as the visible source. The caption's separate vehicle mention is treated as part of the same sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3016,
+  "output_tokens": 1512
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUztyiDNF3XY6dyb"
+}

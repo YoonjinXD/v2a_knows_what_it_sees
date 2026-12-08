@@ -1,0 +1,77 @@
+{
+ "clip_id": "QRlCOVibJs8_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QRlCOVibJs8_000270.events.json",
+  "video": "QRlCOVibJs8_000270.video_tags.json",
+  "caption": "QRlCOVibJs8_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bicycle",
+   "audioset_labels": [
+    "Bicycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bicycle",
+   "reason": "A brief event heard only by BEATs (0.58) with PANNs at 0.01, giving a combined confidence of 0.3. The caption does not mention a bicycle and no bicycle is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "ratchet-like rattle",
+   "audioset_labels": [
+    "Rattle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.4
+    },
+    {
+     "start": 5.4,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "Two rattle events match the caption's ratchet-and-pawl sound at the start and again later, but PANNs scores are near zero (0.01 and 0.02) and only BEATs is moderately confident. No ratchet-like source is visible; the scene shows pigeons bathing in basins, so the sound could be splashing or a misclassification."
+  },
+  {
+   "name": "snake hissing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing",
+   "reason": "Only the caption mentions a snake hissing, with no matching audio event and no snake visible. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The rattle events are merged into one sound. Visible pigeons and basins could explain water or wing sounds, but no tagger event supports those. Nothing is removed because the evidence for off-screen sounds is thin.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2517,
+  "output_tokens": 1638
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4TG4XjkrhyzLVRb"
+}

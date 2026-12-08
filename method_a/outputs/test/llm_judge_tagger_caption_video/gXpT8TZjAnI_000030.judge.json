@@ -1,0 +1,106 @@
+{
+ "clip_id": "gXpT8TZjAnI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gXpT8TZjAnI_000030.events.json",
+  "video": "gXpT8TZjAnI_000030.video_tags.json",
+  "caption": "gXpT8TZjAnI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair (the only visible person); caption attributes part of the laughter to a woman who is not shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Both taggers detect laughter, strongest at 2.25-7.05 s (about 0.44 confidence), and the caption reports a baby laughing then a woman laughing. The visible person is a baby, so the source of the adult laughter is unclear and the evidence conflicts."
+  },
+  {
+   "name": "crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.55,
+     "end": 9.05
+    },
+    {
+     "start": 9.7,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "baby in high chair, which the video describes as crying for the whole clip",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Only BEATs hears the crying (0.5-0.6) while PANNs scores it near zero, and the events are brief. The video shows a crying baby, so the evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.0,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at 2.0-2.4 s heard only by BEATs (0.55) with PANNs at 0.0. The caption reports no speech and no one is speaking on screen."
+  },
+  {
+   "name": "popping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "popping sound",
+   "reason": "The caption mentions a popping sound near the end, but no tagger event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Baby laughter and crying are visible, but the caption attributes laughter to a woman who does not appear on screen. The clip has edited overlays, yet no music or speech was reported. Nothing is marked for removal because the evidence is either conflicting or weak.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3113,
+  "output_tokens": 2643
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCwMRNsvMCgRtgMD"
+}

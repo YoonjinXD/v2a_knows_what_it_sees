@@ -1,0 +1,76 @@
+{
+ "clip_id": "9ooTD5lVkM0_000164",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ooTD5lVkM0_000164.events.json",
+  "video": "9ooTD5lVkM0_000164.video_tags.json",
+  "caption": "9ooTD5lVkM0_000164.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger Music spans the whole clip (confidence 0.47) and the caption confirms music with a folk-cover character and synth pad. The video is a static image with no visible instrument or performer, so the music source is not depicted and is likely added in editing."
+  },
+  {
+   "name": "singing voices",
+   "audioset_labels": [
+    "Singing",
+    "A capella",
+    "Vocal music",
+    "Choir"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "singing voices",
+   "reason": "Several tagger events (Singing, A capella, Vocal music, Choir) overlap the caption's choir and man singing, so the sound is established, though the confidences are low. The video is a static image showing 24 men posing, with no one singing on screen, so the vocals are off-screen."
+  }
+ ],
+ "notes": "The caption's speech answer is false, so no voice-over is listed. The static-image flag with an edited overlay supports treating the music and vocals as added audio. The low tagger confidences on the singing events are the main uncertainty.",
+ "remove": [
+  "background music",
+  "singing voices"
+ ],
+ "usage": {
+  "input_tokens": 2770,
+  "output_tokens": 1465
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTZnSiXA8owU9XqQ"
+}

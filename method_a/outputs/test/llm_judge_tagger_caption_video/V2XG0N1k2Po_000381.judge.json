@@ -1,0 +1,93 @@
+{
+ "clip_id": "V2XG0N1k2Po_000381",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V2XG0N1k2Po_000381.events.json",
+  "video": "V2XG0N1k2Po_000381.video_tags.json",
+  "caption": "V2XG0N1k2Po_000381.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0-2.25 s by both taggers (conf about 0.5) and the caption confirms a man speaking. The video reports no one speaking on screen, and the only person is cleaning a motorcycle, so the speech comes from off screen."
+  },
+  {
+   "name": "water spray",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water spray",
+   "reason": "The caption describes a spray being released, but no audio event supports it and it has no timing. A water hose is visible and the video notes possible water spraying, so the source may be on screen."
+  },
+  {
+   "name": "waterfall-like sound at 2.25-3.2 s",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The Waterfall tag is very weak (conf 0.06; PANNs 0.12, BEATs 0.01) and brief, and the caption does not describe a waterfall. The water sound is better covered by the caption's spray description."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "Both taggers weakly detect a vehicle-like sound at 7.05-8.3 s (conf 0.15), and the caption describes a vacuum cleaner at the end of the clip. No vacuum or vehicle is clearly visible, though a motorcycle is being cleaned, so the source is unclear."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound. The video is an edited clip (has_edited_overlay is true), and the caption reports no music, so no background score was added. The remaining events are weak, so they are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2491,
+  "output_tokens": 2256
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJas85aNcCoPrJsv"
+}

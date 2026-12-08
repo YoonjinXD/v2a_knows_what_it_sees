@@ -1,0 +1,98 @@
+{
+ "clip_id": "nxklbthehL0_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nxklbthehL0_000100.events.json",
+  "video": "nxklbthehL0_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 1.6
+    },
+    {
+     "start": 1.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (conf 0.32 and 0.47, both taggers agree on the longer one). No musical instruments or performers are visible; the scene is a cricket match, so the music is most likely added or played over the broadcast."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 7.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Four weak Speech events (conf 0.24 to 0.37, PANNs only 0.12 to 0.17) with no people speaking on screen. The evidence is thin, and crowd murmur in a stadium could be mistagged as speech, so it is left unresolved rather than removed."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "crowd in stadium cheering and clapping",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd events overlap at 6.1-7.35s, though confidence is low (0.14 to 0.17). The video shows a large crowd cheering and clapping throughout the clip, so the source is visible."
+  }
+ ],
+ "notes": "The music is the main off-screen candidate; the speech detections are weak and unverified, so they are kept. The crowd cheering matches the visible stadium crowd.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2374,
+  "output_tokens": 1304
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giiGZpEErCcA99dh"
+}

@@ -1,0 +1,90 @@
+{
+ "clip_id": "RGB0pMtcGhc_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RGB0pMtcGhc_000090.events.json",
+  "video": "RGB0pMtcGhc_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background jazz/saxophone music",
+   "audioset_labels": [
+    "Music",
+    "Brass instrument",
+    "Jazz",
+    "Musical instrument",
+    "Saxophone",
+    "Swing music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "saxophone jazz music",
+   "reason": "Music is tagged across the clip with saxophone and brass support from both taggers, but the video is a static futuristic image with no people and no visible musical instruments, so the music is added in editing rather than produced on screen."
+  },
+  {
+   "name": "brief saxophone detections",
+   "audioset_labels": [
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.65,
+     "end": 8.15
+    },
+    {
+     "start": 8.35,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "Two short saxophone events near 8 seconds are heard only by BEATs (PANNs confidence 0.01 to 0.04), so the evidence is too weak to believe they are real."
+  },
+  {
+   "name": "ambient music blip",
+   "audioset_labels": [
+    "Ambient music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ambient music",
+   "reason": "A 0.16-second event heard only by BEATs (PANNs confidence 0.01) is too brief and inconsistent to count as a real sound."
+  }
+ ],
+ "notes": "The main music sound spans the whole clip under the Music label, which both taggers hear, so it is treated as one sound. The video is a static image with an edited overlay and no visible performer or instrument, which supports off-screen music. The futuristic mechanical structures are shown but no tagged sound matches their possible beeping or humming, so no sound is assigned to them.",
+ "remove": [
+  "saxophone jazz music"
+ ],
+ "usage": {
+  "input_tokens": 2896,
+  "output_tokens": 1413
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipxoqF1vrCy22rx8"
+}

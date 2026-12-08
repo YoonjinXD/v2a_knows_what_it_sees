@@ -1,0 +1,137 @@
+{
+ "clip_id": "qL-ifTe9Reg_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qL-ifTe9Reg_000007.events.json",
+  "video": "qL-ifTe9Reg_000007.video_tags.json",
+  "caption": "qL-ifTe9Reg_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar music",
+   "audioset_labels": [
+    "Music",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Acoustic guitar",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person sitting and playing an acoustic guitar indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Music and guitar tags are strong across the whole clip (Music 0.82, Guitar 0.57), the caption describes strummed guitar and instrumental music, and the video shows a visible acoustic guitar being played. The caption's background_score flag is outweighed by the visible performer."
+  },
+  {
+   "name": "steel guitar slide",
+   "audioset_labels": [
+    "Steel guitar, slide guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 3.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "slide guitar",
+   "reason": "The caption describes a steel guitar played with a slide, but only BEATs hears it (0.57 vs PANNs 0.10), and the video shows only an acoustic guitar, so the evidence conflicts."
+  },
+  {
+   "name": "electronic tuner",
+   "audioset_labels": [
+    "Electronic tuner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    },
+    {
+     "start": 4.2,
+     "end": 4.75
+    },
+    {
+     "start": 5.15,
+     "end": 6.45
+    },
+    {
+     "start": 7.3,
+     "end": 8.3
+    },
+    {
+     "start": 9.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic tuner",
+   "reason": "Five brief events are heard mainly by BEATs, with PANNs near zero (0.03 to 0.11), and the caption does not mention a tuner, so the detections are inconsistent."
+  },
+  {
+   "name": "electric guitar",
+   "audioset_labels": [
+    "Electric guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "A single brief event with low confidence (0.16) and weak PANNs (0.11); the caption and video point to an acoustic guitar, not an electric one."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room reverb",
+   "reason": "A very brief, low-confidence room label (0.13) that is not supported by the caption and is not a distinct sound source."
+  }
+ ],
+ "notes": "No speech is reported by the caption or taggers, so no voice-over is removed. The caption's background_score flag conflicts with the visible guitar performance; the guitar was kept as on-screen. Nothing is removed in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3246,
+  "output_tokens": 2096
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZ2G8twzyD5Kp9vX"
+}

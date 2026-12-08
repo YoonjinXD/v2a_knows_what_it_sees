@@ -1,0 +1,109 @@
+{
+ "clip_id": "OmvNQtdaX1A_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OmvNQtdaX1A_000040.events.json",
+  "video": "OmvNQtdaX1A_000040.video_tags.json",
+  "caption": "OmvNQtdaX1A_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (Music conf 0.57, both taggers; caption confirms instrumental music). The video is a static image of black and white sketches with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "violin and string section",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "Cello",
+    "String section",
+    "Orchestra"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "violin",
+   "reason": "Violin and string-family events are found by both taggers in two stretches (violin conf 0.42 in the later stretch), and the caption describes a violin playing a melody and a cello. No instrument or musician is visible in the sketch images, so the source is off-screen."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "A single brief event at 4.5-5.45 s with very low confidence (0.09; panns 0.12, beats 0.06) and no caption support, so it is too weak to believe."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "The caption describes a piano playing chords and a countermelody, but no tagger event supports it and the timing is unknown. The video shows no piano, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The clip is instrumental classical-style music over a static sketch image with no visible performers or instruments, so the music and string sounds are judged off-screen. The caption is the only source for the piano, so it is kept but not removed.",
+ "remove": [
+  "background music",
+  "violin"
+ ],
+ "usage": {
+  "input_tokens": 3330,
+  "output_tokens": 1896
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPnpoHxwCm1iEzK3"
+}

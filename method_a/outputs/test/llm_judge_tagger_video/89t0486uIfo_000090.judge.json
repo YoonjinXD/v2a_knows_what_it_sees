@@ -1,0 +1,102 @@
+{
+ "clip_id": "89t0486uIfo_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "89t0486uIfo_000090.events.json",
+  "video": "89t0486uIfo_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter is heard in three segments and the only person on screen is a baby in a high chair, so an on-screen source is plausible. The tagger confidences are moderate (about 0.16 to 0.53), and the vision model describes crying rather than laughing, which keeps this from being certain."
+  },
+  {
+   "name": "speech (sustained segment)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A speech event at 2.1 to 4.1 s has moderate confidence (0.42, BEATs 0.58, PANNs 0.26). No speaking person is on screen and the only visible subject is a baby, so the source is unclear and it may be voice-over or a misclassified baby sound."
+  },
+  {
+   "name": "speech (brief segments)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.25,
+     "end": 5.65
+    },
+    {
+     "start": 6.3,
+     "end": 6.8
+    },
+    {
+     "start": 7.35,
+     "end": 8.05
+    },
+    {
+     "start": 8.9,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Four brief speech events are heard only by BEATs (about 0.5 to 0.54) while PANNs scores them near zero (0.00 to 0.02), so the audio evidence is weak and inconsistent."
+  }
+ ],
+ "notes": "The clip has a baby laughing with no speaker on screen. The video is marked as having an edited overlay, but no background music or narration is reported. The weak sub-labels (Belly laugh, Giggle, Inside small room) are merged into baby laughter or dropped.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2815,
+  "output_tokens": 1534
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hJS6TW3RaQCiZw1W"
+}

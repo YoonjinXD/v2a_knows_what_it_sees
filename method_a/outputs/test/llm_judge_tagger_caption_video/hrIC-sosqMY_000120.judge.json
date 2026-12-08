@@ -1,0 +1,84 @@
+{
+ "clip_id": "hrIC-sosqMY_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hrIC-sosqMY_000120.events.json",
+  "video": "hrIC-sosqMY_000120.video_tags.json",
+  "caption": "hrIC-sosqMY_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.6,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Taggers hear music at 0.0-4.5 and 5.6-8.65 s (Music, conf 0.41 and 0.46), and the caption confirms an instrumental soft-rock track with keyboard, bass and drums. No musical instrument or performer is visible, and the video has an edited overlay, so the music was likely added in editing. The 'Musical instrument' event at 0.0-0.95 s is a weak hierarchy duplicate (conf 0.10) and is merged here."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "hospital staff and patient on screen; the video reports people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Two Speech events (3.85-6.4 s conf 0.43; 8.0-10.01 s conf 0.56) are confirmed by the caption, which describes a woman speaking. The caption reports no voice-over, and the video shows people speaking on screen in the hospital corridor."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "The caption mentions a crowd, but no audio event supports it and it has no timing. The video shows only hospital staff and a patient in a corridor, so the sound is unconfirmed and is not removed."
+  }
+ ],
+ "notes": "The video's possible wheeling or gurney-wheel noises are not in the audio outputs, so they were not listed as sounds. Music is judged off-screen because no instrument is visible, even though the caption says it is not a background score.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2700,
+  "output_tokens": 1850
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz2X11PNGE6wB6sFW"
+}

@@ -1,0 +1,88 @@
+{
+ "clip_id": "1DRZS9_-8C0_000052",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1DRZS9_-8C0_000052.events.json",
+  "video": "1DRZS9_-8C0_000052.video_tags.json",
+  "caption": "1DRZS9_-8C0_000052.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or rowboat engine/vehicle sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Taggers hear boat, vehicle and kayak labels only weakly (confidence about 0.07 to 0.21) and the caption does not mention a boat. The scene is an underwater coral reef with no boat visible, so the detection is weak and inconsistent with the scene."
+  },
+  {
+   "name": "hiss or steam whistle",
+   "audioset_labels": [
+    "Hiss",
+    "Steam whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 4.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "The caption describes a high-pitched hissing sound, and BEATs hears it at 0.53 while PANNs scores it 0.0. No steam or hissing source is visible in the underwater scene, so the source cannot be confirmed."
+  },
+  {
+   "name": "water gurgling",
+   "audioset_labels": [
+    "Liquid",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "possible bubbles or water splashes from swimming fish, not clearly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water gurgling",
+   "reason": "The caption describes water gurgling at the start and again later, and the taggers report Liquid and Water at low confidence (about 0.08 to 0.09). Bubbles are a possible source from the fish, but they are not clearly visible, so the verdict is uncertain."
+  }
+ ],
+ "notes": "The clip's audio is weak and mostly low-confidence. The boat labels likely do not match the underwater scene. Nothing is removed, since the remaining sounds are uncertain or false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2890,
+  "output_tokens": 1746
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxrKuM5wh3XwG1Dps"
+}

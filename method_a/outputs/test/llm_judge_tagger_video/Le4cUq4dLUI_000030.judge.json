@@ -1,0 +1,44 @@
+{
+ "clip_id": "Le4cUq4dLUI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Le4cUq4dLUI_000030.events.json",
+  "video": "Le4cUq4dLUI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a vehicle moving forward along a narrow dirt path through jungle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle and Car events overlap as one sound across the whole clip, and a vehicle is visibly moving through the frame for the full duration. Both taggers hear the Vehicle event, so the detection is not weak."
+  }
+ ],
+ "notes": "Vehicle and Car labels are hierarchy duplicates and were merged into one sound. The engine sound is consistent with the visible vehicle, so nothing is removed. Car confidence is low, but the visible source supports the merged event.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2025,
+  "output_tokens": 464
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEiPtzx7Fx1fuFx2"
+}

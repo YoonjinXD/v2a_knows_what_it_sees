@@ -1,0 +1,75 @@
+{
+ "clip_id": "EW1Jk7-DIO0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EW1Jk7-DIO0_000030.events.json",
+  "video": "EW1Jk7-DIO0_000030.video_tags.json",
+  "caption": "EW1Jk7-DIO0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip at moderate confidence (0.45, both taggers agree), and the caption confirms a fast electronic background score. No instrument or performer is visible; the video is a cartoon game scene with edited overlays, so the music is added in editing."
+  },
+  {
+   "name": "smash/crash sound effect",
+   "audioset_labels": [
+    "Smash, crash"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "smash crash",
+   "reason": "A single brief event at 5.1-5.45 s with very low confidence (0.06; PANNs 0.10, BEATs 0.02). The caption only mentions sound effects in general terms and does not clearly name a crash, so the detection is too weak to trust."
+  },
+  {
+   "name": "sound effects (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sound effect",
+   "reason": "The caption describes sound effects at the start and end of the clip, but no tagger event supports them and they have no timing. They may not be present, so they are not removed."
+  }
+ ],
+ "notes": "The music is the only well-supported sound. The brief low-confidence crash event is likely a false detection. The caption-only sound effects are kept as uncertain and not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2478,
+  "output_tokens": 1057
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8iYYHYd8PcnwVdi"
+}

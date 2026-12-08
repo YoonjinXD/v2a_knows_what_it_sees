@@ -1,0 +1,113 @@
+{
+ "clip_id": "5F-8ODtcVuA_000214",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5F-8ODtcVuA_000214.events.json",
+  "video": "5F-8ODtcVuA_000214.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 6.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man seated on screen, speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both Speech events are strong (confidence about 0.43 and 0.50, both taggers agree), and the video confirms a single man on screen who speaks."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.4
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is a moderate-confidence event (0.44) across most of the clip. A double bass is visible, which could be the source, but no clear playing is shown and the cello tags have no visible cello, so the source is ambiguous."
+  },
+  {
+   "name": "double bass playing",
+   "audioset_labels": [
+    "Pizzicato",
+    "Cello",
+    "Double bass",
+    "Bowed string instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 6.7
+    },
+    {
+     "start": 9.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "double bass being held and adjusted by the man",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "double bass",
+   "reason": "Several instrument tags (Double bass, Bowed string instrument, Cello, Pizzicato) overlap in time and both taggers hear them at moderate confidence. A double bass is visibly held and played on screen, so the source is shown even though the cello tag has no visible match."
+  },
+  {
+   "name": "pizzicato plucking",
+   "audioset_labels": [
+    "Pizzicato"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "plucked strings",
+   "reason": "One brief event lasting about 0.35 seconds, heard only by BEATs (0.6) with PANNs at 0.0, so it is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "Speech is the clearest sound and is on screen. The music is ambiguous because the double bass is visible but no clear playing is shown, so it is kept as uncertain rather than removed. Cello tags are not supported by the video, which only shows a double bass.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2753,
+  "output_tokens": 1647
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1goBFgc3ZiPgMNQHt"
+}

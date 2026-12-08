@@ -1,0 +1,88 @@
+{
+ "clip_id": "QD9V6AwZar4_000350",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QD9V6AwZar4_000350.events.json",
+  "video": "QD9V6AwZar4_000350.video_tags.json",
+  "caption": "QD9V6AwZar4_000350.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird calls (cooing, pigeon-like vocalizations, chirping)",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Coo",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a bird perched on a hanging wicker feeder",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Multiple taggers hear bird vocalizations across the clip, and the caption describes cooing and chirping. A bird is visible on the feeder, so the source is on screen. The brief chirp at 8.65-8.95 s is low confidence but is merged into the bird-call group."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.3
+    },
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 6.85,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "The taggers hear a rooster or fowl at moderate-to-high confidence (up to 0.61), and the caption reports a rooster crowing. The video shows only a bird on a feeder, with no chicken or rooster visible, so the source is off screen. The 6.85-7.05 s event conflicts between the two taggers (PANNs 0.02, BEATs 0.54) and is merged here."
+  }
+ ],
+ "notes": "Only one bird is visible and it is eating from a feeder, which supports the bird-call sounds. The rooster or fowl crowing is not shown on screen and is removed. No speech or music is reported by the caption or taggers.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 4060,
+  "output_tokens": 1753
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8fWEPgEwKNrTnY6"
+}

@@ -1,0 +1,151 @@
+{
+ "clip_id": "_l80H-FL3II_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_l80H-FL3II_000026.events.json",
+  "video": "_l80H-FL3II_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across 0-8 s from both taggers, but no instrument or performer is visible and the video has an edited overlay, so it is likely added in editing."
+  },
+  {
+   "name": "music (late segment)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Brief music at 8.3-9.3 s is weak on PANNs (0.09) but moderate on BEATs, with no visible source; it is the same background music continuing and is treated as off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "one person in the kitchen, described as speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in three segments at moderate confidence (0.38-0.44) and a person is described as speaking on screen, but the edited overlay could mean voice-over narration."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "A brief 0.45 s event with PANNs confidence 0.04 and only BEATs at 0.6; the taggers disagree and no child is visible."
+  },
+  {
+   "name": "bowed string instrument",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Musical instrument",
+    "Pizzicato",
+    "Double bass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cello",
+   "reason": "Several overlapping string-instrument labels all sit at low confidence (about 0.14-0.23) and no musical instrument is visible in the kitchen scene."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Animal",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A very brief sub-second event at low confidence (about 0.14-0.18) with no animal visible; the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Clip is a kitchen sink-cleaning scene with an edited overlay. Music is the main off-screen candidate. Speech is left uncertain because the overlay may indicate narration. Weak string, child and dog events are treated as false detections.",
+ "remove": [
+  "background music",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2817,
+  "output_tokens": 1965
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioDxGhtR6svQhDgA"
+}

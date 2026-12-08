@@ -1,0 +1,65 @@
+{
+ "clip_id": "6_WjTR_-4hQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6_WjTR_-4hQ_000030.events.json",
+  "video": "6_WjTR_-4hQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two men playing brass instruments (trombone and horn visible) inside a church",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass labels are heard across the whole clip, and the video shows two men playing a trombone and a horn. The trumpet events are brief and weaker, but they fall within the same brass family and are merged here."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Classical music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A generic Music label spans the clip at moderate confidence and could be the visible brass playing or a background score. The Classical music event is very weak (0.1) and was merged here. No source is clearly separate from the brass, so it is not removed."
+  }
+ ],
+ "notes": "The brass sounds are judged on screen from the visible instruments. The music label may just describe the same brass performance, so it is kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2399,
+  "output_tokens": 961
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gbmh6qG2EV814gEt"
+}

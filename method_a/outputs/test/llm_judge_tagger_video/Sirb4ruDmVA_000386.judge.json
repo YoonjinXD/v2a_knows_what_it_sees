@@ -1,0 +1,114 @@
+{
+ "clip_id": "Sirb4ruDmVA_000386",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Sirb4ruDmVA_000386.events.json",
+  "video": "Sirb4ruDmVA_000386.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "guitar-like music",
+   "audioset_labels": [
+    "Music",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Bass guitar",
+    "Acoustic guitar",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "a keyboard is being played, which could produce the chords or melodies",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0.63 confidence and both taggers hear it, but the taggers label it as guitar while the visible instrument is a keyboard, so the source is ambiguous and it is not removed."
+  },
+  {
+   "name": "percussion hit",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion",
+   "reason": "A brief event of 0.65 s with low confidence (0.25) and weak PANNs score (0.18), with no visible percussion source."
+  },
+  {
+   "name": "kitchenware clattering",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Cutlery, silverware"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.75
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dishes clattering",
+   "reason": "Several low-confidence events (0.06 to 0.18) are heard almost only by PANNs, with BEATs scoring 0.0, and no kitchenware is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 4.5 s to the end, but the video shows no person speaking or singing and only a keyboard and text overlay, so the voice is likely narration or voice-over."
+  }
+ ],
+ "notes": "The video shows only a keyboard being played with an edited text overlay, so the guitar-labelled music is conflicting evidence. Speech is the only sound removed; the rest are kept as uncertain or false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2849,
+  "output_tokens": 1813
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1if3Wd2ve3w5LFUfn"
+}

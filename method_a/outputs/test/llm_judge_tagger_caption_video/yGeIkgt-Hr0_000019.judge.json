@@ -1,0 +1,87 @@
+{
+ "clip_id": "yGeIkgt-Hr0_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGeIkgt-Hr0_000019.events.json",
+  "video": "yGeIkgt-Hr0_000019.video_tags.json",
+  "caption": "yGeIkgt-Hr0_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet is tagged across the whole clip (conf 0.46), with brass and musical-instrument tags over the same span. The caption describes a trumpet melody, and the video shows a person playing a trumpet."
+  },
+  {
+   "name": "accompaniment music (piano, double bass)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "jazz accompaniment",
+   "reason": "Music is tagged across the whole clip (conf 0.38) and the caption reports jazz music with piano and double bass. Only a trumpet is visible, so the piano and bass sources are unseen, and the caption says the music is not a background score, so the evidence does not settle the verdict."
+  },
+  {
+   "name": "french horn or trombone",
+   "audioset_labels": [
+    "French horn",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "french horn",
+   "reason": "These brief events each have low confidence (0.09 to 0.11) and only weak scores from one or both taggers. The caption and video do not mention horns or trombones being played."
+  }
+ ],
+ "notes": "The trumpet is visible and is the main on-screen source. The piano and double bass are only in the caption and are not visible, but the verdict is uncertain, so nothing is removed. Brief low-confidence tags are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2942,
+  "output_tokens": 1816
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzoQD6zuqRptVaaZq"
+}

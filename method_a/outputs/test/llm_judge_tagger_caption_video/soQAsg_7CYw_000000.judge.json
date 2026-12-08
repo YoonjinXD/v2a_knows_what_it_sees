@@ -1,0 +1,109 @@
+{
+ "clip_id": "soQAsg_7CYw_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "soQAsg_7CYw_000000.events.json",
+  "video": "soQAsg_7CYw_000000.video_tags.json",
+  "caption": "soQAsg_7CYw_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "two people lying on a bed",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "Both taggers hear a hiccup at 1.3-2.55 s (PANNs 0.45, BEATs 0.17) and the caption describes a hiccup first. Two people are visible on the bed, so a visible person can produce it."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Only PANNs hears a sneeze (0.47 vs BEATs 0.05), and the caption does not mention one. It overlaps the hiccup and is probably the same vocal event misread."
+  },
+  {
+   "name": "brief speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event heard only by BEATs (0.52, PANNs 0.0), and the caption reports no speech. It is too weak to believe."
+  },
+  {
+   "name": "speech-like vocalization",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.05,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs hears speech (0.46) but PANNs is weak (0.14), and the caption reports no speech. It may be the man's laughter the caption describes, so the evidence conflicts."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "two people lying on a bed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "The caption describes a woman laughing and then a man laughing, but no laughter event is tagged and the caption gives no timing. The people on screen could be the source."
+  }
+ ],
+ "notes": "The clip is mostly human vocal sounds from two people on a bed. Only the hiccup is well supported, and no sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2486,
+  "output_tokens": 2245
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41HXGJ25oa3pkco"
+}

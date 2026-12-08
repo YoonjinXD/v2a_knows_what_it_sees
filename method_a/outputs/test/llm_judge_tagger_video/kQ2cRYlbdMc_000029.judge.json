@@ -1,0 +1,100 @@
+{
+ "clip_id": "kQ2cRYlbdMc_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kQ2cRYlbdMc_000029.events.json",
+  "video": "kQ2cRYlbdMc_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Single brief event at confidence 0.11, weak from both PANNs (0.15) and BEATs (0.07). No vehicle is visible in the elk-and-river scene."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "two elk grazing near the river",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A 0.25 s event that BEATs hears strongly (0.59) but PANNs barely hears (0.06). Elk are visible, so the source could be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "flute music",
+   "audioset_labels": [
+    "Music",
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music (0.31) and Flute (0.21) overlap as hierarchy duplicates, and Flute is the more specific label. No instrument or performer is visible; the only things on screen are elk, trees and a river, so the music is likely added in editing."
+  },
+  {
+   "name": "whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistle",
+   "reason": "Low-confidence event (0.12) with weak support from both PANNs (0.13) and BEATs (0.12), and it overlaps the flute/music detection, so it is likely a false detection."
+  }
+ ],
+ "notes": "Elk are grazing silently in view, and no people or instruments are on screen. The music is the main off-screen candidate, though its confidence is modest. The vehicle and whistle detections are weak.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2182,
+  "output_tokens": 1346
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggybcvXQqksY7p4h"
+}

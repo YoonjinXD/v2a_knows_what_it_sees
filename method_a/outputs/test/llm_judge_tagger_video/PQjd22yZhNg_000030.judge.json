@@ -1,0 +1,113 @@
+{
+ "clip_id": "PQjd22yZhNg_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PQjd22yZhNg_000030.events.json",
+  "video": "PQjd22yZhNg_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events are heard at moderate confidence from both taggers (about 0.5 to 0.55), but the video is a static cartoon house image with no people or speakers on screen, so the voice has no visible source."
+  },
+  {
+   "name": "mouse squeak",
+   "audioset_labels": [
+    "Mouse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mouse squeak",
+   "reason": "One brief 0.4-second event heard only by BEATs (0.58) while PANNs gives it 0.03, so the audio evidence is too inconsistent to believe it is there."
+  },
+  {
+   "name": "bird sounds",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "trees and bushes around the house, but no bird is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Three bird-related labels overlap at the end of the clip, but confidences are low (0.19 to 0.26) and PANNs is weak (0.12 to 0.16); trees are visible, yet no bird is shown, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.09 to 0.1) with weak agreement from both taggers, so the detection is not reliable."
+  }
+ ],
+ "notes": "The clip is a static cartoon image with no visible people or sound sources. The speech is the only sound with solid tagger support and is judged off-screen. The mouse, outdoor and bird detections are weak and were not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2479,
+  "output_tokens": 1480
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h2pDn1XSmczTMcay"
+}

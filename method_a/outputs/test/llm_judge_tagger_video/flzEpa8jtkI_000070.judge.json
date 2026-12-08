@@ -1,0 +1,75 @@
+{
+ "clip_id": "flzEpa8jtkI_000070",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "flzEpa8jtkI_000070.events.json",
+  "video": "flzEpa8jtkI_000070.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.4
+    },
+    {
+     "start": 8.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard with confidence about 0.63 to 0.66 from both taggers, but the video reports zero people on screen and only an engine under the hood, so the voice has no visible source. The short 7.55-8.0 Speech event is excluded from the spans because PANNs gives it 0.01."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Idling",
+    "Medium engine (mid frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "car engine under the hood, running",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Engine, idling and vehicle labels cover the whole clip at low individual confidence (Vehicle 0.38), but the video shows a running car engine, so the sound has a visible source."
+  }
+ ],
+ "notes": "The engine sound is weakly tagged but matches the visible source. The speech is the only removal candidate, and the weak 7.55-8.0 Speech event (PANNs 0.01) is left out of the speech spans.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2932,
+  "output_tokens": 1451
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGEGRRHfucwxMR26"
+}

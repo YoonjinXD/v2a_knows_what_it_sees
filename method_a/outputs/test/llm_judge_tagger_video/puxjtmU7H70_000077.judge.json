@@ -1,0 +1,91 @@
+{
+ "clip_id": "puxjtmU7H70_000077",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "puxjtmU7H70_000077.events.json",
+  "video": "puxjtmU7H70_000077.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "five people in the room conversing, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events cover most of the clip with moderate confidence (0.53 and 0.46, both taggers agree), and the video shows five people speaking on screen. The edited overlay adds some doubt, but the speech matches visible speakers."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three short Music events have low confidence (0.26 to 0.36) and weak agreement between the taggers, and no instrument or performer is visible. If the music is real it would be off-screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "whip crack",
+   "audioset_labels": [
+    "Whip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 4.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whip crack",
+   "reason": "A single 0.2-second event with PANNs confidence 0.01 and BEATs confidence 0.63. The taggers strongly disagree, and nothing on screen suggests a whip."
+  }
+ ],
+ "notes": "The fire is visible and could make crackling sounds, but no tagger reports fire sounds, so none are listed. The edited overlay means the speech could partly be added in editing, but the on-screen speakers support the on_screen verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2265,
+  "output_tokens": 1217
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hQdjDoFu6fPr5oUM"
+}

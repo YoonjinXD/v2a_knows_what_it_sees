@@ -1,0 +1,88 @@
+{
+ "clip_id": "pNrnDUg0dng_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pNrnDUg0dng_000030.events.json",
+  "video": "pNrnDUg0dng_000030.video_tags.json",
+  "caption": "pNrnDUg0dng_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Police car (siren)",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren is heard across the whole clip from several taggers (Emergency vehicle 0.64, Siren 0.50), and the caption describes police and fire engine sirens. The video shows cars on a city street but no emergency vehicle is identified, so the source cannot be confirmed as on or off screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cars driving on a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a vehicle sound throughout, and the video shows cars driving through the street for the whole clip. The tagger confidence is low (0.26) but the visible source matches."
+  },
+  {
+   "name": "truck",
+   "audioset_labels": [
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Both Truck events have very low confidence (0.07 and 0.09), and each is heard by only one tagger at a weak score, and the caption does not mention a truck."
+  }
+ ],
+ "notes": "The siren events were merged into one sound because the taggers are hierarchy duplicates of the same siren. The clip is marked as having edited overlays, which could mean an added siren sound effect, but the evidence does not settle it, so the siren is left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3004,
+  "output_tokens": 1447
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjgVe2iQUq4yjDJ5"
+}

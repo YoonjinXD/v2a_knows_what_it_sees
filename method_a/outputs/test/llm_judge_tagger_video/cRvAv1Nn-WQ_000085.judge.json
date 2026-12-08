@@ -1,0 +1,43 @@
+{
+ "clip_id": "cRvAv1Nn-WQ_000085",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cRvAv1Nn-WQ_000085.events.json",
+  "video": "cRvAv1Nn-WQ_000085.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "two cats wrestling on a couch",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event with low confidence (0.15), where PANNs gives 0.23 and BEATs only 0.07, so the audio evidence is too weak to confirm the sound. Cats are visible, so if the sound is real it would be on-screen, but it is not removed either way."
+  }
+ ],
+ "notes": "Only one tagger event was detected. The video shows two cats, which could make any real animal sound on-screen, but the detection itself is unreliable.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1949,
+  "output_tokens": 381
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iVNg19eSVT7eUhYH"
+}

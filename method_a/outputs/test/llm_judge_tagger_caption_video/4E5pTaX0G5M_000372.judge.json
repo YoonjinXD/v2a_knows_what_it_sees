@@ -1,0 +1,119 @@
+{
+ "clip_id": "4E5pTaX0G5M_000372",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4E5pTaX0G5M_000372.events.json",
+  "video": "4E5pTaX0G5M_000372.video_tags.json",
+  "caption": "4E5pTaX0G5M_000372.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers (confidence 0.6) across most of the clip, and the caption confirms speech by a man and a woman. The only visible person is throwing darts and is not speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Door (0.13) and Slam (0.07) are both low-confidence and only weakly heard by each tagger, but the caption describes a loud bang at the start. No door is visible, and the bang could be a dart hitting the board, so the evidence conflicts."
+  },
+  {
+   "name": "chuckle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckling",
+   "reason": "A brief event at confidence 0.09, with weak scores from both taggers (0.13 and 0.06), and the caption does not mention laughter."
+  },
+  {
+   "name": "cash register",
+   "audioset_labels": [
+    "Cash register"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cash register",
+   "reason": "Confidence 0.1, with PANNs at 0.2 and BEATs at 0.0, so only one tagger weakly hears it. The caption does not mention it and nothing visible suggests a register."
+  },
+  {
+   "name": "snake hiss",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "A brief, low-confidence event (0.14) with an implausible label for this scene. The caption does not mention it and nothing visible suggests a snake."
+  }
+ ],
+ "notes": "Darts hitting the board is a possible visible source, but no audio event or caption supports it, so it is not listed as a separate sound. The speech is removed as off-screen because the only visible person is not speaking, which is a judgement call given the strong tagger confidence.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2674,
+  "output_tokens": 1770
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxcgfFtBEPehzwr7r"
+}

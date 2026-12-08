@@ -1,0 +1,102 @@
+{
+ "clip_id": "Ri47GANmuQ4_000016",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ri47GANmuQ4_000016.events.json",
+  "video": "Ri47GANmuQ4_000016.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "elephant bathing in the river",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "elephant trumpeting",
+   "reason": "Two weak Animal events (confidence 0.14 to 0.16) occur while an elephant is visibly bathing in the river, so the source is plausibly on screen. Low confidence, so it is kept."
+  },
+  {
+   "name": "caw",
+   "audioset_labels": [
+    "Caw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird caw",
+   "reason": "A single brief event heard mainly by BEATs (0.58) while PANNs gives it 0.01, so the detection is inconsistent. No bird is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Weak speech event (confidence 0.21, PANNs 0.18, BEATs 0.25) and no people are on screen. The audio evidence is too thin to confirm a voice-over."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "outdoor riverbank with greenery",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind events (confidence 0.15 to 0.19) are merged. The outdoor riverside setting makes ambient wind consistent with what is shown. Low confidence, so it is kept."
+  }
+ ],
+ "notes": "All tagger confidences are low (0.14 to 0.30). Nothing is removed. The clip has an edited overlay, but no off-screen sound was confidently detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2259,
+  "output_tokens": 1624
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iJTwciba64E1Bnkh"
+}

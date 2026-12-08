@@ -1,0 +1,64 @@
+{
+ "clip_id": "r_TgaHCsYB0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "r_TgaHCsYB0_000030.events.json",
+  "video": "r_TgaHCsYB0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "timpani drumming",
+   "audioset_labels": [
+    "Timpani",
+    "Drum",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing timpani in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "timpani",
+   "reason": "Timpani is tagged across the full clip with confidence 0.53 from both taggers, and the video shows a person playing timpani throughout. The weak Drum and Percussion events (about 0.13 to 0.18) overlap the same drumming and are merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "timpani being played, possibly the source of the music",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the full clip at confidence 0.66, and the visible timpani performance may be its source. No separate score or music is visible, so it is not clear whether there is added background music, so it is kept."
+  }
+ ],
+ "notes": "The clip shows a single person playing timpani in a room with music stands. The weak Drum events are merged into the timpani sound. Music is left uncertain rather than removed because the visible performance may produce it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2327,
+  "output_tokens": 1089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqRww1YhENfze1iJ"
+}

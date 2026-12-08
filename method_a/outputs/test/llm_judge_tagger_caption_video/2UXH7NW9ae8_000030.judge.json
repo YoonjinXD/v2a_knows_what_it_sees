@@ -1,0 +1,96 @@
+{
+ "clip_id": "2UXH7NW9ae8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2UXH7NW9ae8_000030.events.json",
+  "video": "2UXH7NW9ae8_000030.video_tags.json",
+  "caption": "2UXH7NW9ae8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat moving in water",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "a small sailboat gliding across the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "The caption describes a boat moving in water and the video shows a sailboat on screen for the whole clip. Taggers agree on boat/vehicle sounds, though with low confidence (0.12 to 0.45)."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind blowing, and the outdoor scene could carry it. However, one tagger label is microphone wind noise and both are weak (0.23), so the source is unclear."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two brief, weak events (0.15 and 0.17) from the taggers only, starting late in the clip. The caption does not mention waves and the water looks calm."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption mentions a man speaking, but its speech yes/no answer is false and no tagger detected speech. No people are visible, so the mention is unconfirmed and has no timing."
+  }
+ ],
+ "notes": "The boat sound is well supported by the visible sailboat. Wind is ambiguous because of a microphone-noise tag. The caption's speech mention is not confirmed by the yes/no answer or any tagger, so it is kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3017,
+  "output_tokens": 1806
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz31qqbcyy2xC5QLL"
+}

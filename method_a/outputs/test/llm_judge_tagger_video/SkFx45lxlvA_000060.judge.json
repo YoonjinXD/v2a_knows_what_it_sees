@@ -1,0 +1,90 @@
+{
+ "clip_id": "SkFx45lxlvA_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SkFx45lxlvA_000060.events.json",
+  "video": "SkFx45lxlvA_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tiger roar",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Wild animals",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 8.1
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "tiger resting against a stone wall (static image)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tiger roaring",
+   "reason": "Roar and big-cat labels from both taggers recur across three segments with moderate confidence (about 0.3-0.5), and the only animal depicted is a tiger, so the source is shown. The tiger is resting rather than visibly roaring, so this is not fully certain."
+  },
+  {
+   "name": "cat purr",
+   "audioset_labels": [
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "purring",
+   "reason": "A 0.2-second event heard only by BEATs (0.56) while PANNs scores it 0.01, so the evidence is inconsistent."
+  },
+  {
+   "name": "domestic animals",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pet animal sound",
+   "reason": "A very brief event with low confidence (0.11) and weak scores from both taggers, too thin to believe."
+  }
+ ],
+ "notes": "The tiger roar labels are hierarchy duplicates and were merged into one sound. The video is a static image, but the depicted tiger matches the roar, so it is kept as on-screen. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2708,
+  "output_tokens": 1330
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ifYUPXbFtLSGrzco"
+}

@@ -1,0 +1,94 @@
+{
+ "clip_id": "Cd4YOq17N6w_000062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cd4YOq17N6w_000062.events.json",
+  "video": "Cd4YOq17N6w_000062.video_tags.json",
+  "caption": "Cd4YOq17N6w_000062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Fowl",
+    "Bird",
+    "Cluck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 3.05
+    },
+    {
+     "start": 3.7,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "Chicken and fowl tagger events are moderate to strong (BEATS 0.45-0.64), and the caption describes repeated rooster crows. The video shows a ferret on grass being petted and no bird or farm animal, so the source is not on screen."
+  },
+  {
+   "name": "motor vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a motor vehicle on a road at the start, but the taggers are weak (confidence 0.12-0.24) and no vehicle is visible in the video. The evidence is too thin to decide, so it is kept."
+  },
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A single brief event with very low confidence (0.06) from both taggers, not mentioned by the caption, and no water vehicle is visible."
+  }
+ ],
+ "notes": "The caption's per-crow timestamps run to 9.8s, beyond what the taggers detect, so they may be unreliable; spans come from the tagger events only. The video's possible petting sounds were not listed because neither the taggers nor the caption report them.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 3180,
+  "output_tokens": 1881
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzp9XsmYBSkJ5mKT2"
+}

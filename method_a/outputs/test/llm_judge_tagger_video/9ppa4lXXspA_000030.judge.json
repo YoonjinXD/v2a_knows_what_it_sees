@@ -1,0 +1,77 @@
+{
+ "clip_id": "9ppa4lXXspA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9ppa4lXXspA_000030.events.json",
+  "video": "9ppa4lXXspA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "A dog playing and chasing a red ball in the living room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The dog is visibly present for the whole clip and is the only plausible source of the bark and animal tags. Confidence is moderate (0.55 to 0.64 for the main labels), and both taggers agree on the dog labels."
+  },
+  {
+   "name": "dog yip",
+   "audioset_labels": [
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.3,
+     "end": 2.25
+    },
+    {
+     "start": 8.0,
+     "end": 8.3
+    },
+    {
+     "start": 9.6,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog yip",
+   "reason": "Four brief yip events with confidence of only 0.16 to 0.23, and PANNs scores around 0.1 on each. The sound is weak and inconsistent, so it is probably not a real separate sound. It is not removed in any case."
+  }
+ ],
+ "notes": "The dog labels are one sound split across hierarchy duplicates. The yip events are weak and may be part of the dog vocalization, but they are kept as a separate false_detection. No off-screen sounds are identified, and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2474,
+  "output_tokens": 907
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmwM36QzsrdCeVSZ"
+}

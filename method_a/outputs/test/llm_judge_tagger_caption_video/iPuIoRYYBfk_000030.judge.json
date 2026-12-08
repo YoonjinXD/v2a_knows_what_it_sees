@@ -1,0 +1,83 @@
+{
+ "clip_id": "iPuIoRYYBfk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iPuIoRYYBfk_000030.events.json",
+  "video": "iPuIoRYYBfk_000030.video_tags.json",
+  "caption": "iPuIoRYYBfk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or vehicle engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Three overlapping labels cover one brief event at 1.6-2.55 s, but confidences are low (0.11-0.16) and BEATs barely hears it (0.02-0.07). The caption does not mention it and no vehicle or water is visible."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistle",
+    "Whistling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "The caption describes a high-pitched whistle at the start, but the taggers place it at 4.8-5.75 s with low confidence (0.15-0.16). No whistling person or object is visible, so the evidence conflicts and it is left in place."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man in black shirt talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 6.1-10.01 s with confidence 0.62 from both taggers. The caption reports a man speaking, it is not a voice-over, and the video shows the man talking on screen."
+  }
+ ],
+ "notes": "The video has edited caption-text overlays, but no sound is attributed to them. The caption reports no music, and none is tagged. Speech is the only sound clearly tied to a visible source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2638,
+  "output_tokens": 1071
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgTofvcAfZyX6iDS"
+}

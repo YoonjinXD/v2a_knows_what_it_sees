@@ -1,0 +1,48 @@
+{
+ "clip_id": "cagBxHqLuKA_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cagBxHqLuKA_000011.events.json",
+  "video": "cagBxHqLuKA_000011.video_tags.json",
+  "caption": "cagBxHqLuKA_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing melody",
+   "audioset_labels": [
+    "Music",
+    "Trumpet",
+    "Brass instrument",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "young woman playing trumpet outside a wooden structure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Tagger events for trumpet, brass and music cover most of the clip with moderate confidence (trumpet up to 0.48), and the caption describes a trumpet melody. The video shows a woman playing a trumpet throughout, so the source is visible. The caption's background_score flag conflicts with the visible performer, but the performance is the sound's source, so it is kept."
+  }
+ ],
+ "notes": "Tagger labels (Trumpet, Brass, Woodwind, Musical instrument, Music) are hierarchy duplicates of one trumpet performance and were merged. The weak early Music (0.0-0.4, beats-only) and short low-confidence woodwind/instrument events are treated as part of the same sound. No speech is reported or visible. Caption's 'background score' answer conflicts with the visible live trumpet player, so the music is not judged off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3448,
+  "output_tokens": 1008
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzHtfzVriUNc6nibE"
+}

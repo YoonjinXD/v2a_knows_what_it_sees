@@ -1,0 +1,118 @@
+{
+ "clip_id": "kaz5auB2okE_000126",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kaz5auB2okE_000126.events.json",
+  "video": "kaz5auB2okE_000126.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip, but no instrument or performer is visible; the frames show only a hand holding a plush toy by a sink, and the overlay edit suggests added music."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 1.2,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 6.6,
+     "end": 7.25
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The video reports no people on screen and no one speaking; the strongest speech event (7.7-10.02s, conf 0.5, both taggers agree) has no visible source, so it is likely narration or voice-over. The weaker events are merged into it."
+  },
+  {
+   "name": "cowbell sound",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Only BEATs hears a cowbell (0.81 vs PANNs 0.0), and no instrument is visible, so the evidence conflicts."
+  },
+  {
+   "name": "boing sound",
+   "audioset_labels": [
+    "Boing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "plush cat toy in hand, possibly the source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boing sound",
+   "reason": "A boing-like effect is heard at 4.8-6.4s with moderate confidence from both taggers; a plush toy is visible and might be the source, but it is not clearly shown producing sound, so it may be an editing sound effect."
+  }
+ ],
+ "notes": "Visible water from the faucet (0-2s) has no matching audio event, so it is not listed. The speech and music verdicts rest on there being no visible speaker or instrument, and the video reports an edited overlay. Speech events with confidence below 0.35 are noisy and were merged into the speech sound rather than treated separately.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2689,
+  "output_tokens": 1911
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4aNR5LhT78Asdzo"
+}

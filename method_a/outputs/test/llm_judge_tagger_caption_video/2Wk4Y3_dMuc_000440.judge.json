@@ -1,0 +1,70 @@
+{
+ "clip_id": "2Wk4Y3_dMuc_000440",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Wk4Y3_dMuc_000440.events.json",
+  "video": "2Wk4Y3_dMuc_000440.video_tags.json",
+  "caption": "2Wk4Y3_dMuc_000440.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.8
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Both taggers report music, and the caption describes soft classical piano and strings. However, the tagger confidences are low (0.36 and 0.31, PANNs 0.22 and 0.13), no instrument is visible, and the caption says it is not a background score, so the evidence conflicts."
+  },
+  {
+   "name": "drawer opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person opening and closing drawers on a workbench",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drawer opening and closing",
+   "reason": "Only the caption mentions this sound, with no audio event to give timing. The video shows a person opening drawers, which could make it on-screen, but the sound is unconfirmed by the taggers."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang, with no audio event for timing and no visible source identified. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Only two weak music events were detected by the taggers. The caption also reports a drawer sound and a bang that the taggers did not detect. The video shows a person working on a cabinet with no instrument visible. Nothing is removed because the evidence is thin or conflicting.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1381
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXj3GmBXRXQzox27"
+}

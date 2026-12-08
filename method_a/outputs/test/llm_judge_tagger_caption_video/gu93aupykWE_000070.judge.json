@@ -1,0 +1,104 @@
+{
+ "clip_id": "gu93aupykWE_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gu93aupykWE_000070.events.json",
+  "video": "gu93aupykWE_000070.video_tags.json",
+  "caption": "gu93aupykWE_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "country music with fiddle, banjo and guitar",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "country music",
+   "reason": "Music is detected across the whole clip by both taggers (0.53) and the caption describes a lively country tune. No instrument is visible and no one is shown singing or speaking, so the music is judged to be added or played off screen."
+  },
+  {
+   "name": "speech or singing at clip start",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Speech is weakly detected at 0 to 2.55 s (panns 0.26, beats 0.34), but the caption answers no to speech and describes a man singing at the start. The people on stage are not shown singing, so the evidence conflicts."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "A single brief event at 8.95 to 9.3 s with confidence 0.06, with BEATs at 0.0 and PANNs at 0.11. The caption does not mention an accordion, so the detection is too weak to believe."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Only the caption mentions a woman singing, and it describes her singing through the rest of the clip, with no matching audio event and no timing. The video shows no one singing and the caption's speech answer is no, so it is not clear whether this is present."
+  },
+  {
+   "name": "duck quacking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Only the caption mentions a duck quacking, with no audio event and no timing. No duck is visible in the video description, so the sound is unconfirmed and is not removed."
+  }
+ ],
+ "notes": "The caption's singing and quacking claims have no matching tagger events and may be hallucinated, so they are kept as uncertain and never removed. The only removal is the background music, which is judged off screen because no instrument or performer is shown.",
+ "remove": [
+  "country music"
+ ],
+ "usage": {
+  "input_tokens": 2520,
+  "output_tokens": 2013
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyzY6pdsvPks6d728"
+}

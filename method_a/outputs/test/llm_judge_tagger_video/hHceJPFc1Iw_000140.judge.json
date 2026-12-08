@@ -1,0 +1,114 @@
+{
+ "clip_id": "hHceJPFc1Iw_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hHceJPFc1Iw_000140.events.json",
+  "video": "hHceJPFc1Iw_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is the strongest tagged event (confidence 0.40, both taggers agree), but the video shows no people, and the only visible source is a snake, so the voice comes from off screen."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird labels are brief and weak (confidence 0.11 to 0.2, with only modest agreement between taggers), and no birds are visible in the scene."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "snake (coiled on a tree stump, possibly slithering)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal labels are very weak (confidence 0.12 to 0.16); a snake is visible and could be making slithering sounds, but the tagger evidence is too thin to confirm."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural",
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "natural outdoor setting (leaves, dirt, tree stump)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "The scene is clearly outdoors and natural, which fits the ambience, but the tagger confidence is low (0.14 to 0.15), so the sound is not firmly established."
+  }
+ ],
+ "notes": "All audio events are low confidence except speech. Speech is removed because no person is on screen. Weak bird and animal detections are kept, not removed, since removing on-screen sounds is worse than leaving off-screen ones.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2516,
+  "output_tokens": 1890
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGjCgkHgHtmmz4fh"
+}

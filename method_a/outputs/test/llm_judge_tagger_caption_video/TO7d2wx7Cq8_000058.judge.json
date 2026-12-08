@@ -1,0 +1,76 @@
+{
+ "clip_id": "TO7d2wx7Cq8_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TO7d2wx7Cq8_000058.events.json",
+  "video": "TO7d2wx7Cq8_000058.video_tags.json",
+  "caption": "TO7d2wx7Cq8_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "machine motor hum",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine",
+    "Idling",
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "lathe machine being operated by a person in the workshop",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "machine motor",
+   "reason": "Several low-to-moderate confidence engine-like tagger events cover most of the clip, and the video shows a running lathe machine that the video model lists as a visible source with possible machine whirring. The caption does not mention it, and the 'Vehicle' label is not supported by any visible vehicle."
+  },
+  {
+   "name": "drill",
+   "audioset_labels": [
+    "Drill"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.05,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drill",
+   "reason": "One brief event at 5.05-5.35 s is heard only by BEATs (0.64) while PANNs gives 0.0, so the evidence is inconsistent. No drill is visible or mentioned in the caption."
+  },
+  {
+   "name": "saw cutting wood and wood block tapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "saw cutting wood",
+   "reason": "The caption describes a saw cutting wood, a tap and a wood block being hit, but no audio event supports these and they have no timing. The video shows a lathe and metal work rather than a saw or wood, so the caption may be wrong."
+  }
+ ],
+ "notes": "Engine, idling, light engine and vehicle tagger events are merged into one machine hum that is attributed to the visible lathe. The lathe is the only plausible source, but the tagger labels are weak, so this is not certain. No speech or music is reported by either the taggers or the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2991,
+  "output_tokens": 1773
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxbhXiBcGuoburd6S"
+}

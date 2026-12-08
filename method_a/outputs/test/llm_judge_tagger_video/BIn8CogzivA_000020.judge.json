@@ -1,0 +1,89 @@
+{
+ "clip_id": "BIn8CogzivA_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BIn8CogzivA_000020.events.json",
+  "video": "BIn8CogzivA_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip (confidence 0.5, both taggers), but the video shows only a drone over rocks and water with no instrument or performer visible, and the overlay flag suggests it was added in editing."
+  },
+  {
+   "name": "brass instruments",
+   "audioset_labels": [
+    "Brass instrument",
+    "French horn",
+    "Trombone",
+    "Orchestra",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "brass instruments",
+   "reason": "Brass and French horn events are moderate (confidence about 0.21 to 0.29), but the weaker Trombone, Orchestra and Musical instrument events overlap them and may be part of the music bed. No brass instrument is visible, so the evidence conflicts."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "timpani drum",
+   "reason": "A single brief event at 0.3 seconds with low confidence (0.15), heard weakly by both taggers and with no visible percussion source."
+  }
+ ],
+ "notes": "The clip shows a drone flying over rocks and water, so the only plausible on-screen sound is water (flowing, gurgling), which the taggers did not detect. The musical sounds are unsupported by the visuals, and the overlay flag supports an editing-added score.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2432,
+  "output_tokens": 1136
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gofmzYvZQrHBf6t6"
+}

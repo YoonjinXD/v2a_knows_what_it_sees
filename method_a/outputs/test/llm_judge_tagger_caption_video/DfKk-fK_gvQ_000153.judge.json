@@ -1,0 +1,70 @@
+{
+ "clip_id": "DfKk-fK_gvQ_000153",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DfKk-fK_gvQ_000153.events.json",
+  "video": "DfKk-fK_gvQ_000153.video_tags.json",
+  "caption": "DfKk-fK_gvQ_000153.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "punk rock music",
+   "audioset_labels": [
+    "Music",
+    "Heavy metal",
+    "Punk rock"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "punk rock music",
+   "reason": "Music spans the whole clip at 0.71 confidence with both taggers agreeing, and the caption describes a punk rock track. The video is a static image of a cow with no instruments, performers or visible sound source, so the music is added in editing. The Heavy metal and Punk rock sub-genre events are low-confidence hierarchy duplicates of this music and are merged into it."
+  },
+  {
+   "name": "male singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "Only the caption's narrative mentions a male singing, and its speech and voice-over answers are negative. No audio event supports it and no singer is visible, so it is too thin to decide and is not removed."
+  },
+  {
+   "name": "motor vehicle on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Only the caption mentions a motor vehicle on the road, twice, with no audio event and no vehicle visible in the video. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so the music is treated as added in editing. The caption's singing and motor vehicle mentions have no tagger support and are kept as uncertain. Two low-confidence brief events (Heavy metal and Punk rock at 0.11 to 0.16) are merged into the music rather than judged separately.",
+ "remove": [
+  "punk rock music"
+ ],
+ "usage": {
+  "input_tokens": 2681,
+  "output_tokens": 1285
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznAH4LB47My5JYbo"
+}

@@ -1,0 +1,105 @@
+{
+ "clip_id": "NmjotvipT-w_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NmjotvipT-w_000010.events.json",
+  "video": "NmjotvipT-w_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 0.0 to 3.35 s with consistent confidence from both taggers (0.56 to 0.58). The video is a static image of a person lying down with no visible instrument or performer, so the music is likely added in editing."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Rain-related labels recur across 3.85 to 9.3 s, with both taggers agreeing at low confidence (about 0.2 to 0.39). Nothing on screen shows rain, but the evidence is weak enough that the call is uncertain."
+  },
+  {
+   "name": "stream",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stream water",
+   "reason": "A brief 0.65 s event with confidence 0.08, weakly heard by both taggers and not supported by the video."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "A very brief 0.3 s event with confidence 0.05 (PANNs 0.1, BEATs 0.0), too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. Music is the only strong sound event and is judged off-screen. The rain labels are sustained but low-confidence, so they are kept as uncertain rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2426,
+  "output_tokens": 1334
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h44CFVW7Bc7dvd7a"
+}

@@ -1,0 +1,72 @@
+{
+ "clip_id": "UztuiHbZvCw_000991",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UztuiHbZvCw_000991.events.json",
+  "video": "UztuiHbZvCw_000991.video_tags.json",
+  "caption": "UztuiHbZvCw_000991.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.95
+    },
+    {
+     "start": 9.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person eating on screen, close-up of face and mouth",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing, biting and crunch events are merged as one eating sound. The caption describes crunching and chewing, and the video shows a person eating in close-up, so the source is visible."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "Two brief events at confidence 0.12 from both taggers, not mentioned by the caption and with no clear source. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, and no speech events were tagged. The video says the person is speaking on screen, but the audio shows no speech, so this is not treated as a separate sound. The 9.8-10.01s crunch has near-zero PANNs confidence (0.01) but is merged into the eating sound because BEATs and the caption support it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2784,
+  "output_tokens": 1142
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx3xDpGAZHRFYpbEK"
+}

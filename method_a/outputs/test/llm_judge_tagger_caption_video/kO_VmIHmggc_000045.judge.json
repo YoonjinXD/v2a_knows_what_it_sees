@@ -1,0 +1,65 @@
+{
+ "clip_id": "kO_VmIHmggc_000045",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kO_VmIHmggc_000045.events.json",
+  "video": "kO_VmIHmggc_000045.video_tags.json",
+  "caption": "kO_VmIHmggc_000045.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping and song",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Squawk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a bird perched against an orange background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The Bird label (confidence 0.48, both taggers) and the overlapping bird vocalization and chirp events cover 0 to 8.65 s, and the caption describes continuous chirping. The video shows a bird that may be vocalizing, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "domestic animal sound",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.95,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A single brief event of 0.35 s with confidence 0.3. PANNs scores it at only 0.08 while BEATs scores it at 0.53, the caption does not mention it, and no other animal is visible apart from the bird."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The only visible source is a bird, which matches the bird sounds in the audio. The squawk event is weak and was merged into the bird sound. No speech or music is reported by the audio or caption, so no off-screen sounds are removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2834,
+  "output_tokens": 1034
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyyJKLvGxSoZSa1uT"
+}

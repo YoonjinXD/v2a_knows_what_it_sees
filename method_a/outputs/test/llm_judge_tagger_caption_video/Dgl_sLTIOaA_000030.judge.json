@@ -1,0 +1,45 @@
+{
+ "clip_id": "Dgl_sLTIOaA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Dgl_sLTIOaA_000030.events.json",
+  "video": "Dgl_sLTIOaA_000030.video_tags.json",
+  "caption": "Dgl_sLTIOaA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hissing sound",
+   "audioset_labels": [
+    "Hiss",
+    "Steam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "Hiss and Steam are hierarchy-related duplicates over the same span, both weakly heard by PANNs and BEATs (confidence about 0.3). The caption describes loud continuous hissing, which supports a real sound, but the taggers are weak and no steam or hissing source is visible (a person is working on a circuit board), so the evidence conflicts."
+  }
+ ],
+ "notes": "No speech or music reported by the caption or taggers. The hissing is the only candidate sound and is left uncertain rather than removed, because the tagger confidence is low and no visible source was identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2434,
+  "output_tokens": 710
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyzY851R3EyUqkBNd"
+}

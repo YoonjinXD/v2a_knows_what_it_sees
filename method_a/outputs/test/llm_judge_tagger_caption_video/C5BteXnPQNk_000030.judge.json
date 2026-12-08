@@ -1,0 +1,96 @@
+{
+ "clip_id": "C5BteXnPQNk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C5BteXnPQNk_000030.events.json",
+  "video": "C5BteXnPQNk_000030.video_tags.json",
+  "caption": "C5BteXnPQNk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping (weak, with minor animal/outdoor hits)",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events have low confidence (0.09 to 0.16) and are only weakly heard by both taggers. The caption does not mention birds, and no birds or animals are visible on screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected (0.54 confidence, both taggers) and the caption confirms a man speaking, but it is not a voice-over. The video shows zero people and no one speaking on screen, only a tractor, so the speaker is off-screen."
+  },
+  {
+   "name": "motorbike engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorbike engine",
+   "reason": "Only the caption reports a motorbike engine at the start, with no audio event to time it. No motorbike is visible; the tractor's idling engine is a possible but unconfirmed source."
+  },
+  {
+   "name": "car driving by",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine passing",
+   "reason": "Only the caption reports a car driving by, with no supporting audio event and no vehicle other than the stationary tractor visible on screen."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound and it is off-screen, since no people are visible. The bird/animal events are weak and likely false detections. The caption's motorbike and car sounds have no timing and are kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2730,
+  "output_tokens": 1815
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzXHTWCNkudF2oT4X"
+}

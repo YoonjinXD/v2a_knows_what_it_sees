@@ -1,0 +1,47 @@
+{
+ "clip_id": "__tbvLNH6FI_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "__tbvLNH6FI_000110.events.json",
+  "video": "__tbvLNH6FI_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (harpsichord/keyboard)",
+   "audioset_labels": [
+    "Harpsichord",
+    "Music",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Harpsichord and Music are tagged across the full clip (confidence 0.48 and 0.59, beats_conf 0.78 and 0.71), and the short Keyboard events are hierarchy duplicates of the same sound. The video is a static image of musical notes and loops with no instrument or performer visible, so the music is added in editing and its source is off screen."
+  }
+ ],
+ "notes": "Only one distinct sound. The Keyboard (musical) events are merged into the harpsichord/music sound. The 4.5-5.1 s keyboard event is weak on its own but falls within the continuous music span, so it does not need separate handling.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2082,
+  "output_tokens": 681
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMvzMeaNi9vESumS"
+}

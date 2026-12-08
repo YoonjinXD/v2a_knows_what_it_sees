@@ -1,0 +1,46 @@
+{
+ "clip_id": "hMsu6w5Ay44_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hMsu6w5Ay44_000030.events.json",
+  "video": "hMsu6w5Ay44_000030.video_tags.json",
+  "caption": "hMsu6w5Ay44_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves (clip-clop, trotting/galloping)",
+   "audioset_labels": [
+    "Clip-clop",
+    "Animal",
+    "Horse"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "horse with rider galloping through pasture",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Clip-clop, Animal and Horse taggers agree over the clip (confidences 0.45-0.57, PANNs stronger than BEATs), and the caption describes horse trotting and galloping while the video shows a horse galloping in view."
+  }
+ ],
+ "notes": "The three tagger labels are hierarchy duplicates of one hoof-sound event and were merged. The caption's walking and trotting descriptions are consistent with the same hoof sounds. No speech or music reported by either source. The overlay flag does not change the verdict since the horse sound source is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2487,
+  "output_tokens": 321
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux13HdzPaCHp8VRXoR"
+}

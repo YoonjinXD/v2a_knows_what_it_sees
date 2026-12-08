@@ -1,0 +1,65 @@
+{
+ "clip_id": "fMRkwcjjozw_000250",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fMRkwcjjozw_000250.events.json",
+  "video": "fMRkwcjjozw_000250.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the full clip at 0.62 confidence, with both taggers agreeing (PANNs 0.48, BEATs 0.77). No instrument or performer is visible, and no one is speaking or singing on screen, so the music is likely added in editing."
+  },
+  {
+   "name": "percussion or instrument hits",
+   "audioset_labels": [
+    "Musical instrument",
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "The instrument, drum and percussion events are all low confidence (0.10 to 0.23) and short, with the drum and percussion hits weakly scored. No musical instrument is visible, so the audio evidence is too weak to confirm these sounds."
+  }
+ ],
+ "notes": "The clip shows a makeup artist applying eye makeup, with only brush and container sounds plausible on screen; those are not tagged. Music is the only sound with substantial confidence and is treated as off-screen background music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2207,
+  "output_tokens": 814
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5KZY9XuCvewavMh"
+}

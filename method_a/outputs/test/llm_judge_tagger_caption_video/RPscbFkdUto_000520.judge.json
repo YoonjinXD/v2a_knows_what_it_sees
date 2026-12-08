@@ -1,0 +1,112 @@
+{
+ "clip_id": "RPscbFkdUto_000520",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RPscbFkdUto_000520.events.json",
+  "video": "RPscbFkdUto_000520.video_tags.json",
+  "caption": "RPscbFkdUto_000520.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Both taggers and the caption support rain, but the taggers are weak (about 0.24 to 0.32). The video shows a waterfall, which could explain a water sound, but no rain falling is visible, so the source is unclear."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "thunder",
+   "reason": "Both taggers (about 0.42 to 0.45) and the caption report distant thunder that grows louder. The video shows a forest campsite and waterfall with no storm, sky or lightning, so nothing on screen produces it."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two brief events at about 0.07 to 0.09 confidence, with weak beats scores of 0.01 to 0.05. The caption does not mention waves or surf, so the evidence is too weak to believe."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single brief event at 0.07 confidence, heard only by PANNs (0.11) with BEATs at 0.03. The caption does not mention it."
+  }
+ ],
+ "notes": "The caption reports no speech and no music, so no voice-over or background score is listed. The video shows a person speaking on screen, but no speech event or caption speech supports it, so no speech sound is listed. The rain and thunder spans are taken from the tagger events, and the raindrop and thunderstorm events were merged into rain and thunder.",
+ "remove": [
+  "thunder"
+ ],
+ "usage": {
+  "input_tokens": 3111,
+  "output_tokens": 1950
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXjJj6Bg9SwRLkaP"
+}

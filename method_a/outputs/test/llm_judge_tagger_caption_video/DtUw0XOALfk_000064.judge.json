@@ -1,0 +1,85 @@
+{
+ "clip_id": "DtUw0XOALfk_000064",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DtUw0XOALfk_000064.events.json",
+  "video": "DtUw0XOALfk_000064.video_tags.json",
+  "caption": "DtUw0XOALfk_000064.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Background music (Latin jazz with drums)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man playing a drum kit in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected by the taggers (confidence 0.45, BEATs 0.57) and the caption confirms music that is not a background score. The drums that drive the music are visibly played by the drummer, so the source is shown."
+  },
+  {
+   "name": "Drum kit playing",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "drummer playing the drum kit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Many overlapping drum-kit labels from both taggers (confidences 0.15-0.32) fit the caption's drum kit and drum roll, and the video shows a man playing drums. The source is visible."
+  },
+  {
+   "name": "Cowbell",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "The caption describes a cowbell ringing at the start and end, but no audio event supports it and no cowbell is visible on screen, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is absent per the caption and the video shows no one speaking. The drum sounds and music are on screen. The cowbell is caption-only and is not removed. The taggers' confidences are generally low, but the labels agree on the drum sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3488,
+  "output_tokens": 1572
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzL89QjruUrAjpenA"
+}

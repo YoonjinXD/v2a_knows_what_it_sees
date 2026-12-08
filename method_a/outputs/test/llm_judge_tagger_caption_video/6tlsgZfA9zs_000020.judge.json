@@ -1,0 +1,111 @@
+{
+ "clip_id": "6tlsgZfA9zs_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6tlsgZfA9zs_000020.events.json",
+  "video": "6tlsgZfA9zs_000020.video_tags.json",
+  "caption": "6tlsgZfA9zs_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is detected at 0.59 confidence by both taggers and the caption reports instrumental music without a background-score flag. The only visible instrument is a drum, and the melody (described as santur) has no visible source, so the evidence conflicts."
+  },
+  {
+   "name": "plucked string melody",
+   "audioset_labels": [
+    "Guitar",
+    "Acoustic guitar",
+    "Plucked string instrument",
+    "Zither"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    },
+    {
+     "start": 1.85,
+     "end": 2.1
+    },
+    {
+     "start": 2.4,
+     "end": 5.1
+    },
+    {
+     "start": 8.85,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "plucked string instrument",
+   "reason": "Zither and plucked-string events are heard at moderate confidence (about 0.3 mean, with zither strongly tagged by BEATs), and the caption describes a zither or plucked melody. No zither, guitar or other plucked instrument is visible; only a drum is shown."
+  },
+  {
+   "name": "brief guitar or mandolin hits",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "These short events have very low confidence (0.06 to 0.13) and are weakly supported by one or both taggers, and the caption does not mention them."
+  }
+ ],
+ "notes": "The clip is a static image of a dancing woman and seated musicians. The visible drum is a possible source of a rhythmic beat, but no drum audio event or caption mention supports it, so it was not listed as a sound. No speech is reported.",
+ "remove": [
+  "plucked string instrument"
+ ],
+ "usage": {
+  "input_tokens": 3081,
+  "output_tokens": 1801
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzs7w2TyZj9xEpJrB"
+}

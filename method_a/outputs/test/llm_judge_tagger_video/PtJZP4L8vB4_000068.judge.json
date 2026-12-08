@@ -1,0 +1,46 @@
+{
+ "clip_id": "PtJZP4L8vB4_000068",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PtJZP4L8vB4_000068.events.json",
+  "video": "PtJZP4L8vB4_000068.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [
+    "Bicycle bell",
+    "Bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bicycle bell",
+   "reason": "Both taggers hear a bell over 1.6-4.15 s at moderate confidence (mean 0.30; PANNs 0.25, BEATs 0.36). The static clock and circuit-board frames show no bicycle or bell, so the source is not on screen. The separate 'Bell' event (3.2-3.5 s, conf 0.07) falls inside this span and is merged into it."
+  }
+ ],
+ "notes": "The video is a static image with overlays, and no bicycle or bell is depicted. The evidence is low-confidence, so the removal decision is less certain than the verdict suggests.",
+ "remove": [
+  "bicycle bell"
+ ],
+ "usage": {
+  "input_tokens": 1970,
+  "output_tokens": 1047
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iZLb7akuMo8G62gi"
+}

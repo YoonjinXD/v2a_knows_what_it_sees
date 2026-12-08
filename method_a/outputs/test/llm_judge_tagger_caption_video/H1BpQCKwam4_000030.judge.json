@@ -1,0 +1,67 @@
+{
+ "clip_id": "H1BpQCKwam4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H1BpQCKwam4_000030.events.json",
+  "video": "H1BpQCKwam4_000030.video_tags.json",
+  "caption": "H1BpQCKwam4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person adjusting knobs and buttons on a synthesizer, drum machine and synthesizer visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electronic music",
+   "reason": "The Music tagger is confident (0.76) across the whole clip, and the caption describes synth, bass and drum-machine music. The video shows a person playing a synthesizer and a drum computer, so the music has a visible source."
+  },
+  {
+   "name": "electronic beeps and clicks",
+   "audioset_labels": [
+    "Electronic music"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "synthesizer knobs and buttons being adjusted",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electronic beeps",
+   "reason": "The two low-confidence Electronic music events (0.2 and 0.17) are weak and overlap the main Music event, so they look like duplicates or false detections. The caption's beeps and hum are not clearly supported by the tagger events."
+  }
+ ],
+ "notes": "No speech is present, and the music is not a background score because the source is visible. The Electronic music events are hierarchy duplicates of the Music event with low confidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2633,
+  "output_tokens": 472
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjSE59n9XVWnjHUi"
+}

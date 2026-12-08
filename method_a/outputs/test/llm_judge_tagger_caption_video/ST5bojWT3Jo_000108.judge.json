@@ -1,0 +1,56 @@
+{
+ "clip_id": "ST5bojWT3Jo_000108",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ST5bojWT3Jo_000108.events.json",
+  "video": "ST5bojWT3Jo_000108.video_tags.json",
+  "caption": "ST5bojWT3Jo_000108.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip (Speech conf 0.52, both taggers around 0.5) and the caption confirms a man speaking. The video shows one person holding a knife who is not speaking on screen, and the caption reports no voice-over, so the source is unclear. The weak 'Male speech' event at 1.9-2.9s (conf 0.09) is a hierarchy duplicate of Speech and was merged into it."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical fan",
+   "reason": "Only the caption mentions a mechanical fan, with no matching audio event and no timing. No fan is visible in the video, but the sound is unconfirmed, so it is not removed."
+  }
+ ],
+ "notes": "The video shows a person examining a knife, with possible clinking or tapping sounds that appear in neither the audio events nor the caption, so they are not listed. The speech verdict is left uncertain because no on-screen speaker is visible and the caption does not describe a voice-over.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2404,
+  "output_tokens": 1152
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy5U9y7PEzJAtpS1m"
+}

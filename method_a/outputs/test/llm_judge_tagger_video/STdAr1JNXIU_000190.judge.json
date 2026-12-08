@@ -1,0 +1,70 @@
+{
+ "clip_id": "STdAr1JNXIU_000190",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "STdAr1JNXIU_000190.events.json",
+  "video": "STdAr1JNXIU_000190.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "helicopter and aircraft engine noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Helicopter",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "A military helicopter flying low over a grassy field with trees in the background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "helicopter engine",
+   "reason": "The video shows a helicopter flying over the field for the whole clip, and both taggers hear aircraft or engine sound across the clip, so the source is visible. The brief helicopter and jet engine events are weak but agree with the main aircraft sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.2,
+     "end": 6.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "No people are on screen, so a speech source is not visible. The taggers disagree strongly: BEATs scores it at about 0.55 to 0.57, while PANNs scores it near zero (0.01 and 0.13), so the evidence is too conflicted to remove it."
+  }
+ ],
+ "notes": "Most aircraft-related events overlap and were merged into one helicopter sound. The clip has no people on screen, and the speech detections are the only ambiguous case.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2711,
+  "output_tokens": 1299
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1igHHyLFHQN76VL3j"
+}

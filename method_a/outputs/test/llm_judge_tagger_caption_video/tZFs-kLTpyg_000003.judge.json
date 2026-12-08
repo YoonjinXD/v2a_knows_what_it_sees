@@ -1,0 +1,142 @@
+{
+ "clip_id": "tZFs-kLTpyg_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tZFs-kLTpyg_000003.events.json",
+  "video": "tZFs-kLTpyg_000003.video_tags.json",
+  "caption": "tZFs-kLTpyg_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement and horn",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Train horn",
+    "Clickety-clack",
+    "Train whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "silver train with red and blue stripes moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Train, rail transport and railroad car tags are strong (confidence 0.53 to 0.62), and train horn is 0.45. The caption also describes a train horn and a moving train, and the video shows a moving train. The weak whistle and clickety-clack events are merged here."
+  },
+  {
+   "name": "vehicle rumble",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "moving train on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "Vehicle tags are weak (0.16 to 0.25) but the visible train is moving for the whole clip, so the sound is plausibly the train itself."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "trees surrounding the railway, possibly moving in wind",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption mentions wind blowing, but the wind tags are very weak (0.07) and short. Wind is not clearly visible as a source, so the verdict is uncertain."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf tags are very weak (0.07 to 0.12) and inconsistent between the two taggers (PANNs 0.23, BEATs 0.01). The caption and video show no sea or waves."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief speech tag at 0.2 confidence is contradicted by the caption, which reports no speech, and no people are visible on screen."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "The caption mentions a bell ringing, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "The clip is a train passing with weak, uncertain ambient sounds. The train is visible throughout, so the train sounds are on-screen. Nothing is removed because no sound is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3304,
+  "output_tokens": 2369
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzdUr4bSqnS3XkAPi"
+}

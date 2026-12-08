@@ -1,0 +1,90 @@
+{
+ "clip_id": "9pgSPM4_wjM_000540",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9pgSPM4_wjM_000540.events.json",
+  "video": "9pgSPM4_wjM_000540.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Scary music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music and scary music are heard across most of the clip, but no instrument or performer is visible; the scene shows only a person falling into a pool, and the video has edited overlays, so the score was likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 0.9
+    },
+    {
+     "start": 1.3,
+     "end": 1.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both speech events are short and low-confidence (about 0.28-0.29), with PANNs nearly silent (0.02-0.03); no one is on screen to speak."
+  },
+  {
+   "name": "rumble",
+   "audioset_labels": [
+    "Rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "low rumble",
+   "reason": "One brief event with confidence 0.28, heard only by BEATs (PANNs 0.0), so the audio evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The splash and bubble sounds suggested by the video description have no matching tagger events, so they are not listed. The second Scary music event (0.16 confidence) is merged into background music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2313,
+  "output_tokens": 1119
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1MYbMuvMzm5znSH"
+}

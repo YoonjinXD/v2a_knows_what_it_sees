@@ -1,0 +1,87 @@
+{
+ "clip_id": "mhRdop55WeQ_000300",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mhRdop55WeQ_000300.events.json",
+  "video": "mhRdop55WeQ_000300.video_tags.json",
+  "caption": "mhRdop55WeQ_000300.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "folk music",
+   "audioset_labels": [
+    "Music",
+    "Traditional music",
+    "Folk music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing tambourine, woman playing double bass, woman singing (instruments visible and played on screen)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "folk music",
+   "reason": "Music is reported by both taggers over the whole clip (conf 0.62) and by the caption, and the video shows the tambourine and double bass being played along with a singer, so the music has visible sources."
+  },
+  {
+   "name": "female singing voice",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "woman singing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "female singing voice",
+   "reason": "The caption describes a woman singing and the video shows a singer on screen; the tagger event is brief and weak (conf 0.18) but the visible singer supports it."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 0.65
+    },
+    {
+     "start": 0.9,
+     "end": 1.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Two brief violin events have low confidence (0.3 and 0.28) with very weak PANNs scores (0.07 and 0.04), and no violin is visible; the caption mentions violin only in its general description of the music."
+  }
+ ],
+ "notes": "The folk music bed is the main sound and is visibly produced by the tambourine, double bass and singer, so nothing is removed. Generic Traditional, Folk and Musical instrument tags were merged into the music entry. The caption's speech answer is no, so no voice-over is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2974,
+  "output_tokens": 1572
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDvXBUA7RfaTdbqS"
+}

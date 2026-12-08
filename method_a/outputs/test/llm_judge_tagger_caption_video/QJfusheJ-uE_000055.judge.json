@@ -1,0 +1,71 @@
+{
+ "clip_id": "QJfusheJ-uE_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QJfusheJ-uE_000055.events.json",
+  "video": "QJfusheJ-uE_000055.video_tags.json",
+  "caption": "QJfusheJ-uE_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit and percussion playing",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Music",
+    "Drum kit",
+    "Snare drum",
+    "Bass drum",
+    "Drum roll",
+    "Rimshot",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in pink shirt playing a drum set (snare drum, tom-tom, cymbal visible)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Both taggers hear drums and percussion across the whole clip, and the caption describes solo percussion. The video shows a man playing a visible drum set, so the sound has an on-screen source."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Only BEATs hears a cowbell (0.64) and PANNs scores it at 0.01. No cowbell is visible or mentioned by the caption, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "No speech, voice-over or background score is reported, so no off-screen sounds are removed. The clip is a solo percussion performance by the visible drummer, and the LP logo overlay does not affect the judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3733,
+  "output_tokens": 1047
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCdkJEuwHhw66aAp"
+}

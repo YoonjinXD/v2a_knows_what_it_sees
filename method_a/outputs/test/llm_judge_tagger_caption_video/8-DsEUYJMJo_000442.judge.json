@@ -1,0 +1,103 @@
+{
+ "clip_id": "8-DsEUYJMJo_000442",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8-DsEUYJMJo_000442.events.json",
+  "video": "8-DsEUYJMJo_000442.video_tags.json",
+  "caption": "8-DsEUYJMJo_000442.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 5.45,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "baby birds in a nest opening their beaks wide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Three taggers fire on two short events at low confidence (about 0.24 to 0.32), and the caption also describes a bird chirping. The birds are visible in the nest with beaks open, so the source is on screen; the weak taggers keep this from being a strong detection, but it is not removed either way."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger fires across the whole clip (confidence 0.56, BEATs 0.69), and the caption reports music that is a background score with a synthesizer. No instrument or performer is visible, and the video shows only birds in a nest, so the music is added in editing."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no audio event and no timing. No dog is visible, so the evidence is too thin to decide, and it is not removed."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Only the caption mentions a rooster crowing, with no audio event and no timing. No rooster is visible, so the evidence is too thin to decide, and it is not removed."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Only the caption mentions a chicken clucking, with no audio event and no timing. No chickens are visible, so the evidence is too thin to decide, and it is not removed."
+  }
+ ],
+ "notes": "The caption's sequence (bird, dog, rooster, chicken) does not match the taggers, which only detect birds and music. Only the music is removed as off-screen; the caption-only animal sounds are uncertain and kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2861,
+  "output_tokens": 1586
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztN74Ym2ok4tUdRB"
+}

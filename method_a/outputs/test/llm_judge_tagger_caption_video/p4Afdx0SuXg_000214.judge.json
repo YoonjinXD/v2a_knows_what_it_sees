@@ -1,0 +1,109 @@
+{
+ "clip_id": "p4Afdx0SuXg_000214",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p4Afdx0SuXg_000214.events.json",
+  "video": "p4Afdx0SuXg_000214.video_tags.json",
+  "caption": "p4Afdx0SuXg_000214.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man outdoors speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (conf 0.6 and 0.5, both taggers agree) match the caption's man speaking at the start, and the video shows one person who is speaking on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief Animal event with confidence 0.11 (PANNs 0.15, BEATs 0.07) is weak and unsupported by the caption or the video."
+  },
+  {
+   "name": "birds chirping",
+   "audioset_labels": [
+    "Bird",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes birds chirping at the end and the taggers agree, but the low-confidence events (0.1 and 0.08) are short and no birds are visible in the grassy, tree-lined scene."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "The caption mentions a zipper being opened and closed, but no audio event supports it and it has no timing. The video shows a person holding a small object, which could make such a sound."
+  },
+  {
+   "name": "knife use",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "knife cutting",
+   "reason": "The caption mentions the sound of a knife being used, but no audio event supports it and it has no timing. The video shows no knife, only a small rectangular object held by the person."
+  }
+ ],
+ "notes": "Speech is well established and on screen. The bird sounds are judged off screen from the caption and taggers, though their confidence is low. The zipper and knife sounds come from the caption alone and are kept as uncertain, so they are not removed.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 1958
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzakmXq21JB2bavB4"
+}

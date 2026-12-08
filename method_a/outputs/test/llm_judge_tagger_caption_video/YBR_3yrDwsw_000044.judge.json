@@ -1,0 +1,117 @@
+{
+ "clip_id": "YBR_3yrDwsw_000044",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YBR_3yrDwsw_000044.events.json",
+  "video": "YBR_3yrDwsw_000044.video_tags.json",
+  "caption": "YBR_3yrDwsw_000044.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "motorboat engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Both taggers give weak Vehicle scores (0.15 and 0.17) on two events, and the caption describes a motorboat engine. The only visible source is a Ryobi planer on grass, which does not match a boat engine, so the evidence conflicts."
+  },
+  {
+   "name": "brief vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two very brief Vehicle events with confidence 0.06 to 0.07, weak in both taggers, and the caption does not mention them."
+  },
+  {
+   "name": "blender",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blender motor",
+   "reason": "One brief Blender event with confidence 0.09, not heard strongly by either tagger and not mentioned in the caption or visible in the video."
+  },
+  {
+   "name": "vacuum cleaner",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "A 0.3 second Vacuum cleaner event with confidence 0.12, too brief and weak to trust, and not supported by the caption or the video."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Only the caption mentions water splashing, with no matching audio event and no timing, so it cannot be confirmed or removed."
+  }
+ ],
+ "notes": "The planer's squeal and sawdust are possible sounds from the video description only, with no matching audio event, so they are not listed. The whole clip has very weak tagger evidence, and the caption's motorboat description conflicts with the visible planer.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2689,
+  "output_tokens": 2209
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGrDtsrGDeKzGTem"
+}

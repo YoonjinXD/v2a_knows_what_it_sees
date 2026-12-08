@@ -1,0 +1,79 @@
+{
+ "clip_id": "uDM71cr5TDw_000189",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uDM71cr5TDw_000189.events.json",
+  "video": "uDM71cr5TDw_000189.video_tags.json",
+  "caption": "uDM71cr5TDw_000189.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "orchestra members playing strings, brass, woodwinds and percussion on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestra music",
+   "reason": "Music is detected across the whole clip with 0.67 confidence (both taggers agree), and the caption describes a symphony orchestra. The video shows an orchestra performing with visible instruments, so the music is on screen."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.4,
+     "end": 6.35
+    },
+    {
+     "start": 6.6,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "percussion section of the orchestra on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "timpani drum",
+   "reason": "Two timpani events are heard with moderate BEATs confidence (about 0.6) but weak PANNs scores; the caption mentions timpani and percussion is visible in the orchestra. Leaning on-screen since the source is visible."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption mentions a loud explosion and low rumble, but no audio event supports it and it has no timing. It is not removed."
+  }
+ ],
+ "notes": "Tagger events at 5.2 to 5.75 (Orchestra) and 5.6 to 5.4 (Classical music) are weak and overlap the timpani hit; they are merged into the orchestral music and timpani sounds rather than separate sources. The Scary music event (0.08 confidence) is too weak and is dropped. The video has edited overlays, but no off-screen source is evident. The timpani is only weakly supported by PANNs, so its verdict rests on the visible percussion.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2917,
+  "output_tokens": 683
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzr8LaC1HVbZAN4Aa"
+}

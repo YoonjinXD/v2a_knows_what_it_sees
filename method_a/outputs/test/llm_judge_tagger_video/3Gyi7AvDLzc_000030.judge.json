@@ -1,0 +1,92 @@
+{
+ "clip_id": "3Gyi7AvDLzc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3Gyi7AvDLzc_000030.events.json",
+  "video": "3Gyi7AvDLzc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bluegrass music (banjo, guitar, plucked strings)",
+   "audioset_labels": [
+    "Banjo",
+    "Bluegrass",
+    "Country",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.5
+    },
+    {
+     "start": 6.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band members playing guitars, double bass and mandolin under a canopy",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo and guitar playing",
+   "reason": "A band with visible guitars, mandolin and double bass is performing, so the instrumental bluegrass sound has a visible source; the banjo is not explicitly seen but the ensemble is playing instruments of this type."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band members playing instruments",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "live band music",
+   "reason": "Music is tagged across the whole clip with high confidence from both taggers, and a band is visibly playing instruments throughout."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "people on screen singing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "The video reports singing on screen, which fits the brief low-confidence singing event, though the event itself is weak."
+  }
+ ],
+ "notes": "Most events are weak per-model detections but are consistent with a visible bluegrass band; the banjo and guitar tags overlap the instrumental music. Nothing is removed because the sources are visible or the evidence is too thin to judge as off-screen. The short low-confidence singing event is kept as on_screen since singing is visible; it could be a false detection given its weak score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3298,
+  "output_tokens": 670
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDUbVGGEr34S1sbH"
+}

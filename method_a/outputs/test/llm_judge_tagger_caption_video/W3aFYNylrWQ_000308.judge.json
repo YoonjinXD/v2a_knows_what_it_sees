@@ -1,0 +1,87 @@
+{
+ "clip_id": "W3aFYNylrWQ_000308",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "W3aFYNylrWQ_000308.events.json",
+  "video": "W3aFYNylrWQ_000308.video_tags.json",
+  "caption": "W3aFYNylrWQ_000308.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected from 0.95 s to the end by both taggers (0.38 PANNs, 0.61 BEATs), and the caption reports a woman speaking and then a man speaking. The video shows no people, and the game scene is a static image, so the speakers are not on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "start": 1.75,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 4.5
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Four brief music events have low confidence (0.25 to 0.37), and PANNs scores are weak (0.07 to 0.37). The caption says no music is present, and no instrument or performer is visible, so the detections are inconsistent."
+  },
+  {
+   "name": "burp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burp",
+   "reason": "The caption mentions a loud burp between the two speakers, but no audio event supports it and it has no timing. Nothing on screen could produce it, but the evidence is too thin to decide, so it is kept."
+  }
+ ],
+ "notes": "The speech is clearly off-screen and is the only removal candidate. The weak music events may be spurious, but the 7.05 to 8.65 s event is the strongest of them, so it is worth checking if the music detections matter. The video has on-screen text overlays and no visible sound sources.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2600,
+  "output_tokens": 1249
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVVkPkJMUPNLN3ZF"
+}

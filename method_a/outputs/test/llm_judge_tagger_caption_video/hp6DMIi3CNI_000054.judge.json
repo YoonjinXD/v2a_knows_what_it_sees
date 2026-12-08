@@ -1,0 +1,91 @@
+{
+ "clip_id": "hp6DMIi3CNI_000054",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hp6DMIi3CNI_000054.events.json",
+  "video": "hp6DMIi3CNI_000054.video_tags.json",
+  "caption": "hp6DMIi3CNI_000054.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Two bark episodes are heard at moderate confidence (about 0.2 to 0.3) from both taggers, and the caption describes two dog barks. The video shows a girl cleaning a blackboard in a classroom and no dog, so the source is not on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger reports speech from 4.5 s to the end (beats 0.61, panns 0.35) and the caption confirms speech with no voice-over. The only person on screen is the girl, who is not speaking on screen, so the speaker is not visible."
+  },
+  {
+   "name": "cupboard open or close",
+   "audioset_labels": [
+    "Cupboard open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cupboard door",
+   "reason": "One brief event at 3.5 to 3.85 s with very low confidence (0.08; beats 0.02) and no support from the caption."
+  }
+ ],
+ "notes": "The video's possible scratching or dripping sounds come from the vision model's guesses, not from audio events or the caption, so they are not listed as sounds. The speech verdict is off_screen because the speaker is not visible and the caption reports no voice-over. The clip is a classroom with no visible dog.",
+ "remove": [
+  "dog barking",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3034,
+  "output_tokens": 1446
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzaWKXZffqDYjFBrN"
+}

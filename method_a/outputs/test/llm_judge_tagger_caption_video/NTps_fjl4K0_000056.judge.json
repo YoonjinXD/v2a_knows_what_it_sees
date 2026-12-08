@@ -1,0 +1,79 @@
+{
+ "clip_id": "NTps_fjl4K0_000056",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NTps_fjl4K0_000056.events.json",
+  "video": "NTps_fjl4K0_000056.video_tags.json",
+  "caption": "NTps_fjl4K0_000056.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gargling",
+   "audioset_labels": [
+    "Gargling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "gargling",
+   "reason": "Two Gargling events with moderate confidence (about 0.52 and 0.56, both taggers agree) are also named in the caption. The video shows two people standing and moving slightly, with no mouth or gargling action depicted, so the source is not shown."
+  },
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Three Speech events are merged into one sound. PANNs scores are near zero (0.01 to 0.09) while BEATs is about 0.6, so the taggers conflict. The caption's free description mentions a woman speaking, but its yes/no speech answer is false. The people on screen are not speaking, so the evidence is too conflicting to decide and it is kept."
+  },
+  {
+   "name": "door opening",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Only the caption mentions a door opening, with no matching audio event and no timing. No door is visible in the video, so it may not be there and is kept."
+  }
+ ],
+ "notes": "The clip has an edited overlay, and the video shows two people against a pink backdrop with no visible sound-producing action matching the audio. The gargling is removed as off-screen, while the speech and door opening are kept as uncertain because the evidence conflicts or is thin.",
+ "remove": [
+  "gargling"
+ ],
+ "usage": {
+  "input_tokens": 2597,
+  "output_tokens": 1611
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSmh8DvaNSfeBJ92"
+}

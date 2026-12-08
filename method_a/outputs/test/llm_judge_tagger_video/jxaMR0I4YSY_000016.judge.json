@@ -1,0 +1,73 @@
+{
+ "clip_id": "jxaMR0I4YSY_000016",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jxaMR0I4YSY_000016.events.json",
+  "video": "jxaMR0I4YSY_000016.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "car or vehicle engine noise",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Motor vehicle (road)",
+    "Race car, auto racing",
+    "Skidding",
+    "Tire squeal",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cars parked or moving in the parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels cover 0-4.8s with moderate confidence (Vehicle 0.45, Car 0.35), and the video shows cars parked or moving in the lot, so the source is visible. Skidding and tire squeal are weak and overlap the same event. A later Vehicle event at 6.4-9.6s is weak (0.13) but consistent with the visible cars."
+  },
+  {
+   "name": "thunderstorm or rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "One brief 1-second event with low confidence (0.07-0.12); BEATS scores are near zero (0.01-0.02) and the scene shows a sunny parking lot with no storm visible. The audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The clip shows a parking lot with cars and no people. The only plausible sound is vehicle noise, which is on screen. The thunder or rain event is a weak false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2533,
+  "output_tokens": 1158
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ibpMtFxfrE69izTN"
+}

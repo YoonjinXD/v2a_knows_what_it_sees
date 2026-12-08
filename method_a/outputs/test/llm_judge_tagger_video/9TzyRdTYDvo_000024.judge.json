@@ -1,0 +1,70 @@
+{
+ "clip_id": "9TzyRdTYDvo_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9TzyRdTYDvo_000024.events.json",
+  "video": "9TzyRdTYDvo_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Cat",
+    "Growling",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "large brown dog being petted by a person in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and domestic-animal events are heard at 2.25-3.2 s and 4.15-6.1 s, with Dog and Growling labels, and a large brown dog is visible throughout, so the source is on screen. The Cat and Canidae labels are weak and are merged as the same dog sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief 0.2 s event with confidence 0.27, where PANNs gives only 0.03 and BEATs 0.52. The taggers disagree and no person speaks on screen, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The video shows a person petting a dog, and the people analysis reports no speech or singing on screen. The only soft petting noise is not tagged, so no sound is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2500,
+  "output_tokens": 1069
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9HavcUeCtduJUGQ"
+}

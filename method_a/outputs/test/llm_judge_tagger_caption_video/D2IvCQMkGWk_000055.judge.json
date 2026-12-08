@@ -1,0 +1,110 @@
+{
+ "clip_id": "D2IvCQMkGWk_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D2IvCQMkGWk_000055.events.json",
+  "video": "D2IvCQMkGWk_000055.video_tags.json",
+  "caption": "D2IvCQMkGWk_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tractor engine idling",
+   "audioset_labels": [
+    "Vehicle",
+    "Engine",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Engine knocking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 7.35
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "orange tractor being driven down the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine idling",
+   "reason": "Engine and idling events from both taggers (confidences 0.13-0.38) match the caption's truck engine idling, and a tractor is visibly driving through the clip. The engine sound has a visible source, so it stays."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 3.5
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events from both taggers (confidences 0.28-0.45) and the caption's man speaking in the background agree that speech is present. A man is visible driving, but the video model reports no speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A single brief event at confidence 0.10, with both taggers weak and the caption not mentioning a car. The evidence is too thin to believe."
+  },
+  {
+   "name": "truck",
+   "audioset_labels": [
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "A brief event at confidence 0.08 with weak agreement from the two taggers, and it overlaps the engine sound already attributed to the visible tractor. It is not supported by the caption."
+  }
+ ],
+ "notes": "The Vehicle label spans the whole clip at low confidence and was merged into the tractor engine sound. The visible tractor makes the engine sound on screen. The speech is left as uncertain because the video does not show the man speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3047,
+  "output_tokens": 1962
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4W6bVmjzXDE3NNA"
+}

@@ -1,0 +1,137 @@
+{
+ "clip_id": "00QQLLcny14_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "00QQLLcny14_000083.events.json",
+  "video": "00QQLLcny14_000083.video_tags.json",
+  "caption": "00QQLLcny14_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver buzzing",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "electric razor held by a person shaving another person's head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric shaver buzzing",
+   "reason": "Two tagger events (confidence 0.49 and 0.58) are supported by the caption's description of a shaver buzzing, and the video shows a person shaving with an electric razor."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 5.7,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "two people in the bathroom, one of whom is speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events (confidence 0.61 and 0.67) match the caption's man and woman speaking, and the video reports two people with speaking on screen."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "Single brief event with very low confidence (0.08) and no support from the caption or the video."
+  },
+  {
+   "name": "room tone",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.8
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room tone",
+   "reason": "Both events are weak (confidence 0.17) and the caption does not mention room ambience, so the evidence is too thin to believe it."
+  },
+  {
+   "name": "mains hum",
+   "audioset_labels": [
+    "Mains hum",
+    "Hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.0
+    },
+    {
+     "start": 2.85,
+     "end": 3.2
+    },
+    {
+     "start": 3.4,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mains hum",
+   "reason": "Short low-confidence events heard only by BEATs (PANNs score 0.0), with no support from the caption or the video."
+  }
+ ],
+ "notes": "The shaver buzz and speech are well established and visible. The short hum and toothbrush events are weak, single-model detections and are judged false detections. Nothing is removed because no off-screen sound is supported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3003,
+  "output_tokens": 1681
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxRmogC14hGggBKAY"
+}

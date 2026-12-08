@@ -1,0 +1,95 @@
+{
+ "clip_id": "gA4PlwSKj8A_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gA4PlwSKj8A_000039.events.json",
+  "video": "gA4PlwSKj8A_000039.video_tags.json",
+  "caption": "gA4PlwSKj8A_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "gunshot",
+   "audioset_labels": [
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "A brief event with very low confidence (0.08), and BEATs scores it at only 0.04. The caption does not mention a gunshot."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "The tagger event is weak (confidence 0.06, BEATs 0.01). The caption mentions a boom, but at the start of the clip rather than at 5.75 s, so the timing does not match."
+  },
+  {
+   "name": "Tyrannosaurus rex growl",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "Tyrannosaurus rex roaring",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dinosaur roar",
+   "reason": "The caption describes a deep growl, and the video shows a T. rex that is roaring. No audio event supports it, and the clip is a static image with an overlay, so the timing is unknown."
+  },
+  {
+   "name": "crash and thumps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crash",
+   "reason": "The caption mentions thumps and a loud crash, but no audio event or visible source supports them, and they have no timing."
+  },
+  {
+   "name": "screech",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "screech",
+   "reason": "The caption mentions a loud screech, but no audio event or visible source supports it, and it has no timing."
+  }
+ ],
+ "notes": "Both tagger events are weak, and the taggers miss the caption's described sounds. The video is a static image with an overlay, so timing cannot be verified. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2450,
+  "output_tokens": 1539
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzbk9xZ2P7fcdi6Ho"
+}

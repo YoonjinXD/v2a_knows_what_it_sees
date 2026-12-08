@@ -1,0 +1,109 @@
+{
+ "clip_id": "OAyewg0sAeY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OAyewg0sAeY_000000.events.json",
+  "video": "OAyewg0sAeY_000000.video_tags.json",
+  "caption": "OAyewg0sAeY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events have very weak PANNs confidence (0.07 and 0.11) and only moderate BEATs scores, and the caption reports no music. No instrument or performer is visible."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [
+    "Whoosh, swoosh, swish"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "whoosh sound effect",
+   "reason": "The tagger and caption both report a whoosh at the start. The video is a static image with edited overlays, and nothing depicted (the snake is not moving or producing it) makes this sound, so it looks like an added sound effect."
+  },
+  {
+   "name": "snake hiss",
+   "audioset_labels": [
+    "Hiss",
+    "Steam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.05,
+     "end": 6.3
+    },
+    {
+     "start": 9.65,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "snake hissing in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "The caption describes a hissing sound lasting a few seconds, and the video shows a snake that is hissing for the whole clip. PANNs confidence is low, but BEATs and the visible source support it."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event with very low confidence (0.07), with BEATs at 0.02 and PANNs at 0.11. The caption and video do not mention a vehicle."
+  }
+ ],
+ "notes": "The clip is a static image with overlays such as a Pro FX logo and the text 'Snake Hiss 01', which suggests a sound-effect library clip. Only the whoosh is removed. The hiss is kept because the visible snake explains it.",
+ "remove": [
+  "whoosh sound effect"
+ ],
+ "usage": {
+  "input_tokens": 2713,
+  "output_tokens": 1667
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxpLg4Q5HG5dqqEN9"
+}

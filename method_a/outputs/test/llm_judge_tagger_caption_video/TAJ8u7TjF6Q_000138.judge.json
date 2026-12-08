@@ -1,0 +1,83 @@
+{
+ "clip_id": "TAJ8u7TjF6Q_000138",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TAJ8u7TjF6Q_000138.events.json",
+  "video": "TAJ8u7TjF6Q_000138.video_tags.json",
+  "caption": "TAJ8u7TjF6Q_000138.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "writing scribble",
+   "audioset_labels": [
+    "Writing",
+    "Rub",
+    "Filing (rasp)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "hand writing with a white marker on a black surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marker writing",
+   "reason": "The caption describes repeated scratchy, tap-like writing sounds, and the video shows a hand writing with a marker. The Rub and Filing events fall inside the first writing span and are likely the same marker scratch, although the taggers weakly support them (Writing confidence 0.17, Rub and Filing mostly BEATs-only)."
+  },
+  {
+   "name": "food chopping",
+   "audioset_labels": [
+    "Chopping (food)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.3,
+     "end": 3.6
+    },
+    {
+     "start": 5.05,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chopping food",
+   "reason": "Two brief events at confidence 0.28 are heard only by BEATs (0.55), with PANNs near zero. The caption does not mention chopping and nothing in the video shows food preparation."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions soft, rhythmic breathing, but no tagger event supports it and it has no timing. The person on screen is writing and no breathing is visible, so it is too thin to decide."
+  }
+ ],
+ "notes": "The caption's loud background noise and tick sounds have no matching tagger event and were not listed separately. The writing sound is visible, so it is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2762,
+  "output_tokens": 1774
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy2jsgFhvbqZhu3mx"
+}

@@ -1,0 +1,94 @@
+{
+ "clip_id": "jGrIgDaqDR8_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jGrIgDaqDR8_000210.events.json",
+  "video": "jGrIgDaqDR8_000210.video_tags.json",
+  "caption": "jGrIgDaqDR8_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water with waves in the sea, visible from the cruise ship",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers report ocean and surf, and the caption describes waves crashing on the shore. The video shows water producing waves, so the source is visible. Tagger confidences are low, but the caption supports the sound."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption describes wind blowing, but the taggers give only brief, low-confidence events (0.06 to 0.09). Wind is not clearly visible as a source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Only the taggers report pink noise, with low confidence (0.14 and 0.11) and weak beats_conf (0.03 and 0.04). The caption does not mention it and it is likely a texture label for the ocean sound."
+  }
+ ],
+ "notes": "The clip has no speech or music per the caption and no people on screen. The ship engine noise listed as a possible sound in the video is not in the audio events or caption, so it was not added. All audio confidences are low, so the ocean verdict relies on the caption and the visible water.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2900,
+  "output_tokens": 1204
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzq8pyvzKE8DTPiqE"
+}

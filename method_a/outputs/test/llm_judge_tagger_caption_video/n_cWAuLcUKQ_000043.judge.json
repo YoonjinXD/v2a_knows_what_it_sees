@@ -1,0 +1,115 @@
+{
+ "clip_id": "n_cWAuLcUKQ_000043",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "n_cWAuLcUKQ_000043.events.json",
+  "video": "n_cWAuLcUKQ_000043.video_tags.json",
+  "caption": "n_cWAuLcUKQ_000043.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "man in dark jacket speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0-6.85s is detected by both taggers (mean 0.5) and the caption describes a man speaking first; the video shows a man speaking to two women, and the caption reports no voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music at 6.65-10.01s is detected by both taggers (mean 0.57) and the caption describes a Chinese pop song with bass, keyboard and drums. The video shows no musical instruments and no singer on screen, so the music is added in editing."
+  },
+  {
+   "name": "singing vocals",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.1,
+     "end": 7.3
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Two weak Speech events (7.1-7.3s and 8.6-10.01s) are heard mainly by BEATs, with PANNs scores near zero. The caption says a woman sings, but the caption also describes a male vocalist and the video reports no singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang, with no audio event and no timing, so it may not be present. It is never removed."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [
+    "Hiccup"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "A single brief event at 3.5-4.15s has very low confidence (0.08), with PANNs at 0.15 and BEATs at 0.01, and the caption does not mention it."
+  }
+ ],
+ "notes": "The video reports no singing on screen, which conflicts with the caption's mention of a woman singing, so the vocals are left uncertain. The man's speech is on screen, while the music is removed as an edited-in background track. The overlay flag suggests editing, which supports the off-screen music verdict.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2662,
+  "output_tokens": 1929
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzghoeWyd5DW6Ra1F"
+}

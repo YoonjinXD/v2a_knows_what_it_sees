@@ -1,0 +1,186 @@
+{
+ "clip_id": "XrfU6TmEXuA_000115",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XrfU6TmEXuA_000115.events.json",
+  "video": "XrfU6TmEXuA_000115.video_tags.json",
+  "caption": "XrfU6TmEXuA_000115.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.33 and 0.41), but the caption answers no to speech and the video shows no people, so the evidence conflicts."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes bird chirping at the start and again at the end, and the taggers hear birds at low confidence (0.09 to 0.26). The visible chickens and turkey could plausibly make these sounds, but no bird is identified on screen."
+  },
+  {
+   "name": "chicken clucking and crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "chickens grazing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "BEATs hears clucking and crowing clearly (0.51 to 0.61), and chickens are visible grazing in the clip. PANNs is weak, but the visible source matches the sound."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "chickens and a turkey on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Generic animal and domestic animal tags at low confidence (0.13 to 0.2) overlap the visible chickens and turkey, but the specific sound is unclear. Not caption-supported."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A single brief event at 0.10 confidence, with weak support from both taggers and no dog visible or mentioned in the caption."
+  },
+  {
+   "name": "rural outdoor ambience",
+   "audioset_labels": [
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low-confidence tags (0.10 to 0.14) from both labels, not supported by the caption or by a visible source."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "A single brief event at 0.06 confidence, with little tagger agreement and no caption support."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption describes a car horn honking, but no audio event supports it and it has no timing. No vehicle is visible."
+  },
+  {
+   "name": "person screaming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person screaming",
+   "reason": "The caption describes a person screaming, but no audio event supports it and it has no timing. No people are visible, and the speech tags may be related."
+  }
+ ],
+ "notes": "The chickens and turkey on screen account for the clucking and crowing. Bird sounds and speech are uncertain because the taggers are weak and the caption conflicts with them. The car horn and screaming are caption-only and are kept without removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3495,
+  "output_tokens": 3712
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxi96TsU1X5uLN3bp"
+}

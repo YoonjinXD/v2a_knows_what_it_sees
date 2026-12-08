@@ -1,0 +1,63 @@
+{
+ "clip_id": "mkayu6dgMQs_000190",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mkayu6dgMQs_000190.events.json",
+  "video": "mkayu6dgMQs_000190.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief 0.25 s event with low confidence (0.26); PANNs scored it 0.0 and only BEATs heard it at 0.51, so the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "gong",
+   "audioset_labels": [
+    "Gong"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "gong",
+   "reason": "Both taggers agree on a gong lasting about 8 s (confidence 0.61). The video is a static promotional poster with armor, a horse and text, with no instrument or gong visible, so the source is not on screen."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay, so any sound whose source is not depicted is off-screen. The weak 'Music' event is treated as a false detection and kept. No speech is detected and no instruments are visible.",
+ "remove": [
+  "gong"
+ ],
+ "usage": {
+  "input_tokens": 1966,
+  "output_tokens": 693
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4aGaBRvzk46SBa4"
+}

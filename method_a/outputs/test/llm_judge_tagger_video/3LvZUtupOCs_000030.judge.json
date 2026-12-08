@@ -1,0 +1,83 @@
+{
+ "clip_id": "3LvZUtupOCs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3LvZUtupOCs_000030.events.json",
+  "video": "3LvZUtupOCs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "human speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 0.3 to 2.55 s with moderate confidence (0.62, both taggers agree), but the video reports zero people on screen and no one speaking or singing. The voice is therefore off-screen."
+  },
+  {
+   "name": "dog vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.85,
+     "end": 1.15
+    },
+    {
+     "start": 2.15,
+     "end": 2.4
+    },
+    {
+     "start": 2.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a dog sitting near a laptop and a Christmas tree",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Many overlapping dog, howl and bark events cover most of the clip, and the video shows a dog in the scene, so the source is visible. Individual event confidences are mixed, but the dog is on screen and the sound is consistent with it."
+  }
+ ],
+ "notes": "Keyboard or clicking sounds from the laptop were suggested by the video model but no tagger event supports them, so they are not listed. The dog-related events were merged into one sound; the weakest early events (0.0 to 0.4 s) are low-confidence but are plausibly the same dog. The speech is the only sound removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3009,
+  "output_tokens": 1176
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hfm37XxsRVKtJKK7"
+}

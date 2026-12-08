@@ -1,0 +1,128 @@
+{
+ "clip_id": "LhL0H-LI8SE_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LhL0H-LI8SE_000090.events.json",
+  "video": "LhL0H-LI8SE_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Laughter",
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "baby in high chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Both taggers hear laughter in several segments, and a baby is visible in the high chair. The description says the baby is crying rather than laughing, so the match is imperfect, but the source is on screen and the sound is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at moderate confidence from both taggers, but no person is speaking on screen and the only visible person is a baby. The voice is likely from someone off screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event with PANNs confidence of 0.01 and only BEATs weakly hearing it, so it is too weak to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event with PANNs confidence of 0.0 and only BEATs hearing it, so it is likely spurious."
+  },
+  {
+   "name": "toothbrush",
+   "audioset_labels": [
+    "Toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.65,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toothbrush",
+   "reason": "A 0.2-second event heard only by BEATs (0.66) with PANNs at 0.0, and no toothbrush is visible, so it is likely a false detection."
+  }
+ ],
+ "notes": "Baby laughter events overlap across several AudioSet labels and were merged into one sound. The video describes the baby as crying, which conflicts with the laughter tags, so the laughter verdict is on_screen but imperfect. The 'Inside, small room' tag (0.10 confidence, 3.2-3.85 s) is a weak environmental label and was not listed as a separate sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2825,
+  "output_tokens": 2009
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqQPnG7KEBJgYcPs"
+}

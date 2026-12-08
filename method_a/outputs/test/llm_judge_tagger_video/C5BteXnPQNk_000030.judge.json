@@ -1,0 +1,73 @@
+{
+ "clip_id": "C5BteXnPQNk_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C5BteXnPQNk_000030.events.json",
+  "video": "C5BteXnPQNk_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or animal vocalizations",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird, Animal and rural labels are all weak (confidence 0.07 to 0.16) and come in short, scattered events that the two taggers do not agree on. No birds or animals are visible; the only visible source is a parked tractor."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard for about 5 seconds with moderate confidence (0.54) from both taggers. The video reports no people on screen and no one speaking, showing only a tractor and outdoor scenery, so the voice is likely narration or voice-over."
+  }
+ ],
+ "notes": "The tractor's idling engine is described by the video model but has no audio event, so it is not listed. The bird-like events are too weak to trust and are kept rather than removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 947
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gdzn48zJLPP9wqwQ"
+}

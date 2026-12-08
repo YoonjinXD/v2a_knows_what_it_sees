@@ -1,0 +1,113 @@
+{
+ "clip_id": "ewJ0zXCz1IM_000123",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ewJ0zXCz1IM_000123.events.json",
+  "video": "ewJ0zXCz1IM_000123.video_tags.json",
+  "caption": "ewJ0zXCz1IM_000123.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with moderate confidence (about 0.47 and 0.49) are supported by the caption's speech answer and description. A man is visible chopping wood, but the video model reports he is not speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "outdoor grassy yard with trees, ambient wind",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The tagger's wind event is weak (confidence 0.08), but the caption describes wind blowing repeatedly. Wind in an outdoor scene with grass and trees is ambient sound of the visible environment."
+  },
+  {
+   "name": "boat or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A brief event at 0.95-1.6 s with confidence 0.08, heard weakly by both taggers. The caption does not mention boats and no water vehicle is visible."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief, low-confidence event (0.08) with weak support from both taggers. The caption does not mention a vehicle and none is visible."
+  },
+  {
+   "name": "wood chopping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "man chopping wood with an axe in a grassy yard",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wood chopping",
+   "reason": "The caption mentions a chopping sound but no audio event supports it, so it has no timing. The video shows a man chopping wood, but the sound is not confirmed by the taggers, so it is left uncertain and kept."
+  }
+ ],
+ "notes": "Clip shows a man chopping wood outdoors. Speech is reported by both taggers and the caption, but the visible man is not described as speaking. No sound is removed because every candidate is on screen, uncertain, or a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2640,
+  "output_tokens": 1928
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzghyRYSJ5KSd7HrY"
+}

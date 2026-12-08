@@ -1,0 +1,175 @@
+{
+ "clip_id": "gMBz6lX9HNQ_000202",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gMBz6lX9HNQ_000202.events.json",
+  "video": "gMBz6lX9HNQ_000202.video_tags.json",
+  "caption": "gMBz6lX9HNQ_000202.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers and the caption describes a man speaking, but the video shows one person manipulating a device whose hands are not speaking, and no voice-over is flagged. The speech source is not visible."
+  },
+  {
+   "name": "electric shaver",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "possibly the handheld device in the hands",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "The caption mentions an electric shaver at the start, but all three tagger events are very weak (confidence about 0.08 to 0.09). The handheld device could be the source, but the video does not confirm it."
+  },
+  {
+   "name": "electric toothbrush",
+   "audioset_labels": [
+    "Electric toothbrush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric toothbrush",
+   "reason": "Low-confidence events (about 0.12 to 0.13) where PANNs gives 0.23 but BEATs gives 0.02, and the caption does not mention a toothbrush."
+  },
+  {
+   "name": "fire alarm",
+   "audioset_labels": [
+    "Fire alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 3.4
+    },
+    {
+     "start": 5.75,
+     "end": 6.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fire alarm",
+   "reason": "BEATs is fairly confident (0.85 and 0.68) but PANNs scores zero, the two taggers conflict, and the caption does not mention an alarm. Nothing visible produces an alarm."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Brief, weak room-acoustic events (about 0.15 to 0.18) that are not mentioned by the caption and are not a distinct sound source."
+  },
+  {
+   "name": "drill",
+   "audioset_labels": [
+    "Drill"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drill",
+   "reason": "A single brief event at confidence 0.06, heard by PANNs at 0.11 and not by BEATs, and not mentioned by the caption."
+  },
+  {
+   "name": "tap",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water tap",
+   "reason": "The caption mentions the sound of a tap, but no audio event supports it and it has no timing. The video shows no tap."
+  }
+ ],
+ "notes": "The clip is mainly speech with an unclear electric shaver. Speech is judged off-screen because the person on screen is manipulating a device and is not speaking. Only speech is removed. The shaver is kept as uncertain because the device might be the source.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3128,
+  "output_tokens": 2390
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbkUnY4EndxZwTC2"
+}

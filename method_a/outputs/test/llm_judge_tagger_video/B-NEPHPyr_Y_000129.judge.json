@@ -1,0 +1,105 @@
+{
+ "clip_id": "B-NEPHPyr_Y_000129",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B-NEPHPyr_Y_000129.events.json",
+  "video": "B-NEPHPyr_Y_000129.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird and waterfowl calls",
+   "audioset_labels": [
+    "Bird",
+    "Duck",
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "penguins gathered around a chick (penguins are visible, but the tagged labels are duck/goose-type and the video describes chirping or quacking only as possibilities)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Both taggers give low confidences (0.08 to 0.28) for waterfowl-type labels in three bursts. Penguins are on screen and could make such sounds, but the labels do not match penguin calls well, so the evidence is too thin to decide."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 5.45,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Four brief generic Animal events each have confidence of about 0.10 to 0.13, scattered over the clip and not consistently heard. This is too weak to believe."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected for about 6.5 seconds by both taggers (confidence 0.56). The video shows no people and no speaker, only penguins in snow, and the overlay editing suggests added narration or voice-over."
+  }
+ ],
+ "notes": "The clip shows penguins and snow with no people and no instruments. The only confident sound is speech, which has no visible source. The bird-type and animal events are all low-confidence and may be false detections or penguin sounds, so they are kept rather than removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2848,
+  "output_tokens": 1574
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDyZ2UQuTCCCeHHQ"
+}

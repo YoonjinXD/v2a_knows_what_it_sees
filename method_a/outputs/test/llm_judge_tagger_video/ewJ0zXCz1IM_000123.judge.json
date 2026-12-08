@@ -1,0 +1,103 @@
+{
+ "clip_id": "ewJ0zXCz1IM_000123",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ewJ0zXCz1IM_000123.events.json",
+  "video": "ewJ0zXCz1IM_000123.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two speech events at moderate confidence (about 0.47-0.49) are heard by both taggers, but the video reports the man chopping wood and not speaking, and no other person is on screen, so the speech has no visible source and reads as narration or off-screen talk."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "One brief event with very low confidence (0.08) and weak scores from both taggers, so the detection is too weak to believe."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A brief event at confidence 0.08 with no water or boat visible in the scene, so the detection is unsupported."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at confidence 0.08 from both taggers with no vehicle in the described scene, so it is too weak to count."
+  }
+ ],
+ "notes": "The chopping sound seen on screen has no matching tagger event, so it is not listed. The speech is the only sound with moderate agreement across both taggers, and the video shows no speaker, so it is removed as off-screen.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2212,
+  "output_tokens": 1371
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYbi23ndbRLAyv5f"
+}

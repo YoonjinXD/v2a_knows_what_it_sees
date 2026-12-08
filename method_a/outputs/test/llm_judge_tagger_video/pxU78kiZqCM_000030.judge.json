@@ -1,0 +1,135 @@
+{
+ "clip_id": "pxU78kiZqCM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pxU78kiZqCM_000030.events.json",
+  "video": "pxU78kiZqCM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "a person playing a keyboard, hands visible on the keys",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "keyboard music",
+   "reason": "The Music event spans the whole clip, and the video shows a keyboard being played, so the music has a visible source. The Music tag is only moderately confident (0.42)."
+  },
+  {
+   "name": "organ keyboard tones",
+   "audioset_labels": [
+    "Organ",
+    "Electronic organ",
+    "Hammond organ",
+    "Musical instrument",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "keyboard being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "organ keyboard",
+   "reason": "Several overlapping organ and keyboard labels appear from 7.35 to 9.96 s, with the strongest Organ event at 0.54 confidence. The keyboard is visibly being played, so these are hierarchy duplicates of an on-screen instrument."
+  },
+  {
+   "name": "faint organ tones",
+   "audioset_labels": [
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.25
+    },
+    {
+     "start": 0.9,
+     "end": 1.15
+    },
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "organ",
+   "reason": "Brief Organ events have low confidence (0.22 to 0.28), are mostly heard by BEATs only, and one has PANNs at 0.00. The evidence is too weak to confirm the sound is present."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events have low confidence (0.25 to 0.28) with weak PANNs scores (0.14 and 0.16), and no one is speaking on screen. The audio evidence is inconsistent, so it is not reliable enough to act on."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "One brief Guitar event at 0.09 confidence, with both taggers scoring it low, and no guitar is visible. This is most likely a false detection."
+  }
+ ],
+ "notes": "The clip shows a single person playing a keyboard, so the organ-like tones are on-screen. Nothing was marked off_screen. The weak speech and early organ detections are flagged as false detections and left in place.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2675,
+  "output_tokens": 2362
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hhkGT6yL7JixLV7S"
+}

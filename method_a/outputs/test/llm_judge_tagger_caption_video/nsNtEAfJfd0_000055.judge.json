@@ -1,0 +1,73 @@
+{
+ "clip_id": "nsNtEAfJfd0_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nsNtEAfJfd0_000055.events.json",
+  "video": "nsNtEAfJfd0_000055.video_tags.json",
+  "caption": "nsNtEAfJfd0_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The Music tagger (0.48 mean confidence) and the caption both report instrumental music across the whole clip, but the caption says it is not a background score. A man on stage with a microphone is visible, but no instrument is shown and he is not singing, so the source of the music cannot be determined."
+  },
+  {
+   "name": "brief musical instrument hit",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief event at 8.65-9.6 s with very low confidence (0.10; PANNs 0.14, BEATs 0.07) and no support from the caption or the video, so it is likely not a real sound."
+  },
+  {
+   "name": "distorted screeching noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "screeching noise",
+   "reason": "The caption describes a loud distorted sound and a high-pitched screech at the start, but no audio event supports it and it has no timing, so it is kept."
+  }
+ ],
+ "notes": "Speech is not reported by the caption and the speaking man on screen produces no audio speech event, so no speech entry is listed. The music is the main open question because a performer is visible but no instrument is shown.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2503,
+  "output_tokens": 1408
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1CTmv2z3hTXuXVfw"
+}

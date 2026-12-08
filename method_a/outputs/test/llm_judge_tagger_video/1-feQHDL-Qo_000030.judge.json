@@ -1,0 +1,123 @@
+{
+ "clip_id": "1-feQHDL-Qo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1-feQHDL-Qo_000030.events.json",
+  "video": "1-feQHDL-Qo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 0.0-4.5 s with confidence 0.6 from both taggers, but the video reports no one speaking or singing on screen. The people visible are rafting, so the voice is off-screen."
+  },
+  {
+   "name": "slosh",
+   "audioset_labels": [
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sloshing liquid",
+   "reason": "A brief 0.3 s event at confidence 0.05, with PANNs at 0.10 and BEATs at 0.01. The evidence is too weak to believe it is there."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Two short events at confidence 0.13-0.14 with weak agreement between the two taggers. Nothing on screen suggests a noise source, and the evidence is too thin."
+  },
+  {
+   "name": "waterfall",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "waterfall",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "A waterfall is visible in the video, which would support an on-screen source. The tagger confidence is only 0.10 and BEATs scores it at 0.05, so the evidence is weak."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water flowing and splashing on the river",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Two hierarchy-duplicate labels at confidence 0.10, with BEATs at only 0.03. Only PANNs hears them weakly, which is not enough to believe the sound is there, although river water is visible."
+  }
+ ],
+ "notes": "Speech is the only sound with solid two-tagger agreement and no visible speaker, so it is the only removal. Hubbub overlaps the speech span and was merged into it. The water-related and noise events are weak and were not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2405,
+  "output_tokens": 1991
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfF3wrZm8khBhFER"
+}

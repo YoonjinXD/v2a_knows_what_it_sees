@@ -1,0 +1,84 @@
+{
+ "clip_id": "wKMnausIyzM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wKMnausIyzM_000030.events.json",
+  "video": "wKMnausIyzM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Whimper (dog)",
+    "Howl",
+    "Growling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 2.35,
+     "end": 4.5
+    },
+    {
+     "start": 6.7,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "small dog sitting on a yellow couch, looking up and moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and domestic-animal labels are strong in both taggers (about 0.6 confidence) across the clip, and a dog is clearly visible, so the vocalisation has a visible source. Bark and howl labels are weaker but consistent with it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.9,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at moderate-to-high confidence (0.46 and 0.66) in two spans, but the video reports no people on screen and no one speaking, and the only visible subject is a dog. The voice therefore has no visible source and is likely narration or added audio."
+  }
+ ],
+ "notes": "Dog vocalisations are merged into one on-screen sound. Several low-confidence dog-type events (Whimper, Yip, Growling) are folded into it. Speech is judged off-screen from the video description; the speech spans are the only events removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3519,
+  "output_tokens": 1195
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i3b466ChXQ6efSwR"
+}

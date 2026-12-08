@@ -1,0 +1,68 @@
+{
+ "clip_id": "mnSP_ONVS7k_000050",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mnSP_ONVS7k_000050.events.json",
+  "video": "mnSP_ONVS7k_000050.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers agree on music across the whole clip (Music conf 0.62, Hip hop music conf 0.14 on its own events). The video is a static image of a vinyl record label with no instrument, performer, or playback device visible, so the music's source is not on screen."
+  },
+  {
+   "name": "rap vocals",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Rapping events have low confidence (0.17 and 0.14), with BEATs scores of only 0.08 to 0.13 on both events. No person is visible, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Hip hop music events were merged into the Music sound. The clip is a static image with an edited overlay and no visible sound sources, so the music is treated as off-screen. Rapping is weakly detected by both taggers and is kept but not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2146,
+  "output_tokens": 1164
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hW6JbEtfKpWZece1"
+}

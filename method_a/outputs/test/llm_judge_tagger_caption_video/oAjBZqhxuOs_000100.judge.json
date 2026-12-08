@@ -1,0 +1,128 @@
+{
+ "clip_id": "oAjBZqhxuOs_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oAjBZqhxuOs_000100.events.json",
+  "video": "oAjBZqhxuOs_000100.video_tags.json",
+  "caption": "oAjBZqhxuOs_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on screen running and speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at high confidence (about 0.5) by both taggers at the start and end, and the caption reports speech with no voice-over. The video shows three people running and speaking on screen, so the speech has a visible source."
+  },
+  {
+   "name": "animal vocalizations (roar, wild animals)",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roar",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Animal and roar labels appear at low confidence (about 0.15 to 0.27) and the caption does not mention them. No animal is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "dog growling",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Growling",
+    "Roar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog growling",
+   "reason": "The caption describes a dog growling, but the dog and growling tagger events are weak (about 0.1 to 0.15). No dog is visible on screen, yet the evidence is too thin to call it off-screen with confidence."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "One brief event at very low confidence (about 0.11), with both taggers weak and no caption support."
+  },
+  {
+   "name": "pig or domestic animal",
+   "audioset_labels": [
+    "Domestic animals, pets",
+    "Pig"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig grunting",
+   "reason": "Weak tagger events (about 0.09 to 0.1) with no caption support and no matching visible source."
+  }
+ ],
+ "notes": "The caption's speech claim is supported by the taggers. Most non-speech animal events are low confidence and are not removed. No music or voice-over is reported, so none is added.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3140,
+  "output_tokens": 2461
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwwpot459Ds9QAWad5"
+}

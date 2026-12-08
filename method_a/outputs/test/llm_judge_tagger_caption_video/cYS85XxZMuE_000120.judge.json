@@ -1,0 +1,104 @@
+{
+ "clip_id": "cYS85XxZMuE_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cYS85XxZMuE_000120.events.json",
+  "video": "cYS85XxZMuE_000120.video_tags.json",
+  "caption": "cYS85XxZMuE_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman in floral dress, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip (conf 0.53) and the caption confirms speech, with voice-over false. The video shows one woman who is speaking on screen, so the speech is on-screen. The weak female-speech event (conf 0.07) is merged in as a duplicate."
+  },
+  {
+   "name": "background music (classical piano and violin)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 6.25,
+     "end": 7.25
+    },
+    {
+     "start": 9.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Three Music events (conf 0.29 to 0.36) are supported by the caption, which reports a background score of classical piano and violin. No musical instrument or performer is visible in the video, so the music is added in editing."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Bathtub (filling or washing)",
+    "Water",
+    "Water tap, faucet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "possibly the toilet or a sink in the bathroom; no running tap is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Bathtub, Water and faucet events overlap at 7.05 to 10.01 with low confidence (0.09 to 0.2). The caption describes water running, but the video does not clearly show a water source producing it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "toilet flushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "toilet being flushed on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "The caption mentions a toilet flushing near the start, and the video shows a toilet being flushed. No audio event has timing for it, so it is listed as uncertain and not removed."
+  }
+ ],
+ "notes": "Speech is on-screen and the background classical music is off-screen and removed. Water running is ambiguous and the toilet flush has no tagger timing, so both are kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2867,
+  "output_tokens": 1751
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzFQyrSyRq9e4PhEq"
+}

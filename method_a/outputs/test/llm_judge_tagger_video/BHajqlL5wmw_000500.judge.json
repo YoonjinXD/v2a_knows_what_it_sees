@@ -1,0 +1,74 @@
+{
+ "clip_id": "BHajqlL5wmw_000500",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BHajqlL5wmw_000500.events.json",
+  "video": "BHajqlL5wmw_000500.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 5.2
+    },
+    {
+     "start": 6.1,
+     "end": 7.9
+    }
+   ],
+   "visible_source": "a woman arranging a bed is on screen, but the video model reports no one speaking on screen and lists only possible muttering",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three Speech events with moderate confidence (about 0.5) from both taggers, but the visible woman is not reported as speaking, so it could be muttering on screen or off-screen narration. Kept because the evidence conflicts."
+  },
+  {
+   "name": "drawer or cupboard closing",
+   "audioset_labels": [
+    "Drawer open or close",
+    "Cupboard open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer closing",
+   "reason": "Short, very low-confidence events (0.09 to 0.16) with inconsistent labels and weak agreement between the two taggers. No drawer or cupboard is visible, but the evidence is too thin to treat it as a real sound."
+  }
+ ],
+ "notes": "The speech events are the only sound with reasonable confidence. The low-confidence cabinet-type events are likely false detections, and the speech is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2292,
+  "output_tokens": 1097
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i8nzo98WYbNTnwoJ"
+}

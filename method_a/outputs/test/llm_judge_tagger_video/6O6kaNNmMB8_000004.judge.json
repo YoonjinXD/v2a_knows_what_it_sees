@@ -1,0 +1,64 @@
+{
+ "clip_id": "6O6kaNNmMB8_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6O6kaNNmMB8_000004.events.json",
+  "video": "6O6kaNNmMB8_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "The video shows a parked car with no people on screen, and the video description reports no one speaking. The tagger hears speech from 5.1 to 10.0 s at moderate confidence (0.54, both taggers agree), so the voice has no visible source and is likely narration or voice-over."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Two brief overlapping events (Door and Slam) have very low confidence (0.10 and 0.08) and are weak in both taggers, so the audio evidence is too thin to believe the sound is present. The car door is open but not shown moving, so this is not confirmed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so sounds without a depicted source count as off-screen. The car's possible sounds (engine idling, doors closing) are not among the tagged events and are not listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2078,
+  "output_tokens": 795
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1rBDdJVphnGfiH3"
+}

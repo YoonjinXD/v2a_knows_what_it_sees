@@ -1,0 +1,63 @@
+{
+ "clip_id": "rM0mOUPtSpU_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rM0mOUPtSpU_000060.events.json",
+  "video": "rM0mOUPtSpU_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sneeze or hiccup",
+   "audioset_labels": [
+    "Hiccup",
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Both taggers' labels are very low confidence (0.06 and 0.08 mean; BEATs scores 0.02 and 0.03), and the child on screen is not shown sneezing or hiccuping. The event is too weak to believe it is there."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Both labels are weak (mean confidence about 0.10; BEATs 0.05 and 0.03) and no animal is visible; the only visible source is a child in a moving car. The detection is likely spurious."
+  }
+ ],
+ "notes": "All four tagger events are low-confidence and only weakly supported, so both sounds are marked false_detection and none are removed. The video shows a car interior with a child, but no tagger picked up engine or wind noise, so nothing is removed on that basis.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2141,
+  "output_tokens": 836
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkyEPqNGYiakiyLy"
+}

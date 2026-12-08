@@ -1,0 +1,116 @@
+{
+ "clip_id": "DjPrMmqCqlg_000075",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DjPrMmqCqlg_000075.events.json",
+  "video": "DjPrMmqCqlg_000075.video_tags.json",
+  "caption": "DjPrMmqCqlg_000075.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "blender",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.5
+    },
+    {
+     "start": 2.95,
+     "end": 3.3
+    },
+    {
+     "start": 6.85,
+     "end": 7.3
+    },
+    {
+     "start": 9.1,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "blender running in the kitchen, operated by the woman",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "Both taggers hear blender events (BEATs about 0.6, PANNs low), the caption describes a blender running, and the video shows a blender running throughout the clip."
+  },
+  {
+   "name": "drill or power tool",
+   "audioset_labels": [
+    "Drill",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drill",
+   "reason": "Overlapping drill, power tool and tools labels at low confidence (about 0.13 to 0.22, weak in PANNs), not mentioned by the caption, and no drill or power tool is visible."
+  },
+  {
+   "name": "sawing",
+   "audioset_labels": [
+    "Sawing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.6,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sawing",
+   "reason": "One brief event where BEATs gives 0.66 but PANNs gives 0.01, so the taggers disagree strongly, the caption does not mention it, and nothing visible suggests sawing."
+  },
+  {
+   "name": "tools",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools",
+   "reason": "A brief event at low confidence (0.17) with weak support from both taggers, not mentioned by the caption, and no tool is visible at that time."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers, so no voice-over or background score is listed. The only well-supported sound is the on-screen blender. The drill and power tool cluster is repeated and weak, so it is kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3054,
+  "output_tokens": 1478
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAhmkbJVXRhhR5T1"
+}

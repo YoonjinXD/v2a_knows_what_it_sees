@@ -1,0 +1,88 @@
+{
+ "clip_id": "XCruoE-LnKE_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XCruoE-LnKE_000004.events.json",
+  "video": "XCruoE-LnKE_000004.video_tags.json",
+  "caption": "XCruoE-LnKE_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (whisper)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whispering person",
+   "reason": "The only tagger event is brief and weak (confidence 0.33, PANNs 0.15, BEATs 0.51), and the audio caption's speech answer is no. The caption's whisper mention is not enough to confirm a real speech sound, and no one on screen is speaking."
+  },
+  {
+   "name": "golf club impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "golf club swinging and hitting golf balls",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "golf club impact",
+   "reason": "The caption describes short sharp impacts and the video shows golf swings that could make them, but no audio event supports timing, so the sound is not confirmed."
+  },
+  {
+   "name": "motor vehicle rumble",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption mentions a low rumbling motor vehicle sound, but no audio event supports it and no vehicle is visible."
+  },
+  {
+   "name": "soft continuous hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "continuous hum",
+   "reason": "The caption describes a soft continuous hum at the start, but no audio event supports it and its source is not identified in the video."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched squeal",
+   "reason": "The caption mentions a brief high-pitched squeal at the end, but no audio event supports it and its source is not visible."
+  }
+ ],
+ "notes": "The only tagger event is a weak, inconsistent speech detection, so it is treated as a false detection. Caption-only sounds have no timing and are kept as uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2400,
+  "output_tokens": 1416
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxRHMJLxgyktFyGtY"
+}

@@ -1,0 +1,82 @@
+{
+ "clip_id": "l70yarlcd-I_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l70yarlcd-I_000029.events.json",
+  "video": "l70yarlcd-I_000029.video_tags.json",
+  "caption": "l70yarlcd-I_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.85
+    }
+   ],
+   "visible_source": "red fire truck parked outside the station",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren is heard in the first 2.85 s, with the civil defense siren label as a hierarchy duplicate; the caption reports a loud siren and a fire truck is visible, so the siren is plausibly from the truck."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "two people standing nearby, video reports them speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected from 2.4 s to the end at moderate confidence (0.68), the caption reports people talking, and the video shows two people who speak on screen; the caption says the talking is in the background, which is a minor conflict but the visible speakers support on-screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "parked red fire truck",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "truck engine idling",
+   "reason": "Vehicle is heard from 2.55 s to the end, and the caption describes an idling vehicle engine; the Truck label is weak (0.33, PANNs 0.09) but a parked fire truck is visible, so the engine sound is plausibly its source."
+  }
+ ],
+ "notes": "The Truck event is low-confidence and only BEATs supports it, but it is merged into the vehicle engine sound rather than treated as a false detection because the caption and visible fire truck agree. The civil defense siren and siren events are merged as one sound. No music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2595,
+  "output_tokens": 674
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwwkhutdBJgSdHERh"
+}

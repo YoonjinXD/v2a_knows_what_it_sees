@@ -1,0 +1,86 @@
+{
+ "clip_id": "DB3Ao8x9Om8_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DB3Ao8x9Om8_000039.events.json",
+  "video": "DB3Ao8x9Om8_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.1
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in two spans with moderate-to-good confidence from both taggers (0.58 and 0.71). The video is a static image of a museum display case with no people or sound sources visible, so the speech is narration or voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 2.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The music event is heard by both taggers (BEATs 0.63, PANNs 0.21) but no instrument or performer is visible in the static museum image, so it is likely music added in editing."
+  },
+  {
+   "name": "music (brief weak event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.75,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event heard only weakly by one tagger (BEATs 0.59, PANNs 0.01), overlapping the speech span, so it is too inconsistent to believe it is there."
+  }
+ ],
+ "notes": "Static image with no visible sound sources, so all real sounds are off-screen. The brief second music event is treated as a false detection and not removed.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2082,
+  "output_tokens": 1057
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFTcSmZFaHA2Kyxc"
+}

@@ -1,0 +1,66 @@
+{
+ "clip_id": "oU9hqerWWRw_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oU9hqerWWRw_000000.events.json",
+  "video": "oU9hqerWWRw_000000.video_tags.json",
+  "caption": "oU9hqerWWRw_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car skidding and tire squeal",
+   "audioset_labels": [
+    "Car",
+    "Race car, auto racing",
+    "Skidding",
+    "Tire squeal",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "red sports car driving along a coastal road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Five tagger labels cover the same 1.9-6.4 s event, and the caption describes a car skidding, squealing its tires and driving away. The video shows a red sports car accelerating on a coastal road, so the visible vehicle is the source. Confidences are modest, and the video's is_static_image flag conflicts with the depicted motion, so the verdict is kept as on_screen and nothing is removed."
+  },
+  {
+   "name": "motor vehicle (road) blip",
+   "audioset_labels": [
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motor vehicle",
+   "reason": "A single 0.3 s event with very low confidence (0.08; PANNs 0.10, BEATs 0.07), inside the main car event and not mentioned by the caption. It is too weak to trust."
+  }
+ ],
+ "notes": "The caption reports no speech and no music, so no speech or music entries were added. The clip has edited overlays and a static-image flag that conflict with the depicted car motion; no removals were made because the only real sound is backed by a visible source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2684,
+  "output_tokens": 1200
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEfpoqkXy2hy4r3K"
+}

@@ -1,0 +1,101 @@
+{
+ "clip_id": "BR_GZnsBJT4_000045",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BR_GZnsBJT4_000045.events.json",
+  "video": "BR_GZnsBJT4_000045.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.45,
+     "end": 5.75
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged in three spans, strongest at 4.45-5.75s (conf 0.47, both taggers agree). The video shows no people (count 0) and no one speaking on screen, so the voice is off-screen narration or unseen speakers."
+  },
+  {
+   "name": "motor vehicle engine",
+   "audioset_labels": [
+    "Engine",
+    "Motorcycle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Engine, motorcycle and vehicle labels are all low confidence (0.13-0.37) and overlap heavily. No vehicle or motorcycle is visible; the scene shows only grazing cows and a fence, so the evidence is too weak to trust."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.6,
+     "end": 3.6
+    },
+    {
+     "start": 8.25,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal labels are brief and heard only by BEATs (PANNs scores about 0). Roaring cats do not match the visible cows, so the detection is weak and inconsistent."
+  }
+ ],
+ "notes": "Only cows are visible, with no people or instruments. The speech detection at 4.45-5.75s is the one reliable off-screen sound and is removed. Weak motor and animal detections are judged false and kept, since removal is not warranted.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2800,
+  "output_tokens": 1717
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzqEA7APVPPiyAfC"
+}

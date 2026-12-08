@@ -1,0 +1,81 @@
+{
+ "clip_id": "62iu37ZuMnw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "62iu37ZuMnw_000030.events.json",
+  "video": "62iu37ZuMnw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Single brief event at confidence 0.12 (PANNs 0.11, BEATs 0.14). No vehicle is visible; the only visible source is a mechanical device against mountains and sky."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [
+    "Explosion",
+    "Eruption",
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Three overlapping hierarchy labels merged into one sound, heard by both taggers but weakly (confidence about 0.09 to 0.13, BEATs as low as 0.04). No explosive source is visible, so if real it would be off-screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "Very brief event at confidence 0.10 (PANNs 0.10, BEATs 0.09) with no matching visible source; too weak to believe it is present."
+  }
+ ],
+ "notes": "All audio events are low confidence (0.09 to 0.13). The visible mechanical device could make clanking or whirring, but no tagger reports those sounds. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2209,
+  "output_tokens": 1291
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzL97zgWeHRToEkz"
+}

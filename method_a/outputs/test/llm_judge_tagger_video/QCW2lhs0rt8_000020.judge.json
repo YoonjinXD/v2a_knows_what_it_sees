@@ -1,0 +1,115 @@
+{
+ "clip_id": "QCW2lhs0rt8_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QCW2lhs0rt8_000020.events.json",
+  "video": "QCW2lhs0rt8_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bell ringing",
+   "audioset_labels": [
+    "Change ringing (campanology)",
+    "Church bell",
+    "Bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "church bell",
+   "reason": "All bell events have confidence 0.06-0.11 with weak agreement between taggers (BEATS 0.01-0.05). No bell or church is shown in the static image of newspapers and MRE packages, so the detection is too weak to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    },
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.22-0.30) across three spans, though the 0.15-0.4 span is heard only by BEATS. No instrument or performer is visible, and the video is a static image, so any music must be added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Strong speech detection (confidence 0.55, PANNs 0.58, BEATs 0.51) over 7.35-10.01s. No people are on screen and the frame is a static image of objects, so the voice is narration or voice-over."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at confidence 0.09, heard weakly by both taggers, overlapping the speech span. It is too thin to count as a distinct sound."
+  }
+ ],
+ "notes": "Static image with no people or instruments. Speech and music are the only sounds with meaningful evidence, and both are judged off-screen. Bell and small-room detections are weak and treated as false detections.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2538,
+  "output_tokens": 1872
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihXWpVsXvQY3D5Ms"
+}

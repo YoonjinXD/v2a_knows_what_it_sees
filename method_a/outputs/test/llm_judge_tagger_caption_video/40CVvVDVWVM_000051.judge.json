@@ -1,0 +1,106 @@
+{
+ "clip_id": "40CVvVDVWVM_000051",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "40CVvVDVWVM_000051.events.json",
+  "video": "40CVvVDVWVM_000051.video_tags.json",
+  "caption": "40CVvVDVWVM_000051.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pattering",
+   "audioset_labels": [
+    "Patter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "ferret pawing or walking on the wooden floor, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pattering sound",
+   "reason": "The caption describes rapid pattering, which matches the Patter event, but the tagger confidence is very low (0.06, beats 0.01). A ferret on a wooden floor could make the sound, so the evidence conflicts."
+  },
+  {
+   "name": "rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "ferret moving on the floor, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling sound",
+   "reason": "The caption mentions a faint rustling sound at the start, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "soft thud",
+   "reason": "The caption mentions a soft thud, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Goat",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "ferret, a pet animal walking on the floor",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Taggers give low-to-moderate confidence (Animal 0.23) with a goat label that does not fit a visible ferret. The caption does not mention vocalizations, and a ferret could make the sound with its movement, so the evidence conflicts."
+  },
+  {
+   "name": "bird",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird is heard by PANNs (0.29) but barely by BEATs (0.07), and Pigeon, dove is weaker still (beats 0.02). The caption does not mention birds and no bird is visible, so the detection is inconsistent."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. The ferret is the only visible source and is a plausible origin of the pawing and scratching sounds, but the taggers' goat and pigeon labels do not match it. Nothing is marked for removal because the evidence is weak or conflicting throughout.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2740,
+  "output_tokens": 2318
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6Boy4UjtELw7n8s"
+}

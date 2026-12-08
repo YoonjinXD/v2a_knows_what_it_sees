@@ -1,0 +1,109 @@
+{
+ "clip_id": "no6AAqgGIv8_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "no6AAqgGIv8_000150.events.json",
+  "video": "no6AAqgGIv8_000150.video_tags.json",
+  "caption": "no6AAqgGIv8_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Livestock, farm animals, working animals",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "two roosters fighting in a grassy yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Chicken/rooster and crowing events from both taggers (mean confidence about 0.41 and 0.38) over 5.1-7.7 s, matching the caption's rooster crowing and the visible roosters."
+  },
+  {
+   "name": "animal vocalization at start",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "roosters are visible but none is shown vocalizing in 0-2.9 s",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Animal event at 0-2.9 s is weak (confidence 0.21, both taggers around 0.2) and the caption describes wing flapping rather than a clear call; a visible rooster could plausibly produce it, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 1.75
+    },
+    {
+     "start": 2.1,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are inconsistent: PANNs gives 0.02 for the 1.25-1.75 s event, the caption reports no speech, and no people are on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird event at 8.95-10.01 s has low, matching confidence from both taggers (0.14 each), and the caption mentions chirping and singing, but no birds are visible, so the evidence is too thin to call it off-screen."
+  }
+ ],
+ "notes": "The clip shows two fighting roosters, so the rooster crowing is on-screen and kept. Speech is likely a tagger false alarm, since the caption denies speech and no one is visible. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3136,
+  "output_tokens": 2467
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux19jbvcCTnb91rMWW"
+}

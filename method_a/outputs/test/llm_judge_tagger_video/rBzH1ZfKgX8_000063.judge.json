@@ -1,0 +1,100 @@
+{
+ "clip_id": "rBzH1ZfKgX8_000063",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rBzH1ZfKgX8_000063.events.json",
+  "video": "rBzH1ZfKgX8_000063.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.4,
+     "end": 2.15
+    },
+    {
+     "start": 2.9,
+     "end": 3.15
+    },
+    {
+     "start": 3.4,
+     "end": 4.85
+    },
+    {
+     "start": 8.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "Union Pacific train moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Multiple taggers (BEATs strongest, PANNs weak or absent) hear train and rail sounds, and the video shows a moving train, so the source is visible. The squealing wheels fall within the same train activity."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single low-confidence event (0.11, PANNs 0.15, BEATs 0.08) overlapping the train sounds, with no musical instrument or performer visible, so it is too weak to believe."
+  },
+  {
+   "name": "jet engine or vehicle",
+   "audioset_labels": [
+    "Jet engine",
+    "Vehicle",
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jet engine",
+   "reason": "Low-confidence, inconsistent labels (jet engine, aircraft, vehicle) from weak tagger scores, with no aircraft visible; the clear-sky scene shows only a train, so these are likely misdetections of train rumble."
+  }
+ ],
+ "notes": "The train sounds are the only well-supported events and the train is visible, so nothing is removed. The weak music and aircraft/jet engine detections are judged false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2905,
+  "output_tokens": 1579
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpufnUSWcRDFeG6H"
+}

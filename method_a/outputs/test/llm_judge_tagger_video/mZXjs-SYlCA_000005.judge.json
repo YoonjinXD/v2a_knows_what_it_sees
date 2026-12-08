@@ -1,0 +1,143 @@
+{
+ "clip_id": "mZXjs-SYlCA_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mZXjs-SYlCA_000005.events.json",
+  "video": "mZXjs-SYlCA_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 2.65
+    },
+    {
+     "start": 3.95,
+     "end": 4.65
+    },
+    {
+     "start": 6.7,
+     "end": 6.9
+    },
+    {
+     "start": 7.35,
+     "end": 7.95
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "man talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events, strongly heard by BEATs (0.5-0.58) though weak in PANNs, and the video shows a man talking on screen, so the source is visible."
+  },
+  {
+   "name": "baby laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Baby laughter",
+    "Belly laugh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "baby on carpet (visible person, but laughing not described)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby laughing",
+   "reason": "Laughter labels are moderately confident (0.3-0.39 confidence, PANNs up to 0.41) and a baby is visible, but the video description does not identify the baby as a sound source, so the evidence is thin."
+  },
+  {
+   "name": "baby babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "Single low-confidence event (0.12) with weak agreement between taggers (PANNs 0.19, BEATs 0.05), overlapping the laughter and speech events."
+  },
+  {
+   "name": "dog barking or animal",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 4.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Brief event heard only by BEATs (0.53-0.61) with PANNs at 0.0, and no animal is visible in the video."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Very brief event with near-zero confidence (0.06) and weak scores from both taggers (PANNs 0.12, BEATs 0.01), with no visible source."
+  }
+ ],
+ "notes": "Speech is clearly on-screen from the man. Laughter is treated as uncertain because the visible baby is not identified as the sound source. No sound was marked for removal, which is the conservative choice given the evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2995,
+  "output_tokens": 1985
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htQoHBUao16jiqa1"
+}

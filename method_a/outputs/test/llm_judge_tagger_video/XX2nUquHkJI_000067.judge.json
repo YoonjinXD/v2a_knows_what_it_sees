@@ -1,0 +1,61 @@
+{
+ "clip_id": "XX2nUquHkJI_000067",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XX2nUquHkJI_000067.events.json",
+  "video": "XX2nUquHkJI_000067.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "A single brief event at confidence 0.10, with weak scores from both taggers (PANNs 0.13, BEATs 0.06). The video shows rabbits sniffing and no chewing is described, so the detection is too weak to trust."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "A single brief event at confidence 0.10, with weak scores from both taggers (PANNs 0.12, BEATs 0.08). No scissors or cutting activity appear in the video description, so the detection is likely spurious."
+  }
+ ],
+ "notes": "Both audio events are low-confidence, brief, and unsupported by any visible source, so both are judged false detections and nothing is removed. The visible rabbits' sniffing and possible vocalizations were not tagged and are not evaluated here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2020,
+  "output_tokens": 570
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRuMFzEwruvsrmPq"
+}

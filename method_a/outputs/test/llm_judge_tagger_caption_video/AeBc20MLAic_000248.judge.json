@@ -1,0 +1,79 @@
+{
+ "clip_id": "AeBc20MLAic_000248",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AeBc20MLAic_000248.events.json",
+  "video": "AeBc20MLAic_000248.video_tags.json",
+  "caption": "AeBc20MLAic_000248.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.95
+    },
+    {
+     "start": 3.85,
+     "end": 5.7
+    },
+    {
+     "start": 5.85,
+     "end": 6.5
+    },
+    {
+     "start": 7.1,
+     "end": 7.45
+    },
+    {
+     "start": 7.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man in red shirt and safety goggles, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Five Speech events, with BEATs giving moderate scores and PANNs weaker on some segments. The caption reports a man speaking and the video shows one person speaking on screen, so the speech is on-screen."
+  },
+  {
+   "name": "hammering impact",
+   "audioset_labels": [
+    "Bouncing",
+    "Knock"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "man hammering nails into a wooden plank",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hammering",
+   "reason": "Knock and Bouncing events overlap at 2.9-3.85s but are very low confidence (0.07-0.08, BEATs near zero), so the tagger evidence is weak. The caption describes a knock and a hammer sound, and the video shows hammering, so the impact sound is kept as on-screen."
+  }
+ ],
+ "notes": "The caption's tick, tap and human voice mentions have no matching audio events and were not listed as separate sounds. No music or voice-over is reported. The speech events were merged into one sound, and the weak hammer-related events were merged with the caption's knock and hammer description.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2828,
+  "output_tokens": 1259
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeinKmwkS9VbiTS4"
+}

@@ -1,0 +1,106 @@
+{
+ "clip_id": "EAHbMk015Rw_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EAHbMk015Rw_000030.events.json",
+  "video": "EAHbMk015Rw_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "lightning strikes over the city sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunder and thunderstorm are heard from 3.2 to 9.3 s, and the video shows multiple lightning strikes over dark clouds, so the source is visible. Confidence is low (about 0.27), but the visual cause matches."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.55
+    },
+    {
+     "start": 4.8,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Rain is tagged at about 0.22 by both models over 3.2 to 9.3 s. The static image shows only a night sky and cityscape, with no rain or wet surfaces depicted, so the source is not shown."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Pink noise is heard for 3.2 s at a very low confidence (0.13), with PANNs at 0.2 and BEATs at 0.06. The taggers disagree, so the detection is weak."
+  },
+  {
+   "name": "rain on surface",
+   "audioset_labels": [
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain on surface",
+   "reason": "Rain on surface and raindrop are brief events with confidence 0.12 and 0.06. BEATs scores them near zero (0.01 and 0.0), so only one tagger weakly hears them."
+  }
+ ],
+ "notes": "The clip is a static image of a storm over a city. Thunder is treated as on-screen because lightning is visible. Rain is removed as off-screen because its source is not depicted, although its evidence is only moderate (about 0.22 from both taggers).",
+ "remove": [
+  "rain"
+ ],
+ "usage": {
+  "input_tokens": 2382,
+  "output_tokens": 1676
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1grPuuVmpwZLiZdm3"
+}

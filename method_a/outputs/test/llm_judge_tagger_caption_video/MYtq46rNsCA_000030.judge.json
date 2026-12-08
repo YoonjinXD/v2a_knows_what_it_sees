@@ -1,0 +1,75 @@
+{
+ "clip_id": "MYtq46rNsCA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MYtq46rNsCA_000030.events.json",
+  "video": "MYtq46rNsCA_000030.video_tags.json",
+  "caption": "MYtq46rNsCA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged by both models across the whole clip and the caption confirms instrumental strings, harp and woodwind. No instrument is visible in the video, so the music is likely added in editing."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "One brief event of 0.2 s with confidence 0.33. PANNs gives it only 0.03 while BEATs gives 0.63, so the taggers disagree, and the caption does not mention it."
+  },
+  {
+   "name": "sound effects (whoosh, thud)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh sound effect",
+   "reason": "The caption describes a whoosh and a thud, but no audio event supports them and they have no timing, so they cannot be confirmed."
+  }
+ ],
+ "notes": "The video reports people speaking on screen, but the caption reports no speech and no audio event covers speech, so no speech sound is listed. The cartoon has an edited overlay, which supports the music being added in editing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1088
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwxFREV8punu255Kr"
+}

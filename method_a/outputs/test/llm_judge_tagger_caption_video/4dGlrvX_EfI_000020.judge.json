@@ -1,0 +1,61 @@
+{
+ "clip_id": "4dGlrvX_EfI_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4dGlrvX_EfI_000020.events.json",
+  "video": "4dGlrvX_EfI_000020.video_tags.json",
+  "caption": "4dGlrvX_EfI_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "truck racing down a dirt track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle events (confidence 0.37 and 0.38, both taggers agree) overlap with Car and Race car events, which are hierarchy duplicates. The video shows a racing truck, so the engine sound has a visible source. The caption describes a motorboat engine instead, which conflicts with the video, but the taggers still support an engine sound."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption mentions water splashing as the boat moves, but no audio event supports it and no water is visible in the video. It has no timing, so it is not removed."
+  }
+ ],
+ "notes": "The caption describes a motorboat, but the video shows a truck on a dirt track. The caption is therefore unreliable for this clip, and the vehicle engine is judged from the taggers and the visible truck. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2618,
+  "output_tokens": 1459
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwxFV1mQFbFZLmSkY"
+}

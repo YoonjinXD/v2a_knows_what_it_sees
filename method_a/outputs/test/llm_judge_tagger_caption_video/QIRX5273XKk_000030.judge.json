@@ -1,0 +1,98 @@
+{
+ "clip_id": "QIRX5273XKk_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QIRX5273XKk_000030.events.json",
+  "video": "QIRX5273XKk_000030.video_tags.json",
+  "caption": "QIRX5273XKk_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering (0.26) and Crowd (0.16) are both weak tagger events over the same opening span, and the caption describes loud crowd noise. The video shows only the stage performers, not a crowd, so the source is unclear."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "men on stage speaking into microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.42 and 0.30 confidence, with the male speech and narration tags overlapping the second span. The caption confirms speech with no voice-over, and the video shows people speaking on screen holding microphones."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The chuckle tag is weak (0.10, with BEATs at 0.04), but the caption describes light laughter. The source could be the performers, but nothing visible confirms it."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "The caption describes a loud, sharp clapping sound, but no audio event supports it and there is no timing. The video does not show clapping hands."
+  }
+ ],
+ "notes": "Children shouting (0.12) is a brief, low-confidence tagger event and is not listed as a separate sound because it is too weak to believe. The caption's whoop, shout and male singing are not separate sounds: the singing falls under the on-screen speech, since the video shows people singing. No music is present according to both the caption and the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2887,
+  "output_tokens": 1960
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGrRYNqhNurUivg8"
+}

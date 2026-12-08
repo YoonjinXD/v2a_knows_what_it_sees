@@ -1,0 +1,66 @@
+{
+ "clip_id": "He7jOq1MZH8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "He7jOq1MZH8_000030.events.json",
+  "video": "He7jOq1MZH8_000030.video_tags.json",
+  "caption": "He7jOq1MZH8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 6.7-7.7 s with low confidence (0.15; PANNs 0.13, BEATs 0.17). The caption does not mention a vehicle sound, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "bicycle bell",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bicycle bell",
+   "reason": "The caption reports a bicycle bell ringing, and no audio event supports it. A BMX rider is visible, so the source may be on screen, but the timing is unknown."
+  },
+  {
+   "name": "impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a series of impact sounds, with no matching audio event and no timing. The video shows no clear impact source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption also mentions a hissing sound and a squeal, which have no audio events and are not separately listed. The clip has no speech or music per the caption and the taggers. The only tagger event is weak and brief and is judged a false detection. Caption-only sounds are uncertain and never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2357,
+  "output_tokens": 1087
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLpVMAAJhuzN2H4u"
+}

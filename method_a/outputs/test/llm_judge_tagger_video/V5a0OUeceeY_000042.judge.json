@@ -1,0 +1,61 @@
+{
+ "clip_id": "V5a0OUeceeY_000042",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V5a0OUeceeY_000042.events.json",
+  "video": "V5a0OUeceeY_000042.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniffing",
+   "reason": "A 0.2 s event at 0.31 confidence, heard only by BEATs (0.62) with PANNs at 0.0. No visible source makes a sniff, so the detection is too weak to trust."
+  },
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.85,
+     "end": 5.4
+    }
+   ],
+   "visible_source": "a snake coiled on the forest floor",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "A 0.55 s event at 0.36 confidence where PANNs scores it at 0.01 and BEATs at 0.71, so the taggers strongly disagree. A snake is visible, but the audio evidence itself is too inconsistent to confirm the sound is there."
+  }
+ ],
+ "notes": "Both tagger events are weak and inconsistent, so neither is removed. The snake is on screen, so if the snake sound were confirmed it would be on_screen and kept. No off-screen sounds are identified in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2009,
+  "output_tokens": 910
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWrm2GZ59X85QNyY"
+}

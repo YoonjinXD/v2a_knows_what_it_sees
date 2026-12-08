@@ -1,0 +1,76 @@
+{
+ "clip_id": "m3MbWYWyH7U_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m3MbWYWyH7U_000000.events.json",
+  "video": "m3MbWYWyH7U_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "start": 3.3,
+     "end": 8.65
+    },
+    {
+     "start": 9.15,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events with moderate confidence (0.63, 0.44, 0.32) from both taggers, but the video reports no one speaking or singing on screen; the two people shown are walking and standing silently, so the voice is off-screen."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Giggle (0.07) and Laughter (0.09) are brief and very weak, with both taggers scoring low, so the laughter is not reliably present."
+  }
+ ],
+ "notes": "Speech events were merged into one sound because they are the same voice. The off-screen verdict rests on the video description reporting no speaking people on screen; the laughter detections are treated as false positives and are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2231,
+  "output_tokens": 875
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gy6V8yXDdk9CZt6k"
+}

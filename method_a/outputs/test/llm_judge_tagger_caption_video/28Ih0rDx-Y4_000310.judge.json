@@ -1,0 +1,122 @@
+{
+ "clip_id": "28Ih0rDx-Y4_000310",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "28Ih0rDx-Y4_000310.events.json",
+  "video": "28Ih0rDx-Y4_000310.video_tags.json",
+  "caption": "28Ih0rDx-Y4_000310.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a train moving along tracks through a snowy mountain landscape",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Multiple taggers report rail and train sounds across the clip, the caption describes a train moving, and the video shows a train moving along tracks."
+  },
+  {
+   "name": "train whistle or horn",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle",
+    "Steam whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "the visible train, which the video notes could make whistle sounds",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "The caption mentions a train horn, and the visible train could produce a whistle. The taggers agree on whistle and horn events, though the 8.4-8.6 s steam whistle event is split between models."
+  },
+  {
+   "name": "steam",
+   "audioset_labels": [
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "Three brief events at very low confidence (0.06 to 0.13), with one scoring near zero on BEATs. The caption does not mention steam."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Two short events at low confidence (0.10 and 0.15), with weak BEATs scores. The caption does not mention a vehicle, and the train is already covered by the train sounds."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. All audio appears to come from the visible train, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3606,
+  "output_tokens": 1517
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxP3acvmZPgeQVjjG"
+}

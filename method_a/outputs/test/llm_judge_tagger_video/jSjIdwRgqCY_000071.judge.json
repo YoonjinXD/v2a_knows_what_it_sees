@@ -1,0 +1,86 @@
+{
+ "clip_id": "jSjIdwRgqCY_000071",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jSjIdwRgqCY_000071.events.json",
+  "video": "jSjIdwRgqCY_000071.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 3.4
+    },
+    {
+     "start": 7.35,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "person sitting at desk talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech in two segments, and the video shows one person at a desk who is speaking on screen during 0-3 s. The whispering label overlaps with speech and is merged into it."
+  },
+  {
+   "name": "typing on computer keyboard",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "A single brief event at 1.9-2.25 s with very low confidence (0.11-0.12), and BEATs and PANNs both score it weakly. No keyboard is described in the scene."
+  },
+  {
+   "name": "horse clip-clop",
+   "audioset_labels": [
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "A brief event at 3.85-4.5 s with confidence 0.05, and BEATs scores it 0.0. No horse or animal appears in the video description."
+  }
+ ],
+ "notes": "Speech is the only sound with solid multi-tagger support, and it is on screen. The keyboard and horse detections are weak, brief, and unsupported by the visuals, so they are marked as false detections and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2377,
+  "output_tokens": 1037
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHUEbHd2ZjERNW9d"
+}

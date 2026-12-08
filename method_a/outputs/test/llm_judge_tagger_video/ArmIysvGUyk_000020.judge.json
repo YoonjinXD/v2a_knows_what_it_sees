@@ -1,0 +1,66 @@
+{
+ "clip_id": "ArmIysvGUyk_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ArmIysvGUyk_000020.events.json",
+  "video": "ArmIysvGUyk_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "Emergency vehicle siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Police car (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Brief 0.3 s event heard only by BEATs (0.63); PANNs scores 0.0 and the overall confidence is about 0.31, so the siren is too weakly supported to believe. No emergency vehicle is visible."
+  },
+  {
+   "name": "Car horn or vehicle sound",
+   "audioset_labels": [
+    "Car",
+    "Outside, urban or manmade",
+    "Toot",
+    "Vehicle",
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "another vehicle in the background of a street scene; the parked truck is stationary",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Overlapping vehicle and horn labels over 1.3 to 3.85 s, with PANNs moderate (0.42 for the horn) but BEATs weak (0.13) and overall confidence low (about 0.27). A distant vehicle is visible, but the horn may come from off-screen, so the evidence conflicts."
+  }
+ ],
+ "notes": "Static image of a parked truck with another vehicle in the background. The truck's idling engine is only a possible sound from the video description and has no tagger event, so it is not listed. Neither sound is confidently present, and neither is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2347,
+  "output_tokens": 1205
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hveK6Gda9nJttqfH"
+}

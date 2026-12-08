@@ -1,0 +1,87 @@
+{
+ "clip_id": "461QChXkDlA_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "461QChXkDlA_000029.events.json",
+  "video": "461QChXkDlA_000029.video_tags.json",
+  "caption": "461QChXkDlA_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person seated in gaming chair speaking and gesturing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Speech is detected 0-4.15s by PANNs and BEATs (0.59), and the caption's free description mentions a woman speaking, though its yes/no speech flag says absent. The video shows one person speaking on screen, so the speech is treated as on-screen; the caption's later 'man speaking' is not visible and is not separately listed."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "New-age music",
+    "Cello",
+    "Violin, fiddle",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected 3.2-10.01s (conf 0.65), and the caption confirms instrumental background score with violin melody and keyboard. The video shows no musical instrument or performer, so the music is added in editing and is off-screen. The weaker cello, violin and new-age events are merged into it as the same sound."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 1.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very short 0.25s event at 1.7-1.95s with conf 0.26, where PANNs scores 0.0 and only BEATs (0.52) hears it. The caption does not mention music at this point, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "Caption yes/no speech flag conflicts with its own description of a woman and a man speaking; the visible speaker is the only on-screen source. The caption's 'man speaking' is not listed separately because it is not visible and has no timing of its own.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2874,
+  "output_tokens": 1731
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJLjLo4BDzTQiHHt"
+}

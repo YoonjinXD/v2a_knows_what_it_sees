@@ -1,0 +1,95 @@
+{
+ "clip_id": "JaTfqRN3IrM_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JaTfqRN3IrM_000020.events.json",
+  "video": "JaTfqRN3IrM_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.25,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Rain is tagged at low confidence (0.09 and 0.19), with PANNs at 0.34 but BEATs at 0.04 over 2.25-7.35s. The clear blue sky shows no rain, which argues against it, but the evidence is too conflicted to call it off-screen."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 7.7
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunder",
+   "reason": "Thunder and thunderstorm are weak (confidence 0.08 to 0.19) and BEATs barely hears them (0.01 to 0.07). The scene is a calm ship under a clear sky, so there is no storm to produce them."
+  },
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "A single 0.25s event heard only by BEATs (0.57), while PANNs scores it 0.0. No animals are visible in a ship scene, so the detection is probably spurious."
+  }
+ ],
+ "notes": "The video shows a ship on calm water with no people, instruments, or visible rain or animals. Water and engine sounds are not in the tagger output, so they are not listed. Nothing is marked for removal because the rain and thunder evidence is inconsistent between the two taggers and the moo is a brief single-model event.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2792,
+  "output_tokens": 2070
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmCGfSNjqWqJoPEm"
+}

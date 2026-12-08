@@ -1,0 +1,67 @@
+{
+ "clip_id": "ZANp2W2q0XA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZANp2W2q0XA_000030.events.json",
+  "video": "ZANp2W2q0XA_000030.video_tags.json",
+  "caption": "ZANp2W2q0XA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.55
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "emergency vehicles driving through the residential area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events at 0.65-2.55s and 4.8-5.75s are low confidence (about 0.2-0.3) but the caption describes a vehicle engine and a car passing, and the video shows emergency vehicles driving, so the source is visible."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "emergency vehicles with flashing lights",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "A brief Siren event at 8.65-9.3s is weak in PANNs (0.12) but stronger in BEATs (0.41), and the caption mentions a siren; the video shows emergency vehicles, which can produce sirens, so it is judged on screen."
+  }
+ ],
+ "notes": "No speech or music reported by the caption or taggers, so no voice-over or background score is listed. Both sounds are low-confidence but have visible emergency vehicle sources and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2622,
+  "output_tokens": 1051
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKaJKiJNV1DQ87Ee"
+}

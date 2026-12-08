@@ -1,0 +1,57 @@
+{
+ "clip_id": "lAznHBBQkp4_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "lAznHBBQkp4_000030.events.json",
+  "video": "lAznHBBQkp4_000030.video_tags.json",
+  "caption": "lAznHBBQkp4_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip by both PANNs (0.56) and BEATs (0.66), and the caption confirms a woman speaking. The only visible person is a hand writing in a notebook, and the video reports no one speaking on screen, so the speech source is off-screen."
+  },
+  {
+   "name": "horse neighing and galloping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "The caption describes a horse neighing and then galloping, but no audio event supports it and there is no timing. No horse is visible on screen, so the sound may not be present and is kept as uncertain."
+  }
+ ],
+ "notes": "The video shows a hand writing in a notebook, which could produce a pen-scratching sound, but no audio event or caption mention supports it, so it is not listed. The speech event is a single tagger-supported event with moderate confidence, and it is judged off-screen because no visible person speaks.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2325,
+  "output_tokens": 901
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGQXpn1ADuZZHcbd"
+}

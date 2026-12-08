@@ -1,0 +1,88 @@
+{
+ "clip_id": "1EuGaYmvlXM_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1EuGaYmvlXM_000170.events.json",
+  "video": "1EuGaYmvlXM_000170.video_tags.json",
+  "caption": "1EuGaYmvlXM_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "duck quacking",
+   "audioset_labels": [
+    "Fowl",
+    "Goose",
+    "Honk"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.65
+    },
+    {
+     "start": 8.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "duck quacking",
+   "reason": "Taggers report fowl/goose/honk at 0-4.6s and 8.15-10.0s, and the caption describes duck quacking at the start and end. No birds are visible; the only person is a young man sitting indoors. PANNs is very weak on the second cluster, but the caption supports it."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "young man seated indoors, talking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected by both taggers (0.65) and the man is visibly talking. However, the caption says a woman is speaking, which conflicts with the visible speaker, so the source is unclear."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A very brief event at 0.15-0.35s with confidence 0.33. PANNs gives 0.01 and only BEATs hears it, and the caption does not mention it."
+  }
+ ],
+ "notes": "No music is reported by the caption or taggers. The second goose/honk cluster has weak PANNs scores (0.05-0.09) but strong BEATs scores (0.68-0.83), and it is treated as part of the duck-quacking sound because the caption confirms quacking at the end. The speaker-identity mismatch (caption says woman, video shows man) is the main uncertainty.",
+ "remove": [
+  "duck quacking"
+ ],
+ "usage": {
+  "input_tokens": 2779,
+  "output_tokens": 1899
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4CcaR3Dvg8zEzzF"
+}

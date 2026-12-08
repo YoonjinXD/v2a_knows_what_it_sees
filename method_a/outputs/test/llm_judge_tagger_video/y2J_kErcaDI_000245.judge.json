@@ -1,0 +1,85 @@
+{
+ "clip_id": "y2J_kErcaDI_000245",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y2J_kErcaDI_000245.events.json",
+  "video": "y2J_kErcaDI_000245.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Duck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a small bird inside a cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A caged bird is visible, and the Bird event at 8.65-10.0 s has moderate confidence from both taggers (0.36). The early 1.6-3.2 s cluster is weak (0.10-0.17), and the Duck label is not supported by anything visible, but the sound is plausibly the caged bird, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 4.5-5.1 s is backed mainly by BEATs (0.38) while PANNs scores it 0.11, and no people are on screen. The evidence is too inconsistent to trust."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 7.35-7.7 s with low confidence (0.19, PANNs 0.12), and no vehicle is visible in the clip."
+  }
+ ],
+ "notes": "All tagger confidences are low. The video description was unparsed but still shows a caged bird and no people, instruments or vehicles. Nothing was removed because no sound was judged clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2431,
+  "output_tokens": 1555
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hQtLCaYwYfCNnny6"
+}

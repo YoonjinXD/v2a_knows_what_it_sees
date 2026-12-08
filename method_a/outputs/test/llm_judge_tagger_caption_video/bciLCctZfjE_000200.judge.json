@@ -1,0 +1,102 @@
+{
+ "clip_id": "bciLCctZfjE_000200",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bciLCctZfjE_000200.events.json",
+  "video": "bciLCctZfjE_000200.video_tags.json",
+  "caption": "bciLCctZfjE_000200.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cap gun firing",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.5
+    }
+   ],
+   "visible_source": "person holding a red toy gun",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "BEATs hears a cap gun at 1.15-1.5 s (0.65) and the caption describes a cap gun firing, though PANNs scores it low (0.06). A toy gun is held on screen, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "cap gun firing (second event)",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "Both taggers are weak here (confidence 0.07, PANNs 0.12, BEATs 0.03), so the event is likely spurious. The caption's second firing is untimed and does not confirm this span."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.5,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief 0.3 s event heard only by BEATs (0.52), with PANNs at 0.0. The caption reports no music and no instrument is visible, so the detection is unsupported."
+  },
+  {
+   "name": "machine running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "machine running",
+   "reason": "Only the caption describes a machine running at the start, with no audio event to time it. The video shows no machine, so the evidence is too thin to decide and it is not removed."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a series of generic impact sounds but no audio event supports them and they have no timing. They are not removed."
+  }
+ ],
+ "notes": "Speech and music were both reported absent by the caption. The only visible sound source is the person holding a toy gun, which fits the cap gun. No off-screen sounds are removed because the remaining evidence is weak or uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2481,
+  "output_tokens": 1444
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxz1XqTNY1TBEDWqi"
+}

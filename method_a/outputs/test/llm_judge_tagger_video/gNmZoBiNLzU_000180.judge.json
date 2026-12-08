@@ -1,0 +1,98 @@
+{
+ "clip_id": "gNmZoBiNLzU_000180",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gNmZoBiNLzU_000180.events.json",
+  "video": "gNmZoBiNLzU_000180.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "accordion playing",
+   "audioset_labels": [
+    "Accordion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a blue and silver accordion",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "The accordion is tagged at 0.68 confidence with both taggers agreeing, and the video shows a person playing an accordion. The Musical instrument event is a hierarchy duplicate."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "accordion (the only visible instrument, but not tagged as playing before 5.45 s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music spans the whole clip at 0.68 confidence, and the only visible source is an accordion being played. The accordion tag starts only at 5.45 s, so the 0 to 5.45 s portion is unexplained and could be a background score."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing has very low confidence (0.15) from both taggers, and the video shows no one singing or speaking on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.6,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief 0.3 s event with PANNs at 0.03 and BEATs at 0.53 is inconsistent between the taggers, and no one is speaking on screen."
+  }
+ ],
+ "notes": "The accordion is the only visible sound source. The music bed may be the accordion itself, so the Music verdict is uncertain rather than off-screen. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2187,
+  "output_tokens": 1546
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMw8cBhacsiVLapn"
+}

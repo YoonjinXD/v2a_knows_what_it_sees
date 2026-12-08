@@ -1,0 +1,50 @@
+{
+ "clip_id": "Yb4A_pPqgfM_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Yb4A_pPqgfM_000019.events.json",
+  "video": "Yb4A_pPqgfM_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "pigeon cooing",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Coo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 8.3
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "white pigeon held and handled by the person on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Bird, Pigeon/dove and Coo labels overlap across both taggers over 4.15-8.3 s and 9.3-10.0 s, and a white pigeon is visible in the scene, so the source is on screen. Tagger confidences are moderate (about 0.3-0.47), but the sound is consistent with the visible pigeon, so it is kept."
+  }
+ ],
+ "notes": "All bird-related events are merged into one sound. The edited overlay does not change the verdict, since the visible pigeon accounts for the sound. No speech or music events were reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2496,
+  "output_tokens": 571
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGESRmg24rhdjAAU"
+}

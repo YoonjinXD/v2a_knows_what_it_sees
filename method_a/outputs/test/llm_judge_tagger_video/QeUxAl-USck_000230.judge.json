@@ -1,0 +1,99 @@
+{
+ "clip_id": "QeUxAl-USck_000230",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QeUxAl-USck_000230.events.json",
+  "video": "QeUxAl-USck_000230.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "man on screen, video reports him speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged from 0.0 to 2.9 s, and the video shows a man in frame who is reported as speaking on screen. The male-speech tag is a weak hierarchy duplicate and is merged into this sound."
+  },
+  {
+   "name": "singing bowl",
+   "audioset_labels": [
+    "Singing bowl",
+    "Tuning fork"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "small bowl being handled by the man",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "A singing bowl is tagged from 6.1 to 10.01 s, and a bowl is visible and being interacted with. The tuning fork tag over the same start time is treated as a related metallic resonance from the same source."
+  },
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "Confidence is low (0.18) and both taggers agree only weakly. It overlaps the bowl sound and may be part of it, so the evidence is too thin to decide and it is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "This is a very brief event of 0.26 s. BEATs scores it at 0.64 while PANNs scores it at 0.01, so the taggers are inconsistent and the sound is not believed to be present."
+  }
+ ],
+ "notes": "The bowl is the only visible instrument-like source and it plausibly explains the metallic tones from 6.1 s on. No sound is marked for removal, since the speech and bowl sounds have visible sources and the remaining events are uncertain or false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2286,
+  "output_tokens": 1312
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihXDS7UMZTe1BAUV"
+}

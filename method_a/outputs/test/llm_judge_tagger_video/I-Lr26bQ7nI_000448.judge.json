@@ -1,0 +1,108 @@
+{
+ "clip_id": "I-Lr26bQ7nI_000448",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "I-Lr26bQ7nI_000448.events.json",
+  "video": "I-Lr26bQ7nI_000448.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip, heard by both taggers (PANNs 0.42, BEATs 0.61), but no instrument or performer is visible, so it is likely music added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech at 5.1-6.7 s is heard by both taggers (PANNs 0.51, BEATs 0.45), but the video reports zero people on screen and no one speaking, so the voice is off-screen."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.0
+    },
+    {
+     "start": 6.0,
+     "end": 6.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Two brief insect events are heard only by BEATs (0.55-0.56) with PANNs at 0.0, and no insects are visible, so the evidence is too weak to trust."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.5
+    },
+    {
+     "start": 4.55,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "toy vehicles moving along the road",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two short vehicle events are heard only by BEATs (about 0.54) with PANNs near 0.01; toy vehicles are visible, but the audio evidence is too weak to confirm the sound."
+  }
+ ],
+ "notes": "Music and speech are both confidently tagged by the two taggers and have no visible source, so they are removed. Insect and vehicle events are single-tagger, low-confidence detections and are kept. The toy vehicles could plausibly make sound, but that does not offset the weak tagger evidence.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2263,
+  "output_tokens": 1473
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpAeTuvK6WDAcYTY"
+}

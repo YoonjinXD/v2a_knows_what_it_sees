@@ -1,0 +1,86 @@
+{
+ "clip_id": "8nVK-2QYw9o_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8nVK-2QYw9o_000100.events.json",
+  "video": "8nVK-2QYw9o_000100.video_tags.json",
+  "caption": "8nVK-2QYw9o_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is strongly detected (0.63) by both taggers and the caption reports a child and then a woman speaking. The video shows three people but the VLM found no one speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "children playing in a backyard pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Children are visible playing in the pool, which matches the tagged children-playing events, though the confidence is modest (0.12 to 0.32)."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Ocean"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "water splashing and flowing in the pool",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The caption describes water splashing at the start and the video shows splashing water in the pool. The tagged boat and ocean labels are weak (0.06 to 0.18) and probably reflect the splash, so the boat and vehicle tags are treated as likely false detections."
+  }
+ ],
+ "notes": "The rowboat (0.10) and vehicle (0.14) tags are weak and are folded into the water splash interpretation rather than kept as separate sounds. The speech is kept as uncertain because the video shows no on-screen speaker, so the off-screen decision is left to a human.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2876,
+  "output_tokens": 2098
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8yC3H16gFTjhHpT"
+}

@@ -1,0 +1,99 @@
+{
+ "clip_id": "Ni_RNKhQ47k_000136",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ni_RNKhQ47k_000136.events.json",
+  "video": "Ni_RNKhQ47k_000136.video_tags.json",
+  "caption": "Ni_RNKhQ47k_000136.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird singing",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "two birds perched near beekeeping equipment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird singing",
+   "reason": "Three Bird events (confidence 0.19 to 0.27, both taggers agree on the first two) are supported by the caption's bird singing and by two birds visible on screen."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical fan",
+   "reason": "The caption mentions a mechanical fan running, but no tagger event supports it and no fan is visible, so it has no timing and may not be present."
+  },
+  {
+   "name": "animal sound (domestic animals, pets)",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event at confidence 0.14, with both taggers weak (0.11 and 0.18) and no caption or visual support."
+  },
+  {
+   "name": "fowl",
+   "audioset_labels": [
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "fowl",
+   "reason": "A very brief event at confidence 0.12 (0.10 and 0.14), too weak to believe and not supported by the caption."
+  }
+ ],
+ "notes": "The bird events are well supported and on screen. The weak domestic animal and fowl detections are likely false positives or overlaps with the bird sound. The caption's fan has no timing or visual source, so it is kept as uncertain and never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2629,
+  "output_tokens": 1368
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaxB4EoyFMEatVEe"
+}

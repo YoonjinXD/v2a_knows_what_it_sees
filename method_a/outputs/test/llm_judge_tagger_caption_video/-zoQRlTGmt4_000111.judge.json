@@ -1,0 +1,115 @@
+{
+ "clip_id": "-zoQRlTGmt4_000111",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-zoQRlTGmt4_000111.events.json",
+  "video": "-zoQRlTGmt4_000111.video_tags.json",
+  "caption": "-zoQRlTGmt4_000111.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 7.35
+    },
+    {
+     "start": 8.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music at moderate confidence (0.47 and 0.48), and the caption describes instrumental violin and keyboard music. No instrument or performer is visible, so per the rules this is off-screen music."
+  },
+  {
+   "name": "brief weak music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very short event at confidence 0.29, with PANNs at only 0.04 and the caption not mentioning it, is too weak to believe."
+  },
+  {
+   "name": "speech (late event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.2,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers give moderate confidence (0.36 and 0.43), but the caption answers that there is no speech and the video shows no one speaking, so the evidence conflicts."
+  },
+  {
+   "name": "speech (early event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event at confidence 0.26 with weak PANNs (0.16) support, and the caption reports no speech."
+  },
+  {
+   "name": "bowling ball rolling and pins hitting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "bowling ball rolling down the lane and pins",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bowling ball rolling and pins clattering",
+   "reason": "The caption describes a rolling ball and pins being hit, and the video shows a bowling ball and pins, but no matching audio event exists and the caption gives no timing."
+  }
+ ],
+ "notes": "Music is the main removal candidate: the caption confirms instrumental music, but no instrument is visible. Speech evidence conflicts and is kept. The caption-only bowling sounds have no timing and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2661,
+  "output_tokens": 2070
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxraRhHNiXFy4Ko6d"
+}

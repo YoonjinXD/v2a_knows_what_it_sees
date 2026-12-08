@@ -1,0 +1,116 @@
+{
+ "clip_id": "AcNCcWJezXI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AcNCcWJezXI_000030.events.json",
+  "video": "AcNCcWJezXI_000030.video_tags.json",
+  "caption": "AcNCcWJezXI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "harmonica music",
+   "audioset_labels": [
+    "Harmonica",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "two people on stage playing harmonicas",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "Harmonica is detected across the whole clip, mainly by BEATs (0.79), and the caption describes a live harmonica solo. The video shows harmonicas being played on stage, and the caption reports no background score, so the source is visible."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Accordion and generic instrument events are weak (confidence 0.09 to 0.17). BEATs gives them 0.0 and only PANNs hears them. The caption and video show no accordion."
+  },
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.8,
+     "end": 4.85
+    },
+    {
+     "start": 5.45,
+     "end": 5.9
+    },
+    {
+     "start": 7.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.4,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "possibly a performer's mouth, not shown in the video",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "The caption describes beatboxing as accompaniment, and BEATs hears it at 0.57 to 0.76 while PANNs gives 0.0. The video shows only harmonica playing, so it is unclear whether the beatboxing is from a visible person or off screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event at 9.3 to 9.98 seconds with low confidence (0.19) from both taggers. The caption reports no speech and the video shows no one speaking."
+  }
+ ],
+ "notes": "The video has an edited overlay, but the harmonica is visibly played. Only the beatboxing is ambiguous, so it is kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3079,
+  "output_tokens": 1874
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzcF5FtX28FjKujsY"
+}

@@ -1,0 +1,125 @@
+{
+ "clip_id": "PQjd22yZhNg_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PQjd22yZhNg_000030.events.json",
+  "video": "PQjd22yZhNg_000030.video_tags.json",
+  "caption": "PQjd22yZhNg_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.5,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events (confidence about 0.5, both taggers) and the caption both report a man speaking, with no voice-over flag. The video is a static cartoon house image with zero people and no speaker on screen, so the speech source is not shown."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping, but the bird tagger events are brief, weak (confidence 0.19 to 0.26, PANNs 0.13 to 0.16) and only partly agree. No bird is visible in the static image, so the evidence is too thin to decide."
+  },
+  {
+   "name": "mouse squeak",
+   "audioset_labels": [
+    "Mouse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mouse squeaking",
+   "reason": "One brief event at 2.65 to 3.05 s with PANNs confidence 0.03, heard only by BEATs (0.58). The caption does not mention it, so it is probably a false detection."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two very short events with overall confidence about 0.1 and 0.09, and the taggers disagree (PANNs 0.13, BEATs 0.07 and 0.05). The caption does not mention outdoor ambience, so the evidence is too weak."
+  },
+  {
+   "name": "spray sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "spray",
+   "reason": "The caption mentions a spray sound between the bird and the second speech, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a static cartoon image with no people, animals or visible sound sources. The main speech is judged off-screen. Bird and spray sounds are caption-led and thin, so they are kept as uncertain. Mouse and outdoor ambience are weak tagger-only detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2881,
+  "output_tokens": 1931
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8fPjtNYk8PFXhaL"
+}

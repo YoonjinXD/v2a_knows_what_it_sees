@@ -1,0 +1,90 @@
+{
+ "clip_id": "yzG0xXcCRJA_000055",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yzG0xXcCRJA_000055.events.json",
+  "video": "yzG0xXcCRJA_000055.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cattle mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "grazing cows in the grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Three taggers agree on cattle and mooing, with confidence up to 0.55 in the 8.0-10.02 s span. The video shows cows grazing and moving in the field, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two weak speech events (confidence 0.25 and 0.28) with PANNs scores of only 0.14 and 0.09. The only person, a child walking, is not speaking on screen, so the source is unclear and the sound is not removed."
+  },
+  {
+   "name": "animal sound (weak)",
+   "audioset_labels": [
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event at 0.95-1.6 s with confidence 0.15 and 0.08, which is too weak and inconsistent to trust. The 'Outside, rural or natural' label is a scene tag, not a distinct sound."
+  }
+ ],
+ "notes": "The cattle events are merged into one sound. The overlapping 'Speech' events at 6.7-7.75 s coincide with the mooing, which may partly account for them. The speech is kept because the evidence is weak and the speaker is unclear, and the rule is not to remove uncertain sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 1274
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1grQC5qiKywDxvEF4"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "d2g3eW0EoNM_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d2g3eW0EoNM_000001.events.json",
+  "video": "d2g3eW0EoNM_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 4.1
+    },
+    {
+     "start": 7.5,
+     "end": 7.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both Speech events have very low confidence (0.31 and 0.3), with PANNs scoring about 0.01 on each, so only BEATs hears them weakly. No people are visible or speaking on screen, so the detection is too weak to trust."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event at confidence 0.28 with PANNs at 0.0 and BEATs at 0.56, heard by only one tagger. No musical instruments are visible."
+  }
+ ],
+ "notes": "Only weak, single-model tagger evidence for speech and music, and the video shows only cats with no people or instruments. Nothing is removed. The cats' purring, meowing and scratching are possible sounds but no matching audio events were tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2069,
+  "output_tokens": 713
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihmr49Qbc6b2156S"
+}

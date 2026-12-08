@@ -1,0 +1,94 @@
+{
+ "clip_id": "WuQ9Oe0rlBM_000074",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WuQ9Oe0rlBM_000074.events.json",
+  "video": "WuQ9Oe0rlBM_000074.video_tags.json",
+  "caption": "WuQ9Oe0rlBM_000074.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "explosion or eruption rumble",
+   "audioset_labels": [
+    "Explosion",
+    "Eruption"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "volcanic eruption over the coastal town",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Explosion and Eruption events cover 0-4.8s and 5.75-8.95s, and the caption describes a loud explosion at the start. The video shows an erupting volcano, so the source is visible, though tagger confidences are low."
+  },
+  {
+   "name": "glass breaking",
+   "audioset_labels": [
+    "Shatter",
+    "Breaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 3.1,
+     "end": 3.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glass shattering",
+   "reason": "The caption describes glass shattering and the taggers hear Shatter and Breaking events around 2.3-3.35s, mostly from BEATs. No glass or breaking object is visible, so the source is unclear."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a series of generic impact sounds, but no audio event supports them and they have no timing."
+  },
+  {
+   "name": "human voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human voice",
+   "reason": "The caption's free description mentions a final human voice, but its speech yes/no answer is false and no speech event was tagged. No people are on screen, so the evidence conflicts."
+  }
+ ],
+ "notes": "Explosion and Eruption tagger events are low confidence but are consistent with the visible volcanic eruption. The caption's speech answer conflicts with its description of a human voice. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2746,
+  "output_tokens": 1887
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwtXcYknsG5aeQvQ9"
+}

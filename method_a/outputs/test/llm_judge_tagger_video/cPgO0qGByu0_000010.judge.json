@@ -1,0 +1,109 @@
+{
+ "clip_id": "cPgO0qGByu0_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cPgO0qGByu0_000010.events.json",
+  "video": "cPgO0qGByu0_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.5
+    },
+    {
+     "start": 3.7,
+     "end": 3.9
+    },
+    {
+     "start": 4.4,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "young man on screen who is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events are merged into one sound. The video shows a person speaking on screen, and BEATs hears all three events (0.51 to 0.61), though PANNs scores them at 0.0."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Two Sneeze events with low confidence (0.2 and 0.34) and mixed model support: PANNs scores 0.41 on the later event but only 0.22 on the first. No sneezing is visible, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "sniff",
+   "audioset_labels": [
+    "Sniff"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sniff",
+   "reason": "One brief event heard only by BEATs (0.58), while PANNs scores it at 0.03, so it is too weak and inconsistent to trust."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A brief event with very low confidence (0.11) and weak scores from both taggers (0.12 and 0.11), so it is likely not present."
+  }
+ ],
+ "notes": "The speech is on-screen and the sneeze is uncertain, so neither is removed. The sniff and cough are weak, single-model or very low-confidence detections. The Speech and Sneeze events are kept as separate sounds because their AudioSet labels do not overlap.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2314,
+  "output_tokens": 1401
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iMw9RMgf9jXJSwqZ"
+}

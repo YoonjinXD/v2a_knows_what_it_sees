@@ -1,0 +1,107 @@
+{
+ "clip_id": "PAn5rVaD9G8_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PAn5rVaD9G8_000000.events.json",
+  "video": "PAn5rVaD9G8_000000.video_tags.json",
+  "caption": "PAn5rVaD9G8_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on screen, including children and a woman, who speak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "human speech",
+   "reason": "Speech is tagged across the whole clip (0.72 confidence, both taggers) and the caption reports child and woman speaking. The video shows five people, with speaking on screen, so the speech has visible sources and is not a voice-over."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.25,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "children playing and interacting in the street market",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Three 'Children playing' events with moderate confidence (0.29 to 0.45), and the video shows children playing on screen. The caption does not mention it, but the visible source supports keeping it."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "One brief event with very low confidence (0.09), and the caption does not mention it. It is likely part of the speech and children sounds, not a separate sound."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban street ambience",
+   "reason": "One brief event with very low confidence (0.10), with weak support from both taggers, and the caption does not mention it. The evidence is too thin to believe it is present."
+  }
+ ],
+ "notes": "The speech and children playing sounds are both supported by visible sources, so nothing is removed. The two low-confidence events are judged false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2759,
+  "output_tokens": 1425
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxobjFpHQG27cBhUP"
+}

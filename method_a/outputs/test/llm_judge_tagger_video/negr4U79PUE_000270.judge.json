@@ -1,0 +1,45 @@
+{
+ "clip_id": "negr4U79PUE_000270",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "negr4U79PUE_000270.events.json",
+  "video": "negr4U79PUE_000270.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip (confidence 0.59, PANNs 0.5, BEATs 0.67), so both taggers hear it. No musical instrument or performer is visible, and the person on screen is only moving hands near papers and a keyboard, so the music is likely added in editing."
+  }
+ ],
+ "notes": "Only one audio event. The video shows no instrument or speaker, so the music has no visible source. The keyboard typing and paper shuffling in the video have no matching tagger events, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 1943,
+  "output_tokens": 360
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKvmT7RKRHF9HZTQ"
+}

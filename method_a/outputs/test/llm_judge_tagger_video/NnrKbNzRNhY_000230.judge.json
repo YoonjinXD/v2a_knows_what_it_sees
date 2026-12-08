@@ -1,0 +1,151 @@
+{
+ "clip_id": "NnrKbNzRNhY_000230",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NnrKbNzRNhY_000230.events.json",
+  "video": "NnrKbNzRNhY_000230.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal roar or vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Roaring cats (lions, tigers)",
+    "Wild animals",
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "animals in a grassy field seen through the scope, species not identified",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal roar",
+   "reason": "Animals are visible in the field, but the video does not identify them as the big cats whose roars the taggers report, so the source match is unclear. Confidence is moderate (about 0.2 to 0.4)."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves",
+    "Whimper (dog)",
+    "Yip",
+    "Bark"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog-type labels are the strongest in the clip (conf about 0.4, both taggers). The video shows no dog, only a sniper rifle, scope and wild-looking animals in a field, so the barking has no visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers report music at low confidence (0.15 and 0.31). No musical instrument or performer is visible, so any music must come from editing."
+  },
+  {
+   "name": "horse neigh or grunt",
+   "audioset_labels": [
+    "Horse",
+    "Neigh, whinny",
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neigh",
+   "reason": "Very low confidence (0.06 to 0.29). Each label is heard by only one tagger, and no horse is described on screen."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Single brief event with very low confidence (0.08) and weak scores from both taggers."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.55,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Beats scores it at 0.63 but PANNs at 0.01, so the taggers disagree. No people are on screen and the event is very brief."
+  }
+ ],
+ "notes": "The scene is a sniper-scope view of animals in a field with edited overlays. The animals' vocalizations are not clearly matched to the visible animals, so they are kept as uncertain. Dog barking and background music are removed as off-screen.",
+ "remove": [
+  "dog barking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3289,
+  "output_tokens": 2773
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hGCzGfrxnyipBxjx"
+}

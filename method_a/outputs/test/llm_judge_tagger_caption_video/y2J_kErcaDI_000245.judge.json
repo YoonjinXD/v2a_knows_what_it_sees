@@ -1,0 +1,124 @@
+{
+ "clip_id": "y2J_kErcaDI_000245",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "y2J_kErcaDI_000245.events.json",
+  "video": "y2J_kErcaDI_000245.video_tags.json",
+  "caption": "y2J_kErcaDI_000245.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird singing",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "small bird inside a cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird singing",
+   "reason": "The video shows a bird in a cage and the caption describes bird singing. The late Bird event (8.65-10.0s, conf 0.36) is moderate and supported by both taggers; the early one (2.25-2.9s, conf 0.10) is weak, but the visible bird makes the sound plausible."
+  },
+  {
+   "name": "duck call",
+   "audioset_labels": [
+    "Duck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "Single Duck event at conf 0.12 with both taggers weak, overlapping the weak bird event, and no duck is visible or mentioned by the caption."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two Animal events with low confidence (0.17 and 0.21), and the caption does not mention a generic animal sound; the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Brief Speech event at conf 0.24 that only BEATs hears strongly (0.38 vs PANNs 0.11), and the caption answers no to speech; no person is on screen."
+  },
+  {
+   "name": "vehicle passing",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car passing by and a motor vehicle on the road, but the tagger event is brief and weak (conf 0.19, PANNs 0.12), and the caption timing differs. No vehicle is visible, so it may be off-screen, but the evidence is too thin to remove."
+  }
+ ],
+ "notes": "The video description was unparsed raw text but readable: a bird in a cage, a hand, no people, no instruments, not a static image. All audio events are low-confidence apart from the late bird call. Nothing is removed because the only plausible off-screen sound (vehicle) is too weakly supported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2868,
+  "output_tokens": 2027
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRLD8crCagWHgJ7Y"
+}

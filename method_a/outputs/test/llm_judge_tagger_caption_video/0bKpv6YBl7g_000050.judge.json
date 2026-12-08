@@ -1,0 +1,64 @@
+{
+ "clip_id": "0bKpv6YBl7g_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0bKpv6YBl7g_000050.events.json",
+  "video": "0bKpv6YBl7g_000050.video_tags.json",
+  "caption": "0bKpv6YBl7g_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly tagged across the whole clip (0.59 mean, both taggers) and the caption reports a man speaking, but the caption says voice_over is false and the video says the man is not speaking on screen, so the source is unclear. The weaker male-speech and narration events overlap the same speech and are merged into it."
+  },
+  {
+   "name": "car door opening or closing",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "man working on car door",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car door opening or closing",
+   "reason": "The caption describes door opening, handle and closing sounds, and the video shows a man working on a car door in a garage. The tagger hit is weak (beats 0.01, panns 0.12), so it is borderline, but the visible source supports it."
+  }
+ ],
+ "notes": "The speech is the main ambiguity: the caption and tagger say a man speaks, but the video shows him working without speaking, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2555,
+  "output_tokens": 1651
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxpb8sGJ36HdqxaxV"
+}

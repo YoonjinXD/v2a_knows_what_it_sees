@@ -1,0 +1,55 @@
+{
+ "clip_id": "JFX0wxrS5_o_000069",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JFX0wxrS5_o_000069.events.json",
+  "video": "JFX0wxrS5_o_000069.video_tags.json",
+  "caption": "JFX0wxrS5_o_000069.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single tagger event at confidence 0.09, with PANNs at 0.16 and BEATs at 0.03. The caption does not mention any hiss or noise, so the detection is too weak to believe."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine starting, moving and stopping, but no audio event supports it and the video shows only a beach with waves and no vehicle. It has no timing, so it is kept."
+  }
+ ],
+ "notes": "Waves crashing is visible on screen, but neither tagger nor the caption reports a wave sound, so no sound entry is made for it. The only tagger event is weak and likely spurious.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2356,
+  "output_tokens": 726
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQHruPNdxiXTw8BX"
+}

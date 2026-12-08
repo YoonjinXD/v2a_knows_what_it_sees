@@ -1,0 +1,83 @@
+{
+ "clip_id": "A1qKwuz07ss_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A1qKwuz07ss_000030.events.json",
+  "video": "A1qKwuz07ss_000030.video_tags.json",
+  "caption": "A1qKwuz07ss_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sitar music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Sitar",
+    "Classical music",
+    "Carnatic music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a musician playing a sitar on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "Taggers hear sitar and music across the whole clip (Sitar conf 0.68, Music 0.67, both models agree), and the caption describes a sitar and tabla. The video shows a musician playing a sitar, so the source is visible."
+  },
+  {
+   "name": "tabla",
+   "audioset_labels": [
+    "Tabla",
+    "Percussion"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a second musician playing tabla on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "Tabla events are brief and low confidence (about 0.12 to 0.13), but the caption mentions tabla and the video shows tabla being played, so the sound is plausibly on screen and is kept."
+  },
+  {
+   "name": "tambura drone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tambura",
+   "reason": "The caption mentions a tambura, but no audio event supports it and no tambura is visible, so the evidence is too thin to decide and it is not removed."
+  }
+ ],
+ "notes": "Classical and Carnatic music labels are hierarchy duplicates of the instrumental music and were merged into the sitar music sound. The video has edited overlays, but no narration or background score is detected, so nothing is marked off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2972,
+  "output_tokens": 1298
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYmZ53jxTM5fAzQL"
+}

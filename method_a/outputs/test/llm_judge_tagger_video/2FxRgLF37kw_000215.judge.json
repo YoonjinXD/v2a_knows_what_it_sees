@@ -1,0 +1,91 @@
+{
+ "clip_id": "2FxRgLF37kw_000215",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2FxRgLF37kw_000215.events.json",
+  "video": "2FxRgLF37kw_000215.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Bass drum",
+    "Rimshot",
+    "Snare drum",
+    "Drum roll",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "man playing an electronic drum set",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Both taggers agree on drum-kit sounds from 0.65 to 4.5 s, and the video shows a man playing an electronic drum set, so the source is visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "possibly the electronic drum set",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A general Music label covers the whole clip with moderate confidence (0.57). The only visible instrument is the drum set, so this may be drum playing rather than added music, and the evidence does not settle it."
+  },
+  {
+   "name": "late weak percussion",
+   "audioset_labels": [
+    "Musical instrument",
+    "Percussion",
+    "Drum",
+    "Drum kit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "These events after 6.4 s are short and low-confidence (0.09 to 0.25), and the taggers are inconsistent about them, so they are too weak to trust."
+  }
+ ],
+ "notes": "The drum kit is visible and played throughout, so drum sounds are on-screen. The general Music label is ambiguous and is kept rather than removed. Late percussion events are weak and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2872,
+  "output_tokens": 1572
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5nwgsj3RuRmoE9x"
+}

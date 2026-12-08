@@ -1,0 +1,101 @@
+{
+ "clip_id": "iJEwzTBgIgY_000008",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iJEwzTBgIgY_000008.events.json",
+  "video": "iJEwzTBgIgY_000008.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 1.6,
+     "end": 2.4
+    },
+    {
+     "start": 8.4,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three brief Speech events with PANNs scores near zero (0.01 to 0.10) and only moderate BEATs support; no people are on screen, so the sound is too weak and inconsistent to trust, and it is not removed."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "One long Vehicle event with low confidence (0.19) and weak BEATs support (0.11); no vehicle appears in the scene, which shows a penguin, water and an iceberg."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals",
+    "Roaring cats (lions, tigers)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 1.4
+    },
+    {
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "start": 4.1,
+     "end": 4.3
+    },
+    {
+     "start": 6.9,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "penguin emerging from the water onto the iceberg",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "penguin vocalization",
+   "reason": "The video shows a penguin on screen, so animal sounds are plausibly produced by a visible source. The Roaring cats label is likely a spurious hierarchy match, and the PANNs scores on the short early events are weak, but the sound is kept because it is not removed on uncertain evidence."
+  }
+ ],
+ "notes": "Animal events are merged into one on-screen sound because a penguin is visible. Speech and vehicle are judged false detections given weak and inconsistent tagger scores and no visible source. Water bubbling is visible but was not tagged, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2499,
+  "output_tokens": 1670
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i93Cs8Vb7Jr6Rcge"
+}

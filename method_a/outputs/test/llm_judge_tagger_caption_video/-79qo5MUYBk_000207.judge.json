@@ -1,0 +1,103 @@
+{
+ "clip_id": "-79qo5MUYBk_000207",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-79qo5MUYBk_000207.events.json",
+  "video": "-79qo5MUYBk_000207.video_tags.json",
+  "caption": "-79qo5MUYBk_000207.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train rolling and wheels on rails",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Clickety-clack"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "vintage train moving along the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train moving on tracks",
+   "reason": "Taggers agree on a train sound across the clip (Train conf 0.55, Rail transport 0.52), and the caption describes a train moving. The train is visible and moving for the whole clip."
+  },
+  {
+   "name": "train whistle or horn",
+   "audioset_labels": [
+    "Steam whistle",
+    "Steam",
+    "Hiss",
+    "Train whistle",
+    "Train horn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "train (whistle/horn of the visible locomotive)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "Several whistle and horn labels overlap in the first 5 seconds, and the caption reports a train horn and a train whistle. Confidences are modest (0.23 to 0.45), but the visible train makes a whistle plausible, so the sound is kept."
+  },
+  {
+   "name": "bell ringing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell ringing",
+   "reason": "Only the caption mentions a bell ringing, with no matching audio event and no visible bell. It has no timing and may not be present, so it is left in place."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.2,
+     "end": 5.4
+    },
+    {
+     "start": 5.55,
+     "end": 6.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events are heard only by BEATs (PANNs conf 0.01). The caption reports no speech, and no person is on screen, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The clip is a visible train passing through farmland. The caption's bell is unmatched by any audio event. The whistle/horn cluster is merged from overlapping low-confidence taggers, and the caption backs it up.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3052,
+  "output_tokens": 1833
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7B9bPfzrD13Kimt"
+}

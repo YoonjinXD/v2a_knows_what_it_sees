@@ -1,0 +1,87 @@
+{
+ "clip_id": "wIUvFww6iGI_000550",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wIUvFww6iGI_000550.events.json",
+  "video": "wIUvFww6iGI_000550.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 0.6
+    },
+    {
+     "start": 1.5,
+     "end": 2.95
+    },
+    {
+     "start": 5.4,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "two women seated at a table, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The video shows two women talking at a table, and the strong 5.4-9.96s speech event (confidence 0.71, both taggers agree) matches that. The earlier speech events are weak (confidence about 0.3, PANNs 0.04-0.08) but the visible speakers make them plausible, so they are kept as part of the same sound."
+  },
+  {
+   "name": "burping, eructation",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Both taggers hear a burp-like sound at moderate confidence (0.52 and 0.62), but no burp is visible. The seated women could plausibly produce it on screen, so the source is undetermined and it is not removed."
+  },
+  {
+   "name": "chuckle, chortle",
+   "audioset_labels": [
+    "Chuckle, chortle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chuckling",
+   "reason": "A single brief event at very low confidence (0.11, PANNs 0.12, BEATs 0.11). Laughter is visible on screen, but the tagger evidence is too weak to confirm the sound is there."
+  }
+ ],
+ "notes": "Speech events were merged into one sound. Its weak early events are retained because the visible speakers support them. The burp is left uncertain rather than removed because the people on screen could be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2209,
+  "output_tokens": 1395
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i16ovgBkuCa7n3ZE"
+}

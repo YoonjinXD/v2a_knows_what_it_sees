@@ -1,0 +1,104 @@
+{
+ "clip_id": "GB4zmWN0KxE_000062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GB4zmWN0KxE_000062.events.json",
+  "video": "GB4zmWN0KxE_000062.video_tags.json",
+  "caption": "GB4zmWN0KxE_000062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.2
+    },
+    {
+     "start": 1.8,
+     "end": 2.3
+    },
+    {
+     "start": 8.35,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Three brief Speech events at about 0.3 confidence are heard mainly by BEATs (PANNs scores about 0 to 0.02). The caption reports no speech, and the video shows no people."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "One short Sneeze event at 0.13 confidence, with both taggers weak (0.14 and 0.12). The caption does not mention it and no person is visible."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter",
+    "Baby laughter",
+    "Giggle",
+    "Belly laugh"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "laughter",
+   "reason": "Overlapping laughter events (Laughter, Baby laughter, Giggle, Belly laugh) span 3.5 to 10.01 s at low confidence (about 0.15 to 0.21), and the caption describes a woman laughing. The video is a static orange image with text and shows no person or baby, so the source is not visible."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption says a baby cries at the start and continues crying at the end, but no tagger event supports it and it has no timing. The static image shows no baby, so it is never removed."
+  }
+ ],
+ "notes": "The clip is a static image with overlay text 'CHILD LAUGHING'. Laughter is the only sound with both tagger and caption support, and it is judged off-screen. All tagger confidences are low, so the speech and sneeze events are treated as false detections.",
+ "remove": [
+  "laughter"
+ ],
+ "usage": {
+  "input_tokens": 2780,
+  "output_tokens": 2123
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgDCRdXKH6osF9Sp"
+}

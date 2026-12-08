@@ -1,0 +1,127 @@
+{
+ "clip_id": "THgnXOLqpTg_000365",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "THgnXOLqpTg_000365.events.json",
+  "video": "THgnXOLqpTg_000365.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip (strongest at 7.35-10.0 with conf 0.6), but no instrument or performer is visible; the scene shows a person adding spices to popcorn in a kitchen, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "speech / narration",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0-3.85 (conf 0.59, both taggers agree) but the person on screen is not speaking and is silently adding spices, so the voice is narration or voice-over from off screen."
+  },
+  {
+   "name": "kitchen utensils clinking",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "person in a kitchen handling a bowl of popcorn and spices",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cutlery clinking",
+   "reason": "Cutlery and pans events at 3.5-5.75 are heard by both taggers at about 0.3 confidence, and a kitchen worker is visible, but no utensil contact is clearly shown, so the source is ambiguous. A weaker dishes event at 7.05-7.35 (conf 0.09) is too thin to count."
+  },
+  {
+   "name": "filing rasp",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "filing rasp",
+   "reason": "A brief 0.25-second event where PANNs gives 0.0 and BEATs gives 0.57; the taggers disagree strongly and nothing on screen suggests a rasping sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing at 8.3-9.6 has very low confidence (0.16) and both taggers are weak, and no one is singing on screen, so the detection is unreliable."
+  }
+ ],
+ "notes": "A late speech event at 9.45-10.0 is inconsistent (PANNs 0.01 vs BEATs 0.58) and was not included as a separate sound; it may be a false detection. The music may be partly or fully background score, and the speech and music removals are the main actions in this clip.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2521,
+  "output_tokens": 2050
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieJLJXPwLwTUd3bw"
+}

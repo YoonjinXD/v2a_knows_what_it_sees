@@ -1,0 +1,107 @@
+{
+ "clip_id": "Sem8fMv0bKQ_000212",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Sem8fMv0bKQ_000212.events.json",
+  "video": "Sem8fMv0bKQ_000212.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating a green gummy worm",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "eating chewing sound",
+   "reason": "Chewing, biting and crunch events are heard across the clip while the video shows a person eating, so the source is visible. Confidences are low but the sound matches the visible action."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.6,
+     "end": 4.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Only BEATs hears speech (PANNs 0.0, BEATs 0.53) in one brief event, and no one on screen speaks or sings. The detection is inconsistent and likely spurious."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room reverb",
+   "reason": "A brief event at very low confidence (0.11) with both taggers weak. The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "liquid",
+   "audioset_labels": [
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid splashing",
+   "reason": "A single brief event at confidence 0.07, with BEATs nearly silent (0.01). The audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "The main sound is the on-screen person eating, which is kept. The speech, room and liquid detections are weak or inconsistent and are marked false_detection without removal. No off-screen sounds were found, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2462,
+  "output_tokens": 1310
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFypWsi3syBb6Rfp"
+}

@@ -1,0 +1,63 @@
+{
+ "clip_id": "yvGSUZAf_CI_000230",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yvGSUZAf_CI_000230.events.json",
+  "video": "yvGSUZAf_CI_000230.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "a herd of cows grazing in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Three overlapping tagger labels (Moo, Cattle, Livestock) cover 5.45-9.5 s with moderate confidence from both models, and the video shows a herd of cows in view, so the mooing has a visible source."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A brief event at 4.15-4.8 s with low confidence (0.15) from both taggers, and it is a generic label that overlaps the cattle sound; the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The cattle events are merged into one mooing sound. The brief generic Animal event is treated as a false detection. No people or instruments are visible, so no other sounds are listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2147,
+  "output_tokens": 436
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDX6RXPtmcNYobK"
+}

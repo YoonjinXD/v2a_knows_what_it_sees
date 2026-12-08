@@ -1,0 +1,75 @@
+{
+ "clip_id": "ghOfjHwwA-o_000223",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ghOfjHwwA-o_000223.events.json",
+  "video": "ghOfjHwwA-o_000223.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hoofbeats / animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Clip-clop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.65
+    },
+    {
+     "start": 7.85,
+     "end": 8.1
+    },
+    {
+     "start": 9.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "Low-confidence events (about 0.23 to 0.36) where PANNs is near zero for Horse and Clip-clop (0.02 to 0.04) and only BEATs is moderate; no horse or animal is visible on a tennis court, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A brief event at 0.31 confidence heard only by BEATs (PANNs 0.01); no one on screen is speaking or singing, so the detection is unreliable."
+  }
+ ],
+ "notes": "Only weak, single-tagger or inconsistent events; the tennis ball hits visible on screen are not picked up by the taggers. Nothing is removed, since no sound has strong enough evidence to be confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2522,
+  "output_tokens": 1138
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHiruecPDfhar6t4"
+}

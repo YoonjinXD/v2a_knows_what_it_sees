@@ -1,0 +1,113 @@
+{
+ "clip_id": "iY6gP4y8Shk_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iY6gP4y8Shk_000010.events.json",
+  "video": "iY6gP4y8Shk_000010.video_tags.json",
+  "caption": "iY6gP4y8Shk_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "woman sitting indoors and talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers (mean 0.50) and the caption reports a woman speaking, with no voice-over. The video shows one person talking on screen. The caption also mentions a child speaking, but no child is visible, so that part is uncertain."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.55
+    },
+    {
+     "start": 4.15,
+     "end": 4.85
+    },
+    {
+     "start": 5.9,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption describes a pop song with drums, bass and synthesizer, and both taggers hear music in the 0.4-2.55s and 5.9-9.98s spans. No instrument or performer is visible, and the video shows only a seated woman. The 4.15-4.85s event is weak (PANNs 0.0) but is merged as the same music."
+  },
+  {
+   "name": "violin or musical instrument",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Both events are very weak (confidence 0.14 and 0.07), and the violin label gets 0.0 from BEATs. No instrument is visible or mentioned in the caption."
+  },
+  {
+   "name": "hiccup",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hiccup",
+   "reason": "The caption mentions a hiccup, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "burp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "burp",
+   "reason": "The caption mentions a burp, but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "The caption's child speech is not a separate tagger event, so it is folded into the speech tagger span but left unresolved because no child is visible. Only the background music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2716,
+  "output_tokens": 1939
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1Pd48z2h81hJAjbf"
+}

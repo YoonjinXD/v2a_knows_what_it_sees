@@ -1,0 +1,46 @@
+{
+ "clip_id": "4Au6hL7urlY_000368",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Au6hL7urlY_000368.events.json",
+  "video": "4Au6hL7urlY_000368.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech / voice-over",
+   "audioset_labels": [
+    "Speech",
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip, and the video is a static image of cosmic and abstract graphics with no people or visible sound sources. The shorter Speech synthesizer event (3.75-5.75 s) falls inside the speech span and is merged as a likely synthetic voice-over part of the same sound."
+  }
+ ],
+ "notes": "Static image with edited overlays and no visible speaker, so the speech is narration or voice-over and is off-screen.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1979,
+  "output_tokens": 696
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h24pjw6TVfhYQwqK"
+}

@@ -1,0 +1,123 @@
+{
+ "clip_id": "ALtDtYnWFuo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ALtDtYnWFuo_000030.events.json",
+  "video": "ALtDtYnWFuo_000030.video_tags.json",
+  "caption": "ALtDtYnWFuo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "Guitarist, bassist and drummer playing on a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip at 0.67 confidence, and the caption describes a live band with guitars, bass, drums and vocals. The video shows the guitar, double bass and drums being played, so the music has visible sources."
+  },
+  {
+   "name": "acoustic guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum",
+    "Acoustic guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "Guitarist playing guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Several overlapping guitar labels cover 0.3 to 4.15 s at about 0.3 confidence, and the caption mentions acoustic guitars. The video shows a guitarist strumming during 0 to 5 s."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "Singer on screen (people.singing_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "Two short singing events are tagged at low confidence (0.10 and 0.13), and the caption describes a man singing. The video reports singing on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and answers yes to speech, but no speech event was tagged. It is not a voice-over, and the video shows no one speaking, so the source is unclear."
+  },
+  {
+   "name": "maraca and Latin music",
+   "audioset_labels": [
+    "Maraca",
+    "Music of Latin America"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maraca",
+   "reason": "Both labels are weak (0.09 and 0.13 confidence), brief, and not mentioned by the caption. No maraca is among the visible instruments, so the detection is unreliable."
+  }
+ ],
+ "notes": "The bass and drums are visible in the video, but no bass or drum events were tagged, so they are not listed separately. The caption's bass and drum mentions are treated as part of the music. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3051,
+  "output_tokens": 2097
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwztMpmbZ7yiVTG1vY"
+}

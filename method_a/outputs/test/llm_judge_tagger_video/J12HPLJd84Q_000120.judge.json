@@ -1,0 +1,64 @@
+{
+ "clip_id": "J12HPLJd84Q_000120",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J12HPLJd84Q_000120.events.json",
+  "video": "J12HPLJd84Q_000120.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman chopping vegetables in the kitchen, described as speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The video reports a single woman on screen who is speaking, so the speech has a visible source. The female speech event (7.7-9.6 s) is a weak hierarchy duplicate of Speech (conf 0.13) and is merged into it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (conf 0.52, BEATs 0.67), but no musical instruments are visible, no one is singing on screen, and the only visible activity is chopping vegetables. The music is most likely added in editing."
+  }
+ ],
+ "notes": "The knife-cutting sound mentioned in the video description has no matching audio event, so it is not listed. The Speech and Music events both overlap for most of the clip, but they are separate sounds and are judged separately.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2106,
+  "output_tokens": 897
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7XWwhMwd6MC2mBW"
+}

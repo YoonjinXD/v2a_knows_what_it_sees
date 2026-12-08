@@ -1,0 +1,190 @@
+{
+ "clip_id": "FpgEvLIh-jM_000052",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FpgEvLIh-jM_000052.events.json",
+  "video": "FpgEvLIh-jM_000052.video_tags.json",
+  "caption": "FpgEvLIh-jM_000052.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.3,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "one person on screen, who is speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Four Speech events with moderate-to-good confidence (0.43 to 0.64) from both taggers. The caption confirms a man speaking, is not a voice-over, and the video shows a person speaking on screen."
+  },
+  {
+   "name": "waves crashing",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 6.4,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "water crashing against the sailboat in rough seas",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "waves crashing",
+   "reason": "Ocean and surf events are weak (confidence about 0.2) but consistent across both taggers. The video shows rough seas and water crashing against the boat, which matches the sound."
+  },
+  {
+   "name": "boat engine or water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "sailboat on the water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat events are low confidence (0.07 to 0.13), but the caption describes a motorboat at the start and a sailboat is visible on the water. The source is shown, so it is not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "overcast, windy open sea environment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind events are weak (confidence 0.09 to 0.15) and not mentioned in the caption. The video shows an outdoor sea environment under overcast skies, where wind is a plausible ambient sound."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle events are weak (confidence 0.13 to 0.16) and the caption reports a vehicle sound in the middle of the clip. The only visible vehicle is a sailboat, which makes no engine sound, so the source is unclear."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.35,
+     "end": 8.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors",
+   "reason": "Only BEATs hears this brief event (panns_conf 0.0, beats_conf 0.63), and the caption and video do not support scissors. It is too weak to trust."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A very brief, very low-confidence event (0.06) heard weakly by both taggers, with no support from the caption or video."
+  }
+ ],
+ "notes": "The caption's motorboat and vehicle sounds may refer to the same watercraft. The video shows a sailboat, not a motorboat, so the vehicle sound stays uncertain and is not removed. No off-screen sounds were identified. The speech is judged on screen because a person is visible speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3686,
+  "output_tokens": 2816
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz4kguv7xhksRzBb1"
+}

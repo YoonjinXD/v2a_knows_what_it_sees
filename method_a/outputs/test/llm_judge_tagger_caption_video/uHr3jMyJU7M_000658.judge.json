@@ -1,0 +1,116 @@
+{
+ "clip_id": "uHr3jMyJU7M_000658",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uHr3jMyJU7M_000658.events.json",
+  "video": "uHr3jMyJU7M_000658.video_tags.json",
+  "caption": "uHr3jMyJU7M_000658.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.55,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person eating papaya",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Both taggers and the caption report chewing, and the video shows a person eating papaya. The biting events are low-confidence but fall within the same eating sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.7,
+     "end": 1.9
+    },
+    {
+     "start": 3.1,
+     "end": 3.3
+    },
+    {
+     "start": 3.6,
+     "end": 3.9
+    },
+    {
+     "start": 4.55,
+     "end": 5.45
+    },
+    {
+     "start": 6.3,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events have confidence around 0.27, with PANNs scoring 0.0 on every event and only BEATs hearing them. The caption answers no to speech, so the evidence is weak and inconsistent."
+  },
+  {
+   "name": "motor vehicle and car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a motor vehicle on the road and a car horn, but no audio event supports either. The video shows only a papaya, knife, plate and cutting board, with no vehicle visible."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event at confidence 0.09, with both taggers weak (0.10 and 0.08). The caption does not mention a room."
+  }
+ ],
+ "notes": "The clip's main audible sound is chewing from the visible person eating papaya. The speech tagger hits look like false detections because PANNs gives 0 and the caption reports no speech. The caption's vehicle and horn sounds have no audio events, so they are left uncertain and not removed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3103,
+  "output_tokens": 1840
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzAwvguW3cTeFksdb"
+}

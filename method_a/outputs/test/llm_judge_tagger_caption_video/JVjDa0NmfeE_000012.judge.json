@@ -1,0 +1,87 @@
+{
+ "clip_id": "JVjDa0NmfeE_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JVjDa0NmfeE_000012.events.json",
+  "video": "JVjDa0NmfeE_000012.video_tags.json",
+  "caption": "JVjDa0NmfeE_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Caterwaul",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.7
+    },
+    {
+     "start": 3.2,
+     "end": 5.1
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "two cats walking on a tiled patio",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Three meow-like events are heard by both taggers at moderate confidence (0.2 to 0.44), and the caption reports a cat meowing. Two cats are visible on the patio, so the source is on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption describes a bird chirping, but the single tagger event is very weak (confidence 0.10 to 0.14, from both models). No bird is visible in the video, so the evidence is too thin to decide."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no matching audio event and no dog visible in the video. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The video has edited overlays. Cats are visible and are the likely source of the meowing. The bird and dog sounds are only weakly or not at all supported by the audio taggers, and neither source is visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3194,
+  "output_tokens": 1464
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyjASFEkyKM3BovN3"
+}

@@ -1,0 +1,101 @@
+{
+ "clip_id": "9K1WO3UNFb0_000269",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9K1WO3UNFb0_000269.events.json",
+  "video": "9K1WO3UNFb0_000269.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.65
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech across most of the clip (confidence about 0.5), but the only visible person is a child who is not speaking or singing on screen, and no other speaker is shown. The voice is therefore not from a visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.8,
+     "end": 3.05
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music recurs across the clip at moderate confidence, with BEATs stronger than PANNs. No musical instrument or performer is visible, so it is likely added score or background audio."
+  },
+  {
+   "name": "cat meow",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "One brief event at low confidence (about 0.2). PANNs hears it at about 0.35 but BEATs scores it only about 0.1, so the evidence is inconsistent. Stuffed animals are visible but no live cat is shown."
+  }
+ ],
+ "notes": "The clip shows a child on an inflatable slide outdoors. The child is not speaking on screen, so the speech and music are judged off-screen. The brief animal sound is treated as a false detection because the taggers disagree strongly on it.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2504,
+  "output_tokens": 1400
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDMmJqrmzA9G4eC"
+}

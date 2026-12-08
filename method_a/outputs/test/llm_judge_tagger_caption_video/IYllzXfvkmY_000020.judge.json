@@ -1,0 +1,112 @@
+{
+ "clip_id": "IYllzXfvkmY_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IYllzXfvkmY_000020.events.json",
+  "video": "IYllzXfvkmY_000020.video_tags.json",
+  "caption": "IYllzXfvkmY_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "coughing",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 5.3
+    },
+    {
+     "start": 5.75,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "woman sitting indoors, visibly coughing or breathing heavily",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "coughing",
+   "reason": "Cough and throat-clearing events recur across the clip and the caption describes loud coughs; the video shows one woman, the only visible sound source, doing the same. Tagger confidences are low, but the caption and video agree."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "Three brief burping events with confidence 0.15 to 0.3 are not mentioned by the caption and have no visible source. Only one of the two taggers responds strongly, so they are likely false detections."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.25,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.35-second event with PANNs score 0.0 and BEATs score 0.57; the caption reports no speech and the woman is not speaking on screen. The evidence is too weak and inconsistent."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woman breathing heavily",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "heavy breathing",
+   "reason": "The caption describes rapid, shallow breaths and the video shows heavy breathing, but no audio event supports breathing, so it has no timing and is not removed."
+  }
+ ],
+ "notes": "The clip is mostly coughing and breathing by one visible woman, with no speech or music in the caption. Tagger confidences are generally low, so the caption and video carry most of the decision.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3081,
+  "output_tokens": 1495
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxZDYx7nuL8cK6y28"
+}

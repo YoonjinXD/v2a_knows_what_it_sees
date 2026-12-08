@@ -1,0 +1,66 @@
+{
+ "clip_id": "5IGRrTij-24_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5IGRrTij-24_000030.events.json",
+  "video": "5IGRrTij-24_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech or narration",
+   "audioset_labels": [
+    "Speech",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.55; BEATs 0.68, PANNs 0.41), and the narration monologue tag adds to it. The video reports no one speaking or singing on screen, and the only visible performer is playing a clarinet, so the voice is likely narration or voice-over."
+  },
+  {
+   "name": "clarinet music",
+   "audioset_labels": [
+    "Music",
+    "Clarinet",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet music",
+   "reason": "Music is tagged from 1.75 s to the end (confidence 0.48), and the clarinet tag at 6.4–7.9 s is strongly supported by BEATs (0.6) though weaker in PANNs (0.08). The video shows a man playing a clarinet throughout, so the music has a visible source. The short low-confidence musical instrument tags are folded into this sound."
+  }
+ ],
+ "notes": "Speech is judged off-screen because no speaker is visible and the performer is playing an instrument. The clarinet is the only visible sound source. The clarinet tagger disagreement (PANNs 0.08 vs BEATs 0.6) does not change the verdict, since the instrument is visibly played.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2312,
+  "output_tokens": 1167
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrfuwJ7N77Vugqh1"
+}

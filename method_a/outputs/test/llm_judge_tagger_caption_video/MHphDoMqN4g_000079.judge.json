@@ -1,0 +1,98 @@
+{
+ "clip_id": "MHphDoMqN4g_000079",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MHphDoMqN4g_000079.events.json",
+  "video": "MHphDoMqN4g_000079.video_tags.json",
+  "caption": "MHphDoMqN4g_000079.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a bird perched on bare tree branches",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird and chirp labels from both taggers over the clip (confidence about 0.3-0.4), and the caption reports bird chirping while the video shows a perched bird."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Domestic animals, pets"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The caption mentions a dog barking, but the only supporting tagger event is a brief 0.3 s pets event with low confidence (0.2) and no dog is visible."
+  },
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Generic Animal events with very low confidence (about 0.1) from both taggers, brief and not supported by the caption beyond the bird and dog mentions."
+  }
+ ],
+ "notes": "Bird chirping is the main on-screen sound and is kept. The caption's dog bark has no strong tagger support and is treated as a false detection rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3182,
+  "output_tokens": 612
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeAy6Vd96U1dCwHY"
+}

@@ -1,0 +1,83 @@
+{
+ "clip_id": "OR926HIiUOs_000280",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OR926HIiUOs_000280.events.json",
+  "video": "OR926HIiUOs_000280.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music of Bollywood",
+    "Music of Asia"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0.0-1.9s with 0.61 confidence from both taggers, with weaker Bollywood and Asia music labels overlapping it. The video shows a subway train with no visible instrument or performer, so the music's source is not on screen."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing is detected only at very low confidence (0.10, with PANNs 0.12 and BEATs 0.08) and overlaps the music event. The video shows no one singing, so this is likely a false detection and is not removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on a crowded subway train, several of whom are speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 5.75s to the end with moderate confidence (0.34, both taggers around 0.3). The video description reports people speaking on screen in the crowded train, so the source is visible."
+  }
+ ],
+ "notes": "The music and singing labels overlap heavily and are both weak except for the 0.61 music event, so the music group is treated as one sound. The single subway-scene description gives no instrument, so the music is judged off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2204,
+  "output_tokens": 1089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i5KLVTgYKLS8eWjo"
+}

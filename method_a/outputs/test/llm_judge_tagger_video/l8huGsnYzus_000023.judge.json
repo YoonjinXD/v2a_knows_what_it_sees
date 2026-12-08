@@ -1,0 +1,48 @@
+{
+ "clip_id": "l8huGsnYzus_000023",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "l8huGsnYzus_000023.events.json",
+  "video": "l8huGsnYzus_000023.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind chime ringing",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "a wind chime hanging indoors, swaying slightly",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind chime",
+   "reason": "Both taggers detect chime sounds at 0.0-5.45 s (confidence 0.58-0.61) and a weaker repeat at 5.75-8.65 s (confidence 0.42-0.47, both models above 0.4). The video shows a wind chime as the only sound source, so the sound is on screen."
+  }
+ ],
+ "notes": "The Chime and Wind chime labels are hierarchy duplicates and were merged into one sound. The second span is lower confidence but is heard by both taggers and matches the visible source, so it was kept with the same verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2132,
+  "output_tokens": 509
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hdHL9TdRvDyUvubW"
+}

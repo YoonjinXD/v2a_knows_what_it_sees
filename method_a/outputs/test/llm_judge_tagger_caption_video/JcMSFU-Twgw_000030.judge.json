@@ -1,0 +1,105 @@
+{
+ "clip_id": "JcMSFU-Twgw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JcMSFU-Twgw_000030.events.json",
+  "video": "JcMSFU-Twgw_000030.video_tags.json",
+  "caption": "JcMSFU-Twgw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 8.1
+    },
+    {
+     "start": 8.7,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking throughout and the Speech tagger fires over most of the clip, but the video says the man on screen is playing banjo and is not speaking or singing. The speech source is not visible, so it is off-screen."
+  },
+  {
+   "name": "banjo music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Banjo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.5
+    },
+    {
+     "start": 7.35,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "man playing a banjo",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo playing",
+   "reason": "The caption describes a lively banjo country tune, not a background score, and the video shows a man playing a banjo. Music and Banjo tags are consistent across both taggers, so the sound has a visible source."
+  },
+  {
+   "name": "guitar or ukulele plucking",
+   "audioset_labels": [
+    "Ukulele",
+    "Guitar",
+    "Plucked string instrument",
+    "Strum",
+    "Acoustic guitar",
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 5.45
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar strumming",
+   "reason": "These are brief, low-confidence events (mostly 0.1 to 0.3) that the two taggers disagree on, and the caption and video mention only a banjo, so the evidence is too weak to believe these sounds are present."
+  }
+ ],
+ "notes": "Weak tagger events for 'Inside, small room' (conf 0.08) and the isolated Speech event at 8.7-10.03 (PANNs 0.05) were treated as noise or folded into the speech entry. Speech is judged off-screen because the video explicitly reports no speaking or singing on screen. The banjo music is kept because it is visible and the caption describes it as a live tune, not a background score.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3840,
+  "output_tokens": 1814
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxch3giam9cC7MHGm"
+}

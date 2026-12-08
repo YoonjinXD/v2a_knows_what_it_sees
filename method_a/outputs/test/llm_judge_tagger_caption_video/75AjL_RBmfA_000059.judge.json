@@ -1,0 +1,58 @@
+{
+ "clip_id": "75AjL_RBmfA_000059",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "75AjL_RBmfA_000059.events.json",
+  "video": "75AjL_RBmfA_000059.video_tags.json",
+  "caption": "75AjL_RBmfA_000059.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Both taggers hear a siren across the whole clip (combined confidence about 0.46 and 0.58), and the caption also reports a siren. The video is a static image of a statue and bare trees with no siren or vehicle shown, so the source is not depicted."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Only the caption mentions a vehicle sound, with no audio event or timing to support it. No vehicle is visible, so it is kept as uncertain."
+  }
+ ],
+ "notes": "The video suggests rustling wind from the swaying trees, but no wind sound appears in the audio events or caption, so it was not listed. The video also has an edited overlay and is a static image, which supports treating the siren as off-screen.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2418,
+  "output_tokens": 844
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbkZXro3ivCE1seF"
+}

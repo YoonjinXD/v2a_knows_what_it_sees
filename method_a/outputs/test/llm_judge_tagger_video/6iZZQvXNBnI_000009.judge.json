@@ -1,0 +1,50 @@
+{
+ "clip_id": "6iZZQvXNBnI_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6iZZQvXNBnI_000009.events.json",
+  "video": "6iZZQvXNBnI_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roar",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "a single lion standing against a plain white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roar",
+   "reason": "Both taggers agree on roaring big-cat or animal sounds in two spans, and the video shows a lion, the only plausible source. The static image depicts the source, so the sound is not off-screen, though the tagger confidences are moderate."
+  }
+ ],
+ "notes": "All events are animal or roar labels from the same source, merged into one sound. The video is a static image of a lion, so the roar is treated as on-screen. Confidences are moderate, with the first span weaker, but nothing suggests removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2325,
+  "output_tokens": 645
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iA2qUKf2Ypk7kiZu"
+}

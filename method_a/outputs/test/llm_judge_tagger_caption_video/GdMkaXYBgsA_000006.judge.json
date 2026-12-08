@@ -1,0 +1,106 @@
+{
+ "clip_id": "GdMkaXYBgsA_000006",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GdMkaXYBgsA_000006.events.json",
+  "video": "GdMkaXYBgsA_000006.video_tags.json",
+  "caption": "GdMkaXYBgsA_000006.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "glass doors in the office that the woman passes",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "Both taggers are weak (Door 0.08, Sliding door 0.07, BEATs 0.04 and 0.02), but the caption describes a door opening and closing and glass doors are visible. The evidence conflicts, so the sound is left in place."
+  },
+  {
+   "name": "engine starting / vehicle",
+   "audioset_labels": [
+    "Engine starting",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A brief event at 5.45-6.1 s with low confidence (0.09-0.10), with BEATs scoring only 0.03 and 0.07. The caption does not mention an engine or vehicle and no vehicle is visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected with good confidence (0.59, both taggers agree). The caption reports instrumental music that is a background score, and no instrument or performer is visible on screen, so it is added in editing."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "The caption mentions a skateboard at the start, but no audio event supports it and no skateboard is visible. It has no timing and is not removed."
+  },
+  {
+   "name": "swoosh sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "swoosh sound",
+   "reason": "The caption mentions a swoosh sound, but no audio event or visible source supports it. It has no timing and is not removed."
+  }
+ ],
+ "notes": "The clip is edited (has_edited_overlay is true). The caption describes a skateboard and a swoosh that the taggers did not detect, so the caption may be inaccurate on those points. Only the background music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2669,
+  "output_tokens": 1637
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7UuuV8Dt9oKjeeX"
+}

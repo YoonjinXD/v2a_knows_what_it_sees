@@ -1,0 +1,61 @@
+{
+ "clip_id": "uwoOyOAsbY4_000004",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uwoOyOAsbY4_000004.events.json",
+  "video": "uwoOyOAsbY4_000004.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "A single brief event under 0.65 s with low confidence (0.13; PANNs 0.11, BEATs 0.15) and no visible source. The audio evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "sine wave tone",
+   "audioset_labels": [
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a tuning fork being held over a drum, which could plausibly produce a tonal ring",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tuning fork ringing",
+   "reason": "A long tonal event spans most of the clip, but both taggers score it low (0.21; PANNs 0.26, BEATs 0.17). A visible tuning fork could be the source, yet the weak confidence and possible overlay editing leave the evidence unclear."
+  }
+ ],
+ "notes": "Only two tagger events, both weak. The chirp is likely a false detection. The sine tone is kept as uncertain, not removed, because a visible tuning fork is a plausible source and removing an on-screen sound is worse than leaving an off-screen one.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2027,
+  "output_tokens": 863
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htACkCoT3CsZPYDj"
+}

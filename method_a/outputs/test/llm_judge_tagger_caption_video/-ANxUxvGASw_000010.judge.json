@@ -1,0 +1,144 @@
+{
+ "clip_id": "-ANxUxvGASw_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-ANxUxvGASw_000010.events.json",
+  "video": "-ANxUxvGASw_000010.video_tags.json",
+  "caption": "-ANxUxvGASw_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "moving train on tracks at night",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train and rail labels overlap across the whole clip with moderate confidence from both taggers, and the caption describes a train moving; the video shows a train moving along tracks."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.4,
+     "end": 8.6
+    },
+    {
+     "start": 8.9,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "train wheels on tracks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "Caption mentions wheel squealing and BEATs hears it repeatedly, though PANNs confidence is low; the visible train on tracks can produce it."
+  },
+  {
+   "name": "train clickety-clack",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.5,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "train wheels passing over rail joints",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train clacking on rails",
+   "reason": "Recurring low-confidence clickety-clack events from both taggers, consistent with the visible train moving over tracks; not described in the caption."
+  },
+  {
+   "name": "train horn or whistle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "Caption mentions a train horn, but no audio event supports it and it has no timing, so it is kept as uncertain."
+  },
+  {
+   "name": "subway rumble",
+   "audioset_labels": [
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "subway train",
+   "reason": "Two brief events with very low confidence (0.11 and 0.19) and weak PANNs scores; the train is already covered by the train sound, so this is likely a mislabel."
+  }
+ ],
+ "notes": "The clip is a train on tracks at night with an edited overlay. No speech or music is reported. Nothing is judged off_screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3332,
+  "output_tokens": 950
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxB9HGdRrjph2w9p3"
+}

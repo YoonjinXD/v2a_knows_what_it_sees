@@ -1,0 +1,86 @@
+{
+ "clip_id": "2nVGw0vvwG4_000005",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2nVGw0vvwG4_000005.events.json",
+  "video": "2nVGw0vvwG4_000005.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "otters sliding down a tube in the zoo enclosure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "otter sounds",
+   "reason": "The Animal and Wild animals events overlap in time and the Wild animals event is very weak, but the video shows otters that could produce these sounds, so the source is visible and the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (about 0.38), but the video shows no people (count 0, no one speaking on screen) and the clip has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "otters and water in the enclosure, possibly splashing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "The Water event is brief and low-confidence (about 0.17, weak in PANNs), but the video shows otters in a water enclosure that could make splashing sounds, so it is kept rather than removed."
+  }
+ ],
+ "notes": "The Animal and Wild animals labels were merged into one sound. The speech verdict is the least certain call because its confidence is moderate and no speaker is visible, and the speech could also be an animal or ambient sound the tagger misread.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2201,
+  "output_tokens": 1254
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1bsvx481f9raPdd"
+}

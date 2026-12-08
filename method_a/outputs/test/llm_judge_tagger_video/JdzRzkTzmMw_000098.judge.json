@@ -1,0 +1,85 @@
+{
+ "clip_id": "JdzRzkTzmMw_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JdzRzkTzmMw_000098.events.json",
+  "video": "JdzRzkTzmMw_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.6,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.62; PANNs 0.48, BEATs 0.75) at 7.6-9.65s, but the only person on screen is working on a laptop and is not speaking, so the voice has no visible source and is likely narration or voice-over."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "Two brief events at very low confidence (0.13 and 0.12) that only partly overlap the speech; the evidence is too weak to confirm this environmental sound."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "A brief event at low confidence (0.16) where BEATs scores it at only 0.01, so only PANNs weakly hears it; the video shows clicking-type work with tools, not snapping."
+  }
+ ],
+ "notes": "Speech is the only sound with solid two-tagger agreement and is removed as off-screen because the visible person is not speaking. The two weak events are kept as false detections and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2147,
+  "output_tokens": 877
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hHSnb6amb9iWNjXg"
+}

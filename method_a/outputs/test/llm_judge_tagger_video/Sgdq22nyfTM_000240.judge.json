@@ -1,0 +1,100 @@
+{
+ "clip_id": "Sgdq22nyfTM_000240",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Sgdq22nyfTM_000240.events.json",
+  "video": "Sgdq22nyfTM_000240.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rumble",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle",
+    "Clickety-clack",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "train moving along the platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Multiple taggers agree on train or rail sounds while a train is visibly moving along the platform for the whole clip. The 5.1-6.1 s and 7.05-10.01 s events are weak, but the source is visible."
+  },
+  {
+   "name": "train wheels squealing",
+   "audioset_labels": [
+    "Train wheels squealing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.55
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "moving train wheels on the platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels squealing",
+   "reason": "Wheel squeal is heard during the train's motion, and a moving train is visible. BEATs is weak on the later event, but the source is plausible on screen."
+  },
+  {
+   "name": "train whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 8.55
+    },
+    {
+     "start": 8.95,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "BEATs hears two whistles at about 0.6 confidence, but PANNs scores them near zero, so the taggers conflict. A train is visible, but no whistle source is seen, so the sound is left in place."
+  }
+ ],
+ "notes": "The train is the only visible source, and the rail and vehicle tags are hierarchy duplicates of it. No people are on screen and no speech or music is tagged. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2892,
+  "output_tokens": 1281
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i8JFUjMppqro1C6i"
+}

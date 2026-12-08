@@ -1,0 +1,85 @@
+{
+ "clip_id": "REDLY6m3Muw_000042",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "REDLY6m3Muw_000042.events.json",
+  "video": "REDLY6m3Muw_000042.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music over 0-7.1 s (0.65) but PANNs barely does (0.01), so the detection is inconsistent. The video is a static image with no instrument or performer visible, so if the music is real it would be off-screen."
+  },
+  {
+   "name": "shofar / woodwind instrument",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "Both taggers give low confidence (0.1 to 0.2) for the wind-instrument and shofar events, and the 4.5-4.8 s event is brief and weak. No instrument is visible in the static image, so the evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Civil defense siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a siren symbol in the static image overlay, not a real sound source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Both taggers agree on a siren over 7.05-10.01 s (conf 0.49, PANNs 0.59). The video is a static image with an edited overlay showing a siren icon and a fire alarm signal, which may depict the source or may be only a graphic, so the evidence conflicts."
+  }
+ ],
+ "notes": "Clip is a static image with overlays and no people or instruments visible. Music and siren are both plausibly added audio, but the evidence is not conclusive enough to remove either.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2233,
+  "output_tokens": 1471
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ib5D7pRNr7KyXpoX"
+}

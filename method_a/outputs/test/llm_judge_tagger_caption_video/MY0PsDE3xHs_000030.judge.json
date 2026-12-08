@@ -1,0 +1,75 @@
+{
+ "clip_id": "MY0PsDE3xHs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MY0PsDE3xHs_000030.events.json",
+  "video": "MY0PsDE3xHs_000030.video_tags.json",
+  "caption": "MY0PsDE3xHs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.52), and the caption describes a pop song with synthesizers, bass and drums. The video is a static promotional image with no visible performer or instrument, so the music's source is not shown."
+  },
+  {
+   "name": "brief music of Asia",
+   "audioset_labels": [
+    "Music of Asia"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.65-second event with very low confidence (0.08), weakly heard by both taggers and not mentioned by the caption. It is likely a false detection of the general music heard in the clip."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "The caption reports a female singing, but no audio event or singing is confirmed by the taggers, and the caption gives no timing. The video shows no people, so the source would be off-screen if present, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video is a static promotional image with overlays and no visible people or instruments. The caption reports no speech or voice-over. The clip's music is judged off-screen and removed, while the caption-only singing is kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2411,
+  "output_tokens": 1429
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwym9SQAwTgEBiZRJB"
+}

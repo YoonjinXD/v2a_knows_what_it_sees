@@ -1,0 +1,62 @@
+{
+ "clip_id": "k-roOIEBiYo_000012",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k-roOIEBiYo_000012.events.json",
+  "video": "k-roOIEBiYo_000012.video_tags.json",
+  "caption": "k-roOIEBiYo_000012.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music by the band",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band members playing drums, bass guitar, guitar and washboard on a street stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "The tagger's Music event spans the whole clip at 0.51 confidence, and the caption describes an instrumental country piece. The video shows a band playing the visible instruments, so the music has a visible source."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "The tagger hears a harmonica event only weakly (0.22 confidence, 0.14 PANNs), but the caption describes harmonica solos throughout the clip. No harmonica is listed among the visible instruments, so the evidence conflicts and the sound is kept."
+  }
+ ],
+ "notes": "The video reports singing on screen, but neither the taggers nor the caption report vocals, so no vocal sound was added. The caption's acoustic guitar, bass and drums are parts of the same band music and were merged into the music entry. No speech or voice-over is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3315,
+  "output_tokens": 1018
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUJfwvuvxdSGe9du"
+}

@@ -1,0 +1,47 @@
+{
+ "clip_id": "SvsCM0fLM5g_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SvsCM0fLM5g_000030.events.json",
+  "video": "SvsCM0fLM5g_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "steel guitar playing",
+   "audioset_labels": [
+    "Music",
+    "Steel guitar, slide guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "person playing pedal steel guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "steel guitar",
+   "reason": "The tagged guitar and music sound spans the whole clip, and the video shows a person playing a pedal steel guitar throughout. The short low-confidence guitar events at 6.1-6.4 s and 8.3-8.95 s are merged into this sound."
+  }
+ ],
+ "notes": "Only one distinct sound was found. The taggers' hierarchy duplicates (Music, Guitar, Musical instrument, Plucked string, Steel guitar) were merged. The visible instrument matches the audio, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2455,
+  "output_tokens": 517
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iDkMHh9qWKdcbvcV"
+}

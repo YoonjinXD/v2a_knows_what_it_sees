@@ -1,0 +1,152 @@
+{
+ "clip_id": "WMbdMQ7rdFs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WMbdMQ7rdFs_000030.events.json",
+  "video": "WMbdMQ7rdFs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.05
+    },
+    {
+     "start": 3.5,
+     "end": 6.75
+    },
+    {
+     "start": 8.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two taggers agree on speech with moderate confidence (0.49-0.59) across three spans. The video shows no people (count 0, none speaking) and only a car interior, so the voice has no visible source."
+  },
+  {
+   "name": "car engine or vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "idle car interior (steering wheel, dashboard)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car labels are weak (confidence 0.07-0.26) and brief, and the taggers disagree in strength. The car is visible and idling, so an engine hum could be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "A single brief event with low confidence (0.28), weak PANNs score (0.12) and no keys or related action visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event at 0.21 confidence, with only BEATs giving it a meaningful score and PANNs at 0.12. No music source is visible."
+  },
+  {
+   "name": "power windows",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "A very brief event at 0.10 confidence, weak in both taggers and not consistent with the rest of the clip."
+  },
+  {
+   "name": "door",
+   "audioset_labels": [
+    "Door"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "A very brief event at 0.11 confidence, weak in both taggers, with no door action visible."
+  }
+ ],
+ "notes": "Speech is the only sound with strong, consistent tagger support, and no person is on screen, so it is removed. The car-related events are low-confidence and are kept as uncertain because the idling car is visible. The remaining brief, weak events are marked as false detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2630,
+  "output_tokens": 1906
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iSeWL9CJXjSwfhYq"
+}

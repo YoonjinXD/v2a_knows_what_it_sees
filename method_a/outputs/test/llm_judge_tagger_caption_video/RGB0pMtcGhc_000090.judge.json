@@ -1,0 +1,74 @@
+{
+ "clip_id": "RGB0pMtcGhc_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RGB0pMtcGhc_000090.events.json",
+  "video": "RGB0pMtcGhc_000090.video_tags.json",
+  "caption": "RGB0pMtcGhc_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "jazz saxophone music",
+   "audioset_labels": [
+    "Music",
+    "Saxophone",
+    "Brass instrument",
+    "Jazz",
+    "Musical instrument",
+    "Swing music",
+    "Ambient music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "saxophone jazz music",
+   "reason": "Taggers hear saxophone and jazz music across the clip (Music conf 0.53, Saxophone conf up to 0.51), and the caption describes a jazz piece with tenor sax, bass and electric piano. The video is a static futuristic image with no people and no musical instruments visible, and the caption says there is no background score, so the music has no on-screen source. Swing music and Ambient music are brief low-confidence events folded into this sound."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption mentions a man singing, but no tagger event supports it and there are no people on screen. Timing is unknown, so it is kept."
+  },
+  {
+   "name": "synthesizer note",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "synthesizer note",
+   "reason": "The caption mentions a short low-pitched synthesizer note at the end, with no matching audio event and no visible synthesizer. Timing is unknown, so it is kept."
+  }
+ ],
+ "notes": "Speech is absent per the caption and taggers. The visual 'mechanical structure' possible sounds (beeping, whirring, humming) have no audio events or caption support, so they are not listed. Saxophone events at 7.65-8.15 and 8.35-8.55 are weak in PANNs and were folded into the main sound rather than marked as separate false detections.",
+ "remove": [
+  "saxophone jazz music"
+ ],
+ "usage": {
+  "input_tokens": 3377,
+  "output_tokens": 1779
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwymPqQxLeUJwDx2Vx"
+}

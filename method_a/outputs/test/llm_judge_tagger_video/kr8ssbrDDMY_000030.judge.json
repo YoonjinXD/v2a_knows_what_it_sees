@@ -1,0 +1,78 @@
+{
+ "clip_id": "kr8ssbrDDMY_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kr8ssbrDDMY_000030.events.json",
+  "video": "kr8ssbrDDMY_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Vehicle",
+    "Siren",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 5.2,
+     "end": 5.65
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "emergency vehicles (fire trucks and ambulances) driving down the road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "The video shows a line of emergency vehicles driving, and the taggers consistently hear siren-like sounds over the same periods. Some short events are weak in PANNs, but the visible source makes the siren plausible and it is kept."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Both labels are low-confidence (0.16 and 0.19) and BEATS scores only 0.10 to 0.16, with no people visible or speaking on screen. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Siren events were merged into one sound because the labels are hierarchy duplicates of the same sound. The engine revving mentioned in the video description has no matching audio event, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2683,
+  "output_tokens": 1155
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDE2YaTjWeCMYmsE"
+}

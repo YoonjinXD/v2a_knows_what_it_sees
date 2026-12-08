@@ -1,0 +1,128 @@
+{
+ "clip_id": "ZIIHbHQKgjo_000024",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIIHbHQKgjo_000024.events.json",
+  "video": "ZIIHbHQKgjo_000024.video_tags.json",
+  "caption": "ZIIHbHQKgjo_000024.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 2.6
+    },
+    {
+     "start": 2.9,
+     "end": 5.75
+    },
+    {
+     "start": 6.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music events are strongly supported by the caption, which reports instrumental music. The video is a static text and waveform image with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "rattle or maraca",
+   "audioset_labels": [
+    "Maraca"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "maraca rattle",
+   "reason": "The Maraca event is moderately confident from PANNs (0.39) but weak from BEATs (0.22), and the caption also describes a rattle sound. Nothing visible produces it, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Bass drum",
+    "Drum",
+    "Drum kit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Three overlapping drum labels are all at low confidence (0.08 to 0.11), with BEATs near zero (0.02 to 0.03). The caption does not mention drums, so the detection is too weak to believe."
+  },
+  {
+   "name": "percussion hit",
+   "audioset_labels": [
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "percussion hit",
+   "reason": "One brief event at 0.08 confidence, with BEATs at 0.03 and PANNs at 0.13. It is not supported by the caption or the video."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "A brief event at 0.08 confidence with PANNs at 0.11 and BEATs at 0.05. It is too weak and is not supported by the caption."
+  }
+ ],
+ "notes": "The caption's crash cymbal and tick sounds have no matching audio events and are not listed as separate sounds. The caption's speech answer is no, so no voice-over is listed. The video is a static image with overlays and no visible sound sources.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2988,
+  "output_tokens": 2061
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLpGGFYkzABVuhW2"
+}

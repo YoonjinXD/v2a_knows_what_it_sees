@@ -1,0 +1,137 @@
+{
+ "clip_id": "XHlsNQZbZd8_000270",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XHlsNQZbZd8_000270.events.json",
+  "video": "XHlsNQZbZd8_000270.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "beatboxing",
+   "audioset_labels": [
+    "Beatboxing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "man at microphone, possibly producing vocal percussion",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beatboxing",
+   "reason": "Beatboxing is strongly tagged by BEATS (0.88) and moderately by PANNs (0.43) over most of the clip. A man is visible at a microphone, but the video describes him as speaking, not beatboxing, so the source is unconfirmed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "man speaking into microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A man speaking into a microphone is visible throughout the clip. The taggers' speech confidence is low (0.34 and 0.19), but the visible speaker supports it."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged with moderate confidence (0.61; PANNs 0.44, BEATs 0.79) at the end of the clip. No musical instrument or performer is visible, and the edited overlay suggests added music."
+  },
+  {
+   "name": "weak music fragments",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 3.3
+    },
+    {
+     "start": 3.6,
+     "end": 3.95
+    },
+    {
+     "start": 4.1,
+     "end": 4.7
+    },
+    {
+     "start": 5.0,
+     "end": 5.9
+    },
+    {
+     "start": 7.05,
+     "end": 7.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Several brief Music events have low confidence (about 0.26 to 0.33) and PANNs scores near zero, with only BEATs supporting them. The evidence is too weak and inconsistent to believe the sound is present."
+  },
+  {
+   "name": "oink",
+   "audioset_labels": [
+    "Oink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pig oink",
+   "reason": "A single very brief Oink event with confidence 0.1 (PANNs 0.12, BEATs 0.08) and no animal visible. This is too weak to trust."
+  }
+ ],
+ "notes": "Beatboxing is the dominant sound, but its source is unconfirmed because the video shows speech rather than beatboxing. The late music is treated as off-screen because no instrument is visible. The weak music fragments and the oink are marked as false detections and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2521,
+  "output_tokens": 1987
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iUdSk281mwRw7rnB"
+}

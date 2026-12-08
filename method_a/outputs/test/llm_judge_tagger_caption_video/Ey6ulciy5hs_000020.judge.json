@@ -1,0 +1,98 @@
+{
+ "clip_id": "Ey6ulciy5hs_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ey6ulciy5hs_000020.events.json",
+  "video": "Ey6ulciy5hs_000020.video_tags.json",
+  "caption": "Ey6ulciy5hs_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "red sports car with hood open parked among spectators",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both taggers hear a vehicle engine over 0-6.4 s at low confidence (about 0.2-0.35), and the caption describes a revving engine. A car is visible but it is parked with its hood open, so it is unclear whether it produces the revving or another vehicle off screen does."
+  },
+  {
+   "name": "wind rushing past car",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption mentions wind rushing past the car, with no matching audio event and no timing, so it may not be present."
+  },
+  {
+   "name": "brief vehicle sounds",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.55,
+     "end": 7.25
+    },
+    {
+     "start": 9.7,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Two short Vehicle events are heard only by BEATs (about 0.52-0.53) while PANNs scores them near zero (0.01-0.02), so they are too inconsistent to believe."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single low-confidence Music event (about 0.13-0.14 from both taggers) with no support from the caption, which reports no music, and no instrument visible."
+  }
+ ],
+ "notes": "The clip is a car show with a parked red car and a crowd. The only reasonably supported sound is the engine revving, which is uncertain and not removed. No sound was removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2861,
+  "output_tokens": 1498
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7j6dtx8BDabv7HZ"
+}

@@ -1,0 +1,141 @@
+{
+ "clip_id": "91oWey75sC8_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "91oWey75sC8_000120.events.json",
+  "video": "91oWey75sC8_000120.video_tags.json",
+  "caption": "91oWey75sC8_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and Crow events at 0-1.6 s are strong (about 0.6) and the caption describes a bird cawing at the start. No bird is visible in the video, which shows a golf course, cart, cars and houses."
+  },
+  {
+   "name": "bird chirping and singing",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions later chirping and singing, but the tagger events here are weak (Bird about 0.11, Animal about 0.2) and no bird is visible. Too thin to decide, so it is kept."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 4.1-8.95 s is confidently tagged (about 0.55) and the caption confirms a man speaking. The video shows no people, so the speaker is not on screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "golf cart and cars in view",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief, low-confidence Vehicle event (about 0.17) is not in the caption. Vehicles are visible, so if the sound is real it may be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "rural outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "One very brief event at 6.4-6.7 s with confidence about 0.08 and no caption support is too weak to believe."
+  },
+  {
+   "name": "animal sound (late)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A brief event at 8.65-9.6 s with confidence about 0.14 and no caption support is too weak to believe."
+  }
+ ],
+ "notes": "The video mentions possible golf ball thunk or swish sounds, but no audio event or caption supports them, so they are not listed. The caption's voice-over answer is false, yet the speaker is not visible, so the speech is judged off-screen. The 2.9-4.15 s bird events are weak and are kept as uncertain.",
+ "remove": [
+  "crow caw",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2902,
+  "output_tokens": 2269
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMrxgNTBzrgEHJtA"
+}

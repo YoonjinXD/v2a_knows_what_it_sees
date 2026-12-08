@@ -1,0 +1,85 @@
+{
+ "clip_id": "JebRsHS1xic_000144",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JebRsHS1xic_000144.events.json",
+  "video": "JebRsHS1xic_000144.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Jazz"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.56), and the jazz tags are weak. The video is a static image with an edited overlay and shows only a costumed person with a bassoon, so it is unclear whether the music is performed on screen or added in editing."
+  },
+  {
+   "name": "brass and woodwind instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trombone",
+    "Trumpet",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "person playing a large woodwind instrument (bassoon)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind instrument",
+   "reason": "A woodwind instrument is visibly played, which could produce these tones, but the taggers label brass and saxophone/trombone/trumpet rather than bassoon. The static image also prevents confirming that the played instrument is the sound source, so the evidence conflicts."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "One brief event at very low confidence (about 0.1), with both taggers weak and no drums visible."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so sounds not tied to the depicted bassoon player may be edited-in music. Tagger labels (brass, trombone, trumpet, saxophone) do not match the visible bassoon, so the instrument sounds stay uncertain and are kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2820,
+  "output_tokens": 1543
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gofu53buiM4LTddi"
+}

@@ -1,0 +1,66 @@
+{
+ "clip_id": "AlZUmhHgF8g_000008",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AlZUmhHgF8g_000008.events.json",
+  "video": "AlZUmhHgF8g_000008.video_tags.json",
+  "caption": "AlZUmhHgF8g_000008.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers at moderate confidence (0.57), and the caption says a woman speaks with no voice-over flag. The video shows no people and no one speaking on screen, so the source is not visible."
+  },
+  {
+   "name": "animal squeaking",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "chipmunk eating birdseed from a bowl (possible source of the squeak, though the caption says mouse)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal squeaking",
+   "reason": "Tagger confidences are weak (about 0.11 to 0.15) across three overlapping labels, and the caption describes a mouse squeaking at the same time. A chipmunk is visible, but the caption's species does not match and the evidence is thin, so the verdict is uncertain and the sound is kept."
+  }
+ ],
+ "notes": "The speech is the only confidently detected sound and has no visible speaker. The animal sound is weak and its source is ambiguous, so it is kept. The video's edited overlay does not change these verdicts.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2531,
+  "output_tokens": 1262
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzpte6ckJYWt5z759"
+}

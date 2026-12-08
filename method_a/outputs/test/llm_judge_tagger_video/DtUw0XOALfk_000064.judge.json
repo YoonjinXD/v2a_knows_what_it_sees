@@ -1,0 +1,90 @@
+{
+ "clip_id": "DtUw0XOALfk_000064",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DtUw0XOALfk_000064.events.json",
+  "video": "DtUw0XOALfk_000064.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit playing",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Drum kit",
+    "Musical instrument",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a man playing drums in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-family labels from both taggers cover the drumming, and the video shows a man playing drums throughout the clip."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A moderate-confidence Music event covers the whole clip, but only drums are visible and a speaker is on screen, so it is unclear whether the music is a playback track or the drums themselves."
+  },
+  {
+   "name": "cymbal and hi-hat hit",
+   "audioset_labels": [
+    "Cymbal",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "A very brief event at 6.75-7.05 s is heard only by BEATs, with PANNs confidence near zero (0.02-0.04), so it is too weak to trust."
+  }
+ ],
+ "notes": "Drum events were merged into one drum kit sound, and the visible drummer accounts for them. The whole-clip Music event is left uncertain rather than removed, since a speaker is visible and it may be a playback track.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3014,
+  "output_tokens": 1207
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsfMmFfvkHTrwegq"
+}

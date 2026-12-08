@@ -1,0 +1,64 @@
+{
+ "clip_id": "G3c7Ye58Y2Q_000025",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "G3c7Ye58Y2Q_000025.events.json",
+  "video": "G3c7Ye58Y2Q_000025.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "snowmobile being ridden on the snowy path",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "Broad vehicle and car tagger events cover the whole clip, and a snowmobile is visibly moving forward, so its engine sound has a visible source. The racing-car labels are hierarchy overlaps of the same engine noise."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Skidding",
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Brief events around 6.1 to 7.35 s with very low confidence (0.10 and 0.14) from both taggers, and no tyre-squealing action is visible on a snowmobile."
+  }
+ ],
+ "notes": "Race car and car labels were merged into the vehicle engine sound. Wind noise was suggested by the video but no tagger event supports it, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2274,
+  "output_tokens": 1089
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h3ZExNAzf97AR2SA"
+}

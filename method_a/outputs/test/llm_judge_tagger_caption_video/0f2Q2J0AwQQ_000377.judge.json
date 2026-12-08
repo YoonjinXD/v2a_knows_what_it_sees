@@ -1,0 +1,70 @@
+{
+ "clip_id": "0f2Q2J0AwQQ_000377",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0f2Q2J0AwQQ_000377.events.json",
+  "video": "0f2Q2J0AwQQ_000377.video_tags.json",
+  "caption": "0f2Q2J0AwQQ_000377.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.1,
+     "end": 1.4
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Two brief events at 0.29 mean confidence, with PANNs scoring 0.0 on both and only BEATs hearing them weakly. No whale or marine animal is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "water bubbling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "water bubbling around the two scuba divers near the coral reef",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water bubbling",
+   "reason": "The caption describes water gurgling, and the video shows bubbling water from the divers' scuba gear. No audio event supports it, so it has no timing and is not removed."
+  },
+  {
+   "name": "person breathing heavily",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "The caption reports heavy breathing, which could come from the on-screen divers using regulators. No audio event supports it and no breathing is visible, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Clip is underwater with no speech or music. The only tagger events are weak whale detections that PANNs does not hear. The remaining caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2416,
+  "output_tokens": 1122
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJ66zN3UPTDqLHcq"
+}

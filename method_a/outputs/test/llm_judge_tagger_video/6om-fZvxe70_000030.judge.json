@@ -1,0 +1,84 @@
+{
+ "clip_id": "6om-fZvxe70_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6om-fZvxe70_000030.events.json",
+  "video": "6om-fZvxe70_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "people on screen speaking (4 people counted, speaking_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across 0.0-8.9s with both taggers agreeing (Speech conf 0.65), and the video shows four people interacting and speaking on screen. The male and child speech labels are hierarchy duplicates of the same speech. The edited overlay leaves some doubt about narration, but the on-screen speakers support on_screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.55s where the taggers strongly disagree (PANNs 0.01, BEATs 0.65) and no instrument is visible. The evidence is too inconsistent to believe the sound is there."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Every animal label is low confidence (about 0.06-0.12), and both taggers are weak (BEATs Dog 0.04, Bow-wow 0.01). No animal is visible in the video, so the detection is probably spurious."
+  }
+ ],
+ "notes": "Children playing (4.15-5.45s, conf 0.14) was folded into the speech group's time range rather than listed separately because it overlaps child speech and is weak. The video describes only people interacting and no visible animals or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2451,
+  "output_tokens": 1476
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXqAL1j9oUyCihTt"
+}

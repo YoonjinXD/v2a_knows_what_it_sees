@@ -1,0 +1,65 @@
+{
+ "clip_id": "fsJdW_6HePY_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fsJdW_6HePY_000080.events.json",
+  "video": "fsJdW_6HePY_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two brief animal events with very low confidence (0.10 and 0.12) and weak scores from both PANNs and BEATs. No animal is visible; the only visible sound sources are a tennis ball and racket, so the detection is too weak to trust."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "One 0.3-second event with low confidence (0.14) from both taggers. The tennis player is visible but the clip shows no clear walking sound, so the detection is too thin to believe."
+  }
+ ],
+ "notes": "All three tagger events are low-confidence and brief, with no strong agreement between models. Nothing is removed. The tennis ball hits are plausible but were not tagged as audio events, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2110,
+  "output_tokens": 635
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikkYMTb7Wzs2XC9s"
+}

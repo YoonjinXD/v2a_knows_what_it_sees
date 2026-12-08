@@ -1,0 +1,109 @@
+{
+ "clip_id": "ZydWsLOtJGU_000742",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZydWsLOtJGU_000742.events.json",
+  "video": "ZydWsLOtJGU_000742.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.65
+    },
+    {
+     "start": 4.6,
+     "end": 4.85
+    },
+    {
+     "start": 7.4,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at 0-3.65s with moderate mean confidence (0.56), with weaker Speech events later. The video reports that neither person is speaking on screen, and the people are playing table tennis, so the voice has no visible source."
+  },
+  {
+   "name": "ping",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "table tennis ball bouncing off the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ping sound",
+   "reason": "A ping event at 3.85-5.75s is heard by both taggers at moderate confidence (0.39 PANNs, 0.26 BEATs). A table tennis ball bouncing off the table is visible and matches the ping sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief Music event at 3.2-3.85s has low confidence (0.2) and weak support from both taggers, with no instrument or music source visible."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "A single brief thud at 8.65-9.3s has very low confidence (0.07) and weak scores from both taggers, so the sound is unlikely to be present."
+  }
+ ],
+ "notes": "Speech is the only sound with strong tagger support and no visible source; the rest are either visible (ping) or too weak to trust. The speech events at 4.6s and 7.4s conflict between PANNs and BEATs and are merged into the main speech sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2393,
+  "output_tokens": 1578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKT9MHkYBSnwBKGP"
+}

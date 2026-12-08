@@ -1,0 +1,95 @@
+{
+ "clip_id": "_Yq1ny-xrPQ_000067",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_Yq1ny-xrPQ_000067.events.json",
+  "video": "_Yq1ny-xrPQ_000067.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Caw",
+    "Crow",
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.95,
+     "end": 4.15
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "bird walking through grass near the pond",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A bird is visible for the whole clip and the video lists chirping as a possible sound, so the caw, crow and chirp events match a visible source. Caw/crow at 3.95-4.15 s is weak in PANNs but the bird calls are consistent across the clip."
+  },
+  {
+   "name": "goose honk",
+   "audioset_labels": [
+    "Goose",
+    "Honk",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "goose honking",
+   "reason": "Goose and honk events span about 3 s at moderate confidence (about 0.23-0.30), but the only visible animal is a bird and no goose is shown. The source could be off-screen or the bird, so the evidence is too thin to decide."
+  },
+  {
+   "name": "rooster crow",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.8,
+     "end": 7.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "One brief event of about 0.3 s, heard only by BEATs (PANNs scores near 0.0). No rooster is visible, so this is probably a false detection."
+  }
+ ],
+ "notes": "Bird calls are the clearest sound and the visible bird accounts for them. The goose-like honk is uncertain because no goose is visible. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2767,
+  "output_tokens": 1417
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2LjCwMUB73yu6fs"
+}

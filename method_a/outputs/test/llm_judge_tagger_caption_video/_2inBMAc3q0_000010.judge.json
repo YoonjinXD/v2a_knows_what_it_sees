@@ -1,0 +1,131 @@
+{
+ "clip_id": "_2inBMAc3q0_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_2inBMAc3q0_000010.events.json",
+  "video": "_2inBMAc3q0_000010.video_tags.json",
+  "caption": "_2inBMAc3q0_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 3.95,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "game character standing on screen, described as speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Caption confirms speech with voice_over false, and the VLM reports the on-screen character speaking. Tagger confidence is moderate for 3.95-5.85s (beats 0.52) and weak for 0-0.85s (panns 0.02). The 8.0-8.3s event (conf 0.13) is too weak to count and is left out of the spans."
+  },
+  {
+   "name": "grunt or groan",
+   "audioset_labels": [
+    "Grunt",
+    "Groan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "Two overlapping low-confidence tagger events (Grunt 0.19, Groan 0.17) with weak agreement between models (beats 0.15 and 0.14). The caption does not mention grunting or groaning."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Tagger confidence 0.43 (beats 0.64) and the caption reports instrumental music that is not a background score. No instrument or performer is visible, and the static game image shows only a character and red flowers, so the music has no visible source."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "Caption describes a loud boisterous laugh, but no tagger event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "squeaky sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeaking",
+   "reason": "Caption describes a high-pitched squeaky sound at the start, but no tagger event supports it and it has no timing."
+  },
+  {
+   "name": "electronic beeps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electronic beeping",
+   "reason": "Caption mentions electronic beeps, but no tagger event supports them and the caption gives no timing."
+  },
+  {
+   "name": "explosive sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Caption mentions a loud explosive sound, but no tagger event supports it and it has no timing."
+  }
+ ],
+ "notes": "The clip is a static game image with an edited overlay. The taggers give mostly weak events, and the caption-only sounds (laugh, squeak, beeps, explosion) have no timing, so they are kept as uncertain and never removed. Only the music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2735,
+  "output_tokens": 2564
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxCPNNCzQD7NjLh3G"
+}

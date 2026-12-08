@@ -1,0 +1,94 @@
+{
+ "clip_id": "iHc1kB4u2AY_000380",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iHc1kB4u2AY_000380.events.json",
+  "video": "iHc1kB4u2AY_000380.video_tags.json",
+  "caption": "iHc1kB4u2AY_000380.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (conf 0.54, both taggers) and the caption describes an instrumental string and harp piece. No musical instrument or performer is visible, so the source is off-screen."
+  },
+  {
+   "name": "organ",
+   "audioset_labels": [
+    "Organ",
+    "Hammond organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "Organ events are moderate (0.35) and weak (0.18 Hammond), and the caption does not mention an organ, describing strings and harp instead. No instrument is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "male speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption confirms deep male speech (not voice-over) at 5.75-7.35s and the tagger confidence is 0.53. The video reports no one speaking on screen, but a close-up character could be the speaker, so the source is unclear."
+  },
+  {
+   "name": "sigh and gasp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the character with the serious expression or the distressed character (breathing)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sigh and gasp",
+   "reason": "The caption describes a soft sigh and a short gasp, but no audio event supports them and they have no timing. The visible characters could produce breathing sounds, so the sound may or may not be present."
+  }
+ ],
+ "notes": "Music and speech are both supported by tagger and caption. The organ event overlaps the music and is weak. The caption-only sigh and gasp have no timing, so they are never removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2670,
+  "output_tokens": 1799
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzKsh8CMp56uBJNuF"
+}

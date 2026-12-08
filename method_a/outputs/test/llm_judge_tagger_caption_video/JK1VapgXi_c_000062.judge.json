@@ -1,0 +1,126 @@
+{
+ "clip_id": "JK1VapgXi_c_000062",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JK1VapgXi_c_000062.events.json",
+  "video": "JK1VapgXi_c_000062.video_tags.json",
+  "caption": "JK1VapgXi_c_000062.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "keys jingling",
+   "reason": "BEATs hears it strongly (0.8) but PANNs barely does (0.07), and the caption does not mention it. The visible scissors and marker are not keys, so the evidence conflicts."
+  },
+  {
+   "name": "car engine / vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events are all weak (confidence 0.06 to 0.13, with both taggers low). The caption mentions a car engine starting, but no car or vehicle is visible on screen, so the evidence is too weak to believe."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "A brief event at 1.6-1.9 s with confidence 0.07, and both taggers are very low. The caption does not mention birds and no bird is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.1,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event at 3.1-3.3 s with confidence 0.27. BEATs gives 0.52 but PANNs gives 0.02, and the caption reports no speech. The person on screen is not speaking."
+  },
+  {
+   "name": "car door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door slam",
+   "reason": "Only the caption mentions a car door, with no audio event and no timing. The video shows no car, so the caption may be wrong."
+  },
+  {
+   "name": "horse trotting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves trotting",
+   "reason": "Only the caption mentions horse trotting at the start, with no audio event. No horse is visible, and the video shows a person cutting a bottle, so the caption is likely inaccurate."
+  }
+ ],
+ "notes": "The caption describes horse, car door and car engine sounds, but the video shows a person cutting and marking a plastic bottle with no horse or car. Most tagger events are weak (confidence 0.27 or less). Nothing is removed because no sound has a confident off-screen verdict.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2745,
+  "output_tokens": 2580
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxnMiK6UEVVsm5yAX"
+}

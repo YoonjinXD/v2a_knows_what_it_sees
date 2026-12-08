@@ -1,0 +1,70 @@
+{
+ "clip_id": "HMnF8n9c5-Y_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HMnF8n9c5-Y_000030.events.json",
+  "video": "HMnF8n9c5-Y_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "baby wrapped in a pink blanket in a baby swing, crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers hear infant crying over 0.65-5.75s (confidence about 0.26-0.28, modest), and the video shows a baby crying throughout the clip, so the source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 0.65
+    },
+    {
+     "start": 5.85,
+     "end": 6.35
+    },
+    {
+     "start": 7.1,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three brief Speech events have PANNs confidence of only 0.01 and BEATs about 0.5, so only one tagger weakly hears them. No person is speaking on screen, and the single visible person is a baby who is crying."
+  }
+ ],
+ "notes": "The crying sound is well supported by the video. The speech events are likely spurious and are not removed, since removal is reserved for confirmed off-screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2193,
+  "output_tokens": 760
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h2KUd87vAaGnVnPM"
+}

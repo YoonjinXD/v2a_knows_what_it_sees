@@ -1,0 +1,104 @@
+{
+ "clip_id": "cIGTj5lSvQs_000013",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cIGTj5lSvQs_000013.events.json",
+  "video": "cIGTj5lSvQs_000013.video_tags.json",
+  "caption": "cIGTj5lSvQs_000013.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.46) over 4.15-7.35s, and the caption describes a woman speaking, but the caption's yes/no speech answer is false and no person is visible, so the evidence conflicts."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Animal",
+    "Crow",
+    "Caw"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "small bird standing in a puddle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Crow and caw events overlap at 7.05-8.65s with low confidence (about 0.2), but the caption describes a crow cawing and a bird is visible on screen, so the source is shown."
+  },
+  {
+   "name": "animal sound 3.5-5.75s",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single generic Animal event at very low confidence (0.14, both taggers 0.13-0.15), and the caption does not mention an animal in this period."
+  },
+  {
+   "name": "motor vehicle",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle",
+   "reason": "The caption says a motor vehicle is heard at the start, but no audio event supports it and no vehicle is visible on screen, so it has no timing and cannot be confirmed."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping, but no audio event supports it, so it has no timing; a bird is visible, but the sound is unconfirmed."
+  }
+ ],
+ "notes": "Only the crow/caw event is well supported by both sources. Speech is kept as uncertain because the caption's speech answer conflicts with its own description and no person is visible. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2629,
+  "output_tokens": 1689
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz41GQxiJzTByZ23f"
+}

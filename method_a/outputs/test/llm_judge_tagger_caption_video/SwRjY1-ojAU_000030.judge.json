@@ -1,0 +1,79 @@
+{
+ "clip_id": "SwRjY1-ojAU_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SwRjY1-ojAU_000030.events.json",
+  "video": "SwRjY1-ojAU_000030.video_tags.json",
+  "caption": "SwRjY1-ojAU_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 5.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "keyboard music",
+   "reason": "Music is tagged in two spans (conf 0.47-0.49, BEATs stronger) and the caption describes a children's song on a toy keyboard, not a background score. The video lists no visible instrument, only a child on a chair, so the evidence conflicts on whether the source is on screen."
+  },
+  {
+   "name": "child speech and babbling",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Babbling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "child sitting on a small blue chair, speaking and moving",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "child babbling",
+   "reason": "Speech and babbling events overlap in the same window (Babbling conf 0.38 with BEATs 0.56, Speech about 0.3). The caption describes baby babbling and cooing, and the video shows one child who is speaking on screen, so the source is visible."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Only the caption's free description mentions a woman speaking, and its own speech yes/no answer is false. No tagger event supports it and no woman is visible, so it is too thin to decide and has no timing."
+  }
+ ],
+ "notes": "The 'Inside, small room' event (3.2-4.8 s, conf 0.18) is weak and was not listed as a separate sound; it may be room tone and is not removed. The child speech event at conf 0.13 was merged into the child speech sound rather than judged alone.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2875,
+  "output_tokens": 2149
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKLED7krNoty6oZz"
+}

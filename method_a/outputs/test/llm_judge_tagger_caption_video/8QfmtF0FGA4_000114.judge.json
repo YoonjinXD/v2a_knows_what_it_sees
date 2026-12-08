@@ -1,0 +1,106 @@
+{
+ "clip_id": "8QfmtF0FGA4_000114",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8QfmtF0FGA4_000114.events.json",
+  "video": "8QfmtF0FGA4_000114.video_tags.json",
+  "caption": "8QfmtF0FGA4_000114.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 7.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in two spans and the caption reports a man speaking, with no voice-over flagged. The video says the only person on screen is pressing welding machine buttons and is not speaking, so the speech source is not visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music events with moderate confidence (0.55 and 0.46) are supported by the caption, which describes an instrumental keyboard and bass guitar. No instrument or performer is visible in the video, so the music is off-screen even though the caption answers background_score as false."
+  },
+  {
+   "name": "brief music blips",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 1.15,
+     "end": 1.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two very short events at 0.0-0.4 s and 1.15-1.45 s have low confidence (0.29 and 0.28) and PANNs scores of only 0.04 and 0.02. The caption does not mention them, so they are likely false detections."
+  },
+  {
+   "name": "car engine idling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption says a car engine idles loudly in the background, but no audio event supports it and there is no timing. The video shows a welding machine and tools, not a car, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video describes clicking noises from the welding machine buttons at 0-2 s, but no audio event or caption supports them, so no sound entry was made for them. The speech and background music are judged off-screen from the video's lack of a visible speaker or instrument; the speech verdict could change if the person on screen is in fact speaking.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2760,
+  "output_tokens": 1780
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzwLYLhsATq1LKCPt"
+}

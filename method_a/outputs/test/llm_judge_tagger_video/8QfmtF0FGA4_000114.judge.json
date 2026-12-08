@@ -1,0 +1,94 @@
+{
+ "clip_id": "8QfmtF0FGA4_000114",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8QfmtF0FGA4_000114.events.json",
+  "video": "8QfmtF0FGA4_000114.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.15
+    },
+    {
+     "start": 7.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across most of the clip from both taggers (confidence 0.54 and 0.42), but the only visible person is pressing buttons on a welding machine and is not speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 7.05
+    },
+    {
+     "start": 8.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two substantial music events are heard by both taggers (confidence 0.55 and 0.46), but no instrument or performer is visible; the scene shows only a welding machine and tools, so the music is added in editing."
+  },
+  {
+   "name": "brief music fragments",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 1.15,
+     "end": 1.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "These two very short music events have very low confidence (0.29 and 0.28) and PANNs scores of 0.04 and 0.02, so only BEATs weakly hears them; they are likely false detections."
+  }
+ ],
+ "notes": "Speech and music are both heard without visible sources, so they are removed. The brief weak music fragments are kept as false detections and not removed. The visible clicking from the welding machine buttons is not among the tagger events, so it is not listed.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 1188
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hsQzBiHvgbfoh32F"
+}

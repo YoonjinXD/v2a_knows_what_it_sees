@@ -1,0 +1,47 @@
+{
+ "clip_id": "ftxxMmqrYQ8_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ftxxMmqrYQ8_000003.events.json",
+  "video": "ftxxMmqrYQ8_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snake sound",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "a coiled snake on sandy ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "Two 'Snake' tagger events share one label and one visible source. The first span is moderately supported by both taggers (BEATs 0.68, PANNs 0.23). The second span is weak (confidence 0.22), but the snake is visible for the whole clip, so the sound is kept as on-screen rather than removed."
+  }
+ ],
+ "notes": "Both tagger events carry the same 'Snake' label, so they are merged into one sound. The snake is the only visible sound source and is shown throughout. The later span is low-confidence and could alternatively be treated as a false detection, but it is not removed either way.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2015,
+  "output_tokens": 719
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iYMCVqjurm7243N3"
+}

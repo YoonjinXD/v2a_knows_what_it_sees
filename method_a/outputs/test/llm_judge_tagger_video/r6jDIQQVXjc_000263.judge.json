@@ -1,0 +1,134 @@
+{
+ "clip_id": "r6jDIQQVXjc_000263",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "r6jDIQQVXjc_000263.events.json",
+  "video": "r6jDIQQVXjc_000263.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.4
+    },
+    {
+     "start": 3.2,
+     "end": 5.6
+    },
+    {
+     "start": 5.95,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three speech events, consistently heard by both taggers (beats_conf 0.62-0.72), but the video shows one person handling a smartphone and a small device with no one speaking on screen, and the frames carry edited overlays, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "A single brief event with very low confidence (0.08) and weak scores from both taggers (beats_conf 0.02), so it is probably not really there."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Air horn, truck horn",
+    "Outside, urban or manmade",
+    "Toot",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Several overlapping horn and vehicle labels, but each has low confidence (0.06-0.18), and the beats tagger scores them near zero, while no vehicle is visible."
+  },
+  {
+   "name": "wind instrument",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.95,
+     "end": 5.25
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind instrument",
+   "reason": "Two wind-instrument events with conflicting taggers (panns_conf 0.01 vs beats_conf 0.52 in the first; 0.28 vs 0.19 in the second), and no instrument is visible, so the evidence is inconsistent."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.85,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event where only beats hears it (0.55 vs panns 0.02), and no instrument or performer is visible."
+  }
+ ],
+ "notes": "The clip shows a hand using a smartphone and a small device with no speaker or instrument on screen. The main speech is likely off-screen narration in an edited video, and the horn, clicking, and music detections are weak or inconsistent. Only the speech is removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2780,
+  "output_tokens": 1663
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDj2eD2WwaCWWZDi"
+}

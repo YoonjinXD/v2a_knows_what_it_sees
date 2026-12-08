@@ -1,0 +1,102 @@
+{
+ "clip_id": "TXW3Qm9qT0c_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TXW3Qm9qT0c_000030.events.json",
+  "video": "TXW3Qm9qT0c_000030.video_tags.json",
+  "caption": "TXW3Qm9qT0c_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at moderate confidence (0.59 and 0.39 for the merged Speech events) and the caption reports speech with no voice-over. The video shows one dancer who is not speaking on screen, and the frames contain no other visible speaker, so the voice is off-screen."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A single brief event at confidence 0.07, with both taggers weak (PANNs 0.12, BEATs 0.02). The caption does not mention it."
+  },
+  {
+   "name": "thump, thud",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump, thud",
+   "reason": "Two short events at low confidence (0.12 and 0.13), with PANNs at 0.10 to 0.13 and BEATs at 0.11 to 0.16. The caption does not mention them, so the evidence is too weak to trust."
+  },
+  {
+   "name": "horse walking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse walking",
+   "reason": "The caption describes horse walking sounds, but no audio event supports them and no horse is visible; the video shows a dance studio. The evidence is too thin to decide, so it is kept."
+  }
+ ],
+ "notes": "The clip is a dance studio with a single dancer who does not speak on screen, and the video has an edited overlay. The caption's horse sounds have no tagger support and may be a hallucination. The dancer's footsteps and music, which the video lists as possible sounds, are not detected by either tagger and the caption reports no music, so they are not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2690,
+  "output_tokens": 1614
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxoMAKuHre2c11Sv9"
+}

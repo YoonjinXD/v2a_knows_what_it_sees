@@ -1,0 +1,68 @@
+{
+ "clip_id": "ePS2u0DXIMA_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ePS2u0DXIMA_000010.events.json",
+  "video": "ePS2u0DXIMA_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (plucked strings)",
+   "audioset_labels": [
+    "Music",
+    "Zither",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Pizzicato",
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip (BEATs 0.67, PANNs 0.30), with zither and plucked-string labels overlapping it. The video is a static image with no musical instruments or people visible, and it has edited overlays, so the music is most likely an added score."
+  },
+  {
+   "name": "mandolin (weak detection)",
+   "audioset_labels": [
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "A single brief event at 5.1-6.1 s with low confidence (0.11) and weak agreement between the taggers (PANNs 0.13, BEATs 0.08). No instrument is visible."
+  }
+ ],
+ "notes": "The video shows waves and water, but no water or wave sound event was tagged, so no water sound is listed. The music is judged off-screen because the video is a static image with no visible instrument or performer.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2348,
+  "output_tokens": 1100
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1isSdctSWFnsJFLuu"
+}

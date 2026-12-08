@@ -1,0 +1,78 @@
+{
+ "clip_id": "LDhGe9q2Svw_000160",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LDhGe9q2Svw_000160.events.json",
+  "video": "LDhGe9q2Svw_000160.video_tags.json",
+  "caption": "LDhGe9q2Svw_000160.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly supported by the taggers (about 0.46 from both models) and the caption, which reports speech but no voice-over. The video shows two people standing but not speaking on screen, so the source is unclear and the sound is kept as uncertain."
+  },
+  {
+   "name": "bird or animal call",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    },
+    {
+     "start": 8.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Two weak tagger events (confidence 0.1 to 0.26) are heard by both models, and the caption mentions a bird chirping around the same period. No birds or animals are visible in the forest scene, so the evidence is too thin to decide."
+  },
+  {
+   "name": "insects chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "insects chirping",
+   "reason": "Only the caption reports insect chirping at the start of the clip, with no matching audio event and no timing. It may not be present, so it is kept as uncertain."
+  }
+ ],
+ "notes": "Footsteps and rustling leaves are possible from the visible people but are not reported by the audio evidence, so they are not listed. No sound is removed because the speech and animal evidence conflicts with the visual content and the caption-only insect sound has no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2617,
+  "output_tokens": 2088
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQHtUzZbfCPtaNtg"
+}

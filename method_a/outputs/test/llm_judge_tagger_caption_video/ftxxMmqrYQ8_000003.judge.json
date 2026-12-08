@@ -1,0 +1,59 @@
+{
+ "clip_id": "ftxxMmqrYQ8_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ftxxMmqrYQ8_000003.events.json",
+  "video": "ftxxMmqrYQ8_000003.video_tags.json",
+  "caption": "ftxxMmqrYQ8_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snake hissing and rattling",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "snake coiled on sandy ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "Two Snake tagger events (0.0-2.55s at 0.45 confidence, 6.7-9.3s at 0.22) are both supported by the caption, which describes hissing and rattling. The snake is visible and stationary on screen, so it is the plausible source."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Only the caption mentions wind at the start, with no audio event and no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The only tagger label is Snake, and the second event is weak (0.22 confidence). The caption supports it as rattling, so it is kept as on_screen rather than removed. No speech or music is reported by either the taggers or the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2421,
+  "output_tokens": 1131
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQ6EaSnuxvtyN33R"
+}

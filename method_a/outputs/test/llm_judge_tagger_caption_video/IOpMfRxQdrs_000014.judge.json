@@ -1,0 +1,69 @@
+{
+ "clip_id": "IOpMfRxQdrs_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IOpMfRxQdrs_000014.events.json",
+  "video": "IOpMfRxQdrs_000014.video_tags.json",
+  "caption": "IOpMfRxQdrs_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers hear a baby cry over 0.0-5.1 s (confidences 0.44 and 0.33), and the caption describes a baby crying. The video is a static cartoon image showing a seated character with no visible baby or crying, so the source is not depicted."
+  },
+  {
+   "name": "mechanical sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption says the audio starts with the sound of mechanisms, but no tagger event supports it and it has no timing, so it may not be there."
+  },
+  {
+   "name": "gasp",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gasp",
+   "reason": "The caption mentions a gasp between the cries, but no tagger event or timing supports it."
+  }
+ ],
+ "notes": "The clip is a static cartoon image with no speech or music reported by the caption or taggers. The baby cry is the only well-supported sound, and its removal rests on the static-image rule because the cartoon character is not clearly a baby.",
+ "remove": [
+  "baby crying"
+ ],
+ "usage": {
+  "input_tokens": 2368,
+  "output_tokens": 1212
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwyFFHGwP3sswU8st"
+}

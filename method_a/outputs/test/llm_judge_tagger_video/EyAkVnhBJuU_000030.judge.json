@@ -1,0 +1,88 @@
+{
+ "clip_id": "EyAkVnhBJuU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EyAkVnhBJuU_000030.events.json",
+  "video": "EyAkVnhBJuU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hoofbeats",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "horse being led out of the stable",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "A brown horse is visible and being led, and hoof tapping is listed as a possible sound. Both taggers hear a brief clip-clop, though PANNs scores are very low, so the detection is weak but consistent with the visible source."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Livestock, farm animals, working animals",
+    "Bird",
+    "Cluck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "Chicken/rooster and crowing are detected at moderate confidence (0.46 and 0.42, PANNs about 0.5 to 0.6) across 0.95 to 3.5 s, but no fowl or farm bird appears in the description. The source is not shown on screen, so it is off-screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 7.05 to 8.0 s with confidence 0.13, and both taggers are weak (0.14 and 0.13). No vehicle is described, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "The horse and rooster sounds are both tagged at the start, and the rooster group is merged from overlapping Bird, Cluck, Fowl and Livestock events. The rooster is off-screen because only a horse and a person are shown.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 2647,
+  "output_tokens": 1401
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hyrzApNpMEGs5a7L"
+}

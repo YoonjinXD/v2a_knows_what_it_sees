@@ -1,0 +1,84 @@
+{
+ "clip_id": "ZAIiPe5aFao_000127",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZAIiPe5aFao_000127.events.json",
+  "video": "ZAIiPe5aFao_000127.video_tags.json",
+  "caption": "ZAIiPe5aFao_000127.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization or pecking (weak tagger event)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "woodpecker pecking at a tree trunk, which may be the source of a faint sound",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Only a brief 1.6 s event at very low confidence (0.17; panns 0.15, beats 0.18), and the caption does not mention any animal sound."
+  },
+  {
+   "name": "outdoor rural ambience (weak tagger event)",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low confidence (0.10; panns 0.11, beats 0.09) for a brief event that the caption does not corroborate."
+  },
+  {
+   "name": "wind blowing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "bare branches may move in wind, but wind is not clearly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "Caption describes wind at the start, but no audio event supports it and no timing is given, so it is too thin to decide."
+  },
+  {
+   "name": "car or vehicle passing on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Caption mentions a car passing and a vehicle on a road, but no audio event supports it and the video shows no vehicle."
+  }
+ ],
+ "notes": "Taggers found only one weak, brief event pair at 7.35-8.95 s, and the caption describes wind and vehicle sounds without any tagger support. Nothing is strong enough to remove, so no sound is marked off_screen. The video has edited overlays, but that does not change the audio judgments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2450,
+  "output_tokens": 1386
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxMZdvdfVdvWvEQUx"
+}

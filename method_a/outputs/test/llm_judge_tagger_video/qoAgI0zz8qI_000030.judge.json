@@ -1,0 +1,86 @@
+{
+ "clip_id": "qoAgI0zz8qI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qoAgI0zz8qI_000030.events.json",
+  "video": "qoAgI0zz8qI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "duck quacking",
+   "audioset_labels": [
+    "Duck",
+    "Quack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "duck walking on the paved path",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "duck quacking",
+   "reason": "A duck is visible on screen for the whole clip, and both taggers agree on Duck and Quack at 1.3-2.25s, though with low confidence (about 0.25)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 4.15,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (about 0.55) in two spans, but the video shows no people and no one speaking, so the voice has no visible source."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.9,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A short event at 6.9-7.45s with low confidence (0.28) where PANNs scores it at 0.01 and only BEATs hears it, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The duck quack and the main speech are the clearer sounds. The speech is removed because no person is on screen. The late speech blip is dropped as a false detection and kept rather than removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2181,
+  "output_tokens": 1069
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBFAKe9N2Tr4htDx"
+}

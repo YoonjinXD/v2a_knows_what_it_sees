@@ -1,0 +1,154 @@
+{
+ "clip_id": "jZ9mYtCAGf8_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jZ9mYtCAGf8_000150.events.json",
+  "video": "jZ9mYtCAGf8_000150.video_tags.json",
+  "caption": "jZ9mYtCAGf8_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "people on screen, video reports people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0-2.1 s at 0.34 and 3.5-10.01 s at 0.61) are supported by the caption (man and woman speaking, no voice-over) and the video reports people speaking on screen, so the speech is visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.7
+    },
+    {
+     "start": 4.85,
+     "end": 7.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "Music events (0-4.7 s at 0.44 and 4.85-7.25 s at 0.35) match the caption's classical piece with violin, piano and cello, but no musical instrument is listed as visible. Drums appear among the other visible objects, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "urban ambient sound",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 4.15,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambient sound",
+   "reason": "Three brief Outside, urban or manmade events have very low confidence (0.08 to 0.14), and the caption does not mention them."
+  },
+  {
+   "name": "running footsteps",
+   "audioset_labels": [
+    "Run"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running footsteps",
+   "reason": "One brief event at 0.09 confidence, with weak PANNs (0.12) and BEATs (0.06) scores, and no caption support."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "crowd of people in a bustling market, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "Chatter at 5.75-8.65 s has low confidence (0.15), with PANNs at 0.21 and BEATs at 0.09. The caption does not mention it, but a crowd is visible in the market, so the source could be on screen."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption mentions a crowd cheering but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "The caption mentions a loud explosion but no audio event supports it and it has no timing."
+  }
+ ],
+ "notes": "Speech is well supported and visible. Music is the only candidate for off-screen removal, but drums are visible and the verdict is uncertain, so nothing is removed. Caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2891,
+  "output_tokens": 2513
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux29GZJN36JiFg3Ecb"
+}

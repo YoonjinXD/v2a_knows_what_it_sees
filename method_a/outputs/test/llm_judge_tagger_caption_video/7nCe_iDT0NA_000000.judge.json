@@ -1,0 +1,95 @@
+{
+ "clip_id": "7nCe_iDT0NA_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7nCe_iDT0NA_000000.events.json",
+  "video": "7nCe_iDT0NA_000000.video_tags.json",
+  "caption": "7nCe_iDT0NA_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "horse neighing",
+   "reason": "Tagger events (Neigh, whinny at 0.65 confidence, plus Horse and Animal) and the caption both report a horse neighing at 5.1-7.05 s. The video is a static image of a cuckoo clock whose only animal is a small figure inside, so no horse is shown producing the sound."
+  },
+  {
+   "name": "mechanical clock sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "cuckoo clock opening",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clock mechanism",
+   "reason": "Only the caption mentions a mechanical sound at the start, with no matching audio event and no timing. A cuckoo clock is visible and could produce it, but the sound is not confirmed by the taggers."
+  },
+  {
+   "name": "brief music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single 0.3 s Music event at very low confidence (0.13), and the caption reports no music. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "brief speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A 0.3 s Speech event where PANNs scores it 0.0 and BEATs 0.57, so the taggers disagree. The caption reports no speech and no people are on screen."
+  }
+ ],
+ "notes": "The video mentions a possible chirping sound, but no audio event or caption supports it, so it was not listed. The clip is a static image with an overlay, so the horse source is not depicted.",
+ "remove": [
+  "horse neighing"
+ ],
+ "usage": {
+  "input_tokens": 2598,
+  "output_tokens": 1577
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7izhuPgcBESuFpt"
+}

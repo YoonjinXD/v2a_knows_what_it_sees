@@ -1,0 +1,95 @@
+{
+ "clip_id": "Pz8w3ZDCD3w_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Pz8w3ZDCD3w_000030.events.json",
+  "video": "Pz8w3ZDCD3w_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across nearly the whole clip with moderate confidence from both taggers (0.56 overall), but the video shows no people (count 0) and no one speaking or singing, only sheep being herded, so the voice is off-screen narration or an off-camera speaker."
+  },
+  {
+   "name": "turkey gobble or fowl call",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.1,
+     "end": 3.2
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "turkey gobble",
+   "reason": "Two brief bursts with low confidence (0.20 to 0.38) and inconsistent taggers; BEATs weakly hears fowl and PANNs barely registers it. No birds are visible, so if the sound is real it would be off-screen, but the evidence is too weak to trust."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 9.0
+    },
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two very short events heard only by BEATs (0.55 to 0.56) while PANNs gives almost nothing (0.01 and 0.07), so the detection is inconsistent. No instrument or performer is visible."
+  }
+ ],
+ "notes": "Speech is the only strong audio event and no visible speaker explains it, so it is removed. The fowl/gobble/turkey and music events are weak, brief, and single-tagger, so they are marked false_detection and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2493,
+  "output_tokens": 1350
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEVpLL2pocxWwi8R"
+}

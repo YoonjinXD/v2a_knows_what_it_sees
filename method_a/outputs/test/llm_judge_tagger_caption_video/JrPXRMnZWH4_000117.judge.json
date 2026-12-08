@@ -1,0 +1,59 @@
+{
+ "clip_id": "JrPXRMnZWH4_000117",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JrPXRMnZWH4_000117.events.json",
+  "video": "JrPXRMnZWH4_000117.video_tags.json",
+  "caption": "JrPXRMnZWH4_000117.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "popcorn popping impacts",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "popcorn being popped in a popcorn machine",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "popcorn popping",
+   "reason": "The caption describes loud, sharp impact sounds, and the video shows popcorn being popped, but no tagger event supports the sound and it has no timing, so it cannot be confirmed or removed."
+  },
+  {
+   "name": "high-pitched tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Only the caption mentions a high-pitched, sharp tick, with no tagger event and no clear visible source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "faint background noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background noise",
+   "reason": "The caption mentions faint background noise at the start, with no tagger event and no identifiable source, so it is too thin to judge."
+  }
+ ],
+ "notes": "Neither audio tagger produced any events for this clip, so all sounds come from the caption alone and are marked uncertain and never removed. The video shows popcorn being popped, which plausibly accounts for the impact sounds, but no timing is available to confirm that.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2301,
+  "output_tokens": 815
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8RFqS6hvatChhxC"
+}

@@ -1,0 +1,57 @@
+{
+ "clip_id": "-GLVzwHQwtw_000069",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-GLVzwHQwtw_000069.events.json",
+  "video": "-GLVzwHQwtw_000069.video_tags.json",
+  "caption": "-GLVzwHQwtw_000069.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking (narration)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech spans the whole clip (Speech conf 0.53; PANNs 0.43, BEATs 0.63) and the caption confirms a man speaking about lemony scents. The video shows no people (count 0, nobody speaking on screen) and only plants, containers and a repellent package, so the speaker is not visible. The caption's voice-over answer is no, which conflicts slightly, but nothing on screen produces the speech."
+  },
+  {
+   "name": "toilet flushing and water draining",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "The caption describes a toilet flushing and water draining in a bathroom, but no audio event supports it and it has no timing. The video shows no bathroom or toilet, so it may not be present and is never removed."
+  }
+ ],
+ "notes": "The video shows mosquitoes in water with a possible buzzing sound, but no buzzing audio event or caption mention exists, so it is not listed. The speech verdict rests on the absence of any visible speaker, not on the caption's voice-over answer.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2403,
+  "output_tokens": 1004
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8vAwbcEhFqqTwiB"
+}

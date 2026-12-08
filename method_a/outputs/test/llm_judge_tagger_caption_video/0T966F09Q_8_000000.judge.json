@@ -1,0 +1,127 @@
+{
+ "clip_id": "0T966F09Q_8_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0T966F09Q_8_000000.events.json",
+  "video": "0T966F09Q_8_000000.video_tags.json",
+  "caption": "0T966F09Q_8_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing",
+   "audioset_labels": [
+    "Clarinet",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "woman in a red dress playing a clarinet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "Woodwind and clarinet taggers agree on two spans, though with low confidence (0.18 to 0.32). The caption describes a solo clarinet and the video shows a clarinet being played, so the source is visible."
+  },
+  {
+   "name": "classical background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "Both taggers hear music from 2.45 s to the end (confidence 0.48), and the caption reports music it calls a background score. The visible clarinet could be the source, but the caption also names a piano, which is not visible, so the source is unclear and the sound is not removed."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.4,
+     "end": 4.35
+    },
+    {
+     "start": 8.4,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Four brief flute events are almost entirely BEATs-only (PANNs 0.05 to 0.09), the caption does not mention a flute, and no flute is visible, so the detection is weak and likely a misclassified clarinet."
+  },
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.35
+    },
+    {
+     "start": 7.3,
+     "end": 7.7
+    },
+    {
+     "start": 8.05,
+     "end": 8.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Three very brief trumpet events are BEATs-only (PANNs 0.00 to 0.02), the caption does not mention a trumpet, and no trumpet is visible, so the evidence is too weak to believe."
+  },
+  {
+   "name": "impact and surface contact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a sharp impact and short surface contact sounds at the start, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "Clarinet is the only sound with strong visual support. The background music is ambiguous: it may be the visible clarinet, or backing music with an unseen piano. Flute and trumpet are beats-only, weak detections. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3229,
+  "output_tokens": 2186
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeB8tsWbLuypJd84"
+}

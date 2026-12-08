@@ -1,0 +1,65 @@
+{
+ "clip_id": "HwBF6_2E-xM_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HwBF6_2E-xM_000020.events.json",
+  "video": "HwBF6_2E-xM_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Video game music",
+    "Soundtrack music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The video is a static image of a slot machine screen with no instrument, performer, or speaker visible, so the music has no on-screen source. The Music tag (mean confidence 0.58) spans the whole clip, and the video game and soundtrack tags are hierarchy duplicates that overlap it."
+  },
+  {
+   "name": "smash crash",
+   "audioset_labels": [
+    "Smash, crash"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "smash crash",
+   "reason": "One brief event at 0.65-1.3 s with low confidence (0.19; PANNs 0.12, BEATs 0.27) and no visible impact source, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The video is a static slot-machine image with overlays and no visible sound sources. The music bed is judged off-screen and removed. The short crash event is treated as a false detection and kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2100,
+  "output_tokens": 692
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hScgj3PtZymoQvKx"
+}

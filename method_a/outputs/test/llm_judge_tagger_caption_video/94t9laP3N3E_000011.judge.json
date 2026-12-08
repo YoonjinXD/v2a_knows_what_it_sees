@@ -1,0 +1,115 @@
+{
+ "clip_id": "94t9laP3N3E_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "94t9laP3N3E_000011.events.json",
+  "video": "94t9laP3N3E_000011.video_tags.json",
+  "caption": "94t9laP3N3E_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.15
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two cats moving near rocks and green plants",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat, Meow and Caterwaul events from both taggers (confidence about 0.3 to 0.47) over 1.9-5.15 s and 8.0-10.01 s match the caption's description of a cat meowing and the video's two visible cats."
+  },
+  {
+   "name": "animal sound 0.1-0.55 s",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief early events with confidence 0.27 to 0.3, where PANNs scores are near zero (0.0 to 0.01) and only BEATs responds; the caption does not mention it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events have low confidence (0.21 to 0.24) with weak PANNs scores, and the caption reports no speech and no voice-over; no people are on screen."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "A single brief event at confidence 0.09, with BEATs at 0.01 and PANNs at 0.17; the caption does not mention it and no baby is visible."
+  }
+ ],
+ "notes": "The clip's audio is mostly the cats, which are visible on screen, so nothing is removed. No music or voice-over is reported by the caption, and the video has an edited overlay but no music source. The speech and baby-cry detections are too weak to trust and are marked false_detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3343,
+  "output_tokens": 1783
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzb1PSeBxBR7VgNnH"
+}

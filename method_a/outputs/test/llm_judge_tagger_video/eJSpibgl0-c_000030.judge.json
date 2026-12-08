@@ -1,0 +1,109 @@
+{
+ "clip_id": "eJSpibgl0-c_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eJSpibgl0-c_000030.events.json",
+  "video": "eJSpibgl0-c_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speedboat engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "red speedboat moving quickly across water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "engine roar",
+   "reason": "The car and race-car labels are a mismatch for a boat, but the video shows a speedboat moving fast, so an engine roar from it is plausible. The tagger confidences are low (0.16 to 0.35), so the label is uncertain, but nothing suggests the sound comes from off screen, so it is kept."
+  },
+  {
+   "name": "tire squeal and skidding",
+   "audioset_labels": [
+    "Tire squeal",
+    "Skidding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "Tire squeal and skidding do not fit a speedboat, and both events have low confidence (0.07 to 0.11) with weak support from the taggers."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single low-confidence event (0.12) that PANNs scores at 0.2 and BEATs at 0.03, and no instrument or musician is visible."
+  },
+  {
+   "name": "late vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.1,
+     "end": 9.3
+    },
+    {
+     "start": 9.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief events that only BEATs hears strongly (0.52 and 0.65), while PANNs scores them near zero, so the evidence is inconsistent."
+  }
+ ],
+ "notes": "The speedboat is the only visible sound source, and the vehicle labels most likely describe its engine. Nothing is removed because the only sound with a plausible visible source is kept, and the weak or inconsistent events are marked as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2644,
+  "output_tokens": 1666
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQAk7xKgdWso6hFK"
+}

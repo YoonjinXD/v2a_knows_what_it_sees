@@ -1,0 +1,45 @@
+{
+ "clip_id": "gPw-sP3px30_000002",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gPw-sP3px30_000002.events.json",
+  "video": "gPw-sP3px30_000002.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bell ringing",
+   "audioset_labels": [
+    "Change ringing (campanology)",
+    "Bell",
+    "Church bell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "bells in the bell tower being pulled by a rope",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "church bell ringing",
+   "reason": "The tagger events for bell sounds span the whole clip, with the change-ringing label at 0.46 confidence and BEATs at 0.77. The video shows a person pulling ropes on large bells in a bell tower, so the source is visible."
+  }
+ ],
+ "notes": "The short Bell and Church bell events are hierarchy duplicates or fragments of the same ringing sound and were merged. Their individual confidences are low, but they are consistent with the continuous change-ringing event and the visible bells, so no false detection was assigned.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2318,
+  "output_tokens": 488
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZWKTeYqFex5uex"
+}

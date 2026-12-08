@@ -1,0 +1,57 @@
+{
+ "clip_id": "067izxXJJu4_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "067izxXJJu4_000020.events.json",
+  "video": "067izxXJJu4_000020.video_tags.json",
+  "caption": "067izxXJJu4_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.85,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at 7.85-9.6 s by both PANNs (0.43) and BEATs (0.65), and the caption reports a man speaking. The video is a static image of electrical components with no people or visible sound sources, so the speaker is not on screen."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions car horns at the start and again later, but no audio event supports them and no timing is given. Nothing visible is a vehicle, so the sound may not be present; it is kept because it is not removable without evidence."
+  }
+ ],
+ "notes": "Only one tagger event exists (speech). The caption's car horns have no audio events and cannot be timed, so they are listed as uncertain and not removed. The speech is judged off-screen because the static image shows no speaker.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2295,
+  "output_tokens": 861
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYisFvQJzYm9AaQT"
+}

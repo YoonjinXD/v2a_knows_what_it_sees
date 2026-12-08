@@ -1,0 +1,98 @@
+{
+ "clip_id": "KqEIYizIYsc_000266",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KqEIYizIYsc_000266.events.json",
+  "video": "KqEIYizIYsc_000266.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across most of the clip with moderate confidence from both taggers (about 0.54 and 0.53), but the video shows no people and no one speaking on screen, only an air conditioning unit. The video also has edited overlays, so this is likely narration or voice-over."
+  },
+  {
+   "name": "air conditioner hum",
+   "audioset_labels": [
+    "Hum",
+    "Mains hum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 3.8,
+     "end": 5.15
+    }
+   ],
+   "visible_source": "window air conditioning unit",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "air conditioner hum",
+   "reason": "Hum-type events appear in the 2.5 to 5.2 second range, and the video shows a window air conditioning unit that could produce a humming sound. Confidence is low to moderate and mostly from BEATs, so the source is plausible but the detection is not strong."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both vehicle events have very low confidence (0.07) and are weakly supported by both taggers. No vehicle is visible on screen."
+  }
+ ],
+ "notes": "Speech is the main off-screen candidate because no one is shown speaking and the video has edited overlays. The hum is attributed to the visible air conditioning unit and kept. The vehicle events are too weak to trust.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2432,
+  "output_tokens": 1207
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfM8vpeDyoG5N7n"
+}

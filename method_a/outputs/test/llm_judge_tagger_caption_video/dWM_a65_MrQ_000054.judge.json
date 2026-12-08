@@ -1,0 +1,79 @@
+{
+ "clip_id": "dWM_a65_MrQ_000054",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dWM_a65_MrQ_000054.events.json",
+  "video": "dWM_a65_MrQ_000054.video_tags.json",
+  "caption": "dWM_a65_MrQ_000054.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal growling",
+   "audioset_labels": [
+    "Animal",
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "animal growling",
+   "reason": "Four overlapping animal/roar labels over 0-1.3 s are supported by both taggers (mean confidence about 0.2-0.27) and by the caption's growling description. The video shows only two people playing table tennis, with no animal in view, so the growl is off-screen."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief, very low-confidence events (mean 0.09) that are weak in both taggers, with the rowboat label almost unheard by BEATS (0.01). The caption does not mention them and no vehicle or boat is visible."
+  },
+  {
+   "name": "ball bouncing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "ping pong ball being hit back and forth on the table",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ping pong ball bouncing",
+   "reason": "The caption mentions bouncing sounds but no tagger event supports them and they have no timing. The visible ping pong ball could plausibly make them, so the verdict is uncertain and the sound is kept."
+  }
+ ],
+ "notes": "The caption's generic 'sound effect' has no matching audio event or clear description and is not listed. The visible ping pong play would normally make bouncing and clattering, but no tagger event confirms these sounds.",
+ "remove": [
+  "animal growling"
+ ],
+ "usage": {
+  "input_tokens": 2724,
+  "output_tokens": 1393
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux12JQD91BsQU1P2Fo"
+}

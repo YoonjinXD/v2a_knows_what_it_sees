@@ -1,0 +1,90 @@
+{
+ "clip_id": "bxKdKUZP41Y_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bxKdKUZP41Y_000030.events.json",
+  "video": "bxKdKUZP41Y_000030.video_tags.json",
+  "caption": "bxKdKUZP41Y_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "plucked string instrument (zither, pizzicato, harp, mandolin)",
+   "audioset_labels": [
+    "Mandolin",
+    "Pizzicato",
+    "Zither",
+    "Harp",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.85,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "woman playing a stringed instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "zither",
+   "reason": "The caption describes a zither playing a melody with pizzicato, and the video shows a young woman playing a stringed instrument. The Zither and Pizzicato events are strong in BEATs (0.65 and 0.41), and the Mandolin event at 0.95 s is too weak to count on its own."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "woman playing a stringed instrument (possibly the melody source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "The caption reports instrumental music that it calls a background score, while the visible player appears to be producing the melody. The Music tagger is mainly BEATs-driven (0.71 vs PANNs 0.10), so the source is unclear."
+  },
+  {
+   "name": "violin/harmonica-like tones",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Harmonica",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a stringed instrument is visible but may not be the source of these tones",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Several short events between 5.5 and 9.6 s are heard only by BEATs (PANNs scores around 0.0), and the caption does not mention them. The visible stringed instrument could be the source, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Speech is absent and there is no voice-over. The main sound is a plucked string instrument played by the visible woman. The background-score and music attribution is the main ambiguity, and the later violin and harmonica events are weakly supported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3331,
+  "output_tokens": 1750
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMcKS7rbsvxr5vWL"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "_lgEm3J3cj4_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_lgEm3J3cj4_000007.events.json",
+  "video": "_lgEm3J3cj4_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across most of the clip (confidence 0.44, BEATs 0.5, PANNs 0.37), but no instrument or musician is visible. The only visible source is a child holding a long white object, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.35,
+     "end": 1.15
+    },
+    {
+     "start": 3.2,
+     "end": 3.4
+    },
+    {
+     "start": 4.55,
+     "end": 5.3
+    },
+    {
+     "start": 5.75,
+     "end": 8.78
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Four speech events are tagged, with moderate confidence in the longer ones (0.4 for 5.75-8.78) but weak PANNs scores (0.02 to 0.23) and brief fragments. No one is shown speaking on screen, so if real it would be off-screen, but the evidence is too thin to remove it."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "A single singing event with very low confidence (0.13). BEATs scores it only 0.06 and no one is singing on screen, so the detection is not credible."
+  }
+ ],
+ "notes": "The child's breathing and object movement suggested by the video description produced no tagger events, so they are not listed. The speech and singing detections are weak and mostly appear as fragments, so the verdicts depend on low-confidence tagger scores.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2268,
+  "output_tokens": 1488
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihmt3yDB5Z4rPX7u"
+}

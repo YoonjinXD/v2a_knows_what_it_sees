@@ -1,0 +1,68 @@
+{
+ "clip_id": "4__iwk9Z4_0_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4__iwk9Z4_0_000000.events.json",
+  "video": "4__iwk9Z4_0_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "piano playing",
+   "audioset_labels": [
+    "Musical instrument",
+    "Keyboard (musical)",
+    "Piano",
+    "Electric piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "grand piano being played by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "A grand piano is visible and being played, matching the piano and keyboard tags. The tags are weak (confidence about 0.2 to 0.33), but the visible source supports them."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with moderate confidence (0.52, BEATs 0.73, PANNs 0.3). A piano is visible, so the music may be its output, but the video has edited overlays, so a score added in editing is possible."
+  }
+ ],
+ "notes": "The many piano and keyboard tags are hierarchy duplicates of one sound and were merged. The piano is visible and being played, so it is kept. Music is left uncertain and not removed because the piano may be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2398,
+  "output_tokens": 1027
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hZKS1ANFx844FK3n"
+}

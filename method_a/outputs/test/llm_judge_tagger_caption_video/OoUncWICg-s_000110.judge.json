@@ -1,0 +1,71 @@
+{
+ "clip_id": "OoUncWICg-s_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OoUncWICg-s_000110.events.json",
+  "video": "OoUncWICg-s_000110.video_tags.json",
+  "caption": "OoUncWICg-s_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music (mandolin, guitar, ukulele)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Ukulele",
+    "Mandolin",
+    "Guitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is reported by both taggers (mean conf 0.68) and by the caption, which describes a mandolin and guitar. The video is a static image of chord diagrams and lyrics, with no performer shown, but it lists a ukulele as a visible instrument. The source is therefore ambiguous, so it is kept."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "Only the caption mentions a woman singing, with no matching audio event and no people on screen. The timing is unknown and the sound may not be present."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "Only the caption mentions a tick, with no audio event and no visible source. It may not be there, so it is not removed."
+  }
+ ],
+ "notes": "The caption's speech and voice-over answers are both negative, so no voice-over is listed. The singing and tick are caption-only and cannot be timed, so they are not removed. The instrument labels are merged into the music sound as one source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3108,
+  "output_tokens": 1541
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy8wJ4z9QnidmvU7P"
+}

@@ -1,0 +1,137 @@
+{
+ "clip_id": "IpCLfHuI_VM_000172",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IpCLfHuI_VM_000172.events.json",
+  "video": "IpCLfHuI_VM_000172.video_tags.json",
+  "caption": "IpCLfHuI_VM_000172.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind chimes",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "wind chimes",
+   "reason": "Both taggers detect chimes across the clip (Chime 0.52, Wind chime 0.50) and the caption describes wind chimes. The video lists only a stringed instrument, green table, lamp and chair, so no chime source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 7.35
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man on screen speaking (2 people, speaking_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in three segments (confidence 0.32 to 0.34) and the caption confirms speech that is not a voice-over. The video shows people speaking on screen."
+  },
+  {
+   "name": "glass clink",
+   "audioset_labels": [
+    "Glass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glass clink",
+   "reason": "A single brief event at confidence 0.09, with both taggers weak and the caption silent on it."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music events are very low confidence (0.09 to 0.12), and the caption reports no music. The video does not show a clear musical performance."
+  },
+  {
+   "name": "mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "xylophone or glockenspiel",
+   "reason": "Three overlapping labels from one brief event at confidence 0.07, with weak PANNs and BEATs scores and no caption support. These are hierarchy duplicates of one weak detection."
+  }
+ ],
+ "notes": "The wind chime sound is judged off-screen because no chime source appears in the video description; this is the only removal. The stringed instrument's possible plucking sound has no audio event or caption support, so it is not listed.",
+ "remove": [
+  "wind chimes"
+ ],
+ "usage": {
+  "input_tokens": 3037,
+  "output_tokens": 1789
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNJp1rakyQidfNoC"
+}

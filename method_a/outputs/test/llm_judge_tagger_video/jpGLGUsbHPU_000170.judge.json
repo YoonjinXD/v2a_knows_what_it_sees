@@ -1,0 +1,95 @@
+{
+ "clip_id": "jpGLGUsbHPU_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jpGLGUsbHPU_000170.events.json",
+  "video": "jpGLGUsbHPU_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The first Speech event (0.35 confidence, heard by both taggers) and the later one (0.26, heard only by BEATs with PANNs at 0.0) are brief and inconsistent. No person is visible and the video has text overlays, so this could be narration, but the evidence is too thin to decide."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 9.2,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Both Music events are brief and low-confidence (0.23 and 0.28). PANNs scores are 0.12 and 0.0, so only BEATs hears them consistently. No instrument or performer is visible."
+  },
+  {
+   "name": "train or rail transport",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train wheels squealing",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 10.01
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "The rail-related labels are low-confidence (about 0.06 to 0.11) and BEATs gives them 0.0, so the evidence is weak and inconsistent. The video is a platform puzzle game with no train or rail vehicle described on screen."
+  }
+ ],
+ "notes": "The feather rustling suggested by the video description is not among the audio events, so it is not listed. No sound is removed because none has a confident off-screen verdict; the uncertain and false-detection outcomes are kept as they are.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2437,
+  "output_tokens": 1610
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1j18fAHAUAiCfjnbG"
+}

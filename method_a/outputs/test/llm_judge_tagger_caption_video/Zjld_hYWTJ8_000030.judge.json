@@ -1,0 +1,80 @@
+{
+ "clip_id": "Zjld_hYWTJ8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Zjld_hYWTJ8_000030.events.json",
+  "video": "Zjld_hYWTJ8_000030.video_tags.json",
+  "caption": "Zjld_hYWTJ8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "choir singing / a cappella vocals",
+   "audioset_labels": [
+    "A capella",
+    "Choir",
+    "Singing",
+    "Vocal music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of people standing together, possibly a choir; the video model reports no singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Multiple taggers agree on vocal singing across the whole clip (A capella conf 0.52), and the caption describes a choir and a woman singing. The video shows a group that may be a choir, but reports singing_on_screen as false, so the source is ambiguous."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports gospel music that is not a background score, and the Music events are supported by BEATs (0.66 and 0.54) but weakly by PANNs (0.13 and 0.15). No instrument is visible, and the music may simply be the sung performance, so it is unclear whether a visible source produces it."
+  },
+  {
+   "name": "ukulele",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "no instrument visible in the video",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ukulele",
+   "reason": "Only the caption mentions a ukulele accompaniment, with no matching audio event and no timing. The video lists no musical instruments, so it may not be present."
+  }
+ ],
+ "notes": "The caption reports no speech, yet the video shows a person holding a microphone and speaking on screen. No speech audio event was tagged, so no speech sound is listed. The choir and music sounds are left in place because their on-screen sources are unclear.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 1964
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgAJqYfJRzuBAGzf"
+}

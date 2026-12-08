@@ -1,0 +1,97 @@
+{
+ "clip_id": "q3kIovi3flQ_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q3kIovi3flQ_000018.events.json",
+  "video": "q3kIovi3flQ_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "a small bird perched on a branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A bird is visibly perched on a branch for the whole clip, and the bird-call labels from both taggers cover both active segments. The confidence is low (about 0.2 to 0.3), but the visible source makes the sound plausible and it is not removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Four brief scene-type events with very low confidence (about 0.07 to 0.09) and weak scores from both taggers. The pattern looks like background noise and is not a distinct sound, so it is not removed."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "One short event at about 0.11 confidence, heard weakly by both taggers and overlapping the bird call. It is too weak to believe as a separate sound."
+  }
+ ],
+ "notes": "The bird call is clearly on screen and is kept. The low-confidence outdoor ambience and environmental noise events are marked as false detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 1078
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1MGBoJKzYRVDAgn"
+}

@@ -1,0 +1,110 @@
+{
+ "clip_id": "G5jekk6z4tQ_000045",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "G5jekk6z4tQ_000045.events.json",
+  "video": "G5jekk6z4tQ_000045.video_tags.json",
+  "caption": "G5jekk6z4tQ_000045.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers at moderate confidence (about 0.46-0.48), and the caption describes a woman speaking. The video reports no one speaking or singing on screen, and the people shown are walking, so the speaker is off-screen."
+  },
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Sliding door"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Door (0.10) and Sliding door (0.06) are very low confidence, with PANNs at 0.17 and 0.10 and BEATs near zero. The caption's loud slam is not strongly supported by the taggers, so the detection is too weak to believe."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 8.0-10.01 s (confidence 0.52), and the caption describes a background electronic score. No musical instrument or performer is visible, and the video has an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "a parked blue sports car on the street (the car is parked, not clearly running)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption reports a loud mechanical vehicle sound at the start, but no tagger event supports it and it has no timing. A parked car is visible, but it is unclear whether it is the source."
+  },
+  {
+   "name": "high-pitched beep or tick",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep",
+   "reason": "The caption mentions a sharp tick and a short high-pitched beep, but no tagger event supports them and they have no timing. No visible source is identified."
+  }
+ ],
+ "notes": "Speech and music are supported by both the taggers and the caption. The door slam is weak in the taggers despite the caption's description. Caption-only sounds have no timing and are never removed. The video shows no speakers or instruments, which supports off-screen verdicts for the speech and background music.",
+ "remove": [
+  "woman speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2718,
+  "output_tokens": 1982
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzM7tpAjVy5DrUd86"
+}

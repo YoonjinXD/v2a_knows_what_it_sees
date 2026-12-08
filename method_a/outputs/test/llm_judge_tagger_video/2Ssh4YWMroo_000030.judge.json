@@ -1,0 +1,101 @@
+{
+ "clip_id": "2Ssh4YWMroo_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Ssh4YWMroo_000030.events.json",
+  "video": "2Ssh4YWMroo_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and panting",
+   "audioset_labels": [
+    "Dog",
+    "Pant",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.45
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and panting are heard with moderate confidence (Dog 0.42, Pant 0.54, both taggers agree on Pant), but the only visible animal is a black cat and no dog is shown. The dog sound is therefore off-screen."
+  },
+  {
+   "name": "cat vocalizations",
+   "audioset_labels": [
+    "Cat",
+    "Caterwaul",
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.6,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "black cat walking on gravel",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A black cat is visible for the whole clip. Cat events at 6.1-7.7s are fairly confident (panns 0.53) and the cat's presence matches the cat sound, though Caterwaul and Purr are weak and partly overlap, so the merged sound is treated as on-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 1.2
+    },
+    {
+     "start": 2.85,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected only by BEATs (0.62 and 0.66) while PANNs scores it near zero (0.0 and 0.07). No people are on screen, so the speech detection is weak and inconsistent."
+  }
+ ],
+ "notes": "The generic Animal event (0-9.6s, conf 0.51) is a hierarchy umbrella over the dog and cat events and was not listed separately. The cat is the only visible sound source; the dog sounds are off-screen, and the speech is probably a false detection.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2678,
+  "output_tokens": 1724
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hEDmK8F3CZtdbX9L"
+}

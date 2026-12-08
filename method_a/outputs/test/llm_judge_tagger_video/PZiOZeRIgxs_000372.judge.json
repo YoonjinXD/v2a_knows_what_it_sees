@@ -1,0 +1,131 @@
+{
+ "clip_id": "PZiOZeRIgxs_000372",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PZiOZeRIgxs_000372.events.json",
+  "video": "PZiOZeRIgxs_000372.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Police car (siren)",
+    "Emergency vehicle",
+    "Siren",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "vehicles driving on the cartoon road, but no emergency vehicle is described",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Two siren bursts are tagged with moderate confidence (0.25-0.40), with BEATs stronger than PANNs. A vehicle is visible, but none is identified as an emergency vehicle, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music runs across most of the clip (confidence 0.50), but no instrument or performer is visible and the video reports no people."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at 8.3-10.02 s with moderate confidence (0.56) from both taggers, but the video shows no people and no one speaking on screen."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "Two brief vehicle events have very low confidence (0.12-0.17) and both taggers are weak, so the detection is not reliable."
+  },
+  {
+   "name": "glockenspiel or xylophone",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "xylophone",
+   "reason": "Three overlapping mallet-percussion labels are all at about 0.09-0.10 confidence over a 0.65 s span, with weak agreement between taggers, so the sound is probably not there."
+  }
+ ],
+ "notes": "The clip shows a cartoon road with vehicles and playground equipment, and no people. Background music and speech are removed as off-screen. The siren is uncertain and kept, and the vehicle and mallet-percussion detections are false detections kept unchanged.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2779,
+  "output_tokens": 2075
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRuCKfsVJNY9QfNu"
+}

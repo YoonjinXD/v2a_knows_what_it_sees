@@ -1,0 +1,145 @@
+{
+ "clip_id": "wVK0m7FDkGs_000107",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wVK0m7FDkGs_000107.events.json",
+  "video": "wVK0m7FDkGs_000107.video_tags.json",
+  "caption": "wVK0m7FDkGs_000107.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman and child speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "person standing and gesturing (1-3s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers (mean conf 0.6) and the caption reports a woman, then a child. The video shows one speaking person only at 1-3s, and no child is visible, so the source is unclear."
+  },
+  {
+   "name": "splashing water",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "sea otter swimming and playing in water",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "splashing water",
+   "reason": "Two brief splash events have very low confidence (0.09 and 0.14), and BEATs scores them at 0.01. The caption's water sound is vague, so the splash detections are too weak to trust, although a visible otter could make splashes."
+  },
+  {
+   "name": "water waves ambience",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "shallow pool water",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water waves",
+   "reason": "Ocean and waves/surf are weak (0.10 and 0.09) with BEATs at 0.04. The caption mentions water flowing, but the tagger confidence is too low to confirm a waves sound."
+  },
+  {
+   "name": "boat motor",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat motor",
+   "reason": "A boat or water vehicle is detected at moderate confidence (0.21, PANNs 0.31). No boat is visible and the caption does not mention one, so it is not clear whether the sound is real or off-screen."
+  },
+  {
+   "name": "boat or vehicle",
+   "audioset_labels": [
+    "Sailboat, sailing ship",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat or vehicle",
+   "reason": "Two short overlapping events at 8.0-9.6s have low confidence (0.09 and 0.11) and weak BEATs support. The caption does not mention them, so they are too weak to believe."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and wind noise are detected at low-to-moderate confidence (0.08-0.13), and the caption reports wind blowing at the end. The video does not mention wind, so the source is unclear."
+  }
+ ],
+ "notes": "The video has edited overlays and a single visible speaker, but the caption reports a child who is not visible. No sound is removed because the evidence for off-screen sources is weak. Low-confidence events were marked as false detections rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3054,
+  "output_tokens": 3137
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz2XDP1LAWd4d6uw8"
+}

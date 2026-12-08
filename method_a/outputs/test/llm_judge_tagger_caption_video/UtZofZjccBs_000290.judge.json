@@ -1,0 +1,91 @@
+{
+ "clip_id": "UtZofZjccBs_000290",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UtZofZjccBs_000290.events.json",
+  "video": "UtZofZjccBs_000290.video_tags.json",
+  "caption": "UtZofZjccBs_000290.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (confidence 0.63) and the caption confirms pop/rock music with guitar and drums. No instrument or performer is visible, only a snowboarder, so the music is added in editing."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption describes a man singing at the start and again at the end, but no tagger detected singing and the caption's speech answer is no. No singer is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "skateboard sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "The caption mentions a skateboard rolling and hitting a surface, but no tagger detected it. The video shows a snowboarder, not a skateboard, so the caption may be wrong."
+  },
+  {
+   "name": "reggae or afrobeat genre tags",
+   "audioset_labels": [
+    "Reggae",
+    "Afrobeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "reggae music",
+   "reason": "Brief genre events are heard only at very low confidence (0.03 to 0.11) and are not supported by the caption. They are likely spurious labels for the background music."
+  }
+ ],
+ "notes": "The music is the only well-supported sound. Its genre labels are weak and inconsistent, and the caption adds singing and skateboard sounds that have no tagger support. Only the music is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2635,
+  "output_tokens": 1526
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxGMRdud26msLhLjT"
+}

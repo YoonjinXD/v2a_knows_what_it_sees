@@ -1,0 +1,46 @@
+{
+ "clip_id": "ALdjQ9kbwd8_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ALdjQ9kbwd8_000030.events.json",
+  "video": "ALdjQ9kbwd8_000030.video_tags.json",
+  "caption": "ALdjQ9kbwd8_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "accordion music",
+   "audioset_labels": [
+    "Accordion",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing an accordion against a plain wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "The Accordion tagger is strong (0.83), with Music and Musical instrument as its hierarchy parents over the same span. The caption describes a live accordion performance, not a background score, and the video shows a man playing an accordion, so the source is visible."
+  }
+ ],
+ "notes": "Tagger labels Accordion, Music and Musical instrument are hierarchy duplicates of one sound and were merged. No speech is reported by the caption or seen on screen. The caption's tap at the start is not in the tagger output and was not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2556,
+  "output_tokens": 453
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzKdNtwiofqceyYnb"
+}

@@ -1,0 +1,116 @@
+{
+ "clip_id": "7S_0fblbIOs_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7S_0fblbIOs_000001.events.json",
+  "video": "7S_0fblbIOs_000001.video_tags.json",
+  "caption": "7S_0fblbIOs_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band on stage playing guitar, bass, keyboard, mandolin and banjo",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "live band music",
+   "reason": "The Music tagger is strong (0.73, both models agree) over the whole clip, and the caption describes live music with guitar, bass and drums. The caption says it is not a background score, and the video shows instruments being played on stage."
+  },
+  {
+   "name": "guitar and instrument sounds",
+   "audioset_labels": [
+    "Musical instrument",
+    "Guitar",
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 4.8,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Instrument events are weak (confidence 0.07 to 0.18) and mostly heard by only one tagger. The Heavy metal label conflicts with the Latin folk caption. They are likely hierarchy noise under the band music."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech events are brief and low confidence (0.19 and 0.20), with BEATs stronger than PANNs. The caption reports a woman speaking, but the video shows people singing, not speaking, so the vocals could be on screen."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "Only the caption mentions a crowd, with no audio event to time it. The video shows a stage with lights and microphones but no visible audience."
+  },
+  {
+   "name": "shout",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shout",
+   "reason": "Only the caption mentions a shout, with no matching audio event. The video does not show a clear source for it."
+  }
+ ],
+ "notes": "Tagger events are weak apart from the Music event. The caption and taggers disagree on speech and crowd content, and the video shows singing rather than speaking. Nothing is marked for removal because the only confident sound is on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2930,
+  "output_tokens": 2019
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux11oHkJUYbnNXsEyK"
+}

@@ -1,0 +1,160 @@
+{
+ "clip_id": "caYu_xoFeF4_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "caYu_xoFeF4_000040.events.json",
+  "video": "caYu_xoFeF4_000040.video_tags.json",
+  "caption": "caYu_xoFeF4_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "woman singing into a microphone in front of a keyboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is reported for the whole clip by the taggers (Music 0.48, with Musical instrument weak) and by the caption, which says it is not a background score. The performer and keyboard are visible, so the music is treated as the performance on screen."
+  },
+  {
+   "name": "tabla",
+   "audioset_labels": [
+    "Tabla"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 2.9
+    },
+    {
+     "start": 3.1,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "tabla",
+   "reason": "Tabla is detected in two long events (confidence 0.39 and 0.51, BEATs strong at 0.73 and 0.86) and the caption names a tabla. No tabla or percussionist is visible; only a singer and a keyboard are shown."
+  },
+  {
+   "name": "female singing voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "woman singing into a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "female singing voice",
+   "reason": "The caption describes a woman singing at the start, and the video shows a woman singing on screen. No tagger event covers vocals, so the timing is the whole clip."
+  },
+  {
+   "name": "male singing voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male singing voice",
+   "reason": "Only the caption mentions a male voice singing later in the clip. No tagger event supports it, and the video shows only a woman, so it is too thin to judge."
+  },
+  {
+   "name": "percussion and drum",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Percussion (0.34) and two Drum events (0.31) are supported by BEATs (about 0.6) but weakly by PANNs, and the caption does not mention drums. The Musical instrument event is very weak. No drum is visible, so the source is unclear."
+  },
+  {
+   "name": "carnatic music",
+   "audioset_labels": [
+    "Carnatic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.8,
+     "end": 1.2
+    },
+    {
+     "start": 1.35,
+     "end": 1.75
+    },
+    {
+     "start": 3.2,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "carnatic music",
+   "reason": "Three brief events have confidence 0.28 to 0.33, but PANNs scores only 0.02 to 0.05. The caption does not mention Carnatic music, so the detection is weak and inconsistent."
+  },
+  {
+   "name": "sitar",
+   "audioset_labels": [
+    "Sitar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sitar",
+   "reason": "One brief event (confidence 0.12) with BEATs at 0.08 is too weak to believe. The caption mentions a sitar, but that alone is not enough support."
+  }
+ ],
+ "notes": "The main uncertainty is whether the tabla and accompaniment are part of the performance or added off screen. The caption's mention of a male voice has no audio event behind it, so it is kept but not removed.",
+ "remove": [
+  "tabla"
+ ],
+ "usage": {
+  "input_tokens": 3014,
+  "output_tokens": 3366
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUZ8vWCdhSXJjqhx"
+}

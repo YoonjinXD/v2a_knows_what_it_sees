@@ -1,0 +1,65 @@
+{
+ "clip_id": "TGrNNgXVp44_000077",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TGrNNgXVp44_000077.events.json",
+  "video": "TGrNNgXVp44_000077.video_tags.json",
+  "caption": "TGrNNgXVp44_000077.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "girl seated indoors holding a microphone; she is not shown speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whispering voice",
+   "reason": "Speech tagged at 0.56 and whispering at 0.28 over 1.9-5.1 s, and the caption describes a woman whispering. The video shows a girl eating with no speaking on screen, so the source is unclear; the caption also mentions breathing, which is not a tagged speech sound."
+  },
+  {
+   "name": "eating sounds (chewing, biting, crunching)",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "girl eating something on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing and crunching",
+   "reason": "Biting, chewing and crunch events overlap at 5.45-7.35 s with moderate confidence, and the caption describes chewing and biting. The video shows the girl eating, which is a visible source for these sounds."
+  }
+ ],
+ "notes": "Breathing and crumpling/crinkling mentioned in the caption have no audio events and are not listed as separate sounds. The speech verdict is uncertain because the speaker is not visible but the voice may be the girl's own or someone else's. No music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2622,
+  "output_tokens": 513
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxEryJry9Hv6xvLCy"
+}

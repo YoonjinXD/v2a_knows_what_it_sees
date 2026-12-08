@@ -1,0 +1,45 @@
+{
+ "clip_id": "Qy6DeQnCHuU_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qy6DeQnCHuU_000030.events.json",
+  "video": "Qy6DeQnCHuU_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hoofbeats (clip-clop)",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "Three overlapping tagger labels (Animal, Clip-clop, Horse) cover the whole clip, but all confidences are low (0.23-0.38) and BEATS scores are weak (0.18-0.21). The video shows only a rickshaw and no horse or animal, so the sound has no visible source, but the audio evidence is too thin to call it off-screen with confidence."
+  }
+ ],
+ "notes": "The three labels are hierarchy duplicates of one hoofbeat-like sound and were merged. No horse is described on screen; the rickshaw's listed possible sounds are wheels and engine, which do not match clip-clop. Kept as uncertain rather than removed because removing an on-screen sound is worse.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2079,
+  "output_tokens": 941
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHiVrfdhXVYdE6TQ"
+}

@@ -1,0 +1,95 @@
+{
+ "clip_id": "ZGYQX-172io_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZGYQX-172io_000022.events.json",
+  "video": "ZGYQX-172io_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "German Shepherd standing near a doorway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and animal labels span the whole clip with moderate-to-good confidence from both taggers, and a German Shepherd is visible throughout the clip."
+  },
+  {
+   "name": "dog yip",
+   "audioset_labels": [
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog yip",
+   "reason": "Yip events are brief and low confidence (0.15 to 0.19), with weak support from both taggers. They are not reliable enough to treat as a separate sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 2.4
+    },
+    {
+     "start": 4.3,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard by BEATs only (PANNs scores 0.13 and 0.01), and the video shows no people speaking. The evidence is inconsistent, so it is likely a misclassified dog sound."
+  }
+ ],
+ "notes": "The only real sound is dog barking from a visible German Shepherd. The speech and yip events are weak, inconsistent tagger outputs and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2488,
+  "output_tokens": 1097
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikVpjwjfG9nQXSfq"
+}

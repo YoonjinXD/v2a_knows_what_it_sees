@@ -1,0 +1,70 @@
+{
+ "clip_id": "-JTbHL7OKf0_000052",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-JTbHL7OKf0_000052.events.json",
+  "video": "-JTbHL7OKf0_000052.video_tags.json",
+  "caption": "-JTbHL7OKf0_000052.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Three weak tagger labels (mean confidence 0.16 to 0.25) cover 7.05-8.3 s, and the caption also describes a siren and police car siren. The video shows only a walking person in an open field with no emergency vehicle, so the siren is likely present but not on screen."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "Only the caption mentions a motor vehicle on the road at the start, with no audio event to time it. No vehicle is visible in the video, so it is left undecided and not removed."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Only the caption mentions wind, with no audio event to time it. The open field could plausibly carry wind, but the video does not show it directly, so the verdict is uncertain and it is not removed."
+  }
+ ],
+ "notes": "The siren is judged from weak but consistent tagger hits plus the caption. Caption-only sounds have no timing and are kept. Footsteps and grass rustling appear only as possible sounds in the video description and have no audio evidence, so they are not listed.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2497,
+  "output_tokens": 1286
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxqavSvYpkWfmeJQj"
+}

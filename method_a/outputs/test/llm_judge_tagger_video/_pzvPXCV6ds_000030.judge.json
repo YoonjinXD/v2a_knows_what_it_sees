@@ -1,0 +1,125 @@
+{
+ "clip_id": "_pzvPXCV6ds_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_pzvPXCV6ds_000030.events.json",
+  "video": "_pzvPXCV6ds_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 3.9,
+     "end": 4.15
+    },
+    {
+     "start": 4.9,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events are tagged, but no person is visible or speaking (count 0) and the image is static with a skeleton character and a fireplace, so the voice is off-screen narration. Confidence is low (0.27-0.29), but the first event is heard by both taggers."
+  },
+  {
+   "name": "throat clearing",
+   "audioset_labels": [
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throat clearing",
+   "reason": "A brief event (0.35 s) with low confidence (0.24) and weak PANNs support (0.10); no person is visible to produce it."
+  },
+  {
+   "name": "groan",
+   "audioset_labels": [
+    "Groan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "A 1.45 s human-vocal event at low confidence (0.24, PANNs 0.14, BEATs 0.34). No person is on screen, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Low confidence (0.16) with weak support from both taggers (PANNs 0.12, BEATs 0.19); no person is visible."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Very low confidence (0.07) and near-zero BEATs score (0.03), overlapping the cough event; it is not credible on its own."
+  }
+ ],
+ "notes": "No audio event covers the visible fireplace, so the crackling fire is not listed, since every sound must come from the audio events. The video has edited overlays and is a static image, so any voice-like sound is judged off-screen. Speech evidence is weak overall, so review before removal if precision matters.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2327,
+  "output_tokens": 1805
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1inV8jtcr4rGEMAKi"
+}

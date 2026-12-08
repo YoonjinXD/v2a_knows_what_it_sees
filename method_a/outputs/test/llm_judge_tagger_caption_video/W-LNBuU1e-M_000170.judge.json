@@ -1,0 +1,76 @@
+{
+ "clip_id": "W-LNBuU1e-M_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "W-LNBuU1e-M_000170.events.json",
+  "video": "W-LNBuU1e-M_000170.video_tags.json",
+  "caption": "W-LNBuU1e-M_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "golden retriever and black Labrador standing in the kitchen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two dogs are visible on screen, and the PANNs tagger hears dog sounds at moderate confidence (0.61 and 0.48) over most of the clip. BEATs scores are low and the caption does not mention barking, so the sound is only moderately supported; the weak Canidae events are merged here as hierarchy duplicates."
+  },
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 4.7
+    }
+   ],
+   "visible_source": "dog eating a treat held by a hand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "The caption describes repetitive chewing at the start and end, and the Crunch event at 4.45-4.7 s is heard by BEATs (0.53). The treat being eaten is visible in the frames, so the source is on screen."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions a series of generic impact sounds in the middle of the clip, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The video shows dogs and a treat, and the audio events that match this scene are the dog and chewing sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2846,
+  "output_tokens": 1967
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxbhKinACiod7YVHY"
+}

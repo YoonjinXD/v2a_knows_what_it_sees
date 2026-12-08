@@ -1,0 +1,84 @@
+{
+ "clip_id": "J3_suqJKrug_000058",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J3_suqJKrug_000058.events.json",
+  "video": "J3_suqJKrug_000058.video_tags.json",
+  "caption": "J3_suqJKrug_000058.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft sound (tagger only)",
+   "audioset_labels": [
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "Brief 0.4 s event with low confidence (0.29); PANNs gives 0.01, so only BEATs hears it, and the caption does not mention aircraft."
+  },
+  {
+   "name": "roar (tagger only)",
+   "audioset_labels": [
+    "Roar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "roaring sound",
+   "reason": "Very brief 0.2 s event with low confidence (0.32); PANNs gives 0.0, so only BEATs hears it, and the caption and video show nothing matching."
+  },
+  {
+   "name": "machine motor",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "blender motor",
+   "reason": "The caption reports a running machine motor with no matching audio event; a blender is visible and mixing, which could be its source, but the timing is unknown."
+  },
+  {
+   "name": "water gurgling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water gurgling",
+   "reason": "The caption mentions water gurgling with no audio event and no visible water source is described, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Both tagger events are weak and single-model, so they are marked false_detection. The caption-only sounds have no timing and are never removed. The video has edited overlays, but no removals are made.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2397,
+  "output_tokens": 1073
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxZDSL44ZoqFjYby4"
+}

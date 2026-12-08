@@ -1,0 +1,71 @@
+{
+ "clip_id": "AgLNBaSMRBA_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AgLNBaSMRBA_000000.events.json",
+  "video": "AgLNBaSMRBA_000000.video_tags.json",
+  "caption": "AgLNBaSMRBA_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music (brief, low-confidence)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 0.85
+    },
+    {
+     "start": 2.75,
+     "end": 3.35
+    },
+    {
+     "start": 4.95,
+     "end": 5.35
+    },
+    {
+     "start": 7.4,
+     "end": 7.8
+    },
+    {
+     "start": 9.4,
+     "end": 9.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Five short Music events all at low confidence (0.26-0.29), with PANNs nearly silent (0.00-0.01) and BEATs moderate (0.52-0.57). The caption answers no to music, and no instrument or performer is visible, so the evidence is too inconsistent to believe music is present."
+  },
+  {
+   "name": "sharp explosive sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion sound",
+   "reason": "The caption describes loud, sharp, explosive and high-pitched sounds at the start, middle and end, but no audio event supports them and they have no timing. The static chipmunk scene shows no visible source, so the case is undecided and the sound is kept."
+  }
+ ],
+ "notes": "The five Music events are one weak sound merged into a single entry. The caption's sharp and explosive sounds have no tagger support, so they are listed as uncertain and never removed. The video is a static image with an overlay, and the only visible source is the chipmunk, which is not linked to any detected sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2600,
+  "output_tokens": 1067
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzATQ9bA41dj7JnBg"
+}

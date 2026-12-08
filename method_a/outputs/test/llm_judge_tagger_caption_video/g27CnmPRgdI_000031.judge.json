@@ -1,0 +1,83 @@
+{
+ "clip_id": "g27CnmPRgdI_000031",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g27CnmPRgdI_000031.events.json",
+  "video": "g27CnmPRgdI_000031.video_tags.json",
+  "caption": "g27CnmPRgdI_000031.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "woodpecker perched on a tree trunk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Several bird tagger events (confidences 0.12 to 0.24) are merged into one sound. The caption describes bird chirping and singing, and the video shows a bird on a tree, so the source is visible. The tagger confidences are low, but the visible source and caption agree."
+  },
+  {
+   "name": "woodpecker pecking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "woodpecker pecking at the tree trunk",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woodpecker pecking",
+   "reason": "The caption mentions a woodpecker pecking, and the video shows a woodpecker on a tree, but no audio event supports this sound and it has no timing. It is kept as uncertain."
+  },
+  {
+   "name": "outdoor rural ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event of 0.3 seconds with confidence 0.08, heard weakly by both taggers (PANNs 0.10, BEATs 0.05). The caption does not mention it, so it is too weak to believe."
+  }
+ ],
+ "notes": "The bird sounds are on screen because the woodpecker is visible. No speech or music is reported by the caption or taggers, so none is listed. The caption's woodpecker pecking has no audio event and is kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2821,
+  "output_tokens": 1475
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1qR2N5y1StJUa4n7"
+}

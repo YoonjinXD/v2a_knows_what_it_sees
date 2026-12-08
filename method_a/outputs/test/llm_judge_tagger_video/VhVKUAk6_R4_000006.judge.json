@@ -1,0 +1,55 @@
+{
+ "clip_id": "VhVKUAk6_R4_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VhVKUAk6_R4_000006.events.json",
+  "video": "VhVKUAk6_R4_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "sheep/goat bleating",
+   "audioset_labels": [
+    "Bleat",
+    "Goat",
+    "Sheep",
+    "Animal",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 6.4
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two lambs standing behind a green fence",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "sheep bleating",
+   "reason": "Taggers repeatedly label bleating from sheep/goat/animal across three bursts, and two lambs are visible on screen, so a visible source plausibly produces it. Confidences are low (0.2-0.39), but removal is not warranted and the source is shown."
+  }
+ ],
+ "notes": "All tagger events describe one animal-vocalisation sound in three bursts, merged into one sound. Confidences are low across both taggers, but the visible lambs make the on-screen verdict reasonable. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2763,
+  "output_tokens": 668
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iE13qEakPhMwek3n"
+}

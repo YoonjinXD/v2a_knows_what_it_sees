@@ -1,0 +1,121 @@
+{
+ "clip_id": "qUxCOssraHQ_000290",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qUxCOssraHQ_000290.events.json",
+  "video": "qUxCOssraHQ_000290.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged over almost the whole clip (conf 0.63, both taggers moderate), but the video reports no one speaking or singing on screen and only two people swimming. The voice is not from a visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 4.6
+    },
+    {
+     "start": 5.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in two segments (BEATS 0.69 and 0.70, PANNs weak on the first), and no musical instruments or performers are visible. It is most likely added in editing."
+  },
+  {
+   "name": "crowd chatter",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble",
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 4.9,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    },
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd chatter",
+   "reason": "Brief babble events have very low confidence (0.1 to 0.31), and most are heard by only one tagger or weakly by both. The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two very short events at about 0.1 confidence, with both taggers weak. The video shows a rocky shore and no urban setting, so this is unlikely to be real."
+  }
+ ],
+ "notes": "The video describes water splashing and possible waves and children's laughter, but no tagger event matches water or laughter, so those sounds are not listed. The speech verdict is off_screen because no one on screen is speaking, but it is the one to check first if the clip has an on-screen speaker that the video model missed.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2478,
+  "output_tokens": 1583
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2LoY2mrEdtxwPAh"
+}

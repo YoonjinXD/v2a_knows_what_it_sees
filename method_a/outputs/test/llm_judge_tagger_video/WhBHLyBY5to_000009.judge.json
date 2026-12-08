@@ -1,0 +1,108 @@
+{
+ "clip_id": "WhBHLyBY5to_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WhBHLyBY5to_000009.events.json",
+  "video": "WhBHLyBY5to_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.2
+    },
+    {
+     "start": 2.5,
+     "end": 2.75
+    },
+    {
+     "start": 5.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "A man singing on stage with a microphone; a wooden instrument is visible but no playing of it is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0-2.2s and 5.05-10.02s with moderate confidence (0.43-0.48), but the brief 2.5-2.75s event is heard only by BEATs. A performer is on screen, yet it is unclear whether the music comes from the visible instrument or from an added backing track."
+  },
+  {
+   "name": "speech / singing",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "A man performing on stage with a microphone, shown singing rather than speaking.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "male speech",
+   "reason": "Speech is detected at 6.1-10.02s with good confidence (0.64) from both taggers, and the duplicate 'Male speech' event at 6.7-7.7s is merged into it. The video shows a singing man on screen but no speaking, so the vocal could be on-screen singing or off-screen narration."
+  },
+  {
+   "name": "shofar / wind instrument",
+   "audioset_labels": [
+    "Shofar",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "A large wooden instrument is visible in the performer's hands, which could be the source.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "Two overlapping labels at 1.9-5.1s, with PANNs at 0.46-0.51 but BEATs at only 0.05-0.13 (confidence about 0.3). The taggers disagree, and a visible wooden instrument may or may not be a shofar."
+  },
+  {
+   "name": "vehicle / car",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both events are very weak (confidence 0.06-0.11), BEATs scores are about 0.03, and nothing on screen suggests a vehicle. The detection is too inconsistent to believe."
+  }
+ ],
+ "notes": "The video is a stage performance with a visible singer and wooden instrument, and it has an edited overlay. Music and speech sources are ambiguous, so nothing is marked for removal. The vehicle detection is weak and treated as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2447,
+  "output_tokens": 2181
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1j2s1s8rPgH8R9KFY"
+}

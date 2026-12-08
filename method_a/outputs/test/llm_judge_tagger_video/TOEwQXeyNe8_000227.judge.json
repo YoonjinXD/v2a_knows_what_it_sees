@@ -1,0 +1,109 @@
+{
+ "clip_id": "TOEwQXeyNe8_000227",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TOEwQXeyNe8_000227.events.json",
+  "video": "TOEwQXeyNe8_000227.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Three overlapping wind and outdoor labels, all at low confidence (0.07 to 0.09 mean, about 0.12 at most from PANNs and 0.04 to 0.06 from BEATs), so the evidence is too weak to trust. Nothing on screen shows wind."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single vehicle label at confidence 0.12, with both taggers weak. No vehicle is visible; the scene shows only cows, a fence and a muddy field."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two speech events at confidence about 0.2, with BEATs stronger than PANNs. The video shows no people, so the speech could be off-screen voice or a misclassified cow vocalization. The evidence conflicts, so it is left uncertain."
+  },
+  {
+   "name": "cow mooing / animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "three cows in a muddy field near a fence, possibly mooing or snuffling",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Animal events at confidence 0.39 with PANNs at 0.46 are strongest in 6.1 to 8.3 s. Three cows are visible and could produce these sounds. The Dog label has no visible dog, but it is merged here as a likely misclassification of the cows."
+  }
+ ],
+ "notes": "The clip shows cows in a field with no people. Only the animal sounds have a plausible visible source. The speech events are the main ambiguity, and the wind and vehicle detections are weak enough to treat as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2502,
+  "output_tokens": 2035
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikW63DPqMWMPobh9"
+}

@@ -1,0 +1,89 @@
+{
+ "clip_id": "VP0OZdz-0IY_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VP0OZdz-0IY_000000.events.json",
+  "video": "VP0OZdz-0IY_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle, horn and siren sounds",
+   "audioset_labels": [
+    "Vehicle",
+    "Toot",
+    "Truck",
+    "Vehicle horn, car horn, honking",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Motor vehicle (road)",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "A train on the railway track is approaching, but no siren, horn or road vehicle is shown.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle horn or siren",
+   "reason": "A train is visible and could produce a whistle, but the siren and horn labels suggest road vehicles that are not shown, and the cluster has low confidences (0.09 to 0.34), so the evidence conflicts."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "A train is visible approaching on the track.",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Only BEATs heard this brief event (0.58) and PANNs gave it 0.0, so the audio evidence is too weak to believe it is there."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard for about 6 seconds at 0.72 confidence, and no instrument or performer is visible; the video also has edited overlays, which suggests a score added in editing. The electronic music event is a weak duplicate inside this span."
+  }
+ ],
+ "notes": "The clip is a railway scene with no people and no visible instruments. The vehicle cluster is unresolved because the train could explain a whistle but the siren and horn sources are not shown. The music is most likely added in editing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2594,
+  "output_tokens": 1453
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKTKR84ABUTFaR3W"
+}

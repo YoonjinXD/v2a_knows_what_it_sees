@@ -1,0 +1,45 @@
+{
+ "clip_id": "4V_-nmgCdCk_000380",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4V_-nmgCdCk_000380.events.json",
+  "video": "4V_-nmgCdCk_000380.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three hierarchy-overlapping insect labels cover one brief 1.6 s event with low confidence (0.16 to 0.21), and BEATs scores it at only 0.01 on every label, so the sound is likely not really present. No insect is visible; the only visible sources are a person and a hamster cage."
+  }
+ ],
+ "notes": "Only one sound was detected. The person handling the hamster cage may produce cage or rustling sounds, but the taggers did not flag them, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2086,
+  "output_tokens": 381
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvPemLAhQ85cJLkt"
+}

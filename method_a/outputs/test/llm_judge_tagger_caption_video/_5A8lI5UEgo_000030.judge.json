@@ -1,0 +1,73 @@
+{
+ "clip_id": "_5A8lI5UEgo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_5A8lI5UEgo_000030.events.json",
+  "video": "_5A8lI5UEgo_000030.video_tags.json",
+  "caption": "_5A8lI5UEgo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tuning fork / singing bowl tones",
+   "audioset_labels": [
+    "Tuning fork",
+    "Singing bowl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "woman playing a large white bowl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "Caption describes a tuning fork followed by a bell-like sound, and the video shows a woman playing a large white bowl, which plausibly produces these tones. Confidences are low (about 0.2), so the event is kept as on-screen rather than removed."
+  },
+  {
+   "name": "chime / sine tones",
+   "audioset_labels": [
+    "Chirp tone",
+    "Sine wave",
+    "Tuning fork"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "woman playing a large white bowl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing bowl",
+   "reason": "Caption mentions a chime and a bell, and the bowl is visible being played. Tagger confidences are low and the labels overlap, but the sound is attributed to the visible bowl, so it is not removed."
+  }
+ ],
+ "notes": "Tagger scores are all low (0.13 to 0.25) and the events overlap heavily, so they may be the same bowl sound split into several events. The caption reports no speech or music. The bowl being played is the only visible source, and it is treated as the source of the tones. Nothing was marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2697,
+  "output_tokens": 531
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzZX5unB5HwisWzGZ"
+}

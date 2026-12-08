@@ -1,0 +1,76 @@
+{
+ "clip_id": "SYEmTschjRg_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "SYEmTschjRg_000030.events.json",
+  "video": "SYEmTschjRg_000030.video_tags.json",
+  "caption": "SYEmTschjRg_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.57), and the caption describes a country tune with guitar, banjo and fiddle. No instrument or performer is visible; only turkeys and a fence are shown, so the music is added or from an unseen source."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and speech is present, and the tagger heard speech from 1.6 s (confidence 0.38). The video shows no people, and nobody is speaking on screen, so the speaker is off-screen. Tagger confidence is moderate, but both models agree."
+  },
+  {
+   "name": "turkey gobble",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "turkeys standing in the grass",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "turkey gobbling",
+   "reason": "The caption describes turkeys gobbling, and turkeys are visible, but no audio event tags a gobble, so its timing is unknown and it may not be present. Because the evidence is thin and conflicting, it is left in place."
+  }
+ ],
+ "notes": "The music and speech are both judged off-screen because no instrument or person is visible. Speech is the weaker call, since the tagger confidence is only moderate and the caption's voice-over answer is no. The turkey gobble is caption-only and has no timing, so it is kept.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2444,
+  "output_tokens": 1205
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1UL3WhQE2k9a6tM"
+}

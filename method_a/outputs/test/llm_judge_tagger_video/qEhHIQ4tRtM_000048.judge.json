@@ -1,0 +1,67 @@
+{
+ "clip_id": "qEhHIQ4tRtM_000048",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qEhHIQ4tRtM_000048.events.json",
+  "video": "qEhHIQ4tRtM_000048.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 4.8,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in 0.3-2.9s with moderate confidence from both taggers (0.55 PANNs, 0.6 BEATs), and a weaker event at 4.8-5.8s. No people are on screen and none speak or sing, the scene shows only toys and a car tire, and the video has an edited overlay, so this is likely narration or voice-over."
+  },
+  {
+   "name": "speech (brief weak detection)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.2,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.2s event with very low PANNs confidence (0.05) and only moderate BEATs confidence (0.51) is too brief and weak to trust as a real sound."
+  }
+ ],
+ "notes": "The tire rolling over the toys may produce thump or squeak sounds, but no audio events match them, so they are not listed. The weak 4.8-5.8s speech event is merged with the main speech sound and treated as part of the same off-screen speech, though its PANNs score is also low.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2079,
+  "output_tokens": 1084
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gaHDvR2mKgAWSrZj"
+}

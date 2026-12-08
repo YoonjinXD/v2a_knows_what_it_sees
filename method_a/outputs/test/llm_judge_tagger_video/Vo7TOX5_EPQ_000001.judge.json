@@ -1,0 +1,93 @@
+{
+ "clip_id": "Vo7TOX5_EPQ_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Vo7TOX5_EPQ_000001.events.json",
+  "video": "Vo7TOX5_EPQ_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged at moderate confidence (0.39 and 0.44) across two spans, but the video reports no people on screen and no one speaking, only a dog, a monitor lizard and a riverbank, so the voice is off-screen."
+  },
+  {
+   "name": "vehicle or car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Motor vehicle (road)",
+    "Toot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle events span about 0.65 to 7.35 s at low-to-moderate confidence (0.20 and 0.29), with Car and Motor vehicle as hierarchy duplicates and a brief Toot that is weak (0.09). No vehicle is visible in the riverbank scene, so the sound is off-screen."
+  },
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "A single brief event at very low confidence (0.10), with BEATs scoring only 0.07, so the audio evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "The video shows rushing water, which no tagger detected, so it is not listed as a sound. The vehicle group is judged off-screen on the basis of weak but sustained evidence; it is the least certain removal here.",
+ "remove": [
+  "man speaking",
+  "car engine"
+ ],
+ "usage": {
+  "input_tokens": 2389,
+  "output_tokens": 1569
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iT91nkDsVqygF6MR"
+}

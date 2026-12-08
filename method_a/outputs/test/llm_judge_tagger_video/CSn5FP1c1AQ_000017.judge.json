@@ -1,0 +1,77 @@
+{
+ "clip_id": "CSn5FP1c1AQ_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CSn5FP1c1AQ_000017.events.json",
+  "video": "CSn5FP1c1AQ_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Mechanisms"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events are all low confidence (about 0.12 to 0.19) and only weakly heard by both taggers, with no vehicle visible on the rural road. The evidence is too weak to trust the sound is there."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at moderate confidence (0.44, beats 0.57), but the video shows no people (count 0, no one speaking), and the clip has an edited overlay, which suggests narration or voice-over."
+  }
+ ],
+ "notes": "The visible tornado and road could make wind or roaring sounds, but no such sound event was tagged, so no wind sound is listed. The vehicle events are merged into one weak cluster and left unremoved.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2397,
+  "output_tokens": 1610
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFDTNuBoDQfrFE5W"
+}

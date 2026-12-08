@@ -1,0 +1,74 @@
+{
+ "clip_id": "e4Xh8ZImhUA_000097",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "e4Xh8ZImhUA_000097.events.json",
+  "video": "e4Xh8ZImhUA_000097.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Police car (siren)",
+    "Siren",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "toy police car with flashing lights, which the video lists as a possible siren source",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Siren and emergency-vehicle labels are strong and continuous across the clip (PANNs 0.42, BEATs 0.64 for Siren). The only visible source is a toy police car, which could plausibly make the sound, but a real siren from an unseen vehicle cannot be ruled out, so the verdict is uncertain."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.4
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "Two car alarm events are heard, but no car alarm is visible. The 7.05-7.4 s event is brief with weak PANNs support (0.10), and the 8.65-10.02 s event has weak PANNs support (0.24) against stronger BEATs support (0.68), so the evidence conflicts."
+  }
+ ],
+ "notes": "The clip is about 10 s and shows a toy police car with flashing lights on a table, with no people. Low-confidence vehicle and fire-engine events were merged into the siren sound as hierarchy duplicates. Nothing is removed because the evidence is uncertain for both sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2906,
+  "output_tokens": 1531
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ih2foFhwVqfSQuqP"
+}

@@ -1,0 +1,69 @@
+{
+ "clip_id": "bkgPeHxZs94_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkgPeHxZs94_000019.events.json",
+  "video": "bkgPeHxZs94_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "acoustic guitar",
+   "audioset_labels": [
+    "Acoustic guitar",
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing an acoustic guitar while seated",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "The video shows a person playing an acoustic guitar, and the taggers hear guitar and strum sounds across the clip. Confidence is modest, but the visible source matches the sound, so it is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tag covers the whole clip at 0.65 confidence, which may just be the visible guitar playing. It could also be background music added in editing, and the overlay and static image leave this unclear, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The guitar is visible, so the guitar sounds are on screen. The whole-clip Music tag is ambiguous and was kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2583,
+  "output_tokens": 996
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ij1ok3UPSG7vDG66"
+}

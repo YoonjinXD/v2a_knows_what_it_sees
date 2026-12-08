@@ -1,0 +1,124 @@
+{
+ "clip_id": "PEGpW0BhDMw_000674",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEGpW0BhDMw_000674.events.json",
+  "video": "PEGpW0BhDMw_000674.video_tags.json",
+  "caption": "PEGpW0BhDMw_000674.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    },
+    {
+     "start": 2.9,
+     "end": 4.8
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person eating food with a wooden spoon",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing and biting events are heard, the caption describes chewing, and the video shows a person eating from a bowl throughout the clip."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 4.6
+    },
+    {
+     "start": 5.15,
+     "end": 5.5
+    },
+    {
+     "start": 6.7,
+     "end": 7.55
+    },
+    {
+     "start": 8.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Four short Speech events are heard only by BEATs (PANNs scores near 0), the caption answers no to speech, and the person on screen is not speaking."
+  },
+  {
+   "name": "dishes clanging",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Glass"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dishes clanging",
+   "reason": "The caption mentions dishes clanging, but the only tagger events are one brief event at very low confidence (0.06) and no clanging source is visibly shown."
+  },
+  {
+   "name": "mechanical sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions a sound of mechanisms, but no audio event supports it and it has no timing."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing, but no audio event supports it and the video does not clearly show the source."
+  }
+ ],
+ "notes": "The video has edited overlays, but no speech or music is reported by the caption. Speech detections are judged weak and not removed. Caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2983,
+  "output_tokens": 2031
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9Qer6Hn6uAKBJBV"
+}

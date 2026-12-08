@@ -1,0 +1,90 @@
+{
+ "clip_id": "V0ptxvriHOo_000127",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V0ptxvriHOo_000127.events.json",
+  "video": "V0ptxvriHOo_000127.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ambulance siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "Ambulance driving through the city street, marked 'SAMU de LYON'",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Three overlapping tagger labels cover the full clip with moderate confidence (0.40 to 0.51), and the ambulance is visibly driving, so its siren is plausibly the source."
+  },
+  {
+   "name": "fire engine siren (weak detections)",
+   "audioset_labels": [
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 7.05,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Two brief events with very low confidence (0.09 and 0.16), each weakly heard by only one or both taggers, and no fire engine is visible; these likely reflect the ambulance siren mislabeled."
+  },
+  {
+   "name": "vehicle engine noise",
+   "audioset_labels": [
+    "Vehicle",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "Ambulance driving, with cars and traffic in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Low-confidence vehicle labels (0.11 to 0.21) overlap the visible ambulance driving through traffic, consistent with engine noise from a shown vehicle."
+  }
+ ],
+ "notes": "The main sound is the ambulance siren, which is on screen. The low-confidence fire-engine and vehicle labels are grouped and judged against the visible ambulance and traffic. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2436,
+  "output_tokens": 1433
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ib5VubmCTSkSWsqK"
+}

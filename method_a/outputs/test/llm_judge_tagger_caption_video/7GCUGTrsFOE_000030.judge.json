@@ -1,0 +1,76 @@
+{
+ "clip_id": "7GCUGTrsFOE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7GCUGTrsFOE_000030.events.json",
+  "video": "7GCUGTrsFOE_000030.video_tags.json",
+  "caption": "7GCUGTrsFOE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers (mean confidence 0.6) and the caption reports a man and a woman speaking, but no people are on screen and the video shows only a dog, fence and muddy ground. The caption does not describe it as a voice-over, so the speakers are simply out of frame."
+  },
+  {
+   "name": "pig oinking and snorting",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "The caption describes pig oinking twice, and the Animal tagger fires from 1.6 to 5.35 s, but its confidence is low (0.32) and the Domestic animals event is very weak (0.17). The only visible animal is a dog, so the pig identification conflicts with the picture and the source cannot be confirmed."
+  },
+  {
+   "name": "electric shaver",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver",
+   "reason": "Only the caption mentions an electric shaver at the start of the clip, with no matching audio event and no visible shaver. It has no timing and may not be present, so it is kept."
+  }
+ ],
+ "notes": "The dog's sniffing is visible but no audio event or caption mentions sniffing, so it is not listed as a sound. The caption's pig and shaver sounds are not confirmed by the taggers, which weakens them.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2515,
+  "output_tokens": 1335
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWHwkxZ5GYKLWrUm"
+}

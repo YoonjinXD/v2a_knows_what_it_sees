@@ -1,0 +1,48 @@
+{
+ "clip_id": "iuHG1hALYQk_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iuHG1hALYQk_000001.events.json",
+  "video": "iuHG1hALYQk_000001.video_tags.json",
+  "caption": "iuHG1hALYQk_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tick-tock sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick tock clock",
+   "reason": "Only the caption mentions a tick-tock sound at the start; no audio event supports it and no clock is visible in the video, so it cannot be confirmed or removed."
+  },
+  {
+   "name": "squash ball impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "squash racket hitting ball against wall in indoor court",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball hitting racket",
+   "reason": "The caption describes loud sharp impacts and the video shows a squash player hitting the ball, which plausibly explains them, but no tagger event confirms timing, so the verdict stays uncertain and the sound is not removed."
+  }
+ ],
+ "notes": "Audio taggers returned no events, so all sounds come from the caption alone and have no timing. No speech or music is reported by the caption. The impact sounds are plausibly on-screen (squash ball and racket), but the rule for caption-only sounds keeps them uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2305,
+  "output_tokens": 702
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7ENPWnEFRzgZ2G2"
+}

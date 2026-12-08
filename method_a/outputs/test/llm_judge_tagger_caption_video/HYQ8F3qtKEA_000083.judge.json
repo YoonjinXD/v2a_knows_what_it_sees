@@ -1,0 +1,49 @@
+{
+ "clip_id": "HYQ8F3qtKEA_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HYQ8F3qtKEA_000083.events.json",
+  "video": "HYQ8F3qtKEA_000083.video_tags.json",
+  "caption": "HYQ8F3qtKEA_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle",
+    "Bowed string instrument",
+    "Cello",
+    "String section"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "A musician playing a stringed instrument (violin visible) in a studio, with other musicians and a drum set visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin music",
+   "reason": "Music is supported by both taggers (Music conf 0.59) and the caption describes instrumental music with a violin among the main instruments. A musician playing a violin is visible for the whole clip, so the music has an on-screen source; the cello and string section events are weak and merge into this sound."
+  }
+ ],
+ "notes": "The caption mentions a door opening and closing, but there are no audio events for doors and the video shows no door action, so it is not listed as a sound. The weak cello and string section events are merged into the violin music rather than listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2765,
+  "output_tokens": 329
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyo8D6iP6qwZQAvZo"
+}

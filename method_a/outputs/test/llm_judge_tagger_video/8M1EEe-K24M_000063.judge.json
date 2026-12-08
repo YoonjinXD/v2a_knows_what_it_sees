@@ -1,0 +1,63 @@
+{
+ "clip_id": "8M1EEe-K24M_000063",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8M1EEe-K24M_000063.events.json",
+  "video": "8M1EEe-K24M_000063.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across nearly the whole clip (confidence 0.66, both taggers moderate). The video is a static game character-selection screen with no people, speakers or sound sources visible, so the speech has no on-screen source."
+  },
+  {
+   "name": "wail, moan",
+   "audioset_labels": [
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wail moan",
+   "reason": "A single brief event of 1.6 s with very low confidence (0.10; PANNs 0.15, BEATs 0.04), so the audio evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Static game-interface image with edited overlays. Speech is the only substantive sound and is off-screen; the wail/moan detection is too weak to act on.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 1982,
+  "output_tokens": 578
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDUgrrB4XphJP8SF"
+}

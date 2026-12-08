@@ -1,0 +1,86 @@
+{
+ "clip_id": "kH6Z9sSDc3U_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kH6Z9sSDc3U_000000.events.json",
+  "video": "kH6Z9sSDc3U_000000.video_tags.json",
+  "caption": "kH6Z9sSDc3U_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech of a man",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the whole clip with moderate confidence from both taggers (0.51 and 0.66), and the caption reports a man speaking in a foreign language, not a voice-over. The video shows no people, so the speaker is not visible."
+  },
+  {
+   "name": "car engine running",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "car engine running in the engine bay",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a vehicle engine running at the start, and the video shows a running car engine. The tagger confidences are low (0.13 and 0.20), but the visible source supports the sound."
+  },
+  {
+   "name": "air conditioning",
+   "audioset_labels": [
+    "Air conditioning"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "air conditioning",
+   "reason": "Only one brief event with very low confidence (0.08), and BEATs barely hears it (0.02). It overlaps the vehicle engine event and is not mentioned by the caption."
+  }
+ ],
+ "notes": "The clip shows a close-up of a running car engine. The speaker is heard but not on screen, so the speech is the only off-screen sound to remove.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2535,
+  "output_tokens": 1139
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzBSoySzfXbaF4nnK"
+}

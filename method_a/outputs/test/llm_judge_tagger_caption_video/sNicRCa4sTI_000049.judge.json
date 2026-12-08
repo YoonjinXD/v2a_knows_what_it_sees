@@ -1,0 +1,73 @@
+{
+ "clip_id": "sNicRCa4sTI_000049",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "sNicRCa4sTI_000049.events.json",
+  "video": "sNicRCa4sTI_000049.video_tags.json",
+  "caption": "sNicRCa4sTI_000049.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle",
+    "Accelerating, revving, vroom",
+    "Car",
+    "Motorcycle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.25,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two sports cars (one gray, one yellow) side by side on the track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle, revving and Car events cover most of the clip with moderate confidence from both taggers, and the caption describes revving engines. Two sports cars are visible on the track. The Motorcycle label is weak (0.1) and is folded into the same engine sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with moderate confidence (0.52 and 0.31) and the caption reports a man speaking, but the caption says it is not a voice-over. The video shows a crowd yet reports no one speaking on screen, so the source is unclear."
+  }
+ ],
+ "notes": "Crowd cheering or clapping is suggested only as a possible sound in the video description, with no audio event or caption support, so it is not listed. No music is reported by the caption or tagged. The video has an edited overlay, which may explain part of the speech.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2800,
+  "output_tokens": 1737
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfU42ZWD3kokANMd"
+}

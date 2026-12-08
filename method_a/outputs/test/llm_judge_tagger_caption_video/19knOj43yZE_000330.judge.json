@@ -1,0 +1,159 @@
+{
+ "clip_id": "19knOj43yZE_000330",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "19knOj43yZE_000330.events.json",
+  "video": "19knOj43yZE_000330.video_tags.json",
+  "caption": "19knOj43yZE_000330.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping insect labels at 0.38-0.49 confidence from both taggers, and the caption describes a fly buzzing. No insect is visible; the scene shows a character walking through a dark forest by a campfire."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music at 0.23 confidence, heard weakly by both taggers, but the caption reports no music and no instrument or performer is visible. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "maracas",
+   "audioset_labels": [
+    "Maraca"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "maracas",
+   "reason": "Brief event at 0.09 confidence with weak agreement between taggers, overlapping the music span, and not supported by the caption or the video."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    },
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two brief speech events at 0.17 and 0.29 confidence; the second is heard by BEATs at 0.53 but by PANNs at only 0.05. The caption reports no speech and no one is seen speaking."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Brief 0.65-second event: Animal at about 0.21 confidence, with Dog and Domestic animals at only 0.10. The caption does not mention an animal and no animal is visible."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption says birds chirp at the start, but no audio event supports it and no birds are visible, so it has no timing and is not removed."
+  },
+  {
+   "name": "footsteps and running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "character walking through the forest, possibly a game avatar",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption describes running and walking with no matching audio event. The video shows a walking character, so the source may be on screen, but the timing is unknown and it is not removed."
+  },
+  {
+   "name": "breathing and sighing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "The caption describes heavy breathing and a sigh, with no matching audio event and no timing. The only person is a walking character who is not shown breathing, so the sound is not removed."
+  }
+ ],
+ "notes": "The campfire crackling is visible and listed as a possible sound, but neither the taggers nor the caption detect it, so it is not listed. The video has an edited overlay and appears to be game footage. Most tagger events are weak (0.09-0.49 confidence), and the caption disagrees with the taggers on speech and music. Only the insect buzzing is removed.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 3023,
+  "output_tokens": 3415
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFN1s2TkqzUt1gB"
+}

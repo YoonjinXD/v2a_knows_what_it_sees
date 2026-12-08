@@ -1,0 +1,98 @@
+{
+ "clip_id": "YcBWuQDGrJc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YcBWuQDGrJc_000030.events.json",
+  "video": "YcBWuQDGrJc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Single brief event with low confidence (0.11) and both taggers weak (PANNs 0.11, BEATs 0.10), so the sound is unlikely to be really present."
+  },
+  {
+   "name": "printer",
+   "audioset_labels": [
+    "Printer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.75,
+     "end": 1.1
+    },
+    {
+     "start": 4.2,
+     "end": 5.85
+    },
+    {
+     "start": 6.4,
+     "end": 9.3
+    },
+    {
+     "start": 9.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "printer noise",
+   "reason": "Repeated printer events with moderate confidence (0.33-0.46), strongly detected by BEATs (0.64-0.76) though weak in PANNs. The video is a static image showing only a speaker and sound-wave graphics, so no printer is depicted."
+  },
+  {
+   "name": "power windows or vehicle",
+   "audioset_labels": [
+    "Power windows, electric windows",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Two overlapping or brief events with very low confidence (0.06-0.11), each heard weakly or not at all by BEATs, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "The clip is a static image with a speaker graphic and sound waves, so there are no visible sound sources. The printer sound is the only moderately confident event and is removed as off-screen; the other events are treated as false detections.",
+ "remove": [
+  "printer noise"
+ ],
+ "usage": {
+  "input_tokens": 2330,
+  "output_tokens": 1282
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwdnQUNnmQ5X939L"
+}

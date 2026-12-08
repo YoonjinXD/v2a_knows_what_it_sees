@@ -1,0 +1,127 @@
+{
+ "clip_id": "7eMnBLUs7kg_000126",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7eMnBLUs7kg_000126.events.json",
+  "video": "7eMnBLUs7kg_000126.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    },
+    {
+     "start": 8.8,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at moderate confidence (0.53 and 0.41) by both taggers, but the video reports no people on screen and no one speaking, so the voice has no visible source. The brief 8.8-9.05s event is weaker and is merged here."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song",
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 4.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird calls are tagged repeatedly, and the 4.5-10.02s bird event agrees across both taggers (0.33). Birds are plausible in a reed and tree setting, but none are visible, and the chirp labels disagree strongly between models (PANNs 0.04 vs BEATs 0.54), so the evidence is mixed."
+  },
+  {
+   "name": "generic animal sounds",
+   "audioset_labels": [
+    "Animal",
+    "Rodents, rats, mice"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.1,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "The generic Animal and Rodents labels have very low confidence (0.06-0.12), and neither model is confident in them. No animal is visible."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "calm water, tall reeds and trees in a rural natural setting",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "The rural natural environment is shown on screen, so this ambient sound is consistent with the visible scene. Its confidence is low (about 0.1), so it is not removed."
+  }
+ ],
+ "notes": "The video shows gentle water ripples across the whole clip, but no water sound is tagged. The speech and bird calls are the main candidates for removal or review. No people are on screen.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3029,
+  "output_tokens": 2393
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hnTUnQD9uJNFFs1b"
+}

@@ -1,0 +1,66 @@
+{
+ "clip_id": "FjCtruuJ09I_000031",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FjCtruuJ09I_000031.events.json",
+  "video": "FjCtruuJ09I_000031.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cymbal or hi-hat",
+   "audioset_labels": [
+    "Cymbal",
+    "Hi-hat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.25,
+     "end": 1.6
+    },
+    {
+     "start": 1.85,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Three short cymbal and hi-hat events at low confidence (0.29 to 0.35) were heard only by BEATs, with PANNs scoring 0. No drum kit or cymbal is visible; the only visible source is a popcorn machine."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Very low confidence (0.11), with PANNs at 0.17 and BEATs at 0.04. Nothing on screen suggests a chainsaw, so the detection is likely spurious."
+  }
+ ],
+ "notes": "All four tagger events are weak. The video shows a popcorn machine dispensing popcorn, which may produce a popping sound, but no tagger reports popcorn or popping. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2164,
+  "output_tokens": 805
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5HvComk56MdxZr8"
+}

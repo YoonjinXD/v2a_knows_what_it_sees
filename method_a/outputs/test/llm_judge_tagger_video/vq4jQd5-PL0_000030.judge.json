@@ -1,0 +1,164 @@
+{
+ "clip_id": "vq4jQd5-PL0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vq4jQd5-PL0_000030.events.json",
+  "video": "vq4jQd5-PL0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief event with low confidence (0.36); PANNs scores it at only 0.03 while BEATs gives 0.69, so the two taggers disagree and no instrument or music source is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.8
+    },
+    {
+     "start": 2.35,
+     "end": 4.1
+    },
+    {
+     "start": 7.45,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected in three spans (BEATs 0.57-0.66 on the longer ones), but the video reports no one speaking on screen; the only visible person is a woman in front of a laptop, so the voice is off-screen."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Both labels are weak (confidence about 0.15) and both taggers score them low, so the evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "dog barking or animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The animal labels agree across both taggers but at low confidence (about 0.15), and no animal is visible, so the evidence conflicts or is too thin to decide."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Brief event heard only by BEATs (0.57) while PANNs gives 0.01, so it is inconsistent across taggers."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Very low confidence (0.08) with BEATs at 0.02, so the audio evidence is too weak."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Very brief event with confidence 0.08 and BEATs at 0.02, so it is too weak to believe."
+  }
+ ],
+ "notes": "Most detections are low-confidence or single-tagger events. Speech is the only sound with consistent evidence across both taggers and is removed as off-screen because the only person visible is not speaking. The animal/dog event is kept as uncertain, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2626,
+  "output_tokens": 2074
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvtf68wpvphs31Si"
+}

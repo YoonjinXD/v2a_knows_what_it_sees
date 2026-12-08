@@ -1,0 +1,116 @@
+{
+ "clip_id": "985zNO7Wo1w_000182",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "985zNO7Wo1w_000182.events.json",
+  "video": "985zNO7Wo1w_000182.video_tags.json",
+  "caption": "985zNO7Wo1w_000182.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and adult)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    },
+    {
+     "start": 6.0,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "child and adults on stage talking into microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events from both taggers overlap across the clip, though confidences are modest (0.27 to 0.46). The video reports four people with speaking on screen, and the caption also describes a child speaking and a man speaking. The caption's speech yes/no answer is false, but its own description contradicts that, so the sound is kept as on-screen."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "babbling",
+   "reason": "A single brief event at confidence 0.14 with weak agreement between the two taggers (0.12 and 0.15). It overlaps the speech span and is not supported by the caption."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Cry events have very low confidence (0.08 to 0.20), and BEATS scores only 0.04 to 0.25. Nothing in the caption or video mentions crying."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Only the caption mentions a child singing, with no audio event for it and no timing. The video reports singing_on_screen as false, so the evidence conflicts."
+  },
+  {
+   "name": "child laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child laughing",
+   "reason": "Only the caption mentions a child laughing, with no audio event and no timing. The video shows a child interacting with adults, which could make the laughter on screen, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption's speech yes/no answer (false) conflicts with its own description of speaking, so the speech sound is judged from the tagger events and the video. No sound is removed: the only candidates are either on-screen or too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3007,
+  "output_tokens": 1984
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhTN3zS1vRqCMfev"
+}

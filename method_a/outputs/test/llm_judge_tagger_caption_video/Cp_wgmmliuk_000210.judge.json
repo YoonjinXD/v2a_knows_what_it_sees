@@ -1,0 +1,69 @@
+{
+ "clip_id": "Cp_wgmmliuk_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cp_wgmmliuk_000210.events.json",
+  "video": "Cp_wgmmliuk_000210.video_tags.json",
+  "caption": "Cp_wgmmliuk_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (tagger confidence 0.54, with Hip hop music at 0.08 as a child label) and the caption confirms instrumental music. The video is a static animated figure with no visible instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "violin and cello playing",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Cello",
+    "Violin, fiddle",
+    "Musical instrument",
+    "String section"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin and cello",
+   "reason": "The caption names a violin then a cello, but the tagger confidences are low (0.12 to 0.28) and the events overlap the music track. No instrument is visible in the static image, so the source cannot be confirmed; it is kept since it is not removed when uncertain."
+  }
+ ],
+ "notes": "Only one clearly audible layer (music), with the string instruments probably part of that track. No speech is reported by the caption or the taggers. The video is a static image, so all unseen sources count as off-screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2770,
+  "output_tokens": 1232
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1sQAkdfu1L1mQhkn"
+}

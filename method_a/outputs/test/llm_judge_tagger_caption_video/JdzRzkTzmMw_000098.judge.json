@@ -1,0 +1,106 @@
+{
+ "clip_id": "JdzRzkTzmMw_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JdzRzkTzmMw_000098.events.json",
+  "video": "JdzRzkTzmMw_000098.video_tags.json",
+  "caption": "JdzRzkTzmMw_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.6,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard by both taggers (PANNs 0.48, BEATs 0.75) and the caption reports a man speaking with no voice-over. The video shows one person working at a laptop but reports no one speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "A brief, low-confidence event (0.16) heard weakly by PANNs (0.32) and almost not by BEATs (0.01). The caption does not mention snapping."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room tone",
+   "reason": "Two short room-acoustics events with very low confidence (0.13 and 0.12) and weak agreement between the taggers. The caption does not mention a room sound."
+  },
+  {
+   "name": "scraping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scraping sound",
+   "reason": "The caption describes a scraping sound at the start, but no audio event supports it and it has no timing. The video shows a person using tools, which could make the sound on screen."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking sound",
+   "reason": "The caption mentions a ticking sound, but no audio event supports it and it has no timing. Nothing in the video clearly produces a ticking sound."
+  }
+ ],
+ "notes": "Speech is the only well-supported sound, and the video shows a person who is not reported as speaking, so it stays uncertain and is not removed. Caption-only sounds have no timing and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2541,
+  "output_tokens": 1814
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXjF29o94jjf5vwS"
+}

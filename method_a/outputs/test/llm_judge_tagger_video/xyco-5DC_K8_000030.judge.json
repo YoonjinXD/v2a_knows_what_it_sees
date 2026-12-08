@@ -1,0 +1,70 @@
+{
+ "clip_id": "xyco-5DC_K8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xyco-5DC_K8_000030.events.json",
+  "video": "xyco-5DC_K8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Carnatic music",
+    "Classical music",
+    "Middle Eastern music",
+    "Music of Bollywood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum being played, flute being played, and singers on a stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music label spans the whole clip with moderate confidence (0.64), and the genre labels are hierarchy duplicates of it. The video shows a live performance with a drum and flute being played and a singer on screen, so the source is visible."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.9,
+     "end": 6.7
+    },
+    {
+     "start": 8.05,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "flute being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Flute and Musical instrument events are heard at 3.9-6.7 s and 8.05-8.55 s, with beats_conf around 0.5-0.6. A flute is visibly being played in the video, so the source is on screen."
+  }
+ ],
+ "notes": "Clip has an edited overlay, but both visible instruments and the on-screen singer account for the music, so nothing is removed. Low-confidence Middle Eastern and Bollywood labels were merged into the music sound rather than treated as separate sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3000,
+  "output_tokens": 1095
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gan3Umr4kYkEbGZX"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "GjZbmBXxTBw_000340",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GjZbmBXxTBw_000340.events.json",
+  "video": "GjZbmBXxTBw_000340.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 7.15
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (mean confidence about 0.5), but the video reports no one speaking or singing on screen and the two players are silent while playing squash. The edited overlay suggests narration or voice-over added in editing."
+  },
+  {
+   "name": "ball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 2.9
+    },
+    {
+     "start": 5.4,
+     "end": 6.0
+    }
+   ],
+   "visible_source": "squash ball and court floor during play",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "The label says basketball, but the scene is squash, where a ball hitting the court is plausible. PANNs confidence is weak (0.17 and 0.09) while BEATs is moderate (about 0.56), so the evidence conflicts."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A single brief event with very low confidence (0.09), with BEATs at 0.03 and PANNs at 0.15, is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The speech events are merged into one sound across three spans. The 'Basketball bounce' label is doubtful for a squash clip, so the bounce is left uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2293,
+  "output_tokens": 1088
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hKRjsyytWwU4EVy3"
+}

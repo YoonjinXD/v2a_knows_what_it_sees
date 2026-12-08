@@ -1,0 +1,53 @@
+{
+ "clip_id": "dV_7-zHqOfs_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dV_7-zHqOfs_000040.events.json",
+  "video": "dV_7-zHqOfs_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 5.75,
+     "end": 8.65
+    },
+    {
+     "start": 9.5,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bird feeding chicks in a nest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A bird is visible feeding chicks in the nest for the whole clip, so bird calls have a visible source. Both taggers agree on the 0-4.5 s and 5.75-8.65 s events at low-moderate confidence. The 9.5-10.02 s tail is heard mainly by BEATs (PANNs about 0.02), so it is weak, but the sound is kept because it is not removed either way."
+  }
+ ],
+ "notes": "Only one distinct sound (bird calls). The source is visible, so nothing is removed. Confidences are low overall, and the short 9.5-10.02 s tail is the weakest evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2619,
+  "output_tokens": 882
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iTe4aoMwmnD81rHZ"
+}

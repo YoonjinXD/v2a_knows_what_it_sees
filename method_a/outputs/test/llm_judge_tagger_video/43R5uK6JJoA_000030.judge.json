@@ -1,0 +1,86 @@
+{
+ "clip_id": "43R5uK6JJoA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "43R5uK6JJoA_000030.events.json",
+  "video": "43R5uK6JJoA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.51 and 0.42, both taggers agree reasonably) cover most of the clip, but the video reports no people on screen and only foliage and branches, so the voice is narration or voice-over from an unseen source."
+  },
+  {
+   "name": "waterfall or water flow",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "waterfall",
+   "reason": "Low confidence (0.12) with BEATs at 0.04 and PANNs at 0.20, so only one tagger weakly hears it over a long span; the foliage scene does not show water."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Brief event at 1.3 seconds with confidence 0.08, heard by PANNs only (BEATs 0.0); the two labels are hierarchy duplicates of one weak detection and no sea is visible."
+  }
+ ],
+ "notes": "Speech is the only sound with meaningful tagger support and no visible speaker, so it is removed as off-screen. The water-related events are weak, inconsistent detections and are kept as false_detection rather than removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2130,
+  "output_tokens": 957
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1grtt9RSmMpbYa46w"
+}

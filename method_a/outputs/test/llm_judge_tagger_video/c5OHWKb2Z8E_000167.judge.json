@@ -1,0 +1,126 @@
+{
+ "clip_id": "c5OHWKb2Z8E_000167",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "c5OHWKb2Z8E_000167.events.json",
+  "video": "c5OHWKb2Z8E_000167.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine starting",
+   "audioset_labels": [
+    "Engine starting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 1.05
+    },
+    {
+     "start": 1.9,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "engine starting",
+   "reason": "Two brief events at low confidence (0.28 and 0.34); PANNs scores are near zero (0.01 and 0.00) and only BEATs hears them, so the sound is unreliable even though a car engine is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event at confidence 0.14 with both taggers weak (0.14 and 0.13); no musical instrument or performer is visible."
+  },
+  {
+   "name": "clock ticking",
+   "audioset_labels": [
+    "Tick",
+    "Tick-tock",
+    "Clock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clock ticking",
+   "reason": "Overlapping tick and clock events all at confidence around 0.1 with weak scores from both taggers; no clock is listed among the visible objects."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with moderate confidence (0.52) by both taggers, but the video reports no one speaking or singing on screen, and the only person is working on an engine."
+  },
+  {
+   "name": "power tool noise",
+   "audioset_labels": [
+    "Drill",
+    "Power tool",
+    "Tools",
+    "Sawing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "person working with a drill on a car engine",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "power drill",
+   "reason": "Drill and tool events overlap at low confidence (0.10 to 0.16), but a drill is visible and the person is working on the engine, so the evidence conflicts and is too thin to decide."
+  }
+ ],
+ "notes": "Only the speech event is strong and unmatched by an on-screen speaker, so it is the only removal. The engine, music, and clock events are weak detections that do not justify removal.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2567,
+  "output_tokens": 1789
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iEzZrgXamdt2ii6i"
+}

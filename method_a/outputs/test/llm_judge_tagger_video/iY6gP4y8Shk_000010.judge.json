@@ -1,0 +1,90 @@
+{
+ "clip_id": "iY6gP4y8Shk_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iY6gP4y8Shk_000010.events.json",
+  "video": "iY6gP4y8Shk_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "woman talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across 0-6.1s with moderate confidence (0.5), and the video shows one woman talking on screen during the same period."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 2.55
+    },
+    {
+     "start": 4.15,
+     "end": 4.85
+    },
+    {
+     "start": 5.9,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged in three overlapping or adjacent segments with moderate confidence (0.3-0.58), and BEATs hears it strongly, but no instrument or performer is visible and nobody is singing, so the music is likely added in editing."
+  },
+  {
+   "name": "violin or instrument",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The instrument and violin labels are very weak (confidence 0.14 and 0.07), the violin event is brief (0.3s) and only PANNs weakly hears it, and no instrument is visible in the video."
+  }
+ ],
+ "notes": "The woman's speech is clearly on screen. The music is treated as off-screen background music because no instrument or singer is visible. The violin and instrument tags are likely false detections and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2244,
+  "output_tokens": 1116
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iWcMS8Ce2swV8KHB"
+}

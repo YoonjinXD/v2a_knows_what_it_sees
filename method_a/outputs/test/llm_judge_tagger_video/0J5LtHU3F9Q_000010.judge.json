@@ -1,0 +1,107 @@
+{
+ "clip_id": "0J5LtHU3F9Q_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0J5LtHU3F9Q_000010.events.json",
+  "video": "0J5LtHU3F9Q_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (confidence 0.46 and 0.43, both taggers agree) while the video shows no people, no speaking or singing on screen, only trees and houses on a dirt path, so the voice is narration or off-screen speech."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at confidence 0.11 with both taggers weak, so the audio evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "snake hiss",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snake hiss",
+   "reason": "Single low-confidence event (0.09, panns 0.15, beats 0.03) with the taggers disagreeing strongly, and no snake is visible."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Single 2.5-second event at low confidence (0.16) from both taggers, and no animal is visible, so the detection is too weak to act on."
+  }
+ ],
+ "notes": "Speech is the only sound with strong enough tagger evidence to judge; the other three events are low-confidence and treated as false detections.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2266,
+  "output_tokens": 1358
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gx6zUcYt9wfL8nFx"
+}

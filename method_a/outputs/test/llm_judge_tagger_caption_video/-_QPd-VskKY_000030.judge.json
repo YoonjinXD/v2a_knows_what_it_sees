@@ -1,0 +1,85 @@
+{
+ "clip_id": "-_QPd-VskKY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-_QPd-VskKY_000030.events.json",
+  "video": "-_QPd-VskKY_000030.video_tags.json",
+  "caption": "-_QPd-VskKY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 0.95,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events from both taggers at moderate confidence (0.42 and 0.39) and the caption describes a distant woman and a nearby man speaking, but the caption's yes/no speech answer is false and no one on screen is speaking, so the evidence conflicts."
+  },
+  {
+   "name": "mouse or small animal sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "small mouse held in hands",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "small animal rustling",
+   "reason": "The caption mentions a faint mouse sound with no matching audio event, so there is no timing and it may not be present; the visible mouse could be its source."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three brief Vehicle events are all low confidence (0.08 to 0.15) with weak scores from both taggers, the caption does not mention vehicles, and no vehicle is visible."
+  }
+ ],
+ "notes": "Speech is the only sound with real tagger support, but the caption's yes/no answer contradicts it, so it is left uncertain and kept. The vehicle events are weak and inconsistent, so they are treated as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2609,
+  "output_tokens": 1570
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx8RN5syR9Ro9p6jy"
+}

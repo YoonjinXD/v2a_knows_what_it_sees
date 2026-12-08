@@ -1,0 +1,77 @@
+{
+ "clip_id": "hO7Y77gKIMo_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hO7Y77gKIMo_000150.events.json",
+  "video": "hO7Y77gKIMo_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Gush",
+    "Water tap, faucet",
+    "Trickle, dribble",
+    "Splash, splatter",
+    "Sink (filling or washing)",
+    "Bathtub (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water flowing and splashing in the shallow pool, which the child is walking through",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Water events are weak in confidence (about 0.08 to 0.31) but the video shows water flowing and splashing throughout the clip, so the source is visible and the sound is kept. The Sink and Bathtub labels are low-confidence and are merged here as water-related duplicates rather than a separate sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech with moderate confidence (0.43 and 0.54), but the video reports one person on screen, a child walking in a pool, who is not speaking or singing. The voice has no visible source, so it is likely narration or an off-screen speaker."
+  }
+ ],
+ "notes": "Speech is the only sound with a clear off-screen source. Water sounds are kept as on-screen because the pool water is visible. Low-confidence water-related events were merged into the running water sound rather than judged separately.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2572,
+  "output_tokens": 1344
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iR9vL2QgoN7tKTF6"
+}

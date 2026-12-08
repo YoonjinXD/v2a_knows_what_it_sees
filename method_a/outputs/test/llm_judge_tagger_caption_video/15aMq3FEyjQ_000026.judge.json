@@ -1,0 +1,77 @@
+{
+ "clip_id": "15aMq3FEyjQ_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "15aMq3FEyjQ_000026.events.json",
+  "video": "15aMq3FEyjQ_000026.video_tags.json",
+  "caption": "15aMq3FEyjQ_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Theme music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (Music conf 0.55), and the caption describes an orchestral background score. No instrument or performer is visible, and the video shows a tank battle with no people. The brief Theme music event (conf 0.17) is a weak sub-label of the same music and is merged here."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 0 to 2.8 s by both taggers (conf 0.56) and the caption reports a man speaking. The video shows zero people and no one speaking on screen, so the speech source is not visible. The caption's voice_over flag is false, but nothing on screen produces the speech."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption mentions a whoosh sound after the music, but no audio event supports it, so it has no timing and may not be present. It is never removed."
+  }
+ ],
+ "notes": "The video suggests tank firing and explosions, but neither the taggers nor the caption report gunshot or explosion audio, so they are not listed as sounds. The Theme music event is merged into the background music sound because it is a sub-label of Music and the caption supports the score.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2566,
+  "output_tokens": 1410
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAeUWmj2DLRP3v5U"
+}

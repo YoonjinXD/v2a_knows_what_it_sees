@@ -1,0 +1,114 @@
+{
+ "clip_id": "iW8es1xXsG4_000225",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iW8es1xXsG4_000225.events.json",
+  "video": "iW8es1xXsG4_000225.video_tags.json",
+  "caption": "iW8es1xXsG4_000225.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drums and percussion",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Drum roll",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 4.15,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "marching band drummers playing drums and cymbals",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drums",
+   "reason": "Many drum-kit and percussion events with moderate confidence in two bursts, and the caption describes drum, snare and cymbal sounds; the video shows a marching band with drums visible, so the source is on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "marching band playing trombones and drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "marching band music",
+   "reason": "Music tagged across the clip (BEATs 0.6) and caption reports marching band music; the video shows the band playing trombones and drums, so the music is produced on screen."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "timpani",
+   "reason": "Two timpani events heard mainly by BEATs (PANNs very low at 0.08 and 0.02); the caption does not mention timpani and no timpani is visible, so the evidence conflicts."
+  },
+  {
+   "name": "train or rail transport",
+   "audioset_labels": [
+    "Clickety-clack",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Brief event under 0.8 s with low confidence (0.07 to 0.15); BEATs gives 0.0 for all four labels, and the caption and video show no train."
+  }
+ ],
+ "notes": "The caption's drum-roll, snare and cymbal description is consistent with the tagger events. No speech or voice-over is reported, and the video shows no speaking people. The clip has edited overlays, but no added score is detected; the music is attributed to the visible marching band.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 4023,
+  "output_tokens": 829
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzmfYva8h9bdtcTzT"
+}

@@ -1,0 +1,93 @@
+{
+ "clip_id": "8KM-pZ3pz6I_000003",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8KM-pZ3pz6I_000003.events.json",
+  "video": "8KM-pZ3pz6I_000003.video_tags.json",
+  "caption": "8KM-pZ3pz6I_000003.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chalk scraping on board",
+   "audioset_labels": [
+    "Filing (rasp)",
+    "Rub"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "hand writing with chalk on chalkboard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chalk scraping",
+   "reason": "Filing and Rub events at 2.55-3.5 s and 8.95-10.0 s are low-confidence (0.12-0.16) but the caption describes filing, rasp and scrape, and the video shows chalk being written on a board, so the source is visible."
+  },
+  {
+   "name": "speech blips",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 3.95
+    },
+    {
+     "start": 9.2,
+     "end": 9.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events are heard only by BEATs (0.51-0.52) with PANNs near zero, and the caption reports no speech and the video shows no one speaking."
+  },
+  {
+   "name": "motor vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle",
+   "reason": "Only the caption mentions a motor vehicle on the road at the start; no audio event supports it and it has no timing, and the video shows no vehicle."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "Only the caption mentions a tick; no audio event supports it and it has no timing, though it could be chalk contact with the board."
+  }
+ ],
+ "notes": "The chalk scraping is the only sound with real support from both taggers and the caption; the speech events are weak and likely false. Caption-only sounds are kept as uncertain and never removed. No off-screen sounds were identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2667,
+  "output_tokens": 1472
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzPMQ6EJcBq5fB39e"
+}

@@ -1,0 +1,139 @@
+{
+ "clip_id": "THgnXOLqpTg_000365",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "THgnXOLqpTg_000365.events.json",
+  "video": "THgnXOLqpTg_000365.video_tags.json",
+  "caption": "THgnXOLqpTg_000365.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard in the first 3.85 s, and the caption confirms speech without voice-over. The video shows a person adding spices and says nobody on screen is speaking, so the speech has no visible source. A late 9.45-10 s speech event has weak PANNs confidence (0.01) and is not included here."
+  },
+  {
+   "name": "background music (pop song)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is reported by both taggers and the caption describes a pop song, though not as a background score. No instrument or performer is visible, and the scene is a kitchen, so the music was added in editing."
+  },
+  {
+   "name": "dishes clattering",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "kitchen counter and cookware (possible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dishes clattering",
+   "reason": "Both taggers give a weak score (about 0.3) for cutlery and cookware, and the caption mentions dishes clattering. The kitchen setting could make the sound on-screen, but the video does not show dishes being handled, so the evidence is too thin to decide."
+  },
+  {
+   "name": "filing rasp",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "filing rasp",
+   "reason": "One brief event of 0.25 s is heard only by BEATs (0.57), while PANNs scores it 0.0. The caption does not mention it, so the detection is unreliable."
+  },
+  {
+   "name": "ticking sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "The caption mentions a ticking sound, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "The caption reports a woman singing, but the Singing tagger event is weak (0.16) and both models agree on it only weakly. The video shows no singer, which would suggest off-screen, but the evidence is too thin to remove it."
+  }
+ ],
+ "notes": "The late speech event at 9.45-10 s is heard by BEATs only (0.58) with PANNs at 0.01, so it is likely a false detection and was left out of the speech spans. The music is treated as off-screen because no instrument is visible, even though the caption does not describe it as a background score.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3004,
+  "output_tokens": 2507
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxC8w2yZzn5GbPDB3"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "L6V8S8U9iLs_000312",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "L6V8S8U9iLs_000312.events.json",
+  "video": "L6V8S8U9iLs_000312.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "The video shows a man playing conga drums for the whole clip, and the percussion tags span the full duration in both taggers, so the visible instrument matches the sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged at moderate confidence (0.55) by both taggers across the whole clip. The visible conga playing could produce it, but no background score is evident, so it is unclear whether a separate music source is present."
+  }
+ ],
+ "notes": "Drum, Percussion, Wood block and Musical instrument are merged as one percussion sound from the visible conga player. Music is kept as uncertain and not removed, since the visible performer may be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2178,
+  "output_tokens": 756
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i4KyCUNi3EXmw1Kz"
+}

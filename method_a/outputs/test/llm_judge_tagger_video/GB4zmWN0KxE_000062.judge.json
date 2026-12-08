@@ -1,0 +1,92 @@
+{
+ "clip_id": "GB4zmWN0KxE_000062",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GB4zmWN0KxE_000062.events.json",
+  "video": "GB4zmWN0KxE_000062.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "Speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 1.2
+    },
+    {
+     "start": 1.8,
+     "end": 2.3
+    },
+    {
+     "start": 8.35,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events are inconsistent across taggers: PANNs scores are near zero (0.00-0.02) while BEATs gives about 0.55-0.6, and the video shows no people or speakers."
+  },
+  {
+   "name": "Child laughing",
+   "audioset_labels": [
+    "Laughter",
+    "Baby laughter",
+    "Giggle",
+    "Belly laugh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "child laughing",
+   "reason": "Several overlapping laughter labels from both taggers cover 3.5-10.01s at low confidence (about 0.14-0.21), but the static orange image shows only the text 'CHILD LAUGHING' and no person or source, so the laughter is added audio from editing."
+  },
+  {
+   "name": "Sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "A single brief event at 2.25-2.9s with very low confidence (0.13) and weak scores from both PANNs (0.14) and BEATs (0.12); no person is visible."
+  }
+ ],
+ "notes": "The video is a static image with an edited text overlay and no visible sound sources. Low-confidence laughter across several labels is treated as off-screen, while the weak speech and sneeze detections are treated as false detections.",
+ "remove": [
+  "child laughing"
+ ],
+ "usage": {
+  "input_tokens": 2384,
+  "output_tokens": 1571
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hYa34rfhjbm4ZDhw"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "2QTQAUTkprs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2QTQAUTkprs_000030.events.json",
+  "video": "2QTQAUTkprs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum, bongo and percussion being played by people in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the full clip, and the video shows people playing drums, bongos and percussion, so the music has a visible source. Musical instrument is a weaker hierarchy duplicate of the same sound."
+  },
+  {
+   "name": "drumming and percussion",
+   "audioset_labels": [
+    "Percussion",
+    "Drum",
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum, bongo and percussion instruments being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drums and percussion",
+   "reason": "Percussion and drum events span the clip, with wood block events in the middle. The video shows drums, bongos and percussion being played for the whole clip, so the source is visible."
+  }
+ ],
+ "notes": "Both tagger models agree on the main music and percussion events. Wood block events are weaker (confidence about 0.2-0.25) but are consistent with the visible percussion playing, so they are merged into the percussion sound rather than treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2343,
+  "output_tokens": 786
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvtiVNuUajAmqNMn"
+}

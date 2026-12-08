@@ -1,0 +1,128 @@
+{
+ "clip_id": "WhBHLyBY5to_000113",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WhBHLyBY5to_000113.events.json",
+  "video": "WhBHLyBY5to_000113.video_tags.json",
+  "caption": "WhBHLyBY5to_000113.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar",
+   "audioset_labels": [
+    "Shofar",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "man playing a shofar in front of a crowd",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "Both taggers hear a horn sound at 0-0.8 s (beats 0.71, panns 0.06) and 1.3-1.9 s; the caption's loud sustained horn (called a foghorn) matches, and the video shows a man playing a shofar from 0-2 s."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two brief events with confidence 0.08 and 0.07, weak in PANNs and near zero in BEATs; the caption and video do not mention any vehicle."
+  },
+  {
+   "name": "brief music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 2.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.5 s event heard only by BEATs (0.53, PANNs 0.0) and not mentioned by the caption."
+  },
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "instrumental music",
+   "reason": "Both taggers agree (confidence 0.57) and the caption describes harmonium and tabla music that is not a background score; the only visible instrument is the shofar, and no harmonium or tabla is shown, so the music is off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech (confidence 0.58) and the caption reports a man speaking in a deep voice, but the video reports no one speaking on screen, and the visible man is playing the shofar."
+  }
+ ],
+ "notes": "The caption calls the opening horn a foghorn; this is most likely the shofar, so no separate foghorn sound was added. The caption's music description (harmonium and tabla) is not visible in the video, which shows only the shofar. The speech and music overlap from 4.15 s to about 9.6 s; the speech is judged off-screen because the video explicitly reports no speaking on screen.",
+ "remove": [
+  "instrumental music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2932,
+  "output_tokens": 2993
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxm7smJ2Hj2q6dLvu"
+}

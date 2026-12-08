@@ -1,0 +1,64 @@
+{
+ "clip_id": "d203T66G1lk_000093",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d203T66G1lk_000093.events.json",
+  "video": "d203T66G1lk_000093.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at moderate confidence (0.53), but no instrument or performer is visible; the man is only jumping rope, and the video reports an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "bird call",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A single 0.2-second event at low confidence (0.34 mean). PANNs gives both labels a score of 0.0 and only BEATs hears it, so the evidence is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "The bird/pigeon event is a brief, weak detection heard by only one tagger and is not removed. The music is treated as off-screen because no instrument or performer is shown and the video has an edited overlay.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2065,
+  "output_tokens": 665
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipiRKu2P25mThDsN"
+}

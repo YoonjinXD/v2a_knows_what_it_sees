@@ -1,0 +1,115 @@
+{
+ "clip_id": "fV1gMUp83Y4_000170",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fV1gMUp83Y4_000170.events.json",
+  "video": "fV1gMUp83Y4_000170.video_tags.json",
+  "caption": "fV1gMUp83Y4_000170.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 2.55 s to the end (0.57 confidence, both taggers), and the caption reports a man speaking. The video is a static image with one person who is not speaking on screen and no visible speech source, so the speech is off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music at 0.0 to 0.45 s has low confidence (0.29) and only BEATs hears it (PANNs 0.0). The caption reports no music and the video shows no instrument."
+  },
+  {
+   "name": "stream",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water stream",
+   "reason": "A brief event at 7.05 to 8.0 s with very low confidence (0.18) from both taggers, and the caption does not mention it."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "splash",
+   "reason": "The caption says the audio starts with a splash, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The caption mentions a crowd cheering with no matching audio event and no timing. The video shows characters in a courtyard but no clear crowd, so it is unconfirmed."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption mentions a whoosh sound at the end with no audio event and no timing, so it is unconfirmed and is not removed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so any sound whose source is not depicted counts as off-screen. The speech is the only well-supported sound and is removed. Caption-only sounds have no timing and are never removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2496,
+  "output_tokens": 1672
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2Kw7SNDiCMDF8SEM"
+}

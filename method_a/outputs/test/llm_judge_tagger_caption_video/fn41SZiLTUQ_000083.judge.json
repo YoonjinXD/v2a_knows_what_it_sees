@@ -1,0 +1,109 @@
+{
+ "clip_id": "fn41SZiLTUQ_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fn41SZiLTUQ_000083.events.json",
+  "video": "fn41SZiLTUQ_000083.video_tags.json",
+  "caption": "fn41SZiLTUQ_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard in three spans with moderate confidence from both taggers (about 0.43 to 0.46), and the caption's yes/no answer confirms speech without voice-over. No person is on screen, and the video shows only a close-up of a car engine, so the speaker is not visible."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief event of 0.35 seconds with very low confidence (0.12 averaged, 0.12 and 0.13 from the two taggers). The caption does not mention animals, and no animal is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A very brief event with weak confidence (0.09 averaged), and BEATs scores it at only 0.01. The caption reports no music, and no instrument or performer is visible."
+  },
+  {
+   "name": "vehicle engine / power windows",
+   "audioset_labels": [
+    "Vehicle",
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "car engine running in the close-up view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Two overlapping tagger events at low confidence (0.14 to 0.21) cover the same mechanical sound. The video shows a running car engine, which is a plausible source, so the sound is treated as on screen. The caption describes loud mechanical sounds, which is consistent with this."
+  }
+ ],
+ "notes": "The caption's free description mentions buzzing and mechanical sounds, which likely correspond to the visible engine. These are covered by the vehicle entry and were not listed separately as caption-only sounds. The speech verdict is the main judgement call, because speech is well supported by the audio but no speaker is visible in a close-up of an engine.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 2307
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzwajkqtWpgP5C2hH"
+}

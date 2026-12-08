@@ -1,0 +1,117 @@
+{
+ "clip_id": "aPGfndmW1zM_000263",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "aPGfndmW1zM_000263.events.json",
+  "video": "aPGfndmW1zM_000263.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.75,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 4.1
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Four speech events are heard across the clip, with moderate confidence from both taggers in the strongest ones. The video reports no one speaking on screen; the players are competing silently, so the speech is likely off-screen commentary or narration."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and dog labels have low confidence (0.09 to 0.21) and weak scores from both taggers. No animal is visible in a table tennis match, so the detection is too weak to trust."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Clapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "One brief event with confidence 0.06, and beats_conf is only 0.01, so only the PANNs tagger weakly hears it."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ball bouncing",
+   "reason": "A single low-confidence event (0.13) with beats_conf of 0.06. A basketball does not fit the table tennis scene, so it is likely a misclassification of the ping pong ball."
+  }
+ ],
+ "notes": "The visible ping pong ball is a plausible source for the impact sounds, but the taggers did not report a clear ping or pong event, so those are not listed as sounds. The speech verdict rests on the video showing no speaker, and the audience is visible, so a crowd source is possible; it is still treated as off-screen commentary.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2515,
+  "output_tokens": 1739
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioiqstgyA3NYoAdr"
+}

@@ -1,0 +1,102 @@
+{
+ "clip_id": "00wORCOKNHw_000014",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "00wORCOKNHw_000014.events.json",
+  "video": "00wORCOKNHw_000014.video_tags.json",
+  "caption": "00wORCOKNHw_000014.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves clip-clop",
+   "audioset_labels": [
+    "Clip-clop",
+    "Horse",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "horse running across a grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Clip-clop and Horse events span 0.65-7.35 s with moderate confidence from both taggers, and the caption describes a trotting horse. The video shows a horse running, so the source is visible."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.66
+    }
+   ],
+   "visible_source": "horse in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "Neigh/whinny and Horse events at 8.0-8.66 s are supported by the caption's description of a horse neighing. A horse is visible in the video, though the event is brief and low-confidence."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption mentions a man laughing, but its speech answer is no. The Speech event at 4.15-5.1 s is weak for PANNs (0.19) and stronger for BEATs (0.44). Two people are in view but neither is shown speaking, so the evidence conflicts."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Domestic animals events at 6.1-6.7 s have confidence of only 0.10 and are not mentioned by the caption. No dog is visible."
+  }
+ ],
+ "notes": "The general Animal event was merged into the horse sounds because it spans the whole clip and is the parent label of the horse events. The caption's horse sounds match the visible horse, so they are kept on screen. The caption's man laughing is not reflected in its speech answer, so it is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2843,
+  "output_tokens": 1621
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxRXjk1Yi9xJJRTTR"
+}

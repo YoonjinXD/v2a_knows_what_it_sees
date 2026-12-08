@@ -1,0 +1,51 @@
+{
+ "clip_id": "6Kn4bXCPvaA_000083",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6Kn4bXCPvaA_000083.events.json",
+  "video": "6Kn4bXCPvaA_000083.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "black cat lying on the wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Two bursts of cat and meow labels (confidence 0.34 to 0.63, Cat agreed by both taggers) line up with a visible cat that is the only animal in frame, so the source is on screen. Caterwaul was weak and was merged in rather than treated as a separate sound."
+  }
+ ],
+ "notes": "Both tagger event groups are the same animal sound and were merged into one sound. The cat is visible for the whole clip, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2508,
+  "output_tokens": 529
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hV6hA1QA58b8N2xt"
+}

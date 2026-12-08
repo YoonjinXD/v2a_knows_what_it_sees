@@ -1,0 +1,123 @@
+{
+ "clip_id": "iPEl8BYedYA_000107",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iPEl8BYedYA_000107.events.json",
+  "video": "iPEl8BYedYA_000107.video_tags.json",
+  "caption": "iPEl8BYedYA_000107.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "trombone being played (0-5 s) and drum set being played (5-10 s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly detected by both taggers (confidence 0.70) across the whole clip and the caption confirms music. The video shows a trombone and a drum set being played, so the instrumental sound has visible sources. The caption's guitar is not visible, but the music is not background score."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "male singing",
+   "reason": "Singing is detected at 8.3-10.0 s by both taggers (confidence 0.23) and the caption describes a male vocalist. The video reports no singing on screen and no visible singer, so the vocals have no visible source."
+  },
+  {
+   "name": "tambourine",
+   "audioset_labels": [
+    "Tambourine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "Two brief tambourine events have very low confidence (0.13 and 0.08), and the second is barely heard by BEATs (0.02). The caption and video do not mention a tambourine."
+  },
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "drum set being played (5-10 s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum and percussion events at 6.7-7.7 s are weak (confidence about 0.09-0.17), but a drum set is visible and being played during this time. The sound has a visible source, so it is kept."
+  },
+  {
+   "name": "musical instrument (trombone)",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "trombone being played (0-5 s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "trombone",
+   "reason": "A single brief musical-instrument event at 0.65-1.6 s has low confidence (0.18), and PANNs gives only 0.11. A trombone is visible and played during this time, but the event is too weak to confirm it as a separate sound."
+  }
+ ],
+ "notes": "The music is mostly supported by visible trombone and drum playing. The off-screen judgment rests on the singing, which has no visible singer despite the caption's vocalist. Low-confidence tagger events are judged against the visible instruments.",
+ "remove": [
+  "male singing"
+ ],
+ "usage": {
+  "input_tokens": 2848,
+  "output_tokens": 2589
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzcF66d26fXwmZZGv"
+}

@@ -1,0 +1,96 @@
+{
+ "clip_id": "Db8Frl5inQM_001438",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Db8Frl5inQM_001438.events.json",
+  "video": "Db8Frl5inQM_001438.video_tags.json",
+  "caption": "Db8Frl5inQM_001438.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking / whispering",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    },
+    {
+     "start": 3.15,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech and whispering are reported by both taggers (Speech at 0-1.7 and 3.15-4.65 s, Whispering overlapping) and by the caption, which also says there is no voice-over. A man holding a microphone is visible, but the video model reports he is not speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "background noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background noise",
+   "reason": "The caption mentions background noise at the start, but no tagger event supports it and it has no timing, so it is kept."
+  },
+  {
+   "name": "writing / surface contact",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "writing sound",
+   "reason": "Writing is heard at 4.5-6.1 s with moderate PANNs confidence (0.35) and low BEATs confidence (0.17), and the caption describes a surface contact sound after the speech. No writing or contact source is visible, only a microphone being adjusted, so the evidence is too thin to decide."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "Clicking has a confidence of only 0.07, with BEATs at 0.01 and PANNs at 0.12, and the caption does not mention it, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The clip is a static image of a person holding a microphone, and the speech is attributed to that man, but the video model reports he is not speaking on screen, so nothing is removed. Whispering was merged into the speech sound because it overlaps the speech events and the caption describes the same speech.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2687,
+  "output_tokens": 1673
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzqPXe2k4F8YHVmNp"
+}

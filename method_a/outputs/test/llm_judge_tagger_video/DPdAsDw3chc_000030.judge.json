@@ -1,0 +1,65 @@
+{
+ "clip_id": "DPdAsDw3chc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DPdAsDw3chc_000030.events.json",
+  "video": "DPdAsDw3chc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Siren",
+    "Emergency vehicle",
+    "Fire engine, fire truck (siren)",
+    "Civil defense siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "red fire truck with flashing lights driving on a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Multiple siren and emergency-vehicle labels cover the whole clip, with the fire truck visibly driving. The source is on screen, so the sound is kept."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "fire truck driving through the street",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "truck engine",
+   "reason": "Vehicle and Truck labels are weak (confidence 0.21 and 0.12) and overlap the siren period. The video lists engine revving as a possible sound of the visible fire truck, but the evidence is too thin to decide, so it is kept."
+  }
+ ],
+ "notes": "The siren and emergency-vehicle labels are hierarchy duplicates and are merged into one sound. The short, weak Truck and Vehicle events are low confidence and are marked uncertain rather than removed. The clip has edited overlays, but no speech or music is detected.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2595,
+  "output_tokens": 993
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmCE7iqCvVV8TUYk"
+}

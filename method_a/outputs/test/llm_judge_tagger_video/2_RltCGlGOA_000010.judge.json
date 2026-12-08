@@ -1,0 +1,47 @@
+{
+ "clip_id": "2_RltCGlGOA_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2_RltCGlGOA_000010.events.json",
+  "video": "2_RltCGlGOA_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "keyboard/piano music",
+   "audioset_labels": [
+    "Keyboard (musical)",
+    "Music",
+    "Musical instrument",
+    "Piano",
+    "Electric piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "keyboard being played by a person indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano keyboard",
+   "reason": "Piano and keyboard labels (confidence about 0.2 to 0.4) and the generic Music label (0.63) overlap in the hierarchy and are merged. A keyboard is visibly being played throughout the clip, so the source is on screen."
+  }
+ ],
+ "notes": "The tagger events are weak (most confidences are below 0.45), but the keyboard is visibly played, so the sound is kept. The video reports singing on screen with a microphone held, but no speech or singing event was tagged, so no vocal sound is listed. The overlay flag is noted, but no separate background score is evident.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2442,
+  "output_tokens": 832
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hZKSKY9aEstc72i2"
+}

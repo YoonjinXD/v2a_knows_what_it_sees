@@ -1,0 +1,86 @@
+{
+ "clip_id": "C0j69NCIKfw_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C0j69NCIKfw_000100.events.json",
+  "video": "C0j69NCIKfw_000100.video_tags.json",
+  "caption": "C0j69NCIKfw_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Tools"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "chainsaw cutting through the tree trunk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "Chainsaw is detected by both taggers at 4.5-6.4 s (conf 0.46), and the caption describes a chainsaw cutting wood. The video shows a chainsaw cutting a tree. The Power tool and Tools events overlap it and are treated as the same sound."
+  },
+  {
+   "name": "dental drill",
+   "audioset_labels": [
+    "Dental drill, dentist's drill"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dental drill",
+   "reason": "One brief event at 3.2-3.85 s with confidence 0.08, and only PANNs heard it weakly (0.15 vs BEATs 0.01). The caption and video do not support a dental drill."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "The caption mentions wind blowing, but no audio event supports it and it has no timing. The forest setting could make it ambient, but the evidence is too thin to decide."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "The caption mentions footsteps on a surface, but no audio event supports it and no person is visible in the video. The evidence is too thin to decide."
+  }
+ ],
+ "notes": "The chainsaw is the only well-supported sound and is on screen. The dental drill is a false detection. Wind and footsteps are caption-only and are kept as uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2566,
+  "output_tokens": 1675
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1FC2nw2NQrmY1PE6"
+}

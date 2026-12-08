@@ -1,0 +1,130 @@
+{
+ "clip_id": "5G-00T0zJ14_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5G-00T0zJ14_000030.events.json",
+  "video": "5G-00T0zJ14_000030.video_tags.json",
+  "caption": "5G-00T0zJ14_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 5.35
+    },
+    {
+     "start": 5.55,
+     "end": 6.6
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers over 0-3.5 s (0.64 confidence) and the caption reports a man then a woman speaking. The video says no one is speaking on screen, and the caption does not flag a voice-over, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Clapping",
+    "Hands"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "people clapping in the locker room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "Clapping and hands are tagged over 6.1-8.65 s by both models with low-to-moderate confidence. The caption reports clapping and the video shows six people clapping."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "woman singing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing is tagged weakly (0.15) over 7.05-9.3 s, but the caption reports a woman singing and the video says a singer is on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports a lively pop background score with guitar, drums and synthesizer, but no audio event supports it. The video shows no musical instruments, and the overlay suggests edited-in music."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event at 0.10 confidence, with low scores from both taggers and no support from the caption."
+  }
+ ],
+ "notes": "Laughter is listed as a possible sound by the video description only; it is not in the audio events or the caption, so it is not listed. The speech tagger events overlap and were merged, and the 3.85-5.35 s event was heard mainly by BEATs. Speech is kept as uncertain because the video reports no on-screen speaker, while the caption reports a man and a woman speaking.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2974,
+  "output_tokens": 2602
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyT3PrgLuXfCkdDWa"
+}

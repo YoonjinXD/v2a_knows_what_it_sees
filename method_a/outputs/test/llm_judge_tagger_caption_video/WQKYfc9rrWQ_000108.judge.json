@@ -1,0 +1,104 @@
+{
+ "clip_id": "WQKYfc9rrWQ_000108",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WQKYfc9rrWQ_000108.events.json",
+  "video": "WQKYfc9rrWQ_000108.video_tags.json",
+  "caption": "WQKYfc9rrWQ_000108.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Both taggers weakly detect wind (confidence 0.10 to 0.11) in two brief events, and the caption says wind blows, but no moving air is shown beyond trees and grass. Evidence is thin, so it is not removed."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.05
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Both taggers give moderate-low confidence (0.22) for two vehicle events. A street is visible but no vehicle is shown, and the caption does not mention vehicles. The source cannot be confirmed as visible or off-screen, so it is not removed."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.45,
+     "end": 2.85
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Aircraft detections are inconsistent between taggers: BEATs scores 0.54 and 0.38, but PANNs scores only 0.05 and 0.11. The brief events are low in confidence, no aircraft is visible, and the caption does not mention one."
+  },
+  {
+   "name": "hair dryer sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Only the caption mentions a hair dryer at the start of the clip, and no audio event supports it. It may not be present, so it is never removed."
+  }
+ ],
+ "notes": "Water spraying is visible from the hydrant but no tagger reports splashing or gushing, and the caption does not mention it. The caption's hair dryer claim lacks audio event support. No speech or music is reported by the taggers or caption, and no sound is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2760,
+  "output_tokens": 2079
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyE9f9rkVGvhwsJ1V"
+}

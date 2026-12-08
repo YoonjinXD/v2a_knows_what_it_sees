@@ -1,0 +1,99 @@
+{
+ "clip_id": "VEmOUHxessE_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VEmOUHxessE_000010.events.json",
+  "video": "VEmOUHxessE_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "man seated at desk, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.59) over 0.0-6.2 s, and the video shows one man gesturing while speaking at the desk."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers (confidence 0.54) from 8.65-10.01 s, but no musical instrument or performer is visible, and the overlay flag suggests it was added in editing."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A single brief event at 5.1-6.1 s with very low confidence (0.10, 0.12 PANNs, 0.08 BEATs) and overlaps the speech, so it is too weak to trust."
+  },
+  {
+   "name": "cap gun",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "A brief event at 7.35-8.0 s with very low confidence (0.09, 0.10 PANNs, 0.07 BEATs) and no visible gun or related action, so it is likely a false detection."
+  }
+ ],
+ "notes": "The laptop's possible keyboard sounds were not tagged, so no sound is listed for them. Only the music event is removed; the speech is kept because the speaker is on screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2162,
+  "output_tokens": 1121
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGUdqL76wAiwkBRS"
+}

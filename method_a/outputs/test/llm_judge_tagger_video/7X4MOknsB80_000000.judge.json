@@ -1,0 +1,87 @@
+{
+ "clip_id": "7X4MOknsB80_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7X4MOknsB80_000000.events.json",
+  "video": "7X4MOknsB80_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.7
+    },
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person vacuuming a carpeted floor with vacuum cleaners in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The video shows a person vacuuming, and the vacuum cleaner tagger fires during 3.85-6.7s with moderate confidence (0.18-0.19). The late 9.65-10.01s event is supported only by BEATs (0.69 vs PANNs 0.03), but it is the same appliance sound and is kept under this sound."
+  },
+  {
+   "name": "blender",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "A single brief event at low confidence (0.24; PANNs 0.26, BEATs 0.21) overlaps the vacuuming and no blender is visible. It is likely a misclassification of the vacuum motor."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two weak events (confidence about 0.12-0.13; BEATs only 0.09-0.11) and no vehicle is shown in the scene description. The evidence is too thin to believe the sound is present."
+  }
+ ],
+ "notes": "The clip is a person vacuuming with a guitar visible. The only well-supported sound is the vacuum motor. The blender and vehicle events are weak, and both are kept, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2223,
+  "output_tokens": 1156
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6ZSeDmJ7KcbLESt"
+}

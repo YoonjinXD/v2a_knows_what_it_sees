@@ -1,0 +1,46 @@
+{
+ "clip_id": "MY0PsDE3xHs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MY0PsDE3xHs_000030.events.json",
+  "video": "MY0PsDE3xHs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music of Asia"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music runs across the whole clip (confidence 0.52, both taggers moderately agree) while the video is a static promotional image with no people, instruments, or performer visible, so the music is added in editing. The brief 'Music of Asia' event (0.08 confidence, 4.8-5.45 s) is a weak subgenre duplicate and was merged into this sound."
+  }
+ ],
+ "notes": "Single sound. The 'Music of Asia' event is too weak to stand alone and is treated as a hierarchy duplicate of Music. Static image with overlay and no visible source supports off_screen.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 1979,
+  "output_tokens": 642
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkT2tkuBEJbUkkXu"
+}

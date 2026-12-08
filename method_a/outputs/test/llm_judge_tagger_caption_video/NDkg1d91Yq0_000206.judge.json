@@ -1,0 +1,89 @@
+{
+ "clip_id": "NDkg1d91Yq0_000206",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NDkg1d91Yq0_000206.events.json",
+  "video": "NDkg1d91Yq0_000206.video_tags.json",
+  "caption": "NDkg1d91Yq0_000206.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech or screaming from riders",
+   "audioset_labels": [
+    "Speech",
+    "Screaming"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 6.4
+    },
+    {
+     "start": 7.5,
+     "end": 7.95
+    },
+    {
+     "start": 8.3,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "two riders on the roller coaster, who are visible but not speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human voice screaming",
+   "reason": "Speech 1.3-6.3s is heard by both taggers (0.57), and the caption reports speech with no voice-over and describes screams and laughter. The video shows riders but reports no one speaking, so the source is ambiguous. The later Speech events are inconsistent between the two taggers, and the Screaming event at 6.1-6.4s is weak (0.14), so the sound is kept as uncertain and not removed."
+  },
+  {
+   "name": "vehicle or roller coaster motion",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "roller coaster in motion",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "roller coaster",
+   "reason": "Vehicle at 1.9-3.5s has low confidence (0.22, with 0.25 PANNs and 0.19 BEATs). The roller coaster is visible and could make such a sound, but the caption does not mention machine noise, so the evidence is too thin to decide."
+  },
+  {
+   "name": "groan",
+   "audioset_labels": [
+    "Groan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "One brief event at 0.95-1.3s with low confidence (0.13, with 0.12 PANNs and 0.15 BEATs) and no caption support, so it is likely not really present."
+  }
+ ],
+ "notes": "Speech and screaming are merged because the caption describes screams and laughter that the Speech tags cover. The video describes no speaking on screen and no music or voice-over, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2724,
+  "output_tokens": 1753
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPo9RHG4ec8afBok"
+}

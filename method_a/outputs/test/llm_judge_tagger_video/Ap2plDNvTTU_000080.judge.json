@@ -1,0 +1,141 @@
+{
+ "clip_id": "Ap2plDNvTTU_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ap2plDNvTTU_000080.events.json",
+  "video": "Ap2plDNvTTU_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across most of the clip with solid confidence (0.63, both taggers above 0.5 in the main event), but the video reports three people with no one speaking or singing on screen, so the voice has no visible source. The weaker 0-0.95 s event is consistent with the same speech."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [
+    "Slosh",
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "water rippling and splashing around people standing in shallow water",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Both labels are very weak (confidence 0.06 to 0.09, each heard by only one or two taggers at about 0.1), but the video shows water rippling and splashing, so the sound has a visible source and is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief 0.35 s event heard only by BEATs (0.58) with PANNs at 0.0, and no instrument or musician is visible."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "These overlapping events are all low confidence (0.12 to 0.14), and the video shows no boat or vehicle, only rocks, water and sky, so the evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Very weak (confidence 0.09, PANNs 0.12, BEATs 0.07) and the scene is a rocky shore at sunset, not an urban setting."
+  },
+  {
+   "name": "crowd babble",
+   "audioset_labels": [
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd babble",
+   "reason": "A brief event with low confidence (0.18) from one tagger (PANNs 0.25, BEATs 0.11), overlapping the speech event, and no crowd is described in view."
+  }
+ ],
+ "notes": "Speech is the only strong sound and is judged off-screen since no one on screen is speaking. Weak events are kept as false detections or on-screen where a source is visible, so they are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2531,
+  "output_tokens": 2341
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hPeEHA4zrttWaCPd"
+}

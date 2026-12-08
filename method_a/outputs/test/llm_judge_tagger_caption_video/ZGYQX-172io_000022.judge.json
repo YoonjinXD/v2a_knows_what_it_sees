@@ -1,0 +1,71 @@
+{
+ "clip_id": "ZGYQX-172io_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZGYQX-172io_000022.events.json",
+  "video": "ZGYQX-172io_000022.video_tags.json",
+  "caption": "ZGYQX-172io_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Bark",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "German Shepherd standing near a doorway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Animal events are strong and span the whole clip (confidence 0.66, both taggers agree), and the caption describes repeated dog barking. The German Shepherd is visible throughout, so the source is on screen. The weak Bark, Bow-wow and Yip events are folded in as dog vocalizations."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 2.4
+    },
+    {
+     "start": 4.3,
+     "end": 4.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are weak (confidence 0.41 and 0.3), PANNs scores are near zero (0.13 and 0.01), and only BEATs hears them. The caption answers no to speech, and no person is on screen, so this is likely a misdetection of dog vocalizations."
+  }
+ ],
+ "notes": "The clip is dominated by dog barking from a visible German Shepherd. The speech detections are inconsistent between taggers and contradicted by the caption, so they are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2885,
+  "output_tokens": 988
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx3TSefQqJB5KYjMP"
+}

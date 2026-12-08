@@ -1,0 +1,136 @@
+{
+ "clip_id": "Je_ZaBzYQpo_000360",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Je_ZaBzYQpo_000360.events.json",
+  "video": "Je_ZaBzYQpo_000360.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 0.7,
+     "end": 2.65
+    },
+    {
+     "start": 3.2,
+     "end": 5.15
+    },
+    {
+     "start": 5.5,
+     "end": 6.1
+    },
+    {
+     "start": 7.15,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Repeated Music events are consistently heard by BEATs (about 0.5 to 0.6) but PANNs is very weak (0.03 to 0.24) and mean confidence is low (0.27 to 0.39). No instrument or performer is visible, so if real it would be off-screen, but the taggers conflict."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "roller coaster track ascending (possible source, not clearly making sound)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two Vehicle events with low confidence (about 0.2) and weak PANNs scores (0.12 to 0.14). A roller coaster is visible and could be the source, but the audio evidence is thin."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "outdoor open scene under clear sky (wind not directly shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Two overlapping wind labels cover the same window, but both are weak (confidence about 0.2). The 'Wind noise (microphone)' label may be a recording artifact. The outdoor setting makes wind plausible."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat",
+   "reason": "A single brief event with confidence 0.14 and weak scores from both taggers. No water or boat is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event with confidence 0.15 and weak scores from both taggers. No people are visible or speaking on screen."
+  }
+ ],
+ "notes": "Most events are low-confidence and inconsistent between PANNs and BEATs. The only visible sound source is the roller coaster. Nothing is removed because the off-screen candidates (music) are not clearly present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2568,
+  "output_tokens": 2072
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfVVveaStmGMtVXM"
+}

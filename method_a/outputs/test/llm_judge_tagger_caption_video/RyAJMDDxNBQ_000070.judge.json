@@ -1,0 +1,133 @@
+{
+ "clip_id": "RyAJMDDxNBQ_000070",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RyAJMDDxNBQ_000070.events.json",
+  "video": "RyAJMDDxNBQ_000070.video_tags.json",
+  "caption": "RyAJMDDxNBQ_000070.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (conf 0.51) and the caption reports a man speaking, not a voice-over. The video reports one person handling a toy gun with no one speaking on screen, so the voice has no visible source."
+  },
+  {
+   "name": "cap gun firing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person handling a blue and orange toy gun",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cap gun firing",
+   "reason": "The caption describes cap gun shots and impact sounds, but no audio event supports them and the caption gives no timing. A toy gun is visible, but the evidence is too thin to judge."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "Two brief events with very low confidence (0.06 and 0.07), and the caption does not mention keys."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "One brief event with low confidence (0.15), weakly heard by both taggers, and not mentioned by the caption or visible in the video."
+  },
+  {
+   "name": "tools",
+   "audioset_labels": [
+    "Tools"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clanking",
+   "reason": "A brief event with very low confidence (0.09) that the caption does not mention and the video does not support."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "A brief event at the clip end, heard only by BEATs (0.63) while PANNs scores it 0.0, so the taggers disagree. The caption does not mention it and no scissors are visible."
+  }
+ ],
+ "notes": "The caption's impact sounds are folded into the cap gun entry. Speech is the only sound with strong audio support. The person on screen is not speaking, so the speech is treated as off-screen. Only the speech is removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2713,
+  "output_tokens": 1935
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxefsUckyPThBgDgi"
+}

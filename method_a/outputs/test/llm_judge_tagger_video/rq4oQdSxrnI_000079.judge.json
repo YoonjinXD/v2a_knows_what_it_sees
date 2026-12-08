@@ -1,0 +1,90 @@
+{
+ "clip_id": "rq4oQdSxrnI_000079",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rq4oQdSxrnI_000079.events.json",
+  "video": "rq4oQdSxrnI_000079.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft/vehicle engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.55,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "small airplanes taking off and flying away in an open field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Vehicle events at 0-1.6 s and 2.55-8.75 s match the visible airplanes taking off; the Car labels are weak but agree with the vehicle sound. The visible source makes the engine sound on-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 3.15
+    },
+    {
+     "start": 7.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music events at 7.7-10.0 s (confidence 0.54, both taggers) and a brief 2.15-3.15 s event have no visible instrument or performer; the scene shows people standing around airplanes."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "A single 0.25 s event heard only by BEATs (0.54) with PANNs at 0.0; too brief and inconsistent to trust, though airplanes are visible."
+  }
+ ],
+ "notes": "The aircraft engine is on screen, so it is kept. Background music has no visible source and is removed. The brief aircraft event is a likely false detection and is kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2335,
+  "output_tokens": 1307
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hExkycj2YhGGF3hn"
+}

@@ -1,0 +1,115 @@
+{
+ "clip_id": "OTBujHqhKhI_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OTBujHqhKhI_000000.events.json",
+  "video": "OTBujHqhKhI_000000.video_tags.json",
+  "caption": "OTBujHqhKhI_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snake rattle",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "snake coiling and uncoiling under a tree stump, with a possible rattle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snake rattle",
+   "reason": "The weak Snake tagger event (confidence 0.23, both models around 0.2) matches the caption's rattling sound at the start, and a snake is visible and coiling for the whole clip, so the rattle has a visible source."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 6.5
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence about 0.4) are confirmed by the caption, which describes a man speaking twice. The video shows zero people and no speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "thud",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud",
+   "reason": "The caption mentions a loud thud but no audio tagger event supports it, and it has no timing, so it may not be present and is never removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A brief event at 8.0 to 8.95 s with very low confidence (0.1) from both taggers, and the caption does not mention it."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A very brief 0.35 s event heard mainly by BEATs (0.42) and barely by PANNs (0.10), with no caption support, so it is too weak to believe."
+  }
+ ],
+ "notes": "The snake rattle is supported by the video, and the speech is removed because no person is visible. The thud is caption-only and kept as uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2607,
+  "output_tokens": 1631
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxcC2kHh7GLbPnrhL"
+}

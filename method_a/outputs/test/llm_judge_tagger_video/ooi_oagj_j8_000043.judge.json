@@ -1,0 +1,131 @@
+{
+ "clip_id": "ooi_oagj_j8_000043",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ooi_oagj_j8_000043.events.json",
+  "video": "ooi_oagj_j8_000043.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "tapping",
+   "audioset_labels": [
+    "Tap"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "dancing person's feet on the wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "Two Tap events, with the stronger one at 0.0-2.25 s (confidence 0.49, BEATs 0.75) and the other at 6.4-8.95 s (confidence 0.47). The video shows a person dancing on a wooden floor, so the taps plausibly come from the dancer's feet."
+  },
+  {
+   "name": "female speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 6.4
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech events are fairly confident (0.62 and 0.5), and the narration label suggests voice-over. The video reports no one speaking or singing on screen, and the only visible person is dancing silently, so the voice has no visible source."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.4
+    },
+    {
+     "start": 0.6,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events with low confidence (0.32 and 0.3) and weak PANNs scores (0.07 and 0.04). No instrument or music source is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "thump",
+   "audioset_labels": [
+    "Thump, thud"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump",
+   "reason": "A single low-confidence event (0.11) heard almost only by PANNs (0.2 against BEATs 0.02), so it is likely not real."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Very low confidence (0.11) with BEATs at 0.01 and PANNs at 0.22, so the taggers disagree and the event is unreliable."
+  }
+ ],
+ "notes": "Speech is the only sound removed. The dancer is silent on screen, so the female voice-over is off-screen. The taps are attributed to the dancer's feet and kept. Low-confidence music, thump and finger-snap events are marked as false detections and not removed.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2504,
+  "output_tokens": 1632
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gekJgCbHWb5w5bUj"
+}

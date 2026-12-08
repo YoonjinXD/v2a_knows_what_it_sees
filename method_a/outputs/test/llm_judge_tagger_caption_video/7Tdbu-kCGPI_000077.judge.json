@@ -1,0 +1,79 @@
+{
+ "clip_id": "7Tdbu-kCGPI_000077",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7Tdbu-kCGPI_000077.events.json",
+  "video": "7Tdbu-kCGPI_000077.video_tags.json",
+  "caption": "7Tdbu-kCGPI_000077.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Animal",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "birds at the bird feeder, flying and landing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Weak tagger events (confidence about 0.1) overlap in time, but the caption describes bird chirping and the video shows birds on the feeder, so the sound is attributed to a visible source and kept."
+  },
+  {
+   "name": "car driving by",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption mentions a passing car, with no audio event for timing, and no vehicle is visible in the video, so it cannot be confirmed or removed."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event with confidence 0.08, weakly heard by both taggers and not mentioned by the caption, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or taggers. Bird and duck sounds are plausibly on screen, and the passing car is the only uncertain sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2748,
+  "output_tokens": 1239
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQb7MgFVf8YBZeZy"
+}

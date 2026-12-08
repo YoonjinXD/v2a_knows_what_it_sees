@@ -1,0 +1,83 @@
+{
+ "clip_id": "1HswRpBt6mI_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1HswRpBt6mI_000083.events.json",
+  "video": "1HswRpBt6mI_000083.video_tags.json",
+  "caption": "1HswRpBt6mI_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "musicians playing instruments in a band practice hall (drum visible and being played)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the whole clip by both taggers (confidence 0.7), and the caption confirms music without a background score. The video shows a band practising with a visible drum being played, so the music has a visible source, though the caption's piano, strings and guitar are not confirmed on screen."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [
+    "Choir",
+    "Christian music",
+    "Gospel music",
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Choir and Singing events are weak (confidence 0.23-0.25) and are merged with the genre labels. The caption mentions a choir and a woman singing, but the caption places the choir at the start while the taggers place it at 7-10 s, and no one is shown singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "wedding music",
+   "audioset_labels": [
+    "Wedding music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wedding music",
+   "reason": "Only a brief event with very low confidence (0.08, both taggers below 0.15) that the caption does not mention, so it is too weak to believe."
+  }
+ ],
+ "notes": "Caption instruments (strings, piano, acoustic guitar) have no separate audio events and are not listed separately; they fall under the background music sound. The drum visible in the video has no matching audio event beyond the general music, so it is not listed as its own sound. No speech or voice-over is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2704,
+  "output_tokens": 1669
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7BSrQrkKRjCWbuk"
+}

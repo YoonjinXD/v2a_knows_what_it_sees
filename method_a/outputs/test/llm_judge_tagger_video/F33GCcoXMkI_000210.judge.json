@@ -1,0 +1,79 @@
+{
+ "clip_id": "F33GCcoXMkI_000210",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "F33GCcoXMkI_000210.events.json",
+  "video": "F33GCcoXMkI_000210.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect",
+    "Fly, housefly",
+    "Mosquito",
+    "Cricket",
+    "Bee, wasp, etc."
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 7.6,
+     "end": 8.1
+    },
+    {
+     "start": 8.4,
+     "end": 8.65
+    },
+    {
+     "start": 8.8,
+     "end": 9.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "The clip is a static landscape image with no insects or other visible sound sources. BEATs hears a continuous buzz across 0-7.35 s with moderate-to-high confidence (0.5-0.9), though PANNs scores are near zero, so the sound is probably present but its source is not depicted."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event with confidence 0.06, PANNs 0.12 and BEATs 0.0. Neither model supports it, and no vehicle is visible."
+  }
+ ],
+ "notes": "The many overlapping insect labels were merged into one buzzing sound. The static image shows no insect sources, so the buzz is treated as off-screen. Uncertainty comes from the very low PANNs scores, so the call rests mainly on BEATs.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 2836,
+  "output_tokens": 1259
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggyisuJdZjBrnKXo"
+}

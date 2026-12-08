@@ -1,0 +1,89 @@
+{
+ "clip_id": "UzUTFdlYT68_000055",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UzUTFdlYT68_000055.events.json",
+  "video": "UzUTFdlYT68_000055.video_tags.json",
+  "caption": "UzUTFdlYT68_000055.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "owl hooting",
+   "audioset_labels": [
+    "Hoot",
+    "Owl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.3
+    },
+    {
+     "start": 5.45,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "owl perched on a tree branch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Hoot and Owl taggers agree on two hoot events (both models, confidences around 0.7), and the caption describes an owl hoot. The video shows an owl on a branch that is listed as possibly hooting, so the source is visible."
+  },
+  {
+   "name": "insect sound",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A single brief event with confidence 0.3, heard only by BEATs (PANNs score 0.0), and the caption does not mention insects."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind blowing",
+   "reason": "The caption says the audio starts with wind, but no tagger event supports it and it has no timing. Foliage is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping, but no tagger event supports it and the video shows only an owl. The sound may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The owl hoots are the only well-supported sound and are visible on screen. The caption-only sounds (wind, chirping) have no timing and are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2585,
+  "output_tokens": 979
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyhB42CBFHxfY5xZL"
+}

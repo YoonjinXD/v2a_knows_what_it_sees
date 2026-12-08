@@ -1,0 +1,93 @@
+{
+ "clip_id": "PlD_3nBXmdM_000090",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PlD_3nBXmdM_000090.events.json",
+  "video": "PlD_3nBXmdM_000090.video_tags.json",
+  "caption": "PlD_3nBXmdM_000090.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 6.1
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "blue off-road vehicle climbing over rocks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car tags overlap in time, and the caption describes an engine and a passing vehicle. The video shows the off-road vehicle moving over rocks for the whole clip, so the source is visible. Tagger confidence is low, but the caption supports it."
+  },
+  {
+   "name": "water sound",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak",
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water sound",
+   "reason": "The caption reports water trickling, but all water-related tags are weak (0.06 to 0.15) and the boat tag is long. The video shows rocks and forest with no visible water source, so the evidence conflicts and the sound is not removed."
+  },
+  {
+   "name": "wind noise",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Two wind tags cover one brief window with very low confidence (about 0.07), and the caption does not mention wind."
+  }
+ ],
+ "notes": "The audio is mostly weak tagger output. The caption's motorcycle description is not clearly supported by the video, which shows an off-road vehicle. No speech or music was reported, so none is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2943,
+  "output_tokens": 1831
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFa4FME2TGVFP3F"
+}

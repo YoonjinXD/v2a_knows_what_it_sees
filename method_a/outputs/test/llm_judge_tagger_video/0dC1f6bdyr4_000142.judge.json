@@ -1,0 +1,113 @@
+{
+ "clip_id": "0dC1f6bdyr4_000142",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0dC1f6bdyr4_000142.events.json",
+  "video": "0dC1f6bdyr4_000142.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    },
+    {
+     "start": 8.45,
+     "end": 8.75
+    }
+   ],
+   "visible_source": "trombones visible on stage but no clear playing shown in a static image",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is detected over 0-6.7s with moderate confidence (0.48, both taggers agree), and trombones are visible, but the static image does not show them being played. The brief 8.45-8.75s event is heard only by BEATs (panns 0.01), so it is inconsistent."
+  },
+  {
+   "name": "singing or choir",
+   "audioset_labels": [
+    "Singing",
+    "Choir",
+    "Vocal music",
+    "Gospel music",
+    "Christian music",
+    "Chant"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.4,
+     "end": 4.7
+    }
+   ],
+   "visible_source": "uniformed group standing on stage, but the video reports no one singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Several vocal labels overlap over 0-4.15s with low confidence (0.08-0.27), and the 4.4-4.7s singing event is heard only by BEATs. The group on stage could be singing, but the video says no one is singing on screen, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 7.05-9.05s (confidence 0.27, both taggers agree), but the video reports no one speaking on screen. Microphones on stands are visible, but the speech sounds like narration or an off-screen voice."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd and Cheering are both low-confidence (0.11-0.12) and weakly supported by each tagger. No crowd is described in view, so the evidence is too weak to trust."
+  }
+ ],
+ "notes": "Static image of a uniformed group on a stage with trombones and microphones. Vocal and music events have conflicting evidence and are kept. The speech at the end is the only clear off-screen candidate.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2643,
+  "output_tokens": 2312
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h91XJaiky2YkbWv9"
+}

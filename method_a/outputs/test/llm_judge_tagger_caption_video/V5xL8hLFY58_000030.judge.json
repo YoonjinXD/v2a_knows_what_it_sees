@@ -1,0 +1,88 @@
+{
+ "clip_id": "V5xL8hLFY58_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V5xL8hLFY58_000030.events.json",
+  "video": "V5xL8hLFY58_000030.video_tags.json",
+  "caption": "V5xL8hLFY58_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Country",
+    "Bluegrass"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (conf 0.57-0.59); Country and Bluegrass are genre tags of the same music. The caption also reports music, though it says it is not a background score. The video is a static Columbia record label image with no instruments or performers visible, so the music has no on-screen source."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption describes a man singing at the start, but both taggers give Singing only 0.11-0.12 confidence. No singer is visible in the static image, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "instrument playing",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Two brief Musical instrument events have weak confidence (0.14-0.17). The caption mentions guitar, violin and trumpet playing, but no instrument is visible in the static image, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption mentions a trombone melody, which no tagger detected and which is not separately listed. Country and Bluegrass are treated as genre labels of the music rather than separate sounds.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2648,
+  "output_tokens": 1805
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxLZp5fXnfFMEXHCe"
+}

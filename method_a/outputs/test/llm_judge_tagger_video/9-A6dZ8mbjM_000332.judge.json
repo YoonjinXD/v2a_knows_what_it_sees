@@ -1,0 +1,69 @@
+{
+ "clip_id": "9-A6dZ8mbjM_000332",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9-A6dZ8mbjM_000332.events.json",
+  "video": "9-A6dZ8mbjM_000332.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Scary music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.64, both taggers moderate). No instrument or performer is visible, and the video is a static image of a slot machine screen with an edited overlay, so the music is added in editing. The 'Scary music' event (confidence 0.06, 0.1 and 0.01) is a weak sub-label of the same music and is merged into it."
+  },
+  {
+   "name": "speech (voice-over)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 5.15
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "person speaking",
+   "reason": "Two speech events (confidence 0.59 and 0.64, both taggers moderate) are heard, but the video reports no people on screen and no one speaking. The speech is narration or voice-over, so its source is not shown."
+  }
+ ],
+ "notes": "The slot machine's possible beeps, clicks and whirring are not in the audio events, so they are not listed. The static image with an edited overlay supports treating all sounds as off-screen.",
+ "remove": [
+  "background music",
+  "person speaking"
+ ],
+ "usage": {
+  "input_tokens": 2138,
+  "output_tokens": 867
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hfGM9AZe6QaDbC2J"
+}

@@ -1,0 +1,113 @@
+{
+ "clip_id": "IQFRwjMKOrM_000485",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IQFRwjMKOrM_000485.events.json",
+  "video": "IQFRwjMKOrM_000485.video_tags.json",
+  "caption": "IQFRwjMKOrM_000485.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.3,
+     "end": 4.65
+    },
+    {
+     "start": 4.8,
+     "end": 6.2
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is well supported by both taggers (confidence about 0.5 to 0.7) and by the caption's speech=true, with no voice-over flagged. The video shows one person who is moving and not speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "gunshot or bang",
+   "audioset_labels": [
+    "Cap gun"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cap gun",
+   "reason": "The Cap gun tagger event is very weak (confidence 0.13, both models low), but the caption describes a loud bang at the same point. The evidence conflicts, so it is kept as uncertain."
+  },
+  {
+   "name": "speech (brief, weak)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.2,
+     "end": 7.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event with confidence 0.27 where PANNs gives only 0.01, so it is heard by only one tagger and is not believed."
+  },
+  {
+   "name": "animal sound (weak)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A very brief event with confidence 0.14 and low scores from both taggers. The caption does not mention any animal, so the evidence is too weak."
+  }
+ ],
+ "notes": "Child speech overlapping the 4.8 to 6.2 s speech was merged into the speech group. The only visible person is moving and not speaking, so the speech is judged off-screen and removed. The caption's bang is kept as uncertain because the tagger evidence is weak.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2807,
+  "output_tokens": 1643
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVzZ6eJrHV4xVzhs"
+}

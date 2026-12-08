@@ -1,0 +1,44 @@
+{
+ "clip_id": "0Rqa18lmDtw_000153",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0Rqa18lmDtw_000153.events.json",
+  "video": "0Rqa18lmDtw_000153.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Motorcycle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "motorcycle being ridden through the parking lot",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Vehicle (0.0-10.0s) and Motorcycle (0.3-10.0s) are hierarchy duplicates describing one sound, both heard by both taggers across the clip. The motorcycle is visibly riding through the scene for the whole clip, so the source is on screen. Confidence is low (0.34 and 0.23), but the agreement across taggers and the visible source support keeping it."
+  }
+ ],
+ "notes": "Only one distinct sound. The Vehicle and Motorcycle events were merged. No speech, music or other events were tagged, and the video shows no people speaking or singing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2080,
+  "output_tokens": 540
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h5YP92qzqt62DquZ"
+}

@@ -1,0 +1,65 @@
+{
+ "clip_id": "0x9TnOQ5Nhw_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0x9TnOQ5Nhw_000020.events.json",
+  "video": "0x9TnOQ5Nhw_000020.video_tags.json",
+  "caption": "0x9TnOQ5Nhw_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "pigeon cooing",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Coo",
+    "Pigeon, dove"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.45
+    }
+   ],
+   "visible_source": "pigeons moving around in a confined space with a bird cage visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pigeon cooing",
+   "reason": "Pigeon, dove (0.65) and Bird (0.77) cover the whole clip and the caption describes pigeon cooing; the video shows pigeons, so the source is visible."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is a brief 0.95 s event with low confidence (0.35, PANNs 0.21), and the caption's yes/no check reports no speech while the video shows no people."
+  }
+ ],
+ "notes": "The caption's mention of a man speaking and of a separate bird chirp is not supported by the speech answer or by the tagger events, so the chirp is not listed as its own sound and is treated as part of the pigeon sound. No voice-over or background music was reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2614,
+  "output_tokens": 455
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgetBBb9hevcRL4s"
+}

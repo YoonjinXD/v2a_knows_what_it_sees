@@ -1,0 +1,48 @@
+{
+ "clip_id": "WxFEd6umyB0_000001",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "WxFEd6umyB0_000001.events.json",
+  "video": "WxFEd6umyB0_000001.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hissing (snake)",
+   "audioset_labels": [
+    "Hiss",
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "snake coiled on sand, possibly hissing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing",
+   "reason": "Tagger confidence is low (0.1 to 0.33) and the two taggers disagree, e.g. BEATS scores the Snake event 0.59 while PANNs gives 0.07. A snake is visible and hissing is a plausible sound from it, so the evidence conflicts and the sound is not removed."
+  }
+ ],
+ "notes": "Hiss and Snake events are treated as one sound because both describe a snake hissing. The 7.05-7.7 s event is very weak and may be a false detection on its own. The video has an edited overlay, but the snake is the only visible source, so nothing here is clearly off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2050,
+  "output_tokens": 835
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKhhD8mHizTP5pFo"
+}

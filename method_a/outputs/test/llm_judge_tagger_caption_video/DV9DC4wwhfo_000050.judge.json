@@ -1,0 +1,154 @@
+{
+ "clip_id": "DV9DC4wwhfo_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DV9DC4wwhfo_000050.events.json",
+  "video": "DV9DC4wwhfo_000050.video_tags.json",
+  "caption": "DV9DC4wwhfo_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dishes and cutlery clanging",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Cutlery, silverware"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "hand with chopsticks and pan on stove",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dishes clanging",
+   "reason": "Taggers hear dishes and cutlery at moderate-low confidence, and the caption describes dish clanging throughout the clip. The video shows a hand stirring food in a pan with chopsticks, so the clanging has a visible kitchen source."
+  },
+  {
+   "name": "stirring",
+   "audioset_labels": [
+    "Stir"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "hand stirring food in pan",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "stirring food",
+   "reason": "Stir events are heard at low confidence across three spans, the caption mentions stirring, and the video shows a person stirring food in a pan."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is heard from 2.25 to 6.7 s, and the caption's yes/no answers confirm speech with no voice-over flag. The video shows one person stirring who is not speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "frying and sizzle",
+   "audioset_labels": [
+    "Frying (food)",
+    "Sizzle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "frying food",
+   "reason": "Both labels are brief, very low confidence (0.06 to 0.07), and the caption does not mention frying or sizzling."
+  },
+  {
+   "name": "rasping sound",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rasping sound",
+   "reason": "Only BEATs hears this brief event (0.6) and PANNs scores it 0.0, and the caption does not mention it."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "indoor room ambience",
+   "reason": "A brief, low-confidence (0.09) ambient label that the caption does not support."
+  }
+ ],
+ "notes": "No music was reported by the taggers or the caption, so no background score is listed. The speech is judged off-screen because the only visible person is not speaking, but a person could be talking off-camera, so the verdict depends on that reading.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3146,
+  "output_tokens": 2003
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwumupnXAD6mmnYPT"
+}

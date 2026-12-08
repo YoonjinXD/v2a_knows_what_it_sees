@@ -1,0 +1,154 @@
+{
+ "clip_id": "RQvbm3l3wmA_000110",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RQvbm3l3wmA_000110.events.json",
+  "video": "RQvbm3l3wmA_000110.video_tags.json",
+  "caption": "RQvbm3l3wmA_000110.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "drum set being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Several taggers agree on drum sounds from 0.95 to 4.5 s, the caption describes drums, and the video shows a drum set being played in that time range."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "drum set and bass guitar being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports rock music with drums, guitar and piano, and the caption says it is not a background score. The video shows a band with a drum set and bass guitar being played, so the music has visible sources."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The tagger (conf 0.53) and the caption both report a man speaking, but the video reports no one speaking or singing on screen and no voice-over is flagged, so the speaker is not shown."
+  },
+  {
+   "name": "early speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Low confidence (0.29) with PANNs at 0.04 and BEATs at 0.54, so the two taggers disagree and the caption does not mention speech here."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech synthesizer",
+   "reason": "Weak and inconsistent (confidence 0.21, PANNs 0.37 vs BEATs 0.04), and the caption does not mention a synthesizer; it probably overlaps the man-speaking event."
+  },
+  {
+   "name": "cymbal",
+   "audioset_labels": [
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cymbal",
+   "reason": "Very low confidence (0.11, PANNs 0.15, BEATs 0.08) and not mentioned by the caption, so it is likely a false detection within the drum passage."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption mentions a whoosh sound but no audio event supports it, and it has no timing, so it is kept as uncertain."
+  }
+ ],
+ "notes": "The drum and music sounds are backed by visible instruments. The speech that taggers and caption report is not visible on screen and is the only sound removed. Speech events from the taggers conflict strongly, so they are treated as false detections rather than removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3217,
+  "output_tokens": 2763
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxC95V7QviyzNe89z"
+}

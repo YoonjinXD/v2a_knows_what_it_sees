@@ -1,0 +1,83 @@
+{
+ "clip_id": "FVk1LVQ5K98_000530",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FVk1LVQ5K98_000530.events.json",
+  "video": "FVk1LVQ5K98_000530.video_tags.json",
+  "caption": "FVk1LVQ5K98_000530.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bee buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.9
+    }
+   ],
+   "visible_source": "bees swarming around the hive frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bee buzzing",
+   "reason": "Three overlapping insect tagger events at 3.4-3.9 s, strongest in BEATs (0.59), match the caption's buzzing and the video showing bees swarming around the hive frame for the whole clip."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech event is strong (0.68) and the caption's free text describes a man speaking, but the caption's yes/no speech answer is false and no voice-over is flagged. The video shows one person who is not speaking on screen, so a voice-over is likely, but the conflicting evidence means it is left in place."
+  },
+  {
+   "name": "power window motor",
+   "audioset_labels": [
+    "Power windows, electric windows"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "power window motor",
+   "reason": "A brief event at 1.6-2.25 s with low confidence (0.1) heard only weakly by PANNs (0.18) and not by BEATs (0.02); the caption's clicking is not clearly this sound and no window or vehicle is visible."
+  }
+ ],
+ "notes": "The caption's free text mentions a man speaking, but its yes/no speech field says no speech, so the speech judgement is left uncertain and not removed. The clicking in the caption has no matching tagger event and was not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2668,
+  "output_tokens": 1521
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2XqS9piJDcLvFdCb"
+}

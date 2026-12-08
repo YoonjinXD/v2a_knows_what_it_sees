@@ -1,0 +1,66 @@
+{
+ "clip_id": "a23vS080B2E_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a23vS080B2E_000100.events.json",
+  "video": "a23vS080B2E_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "waterfall / water flowing",
+   "audioset_labels": [
+    "Waterfall",
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "a small waterfall and water flowing over rocks",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Waterfall and stream labels overlap in meaning and the video shows a waterfall flowing over rocks. Tagger confidence is very low (0.05 to 0.09), with the two models disagreeing, but the visible source makes an on-screen match plausible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers agree on speech at 0.18 confidence for about 1.25 s, but no people are on screen and the scene is an aquarium with no visible speaker. The evidence is too thin to call it off-screen with confidence, so it is kept."
+  }
+ ],
+ "notes": "Speech is the only sound with agreement from both taggers, but its confidence is low and no speaker is visible. The water sound is consistent with the visible waterfall, though its audio evidence is weak.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2144,
+  "output_tokens": 1238
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idK5G4BLV8i8Zh8A"
+}

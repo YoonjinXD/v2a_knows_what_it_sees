@@ -1,0 +1,86 @@
+{
+ "clip_id": "Cefeb2q4KSE_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Cefeb2q4KSE_000110.events.json",
+  "video": "Cefeb2q4KSE_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech at 0.0-5.1s with agreement from both taggers (conf 0.63), but the video shows zero people, no one speaking on screen, and only a gong being struck. The voice has no visible source, so it is likely narration or voice-over."
+  },
+  {
+   "name": "tonal chirp or sine tone",
+   "audioset_labels": [
+    "Chirp tone",
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "Two overlapping hierarchy-duplicate labels with very low confidence (0.11-0.21) and weak, inconsistent scores across the two taggers. The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.15,
+     "end": 7.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief 0.3s event where BEATs scores it 0.59 but PANNs scores it 0.03. The taggers disagree strongly, so the detection is unreliable."
+  }
+ ],
+ "notes": "The gong is visible but no gong sound was tagged, so it is not listed. Only the speech event is a credible sound, and it is removed as off-screen because no speaker is visible.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2257,
+  "output_tokens": 974
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hkURVtS168nvrymq"
+}

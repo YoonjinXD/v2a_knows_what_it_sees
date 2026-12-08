@@ -1,0 +1,82 @@
+{
+ "clip_id": "uR0W234PpW4_000017",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uR0W234PpW4_000017.events.json",
+  "video": "uR0W234PpW4_000017.video_tags.json",
+  "caption": "uR0W234PpW4_000017.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.54
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech across the whole clip (confidence 0.67), and the caption reports a man, a child, and a woman speaking. The video shows only an owl in a cage, with no people on screen and no speaking, so the speech has no visible source."
+  },
+  {
+   "name": "chatter",
+   "audioset_labels": [
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.7,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chatter",
+   "reason": "The Chatter event is brief and inconsistent across models (PANNs 0.02, BEATs 0.56, mean 0.29). The caption does not mention chatter, and it may just be part of the speech."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief, very low-confidence Animal event (PANNs 0.18, BEATs 0.06, mean 0.12) with no support from the caption. An owl is visible, but the detection is too weak to believe."
+  }
+ ],
+ "notes": "The speech is the only sound with solid evidence and is judged off-screen because no people are visible. The owl is visible but no hooting or screeching is detected in the audio.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2462,
+  "output_tokens": 1175
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwytatttAAa21Jsgur"
+}

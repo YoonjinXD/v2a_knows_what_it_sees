@@ -1,0 +1,53 @@
+{
+ "clip_id": "d8bhrEHxJsA_000344",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d8bhrEHxJsA_000344.events.json",
+  "video": "d8bhrEHxJsA_000344.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "engine or vehicle hum",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Engine knocking",
+    "Car",
+    "Idling",
+    "Medium engine (mid frequency)",
+    "Vibration"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "metalworking lathe (a machine, but no car or engine is shown)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "All engine and vehicle labels are weak (mean confidence 0.06 to 0.2) and the car and idling labels are heard by only one model at low scores, so the sound is doubtful. The video shows a lathe, not a vehicle, so these labels do not match what is visible."
+  }
+ ],
+ "notes": "Only one merged sound group after deduplicating the hierarchy overlaps. The lathe's whirring or screeching is not among the tagger labels. Nothing is removed because the detection is judged too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2634,
+  "output_tokens": 928
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNgN2mGDm3UoTuYB"
+}

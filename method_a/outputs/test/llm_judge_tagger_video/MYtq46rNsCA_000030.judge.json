@@ -1,0 +1,63 @@
+{
+ "clip_id": "MYtq46rNsCA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "MYtq46rNsCA_000030.events.json",
+  "video": "MYtq46rNsCA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip with moderate confidence from both taggers (0.53 PANNs, 0.69 BEATs), but no musical instrument or performer is visible. The scene is a cartoon with edited overlays, so the score is most likely added in editing."
+  },
+  {
+   "name": "bleat",
+   "audioset_labels": [
+    "Bleat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bleat",
+   "reason": "A single brief 0.2 s event with only 0.33 confidence. PANNs gives it 0.03 and only BEATs hears it (0.63), and no animal is visible in the scene."
+  }
+ ],
+ "notes": "Speaking characters are on screen, but no speech is tagged, so no speech sound is listed. The music verdict rests on the absence of any visible instrument or performer in an edited cartoon.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2006,
+  "output_tokens": 634
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i8YRBQgjkeaYc196"
+}

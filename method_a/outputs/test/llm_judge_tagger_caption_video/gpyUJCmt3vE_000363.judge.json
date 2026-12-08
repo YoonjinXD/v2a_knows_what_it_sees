@@ -1,0 +1,99 @@
+{
+ "clip_id": "gpyUJCmt3vE_000363",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gpyUJCmt3vE_000363.events.json",
+  "video": "gpyUJCmt3vE_000363.video_tags.json",
+  "caption": "gpyUJCmt3vE_000363.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Trumpet",
+    "Brass instrument",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet is tagged at 1.05-5.85s with strong BEATs support (0.9), and the caption describes a trumpet melody. The video shows a man playing a trumpet. The weak Shofar and wind-instrument onset at 0-1.1s is merged here as the same trumpet sound."
+  },
+  {
+   "name": "music (trumpet melody)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.2,
+     "end": 4.15
+    },
+    {
+     "start": 4.55,
+     "end": 5.85
+    }
+   ],
+   "visible_source": "man playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet melody",
+   "reason": "Both Music events are supported by the caption's music=true and the trumpet melody it describes. The caption says background score is false, and the only visible musical source is the trumpet being played. The caption's mention of a rhythm section is not visible, so it is not treated as a separate sound."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "A single brief event at 3.2-3.85s with confidence 0.07 and BEATs at 0.0. PANNs is only 0.14, and the caption does not mention a horn."
+  },
+  {
+   "name": "ratchet and pawl mechanical click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "The caption describes a mechanical ratchet and pawl sound and a final tick, but no audio event supports either, so there is no timing. Because it is caption-only and unverified, it is not removed."
+  }
+ ],
+ "notes": "The trumpet is visible and is the main sound source. The video has an edited overlay and the caption's claimed rhythm section is not visible. The only audio event that is not on screen is the weak vehicle horn, which is judged a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2886,
+  "output_tokens": 2120
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6EnwVkdA6Q7NubP"
+}

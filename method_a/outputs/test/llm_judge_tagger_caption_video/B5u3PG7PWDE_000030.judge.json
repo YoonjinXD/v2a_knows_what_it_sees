@@ -1,0 +1,72 @@
+{
+ "clip_id": "B5u3PG7PWDE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B5u3PG7PWDE_000030.events.json",
+  "video": "B5u3PG7PWDE_000030.video_tags.json",
+  "caption": "B5u3PG7PWDE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Both taggers detect speech at moderate-to-low confidence (0.39 and 0.28), and the caption confirms speech with no voice-over. The video shows no people on screen, only a toilet in a bathroom stall, so the speech has no visible source."
+  },
+  {
+   "name": "hair dryer",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Only the caption mentions a hair dryer, with no audio event and no timing. No hair dryer is visible, so it may not be present."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Only the caption mentions a woman's laugh and a man's laugh, with no matching audio event and no timing. No people are visible, so the source is unclear and the sound may not be there."
+  }
+ ],
+ "notes": "Running water is suggested by the video (water flowing from the toilet over the whole clip) but has no audio event and is not in the caption, so it is not listed as a sound. The speech events are low-confidence; they may be the laughter the caption describes, but they are kept as speech because the taggers label them that way.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2396,
+  "output_tokens": 1249
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwtXdhK9zRctNuvb6"
+}

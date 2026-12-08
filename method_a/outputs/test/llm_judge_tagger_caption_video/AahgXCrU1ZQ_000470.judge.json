@@ -1,0 +1,114 @@
+{
+ "clip_id": "AahgXCrU1ZQ_000470",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AahgXCrU1ZQ_000470.events.json",
+  "video": "AahgXCrU1ZQ_000470.video_tags.json",
+  "caption": "AahgXCrU1ZQ_000470.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw",
+    "Tools",
+    "Power tool",
+    "Sawing",
+    "Wood"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "chainsaw",
+   "reason": "The caption describes a chainsaw at the start, and the taggers agree on Chainsaw at 0.21 to 0.27 confidence, with weaker Tools, Power tool, Sawing and Wood events inside the same spans. The video shows a person on a roof holding a hose and bag, with no saw visible, so the sound is off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 8.2,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports men speaking with no voice-over, and the Speech events are moderate (0.26 to 0.42). The video shows one person who is not speaking on screen, so the speech comes from people who are not shown."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "The caption mentions a loud bang at the end, but no audio event supports it and it has no timing, so it is too thin to decide."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 0.14 confidence with weak scores from both taggers, and the caption does not mention a vehicle."
+  }
+ ],
+ "notes": "The video mentions possible water dripping and hose hissing, but neither appears in the audio events or the caption, so they were not listed. The chainsaw is judged off-screen despite its modest confidence because the caption and taggers agree and no saw is visible.",
+ "remove": [
+  "chainsaw",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3212,
+  "output_tokens": 2276
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyvKNY67z6tNVYkjT"
+}

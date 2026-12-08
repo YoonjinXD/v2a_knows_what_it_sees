@@ -1,0 +1,46 @@
+{
+ "clip_id": "0u5dddSWuj8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0u5dddSWuj8_000030.events.json",
+  "video": "0u5dddSWuj8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes",
+    "Music",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "person playing bagpipes against a plain wall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes is heard across the whole clip with high BEATs confidence (0.96) and moderate PANNs confidence (0.54). The video shows a person playing bagpipes, so the sound has a visible source. The Music, woodwind and short Musical instrument events are hierarchy duplicates of the same sound and are merged into it."
+  }
+ ],
+ "notes": "Only one distinct sound after merging the overlapping hierarchy labels. The musical instrument event lasting 0.3 s is too brief to count separately and is folded into the bagpipes entry.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2148,
+  "output_tokens": 492
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hMAJtdGLjQvcDDew"
+}

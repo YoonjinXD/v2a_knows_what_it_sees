@@ -1,0 +1,71 @@
+{
+ "clip_id": "RXIRbazT2Rs_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RXIRbazT2Rs_000270.events.json",
+  "video": "RXIRbazT2Rs_000270.video_tags.json",
+  "caption": "RXIRbazT2Rs_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "engine and vehicle noise",
+   "audioset_labels": [
+    "Engine",
+    "Vehicle",
+    "Idling",
+    "Light engine (high frequency)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "engine noise",
+   "reason": "The caption describes a medium engine running followed by a vehicle and a car, and the taggers agree, with Engine at 0.25 confidence over the whole clip and Vehicle at 0.23 from 5.45 s. The video is a static image of a sewing machine on a box with no engine or vehicle depicted, so the source is off-screen."
+  },
+  {
+   "name": "lawn mower",
+   "audioset_labels": [
+    "Lawn mower"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "lawn mower",
+   "reason": "Two Lawn mower events have very low confidence (0.08 and 0.12), with BEATs scoring 0.02 and 0.04 on them. The caption does not mention a mower, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The video is a static image of a sewing machine with no visible sound sources and no people. The caption reports no speech or music. The engine/vehicle sound is supported by both the caption and the taggers, though its confidence is low, and it is judged off-screen because the static image does not depict its source.",
+ "remove": [
+  "engine noise"
+ ],
+ "usage": {
+  "input_tokens": 2886,
+  "output_tokens": 1333
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxraGSXPLdUNrHEv3"
+}

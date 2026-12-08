@@ -1,0 +1,70 @@
+{
+ "clip_id": "Bp6GfJajhF0_000036",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Bp6GfJajhF0_000036.events.json",
+  "video": "Bp6GfJajhF0_000036.video_tags.json",
+  "caption": "Bp6GfJajhF0_000036.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "snake hissing on the forest floor (video, 0-2 s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "hissing sound",
+   "reason": "The caption describes a hissing sound at the start, and the video shows a snake hissing in 0-2 s. The tagger confidence is low (0.26), but the caption and the visible source agree, so the sound is kept."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Canidae, dogs, wolves",
+    "Yip"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "The taggers agree on dog and bark sounds from 6.7 to 10.02 s at moderate confidence (about 0.45), and the caption reports a dog barking. The video shows no dog or other animal, only a forest floor with debris, so the barking is off-screen."
+  }
+ ],
+ "notes": "The overlapping Animal, Dog, Bow-wow, Bark, Domestic animals and Canidae/Yip events were merged into one dog barking sound. The 0-0.95 s Animal event was matched to the caption's hissing and the visible snake. No speech or music is reported by the caption or taggers.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2770,
+  "output_tokens": 1178
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVo9HSz5Xn68oz36"
+}

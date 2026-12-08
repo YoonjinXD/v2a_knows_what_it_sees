@@ -1,0 +1,47 @@
+{
+ "clip_id": "UtZofZjccBs_000290",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UtZofZjccBs_000290.events.json",
+  "video": "UtZofZjccBs_000290.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Reggae",
+    "Afrobeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip (confidence 0.63, both taggers agree), but no instrument or performer is visible; the only person is a snowboarder who is not playing music, so the score was likely added in editing. The Reggae and Afrobeat events are weak genre sub-labels (confidence 0.03 to 0.11) that overlap the same music, so they are merged into it."
+  }
+ ],
+ "notes": "Only one sound survives merging. The weak Reggae and Afrobeat events are treated as hierarchy duplicates of the music rather than separate sounds. No tagger events cover snow, board or jump sounds, so none are listed even though the video shows a snowboarder.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2181,
+  "output_tokens": 744
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iAHDB2U7xrGv3fZG"
+}

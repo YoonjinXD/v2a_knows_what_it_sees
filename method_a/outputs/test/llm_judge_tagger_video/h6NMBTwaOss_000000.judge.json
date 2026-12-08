@@ -1,0 +1,102 @@
+{
+ "clip_id": "h6NMBTwaOss_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h6NMBTwaOss_000000.events.json",
+  "video": "h6NMBTwaOss_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train or rail vehicle sound",
+   "audioset_labels": [
+    "Railroad car, train wagon",
+    "Train",
+    "Rail transport",
+    "Subway, metro, underground",
+    "Clickety-clack",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 0.5
+    },
+    {
+     "start": 1.6,
+     "end": 3.5
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train-related labels are low confidence (mostly 0.1 to 0.3), often heard by only one tagger (PANNs 0.0 on the first event), and no train or rail vehicle is visible in the bowling alley scene."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 3.45,
+     "end": 4.5
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at several points by both taggers, but the only person visible is bowling and the video reports no one speaking on screen, and the edited overlay suggests narration."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at the end, with BEATs at 0.46 but PANNs at only 0.12, and no musical instrument visible; the evidence is too thin to decide whether it is added music."
+  }
+ ],
+ "notes": "The train-like events are weak and inconsistent, so they are treated as likely false detections. The speech events are judged off-screen because the only visible person is bowling and is not speaking. The brief music event is left uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2975,
+  "output_tokens": 1532
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iaaZEen2JaGtmhzr"
+}

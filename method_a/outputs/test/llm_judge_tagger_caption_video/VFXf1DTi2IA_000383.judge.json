@@ -1,0 +1,103 @@
+{
+ "clip_id": "VFXf1DTi2IA_000383",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VFXf1DTi2IA_000383.events.json",
+  "video": "VFXf1DTi2IA_000383.video_tags.json",
+  "caption": "VFXf1DTi2IA_000383.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric shaver buzzing",
+   "audioset_labels": [
+    "Electric shaver, electric razor"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "electric shaver buzzing",
+   "reason": "Both taggers give moderate confidence (about 0.46 to 0.48) and the caption describes a shaver buzzing. The video shows a person manipulating a device, which could be a shaver, but no shaver is clearly identified, so the source is not confirmed on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief event at 0.28 confidence, heard only by BEATs (PANNs gives 0.02). The caption reports no speech and the video shows no one speaking."
+  },
+  {
+   "name": "indoor room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Weak environmental tags (0.15 to 0.18 confidence) that the caption does not mention. They are too inconsistent to treat as a real sound."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "person manipulating a device (possible clicking per video)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "The caption describes a short sharp sound and a clicking sound, with no matching audio event. The video lists clicking as a possible sound of the manipulated device, but this is too thin to decide, and it has no timing."
+  }
+ ],
+ "notes": "The shaver is the main sound, but the video does not clearly show a shaver, so it is left as uncertain and not removed. Speech and room tags are weak and judged as false detections. The clicking sound has no timing and is only caption-supported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2712,
+  "output_tokens": 1283
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxoMTFu4je6ubFWC9"
+}

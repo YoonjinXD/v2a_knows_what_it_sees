@@ -1,0 +1,109 @@
+{
+ "clip_id": "ZS7bf3avohU_000001",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZS7bf3avohU_000001.events.json",
+  "video": "ZS7bf3avohU_000001.video_tags.json",
+  "caption": "ZS7bf3avohU_000001.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or animal call",
+   "audioset_labels": [
+    "Animal",
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "Animal and Bird events at 2.25-3.2 s have very low confidence (0.10-0.13), with PANNs and BEATs both weak, and the caption does not mention birds or animals. The evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "siren",
+   "reason": "Civil defense siren and Siren events at 5.9-8.95 s (confidence about 0.4, both taggers agree) match the caption's long loud siren. The video is a static image of a tall structure on a hill with no visible siren or vehicle, so the source is not shown."
+  },
+  {
+   "name": "saxophone or woodwind music",
+   "audioset_labels": [
+    "Music",
+    "Saxophone",
+    "Wind instrument, woodwind instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone music",
+   "reason": "Music, Saxophone, Wind instrument and Musical instrument events at 8.55-10.01 s are heard only by BEATs (0.54-0.65), while PANNs scores them 0.00-0.02. The caption reports no music and no instrument is visible, so the detection is inconsistent."
+  },
+  {
+   "name": "impact sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption describes a brief sharp impact at the start, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched squeal",
+   "reason": "The caption describes a brief high-pitched squeal, but no audio event supports it and it has no timing. It may not be present, so it is kept."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay and no visible sound sources. The siren is the only well-supported sound and is judged off-screen. The bird and music detections are weak, single-model or inconsistent, so they are marked false_detection and not removed.",
+ "remove": [
+  "siren"
+ ],
+ "usage": {
+  "input_tokens": 2839,
+  "output_tokens": 1609
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxJb4wDNYbfZxkVTg"
+}

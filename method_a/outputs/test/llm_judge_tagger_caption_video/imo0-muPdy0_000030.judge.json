@@ -1,0 +1,98 @@
+{
+ "clip_id": "imo0-muPdy0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "imo0-muPdy0_000030.events.json",
+  "video": "imo0-muPdy0_000030.video_tags.json",
+  "caption": "imo0-muPdy0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Purr",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 3.2,
+     "end": 3.5
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "cat being petted by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Purr and cat events from both taggers over 5.1-10.01 s, with a Cat tag and visible cat; the caption also reports a cat purring. The 0-1.3 s Animal/Dog cluster is weak (Dog conf 0.19, BEATS 0.02) and is treated as part of the same cat sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption's speech answer is yes and it describes a man speaking, but no tagger detected speech. Voice-over is no and the one visible person is not speaking on screen, so the evidence conflicts."
+  },
+  {
+   "name": "person sneezing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "The caption mentions a sneeze at the start, but no audio event supports it and it has no timing. It may not be present."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption mentions a camera clicking, but no audio event supports it and it has no timing. No camera is visible in the video description."
+  }
+ ],
+ "notes": "The cat purring is on screen and kept. The speech and the sneeze and click mentions are caption-only with no tagger support, so none are removed. The weak 0-1.3 s dog-related events were folded into the cat sound rather than judged separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3069,
+  "output_tokens": 1843
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzLNpqJNw1JW1DHEe"
+}

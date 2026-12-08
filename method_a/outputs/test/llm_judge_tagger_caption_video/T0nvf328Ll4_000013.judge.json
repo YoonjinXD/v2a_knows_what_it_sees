@@ -1,0 +1,146 @@
+{
+ "clip_id": "T0nvf328Ll4_000013",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T0nvf328Ll4_000013.events.json",
+  "video": "T0nvf328Ll4_000013.video_tags.json",
+  "caption": "T0nvf328Ll4_000013.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster or fowl crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Crowing, cock-a-doodle-doo",
+    "Bird",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "Several taggers agree on fowl or rooster crowing at 8.65-10.01 s with moderate confidence (about 0.42-0.44), and the caption describes a high-pitched crowing. The only visible animal is a cow, so no visible source produces it."
+  },
+  {
+   "name": "high-pitched squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal squeal",
+   "reason": "The caption describes a loud squeal repeated several times, but no audio event supports it and it has no timing. A cow is visible, so the source is unclear and it is not removed."
+  },
+  {
+   "name": "snort",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal snort",
+   "reason": "The caption mentions a snort, but no audio event supports it and it has no timing. A cow is visible, so it could be on-screen; it is not removed."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "cow (visible, could be mooing)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A single brief event at 6.4-7.35 s with low confidence (0.15), and both taggers are weak (0.11 and 0.19). The caption does not mention it."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.2,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "One brief event at 4.2-4.6 s with confidence 0.27 that is inconsistent between taggers (PANNs 0.01, BEATs 0.53). The caption reports no speech and no person is on screen."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "A single event at 1.9-2.55 s with very low confidence (0.06, panns 0.12, beats 0.01). The caption does not mention it and no person is visible."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "A single brief event at 4.8-5.1 s with very low confidence (0.08). The caption does not mention it and no person is visible."
+  }
+ ],
+ "notes": "The clip shows only a cow in a grassy field. The strongest detected sound is a rooster-like crowing at 8.65-10.01 s, which no visible source produces, so it is removed. The caption's squeal and snort have no audio timing and are kept as uncertain. The video has an edited overlay, which is noted but does not change the verdicts.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 3005,
+  "output_tokens": 2318
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxsKNYn7sW4tQHnm6"
+}

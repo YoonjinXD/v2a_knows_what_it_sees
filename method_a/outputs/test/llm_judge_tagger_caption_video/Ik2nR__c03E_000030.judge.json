@@ -1,0 +1,70 @@
+{
+ "clip_id": "Ik2nR__c03E_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ik2nR__c03E_000030.events.json",
+  "video": "Ik2nR__c03E_000030.video_tags.json",
+  "caption": "Ik2nR__c03E_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and howling",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Howl",
+    "Canidae, dogs, wolves",
+    "Yip",
+    "Whimper (dog)",
+    "Bow-wow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a dog sitting on a rug, looking up and moving its head",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and domestic animal labels are strong (0.63 to 0.66 for the main Dog events) and both taggers agree across the clip. The caption describes barks and howls, and the video shows a dog that could produce them. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 0.24 confidence, with PANNs at only 0.14. The caption reports no speech and there are no people on screen, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "Dog vocalization events were merged into one sound spanning the clip. The caption and video both support a dog, which is visible on screen. No music was reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3793,
+  "output_tokens": 720
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxm7rxkzH5KN1sJe7"
+}

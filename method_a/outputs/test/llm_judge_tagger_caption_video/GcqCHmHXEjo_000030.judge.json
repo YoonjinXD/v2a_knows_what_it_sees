@@ -1,0 +1,79 @@
+{
+ "clip_id": "GcqCHmHXEjo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GcqCHmHXEjo_000030.events.json",
+  "video": "GcqCHmHXEjo_000030.video_tags.json",
+  "caption": "GcqCHmHXEjo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Theme music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "musicians playing violin, cello, piano and drums in a recording studio",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly detected by both taggers over the whole clip and the caption confirms music. Instruments are visible, but the video is a static image with an edited overlay, the caption describes guitar and bass that are not listed as visible, and the caption calls it non-score music, so the source is unclear. The weak Theme music and Musical instrument events are merged into this sound."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a car engine at the start, but no audio event supports it and no vehicle is visible in the video. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "The caption mentions a car horn honking, but no audio event supports it and no vehicle is visible. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "passing car",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car passing",
+   "reason": "The caption mentions a car passing by, but no audio event supports it and the video shows a recording studio, not a road. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Video is a static image of a recording studio, which conflicts with the caption's car sounds and road-trip description. Car sounds are caption-only and are kept as uncertain. No speech is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2608,
+  "output_tokens": 1815
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzgD8821iRhwFyWgd"
+}

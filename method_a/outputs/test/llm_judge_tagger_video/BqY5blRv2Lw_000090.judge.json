@@ -1,0 +1,113 @@
+{
+ "clip_id": "BqY5blRv2Lw_000090",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BqY5blRv2Lw_000090.events.json",
+  "video": "BqY5blRv2Lw_000090.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (confidence 0.65), but no performer or instrument is clearly playing on screen. The vision output lists 'm10g' as a musical instrument, though it appears to be labeled equipment, so the evidence conflicts."
+  },
+  {
+   "name": "organ or keyboard",
+   "audioset_labels": [
+    "Organ",
+    "Electronic organ",
+    "Musical instrument",
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "Organ and electronic organ labels are brief and low-confidence (0.07 to 0.17), and the taggers disagree. No keyboard is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "saxophone or woodwind",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "start": 2.9,
+     "end": 3.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "Short events at low confidence (0.09 to 0.33), with BEATs scoring far above PANNs on most of them. No wind instrument is visible, so the evidence is inconsistent."
+  },
+  {
+   "name": "wedding music",
+   "audioset_labels": [
+    "Wedding music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wedding music",
+   "reason": "A single brief event with confidence 0.12, where both taggers score it weakly. It is likely a hierarchy duplicate of the background music, and the evidence is too thin to believe on its own."
+  }
+ ],
+ "notes": "The clip has one likely music bed with weak, inconsistent instrument tags. Music is uncertain rather than off-screen because the vision output lists a possible instrument (m10g). Nothing is removed because no sound is confidently off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2732,
+  "output_tokens": 1633
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXLDgU6CSrT59FC9"
+}

@@ -1,0 +1,88 @@
+{
+ "clip_id": "VtuRGKGr3_Y_000008",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VtuRGKGr3_Y_000008.events.json",
+  "video": "VtuRGKGr3_Y_000008.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Emergency vehicle",
+    "Siren",
+    "Ambulance (siren)",
+    "Police car (siren)",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.1
+    },
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "police cars and emergency vehicles with flashing blue lights on a nighttime street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Several siren and emergency-vehicle labels overlap across both taggers over the same windows, and the video shows police cars with flashing lights, so the siren has a visible source."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "multiple moving vehicles on the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car labels are weak (confidence 0.21 and 0.09), but the video shows moving vehicles for the whole clip, so the sound is plausibly on-screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.95,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event of 0.25 seconds with PANNs confidence 0.01 and only BEATs at 0.54, so the audio evidence is inconsistent and too weak to believe."
+  }
+ ],
+ "notes": "Sirens and vehicle sounds are visible in the scene; the only weak detection is a brief music event heard by one tagger. No sound was marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2731,
+  "output_tokens": 1244
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iUdSk281mwKVVK5c"
+}

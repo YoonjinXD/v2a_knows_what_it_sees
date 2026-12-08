@@ -1,0 +1,115 @@
+{
+ "clip_id": "JsZN_AE3OPY_000081",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JsZN_AE3OPY_000081.events.json",
+  "video": "JsZN_AE3OPY_000081.video_tags.json",
+  "caption": "JsZN_AE3OPY_000081.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "five people seated in a room playing instruments, a violin is visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tagger fires over the whole clip (confidence 0.61, both models), and the caption describes a violin and piano piece with music present. The video shows people playing instruments, including a visible violin, so the music has an on-screen source."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "visible violin being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Two brief violin events with low confidence (0.11 and 0.17), but the caption describes a violin and a violin is visible in the video, so the sound has a visible source."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Choir",
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing and Choir events are weak (confidences 0.08 to 0.16), inconsistent across models, and the video shows no one singing; the caption reports no speech and the description only mentions instruments."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "people playing instruments",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Two weak Musical instrument events (confidences 0.11 and 0.2) overlap the music and the visible instrument playing, so they are consistent with on-screen instruments."
+  }
+ ],
+ "notes": "The caption's description of a door opening and closing is not supported by any audio event and no door is visible, so it was not listed as a sound; it is not a tagger sound and there is no timing. Nothing is removed because the instrumental music and violin have visible sources.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2949,
+  "output_tokens": 812
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxxmqwrDmgFT3Xkmu"
+}

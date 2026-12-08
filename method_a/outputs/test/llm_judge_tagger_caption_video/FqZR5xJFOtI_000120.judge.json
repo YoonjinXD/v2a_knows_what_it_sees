@@ -1,0 +1,58 @@
+{
+ "clip_id": "FqZR5xJFOtI_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FqZR5xJFOtI_000120.events.json",
+  "video": "FqZR5xJFOtI_000120.video_tags.json",
+  "caption": "FqZR5xJFOtI_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Croak",
+    "Frog"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "frog croaking",
+   "reason": "Both taggers hear croaking across the whole clip (Frog confidence 0.51, PANNs 0.71; Croak is weaker at 0.25) and the caption describes a frog croaking. The video shows only water, grass and small fish, with no frog visible, so the source is off-screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions bird chirping, with no matching audio event and no timing. No bird is visible in the video, but the sound may not be present, so it is left uncertain and not removed."
+  }
+ ],
+ "notes": "The two frog tagger labels are merged into one sound. The video description mentions possible gurgling and rustling for the water and grass, but no tagger or caption support for them, so they are not listed. The video has an edited overlay, which does not change the frog verdict.",
+ "remove": [
+  "frog croaking"
+ ],
+ "usage": {
+  "input_tokens": 2415,
+  "output_tokens": 835
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux12YkGZdicWH8ECYe"
+}

@@ -1,0 +1,63 @@
+{
+ "clip_id": "UxBvDjoU8JI_000067",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UxBvDjoU8JI_000067.events.json",
+  "video": "UxBvDjoU8JI_000067.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across most of the clip at moderate confidence (0.64, both taggers agree), but the video shows no people (count 0, nobody speaking on screen) and only a hand holding a lit match. The voice must come from narration or voice-over, so it is off-screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief 0.3-second event at very low confidence (0.12, 0.13 and 0.12 from the two taggers) with no visible instrument or music source. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The speech event is the only substantive sound. Its removal depends on the voice being narration rather than a visible speaker, which the video description supports. The flame crackle mentioned as a possible sound is not in the audio events, so it is not listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 1995,
+  "output_tokens": 636
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKhnruxAXG22YUnq"
+}

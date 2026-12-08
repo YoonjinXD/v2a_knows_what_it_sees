@@ -1,0 +1,67 @@
+{
+ "clip_id": "pUn8YqN2meU_000059",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pUn8YqN2meU_000059.events.json",
+  "video": "pUn8YqN2meU_000059.video_tags.json",
+  "caption": "pUn8YqN2meU_000059.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument / trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Saxophone",
+    "Clarinet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing trumpet indoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet playing",
+   "reason": "Tagger events for brass and trumpet span the clip at low-to-moderate confidence, and the caption describes trumpet and brass playing; the video shows a woman playing a trumpet, so the source is visible."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tagger fires over the whole clip at 0.37 confidence and the caption describes a pop cover with a trumpet melody, but the trumpet is the visible source, so the music may be the same performance rather than added music; background_score is false, so it is not clearly off-screen."
+  }
+ ],
+ "notes": "Trumpet is the only visible source and matches the caption. Clarinet, saxophone and woodwind events are low-confidence hierarchy or misclassification noise and are merged into the trumpet sound. The short trumpet event at 9.65-9.95 s is heard mainly by BEATs and is consistent with the same performance. No speech is reported, so no voice-over is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3156,
+  "output_tokens": 537
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhCoDwnx52veLdnr"
+}

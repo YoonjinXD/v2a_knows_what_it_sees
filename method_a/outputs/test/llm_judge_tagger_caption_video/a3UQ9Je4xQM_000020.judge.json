@@ -1,0 +1,78 @@
+{
+ "clip_id": "a3UQ9Je4xQM_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "a3UQ9Je4xQM_000020.events.json",
+  "video": "a3UQ9Je4xQM_000020.video_tags.json",
+  "caption": "a3UQ9Je4xQM_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is tagged across the whole clip (confidence 0.62, both taggers agree) and the caption describes a woman speaking with no voice-over flag. The video shows no people, and the dog is not speaking, so the speaker is not on screen."
+  },
+  {
+   "name": "dog growling",
+   "audioset_labels": [
+    "Dog",
+    "Domestic animals, pets",
+    "Animal",
+    "Growling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "dog sitting on a black leather couch",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog growling",
+   "reason": "Four overlapping animal labels have low confidence (about 0.3), but the caption also reports a dog growling and a dog is clearly visible on the couch, so the sound is plausibly from the on-screen dog."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Only the caption mentions a sneeze and no audio event supports it, so it has no timing and may not be present. It is never removed."
+  }
+ ],
+ "notes": "The speech is the main candidate for removal because no speaker is visible. The caption's voice-over flag is false, so the speech is treated as off-screen speech rather than a voice-over. The dog sound is kept because the caption and the visible dog agree despite low tagger confidence.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2620,
+  "output_tokens": 1128
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9uT3GoVPyHxyUJE"
+}

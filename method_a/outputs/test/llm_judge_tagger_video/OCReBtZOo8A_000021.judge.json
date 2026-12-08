@@ -1,0 +1,49 @@
+{
+ "clip_id": "OCReBtZOo8A_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OCReBtZOo8A_000021.events.json",
+  "video": "OCReBtZOo8A_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "black and white cow",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Three tagger labels from both PANNs and BEATs mark two moo events, and the vision description shows a cow in the frame, so the source is depicted. The video is a static image with an edited overlay, but the cow itself is shown, so the sound is not off-screen."
+  }
+ ],
+ "notes": "The vision model's visible_sound_sources list is empty even though a cow is described as the scene subject, so the empty list is treated as a parsing gap rather than evidence against the source. Static-image rule applies only to sources not depicted; here the depicted cow matches the moo sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2220,
+  "output_tokens": 545
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjJXUoisjvhtTkS"
+}

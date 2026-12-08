@@ -1,0 +1,101 @@
+{
+ "clip_id": "YsUCzO0gfro_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YsUCzO0gfro_000060.events.json",
+  "video": "YsUCzO0gfro_000060.video_tags.json",
+  "caption": "YsUCzO0gfro_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog or animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Three overlapping animal labels at low confidence (0.19 to 0.23), with PANNs at about 0.35 but BEATs at only 0.04 to 0.12. The caption does not mention animals, and the video shows only an indoor person, so the detection is too weak to trust."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Laughter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption describes a man and then a woman laughing, but the tagger confidence is low (0.15). The only visible person is speaking, so it is unclear whether the laughter comes from someone on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person in hoodie speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected with confidence 0.56 (BEATs 0.75), and the caption confirms speech without voice-over. The video shows a person who is speaking on screen."
+  },
+  {
+   "name": "cough or throat clearing",
+   "audioset_labels": [
+    "Throat clearing",
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Two brief, low-confidence vocal events (0.17 and 0.22) overlap in time. The caption does not mention them and only one tagger weights the cough strongly, so they are likely false detections."
+  }
+ ],
+ "notes": "Speech dominates the clip and is on screen. The laughter is caption-supported but weakly tagged, so it is left uncertain and not removed. No music is detected or reported. The video has an edited overlay, but it does not affect the sound judgments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2715,
+  "output_tokens": 1624
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz7UmfppfTrWCM1us"
+}

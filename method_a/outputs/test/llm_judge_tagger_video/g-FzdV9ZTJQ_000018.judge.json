@@ -1,0 +1,66 @@
+{
+ "clip_id": "g-FzdV9ZTJQ_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g-FzdV9ZTJQ_000018.events.json",
+  "video": "g-FzdV9ZTJQ_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 2.1,
+     "end": 2.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief events with low confidence (0.27); PANNs scores are very low (0.11 and 0.02) and only BEATs hears them moderately. No people are on screen, so the detection is too weak to trust."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car are hierarchy duplicates of one brief event with very low confidence (0.11 and 0.08) and weak scores from both taggers. No vehicle is visible in the kitten scene."
+  }
+ ],
+ "notes": "The clip shows kittens on blankets with no people, and the video has an edited overlay. The only audio detections are weak, brief, and inconsistent between taggers, so both sounds are judged false detections and none is removed. The kittens' possible sounds (purring, mewing) were not tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2135,
+  "output_tokens": 854
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGiux2j1ZZEPJt5k"
+}

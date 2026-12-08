@@ -1,0 +1,95 @@
+{
+ "clip_id": "bQOqX1W3ejA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bQOqX1W3ejA_000030.events.json",
+  "video": "bQOqX1W3ejA_000030.video_tags.json",
+  "caption": "bQOqX1W3ejA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.75
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strong from 5.1 to 10.01 s (both taggers at 0.55) and the caption confirms a man speaking with no voice-over. The 3.2 to 3.75 s event is weak (PANNs 0.13) but is the same label. The video shows two people but reports no one speaking on screen, so the source cannot be confirmed as visible or off-screen."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sneezing",
+   "reason": "Only the caption mentions sneezes with no matching audio event and no timing, so it may not be present. The video shows no sneezing person, so it is never removed."
+  },
+  {
+   "name": "typewriter",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "A brief 0.3 s event at confidence 0.3, heard only by BEATs (0.6) with PANNs at 0.0. The caption does not mention typewriting and the video shows no typewriter."
+  },
+  {
+   "name": "coin dropping",
+   "audioset_labels": [
+    "Coin (dropping)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "coin dropping",
+   "reason": "A 0.2 s event at confidence 0.29, heard only by BEATs (0.59) with PANNs at 0.0. The caption and video do not support a coin drop."
+  }
+ ],
+ "notes": "The video shows a vet examining a dog, which is consistent with a sneeze and petting but has no visible source for the speech, so the speech verdict is left uncertain. Petting and breathing sounds were suggested by the video description but no audio events or caption support them, so they were not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2550,
+  "output_tokens": 1847
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxSmiaTpcJdMqQE2G"
+}

@@ -1,0 +1,103 @@
+{
+ "clip_id": "ytDgv2MUbow_000052",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ytDgv2MUbow_000052.events.json",
+  "video": "ytDgv2MUbow_000052.video_tags.json",
+  "caption": "ytDgv2MUbow_000052.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "classical music",
+   "reason": "Music is detected across the whole clip (Music conf 0.63, both taggers) and the caption confirms instrumental music that is not a background score. The video shows a group of musicians with a clarinet and sheet music stands, but no visible player matches the violin or cello the caption describes, so the source cannot be confirmed."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Bowed string instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 6.7
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violin events are weak (confidence about 0.2 to 0.28) but both taggers agree and the caption describes a violin solo. The video lists only clarinets as visible sound sources, so the evidence conflicts."
+  },
+  {
+   "name": "string section",
+   "audioset_labels": [
+    "Orchestra",
+    "String section",
+    "Cello"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "string section",
+   "reason": "Orchestra, String section and Cello events are low confidence (0.09 to 0.21) but the caption mentions a string section and cello. No visible string player is reported, so the evidence is too thin to decide."
+  },
+  {
+   "name": "guitar strumming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "The caption mentions guitar strumming chords, but no audio event supports it and the video shows no guitar, so it may not be present."
+  }
+ ],
+ "notes": "Most tagger events are low-confidence hierarchy duplicates of one instrumental music sound. Nothing is removed because the visible musicians' instruments (clarinet) do not clearly match the audible violin and cello, and this conflict is left as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3307,
+  "output_tokens": 1977
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfiSxwgeWXT2a7ZD"
+}

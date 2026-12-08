@@ -1,0 +1,65 @@
+{
+ "clip_id": "g9MeGil2Kys_000057",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "g9MeGil2Kys_000057.events.json",
+  "video": "g9MeGil2Kys_000057.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crushing sound",
+   "reason": "Two Crushing events with low confidence (0.16 and 0.14); PANNs scores 0.32 and 0.27 but BEATs is near zero (0.01), so only one tagger hears it weakly. A play-doh squeeze would be on-screen if real, but the audio evidence is too weak to trust."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "hands molding and shaping play-doh on the white surface",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "Clicking is heard in both taggers (PANNs 0.39, BEATs 0.25, mean 0.32) over 1.6 s. Hands are visibly manipulating play-doh and toy figures, a plausible source of the sound."
+  }
+ ],
+ "notes": "No speech, music, or off-screen sources are reported. The video shows only hands and play-doh, and there is no person or instrument on screen. Only the clicking event has reasonable support, and nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2104,
+  "output_tokens": 1132
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ioE4S5Rg1gNotjov"
+}

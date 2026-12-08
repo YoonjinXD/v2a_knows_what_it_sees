@@ -1,0 +1,90 @@
+{
+ "clip_id": "1ZwVoNUvaAE_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1ZwVoNUvaAE_000000.events.json",
+  "video": "1ZwVoNUvaAE_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit and percussion",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Drum roll",
+    "Percussion",
+    "Snare drum",
+    "Bass drum",
+    "Rimshot",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummers in red uniforms playing snare drum, drums and tambourine",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-family labels from both taggers cover the whole drum span, and the video shows five drummers playing a snare drum and other drums, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drummers playing; no non-percussion instrument is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is heard over the same span as the drums, which are visible, but it could be a separate score added in editing, and the tagger gives only moderate confidence."
+  },
+  {
+   "name": "wood block",
+   "audioset_labels": [
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 3.6
+    },
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wood block",
+   "reason": "Two brief wood block events with low confidence (0.27 and 0.11); PANNs scores 0.0 and 0.11, so the evidence is weak and inconsistent."
+  }
+ ],
+ "notes": "The many low-confidence drum-family events are merged into one drum sound because the drummers are visible. Music is left uncertain and not removed, so no sound is removed in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2813,
+  "output_tokens": 1337
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h44JkpjfeZm5QSqL"
+}

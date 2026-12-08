@@ -1,0 +1,83 @@
+{
+ "clip_id": "KRE27QNl7Qs_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KRE27QNl7Qs_000021.events.json",
+  "video": "KRE27QNl7Qs_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard for 0-2 s with moderate confidence (0.57, both taggers agree). The single person on screen is not speaking or singing, and no speech source is visible, so this is likely narration or voice-over."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping hierarchy labels cover one brief event at 2.25-3.85 s with very low confidence (0.12-0.17). BEATs scores 0.0 on all three, so only PANNs weakly hears it and the detection is not reliable."
+  },
+  {
+   "name": "dishes clinking",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clinking",
+   "reason": "One brief event at 4.8-5.45 s with confidence 0.07, and BEATs gives 0.01. The audio evidence is too weak to believe the sound is present, and no dishes are visible."
+  }
+ ],
+ "notes": "Only the opening speech is a confident detection. The insect and dish events are weak, single-model or near-silent detections. The visible sources (pouring paint, paint can lid, dripping paint) do not match these labels, so they are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2221,
+  "output_tokens": 915
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gzq5W5em1FNETD58"
+}

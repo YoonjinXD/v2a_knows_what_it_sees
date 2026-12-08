@@ -1,0 +1,105 @@
+{
+ "clip_id": "KuLE8odpCc8_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KuLE8odpCc8_000100.events.json",
+  "video": "KuLE8odpCc8_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.6
+    },
+    {
+     "start": 3.3,
+     "end": 5.15
+    },
+    {
+     "start": 8.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person talking at the computer, visible only in roughly 0-1 s",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the clip, and a person is visibly talking early on, but the PANNs scores are weak (0.04-0.15) while BEATs is stronger (0.39-0.65). The speaker is not clearly shown for the later speech, and the edited overlay could mean voice-over, so the source is ambiguous."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "screaming",
+   "reason": "Three short low-confidence Screaming events are heard only weakly by PANNs (0.01-0.06), with BEATs moderate (0.54-0.68) and no screaming shown or described on screen."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief Animal event has confidence 0.09 and both taggers are weak (PANNs 0.13, BEATs 0.04), with no animal visible in the frames."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief Music event at confidence 0.11 is weak on both taggers (PANNs 0.14, BEATs 0.07), and no musical instrument or performer is visible."
+  }
+ ],
+ "notes": "Only speech is a plausible sound in this clip, and it is ambiguous. Nothing is removed: the speech is left as uncertain, and the other events are weak false detections. The video has an edited overlay, so narration could be present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2426,
+  "output_tokens": 1456
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hpgtUNttqjxZkFVQ"
+}

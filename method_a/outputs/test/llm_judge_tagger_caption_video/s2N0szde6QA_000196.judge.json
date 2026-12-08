@@ -1,0 +1,148 @@
+{
+ "clip_id": "s2N0szde6QA_000196",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "s2N0szde6QA_000196.events.json",
+  "video": "s2N0szde6QA_000196.video_tags.json",
+  "caption": "s2N0szde6QA_000196.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "Speech (woman and man)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human speech",
+   "reason": "Speech is detected by both taggers over the whole clip (conf 0.42) and the caption reports a woman then a man speaking, with no voice-over. One man is visible, but the video model reports no one speaking on screen and the woman is not visible, so the source is ambiguous."
+  },
+  {
+   "name": "Insect chirping",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect chirping",
+   "reason": "Cricket and Insect events cover 0-0.95 s with low confidence (about 0.17 to 0.21), but the caption also describes insects chirping at the start. No insect is visible; the only visible animal is a bird in a cage."
+  },
+  {
+   "name": "Bird singing",
+   "audioset_labels": [
+    "Bird",
+    "Chirp, tweet",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "bird inside cage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird singing",
+   "reason": "Bird, Chirp tweet and Bird vocalization events cluster at 5.1-6.1 s, and a Bird event runs 6.7-8.0 s (conf up to 0.34). The caption reports a bird singing and the video shows a bird in a cage, so the source is visible."
+  },
+  {
+   "name": "Chirp tone",
+   "audioset_labels": [
+    "Sine wave",
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 3.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "Brief 0.5 s event with panns_conf 0.0 and only beats_conf 0.58; the caption does not mention it, so only one model supports it."
+  },
+  {
+   "name": "Animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two Animal events with low confidence (about 0.15 to 0.17) and weak agreement between the taggers. The caption does not mention them, and the only visible animal is the caged bird already covered above."
+  },
+  {
+   "name": "Owl hoot",
+   "audioset_labels": [
+    "Owl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.4,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "owl hooting",
+   "reason": "Very brief 0.25 s event where BEATs gives 0.53 but PANNs gives 0.01, so the taggers disagree. The caption and video do not support an owl."
+  }
+ ],
+ "notes": "The Outside, rural or natural event (5.1-6.7 s, conf 0.11) is weak and not listed separately; it is treated as background for the bird segment. No caption-only sounds beyond speech. No music is reported by the caption or the taggers.",
+ "remove": [
+  "insect chirping"
+ ],
+ "usage": {
+  "input_tokens": 3095,
+  "output_tokens": 2980
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwwoaLrXrnC12WP5QZ"
+}

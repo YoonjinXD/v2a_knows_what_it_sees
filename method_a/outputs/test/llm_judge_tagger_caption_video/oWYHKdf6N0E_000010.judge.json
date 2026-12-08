@@ -1,0 +1,71 @@
+{
+ "clip_id": "oWYHKdf6N0E_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oWYHKdf6N0E_000010.events.json",
+  "video": "oWYHKdf6N0E_000010.video_tags.json",
+  "caption": "oWYHKdf6N0E_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Mosquito",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 5.1
+    },
+    {
+     "start": 8.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping insect labels appear in two bursts, with BEATs fairly confident (0.5-0.78) and PANNs weak (0.18-0.23). The caption describes a buzzing sound. The video is a static animated image showing two frogs, a bird and plants, with no visible insect, so the source is not depicted."
+  },
+  {
+   "name": "frog croaking",
+   "audioset_labels": [
+    "Frog",
+    "Croak"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.4,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "two animated frogs sitting in a sandy environment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frog croaking",
+   "reason": "Frog and Croak events cover 3.4-9.95 s with moderate confidence (0.37-0.39), and the caption describes repeated croaking. Frogs are depicted in the scene, so the croaking has a visible source, though they are animated."
+  }
+ ],
+ "notes": "A bird is visible flying overhead and could chirp, but no audio event or caption mention supports chirping, so no bird sound is listed. The video is a static image with edited overlays. No speech or music is reported by the caption or taggers.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 2840,
+  "output_tokens": 1405
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwznAaiNLae6CSqtw5"
+}

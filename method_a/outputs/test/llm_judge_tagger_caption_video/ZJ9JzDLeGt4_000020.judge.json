@@ -1,0 +1,126 @@
+{
+ "clip_id": "ZJ9JzDLeGt4_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZJ9JzDLeGt4_000020.events.json",
+  "video": "ZJ9JzDLeGt4_000020.video_tags.json",
+  "caption": "ZJ9JzDLeGt4_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fart",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 3.75
+    },
+    {
+     "start": 7.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "The caption describes a fart at the start and the taggers report two Fart events, but the 0.05-3.75 event is weak in PANNs (0.07). The clip is a static image with an overlay showing a pig and a dinosaur, so the fart could come from the pig or be an added sound effect."
+  },
+  {
+   "name": "pig oinking and grunting",
+   "audioset_labels": [
+    "Grunt",
+    "Pig",
+    "Oink"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "pink pig on the white background",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "The caption reports a pig oinking, and the video shows a pig in the frame. The Pig, Oink and Grunt events overlap at 7.05-8.0 with low to moderate confidence (Grunt 0.33, Pig 0.11, Oink 0.08)."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh sound",
+   "reason": "The caption mentions a whoosh sound, but no audio tagger reports it, so it has no timing and may not be present."
+  },
+  {
+   "name": "person laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "The caption mentions a person laughing, but no audio event reports it and no people are visible, so it may not be present or may be off-screen."
+  },
+  {
+   "name": "burping",
+   "audioset_labels": [
+    "Burping, eructation"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "burping",
+   "reason": "A brief event at 0.65-0.95 s with confidence 0.06 and BEATs at 0.0, and the caption does not mention it."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "A brief event at 5.1-5.45 s with confidence 0.06, heard weakly by PANNs (0.10) and almost not at all by BEATs (0.01), and the caption does not mention it."
+  }
+ ],
+ "notes": "The clip is a static image with an overlay and no people. The only clearly on-screen sound is the pig's oinking. The fart is left uncertain because the pig could be its source or it could be an added effect. Nothing is removed, since the candidate off-screen sounds are either uncertain or false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2712,
+  "output_tokens": 2488
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYxwUPJuiDRteX3H"
+}

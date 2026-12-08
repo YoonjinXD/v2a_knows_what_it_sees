@@ -1,0 +1,64 @@
+{
+ "clip_id": "XUlxqSC9j9s_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XUlxqSC9j9s_000007.events.json",
+  "video": "XUlxqSC9j9s_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chime tones",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "Tibetan Harmonizing Bell swaying slightly in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chime",
+   "reason": "Both taggers hear chime tones across the whole clip (confidence 0.67-0.70, BEATs 0.93-0.97), and the video shows a harmonizing bell swaying, which is a plausible source. The bell is visible, so the sound is on screen."
+  },
+  {
+   "name": "mallet percussion (glockenspiel/marimba)",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glockenspiel",
+   "reason": "Three overlapping labels cover one brief event at 1.3-2.25 s with very low confidence (0.06-0.07), and BEATs scores near zero (0.0-0.01). No mallet instrument is visible, and the evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The chime sound is probably the bell in the frame. The mallet-family labels are a weak, inconsistent cluster and are treated as false detections. The video has an edited overlay, but no narration or music cues appear in the tagger output.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2228,
+  "output_tokens": 744
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfHA5gKRdWfi3tB"
+}

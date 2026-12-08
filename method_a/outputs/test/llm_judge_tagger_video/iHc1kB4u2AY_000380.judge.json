@@ -1,0 +1,65 @@
+{
+ "clip_id": "iHc1kB4u2AY_000380",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iHc1kB4u2AY_000380.events.json",
+  "video": "iHc1kB4u2AY_000380.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music with organ",
+   "audioset_labels": [
+    "Music",
+    "Organ",
+    "Hammond organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip (conf 0.54). The organ and Hammond organ events are hierarchy children of it, and no musical instrument is visible in the frames. Nothing on screen produces the music, so it is treated as an edited-in score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "a close-up of the character with the serious expression, who may be muttering or whispering",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 5.75-7.35 s (conf 0.53). The video reports no one speaking on screen, but one visible character could plausibly be whispering or muttering. The evidence conflicts, so the sound is kept."
+  }
+ ],
+ "notes": "The brief organ event at 8.95-9.3 s (conf 0.24, panns 0.13) is merged into the music sound rather than kept as a separate detection. The Hammond organ event is low-confidence (0.18) but is only a child label of the same music bed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2205,
+  "output_tokens": 1150
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieYwJ5HihGG9Bbmq"
+}

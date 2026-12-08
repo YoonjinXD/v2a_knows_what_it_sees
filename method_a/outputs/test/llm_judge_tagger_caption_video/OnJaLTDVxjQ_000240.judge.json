@@ -1,0 +1,98 @@
+{
+ "clip_id": "OnJaLTDVxjQ_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OnJaLTDVxjQ_000240.events.json",
+  "video": "OnJaLTDVxjQ_000240.video_tags.json",
+  "caption": "OnJaLTDVxjQ_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.55
+    },
+    {
+     "start": 1.95,
+     "end": 5.75
+    },
+    {
+     "start": 6.35,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "person speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person speaking",
+   "reason": "Three Speech events from both taggers (confidence 0.38 to 0.48) match the caption's woman speaking, and the video shows a person speaking on screen, so the source is visible."
+  },
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Water tap, faucet",
+    "Fill (with liquid)",
+    "Liquid"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "running water",
+   "reason": "Several overlapping water and tap events from both taggers are low-confidence (0.09 to 0.22), but the caption also reports a water tap running. No tap or water source is visible; the scene shows a person in front of a closed door."
+  },
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.7,
+     "end": 4.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "toilet flush",
+   "reason": "A short Toilet flush event from beats (0.56) with no PANNs support, but the caption also describes a toilet flushing. No toilet is visible on screen."
+  }
+ ],
+ "notes": "The video's possible breathing noises have no audio event and are not mentioned in the caption, so they are not listed. The water and toilet sounds are judged off-screen because no visible source produces them, but the water tagger confidences are weak, so the water sound is the least certain removal.",
+ "remove": [
+  "running water",
+  "toilet flush"
+ ],
+ "usage": {
+  "input_tokens": 3046,
+  "output_tokens": 1808
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2Tum4f7FhWMoFYP"
+}

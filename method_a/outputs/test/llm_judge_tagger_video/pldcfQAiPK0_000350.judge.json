@@ -1,0 +1,110 @@
+{
+ "clip_id": "pldcfQAiPK0_000350",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pldcfQAiPK0_000350.events.json",
+  "video": "pldcfQAiPK0_000350.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 5.45
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "man on the boat, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with moderate confidence (0.58 and 0.6) from both taggers, and the video shows one man on screen who is speaking."
+  },
+  {
+   "name": "water splashing",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "water around the fishing boat",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Splash, splatter has confidence 0.25 but BEATs scores it only 0.05, and the Water event is weaker still (0.09). Water is visible, so a splash is plausible, but the taggers disagree."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Three brief Vehicle events, each with confidence of about 0.1 to 0.16 and weak agreement between the taggers. No vehicle is visible, so the detection is not credible."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single 0.3-second event with confidence 0.07, heard weakly by PANNs only. Too thin to believe."
+  }
+ ],
+ "notes": "Speech is the only strong sound. The splash is ambiguous between the two taggers and is kept because removing on-screen sounds is worse than leaving off-screen ones. The vehicle events are weak and likely noise. The boat motor mentioned by the video model is not supported by the audio events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2377,
+  "output_tokens": 1464
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkh8xJdh83rtNWBQ"
+}

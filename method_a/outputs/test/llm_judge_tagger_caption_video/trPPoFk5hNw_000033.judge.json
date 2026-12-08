@@ -1,0 +1,103 @@
+{
+ "clip_id": "trPPoFk5hNw_000033",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "trPPoFk5hNw_000033.events.json",
+  "video": "trPPoFk5hNw_000033.video_tags.json",
+  "caption": "trPPoFk5hNw_000033.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "woman talking on screen (video shows a person talking at 2-4s)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected across the clip (confidence 0.48, both taggers), and the caption reports a woman speaking. The video shows a person talking on screen and the caption's voice-over answer is no, so the speech has a visible source."
+  },
+  {
+   "name": "rain falling / water splashing",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.1
+    },
+    {
+     "start": 5.75,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain falling",
+   "reason": "The caption describes rain falling at the start and end, but the taggers only weakly hear splash and water events, mostly from PANNs alone (BEATs is near 0). The video does not show rain or a water source, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "splash early event",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "splash",
+   "reason": "A brief event at 0.3-1.9s with confidence 0.09, heard only by PANNs (0.19) and not by BEATs, and the caption does not mention it. It is too weak to believe."
+  },
+  {
+   "name": "water early event",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water",
+   "reason": "A brief event at 8.95-10.0s with confidence 0.08 from PANNs only (0.13), with no matching caption mention. It is too weak to believe."
+  }
+ ],
+ "notes": "Footsteps are suggested by the video at 0-2s but no footstep audio event was tagged, so no footstep sound is listed. The rain/splash group is the main ambiguity; it is kept because it is uncertain, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2686,
+  "output_tokens": 1860
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzzKHHRSxmcLWAoj4"
+}

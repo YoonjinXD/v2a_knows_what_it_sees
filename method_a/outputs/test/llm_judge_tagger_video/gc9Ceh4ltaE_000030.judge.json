@@ -1,0 +1,82 @@
+{
+ "clip_id": "gc9Ceh4ltaE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gc9Ceh4ltaE_000030.events.json",
+  "video": "gc9Ceh4ltaE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across the full clip by both taggers (confidence 0.59), but the video reports no one speaking or singing on screen and the clip has an edited overlay, which suggests voice-over. The only possible on-screen source is a person muttering, which the video does not confirm as audible speech."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Brief event at 4.5-5.75 s with low confidence (0.18 and 0.16). Only PANNs responds meaningfully (0.32 and 0.27), while BEATs is near zero (0.05 and 0.04). No water or sea is visible; the visible water is a fire hose on a runway."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Very low confidence (0.10) and BEATs barely responds (0.04), so the detection is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the only sound with strong tagger support. Its removal depends on the overlay suggesting voice-over, so it is worth a check. The ocean and outdoor events are weak single-model detections and are kept as false detections, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2280,
+  "output_tokens": 1150
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ikkEP28Vapc1mniD"
+}

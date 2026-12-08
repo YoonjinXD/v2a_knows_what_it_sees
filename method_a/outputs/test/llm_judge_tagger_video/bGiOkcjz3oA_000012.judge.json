@@ -1,0 +1,61 @@
+{
+ "clip_id": "bGiOkcjz3oA_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bGiOkcjz3oA_000012.events.json",
+  "video": "bGiOkcjz3oA_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "rowboat or canoe",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rowboat",
+   "reason": "Brief event at 0.05 confidence, heard by PANNs at 0.1 and not by BEATs at all. No boat or water vehicle is visible, and the sound is too weak to believe."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "falcon perched on a dead bird",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A falcon is visible and the video lists squawking as its possible sound, which fits the animal event at 3.5-4.8s. Confidence is low (0.19), but both taggers agree, so I keep it on-screen rather than remove it."
+  }
+ ],
+ "notes": "Only two tagger events, and both are weak. The falcon is the only visible sound source, so the animal sound is matched to it. The rowboat event is judged a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2025,
+  "output_tokens": 687
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKCzwx4hWDkWkfBi"
+}

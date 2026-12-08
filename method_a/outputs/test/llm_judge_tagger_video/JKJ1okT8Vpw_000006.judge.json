@@ -1,0 +1,127 @@
+{
+ "clip_id": "JKJ1okT8Vpw_000006",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JKJ1okT8Vpw_000006.events.json",
+  "video": "JKJ1okT8Vpw_000006.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief event at 0.0-0.65s with very low confidence (0.10; panns 0.16, beats 0.04) and no instrument or performer visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard at 0.65-1.9s with moderate confidence (0.36; panns 0.27, beats 0.45), but the video shows no people and the only visible source is a sea lion, so the voice is off-screen."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 8.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "sea and surf on the beach shown in the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Ocean and surf labels overlap at 1.6-5.45s and 8.3-10.02s (panns about 0.41, confidence 0.26); the beach setting with boats in view shows the sea, so the source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "outdoor beach environment",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is tagged at low confidence (0.15-0.19; beats about 0.09) across two spans; it is plausible for an outdoor beach but the evidence is thin, so it is left in place."
+  },
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "A single very brief event at 8.3-8.65s with low confidence (0.09) from both taggers, and no leaves or vegetation are described in the video."
+  }
+ ],
+ "notes": "Speech is the only sound removed. Wind is kept as uncertain because its evidence is weak but the setting is outdoors. The sea lion's possible barking or sniffing was not detected by the taggers, so no sound is listed for it.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2580,
+  "output_tokens": 1796
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gb2GHXur2QhtpPfV"
+}

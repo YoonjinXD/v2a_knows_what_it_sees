@@ -1,0 +1,113 @@
+{
+ "clip_id": "fGvhcD5G82M_000007",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fGvhcD5G82M_000007.events.json",
+  "video": "fGvhcD5G82M_000007.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Brief event at 0.3-1.3 s with low confidence (0.10-0.29); PANNs scores are very weak (0.02-0.13) and only BEATs hears it clearly. No baby or crying figure is visible, only a cartoon rabbit yawning."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Belly laugh",
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Four overlapping laughter labels at 1.9-4.8 s, but all have low confidence (0.07-0.14) and BEATs scores are near zero (0.01-0.05). The evidence is too weak and inconsistent, and no one laughing is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.1
+    },
+    {
+     "start": 3.15,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech over 3.15-7.05 s has the highest confidence (0.35) and both taggers hear it (BEATs 0.51). The video shows no people and no speaking character, only a rabbit yawning, so the speech is narration or voice-over."
+  },
+  {
+   "name": "groan or moan",
+   "audioset_labels": [
+    "Groan",
+    "Wail, moan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "rabbit yawning and rubbing eyes (possible but unconfirmed source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "Groan at 6.4-8.3 s (confidence 0.19, both taggers around 0.15-0.24) and wail events at 5.1-6.1 and 7.05-8.0 s are weak. The visible rabbit yawning could plausibly produce a groan, but the evidence is thin and conflicting."
+  }
+ ],
+ "notes": "All tagger confidences are low (max 0.35). Speech is the only sound with reasonable support, and no person is on screen to speak it. The clip shows a static-looking cartoon scene with no visible sound sources for the crying or laughter events.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2657,
+  "output_tokens": 2084
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hxNyxhvJ5ApJK1Tn"
+}

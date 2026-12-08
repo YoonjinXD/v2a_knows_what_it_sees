@@ -1,0 +1,83 @@
+{
+ "clip_id": "KXO4lC4LjxI_000095",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KXO4lC4LjxI_000095.events.json",
+  "video": "KXO4lC4LjxI_000095.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle or machine sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle is tagged at 0.21 with both taggers agreeing (0.20 and 0.21) over 2.5 s, but no vehicle is visible. The on-screen metal lathe is a machine that could plausibly produce this sound, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "high-frequency light engine hum",
+   "audioset_labels": [
+    "Light engine (high frequency)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "light engine hum",
+   "reason": "Two brief events at confidence 0.06, with PANNs at 0.11 to 0.12 and BEATs at 0.00 to 0.01. Only one tagger weakly hears them, so they are too weak to believe."
+  },
+  {
+   "name": "hammer strike",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "A single 0.35 s event at confidence 0.08, with BEATs at 0.02 and PANNs at 0.14. The evidence is too weak and inconsistent, and no hammer is visible."
+  }
+ ],
+ "notes": "The visible scene is a person operating a metal lathe. The only sound with moderate agreement is the Vehicle label, which is kept as uncertain. The other two events are low-confidence and likely false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2149,
+  "output_tokens": 1143
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6ZSbELdzdA5Q9cd"
+}

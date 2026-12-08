@@ -1,0 +1,97 @@
+{
+ "clip_id": "H88svrfkkNU_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "H88svrfkkNU_000000.events.json",
+  "video": "H88svrfkkNU_000000.video_tags.json",
+  "caption": "H88svrfkkNU_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from both taggers at moderate confidence (0.42) and the caption describes a pop song as background score. No instrument or performer is visible and the video has an edited overlay, so the music is added in editing."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.4
+    }
+   ],
+   "visible_source": "basketball being dribbled by players on the court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "The tagger event is brief and weak (0.29, with PANNs at 0.0), but the caption independently describes a basketball bouncing and the scene is a live basketball game, so the sound has a visible source."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.35,
+     "end": 2.9
+    },
+    {
+     "start": 5.1,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is supported by both taggers (strongest in 5.1-8.65s at 0.51) and the caption says a man is speaking, but the caption denies a voice-over and the video shows no one speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "crowd in the arena",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "Only the caption mentions crowd sound at the start, with no matching audio event and no timing, so it may not be present; a crowd is visible in the arena, but it is never removed."
+  }
+ ],
+ "notes": "The video describes a referee whistle as a possible sound, but no whistle audio event or caption mention supports it, so it was not listed. The second speech event at 5.1-8.65s is the most reliable speech detection; the first at 1.35-2.9s is weak.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2600,
+  "output_tokens": 1849
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzz4kBpbbRdwvMsCZ"
+}

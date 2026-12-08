@@ -1,0 +1,45 @@
+{
+ "clip_id": "ezUkPETm6cs_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ezUkPETm6cs_000030.events.json",
+  "video": "ezUkPETm6cs_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine idling",
+   "audioset_labels": [
+    "Engine",
+    "Medium engine (mid frequency)",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "stationary motorcycle with engine and exhaust pipes in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The engine-related tags are weak (confidence 0.08-0.10) but the Vehicle tag spans the whole clip at 0.32, and the video shows a stationary motorcycle whose engine is idling. The visible source matches the sound, so it is kept."
+  }
+ ],
+ "notes": "Engine and Medium engine events are hierarchy duplicates of the Vehicle event and were merged. Individual engine tags are low confidence, but the visible motorcycle supports an on-screen source, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2222,
+  "output_tokens": 798
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iBGodXFafNm941Xo"
+}

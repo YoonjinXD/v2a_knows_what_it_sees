@@ -1,0 +1,131 @@
+{
+ "clip_id": "JxSX1loqkvA_000053",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JxSX1loqkvA_000053.events.json",
+  "video": "JxSX1loqkvA_000053.video_tags.json",
+  "caption": "JxSX1loqkvA_000053.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse trotting and neighing",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse trotting",
+   "reason": "The caption describes horse trotting and neighing, and the taggers hear a brief event at 0.3-1.6 s, but all confidences are low (0.11-0.18). The video shows dogs, cats and a person but no horse, so the evidence conflicts."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "dogs playing and moving around",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Taggers hear animal and dog sounds from 6.1 to 8.95 s at low-to-moderate confidence, and the video shows dogs moving around for the whole clip. The caption does not mention them."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption mentions a man laughing, but no tagger event supports it and it has no timing. The one visible person is not shown laughing, so it is kept."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "BEATs gives Speech 0.41 but PANNs only 0.11, and the caption answers that there is no speech. The visible person is not speaking on screen, so if the speech is real it would be off-screen, but the evidence conflicts."
+  },
+  {
+   "name": "footsteps",
+   "audioset_labels": [
+    "Walk, footsteps"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "footsteps",
+   "reason": "One brief event of 0.3 s with confidence 0.06 and BEATs at 0.01, and the caption does not mention footsteps."
+  },
+  {
+   "name": "animal sound (brief)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A very brief event of 0.35 s with confidence 0.08, weak in both taggers, and not mentioned by the caption."
+  }
+ ],
+ "notes": "Removal is not applied to any sound. The horse and speech evidence conflicts, and the caption's laughter has no audio event. The dog barking is visible on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2856,
+  "output_tokens": 2388
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxuoHyRzWq2UALw68"
+}

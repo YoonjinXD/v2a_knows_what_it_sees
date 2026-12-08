@@ -1,0 +1,83 @@
+{
+ "clip_id": "f64wLONhecI_000066",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "f64wLONhecI_000066.events.json",
+  "video": "f64wLONhecI_000066.video_tags.json",
+  "caption": "f64wLONhecI_000066.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.2
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "ocean waves crashing against rocks and sand",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both taggers report ocean and surf sounds at low confidence (about 0.09 to 0.13), and the caption does not mention them. The video clearly shows waves crashing on rocks and sand, so the sound has a visible source."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A single broad event with confidence 0.11, where PANNs gives 0.18 but BEATs gives only 0.03. The caption does not mention it, so the evidence is too weak and inconsistent to trust."
+  },
+  {
+   "name": "car engine and car door sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption describes a car engine starting and a car door opening and closing. No audio event supports it, and no vehicle is visible in the video, so it may not be present and is not removed."
+  }
+ ],
+ "notes": "The clip is ocean footage. The only well-supported sound is the waves, and its source is visible. The car sounds come from the caption alone and have no timing, so they are kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2596,
+  "output_tokens": 1081
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzSpmWzs5Fzi5oL3P"
+}

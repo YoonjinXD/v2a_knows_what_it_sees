@@ -1,0 +1,68 @@
+{
+ "clip_id": "PWTA3tnJuWM_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PWTA3tnJuWM_000015.events.json",
+  "video": "PWTA3tnJuWM_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip (confidence 0.62 for Speech, 0.41 for child speech), but the video reports the only person, a child, is dancing and not speaking or singing on screen, and no other visible source produces voice. The vision model's report of no speaking on screen makes this off-screen, though the child's visibility keeps it borderline."
+  },
+  {
+   "name": "room acoustics (inside, small room)",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 7.35,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Two brief events with low confidence (0.14 and 0.13), each only weakly heard by both taggers. This is an acoustic-environment tag rather than a clear sound, so it is too weak to trust."
+  }
+ ],
+ "notes": "Speech is the only substantive sound and is judged off-screen because the one visible person is not speaking. The child's dancing may produce footsteps or clothing rustling, but those were not tagged, so nothing else is listed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2146,
+  "output_tokens": 996
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjUoCgn9wGfDsaz"
+}

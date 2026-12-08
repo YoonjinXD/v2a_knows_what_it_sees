@@ -1,0 +1,79 @@
+{
+ "clip_id": "-MIwX2AaUas_000158",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-MIwX2AaUas_000158.events.json",
+  "video": "-MIwX2AaUas_000158.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.1,
+     "end": 1.3
+    },
+    {
+     "start": 1.7,
+     "end": 2.2
+    },
+    {
+     "start": 2.4,
+     "end": 5.45
+    },
+    {
+     "start": 5.6,
+     "end": 6.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Five Speech events from both taggers, but confidences are low (about 0.3) and PANNs scores are weak (0.07-0.11), so the evidence is thin. The video shows no one speaking on screen (speaking_on_screen false), so it could be narration or a false detection; it is not removed because the evidence conflicts."
+  },
+  {
+   "name": "cooking sizzle and frying",
+   "audioset_labels": [
+    "Frying (food)",
+    "Sizzle",
+    "Stir"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "chef cooking stir-fry in a stir-fry pan with chopsticks and vegetables on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "frying food sizzle",
+   "reason": "Frying, sizzle and stir events overlap closely over 5.45-8.65 s, with moderate confidence (0.23-0.31) and agreement between taggers on the stir component. The video shows a stir-fry pan being cooked, so the source is visible."
+  }
+ ],
+ "notes": "A weak early Sizzle event (1.6-2.25 s, confidence 0.14, both taggers weak) is treated as a false detection and not listed separately. Chopping noise from the video description has no matching audio event and is not listed. Speech is kept as uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2461,
+  "output_tokens": 1607
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpuniw1RrP8iXo8j"
+}

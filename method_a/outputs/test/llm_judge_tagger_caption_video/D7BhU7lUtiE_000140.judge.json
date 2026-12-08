@@ -1,0 +1,112 @@
+{
+ "clip_id": "D7BhU7lUtiE_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D7BhU7lUtiE_000140.events.json",
+  "video": "D7BhU7lUtiE_000140.video_tags.json",
+  "caption": "D7BhU7lUtiE_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "plucked string instrument (zither/pizzicato)",
+   "audioset_labels": [
+    "Zither",
+    "Pizzicato"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "stringed instrument being played by a child on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "zither playing",
+   "reason": "Zither and Pizzicato are heard across the whole clip at moderate confidence, and the caption describes a zither and plucked strings. The video shows a child playing a stringed instrument throughout, so the source is visible."
+  },
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "Music is detected by both taggers at moderate confidence (0.45) and the caption confirms instrumental music, not a background score. The caption names sitar, tabla and guitar, which are not visible, and the video has an edited overlay, so some music may be added in editing; the evidence conflicts, so it is kept."
+  },
+  {
+   "name": "harp-like plucks",
+   "audioset_labels": [
+    "Harp"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harp",
+   "reason": "A single 0.2-second Harp event is heard strongly by BEATs (0.58) but barely by PANNs (0.04), so the detection is inconsistent and too brief to trust."
+  },
+  {
+   "name": "brief bowed or musical instrument events",
+   "audioset_labels": [
+    "Musical instrument",
+    "Bowed string instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 4.8
+    },
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "These generic instrument events have very low confidences (0.07 to 0.11) and the caption does not mention a separate instrument, so they are too weak to believe as distinct sounds."
+  }
+ ],
+ "notes": "The clip is instrumental music with a visible child playing a stringed instrument. Nothing is removed because the only candidate for off-screen sound, the music, is uncertain given the possible editing overlay.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2867,
+  "output_tokens": 1615
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyynkyJLD5xHxPWZj"
+}

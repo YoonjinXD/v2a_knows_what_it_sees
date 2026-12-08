@@ -1,0 +1,108 @@
+{
+ "clip_id": "0J5LtHU3F9Q_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0J5LtHU3F9Q_000010.events.json",
+  "video": "0J5LtHU3F9Q_000010.video_tags.json",
+  "caption": "0J5LtHU3F9Q_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man and woman)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (conf 0.46 and 0.43, both taggers agree) match the caption's man and woman speaking. The video shows zero people and no one speaking on screen, so the speech is off-screen."
+  },
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snake hissing",
+   "reason": "The caption describes a snake hissing, but the Snake tagger event is weak (conf 0.09, BEATs 0.03). No snake is visible, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "outdoor rural ambience (rustling leaves)",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "trees swaying in the wind, with rustling leaves",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "Two low-confidence (0.11) rural ambience events, not mentioned by the caption. The video shows trees swaying with possible rustling leaves, so the environmental sound has a visible source."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal event at 6.4-8.95 s is heard by both taggers at a low confidence (about 0.16), and the caption does not mention it. No animal is visible, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The caption's speech claims are supported by the taggers. The snake is kept as uncertain because its tagger scores are very weak. No music is reported by either source.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2664,
+  "output_tokens": 1841
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxzkxwq1HRcJPjAKs"
+}

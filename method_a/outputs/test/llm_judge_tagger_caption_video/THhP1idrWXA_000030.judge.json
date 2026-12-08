@@ -1,0 +1,104 @@
+{
+ "clip_id": "THhP1idrWXA_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "THhP1idrWXA_000030.events.json",
+  "video": "THhP1idrWXA_000030.video_tags.json",
+  "caption": "THhP1idrWXA_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "man standing in the room, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.55 and 0.5, both taggers) are confirmed by the caption's yes/no speech answer, and the video shows a man speaking on screen."
+  },
+  {
+   "name": "group laughter",
+   "audioset_labels": [
+    "Chuckle, chortle",
+    "Snicker",
+    "Laughter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Several overlapping laughter-type events are weak (confidence 0.10 to 0.20) but the caption describes a group of people laughing, while the video shows only one man and no visible group. The conflict is too thin to decide, so it is kept."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "man on screen who could cough",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "coughing",
+   "reason": "A short Cough event (confidence 0.29) is heard mainly by BEATs (0.57, PANNs 0.01), but the caption also describes a man coughing and the only visible person is a man in frame."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.15,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief Music event is heard only by BEATs (0.6, PANNs 0.0), and the caption reports no music, so the audio evidence is too weak and inconsistent."
+  }
+ ],
+ "notes": "Speech is well established and on screen. The laughter group is the main ambiguity: the caption and taggers suggest people laughing off screen, but the video shows one man and the tagger scores are low, so it is left uncertain and not removed. No background score or voice-over was reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2841,
+  "output_tokens": 1844
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgAE1du6V6cK52Tp"
+}

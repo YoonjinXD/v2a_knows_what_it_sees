@@ -1,0 +1,95 @@
+{
+ "clip_id": "uGog-Ck0ZaU_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uGog-Ck0ZaU_000015.events.json",
+  "video": "uGog-Ck0ZaU_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine and car motion",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Motor vehicle (road)",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 3.85
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cars driving through a busy intersection and along a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Cars are visible driving through the intersection for the whole clip, and the vehicle events line up with that motion. The vehicle and car labels are consistent across both taggers."
+  },
+  {
+   "name": "vehicle horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "cars on the street, which could plausibly honk",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Horn-type events appear twice, near the visible cars, but both taggers give low confidence (0.14 and 0.21). The source is visible, so it is not removed either way."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.4,
+     "end": 5.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One brief event, with BEATs at 0.55 but PANNs at only 0.13. No instrument or performer is visible, which would suggest off-screen music, but the evidence conflicts and the video has edited overlays."
+  }
+ ],
+ "notes": "The vehicle events are merged into one engine/motion sound. The horn events are weak but their likely source is visible. The single music event is ambiguous because the taggers disagree, so it is kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 1599
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hwtERfmXEQq4WfEt"
+}

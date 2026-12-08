@@ -1,0 +1,168 @@
+{
+ "clip_id": "6OAXLFoBpLY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6OAXLFoBpLY_000000.events.json",
+  "video": "6OAXLFoBpLY_000000.video_tags.json",
+  "caption": "6OAXLFoBpLY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Cat",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Both taggers hear a very brief event at low confidence (0.20-0.27), and the caption describes a cat meowing at the start. No cat is visible; the static image shows only cat food packaging and text, so the evidence is too thin to decide."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Only PANNs gives a weak score (0.11), BEATs gives 0.01, and the combined confidence is 0.06. The caption's mention is not enough to confirm it."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [
+    "Clapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.3,
+     "end": 2.6
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 6.95,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "clapping",
+   "reason": "Three clapping events are reported by the caption as a series. BEATs hears them moderately (up to 0.69), though PANNs scores them low. The video is a static image with no people or hands visible, so the source is not shown."
+  },
+  {
+   "name": "plop sound effect",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.15,
+     "end": 5.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "BEATs gives 0.56 but PANNs gives 0.01, so it is a single-model detection. The caption mentions an unnamed sound effect, and no source is visible. The separate 2.9-3.2 s plop (confidence 0.07) is too weak to keep and is dropped."
+  },
+  {
+   "name": "cat purring",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat",
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cat purring",
+   "reason": "Purr has the strongest score (0.54, with BEATs at 0.70), supported by Animal and Domestic animals, pets events. No cat is visible; the static image shows only cat food packages and text overlays, so the source is not depicted."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A brief event with a very low confidence (0.07) and BEATs at 0.01. Nothing in the caption supports it."
+  },
+  {
+   "name": "growling",
+   "audioset_labels": [
+    "Growling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "growling",
+   "reason": "Confidence is 0.08 and BEATs gives 0.02. The caption mentions growling, but the tagger evidence is too weak to believe it is there."
+  }
+ ],
+ "notes": "Static edited image with no visible sound sources or people. Clapping, the cat purr, and possibly the plop are likely off-screen. The cat meow and plop are uncertain, and weak one-tagger events are marked false_detection. No speech or music was reported by the taggers or the caption.",
+ "remove": [
+  "clapping",
+  "cat purring"
+ ],
+ "usage": {
+  "input_tokens": 3184,
+  "output_tokens": 2904
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyjucx1pbBKhZX6aT"
+}

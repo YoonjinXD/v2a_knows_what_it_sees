@@ -1,0 +1,119 @@
+{
+ "clip_id": "3-QgZPCM4nk_000160",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3-QgZPCM4nk_000160.events.json",
+  "video": "3-QgZPCM4nk_000160.video_tags.json",
+  "caption": "3-QgZPCM4nk_000160.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ship engine or vehicle rumble",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.65
+    },
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "the cruise ship the people are standing on (deck, railing, lifeboats)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ship engine",
+   "reason": "Vehicle events are present with moderate confidence (0.13 to 0.24, both taggers at low to moderate levels), and the caption describes the sound of a ship. The clip is filmed on a visible cruise ship, so the vehicle sound plausibly comes from a shown source."
+  },
+  {
+   "name": "train or rail sound",
+   "audioset_labels": [
+    "Train",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground",
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 5.75,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Rail labels have low confidence (0.07 to 0.23), and BEATs scores are very weak (0.01 to 0.07). The caption does not mention a train and no train or track is visible on the cruise ship deck."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.75
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are moderate (0.25 to 0.31) and the caption free description mentions a man speaking, but the caption yes/no speech answer is negative. The video shows 15 people and none is speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "open deck under open sky",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and wind-noise events are brief and low (0.16 to 0.17), and the caption describes wind blowing and growing louder toward the end. The outdoor deck under open sky is visible, so the wind is ambient sound of the shown environment."
+  }
+ ],
+ "notes": "The caption mentions a ship, which is consistent with the visible cruise ship. Tagger confidences are all low, so the train detection is judged a false detection. The speech conflict between the caption yes/no answer and its free description is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3333,
+  "output_tokens": 2494
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxG76x7GSouxqsm26"
+}

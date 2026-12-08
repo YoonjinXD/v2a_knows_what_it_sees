@@ -1,0 +1,102 @@
+{
+ "clip_id": "X0AxA0BWZPk_000098",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "X0AxA0BWZPk_000098.events.json",
+  "video": "X0AxA0BWZPk_000098.video_tags.json",
+  "caption": "X0AxA0BWZPk_000098.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crunching and chewing sounds",
+   "audioset_labels": [
+    "Biting",
+    "Chewing, mastication",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.1,
+     "end": 2.35
+    },
+    {
+     "start": 3.35,
+     "end": 3.6
+    },
+    {
+     "start": 4.8,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "crunching sound",
+   "reason": "Taggers consistently report biting, chewing and crunch events across the clip, and the caption describes repeated sharp crunching. The video is a static logo image with no visible person, food or object producing the sound, so the source is off-screen."
+  },
+  {
+   "name": "animal or dog sound",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only PANNs hears these events (confidence 0.10 to 0.17, BEATs near zero). The caption does not mention animals and no animal is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "One brief event at 5.1 to 5.45 s with low confidence (0.11) from both taggers, and the caption does not mention room sound. It is too weak to believe."
+  }
+ ],
+ "notes": "The video is a static ASMR logo card with overlays and no visible sound source. The crunch-type sounds are the only substantial audio, and the caption supports them. No speech or music is reported by the caption or taggers.",
+ "remove": [
+  "crunching sound"
+ ],
+ "usage": {
+  "input_tokens": 3232,
+  "output_tokens": 1290
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6Bh51WSDj1cEJks"
+}

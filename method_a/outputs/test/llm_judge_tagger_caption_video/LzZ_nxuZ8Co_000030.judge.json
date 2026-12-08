@@ -1,0 +1,85 @@
+{
+ "clip_id": "LzZ_nxuZ8Co_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LzZ_nxuZ8Co_000030.events.json",
+  "video": "LzZ_nxuZ8Co_000030.video_tags.json",
+  "caption": "LzZ_nxuZ8Co_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle (tram and car noise)",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "tram moving through the street and cars driving by",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A Vehicle event covers the whole clip (confidence 0.23, both taggers), and two weak Car events fall inside it. The caption describes a subway train, and the video shows a tram and cars on a busy street, so the source is visible."
+  },
+  {
+   "name": "speech (brief)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One brief Speech event at 2.55-3.2 s has confidence 0.28, with PANNs at 0.14 and BEATs at 0.41, so the taggers disagree. The caption's yes/no speech answer is false, and no person is speaking on screen."
+  },
+  {
+   "name": "man and woman speaking (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption's description mentions a man speaking, then a woman speaking, but its yes/no speech answer is false and no tagger event supports it. The video shows no speakers (people count 0), so the evidence is too thin to decide and no timing is available."
+  },
+  {
+   "name": "impact sounds (caption only)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "The caption mentions generic impact sounds, but no audio event supports them and the video shows no clear impact source. No timing is available, so the sound is left in place."
+  }
+ ],
+ "notes": "The caption's speech answer conflicts with its own description of speakers, and no speaker is visible, so speech is not removed. Car events are weak individually but are merged into the vehicle sound, which is visibly present.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2612,
+  "output_tokens": 1898
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxKafMEe3k5Dbq3aw"
+}

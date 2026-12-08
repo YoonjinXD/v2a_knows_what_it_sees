@@ -1,0 +1,46 @@
+{
+ "clip_id": "wYFM_bfIUbM_000076",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wYFM_bfIUbM_000076.events.json",
+  "video": "wYFM_bfIUbM_000076.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (possibly via radio)",
+   "audioset_labels": [
+    "Speech",
+    "Radio"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip, with the Speech events moderately confident (PANNs 0.31 and 0.57, BEATs 0.77 and 0.84). The Radio events are weaker but support a voice from a radio. The video shows no people and only a parked police car in a static image with overlays, so no visible source produces the voice."
+  }
+ ],
+ "notes": "Siren and engine sounds suggested by the video description are not in the audio events, so they are not listed. The Radio events are merged with the Speech events as one speech sound, and their spans overlap into a single span.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2113,
+  "output_tokens": 929
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gaHDEdDCDz5NC3Ff"
+}

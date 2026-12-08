@@ -1,0 +1,112 @@
+{
+ "clip_id": "0BauNGmZtTU_000250",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0BauNGmZtTU_000250.events.json",
+  "video": "0BauNGmZtTU_000250.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Only brief, very low-confidence events (0.06-0.07) with near-zero BEATs scores; the video shows mountains and a sunset with no sea visible."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Weak confidence (0.14) and BEATs scores near zero, so the tagger output is not reliable enough to believe this sound is present."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface",
+    "Raindrop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.95
+    },
+    {
+     "start": 9.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rain",
+   "reason": "Moderate PANNs confidence (0.67) for the main rain event, but no rain or wet surface is shown; the video depicts a sunset over mountains with only flowing water noted at 0-1 s."
+  },
+  {
+   "name": "thunder",
+   "audioset_labels": [
+    "Thunder",
+    "Thunderstorm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 8.95
+    },
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "thunder",
+   "reason": "Thunder is heard strongly in the middle span (PANNs about 0.7) but no storm, lightning or thunderstorm is visible, only a serene sunset with clouds; the later short hit is supported mainly by BEATs."
+  }
+ ],
+ "notes": "The only visible sound source is flowing water at 0-1 s, which is not matched by any tagger event with usable confidence. Rain and thunder are judged off-screen because the sunset scene shows no storm, though the storm could be a plausible off-screen ambience.",
+ "remove": [
+  "rain",
+  "thunder"
+ ],
+ "usage": {
+  "input_tokens": 2614,
+  "output_tokens": 1427
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hRdBzvR6cMgAWWmp"
+}

@@ -1,0 +1,90 @@
+{
+ "clip_id": "pUn8YqN2meU_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pUn8YqN2meU_000009.events.json",
+  "video": "pUn8YqN2meU_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 1.9,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "woman playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "The video shows a woman playing a trumpet indoors for the whole clip, and the trumpet, brass and musical instrument tagger events overlap that visible source, with moderate confidence (about 0.2 to 0.3)."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "trumpet being played on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The music event spans the whole clip at confidence 0.37, and the only visible musical source is the trumpet player, so the music is plausibly the on-screen trumpet playing rather than added background music."
+  },
+  {
+   "name": "saxophone or woodwind",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "These brief events have very low confidence (0.07 to 0.09), and each is heard by only one tagger at most, with no saxophone or woodwind visible on screen."
+  }
+ ],
+ "notes": "Trumpet and musical instrument events are merged into one on-screen trumpet sound. The woman is the only visible source, and no off-screen sound is found, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2597,
+  "output_tokens": 1271
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gx72KZptDvbHhbiF"
+}

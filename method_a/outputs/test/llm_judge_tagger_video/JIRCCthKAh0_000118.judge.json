@@ -1,0 +1,87 @@
+{
+ "clip_id": "JIRCCthKAh0_000118",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JIRCCthKAh0_000118.events.json",
+  "video": "JIRCCthKAh0_000118.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "Speech is detected across the whole clip with reasonable confidence from both taggers (0.72 PANNs, 0.6 BEATs), but the video reports no one speaking or singing on screen. The video has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "vehicle passing",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car labels appear only at low confidence (0.09 to 0.14), with weak agreement between the two taggers. No vehicle is visible in the scene description, so the evidence is too thin to trust."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A single brief event at very low confidence (0.07), with both taggers weak. It is too thin to count as a real sound."
+  }
+ ],
+ "notes": "Speech is the only strong audio event. The soccer scene shows no speaker, and the overlay suggests the speech is added narration, so it is marked off_screen. The remaining low-confidence events are treated as false detections and are not removed.",
+ "remove": [
+  "speech voice"
+ ],
+ "usage": {
+  "input_tokens": 2286,
+  "output_tokens": 1323
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gnvdp8Q8d4K5Kxj1"
+}

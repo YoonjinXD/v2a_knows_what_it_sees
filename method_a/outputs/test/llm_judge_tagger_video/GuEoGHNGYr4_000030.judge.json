@@ -1,0 +1,80 @@
+{
+ "clip_id": "GuEoGHNGYr4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GuEoGHNGYr4_000030.events.json",
+  "video": "GuEoGHNGYr4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "two children at a desk, possibly whispering, but the video shows no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the whole clip at moderate confidence (0.49), and the child speech events add weak support. Two children are visible but speaking_on_screen is false, so the speech could be on-screen whispering or off-screen narration. The evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.65 s with low confidence (0.16), and both taggers score it weakly (0.15 and 0.16). No instrument or music source is visible."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "A brief event with very low confidence (0.08), heard weakly by PANNs (0.16) and almost not at all by BEATs (0.01). The inconsistency makes the detection unreliable."
+  }
+ ],
+ "notes": "The child speech events were merged into the speech sound because they are hierarchy duplicates of speech over overlapping spans. Speech is kept as uncertain because the children are visible but no speaking is shown on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2220,
+  "output_tokens": 1181
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hCjXP6TFghtcjAAV"
+}

@@ -1,0 +1,69 @@
+{
+ "clip_id": "Bp6GfJajhF0_000036",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Bp6GfJajhF0_000036.events.json",
+  "video": "Bp6GfJajhF0_000036.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Canidae, dogs, wolves",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and bark labels from both taggers (confidence about 0.45 for Dog, 0.48 for Animal) cover 6.7-10.02s, but the video shows only a forest floor with debris and a snake, with no dog or other barking animal on screen."
+  },
+  {
+   "name": "snake hissing",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "snake (hissing, shown 0-2s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hissing",
+   "reason": "A brief, weak Animal event (confidence 0.26, PANNs 0.18, BEATs 0.34) at 0-0.95s may be the snake's hiss, which the video shows at 0-2s, but the evidence is too thin to confirm it."
+  }
+ ],
+ "notes": "The video has an edited overlay, so the visual description may not match the audio exactly. The dog-bark group is the strongest off-screen candidate. The early Animal event is kept as uncertain rather than removed because it may correspond to the visible snake.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2385,
+  "output_tokens": 900
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjhmnmiPB1J2ud3H"
+}

@@ -1,0 +1,122 @@
+{
+ "clip_id": "Je_ZaBzYQpo_000360",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Je_ZaBzYQpo_000360.events.json",
+  "video": "Je_ZaBzYQpo_000360.video_tags.json",
+  "caption": "Je_ZaBzYQpo_000360.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 0.7,
+     "end": 2.65
+    },
+    {
+     "start": 3.2,
+     "end": 5.15
+    },
+    {
+     "start": 5.5,
+     "end": 6.1
+    },
+    {
+     "start": 7.15,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music in several events, and the caption confirms instrumental music (violin and piano) but says it is not a background score. No instrument or performer is visible; the only visible subject is a roller coaster track, so the music is added off-screen."
+  },
+  {
+   "name": "motorboat or vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorboat engine",
+   "reason": "Vehicle events are low-confidence (about 0.2), and the boat event is weaker still. The caption describes a motorboat speeding through water, but no boat is visible and the only vehicle-like object on screen is a roller coaster, so the evidence conflicts."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "outdoor open sky and roller coaster track in clear weather",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is reported by the caption as present throughout, and the taggers hear it from 6.1 to 7.7 s. The video shows an outdoor scene under open sky, so this ambient wind comes from the environment shown."
+  },
+  {
+   "name": "human voice",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human voice",
+   "reason": "The Speech event is brief and low-confidence (about 0.15), and both taggers only weakly detect it. The caption mentions a human voice near the end but its yes/no speech answer is false, and no person is visible on screen."
+  }
+ ],
+ "notes": "Music is the clearest off-screen sound. The motorboat, which the caption describes but the video does not show, is left uncertain rather than removed because the vehicle evidence is weak and the roller coaster is itself a possible vehicle source.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 3055,
+  "output_tokens": 2229
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxG7GEzH7rnktQAns"
+}

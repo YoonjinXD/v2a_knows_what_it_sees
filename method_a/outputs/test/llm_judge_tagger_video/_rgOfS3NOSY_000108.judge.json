@@ -1,0 +1,82 @@
+{
+ "clip_id": "_rgOfS3NOSY_000108",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_rgOfS3NOSY_000108.events.json",
+  "video": "_rgOfS3NOSY_000108.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum and percussion",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Musical instrument",
+    "Wood block"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "two people playing traditional drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Drum and percussion events span the whole clip, and the video shows two people playing drums. The wood block events are weak in PANNs but moderate in BEATs, so they are merged here as the same percussive sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "drums being played on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music is tagged across the full clip at moderate confidence (0.6), and the drums that are visibly played are a plausible source for it. No added score or off-screen performer is indicated."
+  },
+  {
+   "name": "tabla",
+   "audioset_labels": [
+    "Tabla"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tabla",
+   "reason": "A brief event at 1.9–3.85 s has low confidence (0.14) and BEATs gives it only 0.03, so only one tagger weakly hears it. It is likely a false detection and is not removed."
+  }
+ ],
+ "notes": "Drum and percussion sounds are visibly produced by the two drummers, so nothing is marked for removal. The tabla event is too weak to trust and is kept as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2308,
+  "output_tokens": 985
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i7Z5wEWtQrYGyhSB"
+}

@@ -1,0 +1,130 @@
+{
+ "clip_id": "_TL0Z-BZXtA_000047",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_TL0Z-BZXtA_000047.events.json",
+  "video": "_TL0Z-BZXtA_000047.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across the full clip with agreement from both taggers (confidence 0.64), but the video reports no one speaking or singing on screen, and the scene is a soccer match with an edited overlay, so the voice is likely commentary added in editing."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 2.25,
+     "end": 2.9
+    },
+    {
+     "start": 6.4,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three brief music events have low confidence (0.18 to 0.25) and weak agreement between the taggers, and no instrument or performer is visible."
+  },
+  {
+   "name": "outside urban or manmade ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    },
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Both events have very low confidence (0.07) and are weak in both taggers, so the audio evidence is too thin to believe."
+  },
+  {
+   "name": "vehicle or car",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The vehicle and car labels are merged and have low confidence (0.09 to 0.14), with weak agreement between the taggers, and no vehicle is visible in the stadium scene."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ball bounce",
+   "reason": "This brief 0.16-second event is heard only by BEATs (0.54) and not by PANNs (0.0), and the visible ball is a soccer ball, not a basketball."
+  }
+ ],
+ "notes": "Only the speech event is judged strong enough to act on. The speech is most likely off-screen narration, since no one on screen speaks and the clip has an edited overlay. All other events are weak or single-tagger detections and are not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1492
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFVBraLA5T4jWn3G"
+}

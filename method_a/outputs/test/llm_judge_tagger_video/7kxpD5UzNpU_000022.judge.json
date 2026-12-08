@@ -1,0 +1,106 @@
+{
+ "clip_id": "7kxpD5UzNpU_000022",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7kxpD5UzNpU_000022.events.json",
+  "video": "7kxpD5UzNpU_000022.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 7.35,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man demonstrating pool table maintenance and speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three Speech events (the 7.35-8.35 one is weaker, with PANNs 0.12 and BEATs 0.48) are merged into one sound. The video shows a single man who is speaking on screen, so the speech has a visible source."
+  },
+  {
+   "name": "room acoustics (inside small room)",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A brief, very low-confidence event (0.12; PANNs 0.16, BEATs 0.08) that overlaps the speech and is a room-acoustics label rather than a distinct source. The audio evidence is too weak to believe it."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [
+    "Tick",
+    "Tick-tock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Two overlapping tick labels with very low confidence (0.05-0.08) and BEATs near zero for Tick. No clock or ticking source is visible, and the detection is too weak to trust."
+  },
+  {
+   "name": "dishes and pans clatter",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clattering",
+   "reason": "A single brief event at confidence 0.06 (PANNs 0.11, BEATs 0.02), heard by neither tagger strongly. No kitchenware is visible, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The only reliable sound is speech from the man on screen, which is kept. The other three events are low-confidence, brief and unsupported by the video, so they are marked false_detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2356,
+  "output_tokens": 1310
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1govJKy6bahU8HeYa"
+}

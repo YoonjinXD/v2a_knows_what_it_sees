@@ -1,0 +1,86 @@
+{
+ "clip_id": "JQ_4fYOd-R0_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JQ_4fYOd-R0_000030.events.json",
+  "video": "JQ_4fYOd-R0_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at moderate confidence (0.57 and 0.70) by both taggers across most of the clip, but no instrument or performer is visible and the video has an edited overlay, so this reads as a score added in editing."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Water (0.10) and Liquid (0.05) are brief and very weakly scored, with BEATs at 0.03 and 0.01, so the detection is too weak to trust even though a toilet flush is visible at 0-3 seconds."
+  },
+  {
+   "name": "psychedelic rock",
+   "audioset_labels": [
+    "Psychedelic rock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rock music",
+   "reason": "A single 0.65-second event at confidence 0.08 from both taggers is too weak and brief to believe, and it overlaps the background music detection."
+  }
+ ],
+ "notes": "The music is the only substantial sound. The water and psychedelic rock detections are weak and short, so they are kept as false detections and not removed. The toilet flush is visible but the tagger gives it almost no evidence.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2195,
+  "output_tokens": 1054
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h8XBNTtHMfdd6dzq"
+}

@@ -1,0 +1,84 @@
+{
+ "clip_id": "C5O4ZDkOGXs_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C5O4ZDkOGXs_000340.events.json",
+  "video": "C5O4ZDkOGXs_000340.video_tags.json",
+  "caption": "C5O4ZDkOGXs_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Three overlapping Music events (confidence 0.39 to 0.6, both taggers agree on the main spans) are supported by the caption's pop song with band. No musical instrument or performer is visible, the video is a soccer video game with overlays, and the caption reports no background score, so the music is likely added in editing."
+  },
+  {
+   "name": "impact thud",
+   "audioset_labels": [
+    "Thump, thud",
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thump impact",
+   "reason": "Two brief impact events have very low confidence (0.1, with BEATs at 0.08 and 0.03), so they are weak and inconsistent. The caption's hammer-hitting description is not clearly matched by the audio, and no hammer is visible."
+  },
+  {
+   "name": "male singing voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Only the caption mentions a man singing, with no audio event for it, and the caption also describes a female vocalist in the music. The evidence conflicts and there is no timing, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a soccer video game with edited overlays. The main sound is a music bed that the video shows no source for, so it is judged off-screen. The impact sounds are too weak to trust.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2744,
+  "output_tokens": 1458
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzG9z7mE9GhhkauLS"
+}

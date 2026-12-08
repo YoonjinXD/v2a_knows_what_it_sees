@@ -1,0 +1,69 @@
+{
+ "clip_id": "3sRO6iwfUxo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3sRO6iwfUxo_000030.events.json",
+  "video": "3sRO6iwfUxo_000030.video_tags.json",
+  "caption": "3sRO6iwfUxo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hip hop music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "hip hop music",
+   "reason": "Music is heard across the whole clip (Music conf 0.75, both taggers), and the caption confirms a hip hop instrumental with drums and bass. The video is a static close-up of a vinyl record label with no instrument or performer visible, so the music is off-screen."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Rapping is reported by the caption and by both taggers, but the tagger confidences are low (0.35 and 0.29), and the caption's speech answer is no. No person is visible, so if the vocal is real it would be off-screen, but the evidence conflicts, so it is kept."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay and no visible sound sources or people. The hip hop music is the main sound and is judged off-screen. The rapping is weak and conflicting, so it is left uncertain and not removed.",
+ "remove": [
+  "hip hop music"
+ ],
+ "usage": {
+  "input_tokens": 2580,
+  "output_tokens": 1113
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPJGXWfq8J7DAse5"
+}

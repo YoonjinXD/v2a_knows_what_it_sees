@@ -1,0 +1,87 @@
+{
+ "clip_id": "jSjIdwRgqCY_000071",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jSjIdwRgqCY_000071.events.json",
+  "video": "jSjIdwRgqCY_000071.video_tags.json",
+  "caption": "jSjIdwRgqCY_000071.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whispering speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 3.4
+    },
+    {
+     "start": 7.35,
+     "end": 9.75
+    }
+   ],
+   "visible_source": "person sitting at a desk, talking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "person whispering",
+   "reason": "Speech and Whispering events at 1.95-3.4s and 7.35-9.75s are supported by the caption's whispering description and by the video showing one person speaking on screen; the source is visible, so it is kept."
+  },
+  {
+   "name": "keyboard typing",
+   "audioset_labels": [
+    "Computer keyboard",
+    "Typing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keyboard typing",
+   "reason": "A brief event at 1.9-2.25s with confidences of only about 0.11-0.12, weak in both taggers, and the caption does not mention typing, so it is likely a false detection."
+  },
+  {
+   "name": "horse clip-clop",
+   "audioset_labels": [
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse hooves",
+   "reason": "Events at 3.85-4.5s have confidence 0.05, with BEATs at 0.0 and PANNs at 0.11, and the caption and video do not support a horse, so this is a false detection."
+  }
+ ],
+ "notes": "The caption is a degenerate repetition of 'whispering' and adds no independent information beyond the speech/whisper evidence. Speech is corroborated by the video, which shows a person talking on screen. No music or voice-over is reported by the caption, so none was added.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3509,
+  "output_tokens": 1110
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzGf4D9cbMALchh1V"
+}

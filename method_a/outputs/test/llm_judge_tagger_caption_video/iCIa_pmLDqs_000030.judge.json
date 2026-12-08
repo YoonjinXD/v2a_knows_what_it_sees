@@ -1,0 +1,139 @@
+{
+ "clip_id": "iCIa_pmLDqs_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iCIa_pmLDqs_000030.events.json",
+  "video": "iCIa_pmLDqs_000030.video_tags.json",
+  "caption": "iCIa_pmLDqs_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Acoustic guitar",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing a resonator guitar on a chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Several taggers hear guitar across the whole clip, the caption describes a guitar being played and strummed, and the video shows a man playing a resonator guitar throughout."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing a resonator guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar music",
+   "reason": "The Music tagger is confident (0.72) across the clip and the caption reports music that is not a background score; the music is produced by the guitar being played on screen."
+  },
+  {
+   "name": "ukulele",
+   "audioset_labels": [
+    "Ukulele"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ukulele",
+   "reason": "The caption mentions a ukulele and the taggers give moderate-to-weak confidence (0.26 and 0.44), but only a resonator guitar is visible, so the sound may be a misclassified guitar."
+  },
+  {
+   "name": "mandolin",
+   "audioset_labels": [
+    "Mandolin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "start": 3.85,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mandolin",
+   "reason": "The mandolin tagger is weak (0.39 and 0.32), disagrees between models on the brief opening event, and no mandolin is visible, so the evidence is inconsistent with the guitar heard."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "A single brief event at 0.09 confidence, heard weakly by both taggers and not mentioned by the caption."
+  },
+  {
+   "name": "singing voice",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "The caption describes a person singing, but its speech answer is negative, no audio event supports it, and the man on screen is not singing, so the claim is too thin to decide."
+  }
+ ],
+ "notes": "The visible guitarist accounts for the main music. The ukulele and mandolin labels are likely guitar confusions, and nothing is judged off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3152,
+  "output_tokens": 2158
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1FgrdRQmYW5PJUzv"
+}

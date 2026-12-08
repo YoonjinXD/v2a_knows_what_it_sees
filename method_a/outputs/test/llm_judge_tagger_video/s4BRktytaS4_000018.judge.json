@@ -1,0 +1,85 @@
+{
+ "clip_id": "s4BRktytaS4_000018",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "s4BRktytaS4_000018.events.json",
+  "video": "s4BRktytaS4_000018.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (sustained, commentary-like)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Moderate-confidence speech from both taggers (0.51 PANNs, 0.59 BEATs) over 4.8-7.4s, but the video reports no one speaking or singing on screen and the clip has an edited overlay, so the voice is likely off-screen narration or commentary."
+  },
+  {
+   "name": "speech (brief weak events)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 2.6
+    },
+    {
+     "start": 8.7,
+     "end": 9.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two short Speech events with low confidence (0.28 and 0.27) where PANNs is nearly silent (0.01) and only BEATs responds, so the evidence is too inconsistent to trust."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single Animal event at 0.15 confidence, scored 0.17 and 0.13 by the two taggers, with no animal visible in a tennis scene; too weak to believe."
+  }
+ ],
+ "notes": "The clip is a tennis match with no visible speakers. The only moderately confident sound is speech in the 4.8-7.4s span, which is treated as off-screen. The two brief speech events and the animal event are weak and inconsistent, so they are marked as false detections and not removed. Ball-hit thuds are plausible on screen but no tagger reported them, so no sound was added.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2138,
+  "output_tokens": 1214
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7mvydBo9f7yxjyk"
+}

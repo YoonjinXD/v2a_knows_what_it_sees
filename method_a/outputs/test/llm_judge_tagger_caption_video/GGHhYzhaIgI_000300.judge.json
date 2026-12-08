@@ -1,0 +1,150 @@
+{
+ "clip_id": "GGHhYzhaIgI_000300",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GGHhYzhaIgI_000300.events.json",
+  "video": "GGHhYzhaIgI_000300.video_tags.json",
+  "caption": "GGHhYzhaIgI_000300.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "harmonica melody",
+   "audioset_labels": [
+    "Harmonica",
+    "Music",
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 7.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "harmonica",
+   "reason": "Both taggers fire strongly on harmonica and music across three spans (BEATs 0.71 to 0.84 on the main events), and the caption describes a harmonica solo with no accompaniment. No musical instrument or performer is visible; the video shows a young man walking in a kitchen, so the music is off-screen."
+  },
+  {
+   "name": "bagpipes",
+   "audioset_labels": [
+    "Bagpipes"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.7,
+     "end": 1.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bagpipes",
+   "reason": "A brief event heard only by BEATs (0.58; PANNs 0.0) with low overall confidence 0.29. The caption does not mention it and no bagpipes are visible."
+  },
+  {
+   "name": "accordion",
+   "audioset_labels": [
+    "Accordion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "accordion",
+   "reason": "Very low confidence (0.06; PANNs 0.12, BEATs 0.01) and the caption does not mention it. It overlaps the stronger harmonica event, which is the more likely source."
+  },
+  {
+   "name": "laughter from a crowd",
+   "audioset_labels": [
+    "Snicker",
+    "Crowd",
+    "Chatter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 3.85,
+     "end": 4.5
+    },
+    {
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd laughing",
+   "reason": "The caption describes a crowd laughing at the start and again later, but the tagger events are weak (Snicker 0.12 and 0.27, Crowd 0.09, Chatter 0.10). If present, the crowd is not visible, since the video shows a single man in a kitchen, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers give moderate-low confidence (about 0.25 mean) across three spans, but the caption answers that there is no speech and no one is speaking on screen. The evidence conflicts, so it is left in place."
+  }
+ ],
+ "notes": "Footsteps are listed by the video model as a possible sound of the walking man, but no audio event or caption supports them, so they are not included as a sound. The harmonica and music are the clearest off-screen sound, since no instrument or performer appears. Removal applies only to the harmonica melody.",
+ "remove": [
+  "harmonica"
+ ],
+ "usage": {
+  "input_tokens": 3467,
+  "output_tokens": 2743
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzUocx9N7NBhcRB4h"
+}

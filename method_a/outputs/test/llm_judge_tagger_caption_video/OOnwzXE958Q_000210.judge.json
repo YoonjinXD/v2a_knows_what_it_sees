@@ -1,0 +1,48 @@
+{
+ "clip_id": "OOnwzXE958Q_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OOnwzXE958Q_000210.events.json",
+  "video": "OOnwzXE958Q_000210.video_tags.json",
+  "caption": "OOnwzXE958Q_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tabla and percussion music",
+   "audioset_labels": [
+    "Music",
+    "Tabla",
+    "Percussion",
+    "Drum",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "man playing tabla drums on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "tabla drums",
+   "reason": "Tabla, drum, percussion and music events span the whole clip, and the caption describes tabla and percussion playing. The video shows a man playing tabla drums on stage, so the source is visible."
+  }
+ ],
+ "notes": "Merged the hierarchy duplicates (Music, Tabla, Percussion, Drum, Musical instrument) into one sound. Caption reports no speech and no background score. The edited overlay does not affect the audio judgment.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2623,
+  "output_tokens": 725
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxNZ4DoBzJEUXvKFW"
+}

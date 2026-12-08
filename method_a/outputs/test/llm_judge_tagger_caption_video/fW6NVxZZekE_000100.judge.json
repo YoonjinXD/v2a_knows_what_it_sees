@@ -1,0 +1,67 @@
+{
+ "clip_id": "fW6NVxZZekE_000100",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fW6NVxZZekE_000100.events.json",
+  "video": "fW6NVxZZekE_000100.video_tags.json",
+  "caption": "fW6NVxZZekE_000100.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "piano music",
+   "audioset_labels": [
+    "Music",
+    "Piano"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "keyboard being played by the person in the frame",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "Music is heard across the whole clip (confidence 0.7, both taggers agree), and the caption describes a piano melody. The keyboard is visibly played, so the source is on screen. The brief Piano events (confidence about 0.12) are weak hierarchy duplicates and are merged here."
+  },
+  {
+   "name": "guitar strumming",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Only the caption mentions guitar strumming, with no audio event and no guitar visible on screen. The caption may be wrong, so it is not removed."
+  },
+  {
+   "name": "drum beat",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum beat",
+   "reason": "Only the caption mentions a soft drum beat, with no audio event and no drums visible. The evidence is too thin to decide, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a person playing a keyboard, and the sounds shown are on screen. The caption's guitar and drums have no tagger support and no visible source, so they are marked uncertain and kept. The caption reports no speech and no voice-over, and the music is not a background score.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2663,
+  "output_tokens": 1074
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux2hFeHmuD4NfByVuj"
+}

@@ -1,0 +1,114 @@
+{
+ "clip_id": "BcDXW4fKExE_000086",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BcDXW4fKExE_000086.events.json",
+  "video": "BcDXW4fKExE_000086.video_tags.json",
+  "caption": "BcDXW4fKExE_000086.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.46) and the caption reports a man speaking, not a voice-over. The video shows no people, and no one is speaking on screen, so the speech source is not visible."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Bark",
+    "Whimper (dog)",
+    "Yip",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a group of dogs running through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog and Bow-wow events (confidence 0.37 and 0.28) cover 3.85-5.45 s and a weaker Dog event covers 7.7-10.01 s. The caption reports barking, and the video shows dogs running, so the source is visible."
+  },
+  {
+   "name": "pig oinking",
+   "audioset_labels": [
+    "Pig",
+    "Oink",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pig oinking",
+   "reason": "The caption reports a pig oinking and the Pig tagger fires (PANNs 0.44), but BEATs scores it only 0.10 and Oink is weak (0.11). The video shows only dogs, so a pig source is not visible, and the evidence conflicts."
+  },
+  {
+   "name": "water splash",
+   "audioset_labels": [
+    "Splash, splatter",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Splash and Boat events are very weak (confidence 0.06 and 0.08, BEATs 0.0 for Splash). The caption mentions water at the start of the clip, which the tagged events do not match, so the detection is not reliable."
+  }
+ ],
+ "notes": "The dogs are visible, so the dog barking stays. The speech is the only clear off-screen sound and is removed. The pig oinking is left uncertain because the taggers disagree and no pig is shown. The water sound is weakly supported.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3466,
+  "output_tokens": 2416
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzDviTZexcibZABdN"
+}

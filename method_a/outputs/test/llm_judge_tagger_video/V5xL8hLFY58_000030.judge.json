@@ -1,0 +1,104 @@
+{
+ "clip_id": "V5xL8hLFY58_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V5xL8hLFY58_000030.events.json",
+  "video": "V5xL8hLFY58_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music event spans the whole clip at moderate confidence (0.58, both taggers agree). The video is a static image of a record label with no instrument or performer visible, so the music has no on-screen source."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing is a brief event at very low confidence (0.11, both taggers weak) and nothing on screen shows a singer. The evidence is too thin to trust."
+  },
+  {
+   "name": "country/bluegrass music",
+   "audioset_labels": [
+    "Country",
+    "Bluegrass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "country music",
+   "reason": "The genre labels Country and Bluegrass are weak (confidence about 0.11-0.13) and overlap in time. They largely restate the background music's genre, and no instrument is visible."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Two brief events at low confidence (0.14-0.17) with no visible instrument in the static image. The audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The clip is a static image with no people or instruments on screen. The only credible sound is the background music, which is off-screen. The other events are weak, low-confidence tagger outputs and are marked as false detections rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2193,
+  "output_tokens": 1388
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iRevsKJ34Wmcs5qt"
+}

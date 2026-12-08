@@ -1,0 +1,91 @@
+{
+ "clip_id": "jgDWimc8k7k_000232",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jgDWimc8k7k_000232.events.json",
+  "video": "jgDWimc8k7k_000232.video_tags.json",
+  "caption": "jgDWimc8k7k_000232.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech across the whole clip and the caption confirms a man speaking with no voice-over. The video shows one person (a referee) who is not speaking, so the speaker is not visible, but the evidence conflicts on whether this is narration or in-scene speech, so it is left uncertain."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bouncing",
+   "reason": "Only a brief, low-confidence event (0.18 mean, 0.10 PANNs, 0.26 BEATs). The caption mentions basketball bouncing, but the video shows an ice hockey game with no basketball, so the sound is likely a false detection."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam impact",
+   "reason": "A very brief event with confidence 0.06, heard weakly by PANNs (0.11) and essentially not by BEATs (0.01). The caption and video do not support it."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions a crowd cheering, with no matching audio event and no timing. The video shows a packed arena, so a crowd may be visible, but the sound is not confirmed by the taggers."
+  }
+ ],
+ "notes": "The clip is an ice hockey game in an arena with an edited overlay. Only the speech is reasonably strong, and it is left uncertain because the speaker is not visible but the caption rules out a voice-over. The basketball and slam detections are weak and not consistent with the hockey scene.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2480,
+  "output_tokens": 1829
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzs8891K4oURatrsa"
+}

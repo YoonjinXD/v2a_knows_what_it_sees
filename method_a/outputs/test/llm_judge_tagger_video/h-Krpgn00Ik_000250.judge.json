@@ -1,0 +1,73 @@
+{
+ "clip_id": "h-Krpgn00Ik_000250",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h-Krpgn00Ik_000250.events.json",
+  "video": "h-Krpgn00Ik_000250.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the clip (confidence about 0.47 to 0.62), but the video reports two people on screen and neither speaking or singing on screen, so the voice likely comes from an unseen speaker or narration."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 3.2s to the end (confidence 0.53), with no musical instrument or performer visible. The brief 'Music for children' events are weak hierarchy duplicates (confidence about 0.13 to 0.14) and are merged into this sound."
+  }
+ ],
+ "notes": "The man's possible sniffing or breathing is not tagged, so it is not listed. Speech and music are judged off-screen because no visible source produces them, and both are marked for removal.",
+ "remove": [
+  "speech",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2255,
+  "output_tokens": 838
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i7YmZ6feGiprzDp5"
+}

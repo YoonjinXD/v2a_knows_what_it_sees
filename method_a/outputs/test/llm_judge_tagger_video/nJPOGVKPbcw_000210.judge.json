@@ -1,0 +1,61 @@
+{
+ "clip_id": "nJPOGVKPbcw_000210",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nJPOGVKPbcw_000210.events.json",
+  "video": "nJPOGVKPbcw_000210.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single brief event at 0.65-1.3 s with low confidence (0.19; PANNs 0.12, BEATs 0.25). No people are on screen, so there is no visible speaker."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "a car driving on the winding mountain road",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A very brief event at 9.65-9.95 s, heard only weakly by PANNs (0.02) and mainly by BEATs (0.66), so the taggers disagree. A car is visible, but the audio evidence is too inconsistent to confirm the sound."
+  }
+ ],
+ "notes": "Both events are brief and low-confidence, and neither is removed. The waterfall sounds in the video are not tagged, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 871
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hxsas57vYPMjRoDm"
+}

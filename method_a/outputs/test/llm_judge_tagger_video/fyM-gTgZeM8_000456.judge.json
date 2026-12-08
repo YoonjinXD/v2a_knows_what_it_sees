@@ -1,0 +1,141 @@
+{
+ "clip_id": "fyM-gTgZeM8_000456",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fyM-gTgZeM8_000456.events.json",
+  "video": "fyM-gTgZeM8_000456.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.1
+    },
+    {
+     "start": 4.8,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "man in suit and glasses standing and gesturing, speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with a gap are the same voice. Both taggers hear speech at moderate to good confidence (0.59 and 0.55), and the video shows a single person speaking on screen."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 1.9-3.2s (BEATs 0.56 but PANNs only 0.12) and a weaker repeat at 3.5-3.85s. The taggers disagree and no instrument is visible, so the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "plop",
+   "audioset_labels": [
+    "Plop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plop sound",
+   "reason": "A plop at 1.6-2.9s is heard by both taggers at moderate confidence (0.36), but nothing visible produces it on a plain white background. Whether it is real or an edited-in effect is unclear, so it is kept."
+  },
+  {
+   "name": "drip",
+   "audioset_labels": [
+    "Drip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water drip",
+   "reason": "Drip has very low confidence (0.07) and both taggers score it weakly (0.13 and 0.02), so it is most likely not really present."
+  },
+  {
+   "name": "throbbing",
+   "audioset_labels": [
+    "Throbbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 3.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "throbbing sound",
+   "reason": "Throbbing is heard by BEATs (0.52) but almost not by PANNs (0.04), a brief event with inconsistent evidence between the two models."
+  },
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heartbeat",
+   "reason": "A brief heartbeat event at 3.85-4.5s has low confidence (0.13) and both taggers score it weakly, with no visible source."
+  }
+ ],
+ "notes": "The speech is on-screen and is kept. Several weak or brief events (drip, throbbing, heartbeat) are likely false detections. Music and plop are ambiguous and kept, since removing a real on-screen sound is worse than leaving an off-screen one. The video has edited overlays, so any added audio is possible but not confirmed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2362,
+  "output_tokens": 2039
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ihGpBEXSJiXTcNTo"
+}

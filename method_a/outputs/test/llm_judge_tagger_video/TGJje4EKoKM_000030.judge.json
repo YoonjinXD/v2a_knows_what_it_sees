@@ -1,0 +1,111 @@
+{
+ "clip_id": "TGJje4EKoKM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TGJje4EKoKM_000030.events.json",
+  "video": "TGJje4EKoKM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "adult or unidentified speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 4.5,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged at moderate confidence (0.31 and 0.34) in two spans, but the video reports no one speaking or singing on screen. The three girls are visible, so the voice could be on or off screen; the evidence is too thin to decide."
+  },
+  {
+   "name": "child vocals (speech and singing)",
+   "audioset_labels": [
+    "Child singing",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "three young girls dancing and clapping (not speaking or singing on screen)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Child vocal labels are weak (confidence 0.07 to 0.21) and overlap the adult speech events. Children are visible but the video reports them neither speaking nor singing, so the source is ambiguous."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "One brief event at 0.13 confidence, with both taggers weak (0.13 and 0.14). No instrument is visible."
+  },
+  {
+   "name": "water running or bathtub filling",
+   "audioset_labels": [
+    "Bathtub (filling or washing)",
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "Bathtub and water labels are very low confidence (0.06 to 0.08) and mostly inconsistent between the two taggers. No bathroom or water source is shown in the video."
+  }
+ ],
+ "notes": "Speech and child vocals are kept because the video reports no speaking or singing on screen, and the tagger confidences are too weak to call them off-screen. Nothing is marked for removal, which errs toward keeping on-screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2459,
+  "output_tokens": 1474
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iUP9fBPHkRjAf4SX"
+}

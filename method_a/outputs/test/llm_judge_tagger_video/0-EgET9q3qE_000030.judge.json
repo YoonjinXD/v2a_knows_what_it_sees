@@ -1,0 +1,75 @@
+{
+ "clip_id": "0-EgET9q3qE_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0-EgET9q3qE_000030.events.json",
+  "video": "0-EgET9q3qE_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "organ music",
+   "audioset_labels": [
+    "Electronic organ",
+    "Hammond organ",
+    "Organ",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 5.05,
+     "end": 5.35
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a large organ",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "The video shows a person playing a large organ throughout the clip, and the taggers consistently hear organ or keyboard-instrument sounds across the clip. The generic Music and Musical instrument events overlap the same organ playback and are merged here."
+  },
+  {
+   "name": "electric piano or keyboard",
+   "audioset_labels": [
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "electric piano",
+   "reason": "Brief event at 0.15-0.9 s with PANNs scores near zero (0.03-0.07) and only BEATs supporting it. It is likely a misclassification of the organ sound, so it is treated as a false detection."
+  }
+ ],
+ "notes": "Most events are one organ sound that is visible on screen. The short piano/keyboard events are weakly supported by one tagger and are treated as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2862,
+  "output_tokens": 962
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpfU61o5inpi9S53"
+}

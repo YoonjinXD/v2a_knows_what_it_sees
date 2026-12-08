@@ -1,0 +1,90 @@
+{
+ "clip_id": "Rp39_WnX5Fk_000380",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Rp39_WnX5Fk_000380.events.json",
+  "video": "Rp39_WnX5Fk_000380.video_tags.json",
+  "caption": "Rp39_WnX5Fk_000380.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "train moving along the railway track",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train noise",
+   "reason": "The Vehicle tagger hears a sound across the clip at low confidence (0.23), and the caption describes a train approaching and wheels squealing. The video shows a train moving on the track for the whole clip, so the source is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "open fields outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Both wind labels are weak (confidence 0.12 to 0.14) and overlap in time, and the caption also describes wind blowing at the start. The outdoor scene of open fields is consistent with ambient wind, so it is kept as on-screen environment sound."
+  },
+  {
+   "name": "aircraft",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.4,
+     "end": 7.7
+    },
+    {
+     "start": 7.85,
+     "end": 8.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "airplane",
+   "reason": "The 6.1 to 7.05 s event is very weak (confidence 0.08 to 0.09), and the 7.4 to 8.05 s events are heard mainly by BEATs while PANNs scores them near zero. The caption and video do not mention aircraft, so the evidence is too inconsistent to believe the sound is there."
+  }
+ ],
+ "notes": "The caption's train sounds are supported by the video, which shows a train. No speech or music is reported by the caption or taggers, and the video has no people or instruments.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2827,
+  "output_tokens": 1513
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6SEiJa1N76TeTU1"
+}

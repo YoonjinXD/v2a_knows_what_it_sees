@@ -1,0 +1,72 @@
+{
+ "clip_id": "Jn7YGXtn09s_000322",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Jn7YGXtn09s_000322.events.json",
+  "video": "Jn7YGXtn09s_000322.video_tags.json",
+  "caption": "Jn7YGXtn09s_000322.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "male speech (narration, driver not speaking on screen)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.45
+    },
+    {
+     "start": 5.75,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (conf about 0.57 and 0.61, both taggers agree) match the caption's men speaking. The video reports the only visible person is driving and not speaking on screen, so the speech has no visible source."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Car passing by",
+    "Motor vehicle (road)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "sports car engine on a highway, the driver's car",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events span the whole clip, with shorter racing and passing-by events that overlap them. The caption describes an engine revving and the video shows a running sports car engine, so the sound has a visible source."
+  }
+ ],
+ "notes": "Wind noise and highway traffic were suggested by the video but no tagger or caption event supports them, so they are not listed. The speech verdict is off_screen because no speaker is visible, but it is the only removal and rests on the video description alone.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2731,
+  "output_tokens": 1170
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6gPxXDJBQNmy76b"
+}

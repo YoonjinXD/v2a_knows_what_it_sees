@@ -1,0 +1,83 @@
+{
+ "clip_id": "nwdZrUBojGs_000100",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nwdZrUBojGs_000100.events.json",
+  "video": "nwdZrUBojGs_000100.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a guitar held by one of the two characters, though no playing action is confirmed",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.57; PANNs 0.50, BEATs 0.63). A guitar is visible but only as held, and the video has edited overlays, so it could be on-screen playing or an added score."
+  },
+  {
+   "name": "mallet percussion (glockenspiel/marimba)",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glockenspiel",
+   "reason": "A brief 0.65-second event with low confidence (0.24-0.32) and weak PANNs scores (0.11-0.15), with no mallet instrument visible. Only the BEATs model hears it moderately, so it is likely spurious."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 8.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 4.15 to 8.4 seconds, but the video reports that neither person is speaking or singing on screen. The voice is most likely narration or voice-over, though PANNs confidence is only moderate (0.39)."
+  }
+ ],
+ "notes": "The clip is a fantasy-style scene with a guitar and an edited overlay. The speech is the only sound that clearly lacks an on-screen source, and it is removed. The percussion cluster is treated as a false detection because only one tagger hears it weakly.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2228,
+  "output_tokens": 1169
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gstZT62hxZHHmBgC"
+}

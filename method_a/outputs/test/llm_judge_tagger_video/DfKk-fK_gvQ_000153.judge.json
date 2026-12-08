@@ -1,0 +1,89 @@
+{
+ "clip_id": "DfKk-fK_gvQ_000153",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DfKk-fK_gvQ_000153.events.json",
+  "video": "DfKk-fK_gvQ_000153.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at confidence 0.71 with both taggers agreeing, but the video shows a static image of a cow with no instruments, performers, or other visible sound sources, so the music is added in editing."
+  },
+  {
+   "name": "heavy metal music",
+   "audioset_labels": [
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heavy metal music",
+   "reason": "Two brief events at confidence about 0.11 to 0.12 from both taggers, too weak to confirm the genre label is really present."
+  },
+  {
+   "name": "punk rock music",
+   "audioset_labels": [
+    "Punk rock"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    },
+    {
+     "start": 9.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "punk rock music",
+   "reason": "Two brief events at confidence about 0.14 to 0.16, weakly scored by both taggers, so the detection is not reliable."
+  }
+ ],
+ "notes": "The clip is a static image with edited overlays. The sustained music is the only believable sound and is treated as off-screen. The heavy metal and punk rock labels are weak, brief overlapping-genre detections of the same music and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2183,
+  "output_tokens": 840
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpRBUYAwzMXMzYag"
+}

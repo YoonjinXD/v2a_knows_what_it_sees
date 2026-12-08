@@ -1,0 +1,88 @@
+{
+ "clip_id": "-OJzsMV1G1A_000061",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-OJzsMV1G1A_000061.events.json",
+  "video": "-OJzsMV1G1A_000061.video_tags.json",
+  "caption": "-OJzsMV1G1A_000061.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw",
+    "Power tool",
+    "Sawing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "chainsaw cutting wood in a snowy yard",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "The Chainsaw event covers the whole clip (confidence 0.51, both taggers agree). The caption describes a chainsaw and the video shows a person cutting wood with one, so the source is visible. Power tool and Sawing are hierarchy duplicates of the same sound."
+  },
+  {
+   "name": "hand tools or wood impacts",
+   "audioset_labels": [
+    "Tools",
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tools clanking",
+   "reason": "Several brief Tools events and one Wood event have low confidence (0.12 to 0.28), are weak in both taggers, and are not mentioned by the caption. They are likely chainsaw-related noise rather than a separate sound."
+  },
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "The caption mentions a motorcycle sound, but no audio event supports it and it has no timing. The video shows only a person and a chainsaw, so the sound may not be present."
+  }
+ ],
+ "notes": "The caption's motorcycle mention has no tagger support and no visible source, so it is kept as uncertain and not removed. No speech or music is reported by the caption or the taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2795,
+  "output_tokens": 1428
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxie2Won3fUuGAAP1"
+}

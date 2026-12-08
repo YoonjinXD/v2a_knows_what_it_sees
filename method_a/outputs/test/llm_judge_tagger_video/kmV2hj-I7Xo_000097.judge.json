@@ -1,0 +1,53 @@
+{
+ "clip_id": "kmV2hj-I7Xo_000097",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kmV2hj-I7Xo_000097.events.json",
+  "video": "kmV2hj-I7Xo_000097.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin playing",
+   "audioset_labels": [
+    "Bowed string instrument",
+    "Violin, fiddle",
+    "Cello",
+    "String section",
+    "Classical music",
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "violin being played by a young woman in front of an audience",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The violin is visible and being played throughout the clip, and the violin and bowed-string labels are strong in both taggers over the same spans. The cello and string-section labels are weak and likely hierarchy or timbre overlap with the violin, so they are merged here; the generic Music label is treated as this performance, though the edited overlay means some added score cannot be fully excluded."
+  }
+ ],
+ "notes": "Single performance sound; the violinist is visible. The 'Cello' label (conf 0.21) is weak and not visible on screen, so it was merged into the violin rather than treated as a separate off-screen cello. No speech or singing is on screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2453,
+  "output_tokens": 970
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i2LjBUmLp49846z8"
+}

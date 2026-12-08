@@ -1,0 +1,92 @@
+{
+ "clip_id": "ZFS_SPkhO30_000015",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZFS_SPkhO30_000015.events.json",
+  "video": "ZFS_SPkhO30_000015.video_tags.json",
+  "caption": "ZFS_SPkhO30_000015.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    },
+    {
+     "start": 7.05,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "man in salon chair speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (0-6.1s and 7.05-9.85s) with moderate confidence are supported by the caption's description of a man speaking, and the video shows a person likely speaking. The weak Male speech event (1.6-2.9s, conf 0.17) is merged into this sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.8
+    },
+    {
+     "start": 2.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (conf 0.42 and 0.52) are supported by the caption, which describes an instrumental hard rock piece. The video shows no musical instruments or performers, so the music's source is not on screen."
+  },
+  {
+   "name": "television",
+   "audioset_labels": [
+    "Television"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "television sound",
+   "reason": "A single brief event (0.6s, conf 0.12) with weak agreement between taggers (PANNs 0.14, BEATs 0.10) and no caption support, so it is too weak to believe."
+  }
+ ],
+ "notes": "The video model lists possible hair cutting, chair creaking and capacitor crackling, but no audio event or caption mentions them, so they are not listed as sounds. The music is removed because no instrument is visible and the caption does not describe a background score; this is a judgment call.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2714,
+  "output_tokens": 1364
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyJNFnkXVbZicz4UN"
+}

@@ -1,0 +1,64 @@
+{
+ "clip_id": "CrbZHPkHeV4_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CrbZHPkHeV4_000030.events.json",
+  "video": "CrbZHPkHeV4_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Hip hop music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip (PANNs 0.71, BEATs 0.51) while the video is a static black screen with white text and no instrument or performer visible, so the music has no on-screen source. The Hip hop music events are hierarchy duplicates and are merged here."
+  },
+  {
+   "name": "rapping",
+   "audioset_labels": [
+    "Rapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rapping",
+   "reason": "Rapping is weak (confidence 0.14, BEATs 0.06) and is heard almost only by PANNs, so the detection is unreliable. Nothing on screen shows a performer, so it is not removed."
+  }
+ ],
+ "notes": "The clip is a static, edited text-overlay frame with no visible sound sources or people. The only reliable sound is music, which is treated as off-screen and removed. The rapping detection is too weak to act on and is kept rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2063,
+  "output_tokens": 783
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i367infmabCCsewT"
+}

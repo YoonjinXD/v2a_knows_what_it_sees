@@ -1,0 +1,129 @@
+{
+ "clip_id": "2GGNgvdRcAs_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2GGNgvdRcAs_000060.events.json",
+  "video": "2GGNgvdRcAs_000060.video_tags.json",
+  "caption": "2GGNgvdRcAs_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine or vehicle on road",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a motor vehicle at the start, but both taggers are weak here (confidence 0.1, BEATs 0.01-0.02), and no vehicle is visible. The evidence conflicts, so the sound is kept."
+  },
+  {
+   "name": "car door and power windows",
+   "audioset_labels": [
+    "Door",
+    "Power windows, electric windows"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car door closing",
+   "reason": "Confidence is about 0.07-0.1 and BEATs barely hears it (0.01), so the audio evidence is too weak. The caption mentions a car door, but nothing in the video shows a car or a door."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "A single weak event (confidence 0.1, BEATs 0.03) with no support from the caption or the video."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.2,
+     "end": 5.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A brief event that only BEATs hears (0.5, while PANNs scores 0.0), and the caption reports no speech. The evidence is inconsistent."
+  },
+  {
+   "name": "tick",
+   "audioset_labels": [
+    "Tick"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "A brief event with low confidence (0.06) that only PANNs weakly hears (0.11). The caption mentions a tick, but the tagger support is too thin to believe it."
+  },
+  {
+   "name": "generic impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact sound",
+   "reason": "Only the caption describes loud, sharp impact sounds, with no matching audio event and no timing. The hand and device in the video could plausibly produce them, but this is unconfirmed."
+  }
+ ],
+ "notes": "Most tagger events are low confidence, and BEATs barely supports any of them. The caption's car and door sounds have no visible source, but the audio is too weak to remove them, so nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2788,
+  "output_tokens": 2392
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx1E95o1kckDF3NAB"
+}

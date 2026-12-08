@@ -1,0 +1,74 @@
+{
+ "clip_id": "ZIuVIb_LeOU_000044",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIuVIb_LeOU_000044.events.json",
+  "video": "ZIuVIb_LeOU_000044.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Christmas music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music runs the whole clip at confidence 0.71 with both taggers agreeing, and a stage performance is shown. No instrument is visible, so the music could be a backing track (off-screen) or tied to the performers (on-screen). The brief Christmas music event (1.9-2.55 s, confidence 0.17) is merged here as a subgenre duplicate."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 4.15,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "four people singing on stage",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "The video shows four people singing on stage, which fits the sound. The singing events are short and weak (confidence 0.13 to 0.16, both taggers low), so the audio evidence is thin, and the vocals may be mixed into the music."
+  }
+ ],
+ "notes": "Stage lights may produce beeps or clicks, but no such sound was tagged, so nothing was added for them. The music and singing are kept because the evidence conflicts or is thin, and removal is reserved for clear off-screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2271,
+  "output_tokens": 1327
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLCMMwLQXDbMgZah"
+}

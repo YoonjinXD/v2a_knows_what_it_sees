@@ -1,0 +1,59 @@
+{
+ "clip_id": "AgLNBaSMRBA_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AgLNBaSMRBA_000000.events.json",
+  "video": "AgLNBaSMRBA_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 0.85
+    },
+    {
+     "start": 2.75,
+     "end": 3.35
+    },
+    {
+     "start": 4.95,
+     "end": 5.35
+    },
+    {
+     "start": 7.4,
+     "end": 7.8
+    },
+    {
+     "start": 9.4,
+     "end": 9.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Five brief Music events with low confidence (0.26-0.29) are heard almost only by BEATs (about 0.52-0.57), while PANNs scores them at about 0.00-0.01. The audio evidence is too weak and inconsistent to confirm music, and no instrument or performer is visible, so it is not removed."
+  }
+ ],
+ "notes": "The clip shows a static image of a chipmunk on a rock, with an edited overlay. No people, speech or instruments are visible. The only audio detections are weak, intermittent Music events that one tagger barely supports.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2186,
+  "output_tokens": 606
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6ojKNSXF4nkWHuJ"
+}

@@ -1,0 +1,58 @@
+{
+ "clip_id": "Skrr-UgHeHg_000008",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Skrr-UgHeHg_000008.events.json",
+  "video": "Skrr-UgHeHg_000008.video_tags.json",
+  "caption": "Skrr-UgHeHg_000008.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "lion roar",
+   "audioset_labels": [
+    "Roar",
+    "Roaring cats (lions, tigers)",
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "lion standing in grassy area, roaring",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "lion roaring",
+   "reason": "Four tagger labels cover one roar sound over the whole clip, with modest confidence (0.21 to 0.36). The caption describes repeated roars throughout, and the video shows a lion roaring, so the source is visible."
+  },
+  {
+   "name": "metallic clank",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "metallic clank",
+   "reason": "The caption describes a metallic clank after the first roar, but no audio event supports it and it has no timing. No visible source is shown, so it is left as uncertain and not removed."
+  }
+ ],
+ "notes": "The clip is one lion roaring repeatedly, and the video shows the lion. The taggers' confidences are low, but the caption and video agree. The video has an edited overlay flag, which does not change the verdict. No speech or music is reported by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3327,
+  "output_tokens": 792
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxgQgu6ngYeKgzor3"
+}

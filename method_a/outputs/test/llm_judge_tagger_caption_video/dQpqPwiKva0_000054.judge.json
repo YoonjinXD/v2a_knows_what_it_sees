@@ -1,0 +1,112 @@
+{
+ "clip_id": "dQpqPwiKva0_000054",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dQpqPwiKva0_000054.events.json",
+  "video": "dQpqPwiKva0_000054.video_tags.json",
+  "caption": "dQpqPwiKva0_000054.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events from both taggers at 0-2.55 s (conf 0.47) plus weaker events later, but the caption says no music and no instrument or performer is visible; the evidence conflicts, so it is kept."
+  },
+  {
+   "name": "singing or chanting",
+   "audioset_labels": [
+    "Singing",
+    "Chant",
+    "Mantra"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Vocal labels are low confidence (0.14 to 0.28), the caption reports no speech, and the people on screen are not singing; the detection is too weak to believe."
+  },
+  {
+   "name": "male singing",
+   "audioset_labels": [
+    "Male singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "male singing",
+   "reason": "A single 0.3 s event heard only weakly (conf 0.06, BEATs 0.01), with no caption or visual support."
+  },
+  {
+   "name": "sewing machine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sewing machine",
+   "reason": "The caption describes a rhythmic sewing machine sound, but no audio event supports it and no sewing machine is visible; it has no timing and is never removed."
+  },
+  {
+   "name": "beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "The caption mentions a loud high-pitched beep at the start, but no audio event supports it and it has no timing; it is never removed."
+  }
+ ],
+ "notes": "The video shows two people speaking under a tree, but there is no speech in the audio events and the caption reports none, so no speech sound is listed. Rustling leaves is a possible sound from the visible tree but has no audio event, so it is not listed. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2854,
+  "output_tokens": 1921
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzvqxk7qDtnRD8kaj"
+}

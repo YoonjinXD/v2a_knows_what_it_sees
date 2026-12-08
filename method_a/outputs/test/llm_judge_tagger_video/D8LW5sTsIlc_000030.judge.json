@@ -1,0 +1,47 @@
+{
+ "clip_id": "D8LW5sTsIlc_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D8LW5sTsIlc_000030.events.json",
+  "video": "D8LW5sTsIlc_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hair dryer",
+   "audioset_labels": [
+    "Hair dryer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hair dryer",
+   "reason": "Two low-confidence Hair dryer events (mean confidence 0.18 and 0.10) with BEATs scores of only 0.02, so the audio evidence is weak and inconsistent. No hair dryer is visible; the only visible source is a ZX Printer, whose possible sounds are clicking and whirring, not a hair dryer."
+  }
+ ],
+ "notes": "Both tagger events are the same label and were merged. The detection is judged unreliable rather than off-screen, so nothing is removed. The visible printer may produce whirring, but the tagger did not report that sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2011,
+  "output_tokens": 483
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h43t2MX42wDrpSQR"
+}

@@ -1,0 +1,61 @@
+{
+ "clip_id": "k-roOIEBiYo_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "k-roOIEBiYo_000012.events.json",
+  "video": "k-roOIEBiYo_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band playing drums, bass guitar, guitar and washboard, with singers on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music event spans the whole clip at moderate confidence (0.51), and the video shows a band playing visible instruments with singing on screen, so the source is visible."
+  },
+  {
+   "name": "harmonica",
+   "audioset_labels": [
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "A brief Harmonica event at 8.65-9.9 s has very low confidence (0.22; PANNs 0.14, BEATs 0.29), and no harmonica is among the visible instruments, so the detection is too weak to trust."
+  }
+ ],
+ "notes": "The Music event is the main sound and is backed by visible performers. The harmonica event is weak and unsupported by the video, so it is marked as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2051,
+  "output_tokens": 690
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1itSKqc32K95hisMm"
+}

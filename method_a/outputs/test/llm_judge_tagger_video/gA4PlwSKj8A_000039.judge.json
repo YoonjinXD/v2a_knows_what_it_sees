@@ -1,0 +1,61 @@
+{
+ "clip_id": "gA4PlwSKj8A_000039",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gA4PlwSKj8A_000039.events.json",
+  "video": "gA4PlwSKj8A_000039.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "gunshot",
+   "audioset_labels": [
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Brief event at 0.95-1.3 s with very low confidence (0.08; PANNs 0.12, BEATs 0.04), so the audio evidence is too weak to believe the sound is there. Nothing in the video suggests gunfire."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "Brief event at 5.75-6.4 s with very low confidence (0.06; PANNs 0.11, BEATs 0.01), heard weakly by only one tagger. Nothing visible explains a boom, and the video is a static image with an edited overlay."
+  }
+ ],
+ "notes": "Both tagger events are weak, brief and inconsistent between the two models, so both are treated as false detections and kept. The only visible sound source is the Tyrannosaurus rex roaring across the whole clip, but no tagger event matches a roar. The video is a static image, so the T-rex is not a source for these detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2038,
+  "output_tokens": 682
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iC1rEXRDxAstgxAs"
+}

@@ -1,0 +1,128 @@
+{
+ "clip_id": "KA_QeIcCnnc_000488",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KA_QeIcCnnc_000488.events.json",
+  "video": "KA_QeIcCnnc_000488.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 6.1,
+     "end": 8.95
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in three spans, with moderate confidence (0.46 and 0.56) from both taggers and weaker in the last span. The video shows no people (count 0, no one speaking on screen) and the clip has edited overlays, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected in two overlapping events (5.1-6.4 and 6.7-8.0) with low but consistent confidence from both taggers. No musical instrument or performer is visible, so it is likely music added in editing."
+  },
+  {
+   "name": "gunfire",
+   "audioset_labels": [
+    "Fusillade",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "gun (visible in the frame, but the description places its firing at 0-2 s and 4-6 s, not 8.3-9.6 s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Gunfire is detected at 8.3-9.6 s with low confidence (0.13 and 0.26). A gun is visible and fires elsewhere in the clip, but the video does not show firing during this span, so the evidence conflicts."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event with very low confidence (0.07 and 0.05) that only one tagger hears weakly. No vehicle or boat is visible."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "Brief event with very low confidence (0.07), heard weakly by PANNs (0.11) and barely by BEATs (0.03). Nothing on screen suggests it."
+  }
+ ],
+ "notes": "The speech and music calls rest on moderate-to-low tagger confidence, but both taggers agree on them. The gunfire at 8.3-9.6 s is kept as uncertain because the gun is visible but not shown firing then. The vehicle and boom events are weak, one-tagger detections and are not removed.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2553,
+  "output_tokens": 2127
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giDYverHjjHXm9UC"
+}

@@ -1,0 +1,68 @@
+{
+ "clip_id": "Fic2Go84_k0_000116",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Fic2Go84_k0_000116.events.json",
+  "video": "Fic2Go84_k0_000116.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip, but no musical instrument or performer is visible, and the PANNs score is weak (0.33) while BEATs is stronger (0.72). Music with no visible source is treated as added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events (confidence 0.65 and 0.6, both taggers agree). The video reports that no one is speaking or singing on screen, and the two people shown are jumping on a trampoline, so the voice is likely narration or voice-over."
+  }
+ ],
+ "notes": "The trampoline bouncing sound from the video description has no matching audio event, so it is not listed. Speech events were merged into one sound across two spans. Music was judged off-screen, though its PANNs score is weak.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2068,
+  "output_tokens": 774
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hni3tjBht8pcsALB"
+}

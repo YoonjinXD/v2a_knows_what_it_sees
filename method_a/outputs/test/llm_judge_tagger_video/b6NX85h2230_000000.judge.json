@@ -1,0 +1,64 @@
+{
+ "clip_id": "b6NX85h2230_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b6NX85h2230_000000.events.json",
+  "video": "b6NX85h2230_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Door",
+    "Slam",
+    "Sliding door",
+    "Thunk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "door slam",
+   "reason": "Four overlapping door-related labels cover 4.8-6.4 s, but all have very low confidence (0.06-0.21) and Slam and Sliding door are weak in both taggers. The static overlay image shows no door or other source, so the evidence is too weak to confirm the sound."
+  },
+  {
+   "name": "thunk",
+   "audioset_labels": [
+    "Thunk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "thunk",
+   "reason": "A brief event at 3.5-4.15 s with confidence 0.15, weak in both PANNs (0.17) and BEATs (0.14). Nothing visible on the static image could produce it."
+  }
+ ],
+ "notes": "The clip is a static image with a yellow background, text and red squares, and no people, instruments or visible objects. All audio events are weak (confidence at most 0.21), so every candidate is a false detection and none is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2130,
+  "output_tokens": 1137
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHUAwPoTb9jRhBt8"
+}

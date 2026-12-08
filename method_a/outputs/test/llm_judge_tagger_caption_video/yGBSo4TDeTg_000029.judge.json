@@ -1,0 +1,96 @@
+{
+ "clip_id": "yGBSo4TDeTg_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yGBSo4TDeTg_000029.events.json",
+  "video": "yGBSo4TDeTg_000029.video_tags.json",
+  "caption": "yGBSo4TDeTg_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cough or throat clearing",
+   "audioset_labels": [
+    "Cough",
+    "Throat clearing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Both events have very low confidence (0.09) and weak scores from each tagger (BEATS 0.02 to 0.04), and the caption does not mention coughing or throat clearing."
+  },
+  {
+   "name": "woman speaking and laughing",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.65,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "The speech tagger (0.54) and the caption both report a woman speaking and laughing, but the video shows no people, and the only visible subject is a turkey, so the speaker is not on screen."
+  },
+  {
+   "name": "turkey gobble",
+   "audioset_labels": [
+    "Fowl",
+    "Gobble",
+    "Turkey"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.03
+    }
+   ],
+   "visible_source": "wild turkey standing in a grassy field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "turkey gobbling",
+   "reason": "Three merged tagger labels (about 0.5 confidence each) match the caption's turkey gobble, and the video shows a wild turkey standing in view for the whole clip."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "The caption mentions a bird chirping at the start, but no audio event supports it and it has no timing, so it may not be there."
+  }
+ ],
+ "notes": "The speech is judged off-screen because no people are visible, even though the caption's voice-over flag is false. The turkey gobble is the only clearly on-screen sound. The cough and throat-clearing events are likely false detections and are not removed.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2665,
+  "output_tokens": 1363
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzhhK9dZ7KRhAMG9w"
+}

@@ -1,0 +1,110 @@
+{
+ "clip_id": "NfDUkR3DOFw_000024",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NfDUkR3DOFw_000024.events.json",
+  "video": "NfDUkR3DOFw_000024.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip and both taggers agree (confidence 0.55), but no instrument or performer is visible, only a running woman in a tunnel, and the video has an edited overlay, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "start": 4.85,
+     "end": 6.7
+    },
+    {
+     "start": 6.95,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The first speech segment is strong (confidence 0.54, both taggers), and the video states no one is speaking on screen; the woman is only running, so the speech is likely narration or voice-over. The later segments are weaker repeats of the same label and are merged here."
+  },
+  {
+   "name": "impact crash",
+   "audioset_labels": [
+    "Smash, crash",
+    "Whack, thwack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crash impact",
+   "reason": "Both labels are low-confidence (0.18 and 0.14) and weakly supported by the taggers, and nothing in the video shows an impact, so the detection is too weak to trust."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Neigh, whinny",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.6,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Only BEATs hears this brief event (panns_conf 0.0 for both labels, beats_conf 0.6 and 0.54), and no animal is visible in the scene, so the evidence is too inconsistent to believe."
+  }
+ ],
+ "notes": "Speech segments were merged into one sound, and the two Music/Speech overlaps were handled as hierarchy duplicates. Footsteps and engine noise were suggested by the video description but were not tagged, so they are not listed.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2371,
+  "output_tokens": 1534
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAWFzUKxZAWQNbE9"
+}

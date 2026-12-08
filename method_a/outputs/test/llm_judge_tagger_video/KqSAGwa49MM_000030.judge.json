@@ -1,0 +1,46 @@
+{
+ "clip_id": "KqSAGwa49MM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KqSAGwa49MM_000030.events.json",
+  "video": "KqSAGwa49MM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "harpsichord music",
+   "audioset_labels": [
+    "Harpsichord",
+    "Music",
+    "Keyboard (musical)",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "harpsichord being played by an elderly man",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "harpsichord music",
+   "reason": "A harpsichord is visible and an elderly man sits at it, so the music has a visible source. Keyboard and musical instrument events overlap the main Harpsichord event and are merged into it. The video is a static image, but the instrument is depicted, so the sound is not off-screen."
+  }
+ ],
+ "notes": "The short Keyboard and Musical instrument events are hierarchy duplicates or weak secondary detections and are folded into the harpsichord sound. Only the candle's flickering flame was possible but produced no tagged event, so nothing is added for it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2277,
+  "output_tokens": 318
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFDNkx2D1ikYCWx5"
+}

@@ -1,0 +1,98 @@
+{
+ "clip_id": "il1Jf4JAysQ_000029",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "il1Jf4JAysQ_000029.events.json",
+  "video": "il1Jf4JAysQ_000029.video_tags.json",
+  "caption": "il1Jf4JAysQ_000029.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "heartbeat",
+   "reason": "The heartbeat tagger is fairly confident (0.68, both models agree) over the whole clip, and the caption describes rhythmic heartbeats. The only visible subject is a person holding a camera against a plain white background, so no heart or body that could produce it is shown."
+  },
+  {
+   "name": "low hum or throbbing rumble",
+   "audioset_labels": [
+    "Throbbing",
+    "Hum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "Throbbing and hum events are weak (confidence about 0.25 to 0.29, PANNs scores around 0.12) but the caption reports a low-frequency rumble at the start. A camera whirring motor is a possible visible source, so the evidence is too thin to decide."
+  },
+  {
+   "name": "heart murmur",
+   "audioset_labels": [
+    "Heart murmur"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heart murmur",
+   "reason": "A single brief event at 0.3 seconds with confidence 0.12, and PANNs scores only 0.10, so it is too weak to believe it is there."
+  },
+  {
+   "name": "brief sharp sound at end",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sharp click",
+   "reason": "The caption mentions a brief, sharp sound at the end but no tagger event supports it and it has no timing. It may be the camera shutter, which is visible, so it is never removed."
+  }
+ ],
+ "notes": "The clip shows only a person holding a camera against a white background. The heartbeat is the only well-supported sound and is judged off-screen. The low hum and the sharp end sound are kept because their sources are ambiguous.",
+ "remove": [
+  "heartbeat"
+ ],
+ "usage": {
+  "input_tokens": 2734,
+  "output_tokens": 1361
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCgs2xYSZG2TurDF"
+}

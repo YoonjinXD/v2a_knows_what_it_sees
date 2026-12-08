@@ -1,0 +1,87 @@
+{
+ "clip_id": "d203T66G1lk_000093",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d203T66G1lk_000093.events.json",
+  "video": "d203T66G1lk_000093.video_tags.json",
+  "caption": "d203T66G1lk_000093.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "electronic music",
+   "reason": "Music is detected across the whole clip by both taggers (mean 0.53) and the caption describes instrumental techno with a drum machine and synth, but no instrument or performer is visible; the man is only jumping rope and the video has an edited overlay, so the music was likely added in editing."
+  },
+  {
+   "name": "bird or pigeon call",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A single 0.2 s event heard only by BEATs (conf 0.34 and 0.29, PANNs 0.0), with no caption or visual support for birds."
+  },
+  {
+   "name": "tap dancing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tap dancing",
+   "reason": "Only the caption mentions tap dancing, with no audio event for it and no timing. The video shows a man jumping rope, which conflicts with a tap dance sound."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "Only the caption mentions a crowd, with no audio event and no timing. No crowd is described in the video, which shows one man outside a house."
+  }
+ ],
+ "notes": "The caption reports no speech, and the taggers give no speech event. The music is the only well-supported sound. Its removal rests on the absence of any visible musical source combined with the edited overlay.",
+ "remove": [
+  "electronic music"
+ ],
+ "usage": {
+  "input_tokens": 2511,
+  "output_tokens": 1430
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzy5ScNMqmWMDPpbb"
+}

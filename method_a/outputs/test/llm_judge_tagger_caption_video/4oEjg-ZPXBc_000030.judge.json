@@ -1,0 +1,109 @@
+{
+ "clip_id": "4oEjg-ZPXBc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4oEjg-ZPXBc_000030.events.json",
+  "video": "4oEjg-ZPXBc_000030.video_tags.json",
+  "caption": "4oEjg-ZPXBc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 4.8
+    },
+    {
+     "start": 5.7,
+     "end": 6.9
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in four segments (beats_conf about 0.5), and the caption reports a man speaking. The video reports four people on screen but none speaking or singing, and the video has an edited overlay, so the speaker is likely off-screen."
+  },
+  {
+   "name": "impact thuds",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "badminton shuttlecock being hit back and forth",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "thud",
+   "reason": "The caption describes thumps and thuds, and the video shows a badminton shuttlecock being hit throughout the clip. The tagger confidences are low (0.08 and 0.12), but the visible source explains the impacts, so the sound is kept."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeak",
+   "reason": "The caption mentions a squeak but no audio event supports it, and it has no timing. It may not be present, so it is not removed."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event at 4.5 to 5.45 s with low confidence (0.21; panns 0.14, beats 0.28). The caption reports no music and the video shows no instrument, so the detection is not believed."
+  }
+ ],
+ "notes": "The video has an edited overlay, but no speech is visible from the people on screen. The speech segments are judged off-screen and removed. The whizz sound mentioned in the video description has no audio event and is not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2736,
+  "output_tokens": 1703
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2U316AMx6kHhiJy"
+}

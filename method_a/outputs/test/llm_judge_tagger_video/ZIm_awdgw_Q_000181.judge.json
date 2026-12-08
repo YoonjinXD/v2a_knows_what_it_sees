@@ -1,0 +1,45 @@
+{
+ "clip_id": "ZIm_awdgw_Q_000181",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZIm_awdgw_Q_000181.events.json",
+  "video": "ZIm_awdgw_Q_000181.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music across the whole clip (confidence 0.58; PANNs 0.5, BEATs 0.65), but no musical instrument or performer is visible. The video shows a person bowling in an alley, and the edited overlay flag suggests the music was added in editing."
+  }
+ ],
+ "notes": "Only one tagger event. Bowling sounds (ball rolling, pins crashing) were not detected by the taggers, so they are not listed. The music verdict rests on the absence of visible instruments or performers and the edited-overlay flag.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 1958,
+  "output_tokens": 416
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLwa36L2Z2BBmLYP"
+}

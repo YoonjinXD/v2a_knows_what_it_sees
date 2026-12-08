@@ -1,0 +1,91 @@
+{
+ "clip_id": "p6LLoRUj0nw_000145",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "p6LLoRUj0nw_000145.events.json",
+  "video": "p6LLoRUj0nw_000145.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Bass drum",
+    "Snare drum",
+    "Cymbal",
+    "Hi-hat",
+    "Rimshot",
+    "Percussion",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "drum set with bass drum head and drumsticks striking the drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "The drum kit and bass drum are visible and drumsticks are shown hitting them, and both taggers agree on drum-related labels across the clip."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Generic Music label with moderate, mismatched confidence (PANNs 0.28, BEATs 0.41) and no performer visible, though a drum kit is shown that could be the source."
+  },
+  {
+   "name": "drum roll",
+   "audioset_labels": [
+    "Drum roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum roll",
+   "reason": "Two brief events with very low confidence (about 0.1) from both taggers, so the audio evidence is too weak to believe."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so the drum sounds are judged against the depicted drum kit. The drum-kit sounds are merged into one sound. The generic music detection is left uncertain and not removed because the drum kit could be its source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2639,
+  "output_tokens": 1330
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwrbDSGBricD1Yx"
+}

@@ -1,0 +1,62 @@
+{
+ "clip_id": "fAns8GJzYeQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fAns8GJzYeQ_000030.events.json",
+  "video": "fAns8GJzYeQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "Broadband noise label over the whole clip at low confidence (0.21, both taggers near 0.2). It is not clearly tied to any visible source, but the waterfall could plausibly account for a noise-like texture, so the evidence is too thin to decide."
+  },
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "A brief 0.95-second event at very low confidence (0.06), with BEATs scoring only 0.01 for both labels. No sea or surf is visible; the scene is a waterfall in a forest."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, and the only visible source is a waterfall. Neither sound is removed: pink noise is uncertain and the ocean/surf detection is a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2071,
+  "output_tokens": 900
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPvFx2ne9L5g8S4z"
+}

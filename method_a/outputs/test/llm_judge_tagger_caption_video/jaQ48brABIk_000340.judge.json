@@ -1,0 +1,135 @@
+{
+ "clip_id": "jaQ48brABIk_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jaQ48brABIk_000340.events.json",
+  "video": "jaQ48brABIk_000340.video_tags.json",
+  "caption": "jaQ48brABIk_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip (tagger confidence 0.48) and the caption confirms a man speaking, not a voice-over. The video shows 10 people on a boardwalk but none speaking on screen, so the source may be off-camera or just missed by the vision model."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "wind over an outdoor beach boardwalk at sunset",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wind",
+   "reason": "Wind is heard in the later part of the clip (low tagger confidences of about 0.09 to 0.12) and the caption also reports wind blowing. The shown outdoor beach setting is consistent with ambient wind, so it is treated as an on-screen environmental sound."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no matching audio event and no timing. No dog is visible in the video description, and the sound may not be present, so it is not removed."
+  },
+  {
+   "name": "goose or honk call",
+   "audioset_labels": [
+    "Goose",
+    "Honk",
+    "Fowl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.4,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "seagulls seen flying and landing on the ground (0-5 s), though the event falls after that window",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird call",
+   "reason": "A short bird-like call (confidence 0.32 to 0.34) is heard mainly by BEATs (0.62) while PANNs barely hears it (0.04). The taggers disagree and the caption does not mention it. Seagulls are visible, but only before this event, so the evidence is mixed."
+  },
+  {
+   "name": "livestock or animal vocalization",
+   "audioset_labels": [
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo",
+    "Animal",
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cattle mooing",
+   "reason": "Cattle and moo labels are very weak (confidence 0.07 to 0.08) and the caption does not mention them. No livestock is visible, and the rural label is also weak, so the detection is unreliable."
+  },
+  {
+   "name": "boat or vehicle engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Boat and vehicle labels are weak (confidence 0.09 to 0.10) and inconsistent across taggers, with BEATs scoring the boat at only 0.05. The caption does not mention them, so the detection is not credible."
+  }
+ ],
+ "notes": "Speech is the main uncertain sound: it is clearly present, but none of the visible people is shown speaking. Low-confidence tagger events were treated as false detections, and nothing is marked for removal because the only candidates are uncertain or on-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3197,
+  "output_tokens": 3200
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbzfJLx9c2xjAW75"
+}

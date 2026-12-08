@@ -1,0 +1,70 @@
+{
+ "clip_id": "FWm0H1oyVwE_000180",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FWm0H1oyVwE_000180.events.json",
+  "video": "FWm0H1oyVwE_000180.video_tags.json",
+  "caption": "FWm0H1oyVwE_000180.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.6
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Two brief events at confidence 0.30-0.32, with PANNs scoring only 0.01 on both, so only BEATs hears them weakly. The caption does not mention whales and the video shows no whale, so the detection is too weak to believe."
+  },
+  {
+   "name": "water gurgling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water gurgling",
+   "reason": "Only the caption describes water gurgling, with no matching audio event. The scene is underwater, so the water could plausibly be on screen, but the evidence is too thin to decide."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly the scuba diver breathing through a regulator",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption describes a deep breath, a long exhale and a sharp inhale, but no audio event supports it. A diver is visible and scuba breathing would be on screen, yet the caption alone does not confirm the source."
+  }
+ ],
+ "notes": "The clip is a scuba dive with no speech or music. The whale tags are weak and likely false, and nothing in the clip is confidently off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2429,
+  "output_tokens": 1198
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwziSt4eqeNxqB7FKv"
+}

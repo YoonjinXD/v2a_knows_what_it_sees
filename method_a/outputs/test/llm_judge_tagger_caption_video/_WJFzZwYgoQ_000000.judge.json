@@ -1,0 +1,116 @@
+{
+ "clip_id": "_WJFzZwYgoQ_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_WJFzZwYgoQ_000000.events.json",
+  "video": "_WJFzZwYgoQ_000000.video_tags.json",
+  "caption": "_WJFzZwYgoQ_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Bark",
+    "Bow-wow",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers hear dog sounds from 0 to about 6 s and the caption describes a dog barking at the start, but the only visible animal is a chicken on a lawn, so the dog is not shown."
+  },
+  {
+   "name": "rooster crowing (early)",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.45,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "The caption mentions a rooster crowing, and BEATS hears it at about 0.5, but PANNs scores it at 0.01 to 0.03 and the event is very brief; a visible chicken could be the source, so the evidence conflicts."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Bird",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "black chicken walking and pecking on the lawn",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Several overlapping events at 8.65 to 10.02 s have moderate confidence (Fowl 0.45, Chicken 0.43, Crowing 0.42), the caption describes a chicken clucking, and a chicken is visibly on screen."
+  },
+  {
+   "name": "bird sound (weak)",
+   "audioset_labels": [
+    "Bird",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    },
+    {
+     "start": 7.35,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Two brief events at about 0.1 to 0.2 confidence are heard only weakly, the caption does not mention birds, and no bird is visible, so the detection is not reliable."
+  }
+ ],
+ "notes": "The clip has a dog bark in the first 6 s that is off-screen, a visible chicken clucking near the end, a brief uncertain rooster crow, and weak bird detections. The caption reports no speech or music.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 3378,
+  "output_tokens": 2098
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxhQEJuYinoQCfN4J"
+}

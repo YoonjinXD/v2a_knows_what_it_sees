@@ -1,0 +1,68 @@
+{
+ "clip_id": "TOEwQXeyNe8_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TOEwQXeyNe8_000210.events.json",
+  "video": "TOEwQXeyNe8_000210.video_tags.json",
+  "caption": "TOEwQXeyNe8_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization (horse-like or cow-like calls)",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 3.2,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "three cows standing in a fenced area, which could produce mooing or grunting",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Tagger animal events at 0.0-1.9 s and 3.2-6.4 s have low confidence (about 0.26-0.27), and the dog labels are weaker still. The caption describes horse breathing, trotting and neighing, but the video shows only cows, so the source conflicts and the sound cannot be decided."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "A single 0.65 s event at confidence 0.11 (PANNs 0.13, BEATs 0.10), not mentioned by the caption, is too weak and brief to be believed."
+  }
+ ],
+ "notes": "The caption's horse sounds do not match the cow scene, which is why the main animal sound is left uncertain rather than removed. No speech or music is reported by either the taggers or the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2740,
+  "output_tokens": 1113
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxAekdUzAyN9AFBeu"
+}

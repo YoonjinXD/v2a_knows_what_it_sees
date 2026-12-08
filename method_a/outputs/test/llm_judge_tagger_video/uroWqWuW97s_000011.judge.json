@@ -1,0 +1,72 @@
+{
+ "clip_id": "uroWqWuW97s_000011",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "uroWqWuW97s_000011.events.json",
+  "video": "uroWqWuW97s_000011.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.5
+    },
+    {
+     "start": 7.7,
+     "end": 9.01
+    }
+   ],
+   "visible_source": "white dog on the bed, being petted by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Animal and dog labels from both taggers over 1.6-4.5 s and 7.7-9.01 s, with a dog visibly present in the frame. Confidence is low (0.3-0.37) and the description mentions only petting, so the vocalization's exact source is not confirmed, but a visible dog is the plausible source and nothing is removed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.7
+    },
+    {
+     "start": 7.05,
+     "end": 8.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events heard only by BEATs (0.55-0.56), while PANNs scores them at 0.0-0.01. No one on screen is speaking or singing, so the detection is too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "Dog-related labels are merged into one sound. The two speech events are single-tagger, low-confidence detections and are kept, not removed. No sound is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2435,
+  "output_tokens": 1207
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hyNHmQLnmNjdTzYr"
+}

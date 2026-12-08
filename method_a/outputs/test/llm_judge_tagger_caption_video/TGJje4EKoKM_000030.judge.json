@@ -1,0 +1,127 @@
+{
+ "clip_id": "TGJje4EKoKM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TGJje4EKoKM_000030.events.json",
+  "video": "TGJje4EKoKM_000030.video_tags.json",
+  "caption": "TGJje4EKoKM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 4.5,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech events from both taggers at moderate confidence (0.31 to 0.36), and the caption describes a man speaking. The video shows three girls dancing and clapping, with no one speaking on screen and no man visible, so the speech source is not shown. The caption's yes/no speech answer conflicts with its own description, but the tagger evidence is consistent."
+  },
+  {
+   "name": "child singing",
+   "audioset_labels": [
+    "Child singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "three young girls are visible but the video model reports no singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child singing",
+   "reason": "Single tagger event at low confidence (0.15), and the caption mentions a child singing. The visible girls could be singing, but the video model reports no singing on screen, so the evidence is too thin to decide."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief event at very low confidence (0.13) from both taggers, and the caption reports no music. No instrument is visible."
+  },
+  {
+   "name": "bathtub filling or washing",
+   "audioset_labels": [
+    "Bathtub (filling or washing)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water running",
+   "reason": "Two weak events (confidence 0.06 and 0.08), with BEATs scoring almost nothing (0.01 and 0.03). The caption and video show no bathtub or water activity."
+  },
+  {
+   "name": "water",
+   "audioset_labels": [
+    "Water"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Brief event at low confidence (0.08) from one tagger, unsupported by the caption or the video."
+  }
+ ],
+ "notes": "The caption is highly repetitive and degenerate, so it was weighted lightly. Clapping is visible in the video but has no audio event or caption support, so it is not listed as a sound.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3514,
+  "output_tokens": 2022
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxor4gVa3knRbXMs3"
+}

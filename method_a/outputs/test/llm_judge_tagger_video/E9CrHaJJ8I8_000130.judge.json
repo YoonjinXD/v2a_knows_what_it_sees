@@ -1,0 +1,86 @@
+{
+ "clip_id": "E9CrHaJJ8I8_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "E9CrHaJJ8I8_000130.events.json",
+  "video": "E9CrHaJJ8I8_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Scary music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans most of the clip, and no instrument or performer is visible. The only visible source is a walking armored character in a desert ruin, so the score is added in editing."
+  },
+  {
+   "name": "timpani",
+   "audioset_labels": [
+    "Timpani",
+    "Musical instrument",
+    "Percussion"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "timpani",
+   "reason": "Timpani is heard at 1.9-5.3s with moderate confidence from both taggers. The overlapping weak instrument and percussion events are merged into it. No musical instrument is visible, so it is likely part of the added score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.3,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at 5.3-6.7s, with PANNs weak (0.3) and BEATs stronger (0.7). The video shows one person who is not speaking on screen, so the voice is narration or voice-over."
+  }
+ ],
+ "notes": "The 'Scary music' events at 1.55-2.05s and 7.05-7.35s are weak, and the 7.05-7.35s event is only faintly scored. They are merged into the background music sound rather than judged separately. The video has an edited overlay, which supports the off-screen judgments.",
+ "remove": [
+  "background music",
+  "timpani",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2329,
+  "output_tokens": 1335
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hDyN8cWxuHjW4Jim"
+}

@@ -1,0 +1,73 @@
+{
+ "clip_id": "h-Krpgn00Ik_000250",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h-Krpgn00Ik_000250.events.json",
+  "video": "h-Krpgn00Ik_000250.video_tags.json",
+  "caption": "h-Krpgn00Ik_000250.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 6.4,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Tagger Speech events (0.62, 0.47, 0.48 confidence) and the caption (woman then man speaking) agree. Two people are visible, but the vision model reports no one speaking on screen, and voice-over is answered no, so the speaker's source is unclear."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music (0.53 confidence) and two weak overlapping Music for children events are merged. The caption describes a background score with piano, guitar, drums, bass and violin, and no instrument or performer is visible, so the music is added in editing."
+  }
+ ],
+ "notes": "The short 'Music for children' events were treated as hierarchy duplicates of the Music event. The possible sniffing/breathing from the visible man has no audio event and is not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2698,
+  "output_tokens": 1197
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzBh4gNUpEsHLLkEC"
+}

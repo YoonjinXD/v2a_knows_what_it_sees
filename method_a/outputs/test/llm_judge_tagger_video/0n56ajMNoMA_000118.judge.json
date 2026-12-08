@@ -1,0 +1,68 @@
+{
+ "clip_id": "0n56ajMNoMA_000118",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0n56ajMNoMA_000118.events.json",
+  "video": "0n56ajMNoMA_000118.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "snowmobile engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "snowmobile being ridden through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "snowmobile engine",
+   "reason": "Vehicle and Car events cover most of the clip, with revving and race-car labels as overlapping hierarchy variants of the same engine sound. The video shows a snowmobile moving forward for the whole clip, so the engine sound has a visible source."
+  },
+  {
+   "name": "chainsaw",
+   "audioset_labels": [
+    "Chainsaw"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.2,
+     "end": 6.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chainsaw",
+   "reason": "A single brief event at 0.35 s, heard only by BEATs (PANNs confidence 0.0, BEATs 0.56), and no chainsaw is visible. It is most likely a misclassification of the snowmobile engine."
+  }
+ ],
+ "notes": "The only real sound is the snowmobile engine, which is visible and kept. The brief chainsaw detection is treated as a false detection and is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2411,
+  "output_tokens": 1137
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giiESVx9B95pPi7G"
+}

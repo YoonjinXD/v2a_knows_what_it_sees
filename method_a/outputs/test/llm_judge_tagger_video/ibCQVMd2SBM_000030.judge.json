@@ -1,0 +1,46 @@
+{
+ "clip_id": "ibCQVMd2SBM_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ibCQVMd2SBM_000030.events.json",
+  "video": "ibCQVMd2SBM_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip at moderate confidence (0.62), and the 'Heavy metal' tag is a genre child of Music at very low confidence (0.07), so it is merged in. No instrument or performer is visible; the only visible sound source is a laptop playing a game, which would not produce music, and the video has edited overlays, so the music is likely added in editing."
+  }
+ ],
+ "notes": "The Heavy metal event is treated as a hierarchy duplicate of Music rather than a separate sound. Its very low confidence does not change the verdict. The laptop's possible sounds (beeps, clicks, typing) were not tagged, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2029,
+  "output_tokens": 626
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieJSVJNum1Xen7tJ"
+}

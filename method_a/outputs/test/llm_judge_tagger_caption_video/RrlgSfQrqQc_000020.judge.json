@@ -1,0 +1,105 @@
+{
+ "clip_id": "RrlgSfQrqQc_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RrlgSfQrqQc_000020.events.json",
+  "video": "RrlgSfQrqQc_000020.video_tags.json",
+  "caption": "RrlgSfQrqQc_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Subway, metro, underground",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.3
+    },
+    {
+     "start": 7.35,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "high-speed train departing from a station platform",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train engine",
+   "reason": "Several taggers agree on train or rail sounds across the clip, the caption describes a train moving, and the video shows a train departing. The Train tag (0.47) is the strongest, so the sound has a visible source."
+  },
+  {
+   "name": "train wheels clacking and squealing",
+   "audioset_labels": [
+    "Clickety-clack",
+    "Train wheels squealing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 5.8,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "train wheels on the rails",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train wheels",
+   "reason": "These are brief, low-confidence tagger events, but the caption explicitly describes a train wheel squeal and the visible train supplies a source for wheel noise. They are not removed."
+  },
+  {
+   "name": "train horn",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The caption mentions a train horn but no audio event supports it, and it has no timing. It is never removed."
+  },
+  {
+   "name": "tapping sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "The caption mentions a tap but no audio event supports it, and it has no timing. It is never removed."
+  }
+ ],
+ "notes": "The train sounds are well supported and visible. The overlay flag is set, but it does not change the judgement. The caption-only horn and tap are uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3251,
+  "output_tokens": 1684
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxitD1tebrt6H3hPp"
+}

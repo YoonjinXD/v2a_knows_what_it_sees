@@ -1,0 +1,124 @@
+{
+ "clip_id": "bydVpoBELn8_000235",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bydVpoBELn8_000235.events.json",
+  "video": "bydVpoBELn8_000235.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.45,
+     "end": 8.6
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers (confidence 0.46, BEATs 0.57) over most of the clip, but no instrument or performer is visible; the scene is a game with an edited overlay, so the score is likely added in editing."
+  },
+  {
+   "name": "glass shatter or clink impact",
+   "audioset_labels": [
+    "Shatter",
+    "Chink, clink"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glass shatter",
+   "reason": "A brief impact-like sound around 2.5 to 3.5 s is heard mainly by BEATs (0.29 and 0.52); PANNs is weak (0.14 and 0.02). Combat hits in the game could explain it, but the evidence is thin."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.35,
+     "end": 3.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "One very brief, low-confidence event (0.27) heard only by BEATs (PANNs 0.02); no person is speaking on screen."
+  },
+  {
+   "name": "mechanical gears",
+   "audioset_labels": [
+    "Mechanisms",
+    "Gears"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical gears",
+   "reason": "Very low confidence (0.12 and 0.06), weak agreement between taggers, and no machinery is visible."
+  },
+  {
+   "name": "rowboat or liquid",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak",
+    "Liquid"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splash",
+   "reason": "Both events are very weak (confidence 0.08 and 0.06) and not corroborated by either tagger consistently; no boat or liquid is visible."
+  }
+ ],
+ "notes": "The main sound is background music with no visible source, likely added in editing to a game clip, so it is removed. The remaining events are weak or brief and are kept because they are not removed. The impact sound is uncertain since in-game hits could explain it.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2461,
+  "output_tokens": 1786
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iGEWAoQ6F7LPcrMm"
+}

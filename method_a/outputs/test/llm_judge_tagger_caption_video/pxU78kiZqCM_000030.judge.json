@@ -1,0 +1,102 @@
+{
+ "clip_id": "pxU78kiZqCM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pxU78kiZqCM_000030.events.json",
+  "video": "pxU78kiZqCM_000030.video_tags.json",
+  "caption": "pxU78kiZqCM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "organ music from keyboard",
+   "audioset_labels": [
+    "Music",
+    "Organ",
+    "Electronic organ",
+    "Hammond organ",
+    "Musical instrument",
+    "Keyboard (musical)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "person playing a keyboard with hands visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "organ music",
+   "reason": "Caption describes an instrumental organ piece without background-score framing, and the video shows a keyboard being played. The strongest organ events (8.0-9.96 s, conf 0.54) and the Music tag cover the clip; the brief early organ hits are weak but consistent with the same instrument."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.6,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Taggers hear speech at 0-0.95 s and 1.6-2.9 s (conf about 0.25-0.28) and the caption reports a man speaking. The only person on screen is playing a keyboard and is not speaking, so the speech source is not visible."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Only the caption mentions a man singing; no tagger event supports it and no timing is available. The person on screen is not singing, but the evidence is too thin to decide."
+  },
+  {
+   "name": "guitar",
+   "audioset_labels": [
+    "Guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "A single brief event at 7.35-7.7 s with very low confidence (0.09) from both taggers, and the caption and video do not mention a guitar."
+  }
+ ],
+ "notes": "The Music and Organ events are merged into one keyboard organ sound, since the video shows a keyboard being played. The Speech events are off-screen because nobody on screen speaks. Singing appears only in the caption and is left uncertain, so it is not removed. Musical instrument and Keyboard labels overlapping 7.35-9.6 s are folded into the organ sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3116,
+  "output_tokens": 2136
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzjwAAs4kE59gvZ3m"
+}

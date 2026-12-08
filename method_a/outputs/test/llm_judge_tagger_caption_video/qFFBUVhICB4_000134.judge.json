@@ -1,0 +1,108 @@
+{
+ "clip_id": "qFFBUVhICB4_000134",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qFFBUVhICB4_000134.events.json",
+  "video": "qFFBUVhICB4_000134.video_tags.json",
+  "caption": "qFFBUVhICB4_000134.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Single sneeze event at 0.14 mean confidence, heard by PANNs (0.28) but almost missed by BEATs (0.01). The caption does not mention a sneeze, so the evidence is too weak to believe it is there."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The caption reports instrumental background score with a violin melody, and the tagger hears Music briefly at 9.3-9.6 s (BEATs 0.35). The video shows a golfer on a driving range with no visible instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fan noise",
+   "reason": "Only the caption describes a mechanical fan sound at the start, with no audio event to time it. It may not be present, so it is not removed."
+  },
+  {
+   "name": "whip cracking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whip cracking",
+   "reason": "Only the caption mentions a whip-crack sound, with no audio event to confirm it. The golf swing could plausibly produce a whoosh, but nothing confirms the whip crack, so it is not removed."
+  },
+  {
+   "name": "thumps and thuds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "thud impact sound",
+   "reason": "Only the caption describes a series of thumps and thuds, with no audio event to time them. A golf ball strike could explain them, but this is unconfirmed, so it is not removed."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang, with no audio event to support it. It may not be present and could be the club strike, so it is not removed."
+  }
+ ],
+ "notes": "The taggers detect almost nothing: the only tagger events are a weak sneeze and a brief music event. The caption describes a richer soundscape (fan, whip, thuds, bang) that is not tagged and cannot be timed. The visible golf club and balls could explain the impact sounds, so they are left as uncertain rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1896
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzczFeBkLm1Zv6EiT"
+}

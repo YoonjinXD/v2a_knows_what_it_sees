@@ -1,0 +1,87 @@
+{
+ "clip_id": "zD9Kgrva0RU_000013",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zD9Kgrva0RU_000013.events.json",
+  "video": "zD9Kgrva0RU_000013.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electric guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Electric guitar",
+    "Strum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "guitar being played by a person in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Several taggers hear guitar and plucked strings across the whole clip, and the video shows a guitar being played in close-up. The strum events are part of the same guitar sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "possibly the guitar being played",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The Music tag is strong (0.86) across the whole clip, and a guitar is visible, so it may be the guitar's output. The video has an edited overlay, though, so some music may have been added in editing."
+  },
+  {
+   "name": "heavy metal music",
+   "audioset_labels": [
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.15
+    },
+    {
+     "start": 7.15,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "heavy metal music",
+   "reason": "The genre tag has low confidence (0.21 and 0.33) and the two events are inconsistent: one is weak by PANNs and the other is brief and weak by PANNs. It is not a reliable sound."
+  }
+ ],
+ "notes": "The guitar and strum events were merged into one on-screen sound. The Music tag is left uncertain rather than removed, because the overlay might mean added music but the visible guitar could also produce it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2443,
+  "output_tokens": 1316
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hqSJD1VHSJKuhdVM"
+}

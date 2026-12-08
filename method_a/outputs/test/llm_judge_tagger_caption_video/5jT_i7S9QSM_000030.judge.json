@@ -1,0 +1,91 @@
+{
+ "clip_id": "5jT_i7S9QSM_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5jT_i7S9QSM_000030.events.json",
+  "video": "5jT_i7S9QSM_000030.video_tags.json",
+  "caption": "5jT_i7S9QSM_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip (confidence 0.63) and the caption confirms music with a solo acoustic guitar. The video is a static image of a man standing in front of an MTV Movie Awards backdrop, with no instrument or performer playing visible, and the edited overlay suggests the music was added in editing."
+  },
+  {
+   "name": "acoustic guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Plucked string instrument",
+    "Acoustic guitar",
+    "Musical instrument",
+    "Strum"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "acoustic guitar",
+   "reason": "Guitar and strum events are tagged at 0-2.9 s (weak, 0.22) and 3.85-9.98 s (0.43), and the caption describes a guitar being strummed. No guitar or other instrument is visible in the static image, so the guitar sound has no visible source."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "a man standing in front of a backdrop, not shown singing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption describes a man singing at the start, but the singing tag is brief and weak (0.15, PANNs 0.19, BEATs 0.11). A man is visible but the video reports no singing on screen, and the static image makes the source ambiguous, so the verdict is left uncertain."
+  }
+ ],
+ "notes": "The guitar sound is treated as part of the background music. The static image with an edited overlay and no visible instrument or performer supports off-screen music. The singing is kept as uncertain because the evidence conflicts.",
+ "remove": [
+  "background music",
+  "acoustic guitar"
+ ],
+ "usage": {
+  "input_tokens": 3083,
+  "output_tokens": 1628
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDd7cmxAtJ4iLuN2"
+}

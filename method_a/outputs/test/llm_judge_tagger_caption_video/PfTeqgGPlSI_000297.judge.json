@@ -1,0 +1,105 @@
+{
+ "clip_id": "PfTeqgGPlSI_000297",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PfTeqgGPlSI_000297.events.json",
+  "video": "PfTeqgGPlSI_000297.video_tags.json",
+  "caption": "PfTeqgGPlSI_000297.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "brass band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "marching band members playing brass and wind instruments on a football field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass band music",
+   "reason": "The Music event spans the whole clip (confidence 0.55, beats 0.68). The caption describes an upbeat brass band with no background score, and the video shows a marching band playing instruments."
+  },
+  {
+   "name": "brass instrument playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Trombone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.15,
+     "end": 3.25
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    },
+    {
+     "start": 7.9,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "brass players in the marching band",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Several brass, trumpet and trombone events recur across the clip, with moderate confidence (mostly driven by beats). The caption describes a brass band with a horn and tuba, and brass instruments are visible in the video. Some events are weak (panns about 0.03 to 0.18), but the brass sound is consistent with what is shown."
+  },
+  {
+   "name": "wind instrument",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind instrument",
+   "reason": "One brief event at 1.3 to 1.9 s with low confidence (0.13) that both taggers rate weakly, and the caption does not mention it."
+  },
+  {
+   "name": "train passing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Only the caption mentions a train passing in the background. No audio event supports it and no train is visible, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "No speech or voice-over is reported by the caption or the taggers. The caption's drumline is probably part of the marching band music and is not listed separately. The video has an edited overlay, but this does not change the verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3115,
+  "output_tokens": 1545
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxidteaqTR9ueBrkF"
+}

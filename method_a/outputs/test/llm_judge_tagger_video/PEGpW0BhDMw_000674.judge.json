@@ -1,0 +1,101 @@
+{
+ "clip_id": "PEGpW0BhDMw_000674",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEGpW0BhDMw_000674.events.json",
+  "video": "PEGpW0BhDMw_000674.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 0.35
+    },
+    {
+     "start": 2.9,
+     "end": 4.8
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "person eating food with a wooden spoon from a bowl",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "The video shows a person eating, which matches the chewing and biting events. The taggers are weak, but the visible source matches the sound."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.65,
+     "end": 4.6
+    },
+    {
+     "start": 5.15,
+     "end": 5.5
+    },
+    {
+     "start": 6.7,
+     "end": 7.55
+    },
+    {
+     "start": 8.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected only by BEATs (about 0.5) while PANNs scores it at 0.0 on every event, and the person is not speaking on screen. The evidence is inconsistent, so it is treated as a false detection; the edited overlay leaves some doubt about narration."
+  },
+  {
+   "name": "dishes and glass clink",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Glass"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "glass clinking",
+   "reason": "One brief event at 0.3 seconds with very low confidence (0.06), and each model scores it at 0.11 or below. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The clip shows a person eating with a spoon and no speech on screen. The eating sounds are on-screen and kept. The speech and dish events are weak, single-model detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2570,
+  "output_tokens": 1245
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXLGsmp4Mb8qJvq8"
+}

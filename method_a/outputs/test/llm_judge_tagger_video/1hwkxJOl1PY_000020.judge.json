@@ -1,0 +1,85 @@
+{
+ "clip_id": "1hwkxJOl1PY_000020",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1hwkxJOl1PY_000020.events.json",
+  "video": "1hwkxJOl1PY_000020.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 1.95 to 4.35 s with moderate confidence (0.53, both taggers agree), but the video reports no people on screen and only lions and a crocodile at a riverbank, so the voice has no visible source."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A long vehicle event (0.65 to 4.8 s) is detected by both taggers but only at low confidence (0.21), and no vehicle is visible in the scene, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 3.85,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.08, with PANNs 0.11 and BEATs 0.05) are too weak to believe the sound is present."
+  }
+ ],
+ "notes": "Speech is the only clear off-screen sound since no person is visible. The vehicle is left as uncertain and the outdoor ambience as a false detection, so neither is removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2136,
+  "output_tokens": 1115
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpAbZfAzL77edtqA"
+}

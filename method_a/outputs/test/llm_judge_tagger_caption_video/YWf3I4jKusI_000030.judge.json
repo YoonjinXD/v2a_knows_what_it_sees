@@ -1,0 +1,60 @@
+{
+ "clip_id": "YWf3I4jKusI_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YWf3I4jKusI_000030.events.json",
+  "video": "YWf3I4jKusI_000030.video_tags.json",
+  "caption": "YWf3I4jKusI_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Techno",
+    "Dubstep"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly detected by both taggers (0.75) across the whole clip, and the caption confirms electro-pop music. The subgenre labels (Electronic music, Techno, Dubstep) are weak, fragmented duplicates of the same music and are merged here. No instrument or performer is visible, the only visible source is a runner, and the video has an edited overlay, so the music was added in editing."
+  },
+  {
+   "name": "female singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "female singing",
+   "reason": "Only the caption describes a female singer and a female vocalist within the music. No tagger reports vocals, the caption's speech answer is no, and no singer is on screen, so the timing and presence are unclear. It is kept because the evidence is thin."
+  }
+ ],
+ "notes": "Footsteps and breathing are listed as possible sounds of the visible runner, but no audio event or caption mentions them, so they are not added. Electronic music, Techno and Dubstep labels were merged into the music sound because they describe the same music.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2631,
+  "output_tokens": 1250
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4SzKPHRpXBhFWSi"
+}

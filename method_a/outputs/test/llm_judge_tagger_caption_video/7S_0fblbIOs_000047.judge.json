@@ -1,0 +1,164 @@
+{
+ "clip_id": "7S_0fblbIOs_000047",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7S_0fblbIOs_000047.events.json",
+  "video": "7S_0fblbIOs_000047.video_tags.json",
+  "caption": "7S_0fblbIOs_000047.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "banjo, guitar, mandolin and washboard being played by a band on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "band music",
+   "reason": "Music is detected across the whole clip with confidence 0.76 from both taggers. The caption describes live folk music with no background score, and the video shows the instruments being played."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 6.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "banjo, guitar, mandolin and washboard players",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "banjo and guitar strumming",
+   "reason": "Generic instrument events are weak (confidence 0.11 to 0.22), but the instruments are visible and playing, so they are attributed to the on-screen performers."
+  },
+  {
+   "name": "steelpan",
+   "audioset_labels": [
+    "Steelpan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steelpan",
+   "reason": "Brief event at confidence 0.15, with PANNs at 0.24 and BEATs at only 0.07. No steelpan is visible or mentioned in the caption."
+  },
+  {
+   "name": "drum",
+   "audioset_labels": [
+    "Drum"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "Very brief event at confidence 0.06 with weak agreement between taggers. No drum is visible and the caption does not mention one."
+  },
+  {
+   "name": "Latin American music",
+   "audioset_labels": [
+    "Music of Latin America"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "latin music",
+   "reason": "Brief event at confidence 0.07, heard weakly by both taggers. The music is already covered by the on-screen band music."
+  },
+  {
+   "name": "rock and roll",
+   "audioset_labels": [
+    "Rock and roll"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rock music",
+   "reason": "Brief event at confidence 0.09, with a weak score from each tagger. The caption describes folk music, not rock."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Only the caption mentions crowd cheering and clapping, with no audio event for it and no timing. The video shows a stage and microphones but no crowd is described."
+  },
+  {
+   "name": "speech (man and woman)",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The caption narrative mentions a man and a woman speaking, but its speech yes/no answer is false and no speech is tagged. The video shows no one speaking on screen, so the evidence conflicts."
+  }
+ ],
+ "notes": "The clip is a live folk band performance. The on-screen instruments explain the music. The taggers' minor events are weak, and the caption's speech and crowd mentions are unconfirmed, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3044,
+  "output_tokens": 2449
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyzHjh2xeYNXoXrnM"
+}

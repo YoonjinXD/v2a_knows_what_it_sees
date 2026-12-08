@@ -1,0 +1,93 @@
+{
+ "clip_id": "4ewhrrQCJic_000120",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4ewhrrQCJic_000120.events.json",
+  "video": "4ewhrrQCJic_000120.video_tags.json",
+  "caption": "4ewhrrQCJic_000120.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by both taggers (confidence 0.51) and the caption confirms speech with no voice-over. The only person on screen is handling a revolver and is not speaking or singing, so the speaker is not visible."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "revolver parts being manipulated by the person on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "The caption describes a clicking sound, but no audio event supports it, so it has no timing. The video shows a possible source (the revolver), so the evidence is too thin to decide."
+  },
+  {
+   "name": "camera click",
+   "audioset_labels": [
+    "Camera"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "A brief 0.65 s event with low confidence (0.07), weakly heard by PANNs (0.12) and barely by BEATs (0.02), and not mentioned by the caption."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "small room ambience",
+   "reason": "A brief 0.65 s event with low confidence (0.12) from both taggers and no support from the caption, so it is too weak to believe."
+  }
+ ],
+ "notes": "Speech is the main sound and is likely off-screen because the only person visible is not speaking. The clicking is caption-only and is kept as uncertain, not removed. The two weak tagger events are treated as false detections.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1248
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxTWfAKNPB7x5LUMg"
+}

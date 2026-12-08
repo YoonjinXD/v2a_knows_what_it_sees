@@ -1,0 +1,87 @@
+{
+ "clip_id": "vkxPLFRLAy0_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vkxPLFRLAy0_000000.events.json",
+  "video": "vkxPLFRLAy0_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking or bow-wow",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets",
+    "Yip"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "a red fox walking on the path, but it is not shown vocalizing and no dog is visible",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Both taggers agree on a moderate-confidence dog or bark sound (0.3-0.4) at 6.1-7.7s. The only animal on screen is a fox, and no barking is shown, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "bird or crow calls",
+   "audioset_labels": [
+    "Animal",
+    "Bird",
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Labels are low-confidence (0.12-0.15) and only weakly supported by each tagger, and no bird or crow is visible in the video."
+  },
+  {
+   "name": "brief animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief event with low confidence (0.18) from both taggers, with no matching sound source visible at the start of the clip."
+  }
+ ],
+ "notes": "The only visible animal is a fox walking silently. The dog-like cluster at 6.1-7.7s is the strongest sound but is left as uncertain because no source is shown. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2559,
+  "output_tokens": 1410
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hveCw1U1jJjCoEeD"
+}

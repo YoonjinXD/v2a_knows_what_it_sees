@@ -1,0 +1,115 @@
+{
+ "clip_id": "7l_TPfOhh5c_000570",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7l_TPfOhh5c_000570.events.json",
+  "video": "7l_TPfOhh5c_000570.video_tags.json",
+  "caption": "7l_TPfOhh5c_000570.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two chickens in the enclosure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "rooster crowing",
+   "reason": "Crowing is detected by both taggers at moderate confidence (about 0.32 to 0.41) and the caption describes a rooster crowing. Chickens are visible in the enclosure, so the source is on screen."
+  },
+  {
+   "name": "chicken clucking",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "two chickens moving around and interacting in the enclosure",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chicken, cluck and fowl labels are strong across both taggers (confidence 0.4 to 0.6), and the caption describes clucking. The video shows two chickens that could produce these sounds."
+  },
+  {
+   "name": "farm animal (livestock)",
+   "audioset_labels": [
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 2.9,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "farm animals",
+   "reason": "Livestock is weak in both taggers (confidence 0.12 and 0.14) and is not mentioned by the caption. It likely overlaps the chicken sounds and is not a separate sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports a man speaking and the later Speech event is confident (0.55), while the earlier one is weaker (0.25). The video shows no people, and the caption says there is no voice-over, so the speaker is not on screen."
+  }
+ ],
+ "notes": "The clip is mostly chickens in an enclosure. The caption says speech starts the clip, but the taggers only find speech at 2.25-3.2 and 8.3-9.98, so the start speech is not timed. The livestock events are treated as a false detection because they are weak and overlap the chicken sounds.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2949,
+  "output_tokens": 1884
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEv3GeZ3NARLLkYB"
+}

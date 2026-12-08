@@ -1,0 +1,118 @@
+{
+ "clip_id": "axgPZWQgGfA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "axgPZWQgGfA_000030.events.json",
+  "video": "axgPZWQgGfA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "quack",
+   "audioset_labels": [
+    "Quack",
+    "Duck"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.15,
+     "end": 2.1
+    },
+    {
+     "start": 7.65,
+     "end": 8.6
+    },
+    {
+     "start": 8.95,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "duck quack",
+   "reason": "BEATs hears quacks strongly (0.54-0.87) but PANNs barely does (0.00-0.06). The only visible source is a pixelated bird in a static game image, and a bird is not clearly a duck, so the source is ambiguous."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 4.4,
+     "end": 5.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "No instrument or performer is visible, which would point to off-screen music, but the evidence is inconsistent: PANNs is very weak (0.01-0.14) while BEATs is moderate (0.24-0.59)."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 0.11 confidence, with both taggers weak (0.11 and 0.10) and no person on screen."
+  },
+  {
+   "name": "car alarm",
+   "audioset_labels": [
+    "Car alarm"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car alarm",
+   "reason": "Confidence is 0.06, BEATs gives 0.0, and PANNs gives only 0.11. No vehicle is visible."
+  }
+ ],
+ "notes": "Static pixelated game image with an edited overlay and no people or instruments. Music is kept as uncertain because the taggers disagree; it would be off-screen if confirmed. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2551,
+  "output_tokens": 1796
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLSvLsz7c4xWjQRU"
+}

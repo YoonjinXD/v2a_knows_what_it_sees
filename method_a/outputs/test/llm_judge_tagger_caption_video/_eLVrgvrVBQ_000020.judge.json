@@ -1,0 +1,62 @@
+{
+ "clip_id": "_eLVrgvrVBQ_000020",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_eLVrgvrVBQ_000020.events.json",
+  "video": "_eLVrgvrVBQ_000020.video_tags.json",
+  "caption": "_eLVrgvrVBQ_000020.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "yellow vacuum cleaner moving its hose on wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "Two Vacuum cleaner events cover the clip with moderate confidence (0.37 and 0.29), and the caption describes a vacuum running. The vacuum is visible and moving, so its sound has a visible source."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 8.95-9.6 s with very low confidence (0.12), weak from both taggers, and not mentioned by the caption or seen in the video."
+  }
+ ],
+ "notes": "The tap, thump and thud in the caption have no matching audio events, so they are not listed. The vacuum cleaner is the only well-supported sound, and the caption and video both support it. No speech or music is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2515,
+  "output_tokens": 435
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyLMBHT2yESUdwjDM"
+}

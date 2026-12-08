@@ -1,0 +1,90 @@
+{
+ "clip_id": "BHDhHO7J-Oo_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BHDhHO7J-Oo_000030.events.json",
+  "video": "BHDhHO7J-Oo_000030.video_tags.json",
+  "caption": "BHDhHO7J-Oo_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip by both taggers (confidence 0.59) and the caption confirms music. No instrument or performer is visible, and the video shows only a skateboarder on a ramp, so the music is not produced on screen."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Two brief singing events have very low confidence (0.08 and 0.07) and weak support from each tagger. The caption reports no speech or singing, and no one is singing on screen."
+  },
+  {
+   "name": "skateboard rolling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "skateboard on concrete ramp",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "skateboard rolling",
+   "reason": "The caption mentions a skateboard rolling, but no audio event supports it and it has no timing. A skateboard is visible, so the sound may be on screen, but it is not removed."
+  },
+  {
+   "name": "passing car",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption mentions a car passing by, but no audio event supports it and no vehicle is visible in the video description. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "Music is the only well-supported sound. The video shows no instrument or performer, so it is treated as off-screen and removed. The singing events are too weak to trust. The skateboard and car sounds come only from the caption and are kept as uncertain.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2521,
+  "output_tokens": 1278
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux1ET8swjAjY2xUkfC"
+}

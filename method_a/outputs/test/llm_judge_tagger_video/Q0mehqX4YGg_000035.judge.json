@@ -1,0 +1,62 @@
+{
+ "clip_id": "Q0mehqX4YGg_000035",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q0mehqX4YGg_000035.events.json",
+  "video": "Q0mehqX4YGg_000035.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter clicking",
+   "audioset_labels": [
+    "Typewriter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "typewriter",
+   "reason": "Single brief event at confidence 0.09, heard only by PANNs (0.18) with BEATs at 0.0. No typewriter or similar object is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "bottle crushing",
+   "audioset_labels": [
+    "Crushing",
+    "Crack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "person's white sneakers stepping on a plastic bottle on a tiled floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crushing plastic bottle",
+   "reason": "Adjacent Crushing and Crack events are merged as one crunch. The video shows a person stepping on a plastic bottle at the matching point, which is a visible source. Tagger confidence is low, so the match is not strong, but the sound is not removed either way."
+  }
+ ],
+ "notes": "Typewriter is a likely false detection with no visible source. The crushing and crack events are plausibly one bottle-crush sound matching the visible action; they are kept rather than removed. No off-screen sounds identified.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2084,
+  "output_tokens": 1093
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipiK4mGvoJ9bAGSg"
+}

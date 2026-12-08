@@ -1,0 +1,77 @@
+{
+ "clip_id": "Z1MM7wZH4xA_000139",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Z1MM7wZH4xA_000139.events.json",
+  "video": "Z1MM7wZH4xA_000139.video_tags.json",
+  "caption": "Z1MM7wZH4xA_000139.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.05
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at 0-4.05s and 8-10s with moderate confidence (about 0.58-0.59), and the caption reports a woman then a man speaking. The video shows six men in red shirts but reports no one speaking on screen, and no woman is described, so the source is unclear."
+  },
+  {
+   "name": "brief speech blip",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.55,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A 0.25-second event with confidence 0.26, where PANNs scores it 0.01 and only BEATs hears it weakly. The caption does not mention it, so it is likely a false detection."
+  },
+  {
+   "name": "loud bang",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possibly bowling ball striking pins",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "loud bang",
+   "reason": "Only the caption mentions a loud bang, with no audio event to give timing. A bowling ball hitting pins is plausible on screen, but the bang is not confirmed."
+  }
+ ],
+ "notes": "The video suggests bowling-ball rolling and pin clatter, but no audio events or caption mention these, so they are not listed as separate sounds. The video has an edited overlay, which may explain the speech if it is added commentary, but the caption reports no voice-over, so the speech stays uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2497,
+  "output_tokens": 1401
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxitXvFCoBqKChMa7"
+}

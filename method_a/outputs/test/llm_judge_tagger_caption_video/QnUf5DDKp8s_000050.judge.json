@@ -1,0 +1,118 @@
+{
+ "clip_id": "QnUf5DDKp8s_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QnUf5DDKp8s_000050.events.json",
+  "video": "QnUf5DDKp8s_000050.video_tags.json",
+  "caption": "QnUf5DDKp8s_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers give weak speech events (confidence about 0.34-0.35, beats_conf 0.40-0.46, panns_conf 0.22-0.29), and the caption's free description mentions a man speaking. The caption's yes/no speech check says no speech, and the man on screen is not speaking, so the evidence conflicts."
+  },
+  {
+   "name": "vehicle (early brief event)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A brief event at 0.0-0.35 s is heard only by BEATS (0.55), with PANNs at 0.0, giving an overall confidence of 0.28. No vehicle is visible."
+  },
+  {
+   "name": "vehicle/car (1.6-2.25 s)",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Both the Vehicle and Car events are very low confidence (0.08 and 0.06), with BEATS near zero, so the detection is too weak to believe. No vehicle is visible."
+  },
+  {
+   "name": "engine running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine running",
+   "reason": "Only the caption mentions an engine running, with no matching audio event and no timing. No engine or vehicle is visible on screen."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Only the caption mentions a bird chirping, with no audio event and no timing. Trees are visible but no bird is shown."
+  },
+  {
+   "name": "camera shutter click",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "Only the caption mentions a camera shutter click, with no audio event and no timing. No camera is visible on screen."
+  }
+ ],
+ "notes": "The taggers' speech and vehicle events are all weak, and the caption's speech answer contradicts its own description. Nothing is confidently off-screen, so nothing is removed. The video shows a barefoot man standing in a backyard, not speaking, and it is flagged as having edited overlays.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 1948
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxj8bdtZrWGaAognb"
+}

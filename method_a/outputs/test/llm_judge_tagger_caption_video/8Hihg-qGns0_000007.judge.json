@@ -1,0 +1,116 @@
+{
+ "clip_id": "8Hihg-qGns0_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8Hihg-qGns0_000007.events.json",
+  "video": "8Hihg-qGns0_000007.video_tags.json",
+  "caption": "8Hihg-qGns0_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.05
+    },
+    {
+     "start": 7.7,
+     "end": 8.65
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "bird in a cage on a concrete floor, flapping wings",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird events from both taggers (mean confidence 0.17 to 0.38, beats_conf up to 0.6) match the caption's bird chirping and calls, and the only visible sound source is a bird in the cage, so the source is on screen."
+  },
+  {
+   "name": "crow caw",
+   "audioset_labels": [
+    "Caw",
+    "Crow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crow caw",
+   "reason": "Caw and Crow events are weak (confidence 0.13 to 0.15) and the caption mentions a crow near the end, but no crow is visible; the only visible bird is a caged one, so the source is ambiguous."
+  },
+  {
+   "name": "animal call",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Three brief Animal events have low confidence (0.13 to 0.17) and the caption does not describe any non-bird animal, so the evidence is too weak to believe a separate animal sound is present."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A single 0.3 second Speech event with confidence 0.17 (PANNs 0.10, BEATs 0.24) is heard by only one model weakly, and the caption reports no speech and no people are on screen."
+  }
+ ],
+ "notes": "The video has an edited overlay, but the bird sounds are supported by a visible bird, so none of the sounds is removed. The crow and animal evidence is weak and could be overlapping bird calls.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2917,
+  "output_tokens": 2116
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzH9Srh6mUaY79C1V"
+}

@@ -1,0 +1,61 @@
+{
+ "clip_id": "OPXoyT08GvQ_000017",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OPXoyT08GvQ_000017.events.json",
+  "video": "OPXoyT08GvQ_000017.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "five people in pink shirts standing outdoors, with speaking on screen reported by the video model",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip with moderate confidence from both taggers (PANNs 0.46, BEATs 0.71), and the video model reports people speaking on screen. The edited overlay could hide narration, but the visible speakers make an on-screen source plausible, so it is kept."
+  },
+  {
+   "name": "baby cry",
+   "audioset_labels": [
+    "Baby cry, infant cry"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "A single brief event of 0.65 seconds with very low confidence (0.11), and both taggers score it weakly (PANNs 0.13, BEATs 0.10). No infant is visible, so it is most likely a false detection and is not removed."
+  }
+ ],
+ "notes": "Only two tagger events. The speech event is the only substantive sound. The video shows no infant, so the baby cry event is treated as unreliable rather than off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2017,
+  "output_tokens": 667
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyLdqK5m4Q3mrGFz"
+}

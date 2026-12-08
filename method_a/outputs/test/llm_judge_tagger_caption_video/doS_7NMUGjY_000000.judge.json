@@ -1,0 +1,110 @@
+{
+ "clip_id": "doS_7NMUGjY_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "doS_7NMUGjY_000000.events.json",
+  "video": "doS_7NMUGjY_000000.video_tags.json",
+  "caption": "doS_7NMUGjY_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two brief Speech events have low confidence (0.26 and 0.29) with weak PANNs scores (0.13 and 0.11), and the caption reports no speech or voice-over. The cartoon pig is shown but it is not clearly speaking, so the evidence is too thin to believe speech is present."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "One brief Animal event (0.32 confidence) is heard mainly by BEATs (0.53) and weakly by PANNs (0.11). The caption does not mention it, though the cartoon pig on screen could plausibly produce a snort, so the source is unclear."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption describes a baby crying, but no audio event supports it and no baby is visible. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "scream",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scream",
+   "reason": "The caption describes a loud scream, but no audio event supports it and nothing visible is screaming. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "The caption mentions a sharp tick sound, but no audio event supports it and no visible source is apparent. It has no timing and may not be present, so it is not removed."
+  },
+  {
+   "name": "background noise",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background noise",
+   "reason": "The caption mentions faint background noise, but no audio event supports it and no source is visible. It has no timing and may not be present, so it is not removed."
+  }
+ ],
+ "notes": "All three tagger events are weak, and the two speech events are contradicted by the caption. The caption-only sounds (baby crying, scream, tick, background noise) have no timing and are never removed. No off-screen removal is recommended for this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1931
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVoFL9fmTg6rpM1c"
+}

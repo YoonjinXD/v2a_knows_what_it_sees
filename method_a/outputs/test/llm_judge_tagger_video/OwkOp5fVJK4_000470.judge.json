@@ -1,0 +1,132 @@
+{
+ "clip_id": "OwkOp5fVJK4_000470",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OwkOp5fVJK4_000470.events.json",
+  "video": "OwkOp5fVJK4_000470.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 4.8
+    },
+    {
+     "start": 5.45,
+     "end": 6.85
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged by both PANNs and BEATs across three spans (confidence 0.46 to 0.58), but the video reports 3 people with no one speaking on screen, so the voice is narration or off-screen speech."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Insect",
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 0.95
+    },
+    {
+     "start": 3.35,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Insect-type labels appear in two short bursts at low confidence (0.28 to 0.36), and PANNs gives them 0.0, so only BEATs hears them. The video shows no insects, so the evidence is too weak to believe."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain",
+    "Rain on surface"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Rain and rain-on-surface are tagged weakly (confidence 0.14 and 0.09), and the rain-on-surface event is only faintly heard by both models. Nothing in the scene suggests rain, so the detection is unreliable."
+  },
+  {
+   "name": "wood",
+   "audioset_labels": [
+    "Wood"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wood sound",
+   "reason": "A single brief event at confidence 0.07, with BEATs at 0.02, is too weak to believe."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "cars passing by on the street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A vehicle sound is tagged from 7.7 to 8.95 s (confidence 0.33, BEATs 0.47), and the video shows cars passing by, so the source is visible."
+  }
+ ],
+ "notes": "Speech is the main off-screen sound, since no one speaks on screen. The fire, siren and tire sounds the video describes are not tagged, so they are not listed. Insect and rain detections are weak and single-model, so they are marked false_detection and kept.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2754,
+  "output_tokens": 1699
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hfWh6jchtScpnKP5"
+}

@@ -1,0 +1,97 @@
+{
+ "clip_id": "GmKEGabCHEc_000009",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GmKEGabCHEc_000009.events.json",
+  "video": "GmKEGabCHEc_000009.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "alarm beeping",
+   "audioset_labels": [
+    "Fire alarm",
+    "Smoke detector, smoke alarm",
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 3.15,
+     "end": 3.35
+    },
+    {
+     "start": 3.95,
+     "end": 5.35
+    },
+    {
+     "start": 5.85,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "control panel with digital display, which may be an alarm panel but no alarm sound source is clearly shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "alarm beeping",
+   "reason": "Many overlapping alarm-type events are heard, but PANNs scores are near zero while BEATs is moderate (0.5-0.7). The control panel could be the source, but nothing shows it sounding, so the evidence conflicts."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 5.75,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both speech events have low confidence (0.12 and 0.18), with PANNs and BEATs each scoring only about 0.12-0.18. The person on screen is not speaking, so the detection is too weak to trust."
+  },
+  {
+   "name": "whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistle",
+   "reason": "A single brief event of 0.2 seconds, with PANNs at 0.01 and only BEATs responding (0.61). It is heard by only one tagger and nothing on screen produces a whistle."
+  }
+ ],
+ "notes": "The alarm cluster is the main ambiguity. It is kept as uncertain rather than removed, since removing a possibly on-screen sound is worse than leaving an off-screen one. The speech and whistle detections are weak and are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2675,
+  "output_tokens": 1357
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gtNz53tkBLEP8r4U"
+}

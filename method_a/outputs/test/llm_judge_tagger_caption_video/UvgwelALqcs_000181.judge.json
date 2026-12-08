@@ -1,0 +1,73 @@
+{
+ "clip_id": "UvgwelALqcs_000181",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UvgwelALqcs_000181.events.json",
+  "video": "UvgwelALqcs_000181.video_tags.json",
+  "caption": "UvgwelALqcs_000181.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "filing rasp",
+   "audioset_labels": [
+    "Filing (rasp)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rasping sound",
+   "reason": "A 0.2 s event heard only by BEATs (0.6) with PANNs at 0.0, confidence 0.3. The caption mentions a squeak, which might be this event, but that is not enough to confirm it."
+  },
+  {
+   "name": "rub",
+   "audioset_labels": [
+    "Rub"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "A 0.3 s event with confidence 0.07, weak in both PANNs (0.11) and BEATs (0.02). The caption does not mention it."
+  },
+  {
+   "name": "motor vehicle on road",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption describes road traffic at the start and end, but no tagger event supports it and it has no timing. The video shows only a bird and nest, so it may not be present."
+  }
+ ],
+ "notes": "The video shows a bird feeding chicks in a nest, with a possible pecking sound and chick peeping. The caption's tap and squeak are not confirmed by any tagger event apart from the weak filing rasp. No speech or music is reported. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2427,
+  "output_tokens": 1226
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxbhQrAcTi5dbcfe3"
+}

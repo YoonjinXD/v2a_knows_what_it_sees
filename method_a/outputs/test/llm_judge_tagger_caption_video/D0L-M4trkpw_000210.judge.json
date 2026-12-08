@@ -1,0 +1,90 @@
+{
+ "clip_id": "D0L-M4trkpw_000210",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "D0L-M4trkpw_000210.events.json",
+  "video": "D0L-M4trkpw_000210.video_tags.json",
+  "caption": "D0L-M4trkpw_000210.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "live band music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band performing with guitar, violin and drums visible",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "live music",
+   "reason": "Music tagger confidence is high at 0.83 and the caption confirms music throughout. The caption says it is not a background score, and the video shows the band performing with visible instruments."
+  },
+  {
+   "name": "electric guitar",
+   "audioset_labels": [
+    "Guitar",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Blues",
+    "Electric guitar",
+    "Strum",
+    "Steel guitar, slide guitar"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "guitarist playing guitar",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "guitar",
+   "reason": "Guitar-family labels are merged into one sound. Confidence is moderate (Guitar 0.38) and several sub-labels are weak, but a guitarist is visibly playing. The caption does not mention guitar."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a dog barking, with no audio event and no timing. No dog is visible, but the sound may not be present, so it is not removed."
+  },
+  {
+   "name": "man singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "singer visible singing on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "The caption mentions a man singing and the video shows singers singing on screen. No audio event supports it, and the caption's speech flag is false, so the evidence conflicts and it is not removed."
+  }
+ ],
+ "notes": "The violinist is visible, but no violin audio event was detected, so no separate violin sound is listed. Guitar sub-labels are low confidence and were merged into one guitar sound; the music bed is the dominant sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3153,
+  "output_tokens": 1582
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMNKXvDqXTiseEzA"
+}

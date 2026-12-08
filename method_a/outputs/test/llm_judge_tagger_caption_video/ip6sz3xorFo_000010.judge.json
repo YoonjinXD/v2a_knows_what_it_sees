@@ -1,0 +1,120 @@
+{
+ "clip_id": "ip6sz3xorFo_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ip6sz3xorFo_000010.events.json",
+  "video": "ip6sz3xorFo_000010.video_tags.json",
+  "caption": "ip6sz3xorFo_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "fart sound",
+   "audioset_labels": [
+    "Fart"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.75
+    },
+    {
+     "start": 4.85,
+     "end": 5.65
+    },
+    {
+     "start": 5.85,
+     "end": 6.05
+    },
+    {
+     "start": 7.7,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "fart sound",
+   "reason": "Fart is tagged in four events, the strongest at 7.7-9.6s (conf 0.53) and 0.65-1.75s (BEATs 0.8), and the caption also describes fart sounds. The video shows only a lying baby moving its mouth, with no visible action that would make a fart sound, so the source is ambiguous."
+  },
+  {
+   "name": "baby vocalization (speech-like)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.85,
+     "end": 3.4
+    },
+    {
+     "start": 3.65,
+     "end": 5.1
+    },
+    {
+     "start": 6.05,
+     "end": 6.4
+    },
+    {
+     "start": 6.9,
+     "end": 7.2
+    }
+   ],
+   "visible_source": "baby moving its mouth",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events are heard mainly by BEATs (0.54-0.62) with near-zero PANNs scores, and the caption answers no to speech. The video shows a baby with its mouth moving, which could be the source, but the evidence is inconsistent."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "Only the caption mentions a woman laughing, with no audio event or timing. No woman is visible on screen, and the sound may not be present."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal and Domestic animals tags are weak (conf 0.13-0.27, both models at or below 0.29), and the caption does not mention animals. No animal is visible, so the detection is not reliable."
+  }
+ ],
+ "notes": "The caption-only woman laughing and the weak speech/animal tags are kept but not removed. The fart sound is uncertain because the only visible source is a baby, which does not visibly produce it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2948,
+  "output_tokens": 2754
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzEfehZA7bJw5jaWm"
+}

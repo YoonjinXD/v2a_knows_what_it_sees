@@ -1,0 +1,107 @@
+{
+ "clip_id": "4Tcahn7PwQU_000280",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4Tcahn7PwQU_000280.events.json",
+  "video": "4Tcahn7PwQU_000280.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected at 0.0-0.95 s with moderate confidence from both taggers, but the video shows an empty stadium with no people speaking, and the static image has a text overlay, which suggests voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 0.3-7.4 s, but no musical instrument or performer is visible; the scene is an empty stadium in a static image, so the music is likely added in editing."
+  },
+  {
+   "name": "organ music",
+   "audioset_labels": [
+    "Electronic organ",
+    "Hammond organ",
+    "Organ"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 7.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "organ music",
+   "reason": "Organ events overlap in the AudioSet hierarchy at 0.95-2.9 s and 4.5-7.0 s with low-to-moderate confidence, but no organ or keyboard instrument is visible in the empty stadium."
+  },
+  {
+   "name": "television sound",
+   "audioset_labels": [
+    "Television"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "television sound",
+   "reason": "A single brief event at 6.4-7.05 s with confidence 0.07, and BEATs scores it 0.0, so the evidence is too weak to believe it is present."
+  }
+ ],
+ "notes": "The clip is a static image with an edited text overlay and no visible sound sources. Speech, music and organ sounds are judged off-screen. The organ labels are kept separate from the generic music label because they are distinct AudioSet classes, though they could be treated as part of the background music.",
+ "remove": [
+  "speech",
+  "background music",
+  "organ music"
+ ],
+ "usage": {
+  "input_tokens": 2394,
+  "output_tokens": 1360
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFToNw5WRZrxqP75"
+}

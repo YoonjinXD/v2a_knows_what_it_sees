@@ -1,0 +1,81 @@
+{
+ "clip_id": "TDNnNmgqhNI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "TDNnNmgqhNI_000030.events.json",
+  "video": "TDNnNmgqhNI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech across nearly the whole clip (PANNs 0.39, BEATs 0.51), but the video reports no one speaking or singing on screen, only two people herding turkeys, and the overlay flag suggests added narration or voice-over."
+  },
+  {
+   "name": "snicker",
+   "audioset_labels": [
+    "Snicker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "snicker",
+   "reason": "A brief event at confidence 0.06, with both taggers weak (PANNs 0.11, BEATs 0.01) and no visible source."
+  },
+  {
+   "name": "slosh",
+   "audioset_labels": [
+    "Slosh"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "liquid sloshing",
+   "reason": "A very brief event at confidence 0.06, with both taggers weak (PANNs 0.11, BEATs 0.01) and no visible liquid source."
+  }
+ ],
+ "notes": "The turkeys may produce crowing and feather sounds, but no such tagger events were reported, so no sound was listed for them. The speech verdict rests on the absence of a speaking person on screen plus the edited overlay, so it is the main judgment call.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2076,
+  "output_tokens": 762
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1irwtqQAbzAh2pPmP"
+}

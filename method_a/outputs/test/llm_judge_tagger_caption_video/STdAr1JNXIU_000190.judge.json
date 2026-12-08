@@ -1,0 +1,104 @@
+{
+ "clip_id": "STdAr1JNXIU_000190",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "STdAr1JNXIU_000190.events.json",
+  "video": "STdAr1JNXIU_000190.video_tags.json",
+  "caption": "STdAr1JNXIU_000190.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft or helicopter engine",
+   "audioset_labels": [
+    "Helicopter",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane",
+    "Jet engine"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.5
+    },
+    {
+     "start": 2.05,
+     "end": 2.3
+    },
+    {
+     "start": 2.9,
+     "end": 6.7
+    },
+    {
+     "start": 7.2,
+     "end": 7.65
+    },
+    {
+     "start": 7.8,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "military helicopter flying low over a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "Several aircraft and engine labels from both taggers overlap the clip, and the caption describes a helicopter engine running. The video shows a helicopter flying, so the engine sound has a visible source."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "helicopter, a vehicle in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The Vehicle tagger event covers the whole clip at moderate confidence (0.49), and the caption mentions a vehicle. The only vehicle on screen is the helicopter, so the sound is most likely its engine or rotor."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.2,
+     "end": 6.1
+    },
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events are weakly detected, with PANNs confidence at 0.01 and 0.13, and the caption answers that no speech is present. No people are on screen, so the speech detection is likely spurious."
+  }
+ ],
+ "notes": "The caption's sequence mentions speech, but its yes/no speech answer is negative, so the speech is treated as a weak false detection. The helicopter is visible throughout, so all aircraft-related sounds are kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3116,
+  "output_tokens": 1505
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6gdyHUgia3oF9bd"
+}

@@ -1,0 +1,52 @@
+{
+ "clip_id": "5-FHy1Q61n8_000114",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5-FHy1Q61n8_000114.events.json",
+  "video": "5-FHy1Q61n8_000114.video_tags.json",
+  "caption": "5-FHy1Q61n8_000114.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Dog",
+    "Domestic animals, pets",
+    "Bark",
+    "Bow-wow",
+    "Howl",
+    "Yip",
+    "Whimper (dog)",
+    "Canidae, dogs, wolves"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.05,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "dogs walking and running through the forest",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "The taggers agree on a dog sound across the clip (Dog 0.55, Domestic animals 0.50, Animal 0.62), and the caption describes barks and yips. The video shows dogs present and moving throughout, so the vocalizations are plausibly from visible dogs. The brief yip, whimper and howl events are low-confidence but are consistent with the caption and are merged here."
+  }
+ ],
+ "notes": "Only one sound category is present: dog vocalizations. No speech or music is reported by the caption or taggers. The video shows dogs throughout, so the sound is kept on screen and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3463,
+  "output_tokens": 884
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx3TTR3fsAE5JDrQb"
+}

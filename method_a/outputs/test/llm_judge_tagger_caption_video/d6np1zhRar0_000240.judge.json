@@ -1,0 +1,106 @@
+{
+ "clip_id": "d6np1zhRar0_000240",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d6np1zhRar0_000240.events.json",
+  "video": "d6np1zhRar0_000240.video_tags.json",
+  "caption": "d6np1zhRar0_000240.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Taggers hear music across the whole clip at confidence 0.45, and the caption describes a jazz song. The only visible instrument is a trumpet, while the caption's marimba, vibraphone and strings are not shown. The static image with edited overlay suggests added music, but the visible trumpet makes the source unclear, so it is kept as uncertain."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trombone",
+    "French horn",
+    "Trumpet"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "person playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass-family events from 1.6 to 9.3 s are heard by both taggers, with Brass instrument at 0.31 confidence. The caption also describes a trombone melody, and the video shows a musician playing a trumpet, so the sound has a visible source."
+  },
+  {
+   "name": "saxophone",
+   "audioset_labels": [
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "A single brief event of 0.3 s at 0.10 confidence, weakly heard by both taggers, with no support from the caption or the visible trumpet player."
+  },
+  {
+   "name": "marimba",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "marimba",
+   "reason": "Only the caption describes a marimba, with no matching audio event and no visible marimba. It has no timing and may not be present."
+  },
+  {
+   "name": "vibraphone",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vibraphone",
+   "reason": "Only the caption describes a vibraphone, with no matching audio event and no visible vibraphone. It has no timing and may not be present."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The visible trumpet player likely accounts for the brass sound. The jazz music may be added in editing, but the visible trumpet and the caption's conflicting instruments keep its verdict uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3290,
+  "output_tokens": 2357
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwziCByqp5phGJYBMn"
+}

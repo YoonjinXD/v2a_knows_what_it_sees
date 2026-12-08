@@ -1,0 +1,46 @@
+{
+ "clip_id": "qAyPuWeUDxc_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAyPuWeUDxc_000000.events.json",
+  "video": "qAyPuWeUDxc_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Fly, housefly",
+    "Insect",
+    "Mosquito",
+    "Bee, wasp, etc."
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a fly perched on a plant stem, buzzing as a possible sound",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Fly/Insect are strong across both taggers (about 0.65 confidence) for the whole clip, and the fly is visible on the plant stem. The bee and mosquito labels overlap with this buzzing sound and are merged into it; the bee label is weak but overlaps the same sound."
+  }
+ ],
+ "notes": "Single merged sound. The video is a static image, but the sound source (the fly) is depicted, so it is not off-screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2136,
+  "output_tokens": 583
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hXq38qpkvpHbNWBV"
+}

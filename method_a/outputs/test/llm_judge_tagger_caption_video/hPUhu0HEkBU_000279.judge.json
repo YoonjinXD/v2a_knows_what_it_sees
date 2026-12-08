@@ -1,0 +1,60 @@
+{
+ "clip_id": "hPUhu0HEkBU_000279",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hPUhu0HEkBU_000279.events.json",
+  "video": "hPUhu0HEkBU_000279.video_tags.json",
+  "caption": "hPUhu0HEkBU_000279.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "orchestral music",
+   "audioset_labels": [
+    "Music",
+    "Orchestra",
+    "Classical music",
+    "Brass instrument",
+    "Trombone",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "seated band of musicians playing instruments, including trumpet, trombone, clarinet, bassoon and tuba",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "orchestral music",
+   "reason": "Music is tagged across the whole clip by both taggers (Music conf 0.63), and the caption confirms orchestral music with brass that is not a background score. The video shows a band performing with brass and woodwind instruments visible, so the music has an on-screen source. The brass and trombone events are brief parts of this same music."
+  },
+  {
+   "name": "train horn and train sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The caption describes a train horn, a passing train and a train whistle, but no audio event supports these sounds and no train is visible in the video. The evidence is too thin to decide, so the sound is kept."
+  }
+ ],
+ "notes": "No speech is present or visible. The Music tagger events and the caption agree, and the caption's background_score answer is false, so the music is not treated as off-screen score. The train sounds have no timing, so they are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2909,
+  "output_tokens": 1158
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzbFVGpCkRZwbRar7"
+}

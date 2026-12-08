@@ -1,0 +1,64 @@
+{
+ "clip_id": "O70kWGbFbbY_000204",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "O70kWGbFbbY_000204.events.json",
+  "video": "O70kWGbFbbY_000204.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "conga drumming",
+   "audioset_labels": [
+    "Drum",
+    "Percussion",
+    "Wood block",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing three conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drums",
+   "reason": "Drum, percussion and wood block tags span the whole clip, and the video shows a man playing conga drums throughout. The wood block and musical instrument tags are weak (confidence 0.23 to 0.30), but they match the visible percussion, so they are merged here rather than treated as separate sounds."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "man playing conga drums",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "conga drum music",
+   "reason": "Music is tagged across the full clip with moderate confidence (0.57) from both taggers. No other music source is visible, and the only instruments on screen are the conga drums being played, so the music is most likely the drumming itself."
+  }
+ ],
+ "notes": "Both sounds are produced by the visible conga player, so nothing is removed. The wood block events are brief and low-confidence, but they are merged into the drumming sound rather than listed separately.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2267,
+  "output_tokens": 826
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gt8y3mvq3sku2Gvk"
+}

@@ -1,0 +1,67 @@
+{
+ "clip_id": "gv16SOIvEnk_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gv16SOIvEnk_000021.events.json",
+  "video": "gv16SOIvEnk_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Cricket",
+    "Insect",
+    "Fly, housefly",
+    "Mosquito"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Strong, overlapping tagger events (Mosquito 0.75, Insect 0.72, Fly 0.65, Cricket 0.56) from both models describe insect sounds. The video shows a man in a dimly lit room holding a Tabasco bottle and a glass, with no insects visible, so nothing on screen produces the sound."
+  },
+  {
+   "name": "late insect chirping",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 9.54
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "Weaker events (confidence about 0.44-0.45, PANNs 0.35-0.40) with both taggers agreeing on a similar label. No insect is visible, but the evidence is too thin to decide whether the sound is really there, so it is kept."
+  }
+ ],
+ "notes": "The first insect cluster and the later weak cluster were split by confidence. The video's static room scene shows no insect source, and the Tabasco bottle's cap click is not in the audio events.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 2269,
+  "output_tokens": 1383
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iimRMyiVvyS5Mov8"
+}

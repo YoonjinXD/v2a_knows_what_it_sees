@@ -1,0 +1,44 @@
+{
+ "clip_id": "d_5uYgIBZyo_000028",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "d_5uYgIBZyo_000028.events.json",
+  "video": "d_5uYgIBZyo_000028.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Civil defense siren",
+    "Siren"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Both taggers' labels cover the whole clip, but confidence is moderate (0.52-0.53) and PANNs scores it weakly (0.3) while BEATs scores it 0.73-0.77, so the models conflict. The video is a static harbor image showing boats, buildings and a pier, with no siren source visible, so if the sound is real it would be off-screen."
+  }
+ ],
+ "notes": "Two overlapping siren labels were merged into one sound. The verdict is uncertain rather than off_screen because of the PANNs/BEATs disagreement and the static image, so the sound is not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2014,
+  "output_tokens": 761
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1icZiTtDqraAjEv9o"
+}

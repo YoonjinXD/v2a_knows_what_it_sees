@@ -1,0 +1,89 @@
+{
+ "clip_id": "bxKdKUZP41Y_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bxKdKUZP41Y_000030.events.json",
+  "video": "bxKdKUZP41Y_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "plucked string instrument",
+   "audioset_labels": [
+    "Zither",
+    "Pizzicato",
+    "Harp",
+    "Mandolin",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 4.85,
+     "end": 5.55
+    }
+   ],
+   "visible_source": "young woman playing a stringed instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "plucked string instrument",
+   "reason": "The video shows a woman playing a stringed instrument, and the Zither, Harp and Pizzicato events match plucked strings. Several of these events are weak, but the visible source supports them."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "stringed instrument being played by the visible woman, possibly",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music spans the whole clip with BEATs at 0.71 but PANNs at only 0.10. It could come from the visible instrument or from an added background track, so the evidence is inconclusive."
+  },
+  {
+   "name": "bowed or violin-like strings and harmonica",
+   "audioset_labels": [
+    "Violin, fiddle",
+    "Musical instrument",
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "These events are heard only by BEATs, with PANNs at 0.0, and the harmonica label has no visible harmonica. The sounds may be the visible string instrument misread, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only one person is visible, playing a stringed instrument, and no speech or singing is on screen. Nothing is removed because the uncertain and on-screen sounds are kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2776,
+  "output_tokens": 1641
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i9nH6jEH9EXRojh2"
+}

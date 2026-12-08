@@ -1,0 +1,53 @@
+{
+ "clip_id": "S-pO6kU4sO0_000082",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "S-pO6kU4sO0_000082.events.json",
+  "video": "S-pO6kU4sO0_000082.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.9
+    },
+    {
+     "start": 6.7,
+     "end": 7.4
+    },
+    {
+     "start": 7.6,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across most of the clip, but the only visible subject is a golfer swinging a club, with no musical instrument or performer shown, and the video has an edited overlay, which suggests a score added in editing. The short 6.7-7.4s event is weak (PANNs 0.03) and is treated as part of the same music sound rather than a separate detection."
+  }
+ ],
+ "notes": "Only one distinct sound. The golf swing and ball impact are visible but were not tagged, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2073,
+  "output_tokens": 601
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1inEZTChJT3941w1e"
+}

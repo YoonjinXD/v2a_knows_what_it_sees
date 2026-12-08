@@ -1,0 +1,47 @@
+{
+ "clip_id": "HgSqmsr5GOQ_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "HgSqmsr5GOQ_000030.events.json",
+  "video": "HgSqmsr5GOQ_000030.video_tags.json",
+  "caption": "HgSqmsr5GOQ_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vehicle engine sound",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Engine",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "red tractor driving through a field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle event covers the whole clip at moderate confidence (0.43), and the weaker Car, Engine and revving events fall within it. The caption describes an engine revving and the car driving away, and the video shows a tractor driving through the field, so the source is visible."
+  }
+ ],
+ "notes": "The Car, Engine and Accelerating events are all low-confidence (0.07 to 0.17) and overlap the main Vehicle event, so they are merged into one sound. Speech and music are absent from both the caption and the taggers, so no such sounds are listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2715,
+  "output_tokens": 805
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyS3jKQdFy2C8V6sq"
+}

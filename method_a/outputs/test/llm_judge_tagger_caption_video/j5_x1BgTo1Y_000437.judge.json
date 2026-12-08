@@ -1,0 +1,76 @@
+{
+ "clip_id": "j5_x1BgTo1Y_000437",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "j5_x1BgTo1Y_000437.events.json",
+  "video": "j5_x1BgTo1Y_000437.video_tags.json",
+  "caption": "j5_x1BgTo1Y_000437.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person eating food from skewers",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Chewing, biting and crunch events recur in three windows, and the caption describes chewing. The video shows a person eating from skewers, so the source is visible. Individual tagger confidences are low, but the events are consistent across both models and the caption."
+  },
+  {
+   "name": "mechanical sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical sound",
+   "reason": "The caption mentions mechanisms, but no audio event supports it and it has no timing. It may not be present, so it is left in place."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing, but no audio event supports it and it has no timing. The person is visible, so it may be on screen, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The video reports a person speaking on screen, but the audio caption reports no speech and no taggers fired on speech, so no speech sound is listed. The chewing, biting and crunch events were merged into one sound because they share the same timing and source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2858,
+  "output_tokens": 1120
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzz4tBLqXxbHwUyF2"
+}

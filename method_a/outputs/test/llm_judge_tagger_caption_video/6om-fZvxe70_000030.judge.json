@@ -1,0 +1,131 @@
+{
+ "clip_id": "6om-fZvxe70_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6om-fZvxe70_000030.events.json",
+  "video": "6om-fZvxe70_000030.video_tags.json",
+  "caption": "6om-fZvxe70_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "adult speech (man and woman)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.9
+    }
+   ],
+   "visible_source": "four people in frame, with the video model reporting people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man and woman speaking",
+   "reason": "The Speech tagger is strong (0.65 mean, both models above 0.6) over 0-8.9s, and the caption describes alternating man and woman speech. The caption reports no voice-over and the video shows people speaking, so the speech is attributed to visible speakers."
+  },
+  {
+   "name": "child speech",
+   "audioset_labels": [
+    "Child speech, kid speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "child speaking",
+   "reason": "The caption mentions a child speaking near the start and the tagger hears child speech at moderate confidence (0.27) over 4.15-5.75s. The video description does not show a child, so the source cannot be confirmed."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Only a weak tagger event (0.14 mean, BEATS 0.07) overlapping the child speech, with no support from the caption or video."
+  },
+  {
+   "name": "camera clicking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "The caption repeatedly describes a camera clicking, but no audio event supports it, so it has no timing and may not be present. It is never removed."
+  },
+  {
+   "name": "dog or animal barking",
+   "audioset_labels": [
+    "Animal",
+    "Bow-wow",
+    "Dog",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Four overlapping animal labels all have low confidence (0.06 to 0.12), and the caption and video do not mention an animal. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A brief event with inconsistent taggers (PANNs 0.01, BEATS 0.65, mean 0.33), and the caption reports no music."
+  }
+ ],
+ "notes": "The caption is a repetitive loop of man, woman, child speech and camera clicks. Speech is treated as on-screen because the video shows people speaking and the caption reports no voice-over. Nothing is marked for removal because the only candidates are on-screen or uncertain/false.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3582,
+  "output_tokens": 2163
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzRptZtXBVeLXwR8r"
+}

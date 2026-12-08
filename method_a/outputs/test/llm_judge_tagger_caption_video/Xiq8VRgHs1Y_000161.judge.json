@@ -1,0 +1,97 @@
+{
+ "clip_id": "Xiq8VRgHs1Y_000161",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Xiq8VRgHs1Y_000161.events.json",
+  "video": "Xiq8VRgHs1Y_000161.video_tags.json",
+  "caption": "Xiq8VRgHs1Y_000161.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief music events (0.3-0.35 confidence) are heard only by BEATs (0.59-0.69), with PANNs near zero, and the caption reports no music."
+  },
+  {
+   "name": "mechanical clicking (gears/ratchet)",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ratchet clicking",
+   "reason": "A very brief event (about 0.25 s) with low confidence (0.27-0.3), heard only by BEATs with PANNs near zero; the caption does not mention such a sound."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "The caption describes rain at the start, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Only the caption describes a running vehicle engine; no audio event supports it, and the video shows a welding scene with no vehicle."
+  },
+  {
+   "name": "car door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car door",
+   "reason": "Only the caption mentions a car door; no audio event or visible door supports it."
+  }
+ ],
+ "notes": "The taggers report only weak, brief events that are likely false detections, and the caption's rain, engine and door sounds have no audio timing, so nothing is removed. The video shows welding, whose sparking or hissing would be on screen, but the caption and taggers do not report these sounds, so they are not listed. The video has an edited overlay, which adds uncertainty about whether the caption's sounds belong to the footage.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2605,
+  "output_tokens": 1525
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7Rus5DHWFEtZj3j"
+}

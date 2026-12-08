@@ -1,0 +1,103 @@
+{
+ "clip_id": "pUn8YqN2meU_000059",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pUn8YqN2meU_000059.events.json",
+  "video": "pUn8YqN2meU_000059.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Musical instrument",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet and brass labels are heard across much of the clip, and the video shows a woman playing a trumpet throughout. The tagger confidences are low, but the visible source matches the sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "woman playing trumpet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A generic music label covers the full clip at moderate confidence (0.37). The only musical source on screen is the trumpet being played, so the music is not background score."
+  },
+  {
+   "name": "woodwind or saxophone or clarinet",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Saxophone",
+    "Clarinet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "woodwind instrument",
+   "reason": "These brief events have confidences of 0.05 to 0.12, and the taggers disagree (saxophone and clarinet are heard by only one model). Only a trumpet is visible, so these are probably misdetections of the trumpet."
+  }
+ ],
+ "notes": "The clip shows one trumpet player, and all audio is consistent with that visible source. Only brief, weak woodwind-type events are doubtful, and they are marked as false detections, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2666,
+  "output_tokens": 1122
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkhB9wxNy2sGS2m7"
+}

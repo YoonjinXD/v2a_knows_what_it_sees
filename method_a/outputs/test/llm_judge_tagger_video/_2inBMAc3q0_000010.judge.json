@@ -1,0 +1,90 @@
+{
+ "clip_id": "_2inBMAc3q0_000010",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_2inBMAc3q0_000010.events.json",
+  "video": "_2inBMAc3q0_000010.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 3.95,
+     "end": 5.85
+    },
+    {
+     "start": 8.0,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "game character standing in the frame, described as possibly speaking",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 3.95-5.85s with moderate BEATs support, but the first segment is weak in PANNs and the 8.0-8.3s segment is very weak. The only visible source is a static game character, and the video description says it speaks on screen, so the source is plausible but not clearly confirmed."
+  },
+  {
+   "name": "groan or grunt",
+   "audioset_labels": [
+    "Grunt",
+    "Groan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "Grunt and Groan overlap as one vocal event, but both taggers give low confidence (about 0.17-0.19) and no visible person is shown making such a sound."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.25,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard at 4.25-8.65s with moderate confidence (BEATs 0.64, PANNs 0.23), but no musical instrument or performer is visible, the frame is a static image with an edited overlay, and the scene is only a game character against red flowers."
+  }
+ ],
+ "notes": "The clip is a static image with an edited overlay. The speech is uncertain because the character is shown but the image is static. The music has no visible source and is removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2227,
+  "output_tokens": 1666
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPAxu5N3hsYrKijU"
+}

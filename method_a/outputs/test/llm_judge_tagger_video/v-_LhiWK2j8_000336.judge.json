@@ -1,0 +1,122 @@
+{
+ "clip_id": "v-_LhiWK2j8_000336",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "v-_LhiWK2j8_000336.events.json",
+  "video": "v-_LhiWK2j8_000336.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "ocean waves",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both labels are weak (confidence 0.12 to 0.13, BEATs only 0.04) and no sea or surf is visible; the scene is a snowy industrial area, so the detection is probably spurious."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "tank",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A tank is listed among the visible objects, and BEATs (0.61) and PANNs (0.24) both tag a vehicle over the same span, so a visible vehicle plausibly produces the sound."
+  },
+  {
+   "name": "aircraft or helicopter",
+   "audioset_labels": [
+    "Aircraft",
+    "Helicopter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.8,
+     "end": 3.65
+    },
+    {
+     "start": 3.7,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "helicopter rotor",
+   "reason": "Both events are brief and low-confidence (0.30 and 0.32), heard only by BEATs (0.57 and 0.63) while PANNs scores them 0.02 and 0.00; no aircraft is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.15,
+     "end": 5.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.2-second event with confidence 0.30, heard only by BEATs (0.59) and not by PANNs (0.00); no musical instrument or performer is visible."
+  },
+  {
+   "name": "fireworks or firecracker bangs",
+   "audioset_labels": [
+    "Fireworks",
+    "Firecracker"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "firecracker bang",
+   "reason": "Both taggers hear fireworks-like sounds around 8 to 9 s (PANNs 0.28, BEATs 0.32), but the only depicted explosion is at 0 to 2 s and nothing visible is described at 8 s, so the source is unclear."
+  }
+ ],
+ "notes": "The explosion shown at 0 to 2 s has no matching tagger event in that window beyond the weak ocean/waves detection. The vehicle sound is treated as on-screen because a tank is visible. Nothing is marked for removal, since the ambiguous sounds are kept to avoid removing real on-screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2398,
+  "output_tokens": 1953
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAVzKb3oUaeQYHBq"
+}

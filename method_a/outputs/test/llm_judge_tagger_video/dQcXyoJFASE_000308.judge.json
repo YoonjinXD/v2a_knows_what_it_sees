@@ -1,0 +1,112 @@
+{
+ "clip_id": "dQcXyoJFASE_000308",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dQcXyoJFASE_000308.events.json",
+  "video": "dQcXyoJFASE_000308.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip (confidence 0.52, both taggers near 0.5), but no instrument or performer is visible and the video has an edited overlay, so it is most likely added score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard for most of the clip (confidence 0.45 and 0.36), but the video shows no one speaking or singing on screen, only one person who is not speaking, and the video has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "Crowd is detected at very low confidence (0.14) by both taggers, and the video description does not mention spectators, so the evidence is too weak to trust."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.12) from both taggers, with no matching visible urban environment, so the detection is too weak to believe."
+  }
+ ],
+ "notes": "The clip has music and speech with no visible source, and both are removed as off-screen. The crowd and urban-outdoor events are weak, so they are marked as false detections and kept. The whistle from the referee is not in the audio events, so it is not listed.",
+ "remove": [
+  "background music",
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2320,
+  "output_tokens": 1354
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ibpP6MtUamySmved"
+}

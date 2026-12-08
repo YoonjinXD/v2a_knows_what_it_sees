@@ -1,0 +1,102 @@
+{
+ "clip_id": "1g6sdWOc9k4_000510",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1g6sdWOc9k4_000510.events.json",
+  "video": "1g6sdWOc9k4_000510.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "stream/flowing water",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "flowing river water shown in the forest scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "flowing water",
+   "reason": "The video shows a river with flowing water throughout the clip, which matches the stream sound. Confidence is low (0.13), but the visible source supports it, so the sound is kept."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "Two brief rain events are heard by both taggers, with BEATs scoring them higher (0.32-0.34) than PANNs (0.11-0.12). No rain is visible, but the taggers disagree and the sound may be part of the water noise, so it is not removed."
+  },
+  {
+   "name": "ocean waves/surf",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ocean waves",
+   "reason": "Both labels have very low confidence (0.08), and BEATs scores them at only 0.01. The scene is a river, not a sea, so the detection is weak and inconsistent with the visible setting."
+  },
+  {
+   "name": "boat/water vehicle",
+   "audioset_labels": [
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "One brief event with very low confidence (0.06) and weak scores from both taggers (PANNs 0.10, BEATs 0.02). No boat is visible."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay, so sounds without a depicted source count as off-screen only when the audio evidence is strong. No sound was removed because the only candidates are weak or uncertain. The stream sound is supported by the visible river.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2277,
+  "output_tokens": 1406
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1htevWeSCEcUoCNYF"
+}

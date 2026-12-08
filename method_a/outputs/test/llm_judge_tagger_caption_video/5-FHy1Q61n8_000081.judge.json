@@ -1,0 +1,85 @@
+{
+ "clip_id": "5-FHy1Q61n8_000081",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5-FHy1Q61n8_000081.events.json",
+  "video": "5-FHy1Q61n8_000081.video_tags.json",
+  "caption": "5-FHy1Q61n8_000081.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "dog barking and vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Bark",
+    "Bow-wow",
+    "Canidae, dogs, wolves",
+    "Dog",
+    "Domestic animals, pets",
+    "Howl",
+    "Yip",
+    "Whimper (dog)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "Dog (0.5) and Animal (0.55) are heard across the whole clip by both taggers, and the caption describes dog barking. The video shows only people walking through a forest, with no dog visible, so the source is off-screen."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 5.9,
+     "end": 6.2
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The caption reports speech present, not a voice-over, and the taggers agree on four speech events (the 5.9-6.2 s event is weak in PANNs). The video reports no one speaking on screen, so the speech has no visible source."
+  }
+ ],
+ "notes": "Footsteps and rustling leaves appear only as possible sounds in the video description, with no audio event or caption mention, so they are not listed. The 5.9-6.2 s speech event is weak in PANNs and could be a false detection, but it is kept inside the merged speech sound.",
+ "remove": [
+  "dog barking",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3569,
+  "output_tokens": 1706
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxkd7pbz74DDFaRkp"
+}

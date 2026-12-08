@@ -1,0 +1,96 @@
+{
+ "clip_id": "nFxm8ivSZLM_000012",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nFxm8ivSZLM_000012.events.json",
+  "video": "nFxm8ivSZLM_000012.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.15,
+     "end": 3.75
+    },
+    {
+     "start": 5.35,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged twice, with BEATs confident (0.62-0.65) but PANNs weak on the first event (0.03). The only person is standing and is not speaking or singing on screen, and the video is a static image, so the voice is likely narration or an off-screen speaker."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 8.95
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "white van approaching on the road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and car events run from about 3.9 to 9.0 s, with PANNs scores up to 0.52, and a white van approaching on the road is visible. The short 9.3-9.6 s event is weak but consistent with the same vehicle."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking",
+    "Toot"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.65
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "white van on the road, though no honking action is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car horn honking",
+   "reason": "Horn and toot events overlap the vehicle sound at 6.7-8.65 s, with moderate confidence (0.28) from both taggers. A visible van could be the source, but the horn itself is not shown, so the evidence is inconclusive."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The vehicle sound is treated as on-screen because the approaching van is depicted. The speech is the only removal candidate, since no visible person speaks.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2586,
+  "output_tokens": 1817
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hUrVXArvPb5XNUfw"
+}

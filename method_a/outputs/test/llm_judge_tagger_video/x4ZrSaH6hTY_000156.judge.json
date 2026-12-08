@@ -1,0 +1,76 @@
+{
+ "clip_id": "x4ZrSaH6hTY_000156",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "x4ZrSaH6hTY_000156.events.json",
+  "video": "x4ZrSaH6hTY_000156.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cow mooing",
+   "audioset_labels": [
+    "Animal",
+    "Cattle, bovinae",
+    "Livestock, farm animals, working animals",
+    "Moo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 4.65
+    },
+    {
+     "start": 4.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "cows grazing and moving around in the field",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Cattle and moo labels span most of the clip, with BEATs confidence high (0.68 to 0.91). The video shows cows in the field as the visible source, so the sound is on-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 3.85,
+     "end": 5.45
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The first speech event at 0 to 1.3 s has moderate confidence from both taggers, but no people are on screen, so it could be off-screen voice or a mislabeled cow vocalization. The later speech events at 3.85 to 5.45 s and 6.7 to 8.95 s are weak (confidence 0.19 to 0.23), so they are likely false detections."
+  }
+ ],
+ "notes": "Cow sounds dominate the clip and are supported by the visible cows. Speech is the only ambiguous sound: no people are visible, and the weak later events may be false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2726,
+  "output_tokens": 1216
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h7n19hnENhmb1GE8"
+}

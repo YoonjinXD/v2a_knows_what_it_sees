@@ -1,0 +1,64 @@
+{
+ "clip_id": "iq5Lh7AB1Ns_000019",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "iq5Lh7AB1Ns_000019.events.json",
+  "video": "iq5Lh7AB1Ns_000019.video_tags.json",
+  "caption": "iq5Lh7AB1Ns_000019.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "xylophone / mallet percussion",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "xylophone being struck by a yellow mallet",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "xylophone",
+   "reason": "Three overlapping percussion tags over the whole clip are supported by the caption (xylophone, glockenspiel, marimba) and by the video, which shows a xylophone being played with a mallet."
+  },
+  {
+   "name": "instrumental music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "xylophone being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "instrumental music",
+   "reason": "The tagger (confidence 0.32) and the caption both report music, and the caption says it is not a background score but a melody played on the visible xylophone, so the music has a visible source."
+  }
+ ],
+ "notes": "No speech was reported by the caption or the taggers. The caption's mention of a bell is not backed by a separate audio event and is covered by the percussion sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2638,
+  "output_tokens": 884
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzeUP4rqtCGCkugD5"
+}

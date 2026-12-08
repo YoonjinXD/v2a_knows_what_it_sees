@@ -1,0 +1,89 @@
+{
+ "clip_id": "fB_tldbRb28_000220",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fB_tldbRb28_000220.events.json",
+  "video": "fB_tldbRb28_000220.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "The man and woman on screen, who are speaking (video reports speaking_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers detect speech over the clip (confidence 0.47, PANNs 0.39 and BEATs 0.55 in the first span, similar in the second), and the video shows two people on screen with one demonstrating a gun while speaking. The source is visible, so the sound is kept."
+  },
+  {
+   "name": "gunshot or cap gun",
+   "audioset_labels": [
+    "Cap gun",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 7.35,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cap gun shot",
+   "reason": "Brief events with very low confidence (0.07 to 0.09) and weak scores from both taggers, with no firing action visible. The video mentions airsoft guns, but the evidence is too thin to believe a shot occurred, so the sound is not removed."
+  },
+  {
+   "name": "dishes and cutlery clatter",
+   "audioset_labels": [
+    "Dishes, pots, and pans",
+    "Cutlery, silverware"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clanking",
+   "reason": "Two overlapping low-confidence events (0.07 to 0.08) with weak PANNs and BEATs scores and no kitchenware visible. The audio evidence is too weak to count as a real sound."
+  }
+ ],
+ "notes": "Speech is the only sound with solid tagger support and a visible source. The gunshot and cutlery events are low-confidence, brief, and inconsistent across taggers, so they are marked as false detections and not removed. The edited overlay does not affect these verdicts.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2369,
+  "output_tokens": 1093
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iHDfyrmuG3Eyu24e"
+}

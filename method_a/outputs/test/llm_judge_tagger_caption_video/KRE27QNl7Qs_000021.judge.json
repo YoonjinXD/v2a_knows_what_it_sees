@@ -1,0 +1,84 @@
+{
+ "clip_id": "KRE27QNl7Qs_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KRE27QNl7Qs_000021.events.json",
+  "video": "KRE27QNl7Qs_000021.video_tags.json",
+  "caption": "KRE27QNl7Qs_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence 0.57) and the caption describes a man speaking, but the video shows no one speaking or singing on screen (the only person is pouring paint), so the speech is off-screen."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Bee, wasp, etc.",
+    "Fly, housefly",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "Three overlapping insect labels for 1.6 s are all weak (confidence 0.12 to 0.17) and BEATs scores them 0.0, so the evidence is too inconsistent to believe; the caption does not mention insects."
+  },
+  {
+   "name": "scraping sound",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "scraping sound",
+   "reason": "The caption describes a scraping sound, which may match the very weak dishes event at 4.8 to 5.45 s (confidence 0.07, BEATs 0.01). The timing is thin and the video could show a visible paint-related scraping source, so the verdict is uncertain."
+  }
+ ],
+ "notes": "Only the speech is strongly supported. The insect events are weak and single-model-leaning, so they are treated as a false detection. The scraping link between caption and tagger is tentative, so it is kept but not removed. Paint dripping and can-lid sounds suggested by the video are not in the audio evidence and were not listed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2625,
+  "output_tokens": 1680
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxv3TCffaUVnPtPoF"
+}

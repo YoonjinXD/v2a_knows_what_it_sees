@@ -1,0 +1,67 @@
+{
+ "clip_id": "7kxpD5UzNpU_000170",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7kxpD5UzNpU_000170.events.json",
+  "video": "7kxpD5UzNpU_000170.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 9.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events, both taggers moderately confident (about 0.5 to 0.6). The man is visible handling pool table components, but the video reports no one speaking on screen, so the speech is likely narration or voice-over."
+  },
+  {
+   "name": "drawer open or close",
+   "audioset_labels": [
+    "Drawer open or close"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "drawer opening",
+   "reason": "One brief event at confidence 0.07, with both taggers weak (0.1 and 0.05). The audio evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The speech events are merged into one sound. The drawer event is a low-confidence false detection and is not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2113,
+  "output_tokens": 722
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hExzqhNgyfyHYwKv"
+}

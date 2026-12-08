@@ -1,0 +1,123 @@
+{
+ "clip_id": "T0nvf328Ll4_000013",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T0nvf328Ll4_000013.events.json",
+  "video": "T0nvf328Ll4_000013.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Single brief event with very low confidence (0.06); PANNs 0.12 and BEATs 0.01 barely agree, and no person is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.2,
+     "end": 4.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Brief event heard mainly by BEATs (0.53) while PANNs gives 0.01, so the detection is inconsistent; no people are on screen."
+  },
+  {
+   "name": "grunt",
+   "audioset_labels": [
+    "Grunt"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunt",
+   "reason": "Brief event with very low confidence (0.08) from both taggers; no person is visible."
+  },
+  {
+   "name": "animal vocalization (cow)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "cow",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cow mooing",
+   "reason": "Weak event (confidence 0.15, PANNs 0.11, BEATs 0.19) that could be a cow mooing, and a cow is visible, but the evidence is too thin to decide."
+  },
+  {
+   "name": "rooster crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Cluck",
+    "Bird",
+    "Livestock, farm animals, working animals",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "rooster crowing",
+   "reason": "Several overlapping fowl labels from both taggers at moderate confidence (about 0.42 to 0.44), but the only visible animal is a cow and no chicken or rooster is shown."
+  }
+ ],
+ "notes": "The clip has an edited overlay and no people on screen. Most detections are weak and are treated as false detections or uncertain. The only confident sound is the fowl/rooster group, which has no visible source and is removed as off-screen.",
+ "remove": [
+  "rooster crowing"
+ ],
+ "usage": {
+  "input_tokens": 2591,
+  "output_tokens": 1619
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iLCXWxNoUZEX75tx"
+}

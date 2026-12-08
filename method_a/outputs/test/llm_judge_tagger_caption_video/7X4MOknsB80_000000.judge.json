@@ -1,0 +1,99 @@
+{
+ "clip_id": "7X4MOknsB80_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7X4MOknsB80_000000.events.json",
+  "video": "7X4MOknsB80_000000.video_tags.json",
+  "caption": "7X4MOknsB80_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "vacuum cleaner motor",
+   "audioset_labels": [
+    "Vacuum cleaner"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.7
+    },
+    {
+     "start": 9.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person vacuuming the carpeted floor, with vacuum cleaners in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "vacuum cleaner",
+   "reason": "The caption describes a vacuum cleaner running and the video shows a person vacuuming, so the source is visible. The short 9.65-10.01 s event has inconsistent scores (PANNs 0.03, BEATs 0.69), but it is kept as part of the same sound and is not removed."
+  },
+  {
+   "name": "blender",
+   "audioset_labels": [
+    "Blender"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "blender",
+   "reason": "Only the taggers report a blender, with weak and similar confidence from both models (0.26 and 0.21). The caption does not mention it and no blender is visible, so the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.7
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Two low-confidence vehicle events (0.12 and 0.13) are reported by both taggers but the caption does not mention any vehicle and none is visible, so the detection is likely spurious."
+  },
+  {
+   "name": "tap water running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water tap",
+   "reason": "The caption mentions a tap being turned on and off, but no tagger event supports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The vacuum cleaner is the main established sound and is visible. Blender and vehicle detections are weak and unsupported by the caption. The tap sound comes from the caption only and has no timing.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2632,
+  "output_tokens": 1498
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwziC9y6sCkYUoUkLZ"
+}

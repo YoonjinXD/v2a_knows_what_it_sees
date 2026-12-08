@@ -1,0 +1,75 @@
+{
+ "clip_id": "t5UDtbACVe4_000047",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "t5UDtbACVe4_000047.events.json",
+  "video": "t5UDtbACVe4_000047.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "heartbeat",
+   "audioset_labels": [
+    "Heart murmur",
+    "Heart sounds, heartbeat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "fetus in the grayscale ultrasound image, but no visible heart motion or sound source is shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "heartbeat",
+   "reason": "Both taggers hear a heartbeat across the whole clip at low confidence (0.18-0.21). The video is a static ultrasound image, so the source is at most implied by the depicted fetus, which makes the evidence too thin to decide."
+  },
+  {
+   "name": "hum or throbbing",
+   "audioset_labels": [
+    "Hum",
+    "Throbbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.75,
+     "end": 10.01
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "humming sound",
+   "reason": "Brief, low-confidence events (0.08-0.11) with weak BEATs scores (0.03-0.07) and no visible source. The evidence is too inconsistent to believe the sound is present."
+  }
+ ],
+ "notes": "Static ultrasound image with an edited overlay and no people or sound sources on screen. The heartbeat is the only plausible sound, and it is kept as uncertain rather than removed because the taggers' confidence is low.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2270,
+  "output_tokens": 1265
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gmBvtBAMLcStyVbz"
+}

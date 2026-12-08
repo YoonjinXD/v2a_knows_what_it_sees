@@ -1,0 +1,134 @@
+{
+ "clip_id": "dQcXyoJFASE_000308",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dQcXyoJFASE_000308.events.json",
+  "video": "dQcXyoJFASE_000308.video_tags.json",
+  "caption": "dQcXyoJFASE_000308.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected by both taggers over the whole clip (conf 0.52) and the caption describes a pop song, but the video shows no instrument or performer, and the caption does not call it a background score. Music with no visible source is off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard by both taggers (conf 0.45 and 0.36) and the caption reports a man speaking, not a voice-over. The video shows no one speaking on screen, so the source is unclear and the sound is left in place."
+  },
+  {
+   "name": "crowd",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 3.2
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "Crowd is weakly tagged (conf 0.14) and the caption mentions a crowd at the start. A lacrosse game would plausibly have spectators, but the video description does not show them, so the evidence is too thin to decide."
+  },
+  {
+   "name": "urban outdoor ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 1.9
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Two brief events at conf 0.12 are weak in both taggers and the caption does not mention urban or outdoor sound. This is probably a false detection."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "Only the caption reports children shouting, with no audio event and no timing. The video shows no children, so it may not be present and is never removed."
+  },
+  {
+   "name": "clapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clapping",
+   "reason": "Only the caption reports clapping, with no audio event and no timing. Clapping could come from visible spectators or players, but nothing in the video confirms it, so it is never removed."
+  }
+ ],
+ "notes": "The video lists a referee whistle as a possible sound, but no audio event or caption mentions a whistle, so it was not listed. The caption's sound sequence does not fully match the tagger timings, so caption-only sounds have no timing.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2797,
+  "output_tokens": 2426
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzMrsY8BCZXyJr4m6"
+}

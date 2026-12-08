@@ -1,0 +1,88 @@
+{
+ "clip_id": "VazP0kjlliA_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VazP0kjlliA_000034.events.json",
+  "video": "VazP0kjlliA_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "hammer strikes",
+   "audioset_labels": [
+    "Hammer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.85,
+     "end": 1.05
+    },
+    {
+     "start": 1.4,
+     "end": 1.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "hammer strike",
+   "reason": "Two brief events at confidence 0.28 and 0.30 with PANNs scores of 0.02 and 0.01; only BEATs hears them weakly. No hammer is visible, and the hands show a small cylindrical object rather than a tool."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.45
+    },
+    {
+     "start": 4.7,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Low-confidence events (0.34 and 0.24) where PANNs scores are 0.02 and 0.11 and BEATs is the only strong tagger. No musical instrument or performer is visible, so the detection is too weak to trust."
+  },
+  {
+   "name": "chop",
+   "audioset_labels": [
+    "Chop"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chopping sound",
+   "reason": "One brief event at confidence 0.28 with PANNs at 0.0 and only BEATs at 0.55. The hands could make a clicking or scratching sound, but the audio evidence alone is too thin to confirm it."
+  }
+ ],
+ "notes": "All detections are brief, low-confidence, and mostly heard by BEATs alone, so each is judged a false detection and none is removed. The video shows a close-up of hands on a textured surface with one person and no instruments, and it has an edited overlay. The only plausible on-screen source is the hand action, which is not confirmed by the audio.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2252,
+  "output_tokens": 1409
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iFjVeqSyakFDaYPH"
+}

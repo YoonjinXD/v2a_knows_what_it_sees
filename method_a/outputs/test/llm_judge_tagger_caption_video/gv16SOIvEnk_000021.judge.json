@@ -1,0 +1,79 @@
+{
+ "clip_id": "gv16SOIvEnk_000021",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "gv16SOIvEnk_000021.events.json",
+  "video": "gv16SOIvEnk_000021.video_tags.json",
+  "caption": "gv16SOIvEnk_000021.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "insect buzzing and chirping",
+   "audioset_labels": [
+    "Cricket",
+    "Insect",
+    "Fly, housefly",
+    "Mosquito"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "insect buzzing",
+   "reason": "Four overlapping tagger labels (Insect 0.72, Mosquito 0.75, Fly 0.65, Cricket 0.56) over 0 to 4.8 s agree, and the caption describes crickets, an insect and a mosquito. The only visible objects are a man, a Tabasco bottle and a glass, so no insect source is shown."
+  },
+  {
+   "name": "cricket or insect sound (late segment)",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 9.54
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "cricket chirping",
+   "reason": "Two tagger events at 6.1 to 9.54 s have only moderate confidence (about 0.44 to 0.45), and PANNs is weak (0.35 to 0.40). The caption does not describe this later segment, so the evidence is too thin to decide."
+  },
+  {
+   "name": "explosion",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "explosion",
+   "reason": "Only the caption mentions an explosion at the end, and no audio event supports it or gives its timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The caption reports no speech or music, and the video shows no speaker or instrument. The overlay flag is set, but it does not change the insect judgement. The insect sound is merged across the four taggers' overlapping events.",
+ "remove": [
+  "insect buzzing"
+ ],
+ "usage": {
+  "input_tokens": 2675,
+  "output_tokens": 1463
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzyZwnhdEtr8i4AU4"
+}

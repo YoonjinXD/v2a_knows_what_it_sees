@@ -1,0 +1,111 @@
+{
+ "clip_id": "xooxjB2CNgE_000166",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xooxjB2CNgE_000166.events.json",
+  "video": "xooxjB2CNgE_000166.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.58, both taggers agree). No instrument or performer is visible, and the scene is people playing dodgeball, so the music is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 5.0
+    },
+    {
+     "start": 5.65,
+     "end": 7.85
+    },
+    {
+     "start": 8.35,
+     "end": 9.15
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech segments are heard, but no one is speaking on screen. PANNs scores are very low (0.05 to 0.24) while BEATs is moderate (0.56 to 0.64), so the evidence conflicts and the sound may be voice-over or a false detection."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A brief event at very low confidence (0.10) that both taggers weakly score (PANNs 0.12, BEATs 0.07). A dodgeball impact could explain it, but the audio evidence is too weak to trust."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A very short event at confidence 0.09 with weak scores from both taggers (PANNs 0.14, BEATs 0.03). No singing is on screen, and the detection is too weak to believe."
+  }
+ ],
+ "notes": "Speech is kept as uncertain because PANNs and BEATs disagree and no one speaks on screen. Music is the only sound removed. The visible dodgeball activity produces thuds and bounces, which the taggers did not report at usable confidence.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2315,
+  "output_tokens": 1587
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hzcBcDFMAhViQYNx"
+}

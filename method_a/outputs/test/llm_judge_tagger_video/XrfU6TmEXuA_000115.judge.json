@@ -1,0 +1,131 @@
+{
+ "clip_id": "XrfU6TmEXuA_000115",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XrfU6TmEXuA_000115.events.json",
+  "video": "XrfU6TmEXuA_000115.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at moderate confidence from both taggers (0.33 and 0.41), but the video reports zero people on screen and no one speaking, so it is likely narration or voice-over."
+  },
+  {
+   "name": "bird calls",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird song",
+   "reason": "Bird labels have low-to-moderate confidence (Bird 0.26, others 0.09 to 0.15) and no birds are described on screen, though trees and bamboo could hide them, so the source is unclear."
+  },
+  {
+   "name": "poultry clucks and crowing",
+   "audioset_labels": [
+    "Chicken, rooster",
+    "Cluck",
+    "Crowing, cock-a-doodle-doo",
+    "Fowl",
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "chickens grazing under trees",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chicken clucking",
+   "reason": "Chicken and cluck labels are strong in BEATs (about 0.5 to 0.6) and the video shows a group of chickens grazing, though PANNs scores are very low, so the sound is probably produced on screen."
+  },
+  {
+   "name": "animal sound (weak)",
+   "audioset_labels": [
+    "Animal",
+    "Outside, rural or natural",
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Each label is very weak (0.06 to 0.14 confidence) and inconsistent across the two taggers, so the event is probably not real."
+  },
+  {
+   "name": "dog bark (weak)",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "A single brief event with low confidence (0.10) and weak scores from both taggers, and no dog is visible."
+  }
+ ],
+ "notes": "The video shows chickens and a turkey but no people. Speech is the main candidate for removal as off-screen narration. Bird calls are left uncertain because birds could be hidden in the foliage. Poultry sounds are kept as on-screen even though PANNs scores are very low. The turkey's gobbling was not detected by the taggers.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3091,
+  "output_tokens": 2121
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iPvQpifqMiXD1XkD"
+}

@@ -1,0 +1,106 @@
+{
+ "clip_id": "4--05CAaDsg_000460",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4--05CAaDsg_000460.events.json",
+  "video": "4--05CAaDsg_000460.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Music for children"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across most of the clip (confidence 0.59 for the main span), but no instrument or performer is visible and the video has an edited overlay, so it is likely added score. The short 'Music for children' event is weak and is merged here as a hierarchy duplicate."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.25,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged for about 3.6 seconds (confidence 0.46), but the video reports no person speaking or singing on screen, only a baby in a pool. This points to narration or voice-over, and the edited overlay supports that."
+  },
+  {
+   "name": "splash",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "water splashing in pool around swimming baby",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Splash is tagged for about 2 seconds, with low confidence (0.15, beats 0.07). The video shows water splashing from the swimming baby, so the visible source matches and the sound is kept."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Rowboat, canoe, kayak"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "A single brief event of 0.3 seconds with very low confidence (0.12) from both taggers, and no boat is visible. The evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "Music and speech are removed as off-screen because no visible source produces them and the video has an edited overlay. The splash is kept as on-screen. The boat detection is judged a false detection and is not removed.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2328,
+  "output_tokens": 1426
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i1bgraoWJmszf1fr"
+}

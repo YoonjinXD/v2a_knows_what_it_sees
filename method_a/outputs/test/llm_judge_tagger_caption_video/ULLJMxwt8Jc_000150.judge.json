@@ -1,0 +1,71 @@
+{
+ "clip_id": "ULLJMxwt8Jc_000150",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ULLJMxwt8Jc_000150.events.json",
+  "video": "ULLJMxwt8Jc_000150.video_tags.json",
+  "caption": "ULLJMxwt8Jc_000150.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "baby babbling and cooing",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Babbling"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "baby lying on the wooden floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "Speech and babbling events are strong, with Speech at 0.44 confidence and Babbling at 0.39. The caption describes a baby cooing and babbling, and the only person on screen is a baby, so the vocalizations have a visible source."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Giggle",
+    "Laughter",
+    "Baby laughter",
+    "Belly laugh"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Laughter events are weak, with confidences around 0.09 to 0.13 and only brief overlap. The caption describes a woman laughing and a baby laughing, but no adult is visible, so the source is unclear."
+  }
+ ],
+ "notes": "The cat's possible purring or mewing appears only in the video description with no audio event or caption support, so it is not listed. The caption's woman laughing has no visible source, but the laughter evidence is too weak to remove it.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2973,
+  "output_tokens": 1610
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxHbMbStD96tN288R"
+}

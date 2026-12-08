@@ -1,0 +1,73 @@
+{
+ "clip_id": "84uMcdRg4YY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "84uMcdRg4YY_000030.events.json",
+  "video": "84uMcdRg4YY_000030.video_tags.json",
+  "caption": "84uMcdRg4YY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "bagpipe melody",
+   "audioset_labels": [
+    "Bagpipes",
+    "Music",
+    "Wind instrument, woodwind instrument",
+    "Folk music",
+    "Traditional music",
+    "Musical instrument"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bagpipes",
+   "reason": "Bagpipes are heard across the clip with strong BEATs support and the caption describes a bagpipe melody, but the video shows no musical instruments and only three people standing under an archway. The music therefore has no visible source."
+  },
+  {
+   "name": "drum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum",
+   "reason": "The caption mentions a drum being played, but no audio event supports it and the video shows no drum, so it is too thin to decide."
+  },
+  {
+   "name": "tambourine",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tambourine",
+   "reason": "The caption mentions a tambourine being shaken, but no audio event supports it and the video shows no tambourine, so it is too thin to decide."
+  }
+ ],
+ "notes": "The video reports three people possibly speaking on screen, but the audio caption reports no speech and no audio event is tagged as speech, so no speech sound is listed. The bagpipe melody is judged off-screen because no instrument or performer is visible, though the performers could be out of frame.",
+ "remove": [
+  "bagpipes"
+ ],
+ "usage": {
+  "input_tokens": 3247,
+  "output_tokens": 1435
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux16m49G45CZt3YU6N"
+}

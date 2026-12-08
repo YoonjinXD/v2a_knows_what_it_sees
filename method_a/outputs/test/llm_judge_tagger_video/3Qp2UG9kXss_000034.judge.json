@@ -1,0 +1,84 @@
+{
+ "clip_id": "3Qp2UG9kXss_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "3Qp2UG9kXss_000034.events.json",
+  "video": "3Qp2UG9kXss_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Single brief event at very low confidence (0.11; PANNs 0.14, BEATs 0.07). A cheetah is visible inside the vehicle, but the tagger evidence is too weak to confirm any vocalization."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 4.8,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Two brief events at very low confidence (0.08 and 0.11), with weak agreement between taggers. The scene is inside a vehicle, so no clear outdoor environment is shown."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "open vehicle window (possible)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and microphone-wind labels overlap over 8.3–10.0 s at low confidence (0.18 and 0.13). An open window could let wind in, but the source is not clearly shown, so it is left in place."
+  }
+ ],
+ "notes": "All tagger events are low confidence (at most 0.18). Nothing is confidently off-screen, so nothing is removed. The cheetah may be the source of the 1.9–2.55 s animal event, but the audio evidence is too weak to act on.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2219,
+  "output_tokens": 1365
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hScohmaY5sK1hktB"
+}

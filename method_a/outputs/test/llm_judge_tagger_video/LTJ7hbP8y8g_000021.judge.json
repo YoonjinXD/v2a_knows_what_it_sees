@@ -1,0 +1,63 @@
+{
+ "clip_id": "LTJ7hbP8y8g_000021",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LTJ7hbP8y8g_000021.events.json",
+  "video": "LTJ7hbP8y8g_000021.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing or mastication",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Brief, low-confidence event (0.27 mean; 0.16 PANNs, 0.39 BEATs) with no eating or mouth activity visible; the scene shows a person chopping wood, so the detection is weak and unsupported."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 6.7 to 9.3 s at moderate confidence (0.43, both taggers agree), but the only person visible is chopping wood and is not speaking on screen. The video has an edited overlay, so this is likely narration or voice-over."
+  }
+ ],
+ "notes": "Only two tagger events. The chewing detection is weak and likely spurious. The speech is judged off-screen because the single visible person is not speaking. The overlay makes voice-over the most plausible source.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2009,
+  "output_tokens": 652
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hRNrgCdcDGpwUxDi"
+}

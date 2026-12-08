@@ -1,0 +1,90 @@
+{
+ "clip_id": "XRXys1vQzvI_000069",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XRXys1vQzvI_000069.events.json",
+  "video": "XRXys1vQzvI_000069.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "brass instrument / French horn music",
+   "audioset_labels": [
+    "Brass instrument",
+    "Music",
+    "Musical instrument",
+    "Clarinet",
+    "Classical music",
+    "French horn",
+    "Trombone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "start": 4.15,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "brass instrument music",
+   "reason": "Sustained brass and French horn tags (conf 0.27-0.34) from both taggers, but the video shows recorders, wooden instruments and a piano, none of which are brass. The audio and visible sources conflict, so the sound is kept rather than removed."
+  },
+  {
+   "name": "foghorn",
+   "audioset_labels": [
+    "Foghorn"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "foghorn",
+   "reason": "Single weak event (conf 0.15) with panns 0.23 but beats 0.07, and no foghorn or water scene is visible."
+  },
+  {
+   "name": "music (low-confidence segment)",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Brief, low-confidence overlap (conf 0.15-0.26) that is weakly supported by both taggers and sits inside the stronger brass segment window."
+  }
+ ],
+ "notes": "The brass/French horn cluster is the main sound. Its source is ambiguous because the visible instruments (recorders, piano, wooden instruments) do not match brass. It is kept as uncertain, not removed. The foghorn and the brief music segment are weak detections and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2698,
+  "output_tokens": 1487
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iX7PnPSivdVTPw2j"
+}

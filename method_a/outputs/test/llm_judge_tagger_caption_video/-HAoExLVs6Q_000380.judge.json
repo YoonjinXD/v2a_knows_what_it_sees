@@ -1,0 +1,67 @@
+{
+ "clip_id": "-HAoExLVs6Q_000380",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-HAoExLVs6Q_000380.events.json",
+  "video": "-HAoExLVs6Q_000380.video_tags.json",
+  "caption": "-HAoExLVs6Q_000380.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "train movement and rail noise",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Subway, metro, underground",
+    "Train wheels squealing",
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "train moving through forested area",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train passing",
+   "reason": "Several overlapping rail and train tags over 0.3-9.6 s are supported by the caption's description of a train moving and passing, and the video shows a train travelling through the scene. The tagger confidences are modest (about 0.27-0.30), but the visible source and caption agree."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single brief event of 0.2 s, heard only by BEATs (0.55) with PANNs at 0.0, and the caption reports no music. The evidence is too weak to believe music is present."
+  }
+ ],
+ "notes": "The caption's mention of a train horn has no separate audio event; it is folded into the train sound and is not listed separately. The low-confidence vehicle and subway tags overlap the train events and were merged into them.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2859,
+  "output_tokens": 1032
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx7gAVTbGXiNzRSMj"
+}

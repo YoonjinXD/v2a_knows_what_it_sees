@@ -1,0 +1,48 @@
+{
+ "clip_id": "53UdZyM9MyE_000252",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "53UdZyM9MyE_000252.events.json",
+  "video": "53UdZyM9MyE_000252.video_tags.json",
+  "caption": "53UdZyM9MyE_000252.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "paper crumpling or tearing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "person manipulating a piece of yellow material",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "paper crumpling",
+   "reason": "Two low-confidence Crushing events (0.15 and 0.21; BEATs very weak at 0.02 and 0.01) are supported by the caption describing paper tearing and crumpling, and the video shows a person handling a yellow material that could make that sound. The tagger evidence is weak, but the visible source and caption agreement mean it should not be removed."
+  }
+ ],
+ "notes": "Both Crushing events are merged into one sound. No speech or music is reported by the caption or taggers. Tagger confidence is low and the models disagree, but the caption and video both point to a visible source, so the sound is kept.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2437,
+  "output_tokens": 684
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxDd3YPYbQhpWvVar"
+}

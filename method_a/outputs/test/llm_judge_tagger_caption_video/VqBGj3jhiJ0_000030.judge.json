@@ -1,0 +1,46 @@
+{
+ "clip_id": "VqBGj3jhiJ0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "VqBGj3jhiJ0_000030.events.json",
+  "video": "VqBGj3jhiJ0_000030.video_tags.json",
+  "caption": "VqBGj3jhiJ0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "BMW E38 730i driving down a rural road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The Vehicle tagger covers the whole clip at 0.34 confidence, with Car and revving events overlapping it. The caption describes an idling and accelerating car engine, and the video shows a BMW driving, so the source is visible."
+  }
+ ],
+ "notes": "The Silence event (8.4-8.8s) is not a sound source and was not listed. The caption's wind-noise and tire-noise ideas from the video model were not detected by the audio taggers, so they were not added. Overall tagger confidences are low (0.11-0.34), but the caption and visible source agree, so the engine sound is kept as on_screen.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2713,
+  "output_tokens": 643
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwwv2HkD53bVFeynbQ"
+}

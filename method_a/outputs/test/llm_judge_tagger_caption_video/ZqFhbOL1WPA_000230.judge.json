@@ -1,0 +1,103 @@
+{
+ "clip_id": "ZqFhbOL1WPA_000230",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZqFhbOL1WPA_000230.events.json",
+  "video": "ZqFhbOL1WPA_000230.video_tags.json",
+  "caption": "ZqFhbOL1WPA_000230.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "instrumental background music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Guitar",
+    "Rock and roll",
+    "Blues",
+    "Plucked string instrument",
+    "Jazz",
+    "Classical music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "a man playing a bassoon indoors, which could be the woodwind melody but not the drums, bass or electric guitar described",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is strongly detected by both taggers (0.71) and the caption confirms instrumental music with guitar and sax, but the only visible instrument is a bassoon, so the sound source is ambiguous and it is kept."
+  },
+  {
+   "name": "brass instrument",
+   "audioset_labels": [
+    "Brass instrument",
+    "Orchestra",
+    "Trombone",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "brass instrument",
+   "reason": "Brass, trombone and trumpet labels are brief and weak (confidence 0.08 to 0.22), and the caption does not mention brass."
+  },
+  {
+   "name": "jazz orchestra",
+   "audioset_labels": [
+    "Jazz",
+    "Orchestra",
+    "Brass instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "jazz orchestra",
+   "reason": "A brief, low-confidence event (0.14 to 0.17) with no support from the caption or the video."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening",
+   "reason": "The caption describes a door opening and closing, but no audio event supports it and no door is visible; it has no timing and is not removed."
+  }
+ ],
+ "notes": "The music is the main sound. Its visible bassoon is a partial match, and the caption's guitar, drums and sax are not visible, so the verdict is uncertain rather than off-screen. Low-confidence brass and jazz events are treated as false detections.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3308,
+  "output_tokens": 1466
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxfusYVzwKvfTUL3c"
+}

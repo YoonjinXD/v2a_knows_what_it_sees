@@ -1,0 +1,88 @@
+{
+ "clip_id": "-nDPmlHReow_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-nDPmlHReow_000060.events.json",
+  "video": "-nDPmlHReow_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.65,
+     "end": 3.65
+    },
+    {
+     "start": 7.05,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected in two spans, the later one with fairly strong confidence (0.57, BEATs 0.76). The video shows dancers on stage but no visible instrument or performer playing music, and the video notes music only as a possible background sound, so the music is likely added or from an unseen source."
+  },
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and crowd are detected over most of the clip at low confidence (about 0.28 to 0.30). The description shows a stage with dancers and benches but does not mention an audience, so it is unclear whether a crowd is in view."
+  },
+  {
+   "name": "human speech and shouting",
+   "audioset_labels": [
+    "Speech",
+    "Children shouting",
+    "Shout"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech, child shouting and shouts are detected in several short spans, all at low confidence (about 0.2 to 0.28), with PANNs scores under 0.2 and BEATs scores higher. No one is shown speaking or singing on screen, but the evidence is too thin and inconsistent to decide, so the sound is kept."
+  }
+ ],
+ "notes": "Music is the only sound with fairly strong evidence and no visible source, so it is removed. Crowd and speech evidence is weak and the video does not show an audience or a speaker, so both are left unremoved as uncertain. No instruments are visible.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2550,
+  "output_tokens": 1769
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hFDFU3t1suKE6cET"
+}

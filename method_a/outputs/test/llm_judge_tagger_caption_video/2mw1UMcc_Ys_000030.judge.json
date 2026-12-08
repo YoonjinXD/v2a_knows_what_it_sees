@@ -1,0 +1,97 @@
+{
+ "clip_id": "2mw1UMcc_Ys_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2mw1UMcc_Ys_000030.events.json",
+  "video": "2mw1UMcc_Ys_000030.video_tags.json",
+  "caption": "2mw1UMcc_Ys_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected across the whole clip (Speech conf 0.64, both taggers) and the caption confirms a woman speaking. A woman is visible, but the VLM reports no one speaking on screen, so the source cannot be confirmed. The weak female-speech event is merged here."
+  },
+  {
+   "name": "baby babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "baby moving arms and head, seated on the floor",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "baby babbling",
+   "reason": "Two Babbling events are heard (conf 0.29 and 0.25, BEATs stronger than PANNs). The video shows a baby whose possible sounds include babbling, so the source is visible."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "baby, seated on the floor",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "The caption describes baby crying several times, but no tagger detects crying and the event has no timing. The baby is visible, but the sound may not be present, so it is not removed."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Belly laugh",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughing",
+   "reason": "Belly laugh and Giggle are both at conf 0.07, with PANNs and BEATs scores near 0.02 to 0.11, and the caption does not mention laughter. The evidence is too weak to believe the sound is there. The Inside, small room label at 5.75-6.1 s is a room-acoustic tag rather than a sound source and is not treated as a separate sound."
+  }
+ ],
+ "notes": "The caption's baby crying is not confirmed by taggers. The VLM says the woman is not speaking on screen, which leaves the speech verdict uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2760,
+  "output_tokens": 1735
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5gpByminaShAtK4"
+}

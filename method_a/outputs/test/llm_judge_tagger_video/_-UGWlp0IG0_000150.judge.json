@@ -1,0 +1,93 @@
+{
+ "clip_id": "_-UGWlp0IG0_000150",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "_-UGWlp0IG0_000150.events.json",
+  "video": "_-UGWlp0IG0_000150.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "whistling",
+   "audioset_labels": [
+    "Whistling",
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 3.85,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whistling",
+   "reason": "Two Whistling events with moderate confidence (about 0.3, both taggers agree) plus two short low-confidence Whistle events. No one is described as whistling on screen, so the source is not visible, but the evidence is too thin to call it off-screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 8.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events are fairly confident (0.38 and 0.54) and both taggers agree. A grand piano is visible, but the video shows no one playing it, only the lid closing, so it is unclear whether the music is on screen or added in editing."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    },
+    {
+     "start": 8.65,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano and Musical instrument events are very weak (confidence 0.09 to 0.17), and the beats model scores the 8.65-9.6 instrument event at 0.04. A piano is visible but not shown being played, so the audio evidence is too weak to trust."
+  }
+ ],
+ "notes": "Whistle and Whistling labels were merged into one sound. Music and piano sit alongside a visible but unplayed grand piano, so the music is left uncertain rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2513,
+  "output_tokens": 1623
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iS9VL9Dg8mEgeqs1"
+}

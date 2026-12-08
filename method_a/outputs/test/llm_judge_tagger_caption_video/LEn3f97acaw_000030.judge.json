@@ -1,0 +1,62 @@
+{
+ "clip_id": "LEn3f97acaw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LEn3f97acaw_000030.events.json",
+  "video": "LEn3f97acaw_000030.video_tags.json",
+  "caption": "LEn3f97acaw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "applause",
+   "audioset_labels": [
+    "Applause"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a large crowd clapping and cheering in a conference hall",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "applause",
+   "reason": "The Applause tagger event covers the whole clip (both taggers, confidence 0.36), the caption describes loud continuous applause, and the video shows a crowd of about 50 people clapping and cheering."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The Speech event at 8.0-10.01 s is weak (confidence 0.32, PANNs only 0.22). The caption's free description mentions a woman speaking, but its yes/no speech answer is negative, and the video shows no one speaking on screen. The evidence conflicts, so it is kept."
+  }
+ ],
+ "notes": "Cheers listed as a possible visible sound by the video model have no audio event or caption support and are not listed separately; they are covered by the applause sound. No music or voice-over is reported by the caption.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2431,
+  "output_tokens": 779
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxm82C2Dtw6XUERHu"
+}

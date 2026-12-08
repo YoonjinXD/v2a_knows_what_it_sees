@@ -1,0 +1,115 @@
+{
+ "clip_id": "dFKYXLU3hWg_000098",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dFKYXLU3hWg_000098.events.json",
+  "video": "dFKYXLU3hWg_000098.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "siren",
+   "audioset_labels": [
+    "Ambulance (siren)",
+    "Emergency vehicle",
+    "Police car (siren)",
+    "Siren",
+    "Fire engine, fire truck (siren)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 4.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "toy police car with flashing lights in a hand; a toy is unlikely to produce an audible siren",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "siren",
+   "reason": "Both taggers hear a siren at 0-2.35 s and 7.7-10.02 s with moderate confidence (0.35-0.48), but the only visible emergency vehicle is a toy with flashing lights, so the source is ambiguous. The 4.5-5.45 s part is weak and is merged here."
+  },
+  {
+   "name": "buzzer",
+   "audioset_labels": [
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.0,
+     "end": 3.6
+    },
+    {
+     "start": 3.85,
+     "end": 4.75
+    }
+   ],
+   "visible_source": "remote control held by a hand (could beep, but no beeping is confirmed)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "buzzer",
+   "reason": "BEATs hears buzzer events at 3.0-3.6 s and 3.85-4.75 s (0.57 and 0.7), but PANNs scores them near zero. A visible remote control could be the source, so the evidence is conflicting."
+  },
+  {
+   "name": "alarm",
+   "audioset_labels": [
+    "Alarm",
+    "Alarm clock",
+    "Buzzer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "alarm",
+   "reason": "Three overlapping labels at 6.4-7.35 s all have low confidence (0.09-0.16) and weak scores from both models, so the sound is unlikely to be present."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle",
+   "reason": "A single brief event at 7.7-8.0 s with confidence 0.06 and near-zero scores from both taggers is too weak to trust."
+  }
+ ],
+ "notes": "The siren cluster is the main sound and is uncertain because the only visible emergency vehicle is a toy. Nothing is removed, since the verdicts are uncertain or false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3104,
+  "output_tokens": 1969
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idJumC3C7ciAHS2F"
+}

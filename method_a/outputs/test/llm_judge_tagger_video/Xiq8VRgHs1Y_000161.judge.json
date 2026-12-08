@@ -1,0 +1,67 @@
+{
+ "clip_id": "Xiq8VRgHs1Y_000161",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Xiq8VRgHs1Y_000161.events.json",
+  "video": "Xiq8VRgHs1Y_000161.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 7.2
+    },
+    {
+     "start": 7.4,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Two brief Music events at about 0.3 confidence; PANNs scores are near zero (0.00 and 0.01) and only BEATs hears them, so the evidence is too weak to believe music is present. No instrument or performer is visible."
+  },
+  {
+   "name": "mechanical clicking",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.3,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "mechanical clicking",
+   "reason": "One very brief (0.25 s) low-confidence event with three overlapping labels, where PANNs scores are near zero (0.01) and only BEATs responds. The welding torch does not plausibly produce a ratchet or gear sound, so this is likely a false detection."
+  }
+ ],
+ "notes": "Both sounds are weak, single-tagger detections (BEATs only, PANNs near zero), so both are marked false_detection and not removed. The only visible source is a welding torch, whose sparkling or hissing is not among the tagged sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2196,
+  "output_tokens": 771
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQAdJvZERUYL8sYg"
+}

@@ -1,0 +1,100 @@
+{
+ "clip_id": "XI8dx3Qd-rQ_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XI8dx3Qd-rQ_000000.events.json",
+  "video": "XI8dx3Qd-rQ_000000.video_tags.json",
+  "caption": "XI8dx3Qd-rQ_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "laughter",
+   "audioset_labels": [
+    "Baby laughter",
+    "Belly laugh",
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "Four overlapping laughter labels over one brief 0.95 s event, all with low confidence (0.09 to 0.19) and weak scores from both taggers. The caption does not mention laughter and no people are on screen."
+  },
+  {
+   "name": "pig grunts and oinks",
+   "audioset_labels": [
+    "Animal",
+    "Pig",
+    "Oink",
+    "Livestock, farm animals, working animals"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "pig grunting",
+   "reason": "The caption describes pig grunts and oinks, and the taggers agree on pig and animal sounds from 5.45 to 8.0 s. The video shows only a donkey, with no pig visible, so the source is not on screen."
+  },
+  {
+   "name": "brief animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A short event at 4.15 to 4.8 s with very low confidence (0.08) from both labels, and only weak scores from each tagger. The caption does not mention it."
+  },
+  {
+   "name": "pig squeal",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "pig squeal",
+   "reason": "The caption mentions a loud high-pitched squeal at the start and end of the clip, but no audio event supports it, so it has no timing. The source is not visible on screen."
+  }
+ ],
+ "notes": "The clip's only substantial sound is pig vocalisation, which is attributed to a donkey-only scene and so judged off-screen. Laughter and the brief 4.15 s animal event are weak tagger detections and are not removed.",
+ "remove": [
+  "pig grunting"
+ ],
+ "usage": {
+  "input_tokens": 2997,
+  "output_tokens": 2188
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxQnUJkw7yF8yGFQj"
+}

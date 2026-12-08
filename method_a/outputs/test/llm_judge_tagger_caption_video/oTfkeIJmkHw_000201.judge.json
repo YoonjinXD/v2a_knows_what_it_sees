@@ -1,0 +1,56 @@
+{
+ "clip_id": "oTfkeIJmkHw_000201",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oTfkeIJmkHw_000201.events.json",
+  "video": "oTfkeIJmkHw_000201.video_tags.json",
+  "caption": "oTfkeIJmkHw_000201.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat or rowboat sound",
+   "audioset_labels": [
+    "Rowboat, canoe, kayak",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rowboat",
+   "reason": "Two brief, weak tagger events (confidence 0.11 and 0.08; PANNs 0.2 and 0.1, BEATs 0.03 and 0.05) that the caption does not mention. The forest scene shows no water or boat, so the detection is too weak to trust."
+  },
+  {
+   "name": "low hum, creaking and clicks",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "creaking clicking sound",
+   "reason": "The caption describes a low hum, creaking, clicks and thuds, but no tagger event supports them and they have no timing. The video shows a person moving through a forest, which could make footsteps or rustling, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The only tagger sounds are two weak, brief boat events that are likely false detections. The caption-only sounds have no timing and are kept as uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2418,
+  "output_tokens": 983
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzQ6PCR3b7zU1XKdD"
+}

@@ -1,0 +1,75 @@
+{
+ "clip_id": "IsBSq-_ZXT4_000056",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IsBSq-_ZXT4_000056.events.json",
+  "video": "IsBSq-_ZXT4_000056.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at moderate confidence (0.58, both taggers agree), but no musical instrument is visible and no one is singing on screen, so it is most likely score added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 2.25,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 8.25,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "person speaking on screen in a tiled room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows two people, one of whom is speaking on screen, which matches the speech events. Individual events are weak (one at 0.47, others around 0.3), so the evidence is thin, but the visible speaker supports keeping it."
+  }
+ ],
+ "notes": "Speech events were merged into one sound. The weakest speech event (8.25-9.05, panns_conf 0.04) is low-confidence and may be a false detection, but it is kept within the merged speech sound. Gunfire and shouting are plausible from the video but were not detected by the taggers, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2194,
+  "output_tokens": 805
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hLRLsM7kxT7pERV9"
+}

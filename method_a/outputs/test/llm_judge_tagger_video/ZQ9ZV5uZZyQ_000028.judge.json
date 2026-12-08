@@ -1,0 +1,71 @@
+{
+ "clip_id": "ZQ9ZV5uZZyQ_000028",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZQ9ZV5uZZyQ_000028.events.json",
+  "video": "ZQ9ZV5uZZyQ_000028.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.7; PANNs 0.6, BEATs 0.81). A piano keyboard is displayed, but its blocks move without any visible playing, and the video has edited overlays, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "piano",
+   "audioset_labels": [
+    "Piano",
+    "Electric piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 2.25,
+     "end": 6.7
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "piano",
+   "reason": "Piano and keyboard labels are brief and weak (confidence about 0.15 to 0.23, PANNs 0.11 to 0.2), with the segments split and inconsistent. The on-screen keyboard is only a graphic with moving blocks and is not shown being played."
+  }
+ ],
+ "notes": "The only visible instrument is a piano graphic with moving colored blocks and an edited overlay, and no one is shown playing. The music is probably added in editing, but the visible piano keeps the verdict uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2394,
+  "output_tokens": 1294
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idJgzgWGeLR5VqQ6"
+}

@@ -1,0 +1,118 @@
+{
+ "clip_id": "LvpgSdHLuCY_000320",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LvpgSdHLuCY_000320.events.json",
+  "video": "LvpgSdHLuCY_000320.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.0
+    },
+    {
+     "start": 3.2,
+     "end": 6.95
+    },
+    {
+     "start": 7.35,
+     "end": 7.8
+    },
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a young boy and an adult speaking in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged across most of the clip by both taggers (about 0.5 confidence), and the video shows two people in the room with speaking on screen, so the source is visible."
+  },
+  {
+   "name": "child laughter and babbling",
+   "audioset_labels": [
+    "Babbling",
+    "Baby laughter",
+    "Belly laugh",
+    "Laughter",
+    "Giggle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.2
+    },
+    {
+     "start": 6.4,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "a young boy is in the room, but laughing is not described",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby laughter",
+   "reason": "Laughter and babbling labels are weak (confidence 0.07 to 0.23) and inconsistent across labels, though a child is visible, so the source is plausible but not confirmed."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A 0.16 second event heard only by BEATs (0.6) with PANNs at 0.0 is too weak and brief to believe."
+  },
+  {
+   "name": "room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "This is a low-confidence scene tag (0.11) rather than a clear sound event, and the taggers do not agree on it."
+  }
+ ],
+ "notes": "Speech is clearly on screen. The laughter and babbling group is uncertain and kept. Music and room labels are weak false detections. No off-screen sounds are removed in this clip.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3018,
+  "output_tokens": 1680
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1giTnFpWYJ8LojjvQ"
+}

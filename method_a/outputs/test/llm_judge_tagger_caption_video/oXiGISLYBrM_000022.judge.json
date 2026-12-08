@@ -1,0 +1,59 @@
+{
+ "clip_id": "oXiGISLYBrM_000022",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "oXiGISLYBrM_000022.events.json",
+  "video": "oXiGISLYBrM_000022.video_tags.json",
+  "caption": "oXiGISLYBrM_000022.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (man speaking, possibly two speakers)",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking",
+    "Narration, monologue"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers across the clip (Speech conf 0.63, PANNs 0.5, BEATs 0.76), and the caption confirms speech with no voice-over flag. The video is a static image of a DAW interface with zero people on screen and no visible sound sources, so the speaker is not shown."
+  },
+  {
+   "name": "short musical note",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "musical note",
+   "reason": "The caption mentions a short musical note at the end, but no audio event supports it and the caption's music yes/no answer is negative, so it may not be present. No timing is available, so it is kept."
+  }
+ ],
+ "notes": "The Speech, Male speech and Narration labels are hierarchy duplicates and were merged into one speech sound. The two weak secondary labels (Male speech conf 0.1, Narration conf 0.07) add no separate evidence. The caption's second speaker is treated as part of the same speech sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2435,
+  "output_tokens": 1185
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJc1NigrNBLrxSy"
+}

@@ -1,0 +1,164 @@
+{
+ "clip_id": "AI7xMI4BJ8s_000143",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "AI7xMI4BJ8s_000143.events.json",
+  "video": "AI7xMI4BJ8s_000143.video_tags.json",
+  "caption": "AI7xMI4BJ8s_000143.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at 0.62 by both taggers and the caption describes a man then a woman speaking. No people are visible or speaking on screen; the video shows only a lawn sprinkler, so the speech is off-screen."
+  },
+  {
+   "name": "car engine revving",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "The caption describes a car engine revving, but the vehicle tagger is weak (0.18, with both models low). No vehicle is visible on screen, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.15,
+     "end": 2.6
+    },
+    {
+     "start": 3.7,
+     "end": 5.75
+    },
+    {
+     "start": 9.4,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Three brief Music events are inconsistent: PANNs scores them 0.0, 0.27 and 0.0, while BEATs scores them 0.63, 0.49 and 0.54. The caption reports no music, and no instrument or performer is visible."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind",
+    "Wind noise (microphone)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind and wind noise overlap over the same span, but both are weak (0.18 and 0.15) and BEATs scores them lower (0.12 and 0.11). The caption does not mention wind."
+  },
+  {
+   "name": "waves or ocean",
+   "audioset_labels": [
+    "Ocean",
+    "Waves, surf"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Ocean and waves are heard only briefly at very low confidence (about 0.08 to 0.09). The caption does not mention them. The visible sprinkler spraying water could produce a similar sound, but the evidence is too weak."
+  },
+  {
+   "name": "rustling leaves",
+   "audioset_labels": [
+    "Rustling leaves"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rustling leaves",
+   "reason": "A single low-confidence event (0.09) with PANNs at 0.14 and BEATs at 0.04. The caption does not mention it."
+  },
+  {
+   "name": "pink noise",
+   "audioset_labels": [
+    "Pink noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "pink noise",
+   "reason": "A brief event at very low confidence (0.07), with BEATs at 0.04. The caption does not mention it, so the evidence is too weak to believe."
+  }
+ ],
+ "notes": "The caption's speech claim is supported by the tagger, but no people are on screen. The video shows only a sprinkler, so the speech is treated as off-screen. The vehicle is kept as uncertain because the caption supports it but the tagger is weak. Music is inconsistent across the two taggers and is denied by the caption, so it is treated as a false detection.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2973,
+  "output_tokens": 2649
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz6je8vYeCeCSjoEr"
+}

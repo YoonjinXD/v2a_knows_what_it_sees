@@ -1,0 +1,174 @@
+{
+ "clip_id": "vq4jQd5-PL0_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vq4jQd5-PL0_000030.events.json",
+  "video": "vq4jQd5-PL0_000030.video_tags.json",
+  "caption": "vq4jQd5-PL0_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Single brief event at 0.0-0.85 s. BEATs gives 0.69 but PANNs gives only 0.03, and the caption reports no music."
+  },
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.6,
+     "end": 1.8
+    },
+    {
+     "start": 2.35,
+     "end": 4.1
+    },
+    {
+     "start": 7.45,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Three speech events, strongest at 7.45-9.98 s. The caption says a woman speaks, but the video model reports she is not speaking on screen, so the source is unclear."
+  },
+  {
+   "name": "woman laughing",
+   "audioset_labels": [
+    "Laughter",
+    "Giggle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "woman sitting at laptop (not confirmed laughing)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman laughing",
+   "reason": "Giggle and Laughter both appear at 2.9-3.85 s, but at low confidence (about 0.15). The caption mentions a woman laughing and a woman is visible, but the video does not show her laughing."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Weak, overlapping animal events at about 0.15-0.17 confidence from both taggers. The caption and video show no dog or animal."
+  },
+  {
+   "name": "cough",
+   "audioset_labels": [
+    "Cough"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.9,
+     "end": 6.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cough",
+   "reason": "Brief event heard only by BEATs (0.57); PANNs gives 0.01 and the caption does not mention coughing."
+  },
+  {
+   "name": "sneeze",
+   "audioset_labels": [
+    "Sneeze"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "sneeze",
+   "reason": "Very low confidence (0.08), with BEATs at 0.02 and PANNs at 0.14. Not supported by the caption or video."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Very brief, very low confidence (0.08), with BEATs at 0.02. Not supported by the caption or video."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Caption reports a baby crying twice, but no tagger event matches and no timing is available. No baby is visible in the video."
+  }
+ ],
+ "notes": "The caption's baby crying has no matching audio event and no timing, so it is kept as uncertain. Typing and click sounds from the laptop are visible-source possibilities only and are not present in the audio events, so they are not listed. Speech is left uncertain rather than removed because the woman is visible but not confirmed speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3029,
+  "output_tokens": 3580
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwyx49tznT3Tw6RdHB"
+}

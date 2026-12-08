@@ -1,0 +1,69 @@
+{
+ "clip_id": "nstNNjnev5k_000827",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "nstNNjnev5k_000827.events.json",
+  "video": "nstNNjnev5k_000827.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "drum set being played by a person and bass guitar being played by a person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum set and bass guitar",
+   "reason": "The Music event spans the whole clip with moderate confidence (0.64) from both taggers, and the video shows a drum set and a bass guitar being played by two musicians, so the music has a visible source."
+  },
+  {
+   "name": "grunge",
+   "audioset_labels": [
+    "Grunge"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "grunge music",
+   "reason": "Three brief Grunge events have very low confidence (0.06 to 0.09) and both taggers score them weakly, so they are likely false detections and not a distinct sound."
+  }
+ ],
+ "notes": "The Grunge labels look like a genre tag overlapping the Music event rather than a separate sound. They are kept as false_detection and not removed, since the on-screen music is the real sound here.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2214,
+  "output_tokens": 680
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hVbLPWRmg9J3G4zH"
+}

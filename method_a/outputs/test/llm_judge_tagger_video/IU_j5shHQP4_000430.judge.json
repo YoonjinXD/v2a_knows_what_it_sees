@@ -1,0 +1,61 @@
+{
+ "clip_id": "IU_j5shHQP4_000430",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IU_j5shHQP4_000430.events.json",
+  "video": "IU_j5shHQP4_000430.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "toilet flush",
+   "reason": "Single brief event with very low confidence (0.08); BEATs gives 0.0, so only PANNs weakly hears it. No toilet or flushing source is visible; the scene shows a car driving over cans on snow."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "Brief event with low confidence (0.09); BEATs gives 0.0, so only PANNs weakly detects it. Nothing on screen clearly produces a boom, so the detection is unreliable."
+  }
+ ],
+ "notes": "Both tagger events are weak, single-model detections with near-zero BEATs scores, so they are treated as false detections and not removed. The video's car-over-cans scene could plausibly produce crushing or clinking sounds, but the tagger did not report those, so no on-screen sound is added.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2020,
+  "output_tokens": 574
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gbXFrsEsTY4RJc8c"
+}

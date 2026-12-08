@@ -1,0 +1,47 @@
+{
+ "clip_id": "0f2Q2J0AwQQ_000377",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "0f2Q2J0AwQQ_000377.events.json",
+  "video": "0f2Q2J0AwQQ_000377.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "whale vocalization",
+   "audioset_labels": [
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.1,
+     "end": 1.4
+    },
+    {
+     "start": 8.9,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whale vocalization",
+   "reason": "Two brief events (0.3 and 0.25 s) with low confidence (0.29 and 0.32), and PANNs scores 0.0 on both, so only BEATs hears them weakly. No whales are visible; the scene shows two scuba divers over a coral reef, so the detections are likely spurious and are not removed."
+  }
+ ],
+ "notes": "The only visible sound source is water bubbling, which the taggers did not report. The whale detections are too weak and inconsistent to count as real sounds, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2012,
+  "output_tokens": 399
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAWBELKdcf5bA7yJ"
+}

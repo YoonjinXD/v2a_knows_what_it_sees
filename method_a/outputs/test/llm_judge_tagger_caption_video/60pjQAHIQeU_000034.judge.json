@@ -1,0 +1,74 @@
+{
+ "clip_id": "60pjQAHIQeU_000034",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "60pjQAHIQeU_000034.events.json",
+  "video": "60pjQAHIQeU_000034.video_tags.json",
+  "caption": "60pjQAHIQeU_000034.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.05,
+     "end": 5.15
+    },
+    {
+     "start": 5.35,
+     "end": 6.4
+    },
+    {
+     "start": 7.9,
+     "end": 8.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Three short Speech events have very low PANNs confidence (0.00 to 0.04) and only moderate BEATs confidence (0.51 to 0.57). The caption answers no to speech, so the speech detection is too weak and inconsistent to trust."
+  },
+  {
+   "name": "horse trotting",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "horse in a stable, sniffing and moving its head; trotting not shown",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse trotting",
+   "reason": "The caption describes horse trotting, but no tagger event supports it and no timing is given. A horse is visible, but it is shown standing and sniffing, not trotting."
+  },
+  {
+   "name": "person running",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person running footsteps",
+   "reason": "The caption mentions a person running, but no tagger event supports it and no person is visible on screen. The evidence is too thin to decide."
+  }
+ ],
+ "notes": "Only speech events came from the taggers, and they look like false detections given the near-zero PANNs scores and the caption's no-speech answer. The horse and running sounds come from the caption alone, so they are kept as uncertain and not removed. The video shows a static-looking close-up of a horse in a stable with no people.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2471,
+  "output_tokens": 1092
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVFKNG4JXWX5LKeN"
+}

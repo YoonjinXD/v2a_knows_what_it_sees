@@ -1,0 +1,98 @@
+{
+ "clip_id": "K-PitCewkDg_000080",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "K-PitCewkDg_000080.events.json",
+  "video": "K-PitCewkDg_000080.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat purring and animal vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Domestic animals, pets",
+    "Purr"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.55
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 6.4,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cheetah lying on the ground being petted, which fits a purring cat-like animal",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat purring",
+   "reason": "Repeated purr and animal events across most of the clip, with the visible cheetah being petted and purring is a plausible source. Confidence is modest, but the source is on screen, so it is kept."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    },
+    {
+     "start": 9.6,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Two brief events with very low confidence (0.08 and 0.18) and weak agreement between taggers; no dog is visible."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "A one-second speech event at moderate confidence (0.31) from both taggers, but the only person visible is petting the cheetah and not speaking, and the event may be a purr misclassified as speech."
+  }
+ ],
+ "notes": "Purring and animal events are merged into one on-screen sound. The cheetah is the visible source. The dog events are weak and likely false detections. The speech event is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2921,
+  "output_tokens": 1376
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gpucEW1usZ6BMbyJ"
+}

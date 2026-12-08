@@ -1,0 +1,108 @@
+{
+ "clip_id": "61AnSRve74M_000270",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "61AnSRve74M_000270.events.json",
+  "video": "61AnSRve74M_000270.video_tags.json",
+  "caption": "61AnSRve74M_000270.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (electronic dance track)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.65
+    },
+    {
+     "start": 9.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip (confidence 0.63, both taggers agree) and the caption describes an instrumental electronic dance track. The video shows a street with pedestrians and cars, with no instrument or performer visible, so the music is off-screen."
+  },
+  {
+   "name": "musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Brief event at 0.95-2.9 s with very low confidence (0.13; panns 0.15, beats 0.12) and no caption support. It is most likely part of the music bed or a false detection."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.55,
+     "end": 9.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Very brief event at 9.55-9.95 s heard only by BEATs (0.62) while PANNs gives 0.04, and the caption reports no speech. The evidence is inconsistent, so it is likely a false detection."
+  },
+  {
+   "name": "woman singing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman singing",
+   "reason": "The caption describes a woman singing, but no tagger event supports it and the caption's singing answer is not confirmed. The video shows pedestrians with no singer, so the evidence is too thin to decide."
+  },
+  {
+   "name": "shout",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shout",
+   "reason": "The caption mentions a shout at the end of the clip, but no audio event supports it and it has no timing. The video shows pedestrians and cars, which may or may not account for it, so it is left uncertain."
+  }
+ ],
+ "notes": "The music is the only well-supported sound and is removed as off-screen. The street scene shows no instrument or singer, so the caption-only singing and shout are kept as uncertain and not removed. Speech is a single inconsistent tagger hit, and the instrument event is weak and brief.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2662,
+  "output_tokens": 1680
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxWVNVP11DCDazyDk"
+}

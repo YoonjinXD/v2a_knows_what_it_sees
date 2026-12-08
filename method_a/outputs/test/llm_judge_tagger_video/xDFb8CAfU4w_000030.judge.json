@@ -1,0 +1,73 @@
+{
+ "clip_id": "xDFb8CAfU4w_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "xDFb8CAfU4w_000030.events.json",
+  "video": "xDFb8CAfU4w_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Drum kit",
+    "Percussion",
+    "Bass drum",
+    "Snare drum",
+    "Rimshot",
+    "Cymbal",
+    "Hi-hat",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "person playing a drum set",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-family labels span the whole clip, with strong BEATs scores, and the video shows a person playing a drum set, so the source is visible."
+  },
+  {
+   "name": "cowbell",
+   "audioset_labels": [
+    "Cowbell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "guira cowbell being played by the person",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cowbell",
+   "reason": "Cowbell events are weak (confidence about 0.16-0.18, both taggers low), but the video shows a guira cowbell being played, so the sound is plausibly on screen and should not be removed."
+  }
+ ],
+ "notes": "Drum-family events are merged into one drum kit sound. The Cowbell events are weak, so they could be false detections; they are kept as on_screen because the visible guira cowbell makes them consistent with the video. The video has an edited overlay, but no off-screen source is indicated by the audio evidence.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3580,
+  "output_tokens": 493
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrvCpJVDyY1kMz86"
+}

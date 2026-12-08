@@ -1,0 +1,46 @@
+{
+ "clip_id": "IOpMfRxQdrs_000014",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IOpMfRxQdrs_000014.events.json",
+  "video": "IOpMfRxQdrs_000014.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "baby crying",
+   "reason": "Both taggers hear a crying sound from 0.0 to 5.1 s, with moderate confidence (0.44 and 0.33). The video is a static image of a cartoon character sitting cross-legged with arms outstretched, and nothing depicted is shown crying or producing the sound, so the source is not visible."
+  }
+ ],
+ "notes": "Baby cry and crying/sobbing are hierarchy duplicates and were merged into one sound. The clip is a static image, so the sound is judged off-screen. The moderate confidence is the main uncertainty; the cartoon character is the only possible source and it is not shown making the sound.",
+ "remove": [
+  "baby crying"
+ ],
+ "usage": {
+  "input_tokens": 1965,
+  "output_tokens": 698
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hNuHAvGuA8rFbhgD"
+}

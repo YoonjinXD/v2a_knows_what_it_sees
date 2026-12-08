@@ -1,0 +1,131 @@
+{
+ "clip_id": "Z9vYvEu9vC4_000370",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Z9vYvEu9vC4_000370.events.json",
+  "video": "Z9vYvEu9vC4_000370.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.2
+    },
+    {
+     "start": 3.55,
+     "end": 5.8
+    },
+    {
+     "start": 6.1,
+     "end": 6.3
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "woman seated at a table speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "The video shows one woman speaking on screen throughout the clip, and the Speech events cover the same period. The 6.1-6.3 s event is weak in PANNs but is part of the same speech stream."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard for 7.75 s with moderate confidence (BEATs 0.68, PANNs 0.38), but no musical instrument or performer is visible. The video has edited overlays, which suggests music was added in editing."
+  },
+  {
+   "name": "camera shutter",
+   "audioset_labels": [
+    "Single-lens reflex camera"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "camera shutter click",
+   "reason": "A brief camera-like sound is heard at 6.7-7.7 s, with BEATs at 0.62 but PANNs at only 0.18. The description mentions art supplies but no camera being used, so the evidence is thin."
+  },
+  {
+   "name": "ding",
+   "audioset_labels": [
+    "Ding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ding sound",
+   "reason": "A brief event at 2.9-4.15 s has low confidence (0.24), with PANNs at 0.2 and BEATs at 0.27. Neither tagger is confident, so the detection is too weak to trust."
+  },
+  {
+   "name": "cricket chirping",
+   "audioset_labels": [
+    "Cricket",
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "cricket chirping",
+   "reason": "Cricket and Insect are both heard from 7.7 to the end at moderate-to-high confidence (PANNs 0.69-0.74, BEATs 0.51-0.59). Nothing visible in the scene, which is an indoor table with art supplies, produces insect sounds."
+  }
+ ],
+ "notes": "Speech is merged across four events and treated as on-screen because a woman is speaking on screen. Background music is removed because no instrument is visible and the video has overlays. Cricket and insect sounds are merged and removed as off-screen. The camera sound is left as uncertain, and the ding is marked as a false detection.",
+ "remove": [
+  "background music",
+  "cricket chirping"
+ ],
+ "usage": {
+  "input_tokens": 2442,
+  "output_tokens": 1641
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKhim9r3PA2Z8Bt5"
+}

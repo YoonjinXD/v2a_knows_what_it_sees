@@ -1,0 +1,130 @@
+{
+ "clip_id": "rTyQuGidCBU_000040",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rTyQuGidCBU_000040.events.json",
+  "video": "rTyQuGidCBU_000040.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train or rail vehicle noise",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Clickety-clack",
+    "Vehicle",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.55
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "train noise",
+   "reason": "Both taggers hear rail and train events at moderate confidence (about 0.4) in two spans, but the video shows an aircraft carrier on the ocean and no train or rail vehicle. The source is not shown, so the sound is off-screen."
+  },
+  {
+   "name": "aircraft engine noise",
+   "audioset_labels": [
+    "Aircraft",
+    "Fixed-wing aircraft, airplane",
+    "Helicopter",
+    "Propeller, airscrew",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "airplane flying away (shown at 0-2 s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "airplane engine",
+   "reason": "Aircraft events at 5.1-7.05 s have moderate confidence (about 0.27), and the helicopter and propeller labels are weak. The description shows an airplane only at 0-2 s, so the timing does not match the sound and the source cannot be confirmed."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.6,
+     "end": 6.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Only BEATs hears this brief event (0.61 vs PANNs 0.03), and no people are on screen. The evidence is inconsistent."
+  },
+  {
+   "name": "rain",
+   "audioset_labels": [
+    "Rain"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rain",
+   "reason": "A very brief event with confidence 0.06, and BEATs gives 0.01. The evidence is too weak to believe the sound is there."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event with confidence 0.08, and both taggers are weak (PANNs 0.10, BEATs 0.05). No instrument or performer is visible."
+  }
+ ],
+ "notes": "The train and aircraft events are the main sounds. The train group is removed because no rail vehicle is shown, while the aircraft group is left as uncertain because its timing does not match the visible airplane at 0-2 s. The Subway label is merged into the train group despite its low confidence.",
+ "remove": [
+  "train noise"
+ ],
+ "usage": {
+  "input_tokens": 3093,
+  "output_tokens": 2037
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hWb6jSp3NrHodBPY"
+}

@@ -1,0 +1,81 @@
+{
+ "clip_id": "5WW-N4kyFN8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5WW-N4kyFN8_000030.events.json",
+  "video": "5WW-N4kyFN8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Pop music",
+    "Music of Asia"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "band members playing drums and guitar on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip with moderate confidence (0.66, both taggers agree). The video shows a band playing drums and guitar on stage, so the music has a visible source. The Pop music and Music of Asia events overlap the Music event and are merged into it."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "band vocalist singing on stage",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Singing is tagged with low confidence (0.16, both taggers weak). The video reports singing on screen by a performer on stage, so if vocals are present their source is visible. Not removed."
+  },
+  {
+   "name": "yell",
+   "audioset_labels": [
+    "Yell"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "yell",
+   "reason": "A brief event of about 0.65 s with low confidence (0.14) and weak support from both taggers (0.11 and 0.18). No yelling or shouting is visible in the video description."
+  }
+ ],
+ "notes": "The clip is a live performance. The main sounds are music and singing, both with a visible source on stage. Nothing is removed, since the only off-screen candidate is absent and the weak events are kept or dismissed rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2211,
+  "output_tokens": 1125
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gngKmvDWyTwzPxCv"
+}

@@ -1,0 +1,105 @@
+{
+ "clip_id": "V1iHWOwTbUQ_000159",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V1iHWOwTbUQ_000159.events.json",
+  "video": "V1iHWOwTbUQ_000159.video_tags.json",
+  "caption": "V1iHWOwTbUQ_000159.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 7.45
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers (confidence about 0.53-0.58) and the caption describes a man speaking. The video model reports the single visible person is opening a box and not speaking on screen, so the speech source is not shown."
+  },
+  {
+   "name": "keys jangling",
+   "audioset_labels": [
+    "Keys jangling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.85
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "keys jangling",
+   "reason": "The first event is heard only by BEATs (PANNs 0.0) and the second is very weak (confidence 0.07). The caption does not mention keys, so the evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "A brief event at 0.0-0.65 s with low confidence (0.11) from both taggers. The caption and video do not mention birds, so it is most likely a false detection."
+  },
+  {
+   "name": "plastic bottle crushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "plastic bottle crushing",
+   "reason": "The caption describes a plastic bottle being crushed, but no audio event supports it and it has no timing. The video shows plastic wrap and a box, which could plausibly make a similar sound, so the source is not clearly visible."
+  }
+ ],
+ "notes": "The speech is the main sound and is attributed to men who are not visible speaking on screen. The keys and bird detections are weak and not corroborated by the caption. The bottle crush is caption-only, so it is kept as uncertain and not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2666,
+  "output_tokens": 1669
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxVVoGet2jrtUWD7E"
+}

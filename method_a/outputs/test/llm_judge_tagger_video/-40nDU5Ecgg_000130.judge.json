@@ -1,0 +1,97 @@
+{
+ "clip_id": "-40nDU5Ecgg_000130",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-40nDU5Ecgg_000130.events.json",
+  "video": "-40nDU5Ecgg_000130.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 5.3
+    },
+    {
+     "start": 5.65,
+     "end": 5.9
+    },
+    {
+     "start": 7.7,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "BEATs hears speech strongly (0.44-0.54) but PANNs is weak (0.06-0.13), so the taggers conflict. The video shows no people speaking, only a cartoon character with no visible speech, so the source is not shown, but the evidence is too mixed to call it off-screen."
+  },
+  {
+   "name": "animal vocalization",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    },
+    {
+     "start": 4.8,
+     "end": 5.45
+    },
+    {
+     "start": 6.1,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Animal labels are low-confidence (about 0.10-0.20) in every event and both taggers agree only weakly. No animal is visible, so the detection is too weak to believe."
+  },
+  {
+   "name": "giggle/laughter",
+   "audioset_labels": [
+    "Giggle",
+    "Laughter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "One brief event with very low confidence (0.06-0.08) and weak scores from both taggers. No people are visible to produce laughter."
+  }
+ ],
+ "notes": "The clip shows only a cartoon character with no people, animals, or instruments on screen. The speech events are the only sound with meaningful BEATs support, and their source is not visible, so a later check could reconsider them as off-screen narration. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2498,
+  "output_tokens": 1285
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gputCHpQB7kvAdCT"
+}

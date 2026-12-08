@@ -1,0 +1,99 @@
+{
+ "clip_id": "NDkg1d91Yq0_000206",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NDkg1d91Yq0_000206.events.json",
+  "video": "NDkg1d91Yq0_000206.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.3,
+     "end": 6.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Strong speech event over 5 seconds (confidence 0.57, both taggers at 0.52 and 0.62), but the video reports that the two people on the roller coaster are not speaking or singing on screen and no narrator is shown. The later Speech events at 7.5-7.95s and 8.3-9.65s are weak and disputed (PANNs 0.04 and 0.13), so they are not used as separate evidence."
+  },
+  {
+   "name": "vehicle or roller coaster rumble",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "roller coaster",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "roller coaster",
+   "reason": "Brief, low-confidence Vehicle event (0.22) heard by both taggers at similar weak levels, and a roller coaster that is moving is visible in the frames, so the source is on screen."
+  },
+  {
+   "name": "groan",
+   "audioset_labels": [
+    "Groan"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "groan",
+   "reason": "Very brief event (0.35 s) with low confidence (0.13), and both taggers are weak (0.12 and 0.15)."
+  },
+  {
+   "name": "screaming",
+   "audioset_labels": [
+    "Screaming"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "screaming",
+   "reason": "Very brief event (0.3 s) with low confidence (0.14), and both taggers are weak (0.11 and 0.18), while the video shows no speaking or screaming people."
+  }
+ ],
+ "notes": "Speech is the main sound and the video says no one on screen is speaking, so it is removed as off-screen. The roller coaster is visible and may account for the brief Vehicle event. The Groan and Screaming events are weak and brief, so they are marked as false detections and kept. The later Speech events are weak and disputed by PANNs, so they were not listed as separate sounds.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2272,
+  "output_tokens": 1828
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hvPpsYpRaYLh9Pbk"
+}

@@ -1,0 +1,112 @@
+{
+ "clip_id": "RQvbm3l3wmA_000110",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RQvbm3l3wmA_000110.events.json",
+  "video": "RQvbm3l3wmA_000110.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "drum kit",
+   "audioset_labels": [
+    "Drum",
+    "Bass drum",
+    "Drum kit",
+    "Drum roll",
+    "Musical instrument",
+    "Percussion",
+    "Rimshot",
+    "Snare drum",
+    "Cymbal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "drum set being played",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "Drum-family labels from both taggers overlap 0.95-4.5s, and the video shows a drum set being played in the same time range. The brief cymbal event is merged into this sound."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "drum set being played (possible source)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected 0-4.5s at moderate confidence (0.44), overlapping the visible drumming. It could be the band performing or music added in editing, so the evidence is not conclusive."
+  },
+  {
+   "name": "speech (studio talk or narration)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected 3.85-10.01s by both taggers (confidence 0.53), but the video reports no one speaking on screen and no visible speaker. The voice is therefore off-screen."
+  },
+  {
+   "name": "weak speech and speech synthesizer",
+   "audioset_labels": [
+    "Speech",
+    "Speech synthesizer"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.8
+    },
+    {
+     "start": 6.4,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "The 0.2-0.8s speech event is heard only by BEATs (PANNs 0.04), and the 6.4-9.6s speech synthesizer event is heard only by PANNs (BEATs 0.04). Both are too weak and inconsistent to trust."
+  }
+ ],
+ "notes": "No bass guitar sound event appears in the taggers even though a bass guitar is visible at 5-10s, so that absence is noted but not treated as a sound. The speech verdict assumes the studio talk is not from a visible person.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2730,
+  "output_tokens": 1664
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i36EoMGMjEseUztL"
+}

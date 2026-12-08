@@ -1,0 +1,94 @@
+{
+ "clip_id": "Q2m7w_aktCo_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Q2m7w_aktCo_000000.events.json",
+  "video": "Q2m7w_aktCo_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two 'Music' events (confidence 0.57 and 0.53, both taggers agree moderately) cover most of the clip, but no instrument or performer is visible and no person is on screen, so the music is added in editing."
+  },
+  {
+   "name": "ice cream truck sound",
+   "audioset_labels": [
+    "Ice cream truck, ice cream van"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 8.05,
+     "end": 8.55
+    },
+    {
+     "start": 9.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "ice cream truck music",
+   "reason": "Three short, low-confidence events (0.29 to 0.35) with PANNs scores near zero (0.02 to 0.13); only BEATs hears them weakly, and no ice cream truck is visible in the suburban street scene."
+  },
+  {
+   "name": "chime",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.35,
+     "end": 6.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chime",
+   "reason": "A single brief event (0.25 s) with confidence 0.36, PANNs score 0.0 and only BEATs detecting it, so the evidence is too weak to trust; no wind chime is visible."
+  }
+ ],
+ "notes": "The clip shows a rainy street with cars and a rain gutter, but no audio events match cars or water. Car and water sounds were not tagged, so they are not listed. Only the background music is judged as off-screen and removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2414,
+  "output_tokens": 1148
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iuvVFdnMqa5FZbxu"
+}

@@ -1,0 +1,101 @@
+{
+ "clip_id": "LmSnKdx4W_8_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LmSnKdx4W_8_000000.events.json",
+  "video": "LmSnKdx4W_8_000000.video_tags.json",
+  "caption": "LmSnKdx4W_8_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Accelerating, revving, vroom"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "blue sports car driving through a city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Several overlapping car and vehicle events (vehicle confidence 0.43) span the whole clip, and the caption describes an idling then revving car engine. The video shows a blue sports car driving, so the engine sound has a visible source."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers detect speech at moderate confidence (0.5), but the caption reports no speech and the video shows no one speaking. The conflicting evidence means it is left uncertain and not removed."
+  },
+  {
+   "name": "tire squeal",
+   "audioset_labels": [
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "tire squeal",
+   "reason": "A single brief event at very low confidence (0.11) from both taggers, and the caption does not mention it. The evidence is too weak to believe the sound is present."
+  },
+  {
+   "name": "urban street ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban street ambience",
+   "reason": "One brief event at very low confidence (0.10) with no caption support. The audio evidence is too weak to count as a real sound."
+  }
+ ],
+ "notes": "The clip is mainly a car engine sound, which is on screen. The speech detection conflicts with the caption and the video, so it is left uncertain. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2986,
+  "output_tokens": 1606
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxYieGzXfHwXRUvEX"
+}

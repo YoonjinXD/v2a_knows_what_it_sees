@@ -1,0 +1,116 @@
+{
+ "clip_id": "tmziKIRUbac_000108",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tmziKIRUbac_000108.events.json",
+  "video": "tmziKIRUbac_000108.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "spectators in the stands cheering and clapping",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "The video shows a large arena full of spectators who are cheering and clapping, and both taggers hear crowd and cheering sounds in these spans."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech confidence is low (0.17 and 0.28) and no one is shown speaking, though it may be crowd murmur from the visible spectators, so the evidence is too thin to decide."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 8.65
+    },
+    {
+     "start": 9.15,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "No musical instrument or performer is visible, the video has an edited overlay, and the music spans the long 1.6-8.65 s stretch, so it is most likely added score."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Both singing events have low confidence (0.16 and 0.18) and only weak agreement between the taggers, and no singer is on screen."
+  }
+ ],
+ "notes": "The clip shows an arena crowd cheering, which is on screen. The music is probably an added background track given the edited overlay and no visible instruments. Speech and singing are weak, so they are left in place or flagged as false detections rather than removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2514,
+  "output_tokens": 1522
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hUrNrAbFdxdXPFDz"
+}

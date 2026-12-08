@@ -1,0 +1,108 @@
+{
+ "clip_id": "C607Hi51zxg_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C607Hi51zxg_000000.events.json",
+  "video": "C607Hi51zxg_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "train rumble",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "train approaching along the railroad crossing",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Train and railroad car are heard across the clip while a train is visibly approaching the crossing. The vehicle events overlap the same sound and are merged into it."
+  },
+  {
+   "name": "train whistle or horn",
+   "audioset_labels": [
+    "Train horn",
+    "Train whistle",
+    "Steam whistle",
+    "Steam",
+    "Hiss"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "approaching train, which the video notes may whistle",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "train whistle",
+   "reason": "Horn and whistle events from both taggers, with steam and hiss in the same window, match a visible approaching train. Confidences are modest but the sound is consistent with the visible source."
+  },
+  {
+   "name": "clickety-clack",
+   "audioset_labels": [
+    "Clickety-clack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "wheels clacking on rails",
+   "reason": "Two brief events with very low confidence (0.08 to 0.09) and weak agreement between taggers. Even if real, it would be wheel noise from the visible train, so it is not removed."
+  },
+  {
+   "name": "flute",
+   "audioset_labels": [
+    "Flute"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.7,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "flute",
+   "reason": "Only BEATs hears it (0.55) while PANNs scores it 0.0, and no instrument or musician is visible. The evidence is too inconsistent to trust."
+  }
+ ],
+ "notes": "The brief steam whistle at 9.3-9.6 s (confidence 0.05) is treated as noise and folded out of the list. No sound is marked for removal because all detected sounds either match the visible train or are too weak to trust.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3009,
+  "output_tokens": 1669
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBVXW889r5b42xqq"
+}

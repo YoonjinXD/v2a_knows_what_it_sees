@@ -1,0 +1,121 @@
+{
+ "clip_id": "5Bntk9azZnI_000121",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "5Bntk9azZnI_000121.events.json",
+  "video": "5Bntk9azZnI_000121.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 5.75
+    },
+    {
+     "start": 7.35,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in two spans (confidence 0.45 over 0.95-5.75 s from both taggers, weaker 0.25 over 7.35-8.65 s). The video reports no one speaking or singing on screen, and the mechanics shown are not described as talking, so the voice is likely narration or off-screen."
+  },
+  {
+   "name": "tool and ratchet mechanical clicks",
+   "audioset_labels": [
+    "Gears",
+    "Mechanisms",
+    "Ratchet, pawl"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.15,
+     "end": 1.35
+    },
+    {
+     "start": 1.6,
+     "end": 1.9
+    }
+   ],
+   "visible_source": "mechanics working on a car with pit stop equipment",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "mechanical clicking tools",
+   "reason": "Short mechanical clicks around 1.1-1.9 s are heard mainly by BEATs (about 0.6), with PANNs at 0. The video shows mechanics working on a car with pit stop equipment, so a visible source plausibly produces them."
+  },
+  {
+   "name": "race car engine and vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car",
+    "Race car, auto racing",
+    "Tire squeal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.25
+    },
+    {
+     "start": 3.5,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "race car at the pit stop",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "race car engine",
+   "reason": "Vehicle and race car events cover 0.3-2.25 s and 3.5-7.05 s with moderate PANNs confidence (about 0.4), and a race car is visible in the scene. The tire squeal at 5.75-6.4 s is very weak (0.08) but falls within the same vehicle activity."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.45
+    },
+    {
+     "start": 8.45,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at the start and end of the clip (confidence 0.33-0.35), and the first span is heard only by BEATs. No instrument or performer is visible, and the video has an edited overlay, so the music is likely added in editing."
+  }
+ ],
+ "notes": "The clip is a racing pit stop with no visible speakers. Speech and background music are removed as off-screen. Mechanical clicks and vehicle sounds are kept because their sources are visible. The short speech span at 7.35-8.65 s is weak but was merged into the speech sound.",
+ "remove": [
+  "man speaking",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2822,
+  "output_tokens": 1955
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1govLqQEGZmB7D6MW"
+}

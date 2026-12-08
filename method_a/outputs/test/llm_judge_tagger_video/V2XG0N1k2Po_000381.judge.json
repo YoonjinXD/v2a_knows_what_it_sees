@@ -1,0 +1,81 @@
+{
+ "clip_id": "V2XG0N1k2Po_000381",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "V2XG0N1k2Po_000381.events.json",
+  "video": "V2XG0N1k2Po_000381.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected at moderate confidence by both taggers (0.47 and 0.51), but the person on screen is cleaning a motorcycle and is not speaking, and the video has an edited overlay, which suggests narration or voice-over."
+  },
+  {
+   "name": "waterfall sound",
+   "audioset_labels": [
+    "Waterfall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "water flowing",
+   "reason": "Brief event with very low confidence (0.06), and PANNs and BEATs scores are 0.12 and 0.01, so the audio evidence is too weak to believe it. No waterfall is visible, though water spraying from a hose is a possible source."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event with low confidence (0.15), and the two taggers disagree in strength (0.12 and 0.18), so the evidence is too thin. A motorcycle is visible, but it is being cleaned and not ridden."
+  }
+ ],
+ "notes": "Only the speech event has enough consistent tagger evidence to judge. Its off-screen verdict rests on the non-speaking person and the edited overlay, which suggests voice-over. The two weak events are marked false_detection and are not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2087,
+  "output_tokens": 1020
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hz7gg1aTWaYvmL9T"
+}

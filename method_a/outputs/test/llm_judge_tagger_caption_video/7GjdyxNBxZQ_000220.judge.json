@@ -1,0 +1,102 @@
+{
+ "clip_id": "7GjdyxNBxZQ_000220",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "7GjdyxNBxZQ_000220.events.json",
+  "video": "7GjdyxNBxZQ_000220.video_tags.json",
+  "caption": "7GjdyxNBxZQ_000220.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "band with guitar, drums and bass on stage behind the performer",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music tagged at 0.51 confidence by both taggers over most of the clip, and the caption describes a pop song with a band; a guitar is visible and a band is on stage, so the music has a visible source."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "performer singing on stage with a microphone",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man singing",
+   "reason": "Singing (0.18) and Speech (0.30) overlap with the caption's male vocalist; the video shows a performer singing on screen, so the vocal has a visible source."
+  },
+  {
+   "name": "crowd and cheering",
+   "audioset_labels": [
+    "Crowd",
+    "Cheering",
+    "Children shouting",
+    "Shout"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Crowd and cheering are weakly tagged (0.11 to 0.22) and the caption mentions a crowd at the start, but the video shows only the performer and band with no crowd in view, so the source is unclear; it is kept rather than removed."
+  },
+  {
+   "name": "room reverb",
+   "audioset_labels": [
+    "Inside, large room or hall"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "",
+   "reason": "A brief event at 0.10 confidence heard weakly by both taggers and not mentioned by the caption; it is an ambience label rather than a distinct sound."
+  }
+ ],
+ "notes": "The caption's claimed crowd start and whoop are only weakly supported by the taggers and the video shows no audience, so they are left uncertain. No caption-only speech or music was reported beyond the sung music, and the caption's speech flag is false, so no voice-over is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2832,
+  "output_tokens": 774
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzouEhpBBKmJjx6h4"
+}

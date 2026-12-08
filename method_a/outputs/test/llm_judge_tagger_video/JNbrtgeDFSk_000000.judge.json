@@ -1,0 +1,114 @@
+{
+ "clip_id": "JNbrtgeDFSk_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JNbrtgeDFSk_000000.events.json",
+  "video": "JNbrtgeDFSk_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Cat",
+    "Caterwaul",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.5,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "cat held by a person, eating",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "A cat is visible in the frames and the video notes possible cat meowing. The Cat and Caterwaul labels overlap the 7.5-9.6 s window, and PANNs and BEATs both hear the Animal event at about 0.4 confidence."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    },
+    {
+     "start": 5.3,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard at 2.55-4.15 s with about 0.5 confidence from both taggers, but the single person on screen is not speaking or singing. The 5.3-5.75 s event is weak in PANNs (0.03), so it adds little evidence of on-screen speech."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 5.75
+    },
+    {
+     "start": 8.0,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Dog events are brief and low-confidence (0.16-0.21), with PANNs weak at 0.14-0.15 on the Dog events. No dog is visible, only a cat, so the detection is too thin to trust."
+  },
+  {
+   "name": "car engine",
+   "audioset_labels": [
+    "Car",
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Car and Vehicle are very low-confidence (0.09 and 0.17) and show weak agreement between taggers. No vehicle is visible in the scene."
+  }
+ ],
+ "notes": "The cat is the only visible animal, so the dog events are not explained by anything on screen but are too weak to remove. Speech is the main candidate for off-screen removal.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2702,
+  "output_tokens": 2135
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gtPNQgmGWiNUiM5B"
+}

@@ -1,0 +1,49 @@
+{
+ "clip_id": "XXBVsNt2Qr8_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XXBVsNt2Qr8_000030.events.json",
+  "video": "XXBVsNt2Qr8_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music",
+    "Music of Africa",
+    "Music of Latin America",
+    "Salsa music",
+    "Music of Bollywood",
+    "Afrobeat",
+    "Reggae"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected across the whole clip (Music conf 0.65, both taggers agree), but no instrument is visible and the person is described as not visible, while the video flags singing on screen, which conflicts. The clip is a static image with an overlay, which suggests added music, but the singing report keeps the verdict uncertain. The genre labels are weak and inconsistent, and the short Bollywood event is heard mainly by BEATs."
+  }
+ ],
+ "notes": "Single merged music sound; genre-specific labels are low-confidence hierarchy variants. Conflicting video evidence (singing on screen vs. person not visible) leaves the verdict uncertain, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2450,
+  "output_tokens": 743
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipiGajBBT41V74tR"
+}

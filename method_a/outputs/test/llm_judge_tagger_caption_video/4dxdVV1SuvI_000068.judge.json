@@ -1,0 +1,65 @@
+{
+ "clip_id": "4dxdVV1SuvI_000068",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4dxdVV1SuvI_000068.events.json",
+  "video": "4dxdVV1SuvI_000068.video_tags.json",
+  "caption": "4dxdVV1SuvI_000068.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech from radio",
+   "audioset_labels": [
+    "Speech",
+    "Radio"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected across the whole clip by the taggers (0.68 confidence) and the caption describes a man speaking on a radio and in the background. The video shows no people and no speaking, only a close-up of an electronic device, so the speech source is not on screen. The Radio events are brief and weak (0.17 to 0.31) but agree with the caption's radio description."
+  },
+  {
+   "name": "vehicle",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "A single brief event at 0.12 confidence, with PANNs at 0.22 and BEATs at 0.02, is inconsistent between the two taggers. The caption does not mention vehicles and no vehicle is visible."
+  }
+ ],
+ "notes": "The video is a close-up of an electronic device with no people, and the frames show an edited overlay. The device's possible beeping or clicking is not picked up by the audio taggers, so it is not listed as a sound.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2691,
+  "output_tokens": 1537
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx2xzhx4cjNMZV6aM"
+}

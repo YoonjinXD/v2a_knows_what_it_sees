@@ -1,0 +1,83 @@
+{
+ "clip_id": "JOBCeJmvU5c_000348",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "JOBCeJmvU5c_000348.events.json",
+  "video": "JOBCeJmvU5c_000348.video_tags.json",
+  "caption": "JOBCeJmvU5c_000348.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech and crowd chatter",
+   "audioset_labels": [
+    "Speech",
+    "Chatter",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "spectators in view, but the video reports no one speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech (0.79) and Chatter (0.42) cover the whole clip and the caption reports a man, a woman and a child speaking. The video shows about 15 spectators but says none are speaking on screen, so the source cannot be decided and the sound is kept."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    },
+    {
+     "start": 2.9,
+     "end": 4.15
+    },
+    {
+     "start": 6.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Three brief events with very low confidence (0.12 to 0.15, panns 0.1 to 0.16, beats 0.11 to 0.20). The caption does not mention outdoor sound, so the detections are too weak to believe."
+  },
+  {
+   "name": "sharp tick sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tick sound",
+   "reason": "The caption describes a high-pitched sharp tick near the start and end, but no audio event supports it and it has no timing, so it may not be present."
+  }
+ ],
+ "notes": "Camera shutter or clicking sounds are possible from the visible photo-taking but no audio event or caption mentions them, so they are not listed. The Hubbub events are merged into the speech entry because they are the same sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2866,
+  "output_tokens": 1469
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxffX5LayQ7jsxNaC"
+}

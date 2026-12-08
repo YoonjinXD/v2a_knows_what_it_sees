@@ -1,0 +1,148 @@
+{
+ "clip_id": "NcPJaZwMrG8_000200",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "NcPJaZwMrG8_000200.events.json",
+  "video": "NcPJaZwMrG8_000200.video_tags.json",
+  "caption": "NcPJaZwMrG8_000200.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (woman and man speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 6.1,
+     "end": 7.7
+    },
+    {
+     "start": 9.3,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "human speech",
+   "reason": "Speech is detected by both taggers (confidence 0.27 to 0.5) and the caption reports a woman and then a man speaking, with no voice-over. The video shows no people (count 0, no one speaking on screen), so the speakers are not visible."
+  },
+  {
+   "name": "goat bleating",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.9
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "goat bleating",
+   "reason": "The caption describes a goat bleating at the start and the Animal tagger hears it at low confidence (0.13 to 0.18). The video shows only pigeons and metal containers, so no goat is on screen."
+  },
+  {
+   "name": "bird vocalization (pigeon cooing and chirping)",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet",
+    "Coo"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "pigeons pecking and moving around on the dirt ground",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird vocalization",
+   "reason": "Bird and pigeon events are detected by both taggers (confidence 0.37 to 0.48), and the caption reports a bird chirping. The video shows a flock of pigeons on the ground, so the source is visible."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 6.4,
+     "end": 7.35
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "dirt ground and metal containers outdoors",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "Brief rural-environment events are heard at low confidence (0.10 to 0.13), and the caption does not mention them. The scene is an outdoor dirt ground that is shown, so the ambience is consistent with the visible environment."
+  },
+  {
+   "name": "horse neighing",
+   "audioset_labels": [
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "One brief event of 0.3 seconds is heard only weakly (confidence 0.06, with BEATs at 0.01 to 0.02). The caption does not mention a horse and nothing on screen suggests one."
+  }
+ ],
+ "notes": "Pecking and rustling sounds are suggested by the video (pigeons pecking) but have no audio events and are not in the caption, so they are not listed. The three speech segments may come from one or two speakers; the caption names a woman and then a man.",
+ "remove": [
+  "human speech",
+  "goat bleating"
+ ],
+ "usage": {
+  "input_tokens": 3565,
+  "output_tokens": 2172
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwwr3ySb2BeQesEXuK"
+}

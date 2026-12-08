@@ -1,0 +1,71 @@
+{
+ "clip_id": "2dBVv-HHhCc_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2dBVv-HHhCc_000004.events.json",
+  "video": "2dBVv-HHhCc_000004.video_tags.json",
+  "caption": "2dBVv-HHhCc_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech / crowd chatter",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "people talking",
+   "reason": "Speech is strongly tagged over the whole clip (conf 0.66, both taggers agree) and the caption reports background group talking, but not a voice-over. Five people are visible, yet none is shown speaking, so it is unclear whether the speech comes from the people in view or from off-screen speakers. Hubbub is weak (0.13 to 0.15) but supports the crowd talk; it is merged here."
+  },
+  {
+   "name": "vehicle engine (motorboat per caption)",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 1.9,
+     "end": 4.9
+    },
+    {
+     "start": 5.35,
+     "end": 6.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "engine noise",
+   "reason": "Three Vehicle events are merged into one engine sound; BEATs hears them at 0.6 to 0.67, while PANNs is weak (0.03 to 0.14). The caption describes a motorboat idling, revving and speeding away, but the video shows a blue tractor spraying water on a dusty road and no boat. The tractor is a visible vehicle that could be the source, so the evidence conflicts and the sound is kept."
+  }
+ ],
+ "notes": "The caption's motorboat account conflicts with the video's tractor. The speech source is ambiguous because people are visible but none is seen speaking. Both sounds are left as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2721,
+  "output_tokens": 1606
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy8hMWwydiCoGr4a5"
+}

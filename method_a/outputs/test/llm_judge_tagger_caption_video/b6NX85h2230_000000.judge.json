@@ -1,0 +1,64 @@
+{
+ "clip_id": "b6NX85h2230_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "b6NX85h2230_000000.events.json",
+  "video": "b6NX85h2230_000000.video_tags.json",
+  "caption": "b6NX85h2230_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "door slam",
+   "audioset_labels": [
+    "Thunk",
+    "Door",
+    "Slam",
+    "Sliding door"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 4.8,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "door slam",
+   "reason": "The taggers hear door and slam sounds, though with low confidence (0.06 to 0.21), and the caption explicitly describes a loud door slam. The video is a static image of a yellow background with text and red squares, with no door or person visible, so the source is off-screen."
+  },
+  {
+   "name": "high-pitched door latch squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door latch squeak",
+   "reason": "Only the caption mentions a brief high-pitched squeak as the latch clicks, with no matching audio event and no timing. It may not be present and nothing visible produces it, so it is left unremoved."
+  }
+ ],
+ "notes": "The clip is a static image with overlays and no visible sound sources. The door slam is the only well-supported sound, and its taggers' confidences are low. Timing comes from the merged tagger events.",
+ "remove": [
+  "door slam"
+ ],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 1121
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxo77VDQn6EV6AkVp"
+}

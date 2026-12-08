@@ -1,0 +1,48 @@
+{
+ "clip_id": "A24InXJHgOk_000028",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "A24InXJHgOk_000028.events.json",
+  "video": "A24InXJHgOk_000028.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "trumpet playing (brass and woodwind tones)",
+   "audioset_labels": [
+    "Shofar",
+    "Wind instrument, woodwind instrument",
+    "Trumpet",
+    "Music",
+    "Brass instrument",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "hands playing a trumpet, visible for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "trumpet",
+   "reason": "Trumpet events cover the whole clip with strong BEATs confidence, and the video shows a trumpet being played throughout. The Music and Brass labels are hierarchy duplicates of the same playing sound, and the Shofar and woodwind labels are weak misclassifications of it."
+  }
+ ],
+ "notes": "All tagger events are merged into one brass sound. PANNs scores are very low for most events, but the BEATs scores and the visible trumpet support it. No separate background score or narration is evident, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3201,
+  "output_tokens": 985
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKhkXsADJFeVHsoT"
+}

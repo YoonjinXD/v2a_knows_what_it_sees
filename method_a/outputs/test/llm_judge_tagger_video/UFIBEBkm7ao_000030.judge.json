@@ -1,0 +1,65 @@
+{
+ "clip_id": "UFIBEBkm7ao_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "UFIBEBkm7ao_000030.events.json",
+  "video": "UFIBEBkm7ao_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Accelerating, revving, vroom",
+    "Car",
+    "Vehicle",
+    "Race car, auto racing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "motorcycle accelerating and turning on a winding road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "Vehicle and revving labels cover 0-6.7s, and the video shows a motorcycle accelerating and turning throughout the clip, so the engine sound has a visible source. Confidences are low, but the sound is consistent with the scene and is not removed."
+  },
+  {
+   "name": "vehicle engine (late brief event)",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Brief event at 9.0-9.98s heard only by BEATs (PANNs near 0.03 and 0.0, BEATs 0.55-0.62), so the audio evidence is too weak to trust. Not removed."
+  }
+ ],
+ "notes": "The motorcycle engine is the main sound and is visible on screen. The late vehicle/car event is a single-tagger detection and is treated as a false detection. No narration, music, or speech is reported.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2311,
+  "output_tokens": 850
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iQfQb9F19wsvFGr4"
+}

@@ -1,0 +1,45 @@
+{
+ "clip_id": "EKt_KEbqQfQ_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "EKt_KEbqQfQ_000030.events.json",
+  "video": "EKt_KEbqQfQ_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "electronic music / drum machine beats",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Drum machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a person adjusting knobs and pressing buttons on a drum machine, with a MIDI controller and keyboard in view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "drum machine beats",
+   "reason": "Music is detected across the whole clip with moderate confidence (0.73, both taggers). The 'Electronic music' and 'Drum machine' events are hierarchy-related and weak (about 0.2), but a drum machine is visibly being played, so the sound plausibly comes from the screen."
+  }
+ ],
+ "notes": "Merged the hierarchy-related Music, Electronic music and Drum machine events into one sound. The low-confidence drum machine and electronic music events are weak on their own, but they agree with the visible instrument, so I kept the sound on screen rather than removing it. Playback origin (live performance versus a backing track) cannot be confirmed from the outputs.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2229,
+  "output_tokens": 1072
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gjTb4DbyDFU3ohs3"
+}

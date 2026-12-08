@@ -1,0 +1,91 @@
+{
+ "clip_id": "h0vsyCyimhY_000155",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "h0vsyCyimhY_000155.events.json",
+  "video": "h0vsyCyimhY_000155.video_tags.json",
+  "caption": "h0vsyCyimhY_000155.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Biting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "person eating chips at the table",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Biting is weak (confidence 0.11), but the caption also describes chewing and biting food, and the video shows a person eating chips, so the source is visible."
+  },
+  {
+   "name": "crunching",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person eating chips",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "The caption reports crunching toward the end, and the tagger hears a crunch at 8.95-10.0 s; the visible person eating chips can produce it, though confidence is low (0.11)."
+  },
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crushing sound",
+   "reason": "Only PANNs hears it weakly (0.14), BEATs scores it 0.01, and the caption does not mention it, so the detection is too weak to trust."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "The caption says wind is heard intermittently, but no audio tagger reports it, so it has no timing and cannot be confirmed."
+  }
+ ],
+ "notes": "The clip is a static image with an overlay, but the person eating chips is visible, so the eating sounds are on-screen. No speech or music is reported, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2515,
+  "output_tokens": 1681
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzATDHrqMWkSEQ995"
+}

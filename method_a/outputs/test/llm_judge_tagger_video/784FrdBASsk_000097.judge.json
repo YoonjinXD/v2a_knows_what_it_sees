@@ -1,0 +1,64 @@
+{
+ "clip_id": "784FrdBASsk_000097",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "784FrdBASsk_000097.events.json",
+  "video": "784FrdBASsk_000097.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "piano and instrument music",
+   "audioset_labels": [
+    "Music",
+    "Keyboard (musical)",
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "woman sitting playing the Steinway grand piano; woman standing playing a wooden instrument",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "piano music",
+   "reason": "Music is detected across the full clip with high confidence from both taggers (0.74). Piano and keyboard labels overlap with it, and the video shows a performer playing the grand piano and a wooden instrument, so the source is visible."
+  },
+  {
+   "name": "theremin-like tone",
+   "audioset_labels": [
+    "Theremin"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.95,
+     "end": 7.15
+    }
+   ],
+   "visible_source": "possibly the wooden instrument played by the standing woman",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "theremin",
+   "reason": "The Theremin label is heard by BEATs (0.74) but barely by PANNs (0.07), so the evidence conflicts. The standing woman plays a wooden instrument that could produce chime-like tones, but no theremin is listed among visible instruments."
+  }
+ ],
+ "notes": "Piano, keyboard and musical instrument events overlap the main music event and were merged into one sound. The short 6.1-6.4s instrument event was folded into the music sound. The theremin detection is the only ambiguous case and is kept rather than removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2353,
+  "output_tokens": 1062
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gfVFJUy1j3SoMe1H"
+}

@@ -1,0 +1,105 @@
+{
+ "clip_id": "GjZbmBXxTBw_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "GjZbmBXxTBw_000340.events.json",
+  "video": "GjZbmBXxTBw_000340.video_tags.json",
+  "caption": "GjZbmBXxTBw_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 4.15,
+     "end": 7.15
+    },
+    {
+     "start": 8.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers (confidence about 0.5) and the caption report a man speaking in all three segments. The video says no one on screen is speaking or singing, and the two visible players are not shown talking, so the speech has no visible source and is likely narration added in editing."
+  },
+  {
+   "name": "ball bounce or thump",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.5,
+     "end": 2.9
+    },
+    {
+     "start": 5.4,
+     "end": 6.0
+    }
+   ],
+   "visible_source": "two people playing squash, ball striking rackets and court",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ball hitting",
+   "reason": "The tagger label is 'Basketball bounce', but the video shows squash, and the caption describes a thump at these points. The impact sound fits the visible squash ball and rackets, so its source is on screen."
+  },
+  {
+   "name": "slam",
+   "audioset_labels": [
+    "Slam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 6.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "slam",
+   "reason": "A single brief event at confidence 0.09, with PANNs at 0.15 and BEATs at 0.03. The caption does not mention a slam, so the detection is too weak to believe."
+  },
+  {
+   "name": "squeak",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "players moving on the indoor court floor, possibly shoes",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "squeaking shoe",
+   "reason": "The caption mentions a squeak several times but no audio tagger detected it, so it has no timing. A visible court and moving players could produce it, but this cannot be confirmed."
+  }
+ ],
+ "notes": "Speech is the only sound judged off-screen. The video is an edited squash clip with overlays, and the taggers' basketball label appears to be a mislabel of squash ball impacts.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2729,
+  "output_tokens": 1974
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux142gqjQd1TZ8A7op"
+}

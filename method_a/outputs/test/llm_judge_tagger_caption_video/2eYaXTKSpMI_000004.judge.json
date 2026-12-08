@@ -1,0 +1,109 @@
+{
+ "clip_id": "2eYaXTKSpMI_000004",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2eYaXTKSpMI_000004.events.json",
+  "video": "2eYaXTKSpMI_000004.video_tags.json",
+  "caption": "2eYaXTKSpMI_000004.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 3.2,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "black and white cat sitting on the porch, meowing in frames 0-2 s",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Tagger events for cat and meow are strong (confidence about 0.3-0.5, PANNs up to 0.71) in 0-2.9 s and 3.2-7.05 s, and the caption describes a cat meowing. The video shows the cat meowing, so the source is visible."
+  },
+  {
+   "name": "cat meowing (late weak events)",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Only low-confidence events (0.07-0.2) at 8.3-9.3 s, with weak BEATs scores, and the caption does not mention a cat there. The evidence is too thin to believe the sound is present."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.5,
+     "end": 3.5
+    },
+    {
+     "start": 9.3,
+     "end": 9.89
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events at 2.5-3.5 s and 9.3-9.89 s are heard mainly by BEATs (0.54-0.56), and the caption reports a man speaking. No people are on screen and the only visible subject is a cat, so the speech source is off-screen."
+  },
+  {
+   "name": "man laughing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man laughing",
+   "reason": "The caption describes a man laughing, but no tagger event supports it and no timing is given. No person is visible, so the source is unclear."
+  }
+ ],
+ "notes": "The cat meows are visible on the porch. The speech is likely off-screen because no one is shown. The late cat events are weak and treated as a false detection. The caption-only laughter is not removed because it has no timing and is not clearly supported.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 3593,
+  "output_tokens": 1638
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwy1W8nReAubFoaUXt"
+}

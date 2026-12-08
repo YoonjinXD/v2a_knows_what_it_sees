@@ -1,0 +1,97 @@
+{
+ "clip_id": "-Am9MfJ6Z2o_000060",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-Am9MfJ6Z2o_000060.events.json",
+  "video": "-Am9MfJ6Z2o_000060.video_tags.json",
+  "caption": "-Am9MfJ6Z2o_000060.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "seven people gathered around a table, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "people speaking",
+   "reason": "The Speech tagger is consistent across both models (0.62 confidence) over the whole clip. The caption describes a child, a man and a woman speaking, and the video shows seven people who are speaking on screen, so the speech has a visible source."
+  },
+  {
+   "name": "children playing",
+   "audioset_labels": [
+    "Children playing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.9
+    },
+    {
+     "start": 8.95,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "children playing",
+   "reason": "Two brief events at low confidence (0.12 and 0.09), with the BEATs score especially weak. The caption does not mention children playing, so the detection is not reliable."
+  },
+  {
+   "name": "dishes clinking",
+   "audioset_labels": [
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "dishes clinking",
+   "reason": "One brief event at 0.08 confidence, heard weakly by both taggers and not mentioned in the caption. Plates are visible on the table, but the audio evidence is too thin to believe the sound is there."
+  },
+  {
+   "name": "glass breaking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "glass breaking",
+   "reason": "The caption describes glass breaking twice, but no audio event supports it and it has no timing. It may not be present, so it is not removed."
+  }
+ ],
+ "notes": "The speech is the only well-supported sound. The caption's repeated speaker sequence is consistent with the tagger's speech span. The clip has an edited text overlay, but this does not change the speech verdict because people are visibly speaking.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2824,
+  "output_tokens": 1634
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxkcvuCjyFLocJebL"
+}

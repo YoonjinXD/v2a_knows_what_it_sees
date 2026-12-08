@@ -1,0 +1,96 @@
+{
+ "clip_id": "IS5V2yjPp3k_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "IS5V2yjPp3k_000030.events.json",
+  "video": "IS5V2yjPp3k_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    },
+    {
+     "start": 3.9,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "BEATs hears music at 0-0.65s and 3.9-5.1s (BEATs 0.63 and 0.48, PANNs weak). The video shows dancers on stage but no musical instrument or performer producing music, so it is likely an added score."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Chatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 8.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech voice",
+   "reason": "Speech is detected at 8.0-9.98s (confidence 0.51, PANNs 0.42) with chatter overlapping, plus weaker events at 0.65-1.6s and 4.5-6.1s. The video reports no one speaking on screen, so the voice is likely narration or off-screen."
+  },
+  {
+   "name": "choir singing",
+   "audioset_labels": [
+    "Choir",
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "choir singing",
+   "reason": "Choir (0.11) and Singing (0.12) are both very low confidence, brief, and weak in both taggers, and the video shows no singers, so the detection is unreliable."
+  }
+ ],
+ "notes": "Music and speech are removed as likely off-screen. The brief choir/singing detection is kept as a false detection and not removed. The 0.65-1.6s speech event is weak, and it is counted as off-screen only because it merges with the stronger speech events.",
+ "remove": [
+  "background music",
+  "speech voice"
+ ],
+ "usage": {
+  "input_tokens": 2383,
+  "output_tokens": 1911
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyLbx4v1iFeBNgki"
+}

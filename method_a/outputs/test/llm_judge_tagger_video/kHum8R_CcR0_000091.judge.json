@@ -1,0 +1,58 @@
+{
+ "clip_id": "kHum8R_CcR0_000091",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kHum8R_CcR0_000091.events.json",
+  "video": "kHum8R_CcR0_000091.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "aircraft engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Aircraft",
+    "Aircraft engine",
+    "Fixed-wing aircraft, airplane"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.15,
+     "end": 4.95
+    },
+    {
+     "start": 6.2,
+     "end": 6.55
+    },
+    {
+     "start": 7.35,
+     "end": 7.8
+    },
+    {
+     "start": 8.9,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "Japan Airlines aircraft taxiing on the runway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "aircraft engine",
+   "reason": "The video shows an aircraft taxiing for the whole clip, so an engine sound is consistent with the visible source. The taggers are weak (PANNs mostly under 0.2, BEATs about 0.5 to 0.7), but the sound is not removed either way, so the verdict stays on_screen."
+  }
+ ],
+ "notes": "All aircraft and vehicle labels are hierarchy duplicates describing one engine sound, so they are merged. The broad Vehicle event (0 to 10.01 s) is treated as the parent label; its span is replaced by the aircraft event spans. Nothing is removed. No people or instruments are visible, so no speech or music sounds are listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2833,
+  "output_tokens": 1003
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i6KEkdm3vYNeXVdf"
+}

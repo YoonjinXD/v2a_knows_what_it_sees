@@ -1,0 +1,74 @@
+{
+ "clip_id": "6Kn4bXCPvaA_000083",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "6Kn4bXCPvaA_000083.events.json",
+  "video": "6Kn4bXCPvaA_000083.video_tags.json",
+  "caption": "6Kn4bXCPvaA_000083.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.7,
+     "end": 8.35
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "black cat lying on a wooden floor near a doorway",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "Cat and Meow events are heard by both taggers (confidence 0.45 to 0.63) in two bursts, and the caption describes a cat meowing. The video shows a black cat on screen, so the source is visible. Caterwaul is weak (0.21 to 0.23) and is merged into the same cat sound."
+  },
+  {
+   "name": "water trickling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water trickling",
+   "reason": "Only the caption mentions water trickling at the start of the clip, and no tagger event supports it. It has no timing, so it is left in place."
+  },
+  {
+   "name": "toilet flushing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "Only the caption mentions a toilet flushing, and no tagger event supports it. The video shows no toilet, but the sound is unconfirmed and has no timing, so it is left in place."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption or the taggers. The cat's meows are the only tagger-supported sound. The water and flush sounds come from the caption alone and are not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2910,
+  "output_tokens": 1102
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxPJ5Pdc3Wx7WaKTp"
+}

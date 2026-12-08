@@ -1,0 +1,67 @@
+{
+ "clip_id": "rU7WZkmqSGc_000072",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "rU7WZkmqSGc_000072.events.json",
+  "video": "rU7WZkmqSGc_000072.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.05
+    },
+    {
+     "start": 7.35,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "birds at bird feeders, shown feeding for the whole clip",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Bird labels from both taggers recur across the clip, though at low confidence (about 0.15 to 0.19). The video shows multiple birds feeding at feeders for the whole clip, so the source is visible and should be kept."
+  },
+  {
+   "name": "environmental noise",
+   "audioset_labels": [
+    "Environmental noise"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "environmental noise",
+   "reason": "A single generic label with low confidence (0.18) and no visible source. It overlaps the bird events and is too weak to trust as a separate sound."
+  }
+ ],
+ "notes": "Bird events are merged into one sound. Confidences are low throughout, but the birds are visible, so nothing is removed. The generic environmental noise event is treated as a weak false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2484,
+  "output_tokens": 761
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hijZoM2KMrdv1iWg"
+}

@@ -1,0 +1,90 @@
+{
+ "clip_id": "QS9exOjY2u0_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QS9exOjY2u0_000026.events.json",
+  "video": "QS9exOjY2u0_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.75
+    },
+    {
+     "start": 5.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected across most of the clip at moderate confidence (0.46-0.49, BEATs 0.64-0.69, PANNs weaker at about 0.28), but the video reports no one speaking or singing on screen and an edited overlay is present, so this is most likely narration or voice-over."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music spans the whole clip at confidence 0.67 (PANNs 0.6, BEATs 0.75). Violinists are visible, which could be the source, but the audio may be a score added in editing, and the violin-specific detections are weak, so the evidence is inconclusive."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "violinists playing violins in a dimly lit room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Violins are visible and being played, which matches the brief violin-related events at 2.9-3.85 s and 4.5-6.1 s, but the tagger confidences are low (0.12-0.29), so the sound is only weakly supported and is kept because it is not removed."
+  }
+ ],
+ "notes": "Speech and music are merged where the taggers overlap. The violin events are short and weak, but they are merged into one sound and kept because the visible source makes them plausible. The music verdict is uncertain because the clip has edited overlays and the visible violins may not be the source of the score.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2330,
+  "output_tokens": 1554
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ipDmCioXFnrbDSZm"
+}

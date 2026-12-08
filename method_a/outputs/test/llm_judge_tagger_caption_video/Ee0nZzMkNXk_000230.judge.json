@@ -1,0 +1,127 @@
+{
+ "clip_id": "Ee0nZzMkNXk_000230",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ee0nZzMkNXk_000230.events.json",
+  "video": "Ee0nZzMkNXk_000230.video_tags.json",
+  "caption": "Ee0nZzMkNXk_000230.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is detected by both taggers (mean conf 0.52) and the caption describes a woman and then a man speaking. The video shows a child handling a plastic bag, and nobody on screen is speaking or singing, so the speech is off-screen."
+  },
+  {
+   "name": "train horn and whistle",
+   "audioset_labels": [
+    "Train",
+    "Vehicle",
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train horn",
+    "Train whistle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "train horn",
+   "reason": "The caption reports a train horn and a train whistle, and both taggers weakly detect train sounds (conf 0.09 to 0.19). The caption places the horn at the start of the clip, but the tagged events fall at 8.3 to 9.6 s, so the timing conflicts. The only train visible is a toy train, which is not clearly producing sound, so the verdict is uncertain and the sound is kept."
+  },
+  {
+   "name": "vehicle horn or car honking",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "One brief event (0.3 s) at conf 0.07, heard weakly by PANNs (0.12) and barely by BEATs (0.02). The caption does not mention it, so the detection is too weak to trust."
+  },
+  {
+   "name": "outdoor urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.85
+    },
+    {
+     "start": 8.3,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban outdoor ambience",
+   "reason": "Two brief events at conf 0.06 to 0.07, with BEATs at 0.02 on both. The caption does not mention ambient sound, and the scene is an indoor bench, so the detection is too weak to trust."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "One 0.65 s event at conf 0.16 (PANNs 0.11, BEATs 0.22). The caption reports no music and no background score, and no instrument is visible, so the detection is weak and inconsistent."
+  }
+ ],
+ "notes": "The video has edited overlays, so the vision model's view of the scene may not match the audio fully. The caption's order of sounds (train horn first) conflicts with the tagger timings for train sounds (8.3 to 9.6 s). Only the speech is removed, because it is clearly off-screen; the train sound is kept as uncertain.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 3012,
+  "output_tokens": 2109
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzYmfM8LcMY5pM8At"
+}

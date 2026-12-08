@@ -1,0 +1,60 @@
+{
+ "clip_id": "dTlAkkMLPDg_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "dTlAkkMLPDg_000030.events.json",
+  "video": "dTlAkkMLPDg_000030.video_tags.json",
+  "caption": "dTlAkkMLPDg_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background electronic music",
+   "audioset_labels": [
+    "Music",
+    "Electronic music",
+    "Dubstep",
+    "Techno"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "electronic music",
+   "reason": "Music is detected across the whole clip (Music conf 0.72, with Electronic music, Dubstep and Techno as weaker hierarchy children). The caption confirms electronic instrumental music. The video is a static graphic with no performer, and the tubular bells shown in the graphic are not playing, so the music has no visible source."
+  },
+  {
+   "name": "high-pitched repetitive sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched repetitive tones",
+   "reason": "The caption describes a sudden loud sharp sound and high-pitched repetitive sounds, but no tagger event supports them, so they may not be present or may be part of the music. Timing is unknown, so the sound is kept."
+  }
+ ],
+ "notes": "Taggers hear only one sound, music, with weak sub-genre labels that are hierarchy duplicates. The video is a static graphic overlay with no people or playing instruments, so the music is judged off-screen. The caption's sound descriptions do not align well with the tagger events.",
+ "remove": [
+  "electronic music"
+ ],
+ "usage": {
+  "input_tokens": 2794,
+  "output_tokens": 1302
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzkBXcugvjS5sRzGU"
+}

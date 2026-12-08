@@ -1,0 +1,72 @@
+{
+ "clip_id": "zD9Kgrva0RU_000013",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "zD9Kgrva0RU_000013.events.json",
+  "video": "zD9Kgrva0RU_000013.video_tags.json",
+  "caption": "zD9Kgrva0RU_000013.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "electric guitar playing",
+   "audioset_labels": [
+    "Guitar",
+    "Music",
+    "Musical instrument",
+    "Plucked string instrument",
+    "Electric guitar",
+    "Strum",
+    "Heavy metal"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "a person playing an electric guitar in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "electric guitar",
+   "reason": "Taggers agree on guitar and music across the whole clip, and the caption describes a guitar solo; the video shows a guitar being played, so the source is visible."
+  },
+  {
+   "name": "drum beat",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "drum kit",
+   "reason": "The caption mentions a drum beat, but no tagger reports drums and no drum kit is visible in the video, so the evidence is too thin to decide."
+  },
+  {
+   "name": "bass guitar",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bass guitar",
+   "reason": "The caption describes a bass guitar joining in, but no tagger reports bass and only a single guitar is visible, so the sound is unconfirmed."
+  }
+ ],
+ "notes": "The clip is one visible guitar, and the taggers hear guitar-led music throughout, so the main sound is on screen. The caption's drum and bass descriptions have no audio events and are repetitive, so they are kept as uncertain and never removed. The video is flagged as having an edited overlay, which does not change the audio judgement.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3760,
+  "output_tokens": 1252
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz8ihiZs9cdgh3ek9"
+}

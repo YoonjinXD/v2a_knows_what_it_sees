@@ -1,0 +1,72 @@
+{
+ "clip_id": "PEbtGD3Tgpo_000078",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PEbtGD3Tgpo_000078.events.json",
+  "video": "PEbtGD3Tgpo_000078.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.35
+    },
+    {
+     "start": 6.8,
+     "end": 7.2
+    },
+    {
+     "start": 7.35,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across most of the clip (confidence 0.51 to 0.57), but the video is a static smartphone-screen image with no visible instrument or performer. The brief 6.8-7.2s event is weak (panns 0.0) but falls inside the main music span, so it is merged here."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 5.45 to 8.65s (confidence 0.6, both taggers agree), but no person is visible or speaking on screen. The frame shows only a voice-recording interface with an audio waveform, so the voice is likely narration or playback."
+  }
+ ],
+ "notes": "Static image with an edited overlay and no people or instruments visible. Both sounds have no on-screen source, so both are removed. The weak 6.8-7.2s music event was merged into the main music span rather than treated as a separate sound.",
+ "remove": [
+  "background music",
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2079,
+  "output_tokens": 857
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gyqS1BnSN6kMg6eW"
+}

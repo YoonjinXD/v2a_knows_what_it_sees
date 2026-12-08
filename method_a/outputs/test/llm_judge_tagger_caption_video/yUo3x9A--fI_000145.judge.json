@@ -1,0 +1,86 @@
+{
+ "clip_id": "yUo3x9A--fI_000145",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "yUo3x9A--fI_000145.events.json",
+  "video": "yUo3x9A--fI_000145.video_tags.json",
+  "caption": "yUo3x9A--fI_000145.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "snoring",
+   "audioset_labels": [
+    "Snoring"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "snoring",
+   "reason": "The caption describes a loud snore, which supports the Snoring tagger event, though the tagger confidence is low (0.25). The video is a static cartoon tissue box with no people or visible sound sources, so the snorer is not depicted."
+  },
+  {
+   "name": "speech (woman speaking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Two Speech events at moderate confidence (0.53 and 0.56) are supported by the caption's description of a woman speaking, and the caption reports no voice-over. The video has no people on screen and no visible speaker, but the depicted cartoon character could plausibly be the speaker, so the source cannot be confirmed either way."
+  },
+  {
+   "name": "housefly buzzing",
+   "audioset_labels": [
+    "Fly, housefly"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 2.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "housefly buzzing",
+   "reason": "A single brief event at 0.2 s, heard only by BEATs (0.57) with PANNs at 0.0, and not mentioned by the caption. The evidence is too weak and inconsistent to believe the sound is present."
+  }
+ ],
+ "notes": "Speech spans are kept separate because the gap between them (0.6 s) is a pause, not overlap. The caption's speech yes/no answer and the two Speech events agree. The static image has no visible human source, so the speech verdict is kept uncertain rather than removed.",
+ "remove": [
+  "snoring"
+ ],
+ "usage": {
+  "input_tokens": 2487,
+  "output_tokens": 1782
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzV4A5Joe5FsFczPx"
+}

@@ -1,0 +1,78 @@
+{
+ "clip_id": "jaK5VEN7fKY_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "jaK5VEN7fKY_000030.events.json",
+  "video": "jaK5VEN7fKY_000030.video_tags.json",
+  "caption": "jaK5VEN7fKY_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "typewriter keys clicking",
+   "audioset_labels": [
+    "Typing",
+    "Typewriter"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "typewriter being typed on in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "typewriter typing",
+   "reason": "Taggers hear typing and typewriter sounds (Typewriter conf 0.2, PANNs 0.35), the caption describes typewriter sounds at the start and again later, and the video shows a typewriter being typed on. The Typing event is weak (0.11) but is consistent with the rest."
+  },
+  {
+   "name": "door opening and closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door opening and closing",
+   "reason": "The caption mentions a door opening and closing between the typewriter sounds, but no tagger event supports it and no door is visible in the video. It has no timing, so it is kept."
+  },
+  {
+   "name": "gears",
+   "audioset_labels": [
+    "Gears"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.4,
+     "end": 7.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "gears",
+   "reason": "A single brief event (0.2 s) heard only by BEATs (0.58) with PANNs at 0.0. The caption does not mention gears and nothing visible produces gear sounds."
+  }
+ ],
+ "notes": "The typewriter is visible and is the main sound. The caption's door sound has no audio event and no visible door, so it is uncertain and not removed. No speech or music is reported by the caption or taggers.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2476,
+  "output_tokens": 1184
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWYD2CUzuY4T9Evg"
+}

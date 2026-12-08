@@ -1,0 +1,103 @@
+{
+ "clip_id": "461QChXkDlA_000029",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "461QChXkDlA_000029.events.json",
+  "video": "461QChXkDlA_000029.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "person seated in gaming chair, speaking and gesturing on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard from 0 to 4.15 s (Speech conf 0.59, both taggers), and the video shows one person speaking on screen. The female-speech label is a weak hierarchy duplicate and is merged in."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "New-age music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is heard from 3.2 to 10.01 s (conf 0.65, both taggers), but no musical instrument or performer is visible. The only visible source is a person speaking, so the music is added audio from outside the frame."
+  },
+  {
+   "name": "brief music blip",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.7,
+     "end": 1.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A 0.25 s Music event at 1.7 to 1.95 s has conf 0.26 and PANNs score 0.0, heard only by BEATs. It is too brief and weak to trust."
+  },
+  {
+   "name": "violin or cello",
+   "audioset_labels": [
+    "Cello",
+    "Violin, fiddle",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 6.75,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "Instrument labels appear at 6.75 to 8.65 s with low confidence (0.23 to 0.27). Cello is heard by BEATs only, and no instrument is visible in the video, so the evidence is inconsistent."
+  }
+ ],
+ "notes": "The speech is on screen. The music is the only sound judged off-screen and removed. The brief music blip and the weak instrument labels are treated as false detections and are not removed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2399,
+  "output_tokens": 1641
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ghy9fucZ3MrJLuyt"
+}

@@ -1,0 +1,103 @@
+{
+ "clip_id": "2g5hx_rynAI_000035",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2g5hx_rynAI_000035.events.json",
+  "video": "2g5hx_rynAI_000035.video_tags.json",
+  "caption": "2g5hx_rynAI_000035.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "shofar and brass wind playing",
+   "audioset_labels": [
+    "Brass instrument",
+    "Trumpet",
+    "Wind instrument, woodwind instrument",
+    "Shofar"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "shofar being blown by people in the room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "shofar",
+   "reason": "Several overlapping tagger events for brass and wind sounds, with the shofar tagged most strongly (PANNs 0.37 to 0.38). The caption describes a shofar playing, and the video shows people blowing shofars, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    },
+    {
+     "start": 1.9,
+     "end": 2.4
+    },
+    {
+     "start": 3.2,
+     "end": 5.7
+    },
+    {
+     "start": 7.65,
+     "end": 8.65
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "The caption confirms music and says it is not a background score, but it also mentions a choir and string section that the video does not show. Only the shofar is visible, and the music tags are moderate, mostly BEATs-driven, so the source is unclear."
+  },
+  {
+   "name": "weak musical instrument",
+   "audioset_labels": [
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    },
+    {
+     "start": 9.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "musical instrument",
+   "reason": "Two brief events with confidence around 0.11 to 0.12, and the caption does not mention a separate instrument. The evidence is too weak to trust."
+  }
+ ],
+ "notes": "The shofar and brass events are merged into one on-screen sound. The music is judged uncertain because the caption mentions a choir and strings that are not visible, and the taggers are only moderately confident. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3265,
+  "output_tokens": 1884
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxaD4jUgTgWURoG1v"
+}

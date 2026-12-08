@@ -1,0 +1,82 @@
+{
+ "clip_id": "4EBODSgMB7g_000026",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "4EBODSgMB7g_000026.events.json",
+  "video": "4EBODSgMB7g_000026.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard across the whole clip (confidence 0.61, both taggers agree), but the video reports no one speaking or singing on screen. The visible players and spectators are not shown talking, so the voice is most likely commentary or narration from outside the frame."
+  },
+  {
+   "name": "basketball bounce",
+   "audioset_labels": [
+    "Basketball bounce"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 4.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "basketball bounce",
+   "reason": "A brief 0.5 s event that PANNs scores at 0.03 but BEATs scores at 0.63, so the taggers disagree. The scene shows volleyball, not basketball, so the detection is not supported."
+  },
+  {
+   "name": "bird vocalization",
+   "audioset_labels": [
+    "Bird",
+    "Pigeon, dove"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Two overlapping low-confidence events (Bird 0.23, Pigeon/dove 0.16) that are weak in both taggers. No birds are visible in the description, so the evidence is too thin to count as a real sound."
+  }
+ ],
+ "notes": "Only three distinct sounds after merging the Bird and Pigeon, dove hierarchy duplicates. Cheering, clapping and ball-hitting sounds that the video suggests are not detected by the taggers, so they are not listed. Speech removal is the least certain call: a visible spectator could be the source, but no one is shown speaking.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2172,
+  "output_tokens": 1424
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hnhfo2EUtLxGofy8"
+}

@@ -1,0 +1,67 @@
+{
+ "clip_id": "Z1MM7wZH4xA_000139",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Z1MM7wZH4xA_000139.events.json",
+  "video": "Z1MM7wZH4xA_000139.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.05
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Two strong Speech events (conf 0.59 and 0.58, both taggers agree) while the video reports no one speaking or singing on screen and has an edited overlay, which points to narration or voice-over."
+  },
+  {
+   "name": "speech (brief weak event)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.55,
+     "end": 5.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A 0.25 s event with confidence 0.26, where PANNs scores it 0.01 and only BEATs hears it weakly, so the evidence is too thin to believe."
+  }
+ ],
+ "notes": "No audio events cover the visible bowling ball rolling or pins, so no sound was listed for them. The speech verdict rests on the video reporting no visible speakers, and the removal would be more reliable if a visible speaker were confirmed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2095,
+  "output_tokens": 775
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ie42kzf1ys1zoPNR"
+}

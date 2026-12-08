@@ -1,0 +1,45 @@
+{
+ "clip_id": "PaZ4aVEsPsE_000019",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PaZ4aVEsPsE_000019.events.json",
+  "video": "PaZ4aVEsPsE_000019.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "violin music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "violin being played by a young girl seated in the living room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "A violin is visible and being played for the whole clip, and both taggers agree on violin and music over 0-10 s (Violin panns 0.70, beats 0.90). The short 'Bowed string instrument' events are low-confidence duplicates of the same violin sound and are merged here."
+  }
+ ],
+ "notes": "The three brief 'Bowed string instrument' events (confidence 0.12-0.17) are hierarchy duplicates of the violin and were merged rather than listed separately. No speech or other sounds are tagged.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2292,
+  "output_tokens": 296
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ib5MuxM4GHTK1Uuh"
+}

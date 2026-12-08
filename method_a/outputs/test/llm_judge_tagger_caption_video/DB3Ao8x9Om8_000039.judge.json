@@ -1,0 +1,86 @@
+{
+ "clip_id": "DB3Ao8x9Om8_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "DB3Ao8x9Om8_000039.events.json",
+  "video": "DB3Ao8x9Om8_000039.video_tags.json",
+  "caption": "DB3Ao8x9Om8_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man and woman speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.1
+    },
+    {
+     "start": 4.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech in two spans (confidence 0.58 and 0.71), and the caption describes a man, then a woman, then a man speaking. The video is a static image of a museum display case with no people or visible sound sources, so the speech has no visible source."
+  },
+  {
+   "name": "background music (first event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.5,
+     "end": 2.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A moderate event (confidence 0.42) where BEATs is fairly confident (0.63) but PANNs is weak (0.21). The caption reports no music, so the evidence conflicts."
+  },
+  {
+   "name": "music (brief event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.75,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A brief event heard only by BEATs (0.59), with PANNs at 0.01, and the caption reports no music. The audio evidence is too weak to believe the sound is there."
+  }
+ ],
+ "notes": "The speech is the only sound likely to be removed. The video is a static museum image with no people, so any speech is off-screen. The music detections are weak and inconsistent with the caption, which reports no music.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2476,
+  "output_tokens": 1090
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzVJcicsAHr7zrPLf"
+}

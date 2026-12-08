@@ -1,0 +1,89 @@
+{
+ "clip_id": "QiFBbt-6yfU_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QiFBbt-6yfU_000000.events.json",
+  "video": "QiFBbt-6yfU_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 4.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged from 0.3 to 4.45 s (confidence 0.62, BEATs 0.77, PANNs 0.47), but the video shows no people, and the cat is the only visible source. The clip has an edited overlay, which suggests a voice-over or narration added in editing."
+  },
+  {
+   "name": "cat meowing",
+   "audioset_labels": [
+    "Animal",
+    "Cat",
+    "Caterwaul",
+    "Domestic animals, pets",
+    "Meow"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "cat lying inside a cage, yawning at the start",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "cat meowing",
+   "reason": "The 3.5 to 5.45 s cluster is strong (Cat 0.77, Caterwaul 0.71, Domestic animals 0.70), and a cat is visible in the cage. The weaker 7.05 to 9.3 s events (confidence 0.35 to 0.46) come from the same cat and are merged into this sound."
+  },
+  {
+   "name": "static noise",
+   "audioset_labels": [
+    "Static"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "static noise",
+   "reason": "A single brief event of 0.35 s at confidence 0.3, with PANNs at 0.0 and only BEATs (0.59) hearing it, is too weak to believe it is present."
+  }
+ ],
+ "notes": "The cat sounds are on screen and are kept. The speech is probably a voice-over, since no person is visible and the video has an edited overlay, so it is removed. The second cat cluster is weak but is merged with the first as the same cat.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2604,
+  "output_tokens": 1318
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ieo6ZgME33A5Tur9"
+}

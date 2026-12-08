@@ -1,0 +1,103 @@
+{
+ "clip_id": "OTBujHqhKhI_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "OTBujHqhKhI_000000.events.json",
+  "video": "OTBujHqhKhI_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 6.5
+    },
+    {
+     "start": 7.05,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Two moderate-confidence Speech events (0.40 and 0.44) cover most of the clip, but the video shows no people (count 0, no one speaking on screen), only a snake and grassy ground, so the voice is narration or off-screen speech."
+  },
+  {
+   "name": "snake sound",
+   "audioset_labels": [
+    "Snake"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "snake coiling and uncoiling under a tree stump",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "snake rattle",
+   "reason": "The Snake label is weak (confidence 0.23, PANNs 0.27, BEATs 0.19), but a snake is visible and the description lists slithering or rattling as possible sounds, so the evidence is too thin to decide."
+  },
+  {
+   "name": "outdoor ambience",
+   "audioset_labels": [
+    "Outside, rural or natural"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor ambience",
+   "reason": "A brief event with very low confidence (0.10) heard weakly by both taggers, too weak to trust."
+  },
+  {
+   "name": "insect buzzing",
+   "audioset_labels": [
+    "Insect"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "insect buzzing",
+   "reason": "A very brief event with inconsistent taggers (PANNs 0.10 vs BEATs 0.42) and no insects visible in the frames."
+  }
+ ],
+ "notes": "Speech is the only sound likely to be removed. The snake sound is kept as uncertain because its source is visible but the tagger confidence is low.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2204,
+  "output_tokens": 1397
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1govHLMJyRm8C7t4n"
+}

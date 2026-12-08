@@ -1,0 +1,120 @@
+{
+ "clip_id": "B-T-SjROHwQ_000009",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "B-T-SjROHwQ_000009.events.json",
+  "video": "B-T-SjROHwQ_000009.video_tags.json",
+  "caption": "B-T-SjROHwQ_000009.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "people in the video speaking on screen (5 people, speaking_on_screen true)",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is detected by both taggers at 0.56 over the whole clip, the caption reports a man speaking, and the video shows people speaking on screen; voice-over is false."
+  },
+  {
+   "name": "whoop sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoop sound",
+   "reason": "The caption repeatedly mentions a whoop sound but no audio event supports it, so it has no timing and may not be present."
+  },
+  {
+   "name": "beep sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "beep sound",
+   "reason": "The caption repeatedly mentions a beep sound but no audio event supports it, so it has no timing and may not be present."
+  },
+  {
+   "name": "music (early brief event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music at 0.3-1.3 s has low confidence (0.29, PANNs 0.20, BEATs 0.37), and the caption reports no music."
+  },
+  {
+   "name": "music (brief event)",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A 0.3 s music event at 0.16 confidence, with PANNs 0.13 and BEATs 0.20, is too brief and weak to believe, and the caption reports no music."
+  },
+  {
+   "name": "outdoor urban ambience (brief event)",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "outdoor urban ambience",
+   "reason": "A 0.3 s event at 0.07 confidence, with PANNs 0.11 and BEATs 0.03, is too weak and inconsistent, and the caption does not mention it."
+  }
+ ],
+ "notes": "The caption is long and repetitive, looping the man speaking, whoop and beep phrases, so the whoop and beep sounds are treated as uncertain caption-only sounds. The only well-supported sound is speech, which is on screen. The video has an edited overlay, but the caption reports no voice-over, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3213,
+  "output_tokens": 1601
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzWYNnX1KXNuLiqdN"
+}

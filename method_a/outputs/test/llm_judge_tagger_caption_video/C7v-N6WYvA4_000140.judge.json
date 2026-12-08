@@ -1,0 +1,72 @@
+{
+ "clip_id": "C7v-N6WYvA4_000140",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "C7v-N6WYvA4_000140.events.json",
+  "video": "C7v-N6WYvA4_000140.video_tags.json",
+  "caption": "C7v-N6WYvA4_000140.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tuned percussion music (glockenspiel, marimba, xylophone)",
+   "audioset_labels": [
+    "Glockenspiel",
+    "Mallet percussion",
+    "Marimba, xylophone",
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "marimba xylophone glockenspiel music",
+   "reason": "Both taggers hear mallet percussion and marimba with moderate confidence (about 0.45 to 0.49), and the caption describes a lively instrumental piece with marimba and xylophone. The video shows only a hand, a watch and fog, with no instrument or performer visible, and the caption says it is not a background score, so the music is added in editing and has no on-screen source."
+  },
+  {
+   "name": "bell or chime sounds",
+   "audioset_labels": [
+    "Chime",
+    "Wind chime"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.15
+    },
+    {
+     "start": 5.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bell chime",
+   "reason": "Chime and wind chime events are weak (confidence 0.19 to 0.30) and partly overlap the percussion, though the caption mentions a bell at the start. No bell or wind chime is visible, so the evidence is too thin to decide whether it is a separate sound."
+  }
+ ],
+ "notes": "No speech is reported by the caption, and the video has no people, instruments or visible sound sources that produce audio. The fog's possible sounds (muffled whispers, rustling leaves) are speculative and have no audio events or caption support, so they are not listed.",
+ "remove": [
+  "marimba xylophone glockenspiel music"
+ ],
+ "usage": {
+  "input_tokens": 2972,
+  "output_tokens": 1411
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCSNTUEs3wXZtw5v"
+}

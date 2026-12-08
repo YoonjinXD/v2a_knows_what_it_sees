@@ -1,0 +1,75 @@
+{
+ "clip_id": "-Sd-j0rKeKw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "-Sd-j0rKeKw_000030.events.json",
+  "video": "-Sd-j0rKeKw_000030.video_tags.json",
+  "caption": "-Sd-j0rKeKw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 6.8
+    },
+    {
+     "start": 7.65,
+     "end": 10.03
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "woman speaking",
+   "reason": "Speech is detected by both taggers (0.62 and 0.51 confidence) and the caption reports a woman speaking, with no voice-over. The video shows one person in a car who is crying and not speaking on screen, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "crying or whimpering",
+   "audioset_labels": [
+    "Whimper",
+    "Wail, moan"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.6
+    },
+    {
+     "start": 2.9,
+     "end": 3.15
+    },
+    {
+     "start": 3.3,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "person in the car crying",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crying",
+   "reason": "The taggers' whimper events are weak (0.12 to 0.29 confidence, with PANNs near zero on two of them), but the caption describes crying and the video shows a person crying in the car. The visible person is the source, so the sound is kept."
+  }
+ ],
+ "notes": "The caption says child crying, but the only visible person appears to be an adult, so the source is uncertain. Possible sounds of tears dripping and sniffling were mentioned by the video model but have no audio events, so they are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2643,
+  "output_tokens": 1425
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx5wGMueJSfrA7HTG"
+}

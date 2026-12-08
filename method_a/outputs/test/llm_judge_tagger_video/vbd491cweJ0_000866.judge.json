@@ -1,0 +1,90 @@
+{
+ "clip_id": "vbd491cweJ0_000866",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "vbd491cweJ0_000866.events.json",
+  "video": "vbd491cweJ0_000866.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech or whispering",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.0,
+     "end": 4.6
+    },
+    {
+     "start": 4.9,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech and whispering events are heard mainly by BEATs (about 0.6 to 0.67) while PANNs scores are near zero, so the detection is weak. The video shows one person writing and handling papers with no speaking on screen, so a voice-over is possible but not confirmed."
+  },
+  {
+   "name": "dog barking or growling",
+   "audioset_labels": [
+    "Animal",
+    "Domestic animals, pets",
+    "Dog",
+    "Canidae, dogs, wolves",
+    "Growling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "dog barking",
+   "reason": "PANNs hears a dog clearly (about 0.43 to 0.46) across 4.5 to 8.95 s, while BEATs scores are low. No dog or animal appears in the frames, which show only a person at a desk."
+  },
+  {
+   "name": "crushing",
+   "audioset_labels": [
+    "Crushing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 3.55
+    }
+   ],
+   "visible_source": "crumpled paper on desk (possible)",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "paper crumpling",
+   "reason": "A single brief event at confidence 0.29, heard only by BEATs (0.57) with PANNs at 0. Crumpled paper is visible, so the sound could be real, but the evidence is too thin to rely on."
+  }
+ ],
+ "notes": "The on-screen person is writing and handling papers, which would explain typing, rustling or scratching sounds, but none of these were tagged. The dog sound is the only confident off-screen sound. Speech is left as uncertain because PANNs does not support it.",
+ "remove": [
+  "dog barking"
+ ],
+ "usage": {
+  "input_tokens": 2513,
+  "output_tokens": 1574
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gYYbMk8g4kmxNAXJ"
+}

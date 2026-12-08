@@ -1,0 +1,138 @@
+{
+ "clip_id": "O1jGNd4Deys_000050",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "O1jGNd4Deys_000050.events.json",
+  "video": "O1jGNd4Deys_000050.video_tags.json",
+  "caption": "O1jGNd4Deys_000050.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "car horn honking",
+   "audioset_labels": [
+    "Toot",
+    "Vehicle horn, car horn, honking",
+    "Car",
+    "Air horn, truck horn"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 2.25,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "cars in slow traffic on a wet road",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Two horn bursts are heard by both taggers (confidence about 0.3 to 0.4) and the caption reports car horn honking twice. Cars stuck in traffic are visible, so the horn plausibly comes from an on-screen vehicle."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle",
+    "Truck"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.6
+    },
+    {
+     "start": 2.25,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "cars stuck in traffic, being pushed by three people",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle is heard by both taggers at about 0.4 to 0.5 confidence, and the caption describes a vehicle engine running. The visible stalled car and traffic can produce this sound."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech",
+    "Hubbub, speech noise, speech babble"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "three people pushing a car, with people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is strongly detected (confidence 0.55) and the caption reports a man speaking with no voice-over. The video shows people who are speaking on screen."
+  },
+  {
+   "name": "train or rail sound",
+   "audioset_labels": [
+    "Rail transport",
+    "Train"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.3
+    },
+    {
+     "start": 4.8,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train",
+   "reason": "Two brief events with confidence of 0.06 and 0.18, and BEATs scores 0.0 and 0.23. The caption does not mention a train, so the evidence is too weak to believe."
+  },
+  {
+   "name": "urban ambience",
+   "audioset_labels": [
+    "Outside, urban or manmade"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 2.55,
+     "end": 3.85
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "urban ambience",
+   "reason": "Low confidence of 0.12 from both taggers, and the caption does not mention a generic outdoor ambience. The evidence is too weak to believe."
+  }
+ ],
+ "notes": "Horn and engine sounds are attributed to the visible cars in traffic. Speech is on screen because the people are visible and speaking, with no voice-over. No music is reported by the caption or the taggers, so no background score is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3444,
+  "output_tokens": 2870
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxmcZRDzXbeeG17hb"
+}

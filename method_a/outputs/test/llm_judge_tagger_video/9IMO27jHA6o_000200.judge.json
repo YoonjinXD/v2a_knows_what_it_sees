@@ -1,0 +1,66 @@
+{
+ "clip_id": "9IMO27jHA6o_000200",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "9IMO27jHA6o_000200.events.json",
+  "video": "9IMO27jHA6o_000200.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.1
+    },
+    {
+     "start": 5.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "young man sitting indoors, shown speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Two Speech events with moderate confidence (about 0.6) from both taggers, and the video shows one person who is speaking on screen, so the source is visible."
+  },
+  {
+   "name": "finger snapping",
+   "audioset_labels": [
+    "Finger snapping",
+    "Slap, smack"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "finger snapping",
+   "reason": "Finger snapping has confidence 0.39 with PANNs at 0.66 but BEATs at only 0.12, and the related Slap, smack event scores 0.08, so the evidence is inconsistent and too weak. No hands or snapping action is visible, but the sound is not believed present, so it is not removed."
+  }
+ ],
+ "notes": "The two Speech events are the same speaker separated by a short gap and were merged into one sound. The brief snapping/slap events overlap with speech and are weakly supported, so they are treated as a false detection.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 831
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gkwbiK5hXfUq2Ka2"
+}

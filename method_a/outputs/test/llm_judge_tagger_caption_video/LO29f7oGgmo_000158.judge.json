@@ -1,0 +1,64 @@
+{
+ "clip_id": "LO29f7oGgmo_000158",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LO29f7oGgmo_000158.events.json",
+  "video": "LO29f7oGgmo_000158.video_tags.json",
+  "caption": "LO29f7oGgmo_000158.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers detect Music across the whole clip (confidence 0.48), and the caption describes an instrumental electronic piece. No instrument or musical performer is visible; the only visible activity is bowling in an alley, so the music is added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "one person in the alley, who is reported as speaking on screen",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers detect Speech from 0.95 s to the end (confidence 0.49), and the caption confirms speech with no voice-over. The caption describes a man, then a woman, then a man speaking, but the video shows only one person, so the speaker source conflicts and cannot be settled."
+  }
+ ],
+ "notes": "The bowling pins and ball sounds named in the video description are not in the audio events or the caption, so they are not listed. The edited overlay and the speaker mismatch are the main sources of uncertainty.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2480,
+  "output_tokens": 1064
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9QnBFqhjBZSVT78"
+}

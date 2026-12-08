@@ -1,0 +1,49 @@
+{
+ "clip_id": "q221aOp6MDo_000033",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "q221aOp6MDo_000033.events.json",
+  "video": "q221aOp6MDo_000033.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "telephone ringing",
+   "audioset_labels": [
+    "Ringtone",
+    "Telephone",
+    "Telephone bell ringing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.2,
+     "end": 5.45
+    },
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "cordless phone in close-up",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "telephone ringing",
+   "reason": "Both taggers flag ringing-phone labels over two bursts, and a cordless phone is the visible subject of the static image. The confidences are low (0.21 to 0.37), so the sound is not strongly confirmed, but it is not removed because the source is shown."
+  }
+ ],
+ "notes": "Ringing-phone labels from both taggers are merged into one sound. The clip is a static image, so the depicted cordless phone counts as the visible source. Confidence is low, but the removal rule does not apply to on_screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2208,
+  "output_tokens": 763
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gwMtF6fcpgF1fp56"
+}

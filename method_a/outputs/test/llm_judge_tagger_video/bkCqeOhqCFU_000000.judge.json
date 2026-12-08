@@ -1,0 +1,51 @@
+{
+ "clip_id": "bkCqeOhqCFU_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "bkCqeOhqCFU_000000.events.json",
+  "video": "bkCqeOhqCFU_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird or fowl vocalizations (chicken/rooster crow and cluck labels)",
+   "audioset_labels": [
+    "Bird",
+    "Chicken, rooster",
+    "Cluck",
+    "Fowl",
+    "Crowing, cock-a-doodle-doo"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 7.35,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "A colorful pheasant stands in tall dry grass in a static image; the taggers' chicken/rooster labels do not clearly match a pheasant.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "bird calls",
+   "reason": "Two episodes of bird-like calls, but all tagger confidences are low (0.12 to 0.43) and the taggers disagree on the species (rooster crow versus pheasant). A pheasant is depicted, so the source may be on screen, but the evidence is too thin to decide. Not removed."
+  }
+ ],
+ "notes": "Only one sound category was detected. Its labels overlap heavily and are merged into one entry. The clip is a static image, so any sound not produced by the depicted pheasant would count as off-screen, but the evidence here is too weak to remove anything.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2467,
+  "output_tokens": 861
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iNS7fCEWWbah5hDB"
+}

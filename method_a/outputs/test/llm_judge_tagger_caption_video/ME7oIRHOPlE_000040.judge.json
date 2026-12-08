@@ -1,0 +1,77 @@
+{
+ "clip_id": "ME7oIRHOPlE_000040",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ME7oIRHOPlE_000040.events.json",
+  "video": "ME7oIRHOPlE_000040.video_tags.json",
+  "caption": "ME7oIRHOPlE_000040.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Single brief event at 8.0-8.95s with low confidence (0.28; PANNs 0.27, BEATs 0.30). The caption reports no music, so the evidence is too weak to believe it is present."
+  },
+  {
+   "name": "low hum",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "low hum",
+   "reason": "Caption describes a low hum at the start, but no audio event supports it and it has no timing. Not removed."
+  },
+  {
+   "name": "clicks",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "clicking sound",
+   "reason": "Caption describes a series of clicks, but no audio event supports them and they have no timing. Not removed."
+  },
+  {
+   "name": "high-pitched beep",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "high-pitched beep",
+   "reason": "Caption describes a high-pitched beep at the end, but no audio event supports it and it has no timing. Not removed. The video shows a digital display, which could be the source, but this is not confirmed."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The only tagger event is weak and brief, and the caption does not support music. The caption-only sounds are uncertain and are never removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2312,
+  "output_tokens": 1025
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6gZi2iRMSJbb1rg"
+}

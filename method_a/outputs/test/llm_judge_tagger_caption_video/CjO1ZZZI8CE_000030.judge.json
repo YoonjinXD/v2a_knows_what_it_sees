@@ -1,0 +1,119 @@
+{
+ "clip_id": "CjO1ZZZI8CE_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "CjO1ZZZI8CE_000030.events.json",
+  "video": "CjO1ZZZI8CE_000030.video_tags.json",
+  "caption": "CjO1ZZZI8CE_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Female speech, woman speaking"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 4.8
+    },
+    {
+     "start": 5.75,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "people on stage speaking into held microphones",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Two Speech events (confidence 0.55 and 0.53, both taggers agree) plus a weak female-speech event are supported by the caption's yes for speech (not voice-over) and by the video showing six people speaking on stage with microphones."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 3.85,
+     "end": 6.7
+    },
+    {
+     "start": 7.7,
+     "end": 8.05
+    },
+    {
+     "start": 9.6,
+     "end": 9.96
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "The caption reports pop music (not a background score) and the taggers agree on the 3.85-6.7 s event, but no instrument or singer is visible, so the source is unclear. The 7.7-8.05 s and 9.6-9.96 s events are brief and weak in PANNs, so they are doubtful."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "A single brief event at confidence 0.10, with both taggers weak, and the caption and video (singing_on_screen false) do not support singing."
+  },
+  {
+   "name": "laughter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "laughter",
+   "reason": "The caption mentions laughter but no tagger event supports it, so it has no timing and may not be present."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "The caption mentions breathing but no tagger event supports it, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "Speech is clearly on screen, and the music is ambiguous since no instrument is visible; it is kept rather than removed. The music spans in the 7.7 to 9.96 s range are weak in PANNs and may be false detections. Nothing is marked for removal.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2824,
+  "output_tokens": 1822
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzqdme91mfbefbj6r"
+}

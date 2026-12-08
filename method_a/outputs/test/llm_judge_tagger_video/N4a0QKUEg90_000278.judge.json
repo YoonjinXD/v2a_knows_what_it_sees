@@ -1,0 +1,67 @@
+{
+ "clip_id": "N4a0QKUEg90_000278",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "N4a0QKUEg90_000278.events.json",
+  "video": "N4a0QKUEg90_000278.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is tagged across the whole clip by both taggers (PANNs 0.43, BEATs 0.65), but no musical instrument is visible and no one sings on screen, so the music must be added in editing. The video also has an edited overlay."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "three people in a kitchen, with speaking on screen reported",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is tagged over most of the clip with moderate confidence (0.56), and the video reports people speaking on screen. However, the edited overlay could mean narration or voice-over, and the short second segment is weaker (0.38), so the source is not clearly established."
+  }
+ ],
+ "notes": "The two Speech events are merged into one sound. The music is judged as added background music because no instrument or singer is shown. The speech is left as uncertain to avoid removing a possibly on-screen voice. The chopping and whirring sounds described by the video model have no matching audio events, so they are not listed.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2113,
+  "output_tokens": 815
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gZHVyBYeUiekdgYo"
+}

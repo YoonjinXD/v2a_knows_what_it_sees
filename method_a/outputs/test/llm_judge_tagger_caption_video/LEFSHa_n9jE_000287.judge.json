@@ -1,0 +1,134 @@
+{
+ "clip_id": "LEFSHa_n9jE_000287",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "LEFSHa_n9jE_000287.events.json",
+  "video": "LEFSHa_n9jE_000287.video_tags.json",
+  "caption": "LEFSHa_n9jE_000287.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "large audience seated in bleachers",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd events cover most of the clip, and the caption describes a crowd at the start. The video shows a large audience in bleachers, so the crowd sound has a visible source."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music events at moderate confidence and the caption reports a pop song, not a background score. No musical instrument is visible, and the performers marching with flags could be the source or could be unrelated, so the source cannot be decided."
+  },
+  {
+   "name": "children shouting",
+   "audioset_labels": [
+    "Children shouting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.5
+    },
+    {
+     "start": 5.1,
+     "end": 5.45
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    },
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "children shouting",
+   "reason": "Children shouting events are all low confidence and split across both taggers. The caption mentions a child speaking, but no child is visible and nobody on screen is speaking, so the evidence is too thin to decide."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 6.4
+    },
+    {
+     "start": 7.7,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Speech events are weak (PANNs confidence about 0.11 to 0.14) and the caption confirms speech but reports no voice-over. Nobody is shown speaking, so the source is unclear and the sound is kept."
+  },
+  {
+   "name": "whoop",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoop",
+   "reason": "The caption mentions a whoop at the start and end, but no audio event supports it, so it has no timing and may not be present. It could also be part of the crowd cheering."
+  }
+ ],
+ "notes": "Crowd cheering is the clearest on-screen sound. Music, children shouting, speech and the whoop are all low-confidence or lack a visible source, so they are kept as uncertain and none is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3113,
+  "output_tokens": 2325
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx4hbBYsVSquXRcbq"
+}

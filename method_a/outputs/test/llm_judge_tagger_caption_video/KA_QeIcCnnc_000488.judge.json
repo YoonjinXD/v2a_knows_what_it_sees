@@ -1,0 +1,143 @@
+{
+ "clip_id": "KA_QeIcCnnc_000488",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KA_QeIcCnnc_000488.events.json",
+  "video": "KA_QeIcCnnc_000488.video_tags.json",
+  "caption": "KA_QeIcCnnc_000488.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "start": 6.1,
+     "end": 8.95
+    },
+    {
+     "start": 9.3,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events (conf 0.46 and 0.56, both taggers agree on the main spans) are supported by the caption's man speaking, but the video shows no people and no one speaking on screen, so the speech comes from off-screen."
+  },
+  {
+   "name": "vehicle or boat",
+   "audioset_labels": [
+    "Vehicle",
+    "Boat, Water vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "Vehicle and boat events have very low confidence (0.05 to 0.07), and BEATs scores near zero, so the sound is too weak to believe; the caption does not mention it."
+  },
+  {
+   "name": "boom",
+   "audioset_labels": [
+    "Boom"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boom",
+   "reason": "A single brief event at confidence 0.07 with BEATs at 0.03, not mentioned by the caption, so it is too weak to count."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.1,
+     "end": 6.4
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Two Music events at low confidence (0.19 and 0.25) from both taggers, but the caption answers no to music and no instrument or performer is visible, so the evidence conflicts."
+  },
+  {
+   "name": "gunshot",
+   "audioset_labels": [
+    "Fusillade",
+    "Gunshot, gunfire"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "gun being fired (first-person view, shown at 0-2 s and 4-6 s)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "gunshot",
+   "reason": "Gunfire is supported by the caption and weak tagger events, and a gun is visible, but the video shows firing only at 0-2 s and 4-6 s, not during the 8.3-9.6 s event, so the timing conflicts."
+  },
+  {
+   "name": "video game sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "video game sound",
+   "reason": "The caption mentions a video game sound with no matching audio event, so it has no timing and may not be present."
+  }
+ ],
+ "notes": "Speech is the dominant sound and is well supported, but nothing on screen produces it, so it is removed. Vehicle, boat and boom are false detections. The music is kept as uncertain because the caption disagrees. Gunfire is kept as uncertain because its timing does not match the visible firing.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2984,
+  "output_tokens": 2671
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxUWAca7nkSXfXJr8"
+}

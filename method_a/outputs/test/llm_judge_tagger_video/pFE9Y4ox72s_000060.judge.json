@@ -1,0 +1,70 @@
+{
+ "clip_id": "pFE9Y4ox72s_000060",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "pFE9Y4ox72s_000060.events.json",
+  "video": "pFE9Y4ox72s_000060.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music (piano/keyboard)",
+   "audioset_labels": [
+    "Music",
+    "Electric piano",
+    "Keyboard (musical)",
+    "Piano",
+    "Musical instrument"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The music is heard across the whole clip, but the video shows only animated characters on a wooden platform with no instrument or performer visible. Piano labels are weak hierarchy duplicates of the same music, so they are merged here."
+  },
+  {
+   "name": "woodwind/brass instrument",
+   "audioset_labels": [
+    "Saxophone",
+    "Wind instrument, woodwind instrument",
+    "Brass instrument",
+    "Clarinet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "saxophone",
+   "reason": "A brief event of about 1.4 seconds at the clip's end, with low and inconsistent labels (saxophone 0.37, brass 0.17, clarinet 0.16) and no wind instrument visible. The evidence is too weak to believe the sound is present."
+  }
+ ],
+ "notes": "The piano and keyboard labels are hierarchy duplicates of the music event and were merged into it. The video has edited overlays (speech bubbles, names), so any narration is not evident from the frames. The short woodwind detection at the end is judged as likely false.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2464,
+  "output_tokens": 963
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hrgCEJUnersNB81a"
+}

@@ -1,0 +1,86 @@
+{
+ "clip_id": "Db8Frl5inQM_001438",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Db8Frl5inQM_001438.events.json",
+  "video": "Db8Frl5inQM_001438.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Whispering"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.7
+    },
+    {
+     "start": 3.15,
+     "end": 4.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech and whispering are heard in two bursts, but the video reports the person is not speaking on screen and the clip is a static image. The voice is therefore not from a visible source and is treated as off-screen narration or voice-over."
+  },
+  {
+   "name": "writing",
+   "audioset_labels": [
+    "Writing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "writing",
+   "reason": "Writing is a single low-confidence event (0.26) with weak agreement between taggers (PANNs 0.35, BEATs 0.17). No writing action is visible in the description."
+  },
+  {
+   "name": "clicking",
+   "audioset_labels": [
+    "Clicking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "clicking",
+   "reason": "Clicking has very low confidence (0.07) and BEATs gives it almost no score (0.01). It is too weak to believe it is present."
+  }
+ ],
+ "notes": "The microphone is visible but not in use by a speaker, so the speech is judged off-screen. Writing and clicking are weak, inconsistent detections and are kept, not removed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2259,
+  "output_tokens": 981
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1he2TBccLxfq94h1t"
+}

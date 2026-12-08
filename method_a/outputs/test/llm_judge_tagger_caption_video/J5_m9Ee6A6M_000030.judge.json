@@ -1,0 +1,120 @@
+{
+ "clip_id": "J5_m9Ee6A6M_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "J5_m9Ee6A6M_000030.events.json",
+  "video": "J5_m9Ee6A6M_000030.video_tags.json",
+  "caption": "J5_m9Ee6A6M_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 4.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Both taggers hear speech in two segments (conf 0.61 and 0.56), and the caption confirms a woman speaking. The only visible person is handling a pen and is not speaking on screen, so the voice is off-screen."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.4,
+     "end": 0.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors",
+   "reason": "A brief 0.4 s event with confidence 0.31, heard only by BEATs (PANNs scored 0.0). The caption does not mention scissors and nothing visible cuts."
+  },
+  {
+   "name": "cutlery and dishes clatter",
+   "audioset_labels": [
+    "Cutlery, silverware",
+    "Dishes, pots, and pans"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.45,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "cutlery clattering",
+   "reason": "Two overlapping labels for the same window have low confidence (0.16 and 0.17), with PANNs weak-to-moderate and BEATs near zero (0.03 and 0.04). The caption does not mention them and no kitchenware is visible."
+  },
+  {
+   "name": "ticking clock",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "ticking clock",
+   "reason": "Only the caption describes a ticking clock, with no audio event and no timing. No clock is visible in the frames, so it cannot be confirmed or removed."
+  },
+  {
+   "name": "mechanical fan",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical fan",
+   "reason": "Only the caption describes a mechanical fan, with no audio event and no timing. No fan is visible in the video description."
+  },
+  {
+   "name": "zipper",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "zipper",
+   "reason": "Only the caption mentions a zipper being opened or closed, with no audio event and no timing. The video shows no zipper, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The speech is the only sound with strong tagger support and is judged off-screen. The clock, fan and zipper come from the caption alone and are kept as uncertain, since the caption is repetitive and may be hallucinated. The pen-clicking the video model suggests is not in the audio events and is not treated as a sound here.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 3364,
+  "output_tokens": 1882
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxxH9RnMLN35giBQN"
+}

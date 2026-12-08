@@ -1,0 +1,101 @@
+{
+ "clip_id": "985zNO7Wo1w_000182",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "985zNO7Wo1w_000182.events.json",
+  "video": "985zNO7Wo1w_000182.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech (child and adult voices)",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.6
+    },
+    {
+     "start": 6.0,
+     "end": 8.35
+    },
+    {
+     "start": 8.65,
+     "end": 9.85
+    }
+   ],
+   "visible_source": "child and adults talking on stage; video reports people speaking on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "human speech",
+   "reason": "Multiple taggers agree on speech across the clip, and the video shows four people, including a child, interacting and speaking on stage."
+  },
+  {
+   "name": "baby crying",
+   "audioset_labels": [
+    "Baby cry, infant cry",
+    "Crying, sobbing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.1
+    },
+    {
+     "start": 5.1,
+     "end": 5.75
+    },
+    {
+     "start": 7.05,
+     "end": 8.3
+    },
+    {
+     "start": 7.7,
+     "end": 8.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "baby crying",
+   "reason": "Short events with low confidence (0.08 to 0.20) and weak BEATs scores (0.04 to 0.25); no infant is visible and the speech-like content is better explained by the adults and child on stage."
+  },
+  {
+   "name": "babbling",
+   "audioset_labels": [
+    "Babbling"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "child on stage could plausibly babble",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "babbling",
+   "reason": "A single brief event at confidence 0.14, weakly scored by both taggers, overlapping the stronger speech events; too weak to trust."
+  }
+ ],
+ "notes": "The video has edited overlays, but no music or narration is detected in the audio events. The speech is attributed to on-screen people. The cry and babble detections are weak and not removed, since removing them would risk deleting real on-screen sounds.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2608,
+  "output_tokens": 1082
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h1aVQHDXAk6jbQJm"
+}

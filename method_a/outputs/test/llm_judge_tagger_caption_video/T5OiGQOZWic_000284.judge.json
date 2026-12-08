@@ -1,0 +1,44 @@
+{
+ "clip_id": "T5OiGQOZWic_000284",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "T5OiGQOZWic_000284.events.json",
+  "video": "T5OiGQOZWic_000284.video_tags.json",
+  "caption": "T5OiGQOZWic_000284.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "tap dancing",
+   "audioset_labels": [
+    "Clip-clop"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "men tap dancing on stage",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tap dancing",
+   "reason": "The only tagger event is a very weak Clip-clop detection (confidence 0.07, BEATs 0.01), but the caption describes tap sounds and dancers are visible on stage, so the source may be on screen. The evidence conflicts, so it is kept."
+  }
+ ],
+ "notes": "No speech or music is reported by the caption, so the video's 'music playing in the background' guess is not listed as a sound. The clip has no other audio events.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2370,
+  "output_tokens": 793
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxevNxPYS5Nuz74DX"
+}

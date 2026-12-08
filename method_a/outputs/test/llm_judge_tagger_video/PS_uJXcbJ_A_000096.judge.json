@@ -1,0 +1,43 @@
+{
+ "clip_id": "PS_uJXcbJ_A_000096",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PS_uJXcbJ_A_000096.events.json",
+  "video": "PS_uJXcbJ_A_000096.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "A single brief event of 0.3 s with low confidence (0.17; PANNs 0.15, BEATs 0.19), so the audio evidence is too weak to believe music is present. No instrument or performer is visible, and the tire-crushing scene has no musical source."
+  }
+ ],
+ "notes": "Only one tagger event, weak and very short. Treated as a false detection and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 1959,
+  "output_tokens": 289
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hAziEvfh13eNF61L"
+}

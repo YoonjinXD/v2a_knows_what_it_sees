@@ -1,0 +1,78 @@
+{
+ "clip_id": "ZydWsLOtJGU_000763",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZydWsLOtJGU_000763.events.json",
+  "video": "ZydWsLOtJGU_000763.video_tags.json",
+  "caption": "ZydWsLOtJGU_000763.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "ping pong ball hits",
+   "audioset_labels": [
+    "Ping"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "start": 0.85,
+     "end": 1.1
+    },
+    {
+     "start": 2.55,
+     "end": 4.95
+    },
+    {
+     "start": 7.2,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "ping pong ball bouncing off the table and being hit back and forth",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "ping pong ball hit",
+   "reason": "Four Ping events, merged, match the caption's ping pong ball bouncing and the video's visible ball being hit between two players. The first event is split across taggers (PANNs 0.04, BEATs 0.73), but the caption supports it."
+  },
+  {
+   "name": "speech (man and woman talking)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 7.8
+    },
+    {
+     "start": 8.6,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man and woman speaking",
+   "reason": "Speech is reported by both taggers and the caption (a man and a woman talking), with no voice-over. The video shows two people playing table tennis, but neither is speaking on screen, so it is unclear whether they are the speakers or are off-camera."
+  }
+ ],
+ "notes": "Ping and speech are the only sounds in this clip. The ping events are consistent with the visible ball. The speech is the only ambiguous case, and it is left uncertain rather than removed because the two players are in frame.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2749,
+  "output_tokens": 1512
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxeAvRPxAmw8HW4uN"
+}

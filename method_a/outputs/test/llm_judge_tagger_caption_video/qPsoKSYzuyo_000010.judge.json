@@ -1,0 +1,90 @@
+{
+ "clip_id": "qPsoKSYzuyo_000010",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qPsoKSYzuyo_000010.events.json",
+  "video": "qPsoKSYzuyo_000010.video_tags.json",
+  "caption": "qPsoKSYzuyo_000010.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "water stream or waterfall",
+   "audioset_labels": [
+    "Stream"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "water flowing on the blue water slide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water stream",
+   "reason": "The Stream tagger event covers most of the clip, with weak confidence (0.27). The caption describes a waterfall sound at the start, and the video shows water flowing down the slide for the whole clip."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 5.7,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech from 5.7 to 8.65 s (confidence 0.4), and the caption reports a man and then a child speaking with no voice-over. The video reports one person and no one speaking on screen, so the speaker is not visible."
+  },
+  {
+   "name": "splashing",
+   "audioset_labels": [
+    "Splash, splatter"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.1
+    },
+    {
+     "start": 6.7,
+     "end": 8.0
+    },
+    {
+     "start": 9.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "water splashing as a person slides down the water slide",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "water splashing",
+   "reason": "Three Splash, splatter events are merged here. The first is the most reliable (beats 0.55, confidence 0.32), while the other two are weak (0.18 and 0.22). The video shows water splashing on the slide, so the source is visible."
+  }
+ ],
+ "notes": "The speech verdict rests on the caption's speech answer and the video's lack of on-screen speakers. The splash events are weak, but the visible splashing supports keeping them.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2587,
+  "output_tokens": 1285
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjux36KFhMxd1YEJZXPp"
+}

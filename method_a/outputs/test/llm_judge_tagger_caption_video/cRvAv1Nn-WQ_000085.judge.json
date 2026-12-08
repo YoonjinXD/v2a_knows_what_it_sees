@@ -1,0 +1,66 @@
+{
+ "clip_id": "cRvAv1Nn-WQ_000085",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "cRvAv1Nn-WQ_000085.events.json",
+  "video": "cRvAv1Nn-WQ_000085.video_tags.json",
+  "caption": "cRvAv1Nn-WQ_000085.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound (possible mouse squeak)",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 4.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "A single brief 1.6 s Animal event with mean confidence 0.15, where BEATs scores only 0.07 and PANNs 0.23. The caption's mouse sound is not supported by the video, which shows only two cats, so the detection is too weak to believe."
+  },
+  {
+   "name": "mouse squeak and patter",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mouse squeak and patter",
+   "reason": "Only the caption describes squeaks and rapid patter, with no audio event. No mouse is visible, and the cats' possible sounds do not include these, so the evidence is too thin to decide."
+  },
+  {
+   "name": "mechanical rumbling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "mechanical rumbling",
+   "reason": "The caption alone reports a low rumbling of mechanisms at the start and end. No audio event or visible machine supports it, so it is uncertain and not removed."
+  }
+ ],
+ "notes": "The only tagger event is weak and is judged a false detection. The caption's other sounds have no timing and are kept as uncertain, since the video shows only cats wrestling on a couch.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2445,
+  "output_tokens": 1154
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwyyYg9LDynfARsQGv"
+}

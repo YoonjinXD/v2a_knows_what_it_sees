@@ -1,0 +1,67 @@
+{
+ "clip_id": "tMXsrzj5YYA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tMXsrzj5YYA_000030.events.json",
+  "video": "tMXsrzj5YYA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "keyboard and piano visible in the room, with a dog playing on them; no person performing",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is heard across the whole clip at moderate confidence (0.63; PANNs 0.52, BEATs 0.74). A visible piano and keyboard could be the source, but no one is shown playing them, so it could also be an added score."
+  },
+  {
+   "name": "piano or keyboard",
+   "audioset_labels": [
+    "Musical instrument",
+    "Piano",
+    "Keyboard (musical)"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 2.55
+    },
+    {
+     "start": 3.85,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "piano and keyboard being played by a dog",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "piano keyboard",
+   "reason": "These hierarchy-related labels cover two short bursts in the same instrument family, all at low confidence (0.13–0.28), so the tagger evidence is weak. The piano and keyboard are visible and the dog is interacting with them, but the sound is not clearly confirmed."
+  }
+ ],
+ "notes": "The piano and keyboard labels are merged into one sound. Nothing is removed because the evidence is weak or the source is ambiguous. The dog's barking is possible from the video but was not tagged, so it is not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2342,
+  "output_tokens": 1213
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1h4Jdgmjz5jASMNgX"
+}

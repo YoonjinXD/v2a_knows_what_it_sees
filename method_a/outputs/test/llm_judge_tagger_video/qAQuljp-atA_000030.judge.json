@@ -1,0 +1,79 @@
+{
+ "clip_id": "qAQuljp-atA_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "qAQuljp-atA_000030.events.json",
+  "video": "qAQuljp-atA_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.55,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "one person on screen, described as speaking",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Both taggers hear speech at moderate confidence (0.54 mean, 0.46 PANNs, 0.62 BEATs) and the video reports a person speaking on screen. The edited overlay leaves some chance of narration, but the visible speaker supports on_screen."
+  },
+  {
+   "name": "vehicle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "motorcycle being worked on in the scene",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "A motorcycle is visible and both taggers agree on a vehicle sound over about 7 seconds, though at low confidence (0.33). The motorcycle is being repaired rather than clearly ridden, so the engine source is plausible but not confirmed."
+  },
+  {
+   "name": "propeller",
+   "audioset_labels": [
+    "Propeller, airscrew"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.65,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "propeller",
+   "reason": "A single brief event at very low confidence (0.11), with both taggers weak (0.13 PANNs, 0.09 BEATs), and no propeller is visible or described."
+  }
+ ],
+ "notes": "The overlay flag leaves some doubt about whether the speech is narration, but the on-screen speaker supports keeping it. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2098,
+  "output_tokens": 1064
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hiEofZcrfrcreAMX"
+}

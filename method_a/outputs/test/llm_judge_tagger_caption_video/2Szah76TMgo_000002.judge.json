@@ -1,0 +1,59 @@
+{
+ "clip_id": "2Szah76TMgo_000002",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "2Szah76TMgo_000002.events.json",
+  "video": "2Szah76TMgo_000002.video_tags.json",
+  "caption": "2Szah76TMgo_000002.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "boat moving",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "The caption describes the sound of a boat moving, but no audio event supports it and no boat is visible in the long-jump video, so it may not be present."
+  },
+  {
+   "name": "impact sounds",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "possible landing of the jumping person on the track",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "impact thud",
+   "reason": "The caption mentions a series of impact sounds and the video shows a person landing from a long jump, but no audio event gives timing, so the evidence is too thin to decide."
+  },
+  {
+   "name": "vehicle sound",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "vehicle engine",
+   "reason": "The caption ends with the sound of a vehicle, but no audio event supports it and no vehicle is mentioned in the video description."
+  }
+ ],
+ "notes": "No audio events were detected by either tagger. The three sounds come only from the caption, have no timing, and are never removed. The caption's speech and music answers are both negative, so no speech or music is listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2297,
+  "output_tokens": 838
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx6BdnVJw2m7cwt3M"
+}

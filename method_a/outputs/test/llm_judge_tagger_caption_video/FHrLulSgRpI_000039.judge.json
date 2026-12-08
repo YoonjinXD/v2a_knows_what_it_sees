@@ -1,0 +1,103 @@
+{
+ "clip_id": "FHrLulSgRpI_000039",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FHrLulSgRpI_000039.events.json",
+  "video": "FHrLulSgRpI_000039.video_tags.json",
+  "caption": "FHrLulSgRpI_000039.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "stomach rumble",
+   "audioset_labels": [
+    "Stomach rumble"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    },
+    {
+     "start": 5.45,
+     "end": 7.05
+    },
+    {
+     "start": 8.95,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "stomach rumble",
+   "reason": "Three brief events with low confidence (0.12 to 0.22), and PANNs and BEATs both score them weakly. The caption does not mention any stomach sound, so the evidence is too thin to believe these are present."
+  },
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal",
+    "Wild animals"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Two overlapping tagger events with very low confidence (0.07 to 0.10), heard weakly by both models. The caption and video show no animal, so this is likely a false detection."
+  },
+  {
+   "name": "water gurgling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "water",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "water gurgling",
+   "reason": "The caption describes water gurgling at the start and again later, but no audio event supports it. The video shows water with bubbles, so the source is visible, yet the evidence is caption-only and its timing is unknown."
+  },
+  {
+   "name": "person breathing heavily",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "scuba diver",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "person breathing",
+   "reason": "The caption reports heavy breathing, but no audio event supports it and its timing is unknown. A diver is on screen and could produce the sound, so the source is plausibly visible but not confirmed."
+  }
+ ],
+ "notes": "Only caption-only sounds are plausible here, and they are kept as uncertain. The tagger detections are all low-confidence and are judged as false detections. Nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2624,
+  "output_tokens": 1511
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzY2WVPsgucC9Ve47"
+}

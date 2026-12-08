@@ -1,0 +1,68 @@
+{
+ "clip_id": "PHrIb6nPmN8_000223",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "PHrIb6nPmN8_000223.events.json",
+  "video": "PHrIb6nPmN8_000223.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 4.15
+    },
+    {
+     "start": 6.7,
+     "end": 9.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard in two spans, confidence about 0.5 from both taggers. The one visible person is playing pool and is not speaking on screen, and the video has an edited overlay, so the voice is likely narration or voice-over."
+  },
+  {
+   "name": "rubbing or sanding",
+   "audioset_labels": [
+    "Rub",
+    "Sanding"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "rubbing sound",
+   "reason": "Two brief events overlapping the speech, with very low confidence (0.14 and 0.08) and weak agreement between the two taggers. The evidence is too thin to believe the sound is there."
+  }
+ ],
+ "notes": "The pool-playing visuals suggest cue and ball sounds, but no such sounds were detected by the taggers. The speech is the only sound with credible tagger support.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2167,
+  "output_tokens": 892
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1i26VZZc6r9NFjQwn"
+}

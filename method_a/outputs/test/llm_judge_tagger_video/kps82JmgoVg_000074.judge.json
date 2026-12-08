@@ -1,0 +1,86 @@
+{
+ "clip_id": "kps82JmgoVg_000074",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "kps82JmgoVg_000074.events.json",
+  "video": "kps82JmgoVg_000074.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "motorcycle engine",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "motorcycle moving down the city street",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "motorcycle engine",
+   "reason": "A motorcycle is the only visible sound source and is moving through the clip, matching the Vehicle event over 0.0-3.5 s, though the tagger confidence is modest (0.25)."
+  },
+  {
+   "name": "boat engine",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Propeller, airscrew",
+    "Motorboat, speedboat"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.25
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Three overlapping boat-related labels all have very low confidence (0.06-0.07), are heard weakly by the taggers, and no water or boat is visible; the scene is a city street."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music",
+    "Rock music",
+    "Drum kit",
+    "Heavy metal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "The Music event (confidence 0.67, both taggers agree) covers 3.5-10.01 s, and the rock, drum kit and heavy metal labels are its sub-genre or instrument duplicates; no instrument or performer is visible, only a rider on a street."
+  }
+ ],
+ "notes": "The motorcycle is visible and is the only on-screen source. The boat-related events are weak and unsupported by the scene. The music is added in editing and is removed. The rock music event at 7.7-8.65 s falls within the merged music span.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2457,
+  "output_tokens": 1219
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1ggEEwdBxw2anaRYg"
+}

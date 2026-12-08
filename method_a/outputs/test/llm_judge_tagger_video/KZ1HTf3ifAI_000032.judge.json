@@ -1,0 +1,107 @@
+{
+ "clip_id": "KZ1HTf3ifAI_000032",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "KZ1HTf3ifAI_000032.events.json",
+  "video": "KZ1HTf3ifAI_000032.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "animal sound",
+   "audioset_labels": [
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "animal sound",
+   "reason": "Brief event at 0.65-1.3 s with very low confidence (0.11; PANNs 0.12, BEATs 0.09). No animal is visible; the only visible subject is a person walking on snow."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.95,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Brief, weak event at 0.95-1.6 s (confidence 0.14; PANNs 0.11, BEATs 0.17). No instrument or performer is visible, so the detection is not reliable enough to act on."
+  },
+  {
+   "name": "wind",
+   "audioset_labels": [
+    "Wind noise (microphone)",
+    "Wind"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 5.45
+    },
+    {
+     "start": 7.7,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "snowy outdoor path (ambient wind not directly shown)",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "wind noise",
+   "reason": "Wind is plausible for an outdoor snowy scene, but confidence is low (about 0.1) and BEATs gives almost no support (0.00-0.01), while PANNs is only moderate (0.12-0.18). Evidence conflicts, so it is left in place."
+  },
+  {
+   "name": "boat",
+   "audioset_labels": [
+    "Boat, Water vehicle",
+    "Sailboat, sailing ship"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 4.5
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "boat engine",
+   "reason": "Two weak events (confidence 0.06-0.09) that BEATs barely hears (0.00-0.01). No water or vessel is visible in a snowy path scene, so the detection is likely spurious."
+  }
+ ],
+ "notes": "All detected sounds are low confidence (about 0.06-0.14), and the two taggers largely disagree. The video shows only a person walking on snow, with no speech, music source, animal or boat. Nothing is marked for removal; the wind is the only sound kept as uncertain.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2442,
+  "output_tokens": 1980
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hg1Txfj3G1piTZ3G"
+}

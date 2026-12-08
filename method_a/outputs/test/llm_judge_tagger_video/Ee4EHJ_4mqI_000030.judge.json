@@ -1,0 +1,90 @@
+{
+ "clip_id": "Ee4EHJ_4mqI_000030",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Ee4EHJ_4mqI_000030.events.json",
+  "video": "Ee4EHJ_4mqI_000030.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 5.35
+    },
+    {
+     "start": 6.25,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Both taggers hear music in two segments (conf 0.50 and 0.50), but no instrument or performer is visible, so it is likely added in editing."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "VLM reports one person speaking on screen, but the scene description shows only a wolf in a forest and no speaker is identified",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech is heard across the whole clip (conf 0.54), and the VLM says a person speaks on screen, but the scene description contains no visible speaker, so the evidence conflicts."
+  },
+  {
+   "name": "wolf howling",
+   "audioset_labels": [
+    "Howl",
+    "Animal"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "start": 0.75,
+     "end": 2.1
+    }
+   ],
+   "visible_source": "wolf howling in snowy forest, visible 0-2s",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "wolf howling",
+   "reason": "The howl events match the wolf visibly howling in the first two seconds. Taggers are weak (conf 0.27 and 0.32, PANNs 0.0 on both), but the visible source supports them, and the brief Animal event overlaps the same howl."
+  }
+ ],
+ "notes": "Video has an edited overlay. Speech conflicts with the scene description. Howl detections are weak per PANNs but match the visible wolf.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2248,
+  "output_tokens": 1705
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hBjmnfm9b5EuYnVe"
+}

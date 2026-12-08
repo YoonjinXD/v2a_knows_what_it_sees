@@ -1,0 +1,128 @@
+{
+ "clip_id": "eOrV9yNuT3o_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "eOrV9yNuT3o_000030.events.json",
+  "video": "eOrV9yNuT3o_000030.video_tags.json",
+  "caption": "eOrV9yNuT3o_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.15
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "BEATs gives 0.71 on the 0-2.15 s event but PANNs gives only 0.15, and the caption explicitly reports no music. No instrument or performer is visible. The 6.1-7.05 s event is weak (0.16) and may be spurious. The evidence conflicts, so it is left uncertain."
+  },
+  {
+   "name": "human screaming (speech-like vocals)",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 2.9
+    },
+    {
+     "start": 3.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "human screaming",
+   "reason": "The caption describes a woman screaming and then a man screaming, but its speech answer is no. The taggers hear Speech only weakly (0.31 and 0.27). The one visible person is climbing a ladder and is not speaking, so the source is not shown, yet the evidence conflicts."
+  },
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 7.05,
+     "end": 8.65
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers hear Bird at 0.21 and the caption describes bird chirping. No bird is visible; the scene shows a person on a ladder and flowing water."
+  },
+  {
+   "name": "squawk",
+   "audioset_labels": [
+    "Squawk"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.35,
+     "end": 7.7
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "squawk",
+   "reason": "A very brief event at confidence 0.07, with BEATs at 0.03, and the caption does not mention it. The evidence is too weak to believe."
+  },
+  {
+   "name": "horse neighing or animal",
+   "audioset_labels": [
+    "Animal",
+    "Horse",
+    "Neigh, whinny"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse neighing",
+   "reason": "The three overlapping labels cover one roughly 1 s event at confidence 0.18 to 0.26, and the caption does not mention it. No horse or animal is visible, but the taggers' confidence is too low to decide."
+  }
+ ],
+ "notes": "Water flowing and splashing is visible on screen (0-1 s) but no matching water audio event or caption mention exists, so it is not listed. The caption's speech answer (no) conflicts with the scream descriptions and the weak Speech tags, so those sounds are left uncertain and not removed.",
+ "remove": [
+  "bird chirping"
+ ],
+ "usage": {
+  "input_tokens": 2831,
+  "output_tokens": 2933
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzTpHdbSEeGJoHLon"
+}

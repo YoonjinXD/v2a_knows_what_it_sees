@@ -1,0 +1,112 @@
+{
+ "clip_id": "8-viBoPGFCA_000003",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "8-viBoPGFCA_000003.events.json",
+  "video": "8-viBoPGFCA_000003.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet playing",
+   "audioset_labels": [
+    "Wind instrument, woodwind instrument",
+    "Musical instrument",
+    "Clarinet",
+    "Saxophone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 5.55
+    },
+    {
+     "start": 5.75,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "clarinet played by a woman",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet",
+   "reason": "The video shows a woman playing a clarinet indoors, and the woodwind and instrument events overlap the playing. The Saxophone and Clarinet labels are the same woodwind family and are merged here."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "music",
+   "reason": "Music spans the whole clip at moderate confidence (0.41). It could be the clarinet melody, which would be on screen, or a background score, which would be off screen, so the evidence does not decide it."
+  },
+  {
+   "name": "brass and harmonica misdetections",
+   "audioset_labels": [
+    "Harmonica",
+    "Shofar",
+    "Trumpet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.05,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 3.2
+    },
+    {
+     "start": 3.4,
+     "end": 3.8
+    },
+    {
+     "start": 3.9,
+     "end": 4.65
+    },
+    {
+     "start": 5.45,
+     "end": 5.65
+    },
+    {
+     "start": 6.9,
+     "end": 7.15
+    },
+    {
+     "start": 8.45,
+     "end": 9.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "harmonica",
+   "reason": "These short events are labelled as harmonica, shofar or trumpet, which are not visible, and PANNs scores are near zero (0.00 to 0.08). They are most likely a misclassification of the clarinet, and only BEATs hears them."
+  }
+ ],
+ "notes": "The woodwind events share one visible source, the clarinet. The brass and harmonica labels are likely mislabels of the same sound and are kept as false detections, not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 1607
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gw7SUfSGxisuTddW"
+}

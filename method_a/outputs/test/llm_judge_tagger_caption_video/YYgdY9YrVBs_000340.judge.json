@@ -1,0 +1,111 @@
+{
+ "clip_id": "YYgdY9YrVBs_000340",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "YYgdY9YrVBs_000340.events.json",
+  "video": "YYgdY9YrVBs_000340.video_tags.json",
+  "caption": "YYgdY9YrVBs_000340.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush",
+    "Water"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 3.85,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "toilet flush",
+   "reason": "Toilet flush is heard at 3.85-6.1 s with 0.58 confidence and both taggers agree; the caption also reports a toilet flush. The short Water event at 4.15-5.75 s overlaps it and is merged as the same sound. The video is a static image of a motel room with no toilet shown, so the source is not on screen."
+  },
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.2,
+     "end": 3.2
+    },
+    {
+     "start": 9.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Two Music events (2.2-3.2 s at 0.34 and 9.4-10.01 s at 0.42, beats 0.75) are merged. The caption reports a background pop song with guitar, and the video shows no instrument or performer, so the music is added in editing."
+  },
+  {
+   "name": "synthesizer and drum machine",
+   "audioset_labels": [
+    "Synthesizer",
+    "Drum machine"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.9
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "synthesizer",
+   "reason": "Synthesizer (0.12) and Drum machine (0.09) are brief, low-confidence events within the music segment, and the caption does not name them. They are too weak to trust as separate sounds."
+  },
+  {
+   "name": "whoosh",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "whoosh",
+   "reason": "The caption describes a whoosh at the start, but no audio event supports it and it has no timing, so it may not be present."
+  },
+  {
+   "name": "rustling",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rustling",
+   "reason": "The caption mentions rustling sounds, but no audio event supports them and they have no timing, so they may not be present."
+  }
+ ],
+ "notes": "The video is a static image with an edited overlay. The character's possible footsteps and breathing come from the video description only and are not audio evidence, so they are not listed. Speech is absent per both the taggers and the caption.",
+ "remove": [
+  "toilet flush",
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2687,
+  "output_tokens": 1846
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxjPKAGDR2YPpybzF"
+}

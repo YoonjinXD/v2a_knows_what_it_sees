@@ -1,0 +1,73 @@
+{
+ "clip_id": "mwoQMUhI9nY_000139",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "mwoQMUhI9nY_000139.events.json",
+  "video": "mwoQMUhI9nY_000139.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.2,
+     "end": 1.6
+    },
+    {
+     "start": 3.1,
+     "end": 4.45
+    },
+    {
+     "start": 4.85,
+     "end": 5.25
+    },
+    {
+     "start": 5.45,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Five Speech events have low mean confidence (0.27-0.37) and PANNs is near zero on most of them (0.02-0.21), while BEATs gives about 0.5-0.56. No one on screen is speaking or singing, and the video has an edited overlay, so a voice-over is possible, but the detection is too inconsistent to confirm or remove."
+  },
+  {
+   "name": "crowd noise",
+   "audioset_labels": [
+    "Crowd"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 8.95,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crowd noise",
+   "reason": "A single brief Crowd event with confidence 0.09 (PANNs 0.11, BEATs 0.06) is too weak to believe, although spectators are visible on the court."
+  }
+ ],
+ "notes": "Speech events are low-confidence and tagger-inconsistent, so they are left unremoved as uncertain. The ball hits (thunk, ping) suggested by the video have no matching audio events and are not listed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2269,
+  "output_tokens": 1040
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqf1CtorxUVydAwB"
+}

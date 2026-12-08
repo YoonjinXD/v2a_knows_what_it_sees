@@ -1,0 +1,89 @@
+{
+ "clip_id": "1gSwLBNvEWE_000034",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "1gSwLBNvEWE_000034.events.json",
+  "video": "1gSwLBNvEWE_000034.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "clarinet music",
+   "audioset_labels": [
+    "Music",
+    "Musical instrument",
+    "Wind instrument, woodwind instrument",
+    "Trumpet",
+    "Harmonica"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.85
+    },
+    {
+     "start": 2.05,
+     "end": 4.4
+    },
+    {
+     "start": 4.9,
+     "end": 5.1
+    },
+    {
+     "start": 5.45,
+     "end": 8.3
+    },
+    {
+     "start": 8.85,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "person playing a clarinet on a chair",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "clarinet playing",
+   "reason": "The video shows a person playing a clarinet throughout the clip, which matches the music and woodwind events. The Trumpet and Harmonica labels are likely misclassifications of the same woodwind sound, and BEATs carries most of the music events."
+  },
+  {
+   "name": "car horn",
+   "audioset_labels": [
+    "Vehicle horn, car horn, honking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.3
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "start": 8.95,
+     "end": 9.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car horn",
+   "reason": "Three brief horn events each have confidence around 0.06 to 0.08, with BEATs scoring about 0.01 to 0.03. Nothing on screen suggests a vehicle, so this is most likely a false detection."
+  }
+ ],
+ "notes": "The 'Inside, small room' event (2.25-2.55s, confidence 0.09) is weak and was not listed as a separate sound. It is not visually grounded and was not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3096,
+  "output_tokens": 1366
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1hQPXVmnpYjKPJRbB"
+}

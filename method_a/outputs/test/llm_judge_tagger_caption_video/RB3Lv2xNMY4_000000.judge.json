@@ -1,0 +1,66 @@
+{
+ "clip_id": "RB3Lv2xNMY4_000000",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RB3Lv2xNMY4_000000.events.json",
+  "video": "RB3Lv2xNMY4_000000.video_tags.json",
+  "caption": "RB3Lv2xNMY4_000000.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "The Speech tagger event spans the whole clip but is weak (confidence 0.56). The caption's speech flag is true, yet its description mentions only motor and impact sounds, and voice-over is false. The video shows a golfer who is not speaking, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "golf club impact",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "golf club hitting a ball during swings",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "golf club impact",
+   "reason": "The caption describes repeated high-pitched ticks and sharp impacts, but no audio event supports them. The video shows a golf club swinging, which would make the sound on-screen, but the caption-only evidence has no timing, so the verdict is uncertain."
+  },
+  {
+   "name": "motor vehicle rumble",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "motor vehicle engine",
+   "reason": "The caption mentions a low rumbling motor vehicle sound at the start, but no audio event supports it and the video shows no vehicle, so it cannot be judged."
+  }
+ ],
+ "notes": "The caption's repeated tick and impact description is a single caption-only sound with no timing. The speech tagger event and the caption's speech flag disagree with the caption's content, so the speech verdict is uncertain and nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3128,
+  "output_tokens": 1270
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwxy2PZmtRsC6ePNyD"
+}

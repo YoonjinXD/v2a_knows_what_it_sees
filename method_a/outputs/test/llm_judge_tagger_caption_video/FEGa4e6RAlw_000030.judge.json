@@ -1,0 +1,85 @@
+{
+ "clip_id": "FEGa4e6RAlw_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "FEGa4e6RAlw_000030.events.json",
+  "video": "FEGa4e6RAlw_000030.video_tags.json",
+  "caption": "FEGa4e6RAlw_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech",
+   "reason": "Both taggers hear speech at moderate confidence (0.55 mean), but the caption answers that there is no speech and the video shows no people. The evidence conflicts, so it is kept."
+  },
+  {
+   "name": "car engine / vehicle",
+   "audioset_labels": [
+    "Vehicle",
+    "Car"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 7.35
+    }
+   ],
+   "visible_source": "car engine running on the dashboard view",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "Vehicle and Car events cover 0 to 7.35 s at moderate confidence, and the caption describes a vehicle and car. The video shows a car dashboard with the engine running, so the source is visible."
+  },
+  {
+   "name": "train",
+   "audioset_labels": [
+    "Rail transport",
+    "Railroad car, train wagon",
+    "Train",
+    "Train wheels squealing",
+    "Subway, metro, underground"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 5.75
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "train wheels",
+   "reason": "Train-related labels appear at 3.5 to 5.75 s, but confidences are low (0.07 to 0.29) and BEATs scores are weak. The caption does not mention a train and no train is visible, so the detection is not trusted."
+  }
+ ],
+ "notes": "The caption describes a bus sound at the start, which overlaps the vehicle event and was merged into it rather than listed separately. The video is a car dashboard with an edited overlay; no people are visible.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2873,
+  "output_tokens": 1804
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwzkfzi3BLDL5cxHHK"
+}

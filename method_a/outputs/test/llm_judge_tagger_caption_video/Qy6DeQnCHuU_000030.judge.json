@@ -1,0 +1,46 @@
+{
+ "clip_id": "Qy6DeQnCHuU_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "Qy6DeQnCHuU_000030.events.json",
+  "video": "Qy6DeQnCHuU_000030.video_tags.json",
+  "caption": "Qy6DeQnCHuU_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "horse hooves and horse vocalizations",
+   "audioset_labels": [
+    "Animal",
+    "Clip-clop",
+    "Horse"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "horse hooves clip-clop",
+   "reason": "Both taggers hear animal, clip-clop and horse sounds across the clip, though at low confidence (0.23 to 0.38), and the caption describes horse trotting, neighing and galloping. The video shows only a rickshaw, trees, buildings and a road, with no horse visible, but the evidence is too thin and mixed to call the sound off-screen."
+  }
+ ],
+ "notes": "Taggers and caption agree on a horse-like sound, but the tagger confidences are low and the only visible sound source is a rickshaw, so the sound is left uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2486,
+  "output_tokens": 1009
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxmcjfRmAARQJuNuJ"
+}

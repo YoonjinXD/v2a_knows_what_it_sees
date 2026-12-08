@@ -1,0 +1,103 @@
+{
+ "clip_id": "miT69L7G9iA_000140",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "miT69L7G9iA_000140.events.json",
+  "video": "miT69L7G9iA_000140.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.55
+    },
+    {
+     "start": 3.85,
+     "end": 4.1
+    },
+    {
+     "start": 4.6,
+     "end": 6.8
+    }
+   ],
+   "visible_source": "A drum is visible in the living room, but nothing shows it being played and no performer is shown making music.",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "Music is detected with moderate confidence (0.64; BEATs 0.8, PANNs 0.47), but the only instrument on screen is an idle drum, so it is unclear whether the music is produced on screen or added in editing."
+  },
+  {
+   "name": "speech / child voice",
+   "audioset_labels": [
+    "Speech",
+    "Child speech, kid speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.15
+    },
+    {
+     "start": 5.45,
+     "end": 9.15
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is heard from 5.45 to 9.15 s (confidence 0.4, BEATs 0.5), with child speech events overlapping. The video reports that no one is speaking on screen, and the two children are dancing and playing, so the voice has no visible source. The weak 3.5-4.15 s event is merged here but is itself low confidence (0.14)."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing",
+    "Child singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.9
+    },
+    {
+     "start": 1.6,
+     "end": 3.2
+    },
+    {
+     "start": 4.5,
+     "end": 4.8
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing",
+   "reason": "Singing and child singing events have very low confidence (0.15 to 0.2) and both taggers agree weakly. The video reports no one singing on screen, and the events overlap the music, so the detection is probably spurious."
+  }
+ ],
+ "notes": "The speech and singing labels are split across tagger hierarchy duplicates and were merged by source type. The clip has two children dancing and a visible drum, but nothing shows any sound-producing action, so the music verdict stays uncertain and is not removed.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2518,
+  "output_tokens": 1661
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1greH8RuCYtiwnU5z"
+}

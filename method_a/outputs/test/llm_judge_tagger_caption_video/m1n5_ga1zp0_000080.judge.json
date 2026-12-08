@@ -1,0 +1,84 @@
+{
+ "clip_id": "m1n5_ga1zp0_000080",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "m1n5_ga1zp0_000080.events.json",
+  "video": "m1n5_ga1zp0_000080.video_tags.json",
+  "caption": "m1n5_ga1zp0_000080.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "running water",
+   "audioset_labels": [
+    "Water",
+    "Fill (with liquid)",
+    "Water tap, faucet",
+    "Liquid",
+    "Sink (filling or washing)"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 9.98
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "running water",
+   "reason": "The caption reports water running and a tap turned off, and the taggers agree on water, but all confidences are low (about 0.07 to 0.3). No faucet or sink is visible, only a washing machine drum that could be filling, so the source cannot be confirmed."
+  },
+  {
+   "name": "toilet flush",
+   "audioset_labels": [
+    "Toilet flush"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 4.15,
+     "end": 5.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "toilet flushing",
+   "reason": "The caption mentions a toilet flush, but the tagger confidence is only 0.08 and BEATs scores it 0.01. No toilet is visible, so the evidence conflicts."
+  },
+  {
+   "name": "steam hiss",
+   "audioset_labels": [
+    "Steam"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 7.1,
+     "end": 7.3
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "steam hiss",
+   "reason": "A brief 0.2 second event scored 0.53 by BEATs but 0.0 by PANNs, and the caption does not mention steam. The detection is too inconsistent to trust."
+  }
+ ],
+ "notes": "The video shows only a washing machine drum, and its possible whirring and beeping sounds were not detected by the taggers, so they are not listed. No speech or music is reported by the caption or taggers. Nothing is marked for removal because the water and flush evidence is too weak to confirm an off-screen source.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 3057,
+  "output_tokens": 1896
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzCBxZcDYHPkrw536"
+}

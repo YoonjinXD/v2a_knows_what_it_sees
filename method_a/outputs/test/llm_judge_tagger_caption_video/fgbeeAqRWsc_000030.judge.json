@@ -1,0 +1,139 @@
+{
+ "clip_id": "fgbeeAqRWsc_000030",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "fgbeeAqRWsc_000030.events.json",
+  "video": "fgbeeAqRWsc_000030.video_tags.json",
+  "caption": "fgbeeAqRWsc_000030.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and biting",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.65,
+     "end": 3.85
+    },
+    {
+     "start": 6.1,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "chewing",
+   "reason": "Both taggers hear chewing at moderate confidence (0.32 and 0.35), and the caption describes chewing sounds. The only visible source is a hand moving over a magazine cover, and no mouth or eating is shown, so the chewing source is off-screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.85,
+     "end": 3.1
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "A single brief event at 0.26 confidence, heard only by BEATs (PANNs scores it 0.0). The caption reports no speech and nobody is speaking on screen."
+  },
+  {
+   "name": "small room ambience",
+   "audioset_labels": [
+    "Inside, small room"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 3.2
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "room ambience",
+   "reason": "Three short events at about 0.12 confidence, weak and inconsistent across the two taggers. The caption does not mention room tone."
+  },
+  {
+   "name": "crunching",
+   "audioset_labels": [
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 3.2
+    },
+    {
+     "start": 8.65,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "crunching",
+   "reason": "Two brief events at 0.12 and 0.09 confidence, with low scores from both taggers. The caption does not mention crunching."
+  },
+  {
+   "name": "breathing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "breathing",
+   "reason": "Only the caption mentions breathing sounds at the end, and no audio event or timing supports it. It is not removed."
+  },
+  {
+   "name": "tapping",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "tapping",
+   "reason": "Only the caption mentions a tap between the chewing sounds, with no matching audio event. The hand on screen could make such a sound, but the evidence is too thin to decide."
+  }
+ ],
+ "notes": "The chewing and biting events are merged into one sound. The caption supports them, but no visible source produces them, so they are the only removal candidate. The other tagger events are low-confidence and treated as false detections.",
+ "remove": [
+  "chewing"
+ ],
+ "usage": {
+  "input_tokens": 2919,
+  "output_tokens": 1863
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzxLDQAzkBAcjKgYT"
+}

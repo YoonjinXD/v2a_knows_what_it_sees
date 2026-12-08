@@ -1,0 +1,66 @@
+{
+ "clip_id": "BbLHZJoHXdU_000123",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "BbLHZJoHXdU_000123.events.json",
+  "video": "BbLHZJoHXdU_000123.video_tags.json",
+  "caption": "BbLHZJoHXdU_000123.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "hedge trimmer noise",
+   "audioset_labels": [
+    "Vehicle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 6.4,
+     "end": 6.7
+    },
+    {
+     "start": 8.0,
+     "end": 8.95
+    }
+   ],
+   "visible_source": "person operating a Makita hedge trimmer",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "hedge trimmer noise",
+   "reason": "The two Vehicle events are weak (confidence 0.16 and 0.17, with beats at about 0.21 and 0.22), and the caption's repeated hissing may be the trimmer. The trimmer is visible, but the tagger label is a poor fit, so the evidence conflicts and the sound is kept."
+  },
+  {
+   "name": "car",
+   "audioset_labels": [
+    "Car"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.25,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "car engine",
+   "reason": "A single brief event at confidence 0.06, with PANNs at 0.11 and BEATs at 0.01. No vehicle is visible and the caption does not mention a car."
+  }
+ ],
+ "notes": "The clip shows a hedge trimmer in use and the caption describes a hissing sound, so the likely real sound is on-screen. All tagger events are weak, and none is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2487,
+  "output_tokens": 1503
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz1XYfBsTcZGAX2FU"
+}

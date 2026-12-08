@@ -1,0 +1,94 @@
+{
+ "clip_id": "wn0eOX4NW2w_000092",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wn0eOX4NW2w_000092.events.json",
+  "video": "wn0eOX4NW2w_000092.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.9,
+     "end": 4.0
+    },
+    {
+     "start": 6.65,
+     "end": 6.85
+    },
+    {
+     "start": 8.3,
+     "end": 9.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "The video shows only an ocean with no people on screen (count 0, no speaking on screen), so the speech, strongest in 0.9-4.0 s at 0.49 confidence, has no visible source and is likely narration or voice-over. The two later speech events are weaker, but they are consistent with the same off-screen speech."
+  },
+  {
+   "name": "animal vocalization (dog or whale)",
+   "audioset_labels": [
+    "Animal",
+    "Canidae, dogs, wolves",
+    "Domestic animals, pets",
+    "Howl",
+    "Dog",
+    "Whale vocalization"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.8,
+     "end": 6.45
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "animal vocalization",
+   "reason": "Taggers disagree on the sound: the dog and howl labels are weak, while whale vocalization is strong in BEATs but near zero in PANNs. No animal is visible on an ocean-only scene, so the source cannot be confirmed; it is kept because removing a possibly on-screen sound is worse."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 0.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "background music",
+   "reason": "A single very brief event at 0.32 confidence, with PANNs at 0.01 and only BEATs hearing it, so the audio evidence is too weak to believe music is present."
+  }
+ ],
+ "notes": "The clip shows an ocean with no people, instruments or animals visible. The speech events are merged into one sound. The animal events conflict across taggers and are left uncertain.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2575,
+  "output_tokens": 1315
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1gqf13y4L6GXP1pFB"
+}

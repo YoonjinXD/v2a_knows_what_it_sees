@@ -1,0 +1,84 @@
+{
+ "clip_id": "XX2nUquHkJI_000067",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "XX2nUquHkJI_000067.events.json",
+  "video": "XX2nUquHkJI_000067.video_tags.json",
+  "caption": "XX2nUquHkJI_000067.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing",
+   "audioset_labels": [
+    "Chewing, mastication"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 1.9,
+     "end": 2.55
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chewing",
+   "reason": "Brief 0.65 s event with low confidence (0.10 mean; PANNs 0.13, BEATs 0.06). The caption does not mention chewing and the video shows no chewing source."
+  },
+  {
+   "name": "scissors",
+   "audioset_labels": [
+    "Scissors"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 5.75,
+     "end": 6.4
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "scissors cutting",
+   "reason": "Brief 0.65 s event with low confidence (0.10 mean; PANNs 0.12, BEATs 0.08). The caption does not mention it and no scissors are visible."
+  },
+  {
+   "name": "dog barking",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "dog barking",
+   "reason": "Only the caption mentions a faint, distant dog bark, with no matching audio event and no timing. The video shows only two rabbits, so it may not be present."
+  },
+  {
+   "name": "rodent scurrying",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "rodent scurrying",
+   "reason": "Only the caption describes intermittent high-pitched scurrying sounds, with no audio event and no timing. The rabbits on screen are not an obvious match, so the evidence is too thin to decide."
+  }
+ ],
+ "notes": "Both tagger events are weak and brief, with confidences around 0.1 from each model, so both are treated as false detections. The caption-only sounds have no timing and are never removed. Nothing is marked off-screen, so nothing is removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2460,
+  "output_tokens": 1117
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwx9QhpqjaozHa6pVz"
+}

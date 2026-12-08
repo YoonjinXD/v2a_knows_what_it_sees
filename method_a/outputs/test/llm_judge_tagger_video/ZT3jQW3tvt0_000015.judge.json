@@ -1,0 +1,71 @@
+{
+ "clip_id": "ZT3jQW3tvt0_000015",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ZT3jQW3tvt0_000015.events.json",
+  "video": "ZT3jQW3tvt0_000015.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "bird chirping",
+   "audioset_labels": [
+    "Bird",
+    "Bird vocalization, bird call, bird song",
+    "Chirp, tweet"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 2.35
+    },
+    {
+     "start": 2.55,
+     "end": 2.9
+    },
+    {
+     "start": 4.4,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "yellow bird in a cage, moving its head and beak",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "bird chirping",
+   "reason": "Both taggers agree on bird and chirp sounds across most of the clip, and a yellow bird is visible in a cage moving its beak, so the source is on screen."
+  },
+  {
+   "name": "whistle",
+   "audioset_labels": [
+    "Whistle"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 2.55,
+     "end": 3.5
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "whistle",
+   "reason": "A single brief event with very low confidence (0.17, panns 0.17, beats 0.18) that overlaps the bird calls and has no clear visible source, so it is probably not a real separate sound."
+  }
+ ],
+ "notes": "The bird events are hierarchy duplicates from two taggers and were merged. The video has an edited overlay, but it does not change the verdict for the bird sound.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 825
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1idoavGtDBowmSM5U"
+}

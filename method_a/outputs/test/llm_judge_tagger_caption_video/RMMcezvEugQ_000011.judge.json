@@ -1,0 +1,72 @@
+{
+ "clip_id": "RMMcezvEugQ_000011",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "RMMcezvEugQ_000011.events.json",
+  "video": "RMMcezvEugQ_000011.video_tags.json",
+  "caption": "RMMcezvEugQ_000011.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "woman speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "start": 2.9,
+     "end": 7.35
+    },
+    {
+     "start": 8.3,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "woman speaking",
+   "reason": "Three Speech events (confidence about 0.64 to 0.67, both taggers agree) and the caption describes a woman speaking, but the video is a static image with text, no people, and no visible sound source, so the speech is off-screen."
+  },
+  {
+   "name": "speech synthesizer",
+   "audioset_labels": [
+    "Speech synthesizer"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.6
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "speech synthesizer",
+   "reason": "The caption mentions a speech synthesizer after the first speaker, but the tagger event is brief and weak (confidence 0.17, both models below 0.2), so the evidence conflicts and it is too thin to decide; nothing visible produces it."
+  }
+ ],
+ "notes": "The clip is a static image with overlaid text and no people, so all speech is judged off-screen. The speech synthesizer is kept as uncertain and not removed. The caption's voice_over answer is false, but the lack of any visible speaker decides the verdict.",
+ "remove": [
+  "woman speaking"
+ ],
+ "usage": {
+  "input_tokens": 2469,
+  "output_tokens": 920
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxXj85qGH6gLbvTRQ"
+}

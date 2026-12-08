@@ -1,0 +1,91 @@
+{
+ "clip_id": "QS9exOjY2u0_000026",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "QS9exOjY2u0_000026.events.json",
+  "video": "QS9exOjY2u0_000026.video_tags.json",
+  "caption": "QS9exOjY2u0_000026.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "background music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "violinists playing string instruments in a dimly lit room",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "classical violin music",
+   "reason": "The Music tagger fires over the whole clip with moderate confidence (0.67), and the caption describes an instrumental violin solo with orchestra. The video shows violinists playing, so the music has a visible source and is not a background score."
+  },
+  {
+   "name": "man speaking",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 3.75
+    },
+    {
+     "start": 5.2,
+     "end": 10.01
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "man speaking",
+   "reason": "Both Speech events are moderately confident (0.46 and 0.49, BEATs about 0.65), and the caption reports a man speaking at the start and again later. The video reports no one speaking on screen and no visible speaker, and the caption says it is not a voice-over, so the speech has no visible source."
+  },
+  {
+   "name": "violin",
+   "audioset_labels": [
+    "Musical instrument",
+    "Violin, fiddle"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 2.9,
+     "end": 3.85
+    },
+    {
+     "start": 4.5,
+     "end": 6.1
+    }
+   ],
+   "visible_source": "violin being played by a musician on screen",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "violin",
+   "reason": "The instrument and violin events are weak (confidence 0.13 to 0.29), but a violin is visible and the caption describes a violin solo. Since the sound is visible and the evidence is thin, it is kept."
+  }
+ ],
+ "notes": "The video has an edited overlay, but the sound analysis does not depend on it. The speech judgement rests on the video reporting no on-screen speaker. The violin events are weak and are merged with the music bed.",
+ "remove": [
+  "man speaking"
+ ],
+ "usage": {
+  "input_tokens": 2802,
+  "output_tokens": 1696
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwxB9b6B8swUUXR5o9"
+}

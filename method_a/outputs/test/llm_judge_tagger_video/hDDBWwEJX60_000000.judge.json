@@ -1,0 +1,45 @@
+{
+ "clip_id": "hDDBWwEJX60_000000",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "hDDBWwEJX60_000000.events.json",
+  "video": "hDDBWwEJX60_000000.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "chewing and crunching",
+   "audioset_labels": [
+    "Chewing, mastication",
+    "Biting",
+    "Crunch"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 4.5,
+     "end": 8.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "chewing or crunching",
+   "reason": "Chewing, biting and crunch events cluster between 4.5s and 8.35s at low confidence (0.11 to 0.31 mean), and the PANNs scores for the later events are near zero. The video shows a static image of a hand holding an apple with no mouth or bite visible, so the source is unclear and the sound is not clearly on screen or off screen."
+  }
+ ],
+ "notes": "All audio events are one eating-related cluster with weak, inconsistent tagger support. The static image and edited overlay mean no sound source is confirmed on screen. Kept as uncertain and not removed.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2262,
+  "output_tokens": 711
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1igHKBVQnzMiLK9AT"
+}

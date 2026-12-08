@@ -1,0 +1,128 @@
+{
+ "clip_id": "tmziKIRUbac_000108",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "tmziKIRUbac_000108.events.json",
+  "video": "tmziKIRUbac_000108.video_tags.json",
+  "caption": "tmziKIRUbac_000108.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "crowd cheering",
+   "audioset_labels": [
+    "Cheering",
+    "Crowd"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 0.3,
+     "end": 1.9
+    },
+    {
+     "start": 8.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "spectators in the stands cheering and clapping in the arena",
+   "verdict": "on_screen",
+   "remove": false,
+   "sam_prompt": "crowd cheering",
+   "reason": "Cheering and Crowd events are heard at 0.3-1.9 s and 8.0-10.0 s (confidences about 0.2), and the caption mentions a crowd at the start. The video shows spectators cheering in a full arena, so the source is visible."
+  },
+  {
+   "name": "music",
+   "audioset_labels": [
+    "Music"
+   ],
+   "evidence": "both",
+   "spans": [
+    {
+     "start": 1.6,
+     "end": 8.65
+    },
+    {
+     "start": 9.15,
+     "end": 9.35
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "background music",
+   "reason": "Music is detected at 1.6-8.65 s with moderate confidence (beats 0.6, panns 0.28), and the caption describes a pop song with guitars, drums and synths. The video shows no musical instruments or performers, and it has an edited overlay, so the music is likely added in editing. The brief 9.15-9.35 s event is heard only by BEATs and is included in the same sound."
+  },
+  {
+   "name": "singing",
+   "audioset_labels": [
+    "Singing"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 3.5,
+     "end": 4.5
+    },
+    {
+     "start": 6.1,
+     "end": 7.05
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "singing voice",
+   "reason": "Two brief Singing events with low confidence (about 0.16-0.18, panns 0.10-0.12), and the caption does not mention singing. No singer is visible on screen."
+  },
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.65,
+     "end": 1.9
+    },
+    {
+     "start": 8.65,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "man speaking",
+   "reason": "Speech events are weak (confidence 0.17 and 0.28) and the caption's yes/no answer reports no speech. No one is shown speaking, so the detection is unreliable."
+  },
+  {
+   "name": "shout",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "shouting",
+   "reason": "The caption mentions a shout at the end, but there is no audio event and no timing. It may be part of the cheering crowd."
+  }
+ ],
+ "notes": "Music is the main candidate for removal, since the video shows no instrument or performer. The speech and singing detections are weak and conflict with the caption, so they are marked false_detection and kept.",
+ "remove": [
+  "background music"
+ ],
+ "usage": {
+  "input_tokens": 2967,
+  "output_tokens": 1929
+ },
+ "seconds": null,
+ "request_id": "msg_011Chjuwz5F7uJ6EdWr4JBea"
+}

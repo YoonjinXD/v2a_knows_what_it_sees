@@ -1,0 +1,73 @@
+{
+ "clip_id": "wFOgHXUWFFM_000007",
+ "settings": {
+  "variant": "tagger_caption_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "a9822e13c431"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "wFOgHXUWFFM_000007.events.json",
+  "video": "wFOgHXUWFFM_000007.video_tags.json",
+  "caption": "wFOgHXUWFFM_000007.audio_caption.audio-flamingo-3-hf.json"
+ },
+ "sounds": [
+  {
+   "name": "sine tone",
+   "audioset_labels": [
+    "Sine wave"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "tuning fork held in hand, which could ring at a tone",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "sine tone",
+   "reason": "Sine wave is heard across the whole clip at moderate confidence (0.39), but PANNs scores it weakly (0.21). The caption does not mention it. A tuning fork is visible and could be the source, but it is only held, and the video is a static image with an overlay, so the evidence is too thin to decide."
+  },
+  {
+   "name": "chirp tone",
+   "audioset_labels": [
+    "Chirp tone"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 9.8,
+     "end": 10.02
+    }
+   ],
+   "visible_source": "",
+   "verdict": "false_detection",
+   "remove": false,
+   "sam_prompt": "chirp tone",
+   "reason": "A brief 0.22 s event at the clip end, with low confidence (0.31) and PANNs at only 0.07, heard mainly by BEATs. The caption does not mention it."
+  },
+  {
+   "name": "door closing",
+   "audioset_labels": [],
+   "evidence": "caption",
+   "spans": [],
+   "visible_source": "",
+   "verdict": "uncertain",
+   "remove": false,
+   "sam_prompt": "door closing",
+   "reason": "Only the caption reports a door closing, with no matching audio event and no timing. No door is visible, and the taggers hear only tones, so it may not be present."
+  }
+ ],
+ "notes": "The caption's door-closing sound conflicts with the tagger tones and is unsupported by any audio event. There is no speech or music. The video is a static image with an edited overlay.",
+ "remove": [],
+ "usage": {
+  "input_tokens": 2405,
+  "output_tokens": 1423
+ },
+ "seconds": null,
+ "request_id": "msg_011ChjuwzfU3NDtMdtWJko56"
+}

@@ -1,0 +1,46 @@
+{
+ "clip_id": "ST5bojWT3Jo_000108",
+ "settings": {
+  "variant": "tagger_video",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": 2,
+  "prompt_sha": "77ec60900e04"
+ },
+ "answered_by": "claude-haiku-5-5",
+ "inputs": {
+  "tagger": "ST5bojWT3Jo_000108.events.json",
+  "video": "ST5bojWT3Jo_000108.video_tags.json"
+ },
+ "sounds": [
+  {
+   "name": "speech",
+   "audioset_labels": [
+    "Speech",
+    "Male speech, man speaking"
+   ],
+   "evidence": "tagger",
+   "spans": [
+    {
+     "start": 0.0,
+     "end": 10.0
+    }
+   ],
+   "visible_source": "",
+   "verdict": "off_screen",
+   "remove": true,
+   "sam_prompt": "speech",
+   "reason": "Speech is tagged across the whole clip at moderate confidence (0.52), with the weak male-speech event at 1.9-2.9s merged in as a hierarchy duplicate. The video shows one person examining a knife and not speaking on screen, so the voice has no visible source and is likely narration or voice-over."
+  }
+ ],
+ "notes": "The only visible sounds are possible knife clinking or finger tapping, which the taggers did not detect, so no on-screen sound is listed. The speech verdict rests on the absence of a speaking person on screen rather than on a strong tagger signal.",
+ "remove": [
+  "speech"
+ ],
+ "usage": {
+  "input_tokens": 2004,
+  "output_tokens": 453
+ },
+ "seconds": null,
+ "request_id": "msg_011Chju1iKxJfNWNZZoz2trH"
+}
