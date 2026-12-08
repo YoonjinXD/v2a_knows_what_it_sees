@@ -112,6 +112,9 @@ tests/                    unit tests (pytest)
 data/                     splits/ and samples.csv tracked; media, embeddings and models git-ignored
 ```
 
+The code as it was during development (before this layout) is kept on the branch `archive/pre-submission`; the
+teammates' original work is on the branches `Tagger` (Method A) and `DACVAE&PE-Core` (DAC-VAE + PE-Core).
+
 ## Running Method B
 
 Laptop (val split only; Python 3.12, [uv](https://docs.astral.sh/uv/)):
