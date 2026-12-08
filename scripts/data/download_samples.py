@@ -1,6 +1,6 @@
 """Download a few TRAIN clips to the laptop for eyeballing and quick tests (step 2 of the workflow).
 
-    python scripts/download_samples.py            # ~30 clips -> data/samples/<clip id>/{video.mp4,audio.wav}
+    python scripts/data/download_samples.py            # ~30 clips -> data/samples/<clip id>/{video.mp4,audio.wav}
 
 Picks clips from data/splits/train.txt only (never val or test), covering the cases that matter
 for off-screen detection. Writes data/samples/samples.csv (tracked) with each clip's labels.
@@ -10,15 +10,13 @@ from __future__ import annotations
 
 import argparse
 import random
-import urllib.request
 from pathlib import Path
 
 import pandas as pd
 import yaml
 
+from v2a_offscreen.data.download import fetch, media_url
 from v2a_offscreen.data.vggsounder import load_labels
-
-HF_BASE = "https://huggingface.co/datasets/11hu83/vggsound/resolve/dc7815aa65132c48f070686e0004180f03b5abcf"
 
 # (name, how many, rule over one clip's rows)
 GROUPS = [
@@ -56,9 +54,8 @@ def main() -> None:
     for i, vid in enumerate(chosen, 1):
         d = out / vid
         d.mkdir(parents=True, exist_ok=True)
-        for kind, fname in [("video", "video.mp4"), ("audio", "audio.wav")]:
-            if not (d / fname).exists():
-                urllib.request.urlretrieve(f"{HF_BASE}/{kind}/{vid}/{fname}", d / fname)
+        for fname in ("video.mp4", "audio.wav"):
+            fetch(media_url(vid, fname), d / fname)
         print(f"[{i}/{len(chosen)}] {vid} ({chosen[vid]})")
 
     rows = []

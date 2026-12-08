@@ -2,6 +2,7 @@
 # Override any key from the command line: python scripts/method_b/train_v1.py --name x train.lr=1e-4 model.layers=4
 version: v1
 embeddings: data/embeddings/pe-av-large
+text_queries: null   # text.npz with the class queries; null: the one in `embeddings` (DAC-VAE + PE-Core has none)
 queries: head        # head: text_audio for A and text_video for V; cls: raw text [CLS] for both
 template: mean       # prompt template index into text.npz, or mean
 pool: {audio: 1, video: 1}   # average every k tokens in time (1 = keep 25 Hz audio, 30 fps video)

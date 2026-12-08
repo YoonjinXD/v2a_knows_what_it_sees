@@ -2,8 +2,8 @@
 
 Standard library only, so it also runs with the system python3 on the cluster's data transfer node.
 
-    python scripts/download_labels.py                 # -> data/raw/vggsounder/labels/
-    python scripts/download_labels.py --out <dir>
+    python scripts/data/download_labels.py                 # -> data/raw/vggsounder/labels/
+    python scripts/data/download_labels.py --out <dir>
 
 Files:
   classes.csv                        309 classes (index, mid, display_name)

@@ -65,7 +65,10 @@ def check_config(cfg: dict) -> list[str]:
     """Problems that would stop a v1 run, found before it is queued (scripts/method_b/train_v1.py --check)."""
     o, problems = options(cfg), []
     if not Path(cfg["embeddings"], "meta.yaml").exists():
-        problems.append(f"no PE-AV embeddings at {cfg['embeddings']} (cluster step 4)")
+        problems.append(f"no embeddings at {cfg['embeddings']} (cluster step 4)")
+    text = cfg.get("text_queries") or Path(cfg["embeddings"], "text.npz")
+    if not Path(text).exists():
+        problems.append(f"no class-query text embeddings at {text} (set text_queries to PE-AV's text.npz)")
     if o["audio_extra"] is not None:
         if o["audio_extra"] not in AUDIO_EXTRA:
             problems.append(f"audio_extra must be null or one of {sorted(AUDIO_EXTRA)}, not {o['audio_extra']!r}")
@@ -90,8 +93,12 @@ def load_extra(store: EmbeddingStore, clips: list[str], key: str) -> tuple[torch
     return tokens, torch.from_numpy(np.clip(lengths, 1, tokens.shape[1]))
 
 
-def text_queries(store: EmbeddingStore, cfg: dict) -> tuple[torch.Tensor, torch.Tensor]:
-    text = store.text()
+def text_queries(store: EmbeddingStore, cfg: dict, classes: list[str]) -> tuple[torch.Tensor, torch.Tensor]:
+    """The 309 class queries from PE-AV's text.npz: the store's own, or `text_queries` for caches without one
+    (DAC-VAE + PE-Core)."""
+    text = store.text(cfg.get("text_queries"))
+    if text["classes"].astype(str).tolist() != classes:
+        raise ValueError("the class order of the text queries does not match the answer key")
     pick = (lambda a: a.mean(0)) if cfg["template"] == "mean" else (lambda a: a[int(cfg["template"])])
     if cfg["queries"] == "head":
         qa, qv = pick(text["text_audio"]), pick(text["text_video"])
@@ -193,7 +200,7 @@ def train(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) -> di
         f"video {tuple(data['train']['video'].shape)}"
         + (f", {opt_cfg['audio_extra']} {tuple(data['train']['extra'].shape)}" if extra_store is not None else ""))
 
-    qa, qv = text_queries(store, cfg)
+    qa, qv = text_queries(store, cfg, key.classes)
     mc = cfg["model"]
     model = Stage1Model(
         qa, qv, d_audio=data["train"]["audio"].shape[-1], d_video=data["train"]["video"].shape[-1],

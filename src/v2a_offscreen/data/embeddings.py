@@ -1,6 +1,9 @@
-"""Cached frozen-encoder outputs, read by v0 / training. PE-AV's are written by scripts/extract_embeddings.py;
-the second audio encoder's (AST, round 4) by scripts/extract_ast.py in the same shard layout, with its own arrays
-(ast_tokens, ast_logits, lengths) and no text.npz.
+"""Cached frozen-encoder outputs, read by v0 / training. All caches share one shard layout:
+  PE-AV           scripts/features/extract_embeddings.py   (below)
+  AST (round 4)   scripts/features/extract_ast.py          ast_tokens, ast_logits, lengths; no text.npz
+  DAC-VAE + PE-Core (the talk's alternative encoders)
+                  scripts/features/extract_dacvae_pe_core.py   audio_tokens (N, 250, 128), video_tokens (N, 8, 1024),
+                  lengths, video_frame_indices; no text.npz, so training reads PE-AV's (config `text_queries`)
 
 Layout (one directory per encoder, e.g. data/embeddings/pe-av-large/):
 
@@ -41,9 +44,13 @@ class EmbeddingStore:
             # every array the shard holds (PE-AV: TOKENS, POOLED, lengths; AST: ast_tokens, ast_logits, lengths)
             arrays = {p.name[: -len(".npy")]: np.load(p, mmap_mode="r") for p in sorted(shard.glob("*.npy"))
                       if not p.name.startswith("done")}
+            if done.shape != (len(ids),) or any(len(a) != len(ids) for a in arrays.values()):
+                raise ValueError(f"{shard}: array row counts do not match ids.txt")
             self._arrays.append(arrays)
             for row, (clip, ok) in enumerate(zip(ids, done)):
                 if ok:
+                    if clip in self._loc:
+                        raise ValueError(f"{shard}: clip {clip} is also in an earlier shard")
                     self._loc[clip] = (si, row)
 
     def __contains__(self, clip: str) -> bool:
@@ -60,8 +67,9 @@ class EmbeddingStore:
         """Stack one array for the given clips (in order)."""
         return np.stack([self._arrays[s][key][r] for s, r in (self._loc[c] for c in clips)])
 
-    def text(self) -> dict[str, np.ndarray]:
-        with np.load(self.root / "text.npz", allow_pickle=False) as f:
+    def text(self, path: str | Path | None = None) -> dict[str, np.ndarray]:
+        """The class-prompt text embeddings: this store's text.npz, or another one (a cache without text)."""
+        with np.load(self.root / "text.npz" if path is None else path, allow_pickle=False) as f:
             return {k: f[k] for k in f.files}
 
 

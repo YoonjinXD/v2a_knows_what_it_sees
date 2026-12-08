@@ -1,6 +1,6 @@
 """Unpack the HF parquet shards into one folder per clip: <clips_dir>/<clip id>/{video.mp4,audio.wav}.
 
-    python scripts/extract_parquet.py --workers 8
+    python scripts/data/extract_parquet.py --workers 8
 
 Idempotent: a file that already exists with the right size is skipped, so it can be re-run.
 """

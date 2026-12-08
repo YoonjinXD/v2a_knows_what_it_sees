@@ -133,6 +133,28 @@ def test_linear_baseline_runs(tmp_path, monkeypatch):
     assert (tmp_path / "results/stage1/linear/summary.md").exists()
 
 
+def test_cache_without_text_reads_text_queries(tmp_path, monkeypatch):
+    """A token-only cache (DAC-VAE + PE-Core: no pooled arrays, no text.npz) trains with another cache's queries."""
+    emb, data_cfg = _write_fixture(tmp_path)
+    text = tmp_path / "pe-av-text.npz"
+    (emb / "text.npz").rename(text)
+    for k in POOLED:
+        (emb / "shard_000_of_001" / f"{k}.npy").unlink()
+    monkeypatch.chdir(tmp_path)
+    cfg = {
+        "version": "v1", "embeddings": str(emb), "queries": "head", "template": "mean",
+        "pool": {"audio": 1, "video": 1},
+        "model": {"kind": "decoder", "d_model": 32, "layers": 1, "heads": 2, "dropout": 0.0},
+        "train": {"epochs": 1, "batch_size": 32, "lr": 1e-3, "weight_decay": 0.0, "warmup_epochs": 0,
+                  "grad_clip": 1.0, "seed": 0},
+        "select_metric": "map_off",
+    }
+    with pytest.raises(FileNotFoundError):
+        train(cfg, data_cfg, "no_text", log=lambda s: None)
+    best = train({**cfg, "text_queries": str(text)}, data_cfg, "text_elsewhere", log=lambda s: None)
+    assert np.isfinite(best["map_off"])
+
+
 @pytest.mark.parametrize("padded", [False, True])
 def test_attention_forward_matches_forward(padded):
     torch.manual_seed(0)

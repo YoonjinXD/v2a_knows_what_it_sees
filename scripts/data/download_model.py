@@ -1,8 +1,8 @@
 """Download a frozen encoder to data/models/<model>/, pinned and checksummed (laptop version of
 cluster/03_download_model.sh; standard library only).
 
-    python scripts/download_model.py                        # facebook/pe-av-large, 8.9 GB
-    python scripts/download_model.py --model ast-audioset   # MIT/ast-finetuned-audioset-10-10-0.4593, 346 MB
+    python scripts/data/download_model.py                        # facebook/pe-av-large, 8.9 GB
+    python scripts/data/download_model.py --model ast-audioset   # MIT/ast-finetuned-audioset-10-10-0.4593, 346 MB
 
 Resumable: complete files that match their checksum are skipped; partial files continue where they stopped.
 """
