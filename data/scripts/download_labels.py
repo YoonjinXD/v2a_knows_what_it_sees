@@ -1,6 +1,6 @@
 """Download the VGGSounder labels (v1.0) and the HF media index, pinned and checksummed.
 
-Standard library only, so it also runs with the system python3 on the cluster's data transfer node.
+Standard library only, so it runs with any python3.
 
     python data/scripts/download_labels.py                 # -> data/raw/vggsounder/labels/
     python data/scripts/download_labels.py --out <dir>

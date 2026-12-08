@@ -5,7 +5,7 @@
     python method_b/scripts/train_v3.py --name v3_insample answers.source=insample
     python method_b/scripts/train_v3.py --name v3 --check  # only check config, answers and name
 
-Needs cluster step 9's answers (outputs/stage1/<run>/heldout_logits.npz or train_logits.npz). See
+Needs pipeline step 9's answers (outputs/stage1/<run>/heldout_logits.npz or train_logits.npz). See
 method_b/v2a_offscreen/training/train_v3.py for what is written where.
 """
 from __future__ import annotations
@@ -26,12 +26,13 @@ def main() -> None:
     parser.add_argument("--name", required=True)
     parser.add_argument("--limit", type=int, default=0, help="only the first N clips per split (smoke test)")
     parser.add_argument("--check", action="store_true", help="check the config and its inputs, then stop")
+    parser.add_argument("--overwrite", action="store_true", help="replace evaluation/results/<name> if it exists")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args()
     cfg = apply_overrides(yaml.safe_load(Path(args.config).read_text()), args.overrides)
     problems = check_config(cfg)
-    if Path("evaluation/results", args.name).exists():
-        problems.append(f"evaluation/results/{args.name} exists; pick another name")
+    if Path("evaluation/results", args.name).exists() and not args.overwrite:
+        problems.append(f"evaluation/results/{args.name} exists; pick another name (or --overwrite)")
     if problems:
         raise SystemExit("cannot train:\n  " + "\n  ".join(problems))
     if args.check:

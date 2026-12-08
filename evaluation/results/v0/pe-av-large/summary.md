@@ -24,4 +24,4 @@ Off-screen F1 by clip slice:
 
 Top-1 on the original single VGGSound label: A 46.5%, V 45.2%. The PE-AV paper reports 47.1% (A→T) and 48.0% (V→T) on VGGSound with its own prompts; values far below that mean the encoder or preprocessing is broken.
 
-Pairs: 1,803 audible, of which 731 off-screen. Per class: `per_class.csv`. Val logits: `val_logits.npz`. Figures: `method_b/notebooks/01_v0_zero_shot.ipynb`.
+Pairs: 1,803 audible, of which 731 off-screen. Per class: `per_class.csv`. Val logits: `val_logits.npz`. Figures: `method_b/notebooks/pe-av/01_v0_zero_shot.ipynb`.

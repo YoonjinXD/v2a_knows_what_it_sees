@@ -1,14 +1,14 @@
-"""Run the frozen AudioSet tagger AST once over the clips' audio and cache its outputs (v1 round 4, cluster step 8).
+"""Run the frozen AudioSet tagger AST once over the clips' audio and cache its outputs (v1 round 4, pipeline step 8).
 
     python method_b/scripts/features/extract_ast.py  # all clips, one shard
     python method_b/scripts/features/extract_ast.py --ids val --limit 16 --out /tmp/ast_smoke  # smoke
 
-The model is data/models/ast-audioset (bash method_b/cluster/03_download_model.sh ast-audioset; pinned). What
+The model is data/models/ast-audioset (bash method_b/pipeline/03_download_models.sh ast-audioset; pinned). What
 is kept per clip: method_b/v2a_offscreen/encoders/ast.py. Layout: the EmbeddingStore shards of
 method_b/v2a_offscreen/data/embeddings.py,
 with ast_tokens.npy (N, 102, 768) float16, ast_logits.npy (N, 527) float32, lengths.npy (N, 1) int32, done.npy.
 Resumable: rows already marked done are skipped. Ends with a short report (clips written, failures, NaNs, and the
-top AudioSet labels of a few val clips to check by eye) in method_b/cluster/reports/embeddings/ast-audioset.md.
+top AudioSet labels of a few val clips to check by eye) in data/reports/embeddings_ast-audioset.md.
 """
 from __future__ import annotations
 
@@ -178,7 +178,7 @@ def main() -> None:
     parser.add_argument("--batch_size", type=int, default=32)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--report", default=None,
-                        help="default: method_b/cluster/reports/embeddings/ast-audioset.md, "
+                        help="default: data/reports/embeddings_ast-audioset.md, "
                              "or <out>/report.md with --limit")
     args = parser.parse_args()
 
@@ -187,7 +187,7 @@ def main() -> None:
     if args.limit:
         ids = ids[: args.limit]
     out = Path(args.out or Path(cfg["embedding_dir"]) / "ast-audioset")
-    default_report = out / "report.md" if args.limit else "method_b/cluster/reports/embeddings/ast-audioset.md"
+    default_report = out / "report.md" if args.limit else "data/reports/embeddings_ast-audioset.md"
     report = Path(args.report or default_report)
     if args.num_shards > 1:
         report = report.with_name(f"{report.stem}_shard_{args.shard:03d}.md")

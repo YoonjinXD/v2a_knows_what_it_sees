@@ -1,4 +1,4 @@
-"""Run frozen PE-AV once over the clips and cache its outputs (phase 3, cluster step 4).
+"""Run frozen PE-AV once over the clips and cache its outputs (phase 3, pipeline step 4).
 
     python method_b/scripts/features/extract_embeddings.py --model data/models/pe-av-large --shard 0 --num_shards 8
     python method_b/scripts/features/extract_embeddings.py --model data/models/pe-av-large --ids val --limit 64 \

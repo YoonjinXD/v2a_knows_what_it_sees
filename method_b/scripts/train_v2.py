@@ -24,12 +24,13 @@ def main() -> None:
     parser.add_argument("--name", required=True)
     parser.add_argument("--limit", type=int, default=0, help="only the first N clips per split (smoke test)")
     parser.add_argument("--check", action="store_true", help="check the config and its inputs, then stop")
+    parser.add_argument("--overwrite", action="store_true", help="replace evaluation/results/<name> if it exists")
     parser.add_argument("overrides", nargs="*")
     args = parser.parse_args()
     cfg = apply_overrides(yaml.safe_load(Path(args.config).read_text()), args.overrides)
     problems = check_config(cfg)
-    if Path("evaluation/results", args.name).exists():
-        problems.append(f"evaluation/results/{args.name} exists; pick another name")
+    if Path("evaluation/results", args.name).exists() and not args.overwrite:
+        problems.append(f"evaluation/results/{args.name} exists; pick another name (or --overwrite)")
     if problems:
         raise SystemExit("cannot train:\n  " + "\n  ".join(problems))
     if args.check:

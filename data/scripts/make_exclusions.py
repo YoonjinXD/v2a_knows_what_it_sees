@@ -1,6 +1,6 @@
 """Decide which labeled clips are unusable because of their media, before any model is run.
 
-    python data/scripts/make_exclusions.py      # reads data/reports/media_all_problems.csv (cluster step 2)
+    python data/scripts/make_exclusions.py      # reads data/reports/media_all_problems.csv (pipeline step 2)
 
 Rule (fixed from the media check alone, never from model outputs):
   - silent audio (peak below 1e-4): the labels say sounds are audible, but our copy has none

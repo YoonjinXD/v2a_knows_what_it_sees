@@ -1,6 +1,6 @@
 """AST, a frozen AudioSet tagger used as a second audio encoder for A (v1 round 4, `audio_extra: ast`).
 
-MIT/ast-finetuned-audioset-10-10-0.4593 (pinned: method_b/cluster/manifests/ast-audioset.txt, revision below) is an
+MIT/ast-finetuned-audioset-10-10-0.4593 (pinned: data/manifests/ast-audioset.txt, revision below) is an
 Audio Spectrogram Transformer fine-tuned on AudioSet's 527 sound classes (AudioSet mAP 0.459): built to answer
 "which sounds are in this clip?", the question A asks. Input: 16 kHz mono audio (VGGSound's own rate) as 1024
 log-mel frames of 10 ms (10.24 s; the HF feature extractor pads shorter clips), cut into 12 frequency x 101 time

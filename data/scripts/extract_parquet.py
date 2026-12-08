@@ -47,7 +47,7 @@ def main() -> None:
     cfg = yaml.safe_load(Path(args.config).read_text())
     shards = sorted(Path(cfg["parquet_dir"]).glob("*.parquet"))
     if not shards:
-        raise SystemExit(f"no parquet shards in {cfg['parquet_dir']} (run method_b/cluster/01_download.sh first)")
+        raise SystemExit(f"no parquet shards in {cfg['parquet_dir']} (run method_b/pipeline/01_download_data.sh first)")
 
     all_ids: list[str] = []
     with ProcessPoolExecutor(args.workers) as pool:

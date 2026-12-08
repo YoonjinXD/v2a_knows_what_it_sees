@@ -4,7 +4,7 @@ A training clip must be answered by a model that never trained on it. Otherwise 
 tighter than the ones it gets on val (the v1 decoders fit their own training clips 1.4-1.8x more tightly by BCE:
 evaluation/results/v3_check/bce_gap.md). Two sources:
 
-  crossfit   k v1 runs, each trained on k - 1 of k train folds (train.py, crossfit.*; cluster step 9), answer the
+  crossfit   k v1 runs, each trained on k - 1 of k train folds (train.py, crossfit.*; pipeline step 9), answer the
              fold they left out: outputs/stage1/<run>/heldout_logits.npz. Together they answer every training clip
              once. Val answers: the mean of the k runs' val logits (evaluation/results/<run>/val_logits.npz).
   insample   the control: one v1 run trained on all of train answers its own training clips
@@ -98,7 +98,7 @@ def check_answers(cfg: dict) -> list[str]:
         files = answer_files(cfg)
     except (KeyError, ValueError) as e:
         return [f"answers: {e}"]
-    hint = {"crossfit": "cluster step 9 (the cross-fit v1 runs)", "insample": "cluster step 9 (answer_split.py)"}
+    hint = {"crossfit": "pipeline step 9 (the cross-fit v1 runs)", "insample": "pipeline step 9 (answer_split.py)"}
     return [f"missing {p} ({hint[cfg['source']]}; val logits need a git pull)"
             for ps in files.values() for p in ps if not p.exists()]
 

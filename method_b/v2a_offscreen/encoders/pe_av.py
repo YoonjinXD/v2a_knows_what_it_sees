@@ -123,10 +123,10 @@ def load_config(name_or_path: str):
 
 
 class PEAV:
-    """dtype: weight/input precision (float32 on the cluster, with bf16 autocast; float16 is much faster on a Mac).
-    amp: bf16 autocast when dtype is float32, on CUDA (the cluster's extraction) or MPS. The decoders were trained on
-    those bf16 tokens, and plain float16 / float32 audio tokens move their logits by ~0.35 (median), so use it on
-    the Mac too when the tokens feed a trained decoder.
+    """dtype: weight/input precision (float32 on a GPU, with bf16 autocast; float16 is much faster on a Mac).
+    amp: bf16 autocast when dtype is float32, on CUDA (how the cached tokens were extracted) or MPS. The decoders
+    were trained on those bf16 tokens, and plain float16 / float32 audio tokens move their logits by ~0.35 (median), so
+    use it on the Mac too when the tokens feed a trained decoder.
     vision_chunk: frames per vision-backbone call (None = all at once; ~16 keeps a Mac out of swap)."""
 
     def __init__(

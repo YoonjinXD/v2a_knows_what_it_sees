@@ -1,8 +1,9 @@
 """Stage 1 on one clip: PE-AV encoder outputs -> logits of one or more trained runs -> off-screen calls.
 
-Used by method_b/notebooks/03_inference.ipynb. Several runs (e.g. the two seeds of the best setting) are combined by
-averaging their logits; the thresholds are then tuned on val for that average, from the runs' saved val logits
-(evaluation/results/<run>/val_logits.npz), the same way evaluation/evaluate.py tunes them for a single run.
+Used by method_b/notebooks/pe-av/inference_final_pipeline.ipynb. Several runs (e.g. the two seeds of the best
+setting) are combined by averaging their logits; the thresholds are then tuned on val for that average, from the runs'
+saved val logits (evaluation/results/<run>/val_logits.npz), the same way evaluation/evaluate.py tunes them for
+a single run.
 """
 from __future__ import annotations
 
@@ -42,7 +43,7 @@ class Predictor:
         for run in self.runs:
             path = Path(outputs_dir) / run / "best.pt"
             if not path.exists():
-                raise FileNotFoundError(f"{path} is not here: copy it from the cluster (see the notebook)")
+                raise FileNotFoundError(f"{path} is not here: train the run or copy its best.pt here")
             model, ckpt = load_stage1(path, device)
             if model.has_extra:
                 raise ValueError(f"{run} reads a second audio encoder (audio_extra); this predictor feeds PE-AV only")
@@ -95,7 +96,7 @@ class Predictor:
         return df.sort_values("O (off-screen score)", ascending=False).reset_index(drop=True)
 
     def saved_val_logits(self, clip: str) -> dict[str, np.ndarray | None] | None:
-        """The cluster's averaged logits for a val clip (to check the laptop's run against), or None."""
+        """The saved averaged logits for a val clip (to check this machine's run against), or None."""
         if clip not in self.val_clips:
             return None
         i = self.val_clips.index(clip)

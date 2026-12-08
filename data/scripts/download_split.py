@@ -3,7 +3,7 @@
     python data/scripts/download_split.py --split val          # ~765 clips, ~1.5 GB -> data/raw/vggsounder/clips/
     python data/scripts/download_split.py --split val --limit 50
 
-Same layout and pinned source as the cluster (HF 11hu83/vggsound at a fixed revision), so every script and the
+Same layout and pinned source as the full download (HF 11hu83/vggsound at a fixed revision), so every script and the
 notebooks work unchanged. Excluded clips (data/splits/exclude.csv) are skipped. The test split is refused: it
 stays locked until the final evaluation. Files are checked against their HTTP length; run
 data/scripts/verify_media.py afterwards to probe them.

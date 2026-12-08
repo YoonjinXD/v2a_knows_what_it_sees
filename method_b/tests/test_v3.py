@@ -47,7 +47,7 @@ def test_crossfit_folds_keep_videos_together_and_cover():
 
 
 def test_crossfit_folds_agree_across_processes():
-    """The k fold runs are separate cluster jobs: the folds must not depend on Python's per-process hash seed (set
+    """The k fold runs are separate jobs: the folds must not depend on Python's per-process hash seed (set
     order). On 2026-12-07 they did, and the 4 runs' held-out folds overlapped by 3,855 clips."""
     import subprocess
 

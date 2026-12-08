@@ -67,7 +67,7 @@ def test_mixed_heads_and_missing_checkpoint_are_refused(tmp_path):
     save_run(tmp_path, "plain", 2, head=False)
     with pytest.raises(ValueError, match="mix of runs"):
         Predictor(["head", "plain"], FakeKey(), tmp_path / "out", tmp_path / "res")
-    with pytest.raises(FileNotFoundError, match="copy it from the cluster"):
+    with pytest.raises(FileNotFoundError, match="train the run or copy"):
         Predictor(["nope"], FakeKey(), tmp_path / "out", tmp_path / "res")
     plain = Predictor(["plain"], FakeKey(), tmp_path / "out", tmp_path / "res")
     assert not plain.has_head and plain.logits(enc())["off"] is None

@@ -56,17 +56,17 @@ SYNC_KINDS = ["shifted", "swapped", "swapped_same_video"]
 
 
 def check_config(cfg: dict) -> list[str]:
-    """Problems that would make a run fail late (on the cluster: after hours in the queue). Empty = fine."""
+    """Problems that would make a run fail late (after hours of training). Empty = fine."""
     problems = []
     base = Path("evaluation/results") / str(cfg.get("base_run")) / "val_logits.npz"
     if not base.exists():
-        problems.append(f"base run: {base} not found (train the v1 run first, push results/, git pull)")
+        problems.append(f"base run: {base} not found (train the v1 run first: method_b/pipeline/06_train_v1.sh)")
     if cfg.get("input") not in ("pe_fusion", "learned"):
         problems.append(f"input must be pe_fusion or learned, not {cfg.get('input')!r}")
     if cfg.get("input") == "pe_fusion" and not (Path(cfg["model_dir"]) / "config.json").exists():
-        problems.append(f"model_dir: no PE-AV weights in {cfg['model_dir']} (method_b/cluster/03_download_model.sh)")
+        problems.append(f"model_dir: no PE-AV weights in {cfg['model_dir']} (method_b/pipeline/03_download_models.sh)")
     if not (Path(cfg["embeddings"]) / "meta.yaml").exists():
-        problems.append(f"embeddings: nothing extracted in {cfg['embeddings']} (method_b/cluster/04_extract.sh)")
+        problems.append(f"embeddings: nothing extracted in {cfg['embeddings']} (method_b/pipeline/04_extract_pe_av.sh)")
     return problems
 
 

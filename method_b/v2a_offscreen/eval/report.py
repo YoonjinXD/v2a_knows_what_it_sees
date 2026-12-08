@@ -82,7 +82,7 @@ def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: lis
     write to out_dir:
         val_logits.npz   clip ids + raw logits z_a, z_v (and v2's z_s, or the off-screen head's z_off) (float32,
                          ~2 MB): the notebooks redo every val figure from these, so a new plot or metric never needs
-                         the cluster
+                         the embeddings
         eval.json        thresholds and every metric (eval/metrics.py)
         per_class.csv    per-class AP and off-screen F1
     With z_off, O comes from the head (offscreen: "head"), and map_off_product / f1_off_product say what the product
@@ -225,7 +225,7 @@ def write_v0_summary(out_dir: str | Path, m: dict, encoder: str, split: str = "v
         "own prompts; values far below that mean the encoder or preprocessing is broken.",
         "",
         f"Pairs: {m['audible_pairs']:,} audible, of which {m['offscreen_pairs']:,} off-screen. Per class: "
-        "`per_class.csv`. Val logits: `val_logits.npz`. Figures: `method_b/notebooks/01_v0_zero_shot.ipynb`.",
+        "`per_class.csv`. Val logits: `val_logits.npz`. Figures: `method_b/notebooks/pe-av/01_v0_zero_shot.ipynb`.",
         "",
     ]
     Path(out_dir, "summary.md").write_text("\n".join(lines))

@@ -6,10 +6,10 @@ plain metrics of eval/metrics.py (one global threshold on the off-screen score O
   evaluation/results/<name>/   summary.md, run.json, metrics.jsonl (one line per epoch, epoch 0 = untrained),
                            tracked.npz (logits of a few val clips after every epoch), and for the best epoch
                            val_logits.npz, eval.json, per_class.csv (eval/report.py: write_eval)  (small, pushed)
-method_b/notebooks/02_v1_av_decoders.ipynb reads all of it.
+method_b/notebooks/pe-av/02_v1_av_decoders.ipynb reads all of it.
 
 Round-4 options (configs/model/v1_av.yaml; all off by default, so older configs train exactly as before):
-  audio_extra: ast       A also reads the AST tokens of method_b/scripts/features/extract_ast.py (cluster step 8), from
+  audio_extra: ast       A also reads the AST tokens of method_b/scripts/features/extract_ast.py (pipeline step 8), from
                          ast_embeddings
   offscreen_head: true   a third decoder learns a correction to the product rule, O = σ(z_off) (models/v1.py)
   loss.kind: asl         asymmetric loss for the rare positives instead of BCE (training/losses.py)
@@ -65,7 +65,7 @@ def check_config(cfg: dict) -> list[str]:
     """Problems that would stop a v1 run, found before it is queued (method_b/scripts/train_v1.py --check)."""
     o, problems = options(cfg), []
     if not Path(cfg["embeddings"], "meta.yaml").exists():
-        problems.append(f"no embeddings at {cfg['embeddings']} (cluster step 4)")
+        problems.append(f"no embeddings at {cfg['embeddings']} (pipeline step 4)")
     text = cfg.get("text_queries") or Path(cfg["embeddings"], "text.npz")
     if not Path(text).exists():
         problems.append(f"no class-query text embeddings at {text} (set text_queries to PE-AV's text.npz)")
@@ -73,7 +73,7 @@ def check_config(cfg: dict) -> list[str]:
         if o["audio_extra"] not in AUDIO_EXTRA:
             problems.append(f"audio_extra must be null or one of {sorted(AUDIO_EXTRA)}, not {o['audio_extra']!r}")
         elif not Path(cfg.get("ast_embeddings", ""), "meta.yaml").exists():
-            problems.append(f"no AST embeddings at {cfg.get('ast_embeddings')} (cluster step 8)")
+            problems.append(f"no AST embeddings at {cfg.get('ast_embeddings')} (pipeline step 8)")
     if (o["audio_extra"] or o["offscreen_head"]) and cfg["model"]["kind"] != "decoder":
         problems.append("audio_extra and offscreen_head need model.kind: decoder")
     if o["loss"].get("kind", "bce") not in LOSS_KINDS:
@@ -409,7 +409,7 @@ def write_summary(res_dir: Path, run: dict, history: list[dict], ev: dict) -> No
         *metrics_table(rows, SLICE_KEYS, SLICE_NAMES),
         "",
         "Per class: `per_class.csv`. Every epoch: `metrics.jsonl`. Val logits: `val_logits.npz`. Figures: "
-        "`method_b/notebooks/02_v1_av_decoders.ipynb`.",
+        "`method_b/notebooks/pe-av/02_v1_av_decoders.ipynb`.",
         "",
         "## Learning curve (epoch 0 = untrained)",
         "",

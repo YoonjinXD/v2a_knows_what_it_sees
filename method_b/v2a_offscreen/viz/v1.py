@@ -1,9 +1,9 @@
-"""Figures and tables for method_b/notebooks/02_v1_av_decoders.ipynb: v1's decoders, how a training run went, its
+"""Figures and tables for method_b/notebooks/pe-av/02_v1_av_decoders.ipynb: v1's decoders, how a training run went, its
 outputs.
 
-Nothing is trained here. The notebook reads what cluster step 6 wrote (evaluation/results/<run>/, see
-training/train_v1.py), loads the run's checkpoint (outputs/stage1/<run>/best.pt, copied from the cluster) to run the
-decoders on one clip, and reuses viz for everything v1 shares with v0 (the sample, thresholds, val metrics).
+Nothing is trained here. The notebook reads what pipeline step 6 wrote (evaluation/results/<run>/, see
+training/train_v1.py), loads the run's checkpoint (outputs/stage1/<run>/best.pt, written when the run trains) to
+run the decoders on one clip, and reuses viz for everything v1 shares with v0 (the sample, thresholds, val metrics).
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ def load_run(name: str, key, results: str | Path = "evaluation/results",
     logits, thresholds, metrics), and the checkpoint path (None if it has not been copied to this machine)."""
     d = Path(results) / name
     if not (d / "run.json").exists():
-        raise FileNotFoundError(f"no v1 run in {d}: run cluster step 6 (bash method_b/cluster/06_train.sh "
-                                f"{name}), push evaluation/results/ there and git pull here")
+        raise FileNotFoundError(f"no v1 run in {d}: run pipeline step 6 (bash method_b/pipeline/06_train_v1.sh "
+                                f"{name})")
     out = {"dir": d, "name": name, "run": json.loads((d / "run.json").read_text()),
            "history": [json.loads(x) for x in (d / "metrics.jsonl").read_text().splitlines() if x.strip()],
            "val": cv.Run(d, key, name=name), "tracked": None}
@@ -328,9 +328,9 @@ def load_model(L: dict, device: str = "cpu"):
     from v2a_offscreen.models.v1 import load_stage1
 
     if L["checkpoint"] is None:
-        cv._md(f"⚠️ `outputs/stage1/{L['name']}/best.pt` is not on this laptop, so the decoders cannot run here. "
-               f"Copy it from the cluster (see the top of the notebook), or keep going: sections 4c onward use the "
-               "cluster's val logits for this clip.")
+        cv._md(f"⚠️ `outputs/stage1/{L['name']}/best.pt` is not on this machine, so the decoders cannot run here. "
+               f"Train the run or copy its best.pt here, or keep going: sections 4c onward use the "
+               "saved val logits for this clip.")
         return None
     model, ckpt = load_stage1(L["checkpoint"], device)
     met = ckpt["metrics"]

@@ -1,7 +1,7 @@
 # v3: an off-screen decoder that reads the audio and video answers
 
 Status: trained (2026-12-07). v3 (cross-fit, 2026-12-07): mAP off 0.515 / 0.505, F1 off 0.485 / 0.472 against `v1_r5_off_mixup`'s 0.446 / 0.438 and 0.457 / 0.464. Its val answers are the mean of the 4 fold models, which are better than one model's (mAP A 0.650 vs 0.610, V 0.704 vs 0.680; the product rule on them: mAP off 0.432); over that product rule v3 adds +0.083 / +0.073, like the in-sample control over its own (+0.075 / +0.057). It also beats averaging the v1 heads' logits (2 seeds 0.461, 4 runs 0.467). Val mAP off peaks between epochs 3 and 14 (0.50 ± 0.01) and falls to 0.40 by epoch 30 (val loss lowest at epochs 3–6), so the best-epoch pick flatters it by ~0.01. Figure: [figures/v3_pipeline.png](figures/v3_pipeline.png)
-(`docs/figures/scripts/v3_pipeline.py`). How to run: [method_b/cluster/README.md](../method_b/cluster/README.md#v3-steps-9-and-10).
+(`docs/figures/scripts/v3_pipeline.py`). How to run: [method_b/pipeline/README.md](../method_b/pipeline/README.md).
 
 ## Pipeline
 
@@ -88,11 +88,11 @@ product rule on the same answers (`map_off_product`, `f1_off_product`).
 | `method_b/v2a_offscreen/training/train_v3.py` | v3 training; writes the files of a v1 run with the learned head, so `evaluation/evaluate.py` and notebook 02's run table read v3 runs as they are |
 | `method_b/v2a_offscreen/training/train_v1.py` | `crossfit.*`: train on 3 of 4 folds, answer the 4th (`outputs/stage1/<run>/heldout_logits.npz`) |
 | `configs/model/v3.yaml`, `method_b/scripts/train_v3.py`, `method_b/scripts/answer_split.py` | config and entry points |
-| `method_b/cluster/09_v3_answers.sh`, `method_b/cluster/10_train_v3.sh` | the two cluster steps |
+| `method_b/pipeline/09_v3_answers.sh`, `method_b/pipeline/10_train_v3.sh` | the two cluster steps |
 | `method_b/tests/test_v3.py` | folds, held-out answers, v3 learning planted answers, checkpoint reload, re-scoring |
 
 ## Order
 
 1. ~~Pre-check~~ (done).
-2. Cluster step 9: the 4 fold runs and the in-sample answers (5 GPU jobs at once, ~15–25 min).
-3. Cluster step 10: `v3`, `v3_s1`, `v3_insample`, `v3_insample_s1` (minutes each).
+2. pipeline step 9: the 4 fold runs and the in-sample answers (5 GPU jobs at once, ~15–25 min).
+3. pipeline step 10: `v3`, `v3_s1`, `v3_insample`, `v3_insample_s1` (minutes each).

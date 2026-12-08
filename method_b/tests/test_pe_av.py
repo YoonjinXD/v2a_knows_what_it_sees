@@ -1,7 +1,7 @@
 """The PE-AV wrapper must read the same states and heads as the HF model's own forward pass.
 
 Uses a tiny randomly initialised model (the real configs with 1 layer per tower and a tiny vision backbone), so
-nothing large is downloaded. Real weights are checked on the cluster (method_b/cluster/04_extract.sh smoke).
+nothing large is downloaded. Real weights are checked by method_b/pipeline/04_extract_pe_av.sh smoke.
 """
 import numpy as np
 import pytest

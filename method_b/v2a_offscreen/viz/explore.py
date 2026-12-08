@@ -83,7 +83,7 @@ class ZeroShot:
     """PE-AV on local clips with an on-disk cache, plus v0 zero-shot scores for the 309 classes.
 
     A_c = sigmoid(audio_emb · text_audio(c) * scale + bias); V_c the same with video. Prompts: the mean over
-    the templates used for the cluster extraction ("{}", "the sound of {}", "a video of {}").
+    the templates used for the cached extraction ("{}", "the sound of {}", "a video of {}").
     """
 
     TEMPLATES = ["{}", "the sound of {}", "a video of {}"]
@@ -91,7 +91,7 @@ class ZeroShot:
     def __init__(self, cfg: dict, classes: list[str], model_dir: str | Path, dtype=None, vision_chunk: int = 16,
                  fps: int = FPS, cache_root: str | Path = "data/cache", lazy: bool = False, amp: bool = False):
         """lazy=True loads PE-AV only when a clip (or the class prompts) is not in the cache yet.
-        amp=True: float32 weights with bf16 autocast, exactly like the cluster's extraction (use it when the tokens
+        amp=True: float32 weights with bf16 autocast, exactly like the cached extraction (use it when the tokens
         feed a trained decoder; float16 alone shifts its logits). Slower and ~9 GB of weights."""
         from v2a_offscreen.encoders.pe_av import best_device
 

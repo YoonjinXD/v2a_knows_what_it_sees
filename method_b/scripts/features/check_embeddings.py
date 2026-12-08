@@ -1,10 +1,10 @@
-"""Check an embedding store and summarize it (after cluster step 4).
+"""Check an embedding store and summarize it (after pipeline step 4).
 
     python method_b/scripts/features/check_embeddings.py --embeddings data/embeddings/pe-av-large \
-        --out method_b/cluster/reports/embeddings/pe-av-large.md
+        --out data/reports/embeddings_pe-av-large.md
 
 Counts per split, missing / failed clips, shapes, NaN/Inf on a sample, real lengths, extraction speed (from the
-Slurm logs when given), disk use.
+extraction logs when given), disk use.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default="configs/data/vggsound.yaml")
     parser.add_argument("--embeddings", default="data/embeddings/pe-av-large")
-    parser.add_argument("--logs", default=None, help="directory with the extraction Slurm logs")
+    parser.add_argument("--logs", default=None, help="directory with the extraction logs (*.log)")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
@@ -63,9 +63,9 @@ def main() -> None:
     except Exception:  # noqa: BLE001
         pass
     if args.logs:
-        rates = [float(m) for f in Path(args.logs).glob("*.out")
+        rates = [float(m) for f in Path(args.logs).glob("*.log")
                  for m in re.findall(r"([\d.]+) clips/s", f.read_text())[-1:]]
-        gpus = sorted({ln.strip() for f in Path(args.logs).glob("*.out") for ln in f.read_text().splitlines()
+        gpus = sorted({ln.strip() for f in Path(args.logs).glob("*.log") for ln in f.read_text().splitlines()
                        if ln.startswith("GPU: ")})
         if rates:
             lines.append(f"- Speed per shard (last report): {', '.join(f'{r:.2f}' for r in rates)} clips/s; "

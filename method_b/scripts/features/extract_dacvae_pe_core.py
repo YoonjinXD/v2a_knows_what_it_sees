@@ -1,5 +1,5 @@
 """Extract frozen DAC-VAE (audio) and PE-Core (8 video frames) features into resumable shards: the talk's
-alternative encoders for Method B (by Yuehan Huang; the Colab runs are in method_b/notebooks/dacvae_pe_core/).
+alternative encoders for Method B (by Yuehan Huang; the Colab runs are in method_b/notebooks/dacvae/).
 
     python method_b/scripts/features/extract_dacvae_pe_core.py --out data/embeddings/dacvae-pe-core-8frames
 

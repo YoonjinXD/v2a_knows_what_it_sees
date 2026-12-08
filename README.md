@@ -71,7 +71,7 @@ class names. Class-query transformer decoders (2 layers, d = 512) ask per class:
 Every run: [evaluation/results/summary_ap.md](evaluation/results/summary_ap.md) (`evaluation/evaluate.py`); table
 figure: `evaluation/results_table.py`. How each row was found: [docs/development_log.md](docs/development_log.md).
 
-**Other encoders** (Yuehan Huang, [method_b/notebooks/dacvae_pe_core/](method_b/notebooks/dacvae_pe_core/README.md)):
+**Other encoders** (Yuehan Huang, [method_b/notebooks/dacvae/](method_b/notebooks/dacvae/README.md)):
 the same v1 recipe with the learned off-screen head on DAC-VAE audio + PE-Core video tokens reaches val Macro AP
 0.219 / F1 0.275 (test 0.182 / 0.274), against 0.430 / 0.452 for PE-AV with the same head. The gap is in hearing
 (mAP A 0.18 vs 0.60).
@@ -82,7 +82,7 @@ the same v1 recipe with the learned off-screen head on DAC-VAE audio + PE-Core v
 
 SAM Audio takes the original audio and a text prompt (the off-screen class from Stage 1) and returns the target
 (the separated sound) and the residual (everything else), which is the cleaned soundtrack. Nothing is trained.
-It runs in Colab notebooks: [06_inspect_clip_and_sam_audio_colab.ipynb](method_b/notebooks/dacvae_pe_core/06_inspect_clip_and_sam_audio_colab.ipynb)
+It runs in Colab notebooks: [06_inspect_clip_and_sam_audio_colab.ipynb](method_b/notebooks/dacvae/06_inspect_clip_and_sam_audio_colab.ipynb)
 (Method B scores → SAM Audio) and [method_a/run_sam_audio_colab.ipynb](method_a/run_sam_audio_colab.ipynb).
 Separation quality was judged by listening, not measured.
 
@@ -97,8 +97,8 @@ method_a/      Method A: taggers + LLM judge (Yu-min Wang), self-contained: code
 method_b/      Method B: trained decoders on frozen encoders (Yoonjin Chung, Yuehan Huang)
   v2a_offscreen/   the Python package (data, encoders, models, training, eval, inference)
   scripts/     extract encoder tokens, run v0, train v1 / v2 / v3
-  cluster/     one script per step on the GPU cluster
-  notebooks/   walkthroughs of v0, v1 and inference; DAC-VAE + PE-Core and SAM Audio (Colab)
+  pipeline/    one shell script per step: download data and models, extract tokens, train, evaluate
+  notebooks/   pe-av/ (v0, v1, final-pipeline inference, walkthrough); dacvae/ (DAC-VAE + PE-Core, SAM Audio)
   tests/       unit tests
 evaluation/    evaluate.py (re-score every run), results_table.py (the talk's table), results/ (every run)
 configs/       data config; model configs v0 / v1 / v2 / v3
@@ -113,21 +113,30 @@ teammates' original work is on the branches `Tagger` (Method A) and `DACVAE&PE-C
 
 ## Running Method B
 
-Laptop (val split only; Python 3.12, [uv](https://docs.astral.sh/uv/)):
+Everything runs on one machine with Python ≥ 3.10. A GPU is needed for the full PE-AV extraction and for training;
+a laptop (CPU or Apple silicon) is enough to look at the results, run the notebooks on val clips and run the tests.
+
+**Look at the results (no download).** Every run's val logits and metrics are in `evaluation/results/`:
 
 ```bash
-uv venv --python 3.12 && uv pip install -e ".[dev]"
-.venv/bin/python data/scripts/download_labels.py           # labels, pinned + checksummed
-.venv/bin/python data/scripts/download_split.py --split val
-.venv/bin/python -m pytest
-.venv/bin/python evaluation/evaluate.py                    # re-score every run from its saved val logits
+bash method_b/pipeline/00_setup.sh          # .venv with PyTorch and this package
+.venv/bin/python -m pytest                   # unit tests, on synthetic data
+bash method_b/pipeline/11_evaluate.sh        # re-score every run -> evaluation/results/summary_ap.md
 ```
 
-Training runs on the cluster, one step per script: download (1–3), extract PE-AV tokens (4), v0 (5), v1 (6), v2 (7),
-AST (8), cross-fit answers for v3 (9), v3 (10). Commands and run lists:
-[method_b/cluster/README.md](method_b/cluster/README.md). The best Stage 1 model is `v3`
-(`method_b/scripts/train_v3.py --name v3`, on the answers of `method_b/cluster/09_v3_answers.sh`). To run a trained v1
-checkpoint on any video: `method_b/notebooks/03_inference.ipynb`.
+**Run the model on clips.** Download the val clips (1.4 GB) and PE-AV (8.9 GB), then open the notebooks in
+`method_b/notebooks/pe-av/`:
+
+```bash
+.venv/bin/python data/scripts/download_labels.py
+.venv/bin/python data/scripts/download_split.py --split val
+bash method_b/pipeline/03_download_models.sh
+```
+
+**Reproduce everything.** One script per step ([method_b/pipeline/README.md](method_b/pipeline/README.md)):
+download (1–3), extract PE-AV tokens (4), v0 (5), v1 (6), v2 (7), AST (8, optional), cross-fit answers for v3 (9),
+v3 (10), evaluate (11). `bash method_b/pipeline/reproduce.sh` runs them in order for the talk's models (~80 GB of
+disk; the extraction takes most of the time, ~8 h on one A100).
 
 ## References
 

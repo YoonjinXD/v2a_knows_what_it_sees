@@ -88,7 +88,7 @@ def crossfit_folds(clip_labels: dict[str, set[str]], k: int, seed: int = 0) -> d
         raise ValueError(f"cross-fitting needs at least 2 folds, got {k}")
     names = [f"fold{i}" for i in range(k)]
     # Labels go in as sorted lists, not sets: a set's iteration order changes from process to process (Python's
-    # hash randomisation), which reorders the split's shuffles, so k cluster jobs would each get other folds.
+    # hash randomisation), which reorders the split's shuffles, so k separate jobs would each get other folds.
     labels = {c: sorted(ls) for c, ls in clip_labels.items()}
     parts = stratified_group_split(labels, {c: c[:11] for c in labels}, {n: 1.0 / k for n in names}, seed=seed)
     return {c: i for i, n in enumerate(names) for c in parts[n]}

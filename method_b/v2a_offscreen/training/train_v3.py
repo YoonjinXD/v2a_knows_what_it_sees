@@ -36,7 +36,7 @@ def check_config(cfg: dict) -> list[str]:
     """Problems that would stop a v3 run, found before it is queued (method_b/scripts/train_v3.py --check)."""
     problems = check_answers(cfg["answers"])
     if not Path(cfg["embeddings"], "text.npz").exists():
-        problems.append(f"no class text embeddings at {cfg['embeddings']}/text.npz (cluster step 4)")
+        problems.append(f"no class text embeddings at {cfg['embeddings']}/text.npz (pipeline step 4)")
     if (cfg.get("loss") or {}).get("kind", "bce") not in LOSS_KINDS:
         problems.append(f"loss.kind must be one of {LOSS_KINDS}")
     if set(cfg.get("augment") or {}) - {"mixup"}:

@@ -4,7 +4,7 @@
     python method_b/scripts/answer_split.py --run v1_r5_off_mixup --split train --check  # only check the checkpoint
 
 Also writes evaluation/results/v3_check/insample_<run>_<split>.json (clip count, BCE per head; for train it should match
-the run's run.json train_eval). Needs the run's checkpoint and the embeddings (cluster step 9). Never the test split.
+the run's run.json train_eval). Needs the run's checkpoint and the embeddings (pipeline step 9). Never the test split.
 """
 from __future__ import annotations
 

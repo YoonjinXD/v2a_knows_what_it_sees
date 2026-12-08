@@ -6,7 +6,7 @@ version: v3
 embeddings: data/embeddings/pe-av-large   # only text.npz is read (the class text embeddings)
 template: mean       # prompt template index into text.npz, or mean (as v1)
 
-answers:             # the A / V answers (training/answers.py); cluster step 9 makes them
+answers:             # the A / V answers (training/answers.py); pipeline step 9 makes them
   source: crossfit   # crossfit: every training clip is answered by a v1 run that never trained on it | insample: control
   crossfit_runs: [v1_r5_fold0, v1_r5_fold1, v1_r5_fold2, v1_r5_fold3]   # the v1_r5_off_mixup setting, 3 of 4 folds each
   insample_run: v1_r5_off_mixup          # insample: this run answers its own training clips (method_b/scripts/answer_split.py)

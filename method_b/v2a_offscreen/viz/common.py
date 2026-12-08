@@ -1,8 +1,8 @@
 """Figures and tables shared by the team notebooks: 02_v0_zero_shot, 03_v1_av_decoders, inference_walkthrough.
 
 Nothing is trained here. A run's val results are its saved val logits (evaluation/results/<run>/val_logits.npz);
-`Run` re-tunes the two global thresholds from them with the cluster's code (eval/metrics.py) and checks the result
-against the eval.json the cluster wrote. PE-AV (and v1's decoders) run on one clip on this machine.
+`Run` re-tunes the two global thresholds from them with the training code (eval/metrics.py) and checks the result
+against the eval.json the run wrote. PE-AV (and v1's decoders) run on one clip on this machine.
 """
 from __future__ import annotations
 
@@ -218,9 +218,8 @@ class Run:
     def __init__(self, d: str | Path, key, name: str | None = None):
         self.dir = Path(d)
         if not (self.dir / "val_logits.npz").exists():
-            raise FileNotFoundError(f"no val_logits.npz in {self.dir}: run its cluster step (05 for v0, 06 for v1), "
-                                    "push "
-                                    "results/ there and git pull here")
+            raise FileNotFoundError(f"no val_logits.npz in {self.dir}: run its pipeline step (05 for v0, 06 for v1), "
+                                    "or use the results committed in evaluation/results/")
         self.name = name or self.dir.name
         self.clips, self.z_a, self.z_v = load_logits(self.dir / "val_logits.npz")
         self.z_off = load_off_logits(self.dir / "val_logits.npz")  # round-4 runs with the learned off-screen head
@@ -251,7 +250,7 @@ class Run:
             f"{self.t_a:.2f} (p ≥ {sigmoid(self.t_a):.3g}), V ≥ {self.t_v:.2f} (p ≥ {sigmoid(self.t_v):.3g})")
 
     def check(self) -> None:
-        """The metrics recomputed here must equal the cluster's eval.json (same code, same logits)."""
+        """The metrics recomputed here must equal the run's eval.json (same code, same logits)."""
         diffs = [abs(self.metrics[k] - v) / max(abs(v), 1e-9) for k, v in self.saved.items()
                  if isinstance(v, float) and k in self.metrics and np.isfinite(v)]
         worst = max(diffs) if diffs else 0.0
@@ -265,25 +264,25 @@ class Run:
 
 
 def check_sample_logits(run: Run, clip: str, z_a, z_v, tol: float = 0.5) -> None:
-    """This laptop (float16) vs the cluster (bf16 autocast) on the same clip.
+    """This machine (float16) vs the saved run (bf16 autocast) on the same clip.
 
     On the real val clips the audio logits differ by up to ~0.4 (mean ~0.08, correlation ~0.99) and the video
     logits by < 0.1: bf16 in the audio encoder. Larger gaps, or a different top class, point at other weights,
     prompts or preprocessing."""
     got = run.logits_of(clip)
     if got is None:
-        _md(f"({clip} is not among the cluster's val clips, so there is nothing to compare with.)")
+        _md(f"({clip} is not among the saved val clips, so there is nothing to compare with.)")
         return
     da, dv = np.abs(got[0] - z_a).max(), np.abs(got[1] - z_v).max()
     corr = min(np.corrcoef(got[0], z_a)[0, 1], np.corrcoef(got[1], z_v)[0, 1])
     top1 = got[0].argmax() == z_a.argmax() and got[1].argmax() == z_v.argmax()
-    head = (f"Same clip on the cluster: max |Δz| = {da:.3f} (A), {dv:.3f} (V); correlation of the 309 logits ≥ "
+    head = (f"Same clip in the saved run: max |Δz| = {da:.3f} (A), {dv:.3f} (V); correlation of the 309 logits ≥ "
             f"{corr:.3f}; top class {'the same' if top1 else 'different'} for A and V.")
     if max(da, dv) < tol and corr > 0.98 and top1:
-        _md(f"✓ {head} Close classes can swap places: float16 here vs bf16 autocast on the cluster.")
+        _md(f"✓ {head} Close classes can swap places: float16 here vs bf16 autocast in the saved run.")
     else:
-        _md(f"⚠️ {head} That is more than precision explains: the cluster results may come from other weights, "
-            "prompts or preprocessing than this laptop's cache.")
+        _md(f"⚠️ {head} That is more than precision explains: the saved results may come from other weights, "
+            "prompts or preprocessing than this machine's cache.")
 
 
 # ------------------------------------------------------------------ the threshold

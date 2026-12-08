@@ -7,7 +7,7 @@ For each run it tunes the global thresholds on val again and rewrites eval.json,
 (eval/metrics.py has the definitions); for v2 runs also with S (z_s) and the sync AUCs from sync_val.npz, for v1 runs
 with the learned off-screen head with its z_off. Then it writes evaluation/results/summary.md, one table with every run,
 and summary_ap.md / .csv (Pooled AP, Macro AP, Precision, Recall, F1: the talk's table). Use it after changing a
-metric; the training and v0 cluster steps write the same files themselves.
+metric; the training and v0 pipeline steps write the same files themselves.
 """
 from __future__ import annotations
 
@@ -155,7 +155,7 @@ def main() -> None:
               f"F1 off {m['f1_off']:.3f}")
 
     # every run with an eval.json, also those whose val logits are not here to re-score (written by the same code
-    # on the cluster)
+    # elsewhere)
     rows = {str(p.parent.relative_to(ROOT)): json.loads(p.read_text()) for p in sorted(ROOT.glob("**/eval.json"))}
     # reference: a "model" that calls nothing audible, visible or off-screen (constant logits, infinite thresholds)
     val = sorted(val_ids)
