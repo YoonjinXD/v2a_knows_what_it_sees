@@ -96,7 +96,7 @@ class QueryDecoder(nn.Module):
         for several streams, T runs over the joined streams in order).
 
         nn.TransformerDecoder does not return attention, so the pre-norm layer is written out here with the
-        layer's own modules (tests/test_training.py checks that the logits match forward())."""
+        layer's own modules (tests/test_v1_training.py checks that the logits match forward())."""
         mem, mask = self.memory(memory, pad)
         h, maps = self.layers_with_attention(self.q_proj(queries).unsqueeze(0).expand(mem.size(0), -1, -1), mem, mask)
         return self.readout(queries, h), maps

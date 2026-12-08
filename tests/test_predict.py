@@ -6,7 +6,7 @@ import torch
 
 from v2a_offscreen.inference.decision import OFF_CODE
 from v2a_offscreen.inference.predict import Predictor
-from v2a_offscreen.models.stage1 import Stage1Model
+from v2a_offscreen.models.v1 import Stage1Model
 
 C, N = 6, 40
 CLIPS = [f"clip{i:02d}" for i in range(N)]

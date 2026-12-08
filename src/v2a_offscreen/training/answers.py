@@ -8,7 +8,7 @@ results/stage1/v3_check/bce_gap.md). Two sources:
              fold they left out: outputs/stage1/<run>/heldout_logits.npz. Together they answer every training clip
              once. Val answers: the mean of the k runs' val logits (results/stage1/<run>/val_logits.npz).
   insample   the control: one v1 run trained on all of train answers its own training clips
-             (answer_split, scripts/answer_split.py -> outputs/stage1/<run>/train_logits.npz) and val (its
+             (answer_split, scripts/method_b/answer_split.py -> outputs/stage1/<run>/train_logits.npz) and val (its
              val_logits.npz).
 
 Test is never answered here.
@@ -33,11 +33,11 @@ def answer_split(run: str, split: str, data_cfg: dict, log=print) -> Path:
     logits to outputs/stage1/<run>/<split>_logits.npz (clip ids + z_a, z_v and z_off if the run has the learned
     head, float32). Also writes results/stage1/v3_check/insample_<run>_<split>.json: clip count and BCE per head,
     which for train should match the run's own run.json train_eval."""
-    import torch
 
     from v2a_offscreen.data.embeddings import EmbeddingStore
-    from v2a_offscreen.models.stage1 import load_stage1
-    from v2a_offscreen.training.train import load_lengths, load_tokens, pick_device, predict_logits
+    from v2a_offscreen.models.v1 import load_stage1
+    from v2a_offscreen.training.common import load_lengths, load_tokens, pick_device
+    from v2a_offscreen.training.train_v1 import predict_logits
 
     if split == "test":
         raise SystemExit("the test split is locked: never answer it")

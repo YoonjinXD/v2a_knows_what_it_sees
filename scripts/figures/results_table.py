@@ -4,7 +4,7 @@
 
 Top block, structure only: every model reads the plain v1 decoders (BCE, no mixup, no learned head; v1_base_r2*).
 Bottom block, v3 with one technique added per row, cumulatively. Columns: off-screen Pooled AP, Macro AP,
-Precision, Recall, F1 (eval/report.py: ap_scores, the same as scripts/rescore_ap.py), the mean over the listed
+Precision, Recall, F1 (eval/report.py: ap_scores, the same as scripts/method_b/evaluate.py), the mean over the listed
 seeds, from each run's val_logits.npz. Δ is the Macro AP change against the row above. Rows whose runs do not
 exist yet show a dash and fill in after a git pull.
 """

@@ -7,13 +7,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 import torch
-from test_training import C, _write_fixture
+from test_v1_training import C, _write_fixture
 
 from v2a_offscreen.data.splits import crossfit_folds
 from v2a_offscreen.eval.report import AnswerKey, split_ids
 from v2a_offscreen.models.v3 import AnswerDecoder, load_v3
 from v2a_offscreen.training.answers import answer_split, check_answers, load_answers
-from v2a_offscreen.training.train import train
+from v2a_offscreen.training.train_v1 import train
 from v2a_offscreen.training.train_v3 import check_config, train_v3
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,8 +134,8 @@ def test_v3_learns_heard_not_seen_from_answers(tmp_path, monkeypatch):
     assert maps[0].shape == (5, C, 2 * C)
     np.testing.assert_allclose(logits.numpy(), val["z_off"][:5], atol=2e-3)
 
-    # scripts/evaluate.py re-scores a v3 run like a v1 run with the learned head
-    sys.path.insert(0, str(ROOT / "scripts"))
+    # scripts/method_b/evaluate.py re-scores a v3 run like a v1 run with the learned head
+    sys.path.insert(0, str(ROOT / "scripts" / "method_b"))
     import evaluate as evaluate_script
 
     m = evaluate_script.rescore(res, AnswerKey(data_cfg), set(split_ids(data_cfg, "val")))

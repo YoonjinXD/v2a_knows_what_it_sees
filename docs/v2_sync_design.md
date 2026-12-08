@@ -151,18 +151,18 @@ our splits, labeled without looking at model outputs. The team still has to deci
 
 ## 7. Implementation
 
-Done (2026-12-03; tests in `tests/test_pe_av_wrapper.py`, `test_sync.py`, `test_sync_training.py`,
+Done (2026-12-03; tests in `tests/test_pe_av.py`, `test_sync.py`, `test_v2_training.py`,
 `test_metrics.py`):
 
 1. `encoders/pe_av.py`: `AVFusion` keeps only the fusion weights (0.27B parameters) and reproduces the full
    model's fused tokens and CLS on a tiny random PE-AV, with and without padding.
 2. `data/sync.py`: windows, the four kinds of examples, S labels and masks, the stationarity score, the fixed
    val sync set. Replaces the early `sync_examples.py` scaffold (circular shifts, never used).
-3. `models/sync.py`: `SyncModel` (the Sync decoder on PE-AV's fused tokens, or on the learned fusion) and
+3. `models/v2.py`: `SyncModel` (the Sync decoder on PE-AV's fused tokens, or on the learned fusion) and
    `load_sync`.
 4. `eval/metrics.py`: `offscreen_score(z_a, z_v, z_s)`, `sync_scores` (AUC per kind), `sync_effect` (what S
-   changes on real val pairs); `report.py: write_eval` stores `z_s`; `scripts/evaluate.py` re-scores v2 runs.
-5. `training/train_sync.py`, `scripts/train_sync.py` (`--check`), `configs/model/v2_sync.yaml`,
+   changes on real val pairs); `report.py: write_eval` stores `z_s`; `scripts/method_b/evaluate.py` re-scores v2 runs.
+5. `training/train_v2.py`, `scripts/method_b/train_v2.py` (`--check`), `configs/model/v2_sync.yaml`,
    `cluster/07_train_sync.sh`. A synthetic store with a planted timing signal is learned (shifted AUC 0.82–0.91
    with a tiny model), and a smoke run on the laptop with the real PE-AV weights on the cached clips runs end
    to end.

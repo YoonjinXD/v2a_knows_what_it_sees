@@ -48,7 +48,8 @@ for ax, (head, _, color) in zip(axes, HEADS):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
 axes[0].set_ylabel("BCE per class pair, best epoch")
-fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=6.5, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.98))
+fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=6.5, loc="lower center", ncol=2,
+           bbox_to_anchor=(0.5, 0.98))
 fig.suptitle("v1_r5_off_mixup fits its training clips more tightly than val  (×: val / train)", size=7.5,
              x=0.5, y=1.12)
 fig.tight_layout()

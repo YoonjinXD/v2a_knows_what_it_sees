@@ -78,7 +78,8 @@ def per_class_table(classes: list[str], z_a: np.ndarray, z_v: np.ndarray, target
 
 def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: list[str], key: AnswerKey,
                extra: dict | None = None, z_s: np.ndarray | None = None, z_off: np.ndarray | None = None) -> dict:
-    """Tune the global thresholds (t_o, and t_a / t_v for the diagnostics) on these (val) clips, score them, and write to out_dir:
+    """Tune the global thresholds (t_o, and t_a / t_v for the diagnostics) on these (val) clips, score them, and
+    write to out_dir:
         val_logits.npz   clip ids + raw logits z_a, z_v (and v2's z_s, or the off-screen head's z_off) (float32,
                          ~2 MB): the notebooks redo every val figure from these, so a new plot or metric never needs
                          the cluster
@@ -110,7 +111,7 @@ def write_eval(out_dir: str | Path, z_a: np.ndarray, z_v: np.ndarray, clips: lis
 def ap_scores(clips: list[str], z_a: np.ndarray, z_v: np.ndarray, key: AnswerKey, z_s: np.ndarray | None = None,
               z_off: np.ndarray | None = None) -> dict[str, float]:
     """Pooled AP (all (clip, class) pairs at once) and Macro AP (mean of per-class AP) for off-screen, A and V, and
-    off-screen precision / recall / F1 at the threshold t_O tuned on these clips (scripts/rescore_ap.py)."""
+    off-screen precision / recall / F1 at the threshold t_O tuned on these clips (scripts/method_b/evaluate.py)."""
     from sklearn.metrics import average_precision_score
 
     t = key.targets(clips)
@@ -224,7 +225,7 @@ def write_v0_summary(out_dir: str | Path, m: dict, encoder: str, split: str = "v
         "own prompts; values far below that mean the encoder or preprocessing is broken.",
         "",
         f"Pairs: {m['audible_pairs']:,} audible, of which {m['offscreen_pairs']:,} off-screen. Per class: "
-        "`per_class.csv`. Val logits: `val_logits.npz`. Figures: `notebooks/02_v0_zero_shot.ipynb`.",
+        "`per_class.csv`. Val logits: `val_logits.npz`. Figures: `notebooks/method_b/01_v0_zero_shot.ipynb`.",
         "",
     ]
     Path(out_dir, "summary.md").write_text("\n".join(lines))

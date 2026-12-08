@@ -1,6 +1,6 @@
 # Stage 1 runs on val
 
-Every run with saved val logits, scored the same way (`scripts/evaluate.py`, definitions in `src/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all 309 classes, tuned on val for best off-screen F1 (runs with the learned off-screen head, round 4: O = σ(z_off)). F1 A / V use their own diagnostic thresholds t_A, t_V (best A / V F1). mAP needs no threshold. The last row is a reference that predicts nothing (its mAP is the share of positives, i.e. chance).
+Every run with saved val logits, scored the same way (`scripts/method_b/evaluate.py`, definitions in `src/v2a_offscreen/eval/metrics.py`). Off-screen = O = σ(z_A)·(1−σ(z_V)) ≥ t_O, one threshold for all 309 classes, tuned on val for best off-screen F1 (runs with the learned off-screen head, round 4: O = σ(z_off)). F1 A / V use their own diagnostic thresholds t_A, t_V (best A / V F1). mAP needs no threshold. The last row is a reference that predicts nothing (its mAP is the share of positives, i.e. chance).
 
 ## Ranking (no threshold)
 

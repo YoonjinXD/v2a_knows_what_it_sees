@@ -29,20 +29,20 @@ def stratified_group_split(
     groups: dict[str, list[str]] = {}
     for clip in sorted(clip_labels):
         groups.setdefault(group_of[clip], []).append(clip)
-    group_counts = {g: Counter(l for c in clips for l in clip_labels[c]) for g, clips in groups.items()}
+    group_counts = {g: Counter(lab for c in clips for lab in clip_labels[c]) for g, clips in groups.items()}
 
     total = Counter()
     for counts in group_counts.values():
         total.update(counts)
     n_clips = len(clip_labels)
-    want_label = {s: {l: fractions[s] * n for l, n in total.items()} for s in splits}
+    want_label = {s: {lab: fractions[s] * n for lab, n in total.items()} for s in splits}
     want_size = {s: fractions[s] * n_clips for s in splits}
 
     # Index groups by label so we can pick "groups containing the rarest remaining label".
     by_label: dict[str, list[str]] = {}
     for g in sorted(groups):
-        for l in group_counts[g]:
-            by_label.setdefault(l, []).append(g)
+        for lab in group_counts[g]:
+            by_label.setdefault(lab, []).append(g)
     for gs in by_label.values():
         rng.shuffle(gs)
     remaining = Counter(total)
@@ -53,16 +53,16 @@ def stratified_group_split(
         # The split that most needs the focus label, then the one most below its target size.
         best = max(splits, key=lambda s: (want_label[s][focus], want_size[s], rng.random()))
         assigned[g] = best
-        for l, n in labels.items():
-            want_label[best][l] -= n
-            remaining[l] -= n
+        for lab, n in labels.items():
+            want_label[best][lab] -= n
+            remaining[lab] -= n
         want_size[best] -= len(groups[g])
 
     while True:
-        live = [l for l, n in remaining.items() if n > 0]
+        live = [lab for lab, n in remaining.items() if n > 0]
         if not live:
             break
-        rarest = min(live, key=lambda l: (remaining[l], l))
+        rarest = min(live, key=lambda lab: (remaining[lab], lab))
         for g in by_label[rarest]:
             if g not in assigned:
                 place(g, rarest)

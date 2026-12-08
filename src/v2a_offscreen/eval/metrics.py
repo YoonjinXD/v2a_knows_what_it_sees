@@ -15,7 +15,7 @@ v2 (phase 4) adds the sync logit z_s: a sound counts as seen only if it is visib
     O = sigmoid(z_a) * (1 - sigmoid(z_v) * sigmoid(z_s))
 with the same single threshold. Every function below takes an optional z_s; without it, O is v1's.
 
-A v1 run with the learned off-screen head (round 4, models/stage1.py) scores off-screen directly:
+A v1 run with the learned off-screen head (round 4, models/v1.py) scores off-screen directly:
     O = sigmoid(z_off)
 Every function below also takes an optional z_off; with it, O comes from the head and z_a / z_v only feed the
 A and V diagnostics.

@@ -1,6 +1,6 @@
 # Stage 1 runs on val: Pooled AP, Macro AP, Precision, Recall, F1
 
-`scripts/rescore_ap.py`, from each run's saved val logits (765 clips × 309 classes). Off-screen score O as in `summary.md` (product rule, with S for v2, σ(z_off) for runs with the learned head and for v3). **Pooled AP**: AP over all (clip, class) pairs together, so frequent classes weigh more. **Macro AP**: AP per class, mean over classes with a positive (= mAP off of `summary.md`). **Precision / Recall / F1**: over all pairs at the one threshold t_O tuned on val for best F1. The last row predicts nothing (its AP is the share of positives).
+`scripts/method_b/evaluate.py`, from each run's saved val logits (765 clips × 309 classes). Off-screen score O as in `summary.md` (product rule, with S for v2, σ(z_off) for runs with the learned head and for v3). **Pooled AP**: AP over all (clip, class) pairs together, so frequent classes weigh more. **Macro AP**: AP per class, mean over classes with a positive (= mAP off of `summary.md`). **Precision / Recall / F1**: over all pairs at the one threshold t_O tuned on val for best F1. The last row predicts nothing (its AP is the share of positives).
 
 ## Off-screen
 

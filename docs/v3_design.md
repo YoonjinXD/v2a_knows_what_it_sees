@@ -85,9 +85,9 @@ product rule on the same answers (`map_off_product`, `f1_off_product`).
 |---|---|
 | `src/v2a_offscreen/models/v3.py` | `AnswerDecoder` (answer tokens, query, decoder, readout), `load_v3` |
 | `src/v2a_offscreen/training/answers.py` | where the answers come from: cross-fit held-out files or in-sample (`answer_split`) |
-| `src/v2a_offscreen/training/train_v3.py` | v3 training; writes the files of a v1 run with the learned head, so `scripts/evaluate.py` and notebook 03's run table read v3 runs as they are |
-| `src/v2a_offscreen/training/train.py` | `crossfit.*`: train on 3 of 4 folds, answer the 4th (`outputs/stage1/<run>/heldout_logits.npz`) |
-| `configs/model/v3.yaml`, `scripts/train_v3.py`, `scripts/answer_split.py` | config and entry points |
+| `src/v2a_offscreen/training/train_v3.py` | v3 training; writes the files of a v1 run with the learned head, so `scripts/method_b/evaluate.py` and notebook 03's run table read v3 runs as they are |
+| `src/v2a_offscreen/training/train_v1.py` | `crossfit.*`: train on 3 of 4 folds, answer the 4th (`outputs/stage1/<run>/heldout_logits.npz`) |
+| `configs/model/v3.yaml`, `scripts/method_b/train_v3.py`, `scripts/method_b/answer_split.py` | config and entry points |
 | `cluster/09_v3_answers.sh`, `cluster/10_train_v3.sh` | the two cluster steps |
 | `tests/test_v3.py` | folds, held-out answers, v3 learning planted answers, checkpoint reload, re-scoring |
 

@@ -23,7 +23,7 @@ Off-screen F1 by clip slice:
 | v3 (epoch 14) | 0.634 | 0.384 | 0.580 | 0.394 |
 | v0 zero-shot | 0.064 | 0.136 | 0.303 | 0.102 |
 
-Per class: `per_class.csv`. Every epoch: `metrics.jsonl`. Val logits: `val_logits.npz`. Figures: `notebooks/03_v1_av_decoders.ipynb`.
+Per class: `per_class.csv`. Every epoch: `metrics.jsonl`. Val logits: `val_logits.npz`. Figures: `notebooks/method_b/02_v1_av_decoders.ipynb`.
 
 ## Learning curve (epoch 0 = untrained)
 

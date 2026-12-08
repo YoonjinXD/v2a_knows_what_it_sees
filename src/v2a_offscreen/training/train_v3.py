@@ -8,8 +8,8 @@ pick the best epoch by val map_off, never touch test. Every epoch is scored on v
   outputs/stage1/<name>/   best.pt, last.pt, config.yaml                                            (git-ignored)
   results/stage1/<name>/   summary.md, run.json, metrics.jsonl (epoch 0 = untrained), and for the best epoch
                            val_logits.npz (the answers z_a, z_v and v3's z_off), eval.json, per_class.csv
-The files match a v1 run with the learned off-screen head, so scripts/evaluate.py and the notebooks read v3 runs
-as they are; eval.json's map_off_product is the product rule on the same answers.
+The files match a v1 run with the learned off-screen head, so scripts/method_b/evaluate.py and the notebooks read v3
+runs as they are; eval.json's map_off_product is the product rule on the same answers.
 """
 from __future__ import annotations
 
@@ -27,12 +27,13 @@ from v2a_offscreen.eval.report import AnswerKey, write_eval
 from v2a_offscreen.models.v3 import AnswerDecoder
 from v2a_offscreen.training.answers import check_answers, load_answers
 from v2a_offscreen.training.augment import MIXUP_RATE
+from v2a_offscreen.training.common import git_commit, pick_device, to_plain
 from v2a_offscreen.training.losses import LOSS_KINDS, binary_loss
-from v2a_offscreen.training.train import _plain, git_commit, pick_device, write_summary
+from v2a_offscreen.training.train_v1 import write_summary
 
 
 def check_config(cfg: dict) -> list[str]:
-    """Problems that would stop a v3 run, found before it is queued (scripts/train_v3.py --check)."""
+    """Problems that would stop a v3 run, found before it is queued (scripts/method_b/train_v3.py --check)."""
     problems = check_answers(cfg["answers"])
     if not Path(cfg["embeddings"], "text.npz").exists():
         problems.append(f"no class text embeddings at {cfg['embeddings']}/text.npz (cluster step 4)")
@@ -136,13 +137,13 @@ def train_v3(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) ->
         return m
 
     def save(path: Path, epoch: int, m: dict) -> None:
-        torch.save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "metrics": _plain(m)}, path)
+        torch.save({"model": model.state_dict(), "config": cfg, "epoch": epoch, "metrics": to_plain(m)}, path)
 
     m0 = evaluate_val(0)  # the untrained decoder (class prior only): where the curves start
     m0.update(train_loss=None, lr=0.0, epoch_seconds=0.0, steps=[], losses=[])
     history, best = [m0], None
     with open(res_dir / "metrics.jsonl", "w") as f:
-        f.write(json.dumps(_plain(m0)) + "\n")
+        f.write(json.dumps(to_plain(m0)) + "\n")
     sel = cfg["select_metric"]
     alpha = float((cfg.get("augment") or {}).get("mixup") or 0.0)
     gen = torch.Generator().manual_seed(tc["seed"])
@@ -176,7 +177,7 @@ def train_v3(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) ->
                  steps=[s for s, _ in curve], losses=[x for _, x in curve])
         history.append(m)
         with open(res_dir / "metrics.jsonl", "a") as f:
-            f.write(json.dumps(_plain(m)) + "\n")
+            f.write(json.dumps(to_plain(m)) + "\n")
         improved = best is None or m[sel] > best[sel]
         if improved:
             best = m
@@ -203,6 +204,6 @@ def train_v3(cfg: dict, data_cfg: dict, name: str, limit: int = 0, log=print) ->
         "answers": cfg["answers"]["source"], "offscreen_rate": rate,
         "train_eval": {"off": {"bce": bce(z_train, off_train.numpy())}},
     }
-    (res_dir / "run.json").write_text(json.dumps(_plain(run), indent=1))
+    (res_dir / "run.json").write_text(json.dumps(to_plain(run), indent=1))
     write_summary(res_dir, run, history, ev)
     return best

@@ -9,7 +9,7 @@ The encoders are frozen and their outputs cached, so augmentation works on the t
 
 Hidden tokens are marked as padding in the attention mask, so the decoders skip them (masking, not zeroing:
 a zero token would still be attended to). Every clip keeps at least one token. The streams are the model's
-keyword inputs: audio, video and, with a second audio encoder, extra tokens (models/stage1.py).
+keyword inputs: audio, video and, with a second audio encoder, extra tokens (models/v1.py).
 """
 from __future__ import annotations
 

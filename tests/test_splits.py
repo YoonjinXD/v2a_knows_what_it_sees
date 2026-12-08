@@ -36,8 +36,8 @@ def test_group_split_reaches_rare_classes_and_is_deterministic():
     fr = {"train": 0.85, "val": 0.05, "test": 0.10}
     s = stratified_group_split(clip_labels, group_of, fr, seed=0)
     assert s == stratified_group_split(clip_labels, group_of, fr, seed=0)
-    totals = Counter(l for ls in clip_labels.values() for l in ls)
-    in_test = Counter(l for c in s["test"] for l in clip_labels[c])
+    totals = Counter(lab for ls in clip_labels.values() for lab in ls)
+    in_test = Counter(lab for c in s["test"] for lab in clip_labels[c])
     for label, n in totals.items():
         if n >= 10:
             assert in_test[label] >= 1, label

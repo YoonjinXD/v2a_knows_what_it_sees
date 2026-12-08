@@ -6,7 +6,7 @@ Audio Spectrogram Transformer fine-tuned on AudioSet's 527 sound classes (AudioS
 log-mel frames of 10 ms (10.24 s; the HF feature extractor pads shorter clips), cut into 12 frequency x 101 time
 patches of 16 x 16 (stride 10), then 12 transformer layers of width 768.
 
-Kept per clip (`AST.encode`; written by scripts/extract_ast.py):
+Kept per clip (`AST.encode`; written by scripts/features/extract_ast.py):
     tokens   (102, 768): the pooled clip token (mean of AST's two [CLS] tokens, what its classifier reads), then
              101 time steps, each the mean of the 12 frequency patches of the last layer (one step per 0.1 s)
     logits   (527,) AudioSet logits, for analysis (the A decoder reads the tokens, which already hold them)

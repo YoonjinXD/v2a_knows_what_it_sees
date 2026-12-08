@@ -1,4 +1,4 @@
-"""Command-line config overrides shared by scripts/train.py (v1) and scripts/train_sync.py (v2)."""
+"""Command-line config overrides shared by scripts/method_b/train_v1.py (v1) and scripts/method_b/train_v2.py (v2)."""
 from __future__ import annotations
 
 import yaml

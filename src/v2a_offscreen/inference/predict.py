@@ -1,8 +1,8 @@
 """Stage 1 on one clip: PE-AV encoder outputs -> logits of one or more trained runs -> off-screen calls.
 
-Used by notebooks/04_inference.ipynb. Several runs (e.g. the two seeds of the best setting) are combined by
+Used by notebooks/method_b/03_inference.ipynb. Several runs (e.g. the two seeds of the best setting) are combined by
 averaging their logits; the thresholds are then tuned on val for that average, from the runs' saved val logits
-(results/stage1/<run>/val_logits.npz), the same way scripts/evaluate.py tunes them for a single run.
+(results/stage1/<run>/val_logits.npz), the same way scripts/method_b/evaluate.py tunes them for a single run.
 """
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ from v2a_offscreen.data.embeddings import temporal_pool
 from v2a_offscreen.eval.metrics import evaluate, sigmoid
 from v2a_offscreen.eval.report import load_logits, load_off_logits
 from v2a_offscreen.inference.decision import NAMES, decide, score
-from v2a_offscreen.models.stage1 import load_stage1
-from v2a_offscreen.training.train import pad_mask, token_lengths
+from v2a_offscreen.models.v1 import load_stage1
+from v2a_offscreen.training.common import pad_mask, token_lengths
 
 AUDIO_SAMPLES_PER_TOKEN = 1920  # 48 kHz / 25 tokens per second
 
