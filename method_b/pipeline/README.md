@@ -20,6 +20,7 @@ exists on this machine.
 | 9 | `09_v3_answers.sh [folds\|insample [run]]` | The A / V answers v3 trains on: 4 cross-fit v1 runs, or a run's in-sample answers | GPU | ~4 × 20 min |
 | 10 | `10_train_v3.sh <name> [key=value ...]` | v3: the off-screen decoder over the answers | GPU | ~5–15 min |
 | 11 | `11_evaluate.sh` | Re-score every run → `evaluation/results/summary.md`, the results table figure | CPU | seconds |
+| 12 | `12_final_test.sh check\|final` | The one-time test evaluation of the baseline and the off-screen classifier, at the val thresholds → `evaluation/results/final_test/` (`check` runs val through the same code first) | GPU | ~5 min |
 
 `reproduce.sh` runs them in order for every run of the talk's table. The `key=value` overrides change the model
 config (`configs/model/v1_av.yaml`, `v2_sync.yaml`, `v3.yaml`); each run writes `evaluation/results/<name>/` and its
