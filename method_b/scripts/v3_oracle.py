@@ -54,10 +54,12 @@ def main() -> None:
     parser.add_argument("--results", default="evaluation/results", help="where <run>/val_logits.npz is")
     parser.add_argument("--data_config", default="configs/data/vggsound.yaml")
     parser.add_argument("--out", default="evaluation/results/v3_oracle")
+    parser.add_argument("--batch_size", type=int, default=16, help="clips per forward pass (memory: ~25 MB per clip)")
     args = parser.parse_args()
 
     key = AnswerKey(yaml.safe_load(Path(args.data_config).read_text()))
     device = pick_device()
+    print(f"device {device}, batch size {args.batch_size}", flush=True)
     rows = []
     for run in args.runs:
         with np.load(Path(args.results, run, "val_logits.npz"), allow_pickle=False) as f:
@@ -69,7 +71,7 @@ def main() -> None:
             ta, tv = true_logits(z_a, y[..., 0], enc), true_logits(z_v, y[..., 1], enc)
             for cond, use_a, use_v in CONDITIONS:
                 za, zv = (ta if use_a else z_a), (tv if use_v else z_v)
-                z_off = predict_off(model, torch.from_numpy(za), torch.from_numpy(zv), device)
+                z_off = predict_off(model, torch.from_numpy(za), torch.from_numpy(zv), device, args.batch_size)
                 dec = evaluate(za, zv, y, z_off=z_off)
                 prod = evaluate(za, zv, y)  # the product rule σ(z_A)(1 − σ(z_V)) on the same answers
                 rows.append({"run": run, "encoding": enc, "condition": cond,
